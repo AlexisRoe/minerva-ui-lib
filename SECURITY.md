@@ -19,12 +19,12 @@ Include what you can:
 
 ## What happens next
 
-| Step | Target |
-| --- | --- |
-| We confirm that we received your report | 3 working days |
+| Step                                                 | Target          |
+| ---------------------------------------------------- | --------------- |
+| We confirm that we received your report              | 3 working days  |
 | We tell you our assessment and the planned next step | 10 working days |
-| Fix for a critical or high severity problem | 30 days |
-| Fix for a medium or low severity problem | 90 days |
+| Fix for a critical or high severity problem          | 30 days         |
+| Fix for a medium or low severity problem             | 90 days         |
 
 These are targets from a small open source project, not guarantees. If something takes longer, we tell you why.
 
@@ -32,10 +32,10 @@ We agree on a publication date with you, normally when the fix is out and at the
 
 ## Supported versions
 
-| Version | Security fixes |
-| --- | --- |
-| Latest minor version | Yes |
-| Older versions | No, please update |
+| Version              | Security fixes    |
+| -------------------- | ----------------- |
+| Latest minor version | Yes               |
+| Older versions       | No, please update |
 
 ## Scope
 
