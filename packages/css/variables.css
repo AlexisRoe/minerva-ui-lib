@@ -1,0 +1,114 @@
+:root {
+  /* Colors — light system */
+  --color-paper: #F4F4F4;
+  --color-panel: #FCFCFC;
+  --color-card: #FFFFFF;
+  --color-card-sunken: #F5F5F5;
+  --color-card-alt: #F7F7F7;
+  --color-wash: #F3F4F6;
+  --color-ink: #242424;
+  --color-ink-soft: #292929;
+  --color-ink-title: #101010;
+  --color-link-ink: #111111;
+  --color-muted: #898989;
+  --color-black: #000000;
+  --color-link-default: #0000EE;
+  --color-rule: rgba(20, 20, 20, 0.15);
+  --color-rule-soft: rgba(20, 20, 20, 0.07);
+  --color-line: #E1E2E3;
+  --color-line-strong: #D3D3D3;
+  --color-line-faint: #EEEEEE;
+  --color-slot: #E5E7EB;
+  --color-track: #E0E0E0;
+  --color-selected: #374151;
+  --color-label-muted: #9CA3AF;
+  --color-label-dim: #6B7280;
+  --color-info: #0099FF;
+  --color-info-wash: #EFF6FE;
+  --color-chip-start: #F7F7F8;
+  --color-chip-end: #EAEAEB;
+  --color-chip-ghost: rgba(255, 255, 255, 0.8);
+  --color-veil: rgba(36, 36, 36, 0.2);
+  --color-step-ink: rgba(20, 20, 20, 0.6);
+  /* Colors — dark system */
+  --color-night: #0D0C27;
+  --color-night-card: #15142E;
+  --color-night-bubble: #1D1C3C;
+  --color-night-raised: #2A2947;
+  --color-night-chip: #262543;
+  --color-night-chip-alt: #2C2D42;
+  --color-night-border: #352F4B;
+  --color-violet: #6349EA;
+  --color-violet-light: #875FE0;
+  --color-violet-pale: #C292FF;
+  --color-night-ink: rgba(255, 255, 255, 0.7);
+  --color-night-ink-soft: rgba(255, 255, 255, 0.6);
+  --color-night-ink-dim: rgba(255, 255, 255, 0.4);
+  --color-night-fill: rgba(255, 255, 255, 0.1);
+  /* Gradients */
+  --gradient-primary: linear-gradient(#292929, #242424);
+  --gradient-secondary: linear-gradient(#FCFCFC, #FFFFFF);
+  --gradient-tertiary: linear-gradient(#F7F7F8, #EAEAEB);
+  --gradient-panel: linear-gradient(#FFFFFF, #EEEEEE);
+  --gradient-violet: linear-gradient(#6349EA, #875FE0);
+  --gradient-violet-deep: linear-gradient(#352F4B, #875FE0);
+  --gradient-violet-text: linear-gradient(#6349EA, #C292FF);
+  /* Typography — Families */
+  --font-display: 'Cal Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-display-settings: "GEOM" 50;
+  --font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-ui: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-interface: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Roboto Mono', ui-monospace, SFMono-Regular, monospace;
+  /* Typography — Scale */
+  --text-display: 64px;      --leading-display: 70.4px;
+  --text-display-alt: 57px;  --leading-display-alt: 62.7px;
+  --text-h2: 48px;           --leading-h2: 52.8px;
+  --text-h3: 32px;           --leading-h3: 38.4px;
+  --text-quote: 24px;        --leading-quote: 31.2px;
+  --text-title: 20px;        --leading-title: 30px;
+  --text-lead: 18px;         --leading-lead: 23.4px;
+  --text-body: 16px;         --leading-body: 24px;
+  --text-label: 14px;        --leading-label: 20px;
+  --text-caption: 12px;      --leading-caption: 16.8px;
+  --text-mono: 14px;         --leading-mono: 14px;
+  --tracking-tight: -0.2px;
+  --tracking-normal: normal;
+  --tracking-wide: 0.2px;
+  /* Spacing */
+  --spacing-2: 2px;
+  --spacing-4: 4px;
+  --spacing-8: 8px;
+  --spacing-10: 10px;
+  --spacing-12: 12px;
+  --spacing-16: 16px;
+  --spacing-20: 20px;
+  --spacing-24: 24px;
+  --spacing-32: 32px;
+  --spacing-48: 48px;
+  --section-sm: 48px;
+  --section-md: 80px;
+  --section-lg: 96px;
+  --card-padding: 24px;
+  /* Border Radius */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-tool: 6px;
+  --radius-chip: 7px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-track: 29px;
+  --radius-pill: 100px;
+  --radius-full: 9999px;
+  /* Shadows */
+  --shadow-card: rgba(36, 36, 36, 0.7) 0px 1px 5px -4px, rgba(36, 36, 36, 0.05) 0px 4px 8px 0px;
+  --shadow-card-ring: rgba(19, 19, 22, 0.7) 0px 1px 5px -4px, rgba(34, 42, 53, 0.08) 0px 0px 0px 1px, rgba(34, 42, 53, 0.05) 0px 4px 8px 0px;
+  --shadow-card-ring-strong: rgba(19, 19, 22, 0.7) 0px 1px 5px -4px, rgba(34, 42, 53, 0.1) 0px 0px 0px 1px, rgba(34, 42, 53, 0.05) 0px 4px 8px 0px;
+  --shadow-pill: rgba(34, 42, 53, 0.05) 0px 4px 8px 0px;
+  --shadow-inset-dark: rgba(255, 255, 255, 0.15) 0px 2px 0px 0px inset;
+  --shadow-inset-light: rgb(255, 255, 255) 0px 2px 0px 0px inset;
+  --shadow-track: rgba(0, 0, 0, 0.16) 0px 1px 1.9px 0px inset;
+  --shadow-tile: rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.06) 0px 0px 2px 0px;
+  --shadow-focus-night: rgb(43, 37, 75) 0px 0px 0px 3px, rgb(44, 43, 90) 0px 0px 0px 4px, rgb(12, 6, 30) 0px 0px 0px 1px;
+}

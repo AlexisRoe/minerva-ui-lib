@@ -1,0 +1,95 @@
+#!/usr/bin/env node
+/*
+ * Fails if a dependency, tool or GitHub Action is not pinned to one exact version.
+ *
+ *   node scripts/check-pinned.mjs [folder]
+ *
+ * Only reads files. No dependencies, no network. Exit code: 0 pinned, 1 not pinned.
+ *
+ * peerDependencies are the exception. They install nothing by themselves. They say which versions
+ * a library works with, so they must stay ranges. Unlimited ranges such as "*" are still refused.
+ */
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
+import { join, relative, resolve } from 'node:path'
+
+const root = resolve(process.argv[2] ?? '.')
+const SKIP = new Set(['node_modules', '.git', 'dist', 'storybook-static', 'coverage'])
+const EXACT = /^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?(\+[0-9A-Za-z.-]+)?$/
+const problems = []
+
+function* walk(folder) {
+  for (const entry of readdirSync(folder, { withFileTypes: true })) {
+    const path = join(folder, entry.name)
+    if (entry.isDirectory()) {
+      if (!SKIP.has(entry.name)) yield* walk(path)
+    } else if (entry.isFile()) yield path
+  }
+}
+
+const name = (path) => relative(root, path).replaceAll('\\', '/')
+const report = (path, message) => problems.push(`${name(path)}: ${message}`)
+
+/* "workspace:" is code from this repository. "catalog:" is checked in pnpm-workspace.yaml. */
+function isPinned(version) {
+  if (/^(workspace|catalog):/.test(version)) return true
+  const alias = /^npm:(?:@[^/]+\/)?[^@]+@(.+)$/.exec(version)
+  return EXACT.test(alias ? alias[1] : version)
+}
+
+function checkManifest(path) {
+  const manifest = JSON.parse(readFileSync(path, 'utf8'))
+  for (const field of ['dependencies', 'devDependencies', 'optionalDependencies']) {
+    for (const [dependency, version] of Object.entries(manifest[field] ?? {})) {
+      if (!isPinned(version)) report(path, `${field} > ${dependency} is "${version}"`)
+    }
+  }
+  for (const [dependency, version] of Object.entries(manifest.peerDependencies ?? {})) {
+    if (/^(\*|x|latest|)$/i.test(version.trim()) || /^>=?\s*[\d.]+$/.test(version.trim())) {
+      report(path, `peerDependencies > ${dependency} is "${version}", which has no upper limit`)
+    }
+  }
+  if (manifest.packageManager && !/^[a-z]+@\d+\.\d+\.\d+/.test(manifest.packageManager)) {
+    report(path, `packageManager is "${manifest.packageManager}"`)
+  }
+}
+
+/* Reads only the simple "name: version" lines below catalog, catalogs and overrides. */
+function checkWorkspace(path) {
+  let section = ''
+  for (const line of readFileSync(path, 'utf8').split(/\r?\n/)) {
+    const text = line.replace(/\s+#.*$/, '').trimEnd()
+    if (text === '' || text.trimStart().startsWith('#')) continue
+    if (!/^\s/.test(text)) section = text.split(':')[0]
+    else if (['catalog', 'catalogs', 'overrides'].includes(section)) {
+      const match = /^\s+(['"]?)(.+?)\1:\s+(['"]?)(.+?)\3$/.exec(text)
+      if (match && match[4] !== '-' && !isPinned(match[4])) report(path, `${section} > ${match[2]} is "${match[4]}"`)
+    }
+  }
+}
+
+function checkWorkflow(path) {
+  readFileSync(path, 'utf8')
+    .split(/\r?\n/)
+    .forEach((line, index) => {
+      const uses = /^\s*(?:-\s+)?uses:\s*['"]?([^\s'"#]+)/.exec(line)?.[1]
+      if (uses && !uses.startsWith('./') && !/@[0-9a-f]{40}$/.test(uses) && !/@sha256:[0-9a-f]{64}$/.test(uses)) {
+        report(path, `line ${index + 1} uses ${uses}, not a full commit SHA`)
+      }
+      if (/^\s*runs-on:.*-latest/.test(line)) report(path, `line ${index + 1} uses a "-latest" runner`)
+    })
+}
+
+for (const path of walk(root)) {
+  const file = name(path)
+  if (/(^|\/)package\.json$/.test(file)) checkManifest(path)
+  else if (/(^|\/)pnpm-workspace\.yaml$/.test(file)) checkWorkspace(path)
+  else if (/^\.github\/.*\.ya?ml$/.test(file)) checkWorkflow(path)
+}
+if (existsSync(join(root, 'package.json')) && !existsSync(join(root, 'pnpm-lock.yaml'))) {
+  problems.push('pnpm-lock.yaml is missing. It pins everything your dependencies bring along.')
+}
+
+if (problems.length > 0) {
+  console.error(`Not pinned:\n- ${problems.join('\n- ')}\n\nUse exact versions such as "1.2.3". Add packages with: pnpm add --save-exact <name>`)
+  process.exitCode = 1
+} else console.log('Everything is pinned.')

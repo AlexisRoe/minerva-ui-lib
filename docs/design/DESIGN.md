@@ -1,0 +1,595 @@
+# Minerva — Design System
+
+> Paper-grey calm, black ink, and one midnight room where suspicious email is examined
+
+**Theme:** light
+
+Minerva helps small and medium-sized companies turn their employees into an active defence against cyber threats, starting with email. The interface serves two groups who are not security specialists: employees who need to report something in seconds, and IT administrators who need to reach a sound verdict. It should feel calm, plain and exact. *Report easily. Respond confidently. Learn continuously.*
+
+Two systems live here, and the seam is a single link in the nav. Reporting, response, analytics and training run on a paper-grey ground — #F4F4F4 under white cards, near-black ink, a black gradient button for every call to action. The Inspect view swaps the ground for midnight indigo and lets a violet gradient mark the suggested next step, keeping the nav, footer and type. That type is the through-line: Cal Sans at weight 600 for every display line, Inter at weight 300 for every sentence beneath it, so hierarchy comes from size at normal tracking. Depth is a whisper: a 5px blur pulled back by a −4px spread, sometimes a 1px ring. The grid is drawn, not implied — hairline rules run full-bleed and cross at the section corners.
+
+## Minerva in the System
+
+### Capabilities
+| Capability | For whom | Ground | Lead components |
+|------------|----------|--------|-----------------|
+| Report | Employees | Paper | Primary Button, Feature Card |
+| Inspect | IT administrators | Midnight | Finding Bubble, Violet CTA |
+| Respond | IT administrators, employees | Midnight for the decision, Paper for quarantine and feedback | Violet CTA, Email Summary Card, Reporter Feedback Card |
+| Understand | Management, IT administrators | Paper | Activity Day Cell, Feature Card |
+| Educate | Employees | Paper | Training Topic Tile, step numerals |
+
+Report and Inspect have been started; Respond, Understand and Educate are planned. Their entries describe intended use, not shipped screens.
+
+### Principles, as design decisions
+When two conflict, the higher one wins.
+
+1. **Secure by design.** Reported email is hostile input. Show it as contained content inside a card, with links as plain text, so it can never be mistaken for Minerva's own interface.
+2. **Private by default.** Analytics show teams. No layout puts an employee's name beside a result by default; the view of individuals is reserved for named roles, and says that access is logged.
+3. **Reporting stays effortless.** One black button, one short confirmation. Nothing competes with it.
+4. **Made for IT administrators.** Each finding is a plain sentence first, technical detail second. Violet marks what Minerva suggests; the administrator decides, and undo stays in reach.
+5. **Support, not blame.** No leaderboards, alarm styling or failure scores. A mistake leads to a lesson.
+6. **Useful alone, stronger together.** Every application uses the same tokens, nav and type, so each one stands alone and still reads as Minerva.
+7. **Independent of the mail provider.** Provider names and logos appear on connectors only, never in the core interface.
+
+### The name, as character
+Minerva is the Roman goddess of wisdom, strategy and craft: disciplined defence rather than the violence of battle. The system carries that through behaviour, not through mythological pictures.
+
+| Symbol | Meaning in security | Where the system carries it |
+|--------|---------------------|-----------------------------|
+| Owl | Detection, sight in darkness | The midnight Inspect view |
+| Aegis and shield | Layered defence | Surfaces that step up one level at a time |
+| Helmet and spear | Preparedness, precise response | One clear action per view |
+| Olive tree | Resilience and stability | The quiet paper ground |
+| Weaving | Secure design, well-built systems | The drawn hairline grid |
+
+Medusa's head, the symbol of deterrence, is left out on purpose: Minerva supports employees and does not frighten them.
+
+## Tokens — Colors
+
+| Name | Value | Token | Role |
+|------|-------|-------|------|
+| Paper | `#F4F4F4` | `--color-paper` | The light ground, painted on `body`. Never a card fill. |
+| Panel | `#FCFCFC` | `--color-panel` | Table rows and bands, such as the quarantine list; the secondary button's top stop. |
+| Card | `#FFFFFF` | `--color-card` | Card fill and every eyebrow pill. Keep it the only true white. |
+| Ink | `#242424` | `--color-ink` | Heading and display ink; the dark end of the primary button. Not pure black. |
+| Ink Soft | `#292929` | `--color-ink-soft` | Nav labels, table rows, the light end of the button gradient. |
+| Link Ink | `#111111` | `--color-link-ink` | Footer and nav anchors only — a half-step darker than Ink. |
+| Muted | `#898989` | `--color-muted` | Supporting sentences and the avatar dot. The one grey allowed to carry running text. |
+| Hairline | `rgba(20, 20, 20, 0.15)` | `--color-rule` | Section rules and in-card dividers, painted as a fill on 1px divs. |
+| Slot Grey | `#E5E7EB` | `--color-slot` | The fill for a day with reports in the activity calendar. Never a surface. |
+| Selected Slate | `#374151` | `--color-selected` | The selected day's fill and the weekday rail's ink. Selection wins by luminance. |
+| Info Blue | `#0099FF` | `--color-info` | Small editorial notes only — a "New lesson" flag, the help address. Never a CTA, never a verdict. |
+| Info Wash | `#EFF6FE` | `--color-info-wash` | The 4px chip behind that flag. |
+| Midnight | `#0D0C27` | `--color-night` | The Inspect view's `body` fill. |
+| Night Card | `#15142E` | `--color-night-card` | The card plane on midnight: 16px radius and the white card's shadow. |
+| Night Bubble | `#1D1C3C` | `--color-night-bubble` | Finding bubbles and night chips. A luminance step, not a tint change. |
+| Violet | `#6349EA` | `--color-violet` | The only saturated accent; the start of every violet gradient. Marks the suggested next step. |
+| Violet Light | `#875FE0` | `--color-violet-light` | The CTA gradient's end stop. Never a flat fill alone. |
+| Night Ink | `rgba(255, 255, 255, 0.7)` | `--color-night-ink` | Body copy on midnight — white at 70%, so the indigo reads through. |
+
+The palette has no red, amber or green. State a verdict in words, such as "Suspicious" or "Safe to release", with the reason beside it. Neither violet nor blue stands for a verdict.
+
+### Provisional colours
+
+> **Status, 22 December 2026:** the pairs below stay as designed for now. They are under the contrast that WCAG 2.2 AA asks for (4.5:1 for text, 3:1 for controls and focus rings) and **may change after testing**. Use the tokens in code, never the hex values, so a later change needs no component edits.
+
+| ID | Where | Current value | Contrast |
+|----|-------|---------------|----------|
+| C1 | Muted text on Paper | `#898989` on `#F4F4F4` | 3.18 |
+| C2 | Info text on Info Wash | `#0099FF` on `#EFF6FE` | 2.75 |
+| C3 | Weekday label on Card | `#9CA3AF` on `#FFFFFF` | 2.54 |
+| C4 | Numeral on the selected day | `#242424` on `#374151` | 1.51 |
+| C5 | White label at the violet end stop | `#FFFFFF` on `#875FE0` | 4.43 |
+| C6 | Toggle track on Card | `#E0E0E0` on `#FFFFFF` | 1.32 |
+| C7 | Night focus ring on Midnight | `#2C2B5A` on `#0D0C27` | 1.46 |
+
+Candidate replacements are in section 5.2 of `SPEC.md`. Until this list is empty, Minerva doesn't claim WCAG AA conformance.
+
+## Tokens — Typography
+
+Three font files carry the whole system, all self-hosted and all under the SIL Open Font License 1.1. `fonts.css` loads them; no page requests a font from a third party.
+
+| Family | File | Weights in the file | Tokens |
+|--------|------|---------------------|--------|
+| Cal Sans | `fonts/CalSans-Variable.ttf` | 400–700 | `font-display` |
+| Inter | `fonts/Inter-Variable.ttf` | 100–900 | `font-body`, `font-ui`, `font-interface` |
+| Roboto Mono | `fonts/RobotoMono-Variable.ttf` | 100–700 | `font-mono` |
+
+Inter fills three roles that differ by weight: 300 for reading, 400–600 for captions and product data. Keep the three tokens separate, so one role can change without the others.
+
+### Cal Sans · `--font-display`
+- **Substitute:** Poppins, Gilroy, Futura PT
+- **Weights:** 400, 600, 700
+- **Letterforms:** set `font-variation-settings: "GEOM" 50`, the standard Cal Sans shapes. The font file defaults to 0, which draws different letters. Leave `font-optical-sizing` at `auto`.
+- **Sizes:** 12px, 20px, 24px, 32px, 48px, 57px, 64px
+- **Line height:** 62.7–70.4px at the display sizes (a 1.1 ratio); 30–38.4px in the 20–32px range
+- **Letter spacing:** normal at every heading size, including the 64px hero; the one exception is a 20px/400 label at 0.2px.
+- **Role:** Every headline, section title and lesson name, at weight 600.
+
+### Inter Light · `--font-body`
+- **Substitute:** Söhne Buch, Helvetica Now Text Light, system-ui
+- **Weights:** 300
+- **Sizes:** 12px, 14px, 16px, 18px
+- **Line height:** 12–16.8px at 12px, 19.6–22.4px at 14px, 24px at 16px, 23.4px at 18px
+- **Letter spacing:** normal on running prose; −0.2px on labels, card headings and table rows
+- **Role:** The body voice at 300: findings, recommendations, lesson text, nav labels, button labels, feature lists.
+
+### Inter · `--font-ui`
+- **Substitute:** IBM Plex Sans, Basis Grotesque, system-ui
+- **Weights:** 400, 500, 600
+- **Sizes:** 14px
+- **Line height:** 18.2px on the topic-tile heading, 21px on names and roles in feedback cards
+- **Letter spacing:** normal
+- **Role:** Product-UI voice in mockups and topic-tile captions.
+
+### Inter · `--font-interface`
+- **Substitute:** Söhne, Roboto, system-ui
+- **Weights:** 400, 500, 600
+- **Sizes:** 14px
+- **Line height:** 16px on calendar and duration chips, 16.8px on finding labels
+- **Letter spacing:** normal
+- **Role:** Data inside product screens: duration chips, calendar numerals, finding labels.
+
+### Roboto Mono · `--font-mono`
+- **Substitute:** IBM Plex Mono, JetBrains Mono, ui-monospace
+- **Weights:** 600
+- **Sizes:** 14px
+- **Line height:** 14px — set solid
+- **Letter spacing:** normal
+- **Role:** Step numerals in numbered card sequences: report, inspect, respond, and the steps of a lesson.
+
+### Type Scale
+| Role | Size | Line Height | Letter Spacing | Token |
+|------|------|-------------|----------------|-------|
+| Display | 64px | 70.4px | normal | `--text-display` |
+| Display Alt | 57px | 62.7px | normal | `--text-display-alt` |
+| Section Heading | 48px | 52.8px | normal | `--text-h2` |
+| Subsection | 32px | 38.4px | normal | `--text-h3` |
+| Pull Quote | 24px | 31.2px | normal | `--text-quote` |
+| Card Title | 20px | 30px | normal | `--text-title` |
+| Card Heading | 18px | 23.4px | −0.2px | `--text-lead` |
+| Body | 16px | 24px | normal | `--text-body` |
+| Label | 14px | 20px | −0.2px | `--text-label` |
+| Caption | 12px | 16.8px | normal | `--text-caption` |
+| Step Numeral | 14px | 14px | normal | `--text-mono` |
+
+## Tokens — Spacing & Shapes
+
+**Base unit:** 4px   **Density:** comfortable
+
+### Spacing Scale
+| Name | Value | Token |
+|------|-------|-------|
+| 2xs | 2px | `--spacing-2` |
+| xs | 4px | `--spacing-4` |
+| sm | 8px | `--spacing-8` |
+| default | 10px | `--spacing-10` |
+| md | 12px | `--spacing-12` |
+| lg | 16px | `--spacing-16` |
+| xl | 20px | `--spacing-20` |
+| 2xl | 24px | `--spacing-24` |
+| 3xl | 32px | `--spacing-32` |
+| 4xl | 48px | `--spacing-48` |
+| Section — short | 48px | `--section-sm` |
+| Section — standard | 80px | `--section-md` |
+| Section — tall | 96px | `--section-lg` |
+
+10px is the default flex gap and not a multiple of the 4px base: padding and radius sit on 4px, 10px beside them.
+
+### Border Radius
+| Element | Value |
+|---------|-------|
+| Chip strip, micro-bar | 2px |
+| Activity day cell | 4px |
+| Toolbar tile | 6px |
+| Footer connector chip | 7px |
+| Icon tile, inline badge | 8px |
+| Button, finding bubble, sunken card | 12px |
+| Card, panel, dark card | 16px |
+| Toggle track | 29px |
+| Avatar dot, night chip | 100px |
+| Eyebrow pill | 9999px |
+
+Two full-round values coexist — 100px on dots and night chips, 9999px on the eyebrow pills. Pick one per component family.
+
+### Shadows
+| Name | Value | Token |
+|------|-------|-------|
+| Card | `rgba(36, 36, 36, 0.7) 0px 1px 5px -4px, rgba(36, 36, 36, 0.05) 0px 4px 8px 0px` | `--shadow-card` |
+| Card + ring | `rgba(19, 19, 22, 0.7) 0px 1px 5px -4px, rgba(34, 42, 53, 0.08) 0px 0px 0px 1px, rgba(34, 42, 53, 0.05) 0px 4px 8px 0px` | `--shadow-card-ring` |
+| Card + ring (strong) | `rgba(19, 19, 22, 0.7) 0px 1px 5px -4px, rgba(34, 42, 53, 0.1) 0px 0px 0px 1px, rgba(34, 42, 53, 0.05) 0px 4px 8px 0px` | `--shadow-card-ring-strong` |
+| Pill | `rgba(34, 42, 53, 0.05) 0px 4px 8px 0px` | `--shadow-pill` |
+| Dark button top light | `rgba(255, 255, 255, 0.15) 0px 2px 0px 0px inset` | `--shadow-inset-dark` |
+| Light button top light | `rgb(255, 255, 255) 0px 2px 0px 0px inset` | `--shadow-inset-light` |
+| Toggle track | `rgba(0, 0, 0, 0.16) 0px 1px 1.9px 0px inset` | `--shadow-track` |
+| Night focus ring | `rgb(43, 37, 75) 0px 0px 0px 3px, rgb(44, 43, 90) 0px 0px 0px 4px, rgb(12, 6, 30) 0px 0px 0px 1px` | `--shadow-focus-night` |
+
+### Layout
+- **Page max-width:** not specified. The content column is centred between two full-height hairline rails, bands running edge to edge behind it.
+- **Section gap:** 96px standard, on every page; 80px the shorter alternate; 48px only in the Inspect view.
+- **Card padding:** 24px standard; 16px on the sunken feedback card; 28px top / 8px side on the topic tile; 12px on the finding bubble.
+- **Element gap:** 10px default, 4px and 8px inside controls, 12px and 16px inside cards, 24px between grid tiles, 48px between stacked blocks.
+
+## Components
+
+### Primary Button
+**Role:** The single call to action on paper — report an email, start a lesson.
+An anchor or button. Fill: a vertical gradient `#292929` → `#242424`; padding 8px / 12px, radius 12px, border none, internal gap 8px. Shadow: `rgba(255, 255, 255, 0.15) 0px 2px 0px 0px inset` — a white line on the top edge alone. Label: Inter 14px / 300 / 20px / −0.2px in `#FFFFFF`. Use one per view, and name the action: "Report email", not "Submit".
+
+### Secondary Button
+**Role:** The paired alternative — view findings, release an email, undo.
+Two light variants. One fills `#FCFCFC` → `#FFFFFF`; the other fills darker, `#F7F7F8` → `#EAEAEB`. Both take padding 8px 12px, radius 12px, border none, and the harder inset `rgb(255, 255, 255) 0px 2px 0px 0px` at full opacity. Use `#FCFCFC` on paper, `#F7F7F8` on a white card.
+
+### Section Eyebrow Pill
+**Role:** The capsule that names a section — Report, Respond, Understand, Educate.
+An anchor filled `#FFFFFF`, ink `#000000`, padding 4px 8px, radius 9999px, border none, `rgba(34, 42, 53, 0.05) 0px 4px 8px 0px` — a shadow with no ring. Internal gap not specified. A `#F5F5F5` variant at padding 4px 12px, 4px gap, is available on the home page.
+
+### Feature Card
+**Role:** The workhorse — a heading, a paragraph, and a product view beneath. Use it for a capability, a team summary or a lesson.
+Fill `#FFFFFF`, padding 24px, radius 16px, border none, `--shadow-card`, 32px gap between copy and product view. Heading: Inter 18px / 300 / 23.4px / −0.2px in `#242424`.
+
+### Email Summary Card
+**Role:** The ringed card, for a reported or quarantined email that needs a defined edge against white.
+Fill `#FFFFFF`, padding 24px, radius 16px, border none. The shadow adds a spread ring, `rgba(34, 42, 53, 0.08) 0px 0px 0px 1px`, between the 1px blur and the 4px lift — the system's border. The ring separates hostile content from Minerva's own interface: keep Minerva's buttons outside the quoted email, and show links as plain text.
+
+### Training Topic Tile
+**Role:** The small grid tile for a training topic — an icon over a short name: phishing, passwords, safe browsing, USB sticks, tailgating, security terms.
+Fill `#FFFFFF`, padding 28px top / 8px sides, radius 16px, border none, `--shadow-card`, 24px internal gap. The caption is Inter SemiBold 14px / 600 / 18.2px in `#242424`.
+
+### Reporter Feedback Card
+**Role:** The reply an employee receives after a verdict — avatar, sender, short message. Thank them, state the outcome, give one recommendation.
+Fill `#F5F5F5`, padding 16px, radius 12px, border none, `--shadow-card-ring-strong`, ring at 10% rather than 8%. Message ink not specified. Shown to the reporter, never on a public wall.
+
+### Activity Day Cell
+**Role:** A single day in the team reporting calendar.
+Three states, all padding 4px, radius 4px, border none, shadow none. Unfilled cells are days without reports; `#E5E7EB` marks a day with reports, `#374151` the selected one. Numerals are Inter 14px / 500 / 16px in `#242424`. The weekday rail paints two inks, `#9CA3AF` and `#374151`. Cells count a team's reports, never one person's.
+
+### Setting Toggle
+**Role:** The on/off switch in administrator settings, such as enabling a connector.
+Fill `#E0E0E0`, padding 0, radius 29px, border none, `rgba(0, 0, 0, 0.16) 0px 1px 1.9px 0px inset`. The 29px radius is a hard-coded half-height, not a full-round token. Knob fill and on-state fill not specified; pair every toggle with a written state.
+
+### Footer Connector Chip
+**Role:** Links at the foot of every page — the Outlook add-on and the Microsoft Exchange, Google and AWS connectors, as each becomes available.
+An anchor filled `rgba(255, 255, 255, 0.8)`, padding 0 / 10px, radius 7px, border none, shadow none — paper grey shows through. In the Inspect view it becomes an opaque `#2C2D42` at identical padding and radius. Set the label ink explicitly, or the browser's default `#0000EE` shows through.
+
+### Finding Bubble
+**Role:** One finding in the inspector's plain-language explanation of an email.
+Fill `#1D1C3C`, padding 12px, radius 12px, border none, shadow none — separation is luminance alone, one step up from the `#15142E` card and two from the `#0D0C27` ground. The label names what was checked ("Sender", "Links", "Attachment") in Inter 14px / 600 / 16.8px, `#FFFFFF` — the heaviest Inter weight in the system. Message ink not specified; `--color-night-ink` is the body default on midnight. Example: "The display name says your bank, but the address belongs to another domain."
+
+### Violet CTA
+**Role:** The suggested next step in the Inspect view, such as "Quarantine email".
+Padding 12px / 16px, radius 12px, border none, shadow none, fill a `#6349EA` → `#875FE0` gradient. Its ghost sibling fills `rgba(255, 255, 255, 0.1)` and carries the alternative, such as "Mark as safe". Both stay available, because the administrator decides. A headline may borrow the accent: a span runs `#6349EA` → `#C292FF` across a few words, as in "Every finding, in plain language".
+
+## Do's and Don'ts
+
+### Do
+- Set every paragraph, button label and nav label in Inter at weight 300. Weights 400–600 belong to `--font-ui` and `--font-interface`: tile captions, names, calendar numerals and finding labels.
+- Reach for 12px radius first, 16px for card-sized things.
+- Let size carry hierarchy and leave tracking at normal. The 64px hero ("Report easily. Respond confidently. Learn continuously.") and a 48px section heading ("See the risk, not the person") both use normal letter-spacing.
+- Build elevation from `--shadow-card`, and add the 1px spread ring only where a white card sits on white, as the Email Summary Card does.
+- Give every dark button the 2px white top-inset: 15% on the `#242424` gradient, full opacity on the near-white secondary.
+- Draw the section grid with `rgba(20, 20, 20, 0.15)` as a 1px fill, full-bleed, crossing at the corners.
+- Keep the info blue and its wash as a pair: `#0099FF` on the "New lesson" text, `#EFF6FE` behind it.
+- Write for someone without security expertise: finding, reason, suggested next step. Explain a technical term where it first appears.
+- State verdicts in words, never by colour alone.
+
+### Don't
+- Don't put violet on the light canvas. `#6349EA`, `#875FE0` and `#C292FF` belong to the Inspect view.
+- Don't treat `#0000EE` as a brand blue. It is the browser's default anchor ink.
+- Don't add a border to a card. Both card types use `border: none`; where an edge is needed, use a shadow ring.
+- Don't set a heading in the display face below 20px. The 18px card heading is Inter Light, not Cal Sans.
+- Don't blur a shadow past 8px — the largest blur in the core card shadows, paired with a 5px blur pulled back by a −4px spread.
+- Don't mix the two grounds in one view: Inspect swaps `body` to `#0D0C27` wholesale rather than dropping a dark section into paper.
+- Don't use pure black for headings. `#242424` carries every heading; `#000000` is the eyebrow pill's label and inherited default ink.
+- Don't rank, score or name employees in charts, cards or lesson results.
+- Don't let a reported email's own styling, links or buttons reach the interface.
+
+## Surfaces
+
+| Level | Name | Value | Purpose |
+|-------|------|-------|---------|
+| 0 | Paper (light canvas) | `#F4F4F4` | Body ground for Report, Respond, Understand and Educate. |
+| 1 | Panel | `#FCFCFC` | Bands and table rows, such as the quarantine list. |
+| 2 | Card | `#FFFFFF` | Every card, tile and pill. |
+| 2b | Sunken card | `#F5F5F5` | Reporter feedback, going *down* from white. |
+| 3 | Slot | `#E5E7EB` | Interactive-looking cells inside product views. |
+| 0 | Midnight (dark canvas) | `#0D0C27` | Body ground of the Inspect view. |
+| 1 | Night card | `#15142E` | The card plane on midnight. |
+| 2 | Night bubble | `#1D1C3C` | Finding bubbles and night panels. |
+| 3 | Night chip | `#262543` | Pills and chips on midnight. |
+
+## Elevation
+
+Depth is carried three ways and they do not mix. On paper it is shadow: a 1px blur at −4px spread plus a 4px/8px lift at 5%, plus a 1px spread ring where a card sits on true white. Inside controls it reverses — a 1.9px inset on the toggle track, a 2px inset white line at the top edge of every button. On midnight, shadow nearly disappears and depth becomes luminance: `#0D0C27` to `#15142E` to `#1D1C3C` to `#262543`, four small steps, no blur. The dark system's one real shadow is a focus stack of three rings at 3px, 4px and 1px.
+
+## Imagery
+
+No photography, no illustration. That includes hooded hackers, padlocks, owls and goddesses. The imagery *is* the product: flat renders of the report button in Outlook, the email inspector, the quarantine list, the team overview and a lesson, drawn with the same white cards, 12px radii and hairline dividers. Sample emails use invented senders and `example.com` addresses. Connector logos (Microsoft Exchange, Google, AWS) keep their brand colours in the integrations grid — the only saturated colour on paper besides the info-blue flag. The greyscale logo rail is reserved for organisations that really use Minerva; leave it out until there are some. Faces appear only as small circular avatars. The Inspect view narrows to one frame with the email and its findings, and a video poster may repeat the headline in white and violet.
+
+## Layout
+
+Full-bleed bands, a centred content column, hairline rails running the page height on either side; where a section rule crosses a rail, the intersection is a small plus. The vertical rhythm is 96px standard, 80px tighter. The composition alternates two shapes: a white card spanning the column (hero, Outlook add-on, closing CTA), and a bare-paper band holding a centred eyebrow pill, a 48px headline, a 16px muted deck, then a grid of cards at 24px gaps. The nav is a floating white pill fixed to the top — logo left, six items centre (Report, Inspect, Respond, Understand, Educate, Docs), sign-in and a black "Report email" CTA right. The footer is a five-column link matrix, one column per capability, with licence and version badges, a language select, a status chip and the connector chips on the left.
+
+## Typography Voice
+
+The system runs two modes and refuses the middle. Mode one is Cal Sans at 600 — geometric, tall open counters — at 64px, 57px, 48px and 32px with 1.1 line-heights at the display sizes and no tracking adjustment. It states the point. Mode two is Inter at 300: paragraphs at 16px/24px, labels at 14px/20px, card headings at 18px/23.4px, micro-copy at 12px. It explains the point calmly. Running text never goes to 400 or 500; those weights are kept for captions and product data. Cal Sans steps from 600 to 700, its heaviest weight, for a single 57px emphasis span. A card heading and its paragraph share a weight and nearly a size; hierarchy inside a card falls to ink, `#242424` against `#898989`. Tracking inverts the usual: display normal, small text −0.2px. Roboto Mono at 600/14px set solid, in black at 60%, is the only other texture.
+
+The words match the type: short sentences, no alarm, no blame. Write "Thanks for reporting this. It was a phishing email, and it is now in quarantine." Don't write "Threat detected!" or "You failed the phishing test."
+
+## Agent Prompt Guide
+
+## Quick Color Reference
+- background: `#F4F4F4`
+- text: `#242424`
+- surface: `#FFFFFF`
+- border: `rgba(20, 20, 20, 0.15)`
+- accent: `#6349EA`
+- primary action: `#242424` (dark stop of the `#292929` → `#242424` gradient)
+
+## Example Component Prompts
+1. **Primary Button**: "Report email" button with a vertical gradient `#292929` → `#242424`, padding 8px 12px, radius 12px, no border, `box-shadow: rgba(255,255,255,0.15) 0px 2px 0px 0px inset`. Label in Inter 14px/300, line-height 20px, −0.2px, `#FFFFFF`, an 8px gap before a small chevron.
+2. **Feature Card**: Card introducing one Minerva capability, filled `#FFFFFF`, 24px padding, radius 16px, no border, `box-shadow: rgba(36,36,36,0.7) 0px 1px 5px -4px, rgba(36,36,36,0.05) 0px 4px 8px 0px`. A 32px gap between copy and product view; heading Inter 18px/300/23.4px, −0.2px, `#242424`; paragraph same face 16px/300/24px, `#898989`.
+3. **Section Header Block**: Centre an eyebrow pill reading "Educate" (`#FFFFFF` fill, `#000000` ink, padding 4px 8px, radius 9999px, `box-shadow: rgba(34,42,53,0.05) 0px 4px 8px 0px`) above an h2 in Cal Sans 48px/600/52.8px, `font-variation-settings: "GEOM" 50`, tracking normal, `#242424`, then a deck in Inter 16px/300/24px, `#898989`. Wrap in 96px vertical section padding on `#F4F4F4`.
+4. **Team Reporting Calendar**: 7-column grid of day cells, padding 4px, radius 4px, no border, no shadow. No reports unfilled; reports received `#E5E7EB`; selected `#374151`. Numerals Inter 14px/500/16px, `#242424`. Weekday labels 14px in `#9CA3AF` and `#374151`. Team totals only, no employee names.
+5. **Inspect View**: Ground `#0D0C27`. Card filled `#15142E`, 24px padding, radius 16px, `box-shadow: rgba(36,36,36,0.7) 0px 1px 5px -4px, rgba(36,36,36,0.05) 0px 4px 8px 0px`. Inside, finding bubbles filled `#1D1C3C`, padding 12px, radius 12px, no shadow; labels ("Sender", "Links", "Attachment") Inter 14px/600/16.8px `#FFFFFF`; body copy `rgba(255,255,255,0.7)`. The "Quarantine email" CTA is a `#6349EA` → `#875FE0` gradient, padding 12px 16px, radius 12px; "Mark as safe" sits beside it in `rgba(255,255,255,0.1)`.
+
+## Similar Brands
+- **Cal.com** — the source of this system's tokens, type scale and component measurements.
+- **Linear** — near-monochrome, one accent released only where the product goes dark, hierarchy by size not weight.
+- **Vercel (Geist)** — paper-and-ink discipline: grey canvas, true-white cards, hairline rules, a black pill as the only call to action.
+- **Stripe** — rendered product UI as the entire image library, in the page's own radii and shadow language.
+- **Raycast** — the kindred dark half: indigo-black ground, a violet gradient for one action, depth from luminance steps.
+- **Framer** — drawn-grid marketing: full-bleed hairline rails, corner crosses, floating pill navigation.
+
+## Quick Start
+
+Load `fonts.css` first, then `variables.css` for plain CSS or `theme.css` for Tailwind v4. In plain CSS, give every `--font-display` element `font-variation-settings: var(--font-display-settings)`; Tailwind's `font-display` class applies it by itself.
+
+### CSS Custom Properties
+```css
+:root {
+  /* Colors — light system */
+  --color-paper: #F4F4F4;
+  --color-panel: #FCFCFC;
+  --color-card: #FFFFFF;
+  --color-card-sunken: #F5F5F5;
+  --color-card-alt: #F7F7F7;
+  --color-wash: #F3F4F6;
+  --color-ink: #242424;
+  --color-ink-soft: #292929;
+  --color-ink-title: #101010;
+  --color-link-ink: #111111;
+  --color-muted: #898989;
+  --color-black: #000000;
+  --color-link-default: #0000EE;
+  --color-rule: rgba(20, 20, 20, 0.15);
+  --color-rule-soft: rgba(20, 20, 20, 0.07);
+  --color-line: #E1E2E3;
+  --color-line-strong: #D3D3D3;
+  --color-line-faint: #EEEEEE;
+  --color-slot: #E5E7EB;
+  --color-track: #E0E0E0;
+  --color-selected: #374151;
+  --color-label-muted: #9CA3AF;
+  --color-label-dim: #6B7280;
+  --color-info: #0099FF;
+  --color-info-wash: #EFF6FE;
+  --color-chip-start: #F7F7F8;
+  --color-chip-end: #EAEAEB;
+  --color-chip-ghost: rgba(255, 255, 255, 0.8);
+  --color-veil: rgba(36, 36, 36, 0.2);
+  --color-step-ink: rgba(20, 20, 20, 0.6);
+  /* Colors — dark system */
+  --color-night: #0D0C27;
+  --color-night-card: #15142E;
+  --color-night-bubble: #1D1C3C;
+  --color-night-raised: #2A2947;
+  --color-night-chip: #262543;
+  --color-night-chip-alt: #2C2D42;
+  --color-night-border: #352F4B;
+  --color-violet: #6349EA;
+  --color-violet-light: #875FE0;
+  --color-violet-pale: #C292FF;
+  --color-night-ink: rgba(255, 255, 255, 0.7);
+  --color-night-ink-soft: rgba(255, 255, 255, 0.6);
+  --color-night-ink-dim: rgba(255, 255, 255, 0.4);
+  --color-night-fill: rgba(255, 255, 255, 0.1);
+  /* Gradients */
+  --gradient-primary: linear-gradient(#292929, #242424);
+  --gradient-secondary: linear-gradient(#FCFCFC, #FFFFFF);
+  --gradient-tertiary: linear-gradient(#F7F7F8, #EAEAEB);
+  --gradient-panel: linear-gradient(#FFFFFF, #EEEEEE);
+  --gradient-violet: linear-gradient(#6349EA, #875FE0);
+  --gradient-violet-deep: linear-gradient(#352F4B, #875FE0);
+  --gradient-violet-text: linear-gradient(#6349EA, #C292FF);
+  /* Typography — Families */
+  --font-display: 'Cal Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-display-settings: "GEOM" 50;
+  --font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-ui: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-interface: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Roboto Mono', ui-monospace, SFMono-Regular, monospace;
+  /* Typography — Scale */
+  --text-display: 64px;      --leading-display: 70.4px;
+  --text-display-alt: 57px;  --leading-display-alt: 62.7px;
+  --text-h2: 48px;           --leading-h2: 52.8px;
+  --text-h3: 32px;           --leading-h3: 38.4px;
+  --text-quote: 24px;        --leading-quote: 31.2px;
+  --text-title: 20px;        --leading-title: 30px;
+  --text-lead: 18px;         --leading-lead: 23.4px;
+  --text-body: 16px;         --leading-body: 24px;
+  --text-label: 14px;        --leading-label: 20px;
+  --text-caption: 12px;      --leading-caption: 16.8px;
+  --text-mono: 14px;         --leading-mono: 14px;
+  --tracking-tight: -0.2px;
+  --tracking-normal: normal;
+  --tracking-wide: 0.2px;
+  /* Spacing */
+  --spacing-2: 2px;
+  --spacing-4: 4px;
+  --spacing-8: 8px;
+  --spacing-10: 10px;
+  --spacing-12: 12px;
+  --spacing-16: 16px;
+  --spacing-20: 20px;
+  --spacing-24: 24px;
+  --spacing-32: 32px;
+  --spacing-48: 48px;
+  --section-sm: 48px;
+  --section-md: 80px;
+  --section-lg: 96px;
+  --card-padding: 24px;
+  /* Border Radius */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-tool: 6px;
+  --radius-chip: 7px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-track: 29px;
+  --radius-pill: 100px;
+  --radius-full: 9999px;
+  /* Shadows */
+  --shadow-card: rgba(36, 36, 36, 0.7) 0px 1px 5px -4px, rgba(36, 36, 36, 0.05) 0px 4px 8px 0px;
+  --shadow-card-ring: rgba(19, 19, 22, 0.7) 0px 1px 5px -4px, rgba(34, 42, 53, 0.08) 0px 0px 0px 1px, rgba(34, 42, 53, 0.05) 0px 4px 8px 0px;
+  --shadow-card-ring-strong: rgba(19, 19, 22, 0.7) 0px 1px 5px -4px, rgba(34, 42, 53, 0.1) 0px 0px 0px 1px, rgba(34, 42, 53, 0.05) 0px 4px 8px 0px;
+  --shadow-pill: rgba(34, 42, 53, 0.05) 0px 4px 8px 0px;
+  --shadow-inset-dark: rgba(255, 255, 255, 0.15) 0px 2px 0px 0px inset;
+  --shadow-inset-light: rgb(255, 255, 255) 0px 2px 0px 0px inset;
+  --shadow-track: rgba(0, 0, 0, 0.16) 0px 1px 1.9px 0px inset;
+  --shadow-tile: rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.06) 0px 0px 2px 0px;
+  --shadow-focus-night: rgb(43, 37, 75) 0px 0px 0px 3px, rgb(44, 43, 90) 0px 0px 0px 4px, rgb(12, 6, 30) 0px 0px 0px 1px;
+}
+```
+
+### Tailwind v4
+```css
+@theme {
+  --color-paper: #F4F4F4;
+  --color-panel: #FCFCFC;
+  --color-card: #FFFFFF;
+  --color-card-sunken: #F5F5F5;
+  --color-card-alt: #F7F7F7;
+  --color-wash: #F3F4F6;
+  --color-ink: #242424;
+  --color-ink-soft: #292929;
+  --color-ink-title: #101010;
+  --color-link-ink: #111111;
+  --color-muted: #898989;
+  --color-black: #000000;
+  --color-link-default: #0000EE;
+  --color-rule: rgba(20, 20, 20, 0.15);
+  --color-rule-soft: rgba(20, 20, 20, 0.07);
+  --color-line: #E1E2E3;
+  --color-line-strong: #D3D3D3;
+  --color-line-faint: #EEEEEE;
+  --color-slot: #E5E7EB;
+  --color-track: #E0E0E0;
+  --color-selected: #374151;
+  --color-label-muted: #9CA3AF;
+  --color-label-dim: #6B7280;
+  --color-info: #0099FF;
+  --color-info-wash: #EFF6FE;
+  --color-chip-start: #F7F7F8;
+  --color-chip-end: #EAEAEB;
+  --color-chip-ghost: rgba(255, 255, 255, 0.8);
+  --color-veil: rgba(36, 36, 36, 0.2);
+  --color-step-ink: rgba(20, 20, 20, 0.6);
+  --color-night: #0D0C27;
+  --color-night-card: #15142E;
+  --color-night-bubble: #1D1C3C;
+  --color-night-raised: #2A2947;
+  --color-night-chip: #262543;
+  --color-night-chip-alt: #2C2D42;
+  --color-night-border: #352F4B;
+  --color-violet: #6349EA;
+  --color-violet-light: #875FE0;
+  --color-violet-pale: #C292FF;
+  --color-night-ink: rgba(255, 255, 255, 0.7);
+  --color-night-ink-soft: rgba(255, 255, 255, 0.6);
+  --color-night-ink-dim: rgba(255, 255, 255, 0.4);
+  --color-night-fill: rgba(255, 255, 255, 0.1);
+  --font-display: 'Cal Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-display--font-variation-settings: "GEOM" 50;
+  --font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-ui: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-interface: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Roboto Mono', ui-monospace, SFMono-Regular, monospace;
+  --text-display: 64px;      --leading-display: 70.4px;
+  --text-display-alt: 57px;  --leading-display-alt: 62.7px;
+  --text-h2: 48px;           --leading-h2: 52.8px;
+  --text-h3: 32px;           --leading-h3: 38.4px;
+  --text-quote: 24px;        --leading-quote: 31.2px;
+  --text-title: 20px;        --leading-title: 30px;
+  --text-lead: 18px;         --leading-lead: 23.4px;
+  --text-body: 16px;         --leading-body: 24px;
+  --text-label: 14px;        --leading-label: 20px;
+  --text-caption: 12px;      --leading-caption: 16.8px;
+  --text-mono: 14px;         --leading-mono: 14px;
+  --tracking-tight: -0.2px;
+  --tracking-wide: 0.2px;
+  --spacing-2: 2px;
+  --spacing-4: 4px;
+  --spacing-8: 8px;
+  --spacing-10: 10px;
+  --spacing-12: 12px;
+  --spacing-16: 16px;
+  --spacing-20: 20px;
+  --spacing-24: 24px;
+  --spacing-32: 32px;
+  --spacing-48: 48px;
+  --spacing-section-sm: 48px;
+  --spacing-section-md: 80px;
+  --spacing-section-lg: 96px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-tool: 6px;
+  --radius-chip: 7px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-track: 29px;
+  --radius-pill: 100px;
+  --radius-full: 9999px;
+  --shadow-card: rgba(36, 36, 36, 0.7) 0px 1px 5px -4px, rgba(36, 36, 36, 0.05) 0px 4px 8px 0px;
+  --shadow-card-ring: rgba(19, 19, 22, 0.7) 0px 1px 5px -4px, rgba(34, 42, 53, 0.08) 0px 0px 0px 1px, rgba(34, 42, 53, 0.05) 0px 4px 8px 0px;
+  --shadow-card-ring-strong: rgba(19, 19, 22, 0.7) 0px 1px 5px -4px, rgba(34, 42, 53, 0.1) 0px 0px 0px 1px, rgba(34, 42, 53, 0.05) 0px 4px 8px 0px;
+  --shadow-pill: rgba(34, 42, 53, 0.05) 0px 4px 8px 0px;
+  --shadow-inset-dark: rgba(255, 255, 255, 0.15) 0px 2px 0px 0px inset;
+  --shadow-inset-light: rgb(255, 255, 255) 0px 2px 0px 0px inset;
+  --shadow-track: rgba(0, 0, 0, 0.16) 0px 1px 1.9px 0px inset;
+  --shadow-tile: rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.06) 0px 0px 2px 0px;
+  --shadow-focus-night: rgb(43, 37, 75) 0px 0px 0px 3px, rgb(44, 43, 90) 0px 0px 0px 4px, rgb(12, 6, 30) 0px 0px 0px 1px;
+}
+```
+
+## Appendix: Source Components
+
+The component measurements were taken from Cal.com's site. This table keeps the original names and selectors for traceability. Don't use these class names in Minerva code.
+
+| Minerva component | Original | Source selector |
+|-------------------|----------|-----------------|
+| Primary Button | Primary Button | `.framer-kMQ83.framer-14ri4cj.framer-v-14ri4cj.framer-c4zb5r` |
+| Secondary Button, on paper | Secondary Button | `.framer-kMQ83.framer-14ri4cj.framer-v-fewsea.framer-c4zb5r` |
+| Secondary Button, on card | Secondary Button | `.framer-kMQ83.framer-14ri4cj.framer-v-7n69qg.framer-c4zb5r` |
+| Section Eyebrow Pill | Section Eyebrow Pill | `.framer-LieLO.framer-5k6112.framer-v-kat1mu.framer-igq0jt` |
+| Feature Card | Feature Card | `.framer-1tym5sg`; heading `.framer-text.framer-styles-preset-1c21fzh` |
+| Email Summary Card | Ringed Card | `.framer-euxzvm` |
+| Training Topic Tile | Icon Feature Tile | `.framer-FTWLt.framer-Jd1N0.framer-VwO0E.framer-6enn03` |
+| Reporter Feedback Card | Wall-of-Love Card | `.framer-11t5dr2` |
+| Activity Day Cell | Calendar Day Cell | `.framer-156kf12` |
+| Setting Toggle | Availability Toggle | `.framer-pg57i8`, `.framer-m5vs0a`, `.framer-zwha37`, `.framer-uu2px0` |
+| Footer Connector Chip | Footer Download Chip | `.framer-pIVX9.framer-lBsZX.framer-6bp1fe.framer-v-6bp1fe`; dark `.framer-pIVX9.framer-lBsZX.framer-6bp1fe.framer-v-6ymt42` |
+| Finding Bubble | Cal.ai Chat Bubble | `.framer-exmb67` |
+| Violet CTA | Cal.ai Violet CTA | `.framer-6xax6l` |
+| Info flag chip | "Save 25%" flag | `.framer-mwmt7d` |
+| Other violet carriers | AI page accents | `.framer-11yqvm8`, `.framer-1jzsd5m` |
+
+Two typefaces were replaced with Inter so that every font can be self-hosted under an open licence. Sizes, line heights and tracking stayed the same.
+
+| Token | Original typeface | Now |
+|-------|-------------------|-----|
+| `font-body` | Cal Sans UI Variable Light | Inter, weight 300 |
+| `font-ui` | Matter Regular, Medium, SemiBold | Inter, weights 400, 500, 600 |
