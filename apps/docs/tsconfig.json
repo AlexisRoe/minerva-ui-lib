@@ -9,7 +9,8 @@
       "minerva-ui-lib/components/*": ["../../packages/ui/src/components/*.tsx"],
       "minerva-ui-lib/app": ["../../packages/ui/src/app/index.tsx"],
       "minerva-ui-lib/i18n": ["../../packages/ui/src/i18n/index.ts"],
-      "minerva-ui-lib/headers": ["../../packages/ui/src/headers/index.ts"]
+      "minerva-ui-lib/headers": ["../../packages/ui/src/headers/index.ts"],
+      "minerva-ui-lib/security": ["../../packages/ui/src/security/index.ts"]
     }
   },
   "include": ["src", ".storybook", "scripts", "vitest.config.ts"]

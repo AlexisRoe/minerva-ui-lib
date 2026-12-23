@@ -1,0 +1,54 @@
+# UntrustedText
+
+## What is it for?
+
+Showing a string from a hostile source: the subject, sender name or attachment name of a reported email. It renders the string as text, never as markup. Characters a reader cannot see become labelled markers, so a file named `invoice‮fdp.exe` cannot pose as `invoiceexe.pdf`.
+
+## When should I use something else?
+
+- An address from an email: `UntrustedUrl`, which emphasises the real host and never renders a link.
+- Minerva's own text, from your translations: plain JSX. React already escapes it.
+- The HTML body of an email: not supported in 0.1.0 (threat model, section 6).
+
+## How do I import it?
+
+```tsx
+import { UntrustedText } from 'minerva-ui-lib/security'
+```
+
+## Smallest working example
+
+```tsx
+<UntrustedText text={email.subject} />
+```
+
+## Parts, props and states
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `text` | `string` | | The untrusted string. |
+| `maxLength` | `number` | `300` | Characters to show, counted as a reader would: an emoji or an accented letter is one. |
+| `className` | `string` | | Layout and type size. |
+
+Every other `<span>` prop is passed on, except `children`, `dangerouslySetInnerHTML` and `dir`. Those are removed even if JavaScript passes them.
+
+- Control, zero-width and bidirectional characters are replaced by a marker: the code point (`U+202E`) on screen, and "Hidden character: right-to-left override" for screen readers and on hover. The character itself is never rendered.
+- A zero-width joiner inside an emoji (👩‍💻) stays, so the emoji is drawn whole.
+- The text sits in `<bdi>`, so right-to-left text keeps its direction without moving the interface around it.
+- Longer text is cut and followed by "Shortened: showing 300 of 412 characters." The root gets `data-truncated`.
+
+## How do I adapt it?
+
+1. Set the type size and colour on the parent or with `className`: `className="text-label"`.
+2. Lower `maxLength` where space is short, such as a table cell: `maxLength={80}`.
+
+## What must stay as it is, and why?
+
+- It takes a string, not children. A component for untrusted content stays closed on purpose (spec 6.2): children would let markup back in.
+- Don't remove the markers or the `<bdi>`. They are the protection against disguised file names and look-alike text (threat model TM1).
+- Put Minerva's own buttons outside the card that holds the email (DESIGN.md, Email Summary Card).
+
+## Keyboard and screen reader
+
+- Nothing inside takes focus.
+- A screen reader reads each marker as "Hidden character:" and its name, and reads the shortened note.
