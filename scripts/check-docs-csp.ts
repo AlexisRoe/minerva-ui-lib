@@ -63,6 +63,7 @@ try {
       await visit(browser, storyPath('components-navigationmenu', 'open-on-paper'), (page) => page.getByRole('link', { name: 'Phishing' }).waitFor())
       await visit(browser, storyPath('components-skiplink', 'on-paper'), (page) => page.getByRole('link', { name: 'Skip to main content' }).waitFor())
       await visit(browser, storyPath('components-card', 'on-paper'), (page) => page.getByRole('heading', { name: 'Weekly summary' }).waitFor())
+      await visit(browser, storyPath('components-badge', 'on-paper'), (page) => page.getByText('In quarantine').first().waitFor())
       await visit(browser, storyPath('components-field', 'invalid'), (page) => page.getByText('Check this:').waitFor())
       await visit(browser, storyPath('components-select', 'open-on-paper'), (page) => page.getByRole('listbox').waitFor())
       await visit(browser, storyPath('components-combobox', 'open-on-paper'), (page) => page.getByRole('listbox').waitFor())
