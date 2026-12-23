@@ -132,6 +132,8 @@ export const OpenOnMidnight = meta.story({
 /** In development, a missing title and a missing cancel button each log an error. */
 export const MissingParts = meta.story({
   name: 'Development error: no title, no cancel',
+  // For the tests only: the built Storybook is a production build, which logs nothing.
+  tags: ['!dev', '!autodocs'],
   render: () => (
     <AlertDialog>
       <AlertDialogTrigger render={<Button variant="secondary" />}>Open</AlertDialogTrigger>
