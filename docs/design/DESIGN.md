@@ -61,14 +61,18 @@ Medusa's head, the symbol of deterrence, is left out on purpose: Minerva support
 | Selected Slate | `#374151` | `--color-selected` | The selected day's fill and the weekday rail's ink. Selection wins by luminance. |
 | Info Blue | `#0099FF` | `--color-info` | Small editorial notes only, such as a "New lesson" flag, and only on Info Wash. A help address is an ordinary Ink link. Never a CTA, never a verdict. |
 | Info Wash | `#EFF6FE` | `--color-info-wash` | The 4px chip behind that flag. |
+| Marker | `#7A4B00` | `--color-marker` | The code point in a hidden-character marker, on Marker Wash (ADR 0025). Never a verdict. |
+| Marker Wash | `#FFF4D6` | `--color-marker-wash` | The chip behind a hidden-character marker. |
 | Midnight | `#0D0C27` | `--color-night` | The Inspect view's `body` fill. |
 | Night Card | `#15142E` | `--color-night-card` | The card plane on midnight: 16px radius and the white card's shadow. |
 | Night Bubble | `#1D1C3C` | `--color-night-bubble` | Finding bubbles and night chips. A luminance step, not a tint change. |
 | Violet | `#6349EA` | `--color-violet` | The only saturated accent; the start of every violet gradient. Marks the suggested next step. |
 | Violet Light | `#875FE0` | `--color-violet-light` | The CTA gradient's end stop. Never a flat fill alone. |
 | Night Ink | `rgba(255, 255, 255, 0.7)` | `--color-night-ink` | Body copy on midnight — white at 70%, so the indigo reads through. |
+| Night Marker | `#FCD58A` | `--color-night-marker` | The code point in a hidden-character marker on midnight, on Night Marker Wash (ADR 0025). |
+| Night Marker Wash | `#3A2E12` | `--color-night-marker-wash` | The chip behind a hidden-character marker on midnight. |
 
-The palette has no red, amber or green. State a verdict in words, such as "Suspicious" or "Safe to release", with the reason beside it. Neither violet nor blue stands for a verdict.
+The palette has no green. Red marks only form errors and actions that cannot be undone (ADRs 0023, 0024); amber marks only hidden characters in untrusted text (ADR 0025). State a verdict in words, such as "Suspicious" or "Safe to release", with the reason beside it. Neither violet nor blue stands for a verdict.
 
 ### Provisional colours
 
@@ -269,6 +273,10 @@ The button's measurements: padding 8px / 12px, radius 12px. Fill `--card` (white
 **Role:** A short decision that needs full attention — release an email, confirm a change.
 A `--popover` card: 16px radius, the card shadow, 24px padding, at most 32rem wide (the screen minus 2rem on phones), over `--overlay`. Opens and closes with a 120ms fade and a zoom from 95%, as in shadcn; still under reduced motion.
 
+### Hidden-Character Marker
+**Role:** Makes a character a reader cannot see visible inside untrusted text, such as the right-to-left override in a disguised file name.
+An inline chip: `--marker` fill (`#FFF4D6` on paper, `#3A2E12` on midnight), `--marker-foreground` text (`#7A4B00`, `#FCD58A`), radius 8px, padding 0 4px, Inter 500 at 12px. It shows the code point, such as `U+202E`; screen readers and the tooltip get its name. Amber means "something is hidden here", never a verdict (ADR 0025).
+
 ### Violet CTA
 **Role:** The suggested next step in the Inspect view, such as "Quarantine email".
 Padding 12px / 16px, radius 12px, border none, shadow none, fill a `#6349EA` → `#875FE0` gradient. Its ghost sibling fills `rgba(255, 255, 255, 0.1)` and carries the alternative, such as "Mark as safe". Both stay available, because the administrator decides. A headline may borrow the accent: a span runs `#6349EA` → `#C292FF` across a few words, as in "Every finding, in plain language".
@@ -398,6 +406,8 @@ Load `fonts.css` first, then `variables.css` for plain CSS or `theme.css` for Ta
   --color-label-dim: #6B7280;
   --color-info: #0099FF;
   --color-info-wash: #EFF6FE;
+  --color-marker: #7A4B00;
+  --color-marker-wash: #FFF4D6;
   --color-chip-start: #F7F7F8;
   --color-chip-end: #EAEAEB;
   --color-chip-ghost: rgba(255, 255, 255, 0.8);
@@ -415,6 +425,8 @@ Load `fonts.css` first, then `variables.css` for plain CSS or `theme.css` for Ta
   --color-violet-light: #875FE0;
   --color-violet-pale: #C292FF;
   --color-night-ink: rgba(255, 255, 255, 0.7);
+  --color-night-marker: #FCD58A;
+  --color-night-marker-wash: #3A2E12;
   --color-night-ink-soft: rgba(255, 255, 255, 0.6);
   --color-night-ink-dim: rgba(255, 255, 255, 0.4);
   --color-night-fill: rgba(255, 255, 255, 0.1);
@@ -514,6 +526,8 @@ Load `fonts.css` first, then `variables.css` for plain CSS or `theme.css` for Ta
   --color-label-dim: #6B7280;
   --color-info: #0099FF;
   --color-info-wash: #EFF6FE;
+  --color-marker: #7A4B00;
+  --color-marker-wash: #FFF4D6;
   --color-chip-start: #F7F7F8;
   --color-chip-end: #EAEAEB;
   --color-chip-ghost: rgba(255, 255, 255, 0.8);
@@ -530,6 +544,8 @@ Load `fonts.css` first, then `variables.css` for plain CSS or `theme.css` for Ta
   --color-violet-light: #875FE0;
   --color-violet-pale: #C292FF;
   --color-night-ink: rgba(255, 255, 255, 0.7);
+  --color-night-marker: #FCD58A;
+  --color-night-marker-wash: #3A2E12;
   --color-night-ink-soft: rgba(255, 255, 255, 0.6);
   --color-night-ink-dim: rgba(255, 255, 255, 0.4);
   --color-night-fill: rgba(255, 255, 255, 0.1);

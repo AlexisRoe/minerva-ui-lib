@@ -36,8 +36,13 @@ function Samples() {
   )
 }
 
-async function checkSamples(canvasElement: HTMLElement): Promise<void> {
+/** The amber marker fill on each ground (ADR 0025). */
+const markerFill = { paper: 'rgb(255, 244, 214)', night: 'rgb(58, 46, 18)' } as const
+
+async function checkSamples(canvasElement: HTMLElement, ground: keyof typeof markerFill): Promise<void> {
   const canvas = within(canvasElement)
+  const marker = canvas.getByText('U+202E').closest('[data-slot="untrusted-marker"]')
+  await expect(marker && getComputedStyle(marker).backgroundColor).toBe(markerFill[ground])
   // The override is a marker, so the file name reads in its real order.
   await expect(canvas.getByText('U+202E')).toBeVisible()
   await expect(canvas.getByText('U+200B')).toBeVisible()
@@ -56,7 +61,7 @@ export const OnPaper = meta.story({
   name: 'Hostile text on Paper',
   globals: { ground: 'paper' },
   render: () => <Samples />,
-  play: async ({ canvasElement }) => checkSamples(canvasElement),
+  play: async ({ canvasElement }) => checkSamples(canvasElement, 'paper'),
 })
 
 /** On Night Card, as in the Inspect view. */
@@ -64,7 +69,7 @@ export const OnMidnight = meta.story({
   name: 'Hostile text on Midnight',
   globals: { ground: 'night' },
   render: () => <Samples />,
-  play: async ({ canvasElement }) => checkSamples(canvasElement),
+  play: async ({ canvasElement }) => checkSamples(canvasElement, 'night'),
 })
 
 /** Right-to-left text keeps its own direction inside `<bdi>`, without moving the label around it. */

@@ -9,9 +9,8 @@ import { codePointLabel, type HiddenName, tokenize } from './characters.ts'
 
 /**
  * A hidden character, made visible: its code point on screen, its name for screen readers and on
- * hover. A chip in the finding-label face (Inter 500), so it does not read as part of the text,
- * even without colour.
- * DESIGN.md has no style for it; the values are the closest tokens (OPEN-QUESTIONS P3-1).
+ * hover. An amber chip in the finding-label face (Inter 500), so it does not read as part of the
+ * text, also without colour (ADR 0025).
  */
 function HiddenMarker({ char, name }: { char: string; name: HiddenName }): ReactElement {
   const { t } = useTranslation('ui')
@@ -21,7 +20,7 @@ function HiddenMarker({ char, name }: { char: string; name: HiddenName }): React
       data-slot="untrusted-marker"
       data-name={name}
       title={label}
-      className="mx-px inline-block rounded-md bg-muted px-1 align-baseline font-interface text-caption font-medium text-foreground"
+      className="mx-px inline-block rounded-md bg-marker px-1 align-baseline font-interface text-caption font-medium text-marker-foreground"
     >
       <span aria-hidden="true">{codePointLabel(char)}</span>
       <span className="sr-only">{label}</span>
