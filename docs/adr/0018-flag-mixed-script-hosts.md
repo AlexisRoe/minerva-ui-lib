@@ -1,6 +1,6 @@
 # 0018. UntrustedUrl flags host names that mix scripts
 
-- **Status:** Accepted
+- **Status:** Replaced by [0026](0026-frontend-renders-backend-judges.md)
 - **Date:** 2026-12-23
 - **Decided by:** Owner, 23 December 2026, while reviewing the Phase 0 threat model (open question 1)
 - **Related:** spec section 8.2, threat model TM1 and TM3

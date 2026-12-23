@@ -44,8 +44,6 @@ export const uiEn = {
     /** After text that was cut. */
     truncated: 'Shortened: showing {{shown}} of {{total}} characters.',
     url: {
-      /** `scripts` is a list such as "Latin and Cyrillic", in the reader's language. */
-      mixedScript: 'This name mixes alphabets: {{scripts}}.',
       punycode: 'International address, shown in its coded form (Punycode).',
       copy: 'Copy address',
       copied: 'Copied in a form that does not open as a link.',

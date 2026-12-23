@@ -445,7 +445,7 @@ Write `docs/security/threat-model.md` in Phase 0, before any component. MISSION.
 ### 8.2 Untrusted content
 
 - `UntrustedText`: renders a string as text. Makes control, zero-width and bidirectional characters visible as labelled markers. Isolates direction with `<bdi>`. Truncates at a set length and says so.
-- `UntrustedUrl`: shows a URL as **text, never as an anchor**. Emphasises the real host name, shows Punycode for non-ASCII hosts, flags a host label that mixes scripts (such as Latin with Cyrillic) with a plain-language marker from the `ui` namespace (ADR 0018), and copies a defanged form (`hxxps://example[.]com`).
+- `UntrustedUrl`: shows a URL as **text, never as an anchor**. Emphasises the real host name, shows Punycode for non-ASCII hosts, and copies a defanged form (`hxxps://example[.]com`). It renders; it does not judge. Look-alike domains are reported by the backend (ADR 0026, which replaces ADR 0018).
 - `SafeLink`: for Minerva's own links. Allows `https:`, `mailto:` and same-origin paths. Anything else renders as text. External links get `rel="noopener noreferrer"`.
 - `safeRedirectPath(input, fallback)`: accepts same-origin paths only. Rejects `//host`, `/\host`, encoded variants and control characters.
 

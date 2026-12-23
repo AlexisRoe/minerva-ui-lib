@@ -1,9 +1,7 @@
-import { domainToASCII, domainToUnicode } from 'node:url'
 import { describe, expect, it } from 'vitest'
 import { codePointLabel, hiddenName, shorten, tokenize } from './characters.ts'
 import { checkLinkTarget, isSafePath, MAX_PATH_LENGTH } from './paths.ts'
-import { decodePunycode } from './punycode.ts'
-import { analyseUrl, isMixedScript, scriptsOf } from './url.ts'
+import { analyseUrl } from './url.ts'
 
 // Unit tests for the internal helpers. The hostile inputs for the four public exports are in
 // hostile-input.test.tsx (spec 8.2).
@@ -55,42 +53,6 @@ describe('tokenize and shorten', () => {
     expect(shorten('👩‍💻👩‍💻👩‍💻', 2).text).toBe('👩‍💻👩‍💻')
     expect(shorten('e\u0301e\u0301', 1).text).toBe('e\u0301')
     expect(shorten('abc', Number.NaN)).toEqual({ text: '', total: 3, shown: 0, truncated: true })
-  })
-})
-
-describe('decodePunycode', () => {
-  it('matches Node for every non-ASCII sample', () => {
-    const samples = ['аpple.com', 'münchen.de', 'пример.рф', '例え.jp', 'ηβay.com', '😀.example', 'pаypal.com', 'mañana.com', '日本語.jp']
-    for (const sample of samples) {
-      for (const label of domainToASCII(sample).split('.')) {
-        if (label.startsWith('xn--')) expect(decodePunycode(label.slice(4))).toBe(domainToUnicode(label))
-      }
-    }
-  })
-
-  it('refuses input that is not Punycode', () => {
-    expect(decodePunycode('ab!')).toBeUndefined()
-    expect(decodePunycode('99999999999')).toBeUndefined()
-    expect(decodePunycode('ü-abc')).toBeUndefined()
-    expect(decodePunycode('z')).toBeUndefined()
-    expect(decodePunycode('zzzzzzzzzzzzzzz')).toBeUndefined()
-  })
-})
-
-describe('scripts', () => {
-  it('finds the scripts of the letters only', () => {
-    expect(scriptsOf('pаypal')).toEqual(['Latn', 'Cyrl'])
-    expect(scriptsOf('abc-123')).toEqual(['Latn'])
-    expect(scriptsOf('ドメイン名')).toEqual(['Kana', 'Hani'])
-    expect(scriptsOf('𐌰')).toEqual(['Zzzz'])
-  })
-
-  it('allows the CJK combinations and flags every other mix', () => {
-    expect(isMixedScript(['Latn'])).toBe(false)
-    expect(isMixedScript(['Hani', 'Hira', 'Kana'])).toBe(false)
-    expect(isMixedScript(['Hani', 'Hang'])).toBe(false)
-    expect(isMixedScript(['Latn', 'Grek'])).toBe(true)
-    expect(isMixedScript(['Latn', 'Hani'])).toBe(true)
   })
 })
 

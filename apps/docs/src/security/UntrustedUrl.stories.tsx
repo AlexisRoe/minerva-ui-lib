@@ -33,7 +33,7 @@ async function checkSamples(canvasElement: HTMLElement): Promise<void> {
   // Addresses from an email never become links.
   await expect(canvas.queryAllByRole('link')).toHaveLength(0)
   await expect(canvas.getByText('xn--pypal-4ve.example.com')).toBeVisible()
-  await expect(canvas.getByText('This name mixes alphabets: Latin and Cyrillic.')).toBeVisible()
+  await expect(canvas.getByText('International address, shown in its coded form (Punycode).')).toBeVisible()
   await expect(canvas.getByText('evil.example')).toBeVisible()
   await expect(canvas.getByText('javascript:alert(document.domain)')).toBeVisible()
   // Only addresses with a host get a copy button.

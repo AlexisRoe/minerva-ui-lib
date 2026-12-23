@@ -2,7 +2,7 @@
 
 ## What is it for?
 
-Showing a link from a hostile source, such as a reported email, so a reader can judge it safely. It shows the address as text, **never as a link**. It emphasises the host the browser would really visit, shows a non-ASCII host in Punycode, and says in plain words when a host name mixes alphabets. It shows the address; judging it is the backend's job.
+Showing a link from a hostile source, such as a reported email, so a reader can judge it safely. It shows the address as text, **never as a link**. It emphasises the host the browser would really visit, and shows a non-ASCII host in Punycode. It shows the address; judging it is the backend's job ([ADR 0026](https://github.com/AlexisRoe/minerva-ui-lib/blob/main/docs/adr/0026-frontend-renders-backend-judges.md)).
 
 ## When should I use something else?
 
@@ -36,13 +36,12 @@ What it shows:
 
 - **The real host**, emphasised, as the browser's URL parser reads it. In `https://login.example.com@evil.example/`, `evil.example` is emphasised and the text before `@` is shown muted.
 - **Punycode** for a non-ASCII host, with the note "International address, shown in its coded form (Punycode)."
-- **Mixed alphabets** in one part of the host name, such as a Cyrillic "а" among Latin letters: "This name mixes alphabets: Latin and Cyrillic." Script names come from the browser, in the reader's language. Japanese, Chinese and Korean names that combine Han with their own scripts are not flagged ([ADR 0018](https://github.com/AlexisRoe/minerva-ui-lib/blob/main/docs/adr/0018-flag-mixed-script-hosts.md)).
 - **Hidden characters** in the path as markers, as in `UntrustedText`.
 - **Not a web address**, such as `javascript:alert(1)`: shown as untrusted text, with no button.
 
 The copy button copies a defanged form, `hxxps://example[.]com/path`, so pasting it into a ticket or chat makes no working link. A status line says whether copying worked.
 
-State attributes on the root: `data-mixed-script`, `data-punycode`.
+State attribute on the root: `data-punycode`.
 
 ## How do I adapt it?
 
@@ -52,8 +51,8 @@ State attributes on the root: `data-mixed-script`, `data-punycode`.
 ## What must stay as it is, and why?
 
 - Never wrap it in a link or make it clickable. An address from an email is evidence, not a destination (DESIGN.md principle 1).
-- Keep the notes. They explain the trick in words for readers who don't read Punycode (ADR 0018).
-- A note states a fact, not a verdict. A legitimate address can mix alphabets too.
+- Keep Punycode. A look-alike host cannot pass as the real one in its coded form.
+- Show the backend's finding beside the address, not a verdict of your own.
 
 ## Keyboard and screen reader
 

@@ -6,7 +6,7 @@ import { cn } from '../lib/cn.ts'
 import { shorten } from './characters.ts'
 import { MarkedText } from './marked-text.tsx'
 import { UntrustedText } from './untrusted-text.tsx'
-import { analyseUrl, type MixedLabel } from './url.ts'
+import { analyseUrl } from './url.ts'
 
 /** Characters of path, query and fragment kept before they are cut. The host is never cut. */
 export const UNTRUSTED_URL_MAX_LENGTH = 200
@@ -38,25 +38,11 @@ function Note({ children }: { children: string }): ReactElement {
   )
 }
 
-/** "Latin and Cyrillic", in the reader's language, from the platform's own names for scripts. */
-function scriptList(labels: readonly MixedLabel[], language: string | undefined): string {
-  const codes = [...new Set(labels.flatMap((l) => l.scripts))]
-  try {
-    const locales = language ? [language, 'en'] : ['en']
-    const names = new Intl.DisplayNames(locales, { type: 'script', fallback: 'code' })
-    return new Intl.ListFormat(locales, { type: 'conjunction' }).format(codes.map((code) => names.of(code) ?? code))
-  } catch {
-    // A language tag the platform does not know, such as i18next's "cimode".
-    return codes.join(', ')
-  }
-}
-
 /**
  * Shows an address from a hostile source as text, never as a link (spec 8.2). The host the
- * browser would really visit is emphasised, also when text before `@` imitates another host, a
- * non-ASCII host is shown in Punycode, and a plain note says when a host name mixes alphabets
- * (ADR 0018). The copy button copies a defanged form. Judging an address is the backend's job
- * (OPEN-QUESTIONS P3-5): this component only shows it safely.
+ * browser would really visit is emphasised, also when text before `@` imitates another host, and
+ * a non-ASCII host is shown in Punycode. The copy button copies a defanged form. Judging an
+ * address is the backend's job (ADR 0026): this component only shows it safely.
  *
  * Closed on purpose (spec 6.2): it takes a string, not children.
  */
@@ -71,10 +57,10 @@ export function UntrustedUrl(props: UntrustedUrlProps): ReactElement {
     dir: _dir,
     ...rest
   } = props as UntrustedUrlProps & Pick<ComponentProps<'span'>, 'children' | 'dangerouslySetInnerHTML' | 'dir'>
-  const { t, i18n } = useTranslation('ui')
+  const { t } = useTranslation('ui')
   const [copyState, setCopyState] = useState<CopyState>('idle')
   const value = typeof url === 'string' ? url : String(url ?? '')
-  const { parts, mixedLabels, punycode, defanged } = analyseUrl(value)
+  const { parts, punycode, defanged } = analyseUrl(value)
 
   // Not an address with a host, such as `javascript:alert(1)`: shown as untrusted text, no button.
   if (!parts || defanged === undefined) {
@@ -97,7 +83,6 @@ export function UntrustedUrl(props: UntrustedUrlProps): ReactElement {
   return (
     <span
       data-slot="untrusted-url"
-      data-mixed-script={mixedLabels.length > 0 || undefined}
       data-punycode={punycode || undefined}
       className={cn('inline-flex max-w-full flex-col items-start gap-1.5 font-body text-foreground', className)}
       {...rest}
@@ -126,7 +111,6 @@ export function UntrustedUrl(props: UntrustedUrlProps): ReactElement {
           {t('security.truncated', { shown: restShort.shown, total: restShort.total })}
         </span>
       )}
-      {mixedLabels.length > 0 && <Note>{t('security.url.mixedScript', { scripts: scriptList(mixedLabels, i18n.language) })}</Note>}
       {punycode && <Note>{t('security.url.punycode')}</Note>}
       {copyable && (
         <span className="flex flex-wrap items-center gap-2">

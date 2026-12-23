@@ -273,41 +273,25 @@ describe('UntrustedUrl', () => {
     expect(html).not.toContain('href=')
   })
 
-  it('flags Cyrillic mixed with Latin, and shows the host in Punycode', () => {
-    const html = render(<UntrustedUrl url="https://аpple.com/login" />)
-    expect(host(html)).toBe('xn--pple-43d.com')
-    expect(html).toContain('This name mixes alphabets: Cyrillic and Latin.')
+  // Look-alike hosts are shown in Punycode. Judging them is the backend's job (ADR 0026).
+  it.each([
+    ['Cyrillic mixed with Latin', 'https://аpple.com/login', 'xn--pple-43d.com'],
+    ['Greek mixed with Latin', 'https://pαypal.com/', 'xn--pypal-d9d.com'],
+    ['a whole-script Cyrillic look-alike', 'https://аррӏе.com/', 'xn--80ak6aa92e.com'],
+    ['a look-alike without a scheme', 'pаypal.com/signin', 'xn--pypal-4ve.com'],
+    ['Punycode input', 'https://xn--pple-43d.com/', 'xn--pple-43d.com'],
+  ])('shows %s in Punycode, with the note', (_name, url, expected) => {
+    const html = render(<UntrustedUrl url={url} />)
+    expect(host(html)).toBe(expected)
     expect(html).toContain('International address, shown in its coded form (Punycode).')
-    expect(html).toContain('data-mixed-script="true"')
+    expect(html).toContain('data-punycode="true"')
+    expect(html).not.toMatch(/\P{ASCII}/u)
   })
 
-  it('flags Latin mixed with Greek', () => {
-    const html = render(<UntrustedUrl url="https://pαypal.com/" />)
-    expect(html).toContain('This name mixes alphabets: Latin and Greek.')
-  })
-
-  it('shows a whole-script Cyrillic look-alike in Punycode, without a mixed-script note', () => {
-    const html = render(<UntrustedUrl url="https://аррӏе.com/" />)
-    expect(host(html)).toMatch(/^xn--.+\.com$/)
-    expect(html).toContain('International address')
-    expect(html).not.toContain('mixes alphabets')
-  })
-
-  it('decodes Punycode input and flags the mix behind it', () => {
-    const html = render(<UntrustedUrl url="https://xn--pple-43d.com/" />)
-    expect(html).toContain('This name mixes alphabets: Cyrillic and Latin.')
-  })
-
-  it('flags an address written without a scheme', () => {
-    const html = render(<UntrustedUrl url="pаypal.com/signin" />)
-    expect(html).toContain('mixes alphabets')
-    expect(html).not.toContain('https://')
-  })
-
-  it('does not flag Japanese, which mixes Han and kana by design', () => {
-    const html = render(<UntrustedUrl url="https://ドメイン名例.jp/" />)
-    expect(html).not.toContain('mixes alphabets')
-    expect(html).toContain('International address')
+  it('shows an ASCII host without the Punycode note', () => {
+    const html = render(<UntrustedUrl url="https://paypal.com/" />)
+    expect(host(html)).toBe('paypal.com')
+    expect(html).not.toContain('Punycode')
   })
 
   it('emphasises the real host after a name before @', () => {
