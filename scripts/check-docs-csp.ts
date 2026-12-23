@@ -49,6 +49,10 @@ try {
       await visit(browser, storyPath('components-dialog', 'open-on-midnight'), (page) => page.getByRole('dialog', { name: 'Release this email?' }).waitFor())
       await visit(browser, storyPath('components-field', 'invalid'), (page) => page.getByText('Check this:').waitFor())
       await visit(browser, storyPath('foundations-colours', 'palette'), (page) => page.getByRole('table').waitFor())
+      // Security pages: hostile samples rendered as text, and the copy button's status region.
+      await visit(browser, docsPath('security-untrustedtext'), (page) => page.getByText('U+202E').first().waitFor())
+      await visit(browser, storyPath('security-untrustedurl', 'on-midnight'), (page) => page.getByText('evil.example', { exact: true }).waitFor())
+      await visit(browser, storyPath('security-safelink', 'on-paper'), (page) => page.getByRole('link', { name: 'Your reports' }).waitFor())
 
       // The watcher must see a blocked inline script, or zero violations above proves nothing.
       const probePage = await browser.newPage()
