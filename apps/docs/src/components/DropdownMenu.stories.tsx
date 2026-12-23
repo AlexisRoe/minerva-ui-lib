@@ -75,7 +75,10 @@ async function openWithKeyboard(canvasElement: HTMLElement): Promise<HTMLElement
   await userEvent.tab()
   await expect(within(canvasElement).getByRole('button')).toHaveFocus()
   await userEvent.keyboard('{Enter}')
-  return screen.findByRole('menu')
+  const menu = await screen.findByRole('menu')
+  // The menu exists a moment before it has focus, and a key pressed in between is lost.
+  await waitFor(() => expect(menu.contains(document.activeElement)).toBe(true))
+  return menu
 }
 
 const item = (name: string | RegExp) => screen.getByRole('menuitem', { name })
