@@ -71,6 +71,7 @@ try {
         page.getByRole('heading', { name: 'No emails match this filter' }).waitFor(),
       )
       await visit(browser, storyPath('components-alert', 'on-paper'), (page) => page.getByRole('alert').waitFor())
+      await visit(browser, storyPath('components-progress', 'on-paper'), (page) => page.getByRole('progressbar').first().waitFor())
       await visit(browser, storyPath('components-field', 'invalid'), (page) => page.getByText('Check this:').waitFor())
       await visit(browser, storyPath('components-select', 'open-on-paper'), (page) => page.getByRole('listbox').waitFor())
       await visit(browser, storyPath('components-combobox', 'open-on-paper'), (page) => page.getByRole('listbox').waitFor())

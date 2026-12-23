@@ -40,6 +40,10 @@ export const uiEn = {
     /** The three dots that stand for pages left out. */
     more: 'More pages',
   },
+  progress: {
+    /** What screen readers say while nobody knows how far it is. */
+    unknown: 'In progress',
+  },
   searchField: {
     clear: 'Clear search',
   },

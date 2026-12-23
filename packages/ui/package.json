@@ -114,6 +114,10 @@
       "types": "./dist/components/popover.d.mts",
       "default": "./dist/components/popover.mjs"
     },
+    "./components/progress": {
+      "types": "./dist/components/progress.d.mts",
+      "default": "./dist/components/progress.mjs"
+    },
     "./components/radio-group": {
       "types": "./dist/components/radio-group.d.mts",
       "default": "./dist/components/radio-group.mjs"
