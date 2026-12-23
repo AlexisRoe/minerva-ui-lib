@@ -9,8 +9,18 @@
 /** Schemes whose host the URL parser normalises and encodes as Punycode. */
 const HOST_SCHEMES: ReadonlySet<string> = /* @__PURE__ */ new Set(['http:', 'https:', 'ws:', 'wss:', 'ftp:'])
 
-/** `example.com/path`, written without a scheme, as emails often do. */
-const BARE_HOST = /^[^\s/\\:?#@]+\.[^\s/\\:?#@]+(?:[/?#:]|$)/u
+/**
+ * Whether the text starts with a host written without a scheme, such as `example.com/path`, as
+ * emails often do: up to the first `/`, `?`, `#` or `:`, no space, backslash or `@`, and a dot
+ * with something on each side. Plain string checks, not one regular expression, so hostile
+ * input cannot make it backtrack (CodeQL js/polynomial-redos).
+ */
+function isBareHost(input: string): boolean {
+  const end = input.search(/[/?#:]/u)
+  const host = end < 0 ? input : input.slice(0, end)
+  const dot = host.indexOf('.')
+  return dot > 0 && dot < host.length - 1 && !/[\s\\@]/u.test(host)
+}
 
 export interface UrlParts {
   /** `https:`, or empty when the address was written without one. */
@@ -39,7 +49,7 @@ function parse(input: string): { url: URL; hadScheme: boolean } | undefined {
     if (HOST_SCHEMES.has(url.protocol) && url.hostname) return { url, hadScheme: true }
     return undefined
   } catch {
-    if (!BARE_HOST.test(input)) return undefined
+    if (!isBareHost(input)) return undefined
     try {
       const url = new URL(`http://${input}`)
       return url.hostname ? { url, hadScheme: false } : undefined

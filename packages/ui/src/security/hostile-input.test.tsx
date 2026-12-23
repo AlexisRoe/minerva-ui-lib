@@ -334,6 +334,12 @@ describe('UntrustedUrl', () => {
     expect(html).not.toContain('<script')
   })
 
+  it('reads a long run of dots and punctuation in linear time (CodeQL js/polynomial-redos)', () => {
+    const start = performance.now()
+    render(<UntrustedUrl url={`${'!.'.repeat(50_000)}@`} />)
+    expect(performance.now() - start).toBeLessThan(1000)
+  })
+
   it('shows a non-address as marked text, without a copy button', () => {
     const html = render(<UntrustedUrl url={`javascript:alert(1)${RLO}`} />)
     expect(html).toContain('Hidden character: right-to-left override')
