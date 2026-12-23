@@ -3,13 +3,18 @@ import { cva } from 'class-variance-authority'
 import type { ComponentProps, ReactElement } from 'react'
 import { withClassName } from '../lib/cn.ts'
 
+export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'destructive'
+
 /*
  * Adapted from shadcn's base-nova Button (shadcn 4.24.1). Every colour, radius and shadow is a
  * Minerva token. Fills are semantic variables, so the same variant is the Ink button on Paper and
  * the violet CTA on Midnight (DESIGN.md, Components). Focus comes from the base layer in
  * styles.css; never set outline-none here.
+ *
+ * `buttonVariants` gives a link the button's look. Never render a link through Button itself: Base
+ * UI would give it role="button".
  */
-const buttonVariants = cva(
+export const buttonVariants: (props?: { variant?: ButtonVariant | undefined }) => string = cva(
   [
     'inline-flex shrink-0 items-center justify-center gap-2 rounded-lg px-3 py-2 whitespace-nowrap select-none',
     'font-body text-label font-light',
@@ -43,8 +48,6 @@ const buttonVariants = cva(
     defaultVariants: { variant: 'primary' },
   },
 )
-
-export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'destructive'
 
 export type ButtonProps = ComponentProps<typeof ButtonPrimitive> & {
   /**

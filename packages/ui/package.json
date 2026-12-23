@@ -78,6 +78,10 @@
       "types": "./dist/components/number-field.d.mts",
       "default": "./dist/components/number-field.mjs"
     },
+    "./components/pagination": {
+      "types": "./dist/components/pagination.d.mts",
+      "default": "./dist/components/pagination.mjs"
+    },
     "./components/popover": {
       "types": "./dist/components/popover.d.mts",
       "default": "./dist/components/popover.mjs"
