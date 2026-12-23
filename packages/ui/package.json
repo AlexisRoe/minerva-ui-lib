@@ -62,6 +62,10 @@
       "types": "./dist/components/combobox.d.mts",
       "default": "./dist/components/combobox.mjs"
     },
+    "./components/container": {
+      "types": "./dist/components/container.d.mts",
+      "default": "./dist/components/container.mjs"
+    },
     "./components/context-menu": {
       "types": "./dist/components/context-menu.d.mts",
       "default": "./dist/components/context-menu.mjs"
