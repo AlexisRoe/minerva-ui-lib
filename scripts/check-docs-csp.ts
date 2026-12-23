@@ -94,6 +94,10 @@ try {
       await visit(browser, storyPath('components-select', 'open-on-paper'), (page) => page.getByRole('listbox').waitFor())
       await visit(browser, storyPath('components-combobox', 'open-on-paper'), (page) => page.getByRole('listbox').waitFor())
       await visit(browser, storyPath('foundations-colours', 'palette'), (page) => page.getByRole('table').waitFor())
+      await visit(browser, storyPath('patterns-error-pages', 'error-on-paper'), (page) => page.getByRole('button', { name: 'Reload page' }).waitFor())
+      await visit(browser, storyPath('patterns-error-pages', 'not-found-on-paper'), (page) =>
+        page.getByRole('link', { name: 'Go to the start page' }).waitFor(),
+      )
       // Security pages: hostile samples rendered as text, and the copy button's status region.
       await visit(browser, docsPath('security-untrustedtext'), (page) => page.getByText('U+202E').first().waitFor())
       await visit(browser, storyPath('security-untrustedurl', 'on-midnight'), (page) => page.getByText('evil.example', { exact: true }).waitFor())
