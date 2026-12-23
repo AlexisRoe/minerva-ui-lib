@@ -18,6 +18,10 @@
     "**/*.css"
   ],
   "exports": {
+    "./components/accordion": {
+      "types": "./dist/components/accordion.d.mts",
+      "default": "./dist/components/accordion.mjs"
+    },
     "./components/alert": {
       "types": "./dist/components/alert.d.mts",
       "default": "./dist/components/alert.mjs"

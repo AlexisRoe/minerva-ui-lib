@@ -39,7 +39,9 @@ None open (23 December 2026). All moved to "Decided".
 
 ## Smaller points
 
-None open (23 December 2026). All moved to "Decided".
+| # | Question | Default in use |
+| --- | --- | --- |
+| P4-18 | DESIGN.md has no Accordion or Collapsible | As shadcn, in Table's type: headings 14px / 500, content 14px / 300, hairlines between the parts, no surface. It opens over 200ms, as other things that travel, and the arrow turns. Collapsible has no look of its own. |
 
 ## Decided
 
