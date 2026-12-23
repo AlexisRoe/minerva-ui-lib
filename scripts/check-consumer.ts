@@ -100,7 +100,10 @@ async function useTheApp(page: Page): Promise<void> {
   await email.getByText('The address is evil.example.').waitFor()
   // The copy button works under the policy. The browser may refuse the clipboard; both outcomes are text.
   await email.getByRole('button', { name: 'Copy address' }).click()
-  await email.getByRole('status').getByText(/Copied|Could not copy/).waitFor()
+  await email
+    .getByRole('status')
+    .getByText(/Copied|Could not copy/)
+    .waitFor()
   if ((await page.getByRole('link', { name: 'Back to the list' }).getAttribute('href')) !== '/') throw new Error('safeRedirectPath did not fall back to "/".')
 
   // The self-hosted fonts loaded under font-src 'self'.
