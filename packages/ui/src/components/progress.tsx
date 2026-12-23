@@ -6,6 +6,7 @@ import { withClassName } from '../lib/cn.ts'
 /*
  * Adapted from shadcn's base-nova Progress (shadcn 4.24.1). Changes from shadcn:
  * - The filled part is `foreground`, not `primary`, which is violet on Midnight (as in Slider, P4-1).
+ * - The bar is 8px high, not 4px (OPEN-QUESTIONS P4-16).
  * - Without a value, screen readers hear the `ui` string, not Base UI's English one, and the bar
  *   pulses. Under reduced motion it stands still at half strength, so it never looks finished.
  */
@@ -24,7 +25,7 @@ export function Progress({ className, children, getAriaValueText, locale, ...pro
       {...props}
     >
       {children}
-      <ProgressPrimitive.Track data-slot="progress-track" className="h-1 w-full overflow-hidden rounded-full bg-border">
+      <ProgressPrimitive.Track data-slot="progress-track" className="h-2 w-full overflow-hidden rounded-full bg-border">
         <ProgressPrimitive.Indicator
           data-slot="progress-indicator"
           className="h-full rounded-full bg-foreground transition-[width] duration-200 data-indeterminate:w-full data-indeterminate:animate-pulse motion-reduce:data-indeterminate:opacity-50"
