@@ -67,7 +67,7 @@ export const InvalidOnMidnight = meta.story({
     await expect(getComputedStyle(input).boxShadow).toBe('rgb(249, 112, 102) 0px 0px 0px 2px inset')
     await userEvent.tab()
     await expect(input).toHaveFocus()
-    await expect(getComputedStyle(input).boxShadow).toContain('rgb(44, 43, 90) 0px 0px 0px 4px')
+    await expect(getComputedStyle(input).boxShadow).toContain('rgb(194, 146, 255) 0px 0px 0px 4px')
     await expect(getComputedStyle(input).boxShadow).toContain('rgb(249, 112, 102) 0px 0px 0px 2px inset')
   },
 })

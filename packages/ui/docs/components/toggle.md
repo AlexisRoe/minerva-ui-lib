@@ -43,6 +43,7 @@ Data attributes: `data-pressed`, `data-disabled`, `data-variant`.
 
 - The words stay the same when it is on. Screen readers add "pressed", so "Show all" that is pressed would say the opposite of what is meant.
 - When it is on, the fill is the reversed ground. A lighter fill is missed by many people.
+- Never violet. On Midnight that marks the step Minerva suggests.
 
 ## Keyboard and screen reader
 

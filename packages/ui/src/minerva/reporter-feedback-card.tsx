@@ -2,7 +2,7 @@ import type { ComponentProps, ReactElement, ReactNode } from 'react'
 import { cn } from '../lib/cn.ts'
 
 /*
- * DESIGN.md, Reporter Feedback Card. The three parts of the message are separate props and all are
+ * The three parts of the message are separate props and all are
  * required, so that no reply leaves out the thanks or the next step (spec 6.4). It takes no children.
  */
 

@@ -1,8 +1,8 @@
-import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import exceptionsFile from '../../contrast-exceptions.json' with { type: 'json' }
 import { composite, contrastRatio, parseColor, roundRatio } from './contrast.ts'
 import { type ContrastException, checkContrast } from './contrast-check.ts'
+import type { ContrastPair } from './tokens.ts'
 
 const exceptions = exceptionsFile.exceptions as ContrastException[]
 
@@ -26,29 +26,39 @@ describe('contrast maths', () => {
 })
 
 describe('contrast-exceptions.json', () => {
-  it('lets exactly the listed exceptions fail: those of the phase 1 gate without C2, C3 and C4, which the owner resolved, and C8 added by the owner (ADR 0024)', () => {
+  it('is empty: every token pair passes WCAG 2.2 AA (ADR 0032)', () => {
     const report = checkContrast(exceptions)
+    expect(exceptions).toEqual([])
     expect(report.problems).toEqual([])
-    expect(report.allowed).toEqual(['C1', 'C5', 'C6', 'C7', 'C8'])
+    expect(report.allowed).toEqual([])
   })
+})
+
+describe('checkContrast', () => {
+  // No token pair fails any more, so these use one that does: a hairline as the edge of a field.
+  const failing: ContrastPair[] = [{ fg: 'rule', bg: 'card', min: 3, use: 'Sample' }]
+  const listed: ContrastException = { id: 'C9', use: 'Sample', foreground: '#DCDCDC', background: '#FFFFFF', ratio: 1.37, status: 'provisional' }
 
   it('fails on a failing pair that is not listed', () => {
-    const report = checkContrast(exceptions.filter((e) => e.id !== 'C7'))
-    expect(report.problems.join('\n')).toMatch(/Night focus ring on Midnight.*not in contrast-exceptions\.json/)
+    expect(checkContrast([], failing).problems.join('\n')).toMatch(/Sample.*not in contrast-exceptions\.json/)
+  })
+
+  it('allows a failing pair that is listed', () => {
+    const report = checkContrast([listed], failing)
+    expect(report.problems).toEqual([])
+    expect(report.allowed).toEqual(['C9'])
   })
 
   it('fails on a listed pair that now passes', () => {
-    const passing: ContrastException = { id: 'C9', use: 'test', foreground: '#242424', background: '#FFFFFF', ratio: 15.52, status: 'provisional' }
-    expect(checkContrast([...exceptions, passing]).problems.join('\n')).toMatch(/C9 .* now passes/)
+    const passing: ContrastException = { ...listed, foreground: '#242424', ratio: 15.52 }
+    expect(checkContrast([passing]).problems.join('\n')).toMatch(/C9 .* now passes/)
   })
 
   it('fails when a ratio drifts from the recorded one', () => {
-    const drifted = exceptions.map((e) => (e.id === 'C5' ? { ...e, ratio: 2.9 } : e))
-    expect(checkContrast(drifted).problems.join('\n')).toMatch(/C5 .* says 2\.9/)
+    expect(checkContrast([{ ...listed, ratio: 2.9 }], failing).problems.join('\n')).toMatch(/C9 .* says 2\.9/)
   })
 
-  it('marks every entry provisional (spec 5.2)', () => {
-    const raw = readFileSync(new URL('../../contrast-exceptions.json', import.meta.url), 'utf8')
-    expect(JSON.parse(raw).exceptions.every((e: ContrastException) => e.status === 'provisional')).toBe(true)
+  it('fails on a listed pair that no token pair uses', () => {
+    expect(checkContrast([listed]).problems.join('\n')).toMatch(/C9 .* matches no token pair/)
   })
 })

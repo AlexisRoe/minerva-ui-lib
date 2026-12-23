@@ -3,7 +3,7 @@ import type { ComponentProps, ReactElement } from 'react'
 import { withClassName } from '../lib/cn.ts'
 
 /*
- * Adapted from shadcn's base-nova Input (shadcn 4.24.1). DESIGN.md has no field style, so it takes
+ * Adapted from shadcn's base-nova Input (shadcn 4.24.1). It takes
  * the button's measurements: 8px by 12px padding and a 12px radius (OPEN-QUESTIONS, P2-3). 16px
  * text keeps mobile browsers from zooming. The invalid ring comes from the base layer in styles.css.
  */

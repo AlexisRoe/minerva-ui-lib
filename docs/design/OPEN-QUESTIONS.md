@@ -9,11 +9,11 @@ Questions for the owner. Each has a default, which the build uses until the owne
 | Path | Content | Notes |
 | --- | --- | --- |
 | `fonts/Inter/` | Variable roman and italic (`opsz` 14–32, `wght` 100–900), 54 static files, `OFL.txt`, `README.txt` | The roman variable file alone is 854 KB as TTF. The 200 KB Latin budget (spec 5.5) needs subsetting to `latin` and `latin-ext`. |
-| `fonts/Roboto_Mono/` | Variable roman and italic (`wght` 100–700), 14 static files, `OFL.txt`, `README.txt` | Only 600 is used (DESIGN.md). |
+| `fonts/Roboto_Mono/` | Variable roman and italic (`wght` 100–700), 14 static files, `OFL.txt`, `README.txt` | Only 600 is used. |
 | `css/fonts.css` | Two `@font-face` rules (Cal Sans removed 23 December 2026) | Points to renamed files (`Inter-Variable.ttf`, `RobotoMono-Variable.ttf`) that do not exist. Used as input only. |
-| `css/variables.css` | `:root` tokens | Identical to the DESIGN.md "CSS Custom Properties" block. |
-| `css/theme.css` | Tailwind `@theme` | Identical to the DESIGN.md "Tailwind v4" block, so it carries the four problems in spec 5.1. Not imported directly. |
-| `tokens/tokens.json` | A subset: 18 colours, fonts, radius, spacing, layout notes | All 18 colours match DESIGN.md. Not used as the token source. DESIGN.md is. |
+| `css/variables.css` | `:root` tokens | The first design. `tokens.ts` has changed since. |
+| `css/theme.css` | Tailwind `@theme` | Carries the four problems in spec 5.1. Not imported. |
+| `tokens/tokens.json` | A subset: 18 colours, fonts, radius, spacing, layout notes | The first design. Not used as the token source; `tokens.ts` is. |
 | `logo/` | Mark, small mark, lockup and wordmark SVGs (ink, white, `currentColor`), app tile, `favicon.svg`, `favicon.ico`, PNGs from 16 to 2048px, two Open Graph images | Final ([ADR 0014](../adr/0014-final-logo-in-assets.md)). Moved here from `packages/icons/` on 23 December 2026. |
 
 **Missing:**
@@ -23,7 +23,7 @@ Questions for the owner. Each has a default, which the build uses until the owne
 | `assets/icons/`, the owner's interface icons | Every interface icon comes from Lucide (spec 6.5, P6-1). `THIRD-PARTY-NOTICES.md` lists them. |
 | `assets/svg/`, other SVGs | None needed so far. |
 
-One value in the supplied CSS differs from DESIGN.md: Info Blue, which the owner changed later (P6-4).
+The supplied CSS keeps the first colours. The owner changed some later (P6-4, D1).
 
 ## Gaps filled by the spec (section 5.3)
 
@@ -50,6 +50,8 @@ None open (23 December 2026). All moved to "Decided".
 None open (23 December 2026). All moved to "Decided".
 
 ## Decided
+
+Entries that say "DESIGN.md gains" describe the file before 24 December 2026. Since [ADR 0033](../adr/0033-one-home-for-each-design-fact.md) component details are on the component pages.
 
 | # | Question | Decision | Date | Record |
 | --- | --- | --- | --- | --- |
@@ -157,3 +159,6 @@ None open (23 December 2026). All moved to "Decided".
 | R6 | Design review: a Collapsible could not be recognised as one | Chosen from five looks: a card with an arrow in front of the title (changes P4-18). `variant="plain"` keeps it without a look, for the sidebar. DESIGN.md gains "Collapsible". | 2026-12-23 | No ADR: easy to reverse |
 | R7 | Design review: on a phone the browser squeezed some columns and left others too wide | `layout="fixed"` on `Table` keeps the widths given; headings end in "…" or show a `short` form. `auto` stays the default. | 2026-12-23 | No ADR: easy to reverse |
 | R8 | Design review: the secondary button was a pale grey fill, and another one on cards | White with an Ink border everywhere. On Midnight the same reversed: Night Card with a white border, because a white button would outshine the violet one. `--secondary-fill`, `--secondary-fill-on-card` and `--secondary-inset` are removed. | 2026-12-23 | No ADR: easy to reverse |
+| D1 | The provisional colours C1 and C5 to C8 | Replaced by values that pass WCAG AA. The switch gets a darker track and not a ring, so its knob can be seen too. | 2026-12-24 | [ADR 0032](../adr/0032-colours-that-pass-aa.md) |
+| D2 | DESIGN.md repeated `tokens.ts` and the component pages | A guideline with token names only. Values in `tokens.ts`, component rules on their pages. | 2026-12-24 | [ADR 0033](../adr/0033-one-home-for-each-design-fact.md) |
+| D3 | Which frame for which product? | Applications use `Sidebar` with the content in a card, as in "Examples / Desktop app". The top bar is for websites. | 2026-12-24 | [ADR 0034](../adr/0034-application-and-website-layouts.md) |

@@ -11,14 +11,14 @@ const fadeAndZoom =
 /** The backdrop: Veil on Paper, 60% black on Midnight (spec 5.3). */
 export const backdropClass: string = cn('fixed inset-0 z-50 bg-overlay', fade)
 
-/** The centred panel: a white card on Paper, Night Card on Midnight (DESIGN.md, Dialog). */
+/** The centred panel: a white card on Paper, Night Card on Midnight. */
 export const panelClass: string = cn(
   'fixed top-1/2 left-1/2 z-50 grid w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 gap-4',
   'rounded-xl bg-popover p-6 text-popover-foreground shadow-card',
   fadeAndZoom,
 )
 
-/** A small panel placed next to its trigger (DESIGN.md, List Popup): card shadow and hairline ring. */
+/** A small panel placed next to its trigger: card shadow and hairline ring. */
 export const popupClass: string = cn('origin-(--transform-origin) rounded-lg bg-popover text-popover-foreground shadow-card ring-1 ring-border', fadeAndZoom)
 
 export const headerClass = 'flex flex-col gap-2'

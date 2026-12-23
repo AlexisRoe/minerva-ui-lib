@@ -56,7 +56,7 @@ async function checkSamples(canvasElement: HTMLElement, ground: keyof typeof mar
   await expect(canvasElement.querySelectorAll('a, button, input, [tabindex]')).toHaveLength(0)
 }
 
-/** On the ringed card on Paper, where reported emails are shown (DESIGN.md, Email Summary Card). */
+/** On the ringed card on Paper, where reported emails are shown. */
 export const OnPaper = meta.story({
   name: 'Hostile text on Paper',
   globals: { ground: 'paper' },

@@ -2,10 +2,11 @@
 
 ## What is it for?
 
-The bar at the top of every page: the logo left, the sections in the centre, sign-in and one action right.
+The bar at the top of a website, such as documentation or a product page: the logo left, the sections in the centre, sign-in and one action right.
 
 ## When should I use something else?
 
+- An application, where people work: `Sidebar`.
 - Views of the same thing: `Tabs`.
 - The way back up: `Breadcrumb`.
 - The end of the page: `AppFooter`.

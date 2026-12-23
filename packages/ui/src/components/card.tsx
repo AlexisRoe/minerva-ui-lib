@@ -4,7 +4,7 @@ import { cn } from '../lib/cn.ts'
 import { descriptionClass, titleClass } from '../lib/overlay.tsx'
 
 /*
- * Adapted from shadcn's base-nova Card (shadcn 4.24.1), with the measures of DESIGN.md: 24px
+ * Adapted from shadcn's base-nova Card (shadcn 4.24.1), with its own measures: 24px
  * padding, 16px radius, the card shadow and no border. Changes from shadcn: the title can be a real
  * heading through `render`, and the footer has a hairline without a fill.
  */

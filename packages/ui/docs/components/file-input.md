@@ -28,7 +28,7 @@ import { FileInput } from 'minerva-ui-lib/components/file-input'
 
 Every prop of `<input type="file">`: `accept`, `multiple`, `capture`, `name`, `required`, `disabled`. There is no `value`, because browsers do not let a page set one.
 
-It takes the field's `data-invalid`, `data-disabled` and `data-touched`. Its edge is under the 3:1 WCAG asks for, a provisional exception (C8).
+It takes the field's `data-invalid`, `data-disabled` and `data-touched`.
 
 ## How do I adapt it?
 

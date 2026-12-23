@@ -8,7 +8,9 @@ import axe from 'axe-core'
 import exceptionsFile from '../../../packages/ui/contrast-exceptions.json' with { type: 'json' }
 
 const key = (fg: string, bg: string): string => `${fg.toUpperCase()} on ${bg.toUpperCase()}`
-const allowed = new Set(exceptionsFile.exceptions.map((e) => key(e.foreground, e.background)))
+// The list may be empty, so its type is written here.
+const exceptions: readonly { foreground: string; background: string }[] = exceptionsFile.exceptions
+const allowed = new Set(exceptions.map((e) => key(e.foreground, e.background)))
 
 interface ContrastData {
   fgColor?: string

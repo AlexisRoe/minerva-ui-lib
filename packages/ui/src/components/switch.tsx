@@ -3,8 +3,8 @@ import type { ComponentProps, ReactElement } from 'react'
 import { withClassName } from '../lib/cn.ts'
 
 /*
- * Adapted from shadcn's base-nova Switch (shadcn 4.24.1), with the Setting Toggle from DESIGN.md:
- * the grey track (C6), its inset shadow and 29px radius. On, the track is Ink and the knob white
+ * Adapted from shadcn's base-nova Switch (shadcn 4.24.1), with its own look:
+ * a grey track (ADR 0032), its inset shadow and 29px radius. On, the track is Ink and the knob white
  * (spec 5.3); on Midnight they swap to white and Night Card (OPEN-QUESTIONS P4-2). One size only.
  * The ::after box enlarges the target to 44px on a coarse pointer (spec 6.1, rule 5).
  */

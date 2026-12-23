@@ -2,10 +2,11 @@
 
 ## What is it for?
 
-The end of every page: one column of links per capability, with the logo, licence, version, language, status and connectors on the left.
+The end of every page of a website: one column of links per capability, with the logo, licence, version, language, status and connectors on the left.
 
 ## When should I use something else?
 
+- An application, where people work: no footer. Its last places stand in `SidebarFooter`.
 - The main sections: `AppNav`.
 
 ## How do I import it?

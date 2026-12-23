@@ -8,7 +8,7 @@ export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'destructive'
 /*
  * Adapted from shadcn's base-nova Button (shadcn 4.24.1). Every colour, radius and shadow is a
  * Minerva token. Fills are semantic variables, so the same variant is the Ink button on Paper and
- * the violet CTA on Midnight (DESIGN.md, Components). Focus comes from the base layer in
+ * the violet CTA on Midnight (DESIGN.md, Colour). Focus comes from the base layer in
  * styles.css; never set outline-none here.
  *
  * `buttonVariants` gives a link the button's look. Never render a link through Button itself: Base

@@ -95,7 +95,7 @@ Other `<svg>` props are passed on. The colour is that of the text.
 
 - Pass `label` only when no words beside it say the same. Otherwise screen readers say it twice.
 - An icon never carries a verdict. Write it.
-- There is no padlock, shield or owl, on purpose (DESIGN.md, Imagery).
+- There is no padlock, shield or owl, on purpose: they promise a safety that no picture can prove.
 
 ## Keyboard and screen reader
 

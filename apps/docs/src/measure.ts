@@ -1,8 +1,8 @@
 import { expect } from 'storybook/test'
 
 /*
- * The Phase 6 gate asks that stories match DESIGN.md's measurements (spec section 14). A story lists
- * the values as DESIGN.md writes them, and this compares them with what the browser computed.
+ * A component's measurements are written down once, in its story (ADR 0033). A story lists the values
+ * the design asks for, and this compares them with what the browser computed.
  */
 
 /** Colours in one notation: `rgb(36, 36, 36)`, `#242424` and `color(srgb …)` compare equal. */

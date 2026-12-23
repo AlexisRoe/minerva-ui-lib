@@ -2,12 +2,12 @@
 
 ## What is it for?
 
-The frame of a desktop application: the navigation left, with a second level, and the content as a card beside it.
+The frame of every Minerva application, on desktop and phone: the navigation left, with a second level, and the content as a card beside it.
 
 ## When should I use something else?
 
-- A website or a tool with a few sections: `AppNav`.
-- The main places of a phone app: `BottomNav`.
+- A website, such as documentation or a product page: `AppNav`.
+- An app only for phones, with three to five places: `BottomNav`.
 - Views of the same thing: `Tabs`.
 
 ## How do I import it?

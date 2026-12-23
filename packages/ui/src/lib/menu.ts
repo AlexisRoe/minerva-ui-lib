@@ -1,7 +1,7 @@
 import { cn } from './cn.ts'
 import { popupClass } from './overlay.tsx'
 
-/* Shared by DropdownMenu and ContextMenu. Rows match Select's options (DESIGN.md, List Popup). */
+/* Shared by DropdownMenu and ContextMenu. Rows match Select's options. */
 
 export const menuClass: string = cn(
   popupClass,

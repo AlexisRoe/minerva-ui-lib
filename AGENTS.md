@@ -5,7 +5,7 @@ Instructions for coding agents and people who change this library. Apps that *us
 ## Read first
 
 1. `docs/specs/INITIAL.md`: the build specification. Section 0 has the rules, section 14 the phases.
-2. `docs/design/DESIGN.md`: every design value. `docs/design/MISSION.md`: the principles, in order.
+2. `docs/design/DESIGN.md`: the design guideline, which layout, token and component to use when. Values are in `packages/ui/src/lib/tokens.ts`, component rules in `packages/ui/docs/components/`. `docs/design/MISSION.md`: the principles, in order.
 3. `docs/security/threat-model.md`: update it when a change adds a threat.
 4. `docs/adr/`: decisions already made. Don't reopen them without a new ADR.
 5. `docs/design/OPEN-QUESTIONS.md`: undecided points and the defaults in use.
@@ -15,6 +15,8 @@ Instructions for coding agents and people who change this library. Apps that *us
 - **Security wins.** Spec section 8 beats the spec, which beats `DESIGN.md`, which beats shadcn defaults.
 - **Never weaken a check to make it pass.** No `unsafe-inline`, no `unsafe-eval`, no `biome-ignore` on a security rule, no skipped test. If a check cannot pass, stop and report.
 - **Never invent a design value.** Use the closest token and add a line to `docs/design/OPEN-QUESTIONS.md`.
+- **Write each design fact once** ([ADR 0033](docs/adr/0033-one-home-for-each-design-fact.md)). No values or component measurements in `DESIGN.md`.
+- **Applications use the `Sidebar` layout, websites the `AppNav` layout** ([ADR 0034](docs/adr/0034-application-and-website-layouts.md)).
 - **Tokens live in `packages/ui/src/lib/tokens.ts`.** Never edit the generated CSS, `src/lib/merge-names.ts` or `src/brand/artwork.ts`; run `pnpm generate`.
 - **Components use semantic tokens only** (`bg-card`, `text-muted-foreground`, `[background:var(--primary-fill)]`), never a palette colour, so they follow the ground.
 - **Exact versions only.** `pnpm add --save-exact`. Shared versions go in the `catalog` of `pnpm-workspace.yaml`. Only `peerDependencies` are ranges.
@@ -34,7 +36,7 @@ Instructions for coding agents and people who change this library. Apps that *us
 | `pnpm verify` | Everything CI runs: pins, generated files, contrast, types, lint, tests, builds, both CSP checks |
 | `pnpm check:pinned` | Fails on any version that is not exact |
 | `pnpm check:generated` | Fails if the generated CSS, token names, logo or fonts are stale |
-| `pnpm check:contrast` | Checks every token colour pair; only `contrast-exceptions.json` may fail |
+| `pnpm check:contrast` | Checks every token colour pair. `contrast-exceptions.json` is empty; only the owner may add an exception |
 | `pnpm check:consumer` | Packs the package, installs it in `apps/consumer`, checks types, lint, tests, size budgets, and runs it under the full CSP in Chromium, Firefox and WebKit (run `pnpm build` first) |
 | `pnpm check:docs-csp` | Serves the built Storybook with its `_headers` and fails on any CSP violation in Chromium, Firefox or WebKit (run `pnpm build:docs` first). Locally, `CSP_ENGINES=chromium,webkit` leaves out Firefox if Playwright's build won't start; CI refuses it |
 | `pnpm generate` | Writes the CSS and the token names for `cn` from `packages/ui/src/lib/tokens.ts`, and the logo from the SVGs in `packages/ui/assets/logo/` |

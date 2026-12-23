@@ -4,7 +4,7 @@ import { cn } from '../lib/cn.ts'
 /*
  * shadcn has no Heading; its typography page styles plain elements. The level is for the outline of
  * the page, the size for the eye, so they are set apart. The display face stops at 20px: `lead`, the
- * 18px card heading, is Inter Light (DESIGN.md, "Don't set a heading in the display style below 20px").
+ * 18px card heading, is Inter Light (DESIGN.md, Typography).
  */
 
 export type HeadingLevel = 1 | 2 | 3 | 4 | 5 | 6

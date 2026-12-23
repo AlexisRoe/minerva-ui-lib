@@ -52,6 +52,7 @@ import { Bubble, BubbleContent, BubbleGroup } from 'minerva-ui-lib/components/bu
 - Never render an answer as HTML.
 - `destructive` never stands alone: say in words what failed. It is never a verdict on an email.
 - The side and the fill don't say who speaks. Add the name with `MessageHeader`, or as `sr-only` text.
+- Never violet. On Midnight that marks the step Minerva suggests.
 
 ## Keyboard and screen reader
 

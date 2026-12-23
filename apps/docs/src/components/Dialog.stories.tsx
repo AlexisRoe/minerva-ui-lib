@@ -228,9 +228,9 @@ export const AlertOnMidnight = meta.story({
     await expect(getComputedStyle(remove).backgroundColor).toBe('rgb(249, 112, 102)')
     await expect(getComputedStyle(remove).color).toBe('rgb(21, 20, 46)')
     await waitFor(() => expect(keep).toHaveFocus())
-    await expect(getComputedStyle(keep).boxShadow).toContain('rgb(44, 43, 90) 0px 0px 0px 4px')
+    await expect(getComputedStyle(keep).boxShadow).toContain('rgb(194, 146, 255) 0px 0px 0px 4px')
     await userEvent.tab()
-    await expect(getComputedStyle(remove).boxShadow).toContain('rgb(44, 43, 90) 0px 0px 0px 4px')
+    await expect(getComputedStyle(remove).boxShadow).toContain('rgb(194, 146, 255) 0px 0px 0px 4px')
   },
 })
 

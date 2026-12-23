@@ -41,6 +41,7 @@ Other props go to the `<span>`. Data attribute: `data-variant`.
 - There is no green, amber or red badge. A verdict is words, such as "Suspicious", with the reason beside it. Colour alone is missed by many people, and it sounds more certain than a finding is.
 - Don't add such a colour with `className`.
 - Keep it to one to three words. A badge does not wrap.
+- Never violet. On Midnight that marks the step Minerva suggests.
 
 ## Keyboard and screen reader
 

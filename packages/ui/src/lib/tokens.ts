@@ -1,19 +1,20 @@
 /*
- * The token source (spec section 5.1). Every value comes from docs/design/DESIGN.md.
+ * The token source (spec section 5.1): the one place where a value is written (ADR 0033).
+ * docs/design/DESIGN.md says when to use which token.
  *
  * scripts/generate-css.ts writes css/theme.css and css/variables.css from this file, and CI fails
  * when they are stale. Storybook's Foundations pages, the contrast script and cn() read it too.
  * Change a value here, never in the generated CSS.
  *
- * "Not described in DESIGN.md" marks a token that appears only in DESIGN.md's CSS blocks, without a
- * role. Those are listed in docs/design/OPEN-QUESTIONS.md. Do not use them in components until the
- * owner gives them a role.
+ * "No role yet" marks a token from the first design that nothing uses. Those are listed in
+ * docs/design/OPEN-QUESTIONS.md (P1-1). Do not use them in components until the owner gives them a
+ * role.
  */
 
 export type Ground = 'paper' | 'night'
 
 export interface ColorToken {
-  /** Name in DESIGN.md, or the token name when DESIGN.md gives none. */
+  /** Its name in words, or the token name when it has none. */
   readonly label: string
   /** Tailwind and CSS name without the prefix: `ink` is `--color-ink` and `text-ink`. */
   readonly name: string
@@ -22,7 +23,7 @@ export interface ColorToken {
   readonly ground: Ground | 'both'
 }
 
-const UNDESCRIBED = 'Not described in DESIGN.md.'
+const UNDESCRIBED = 'No role yet.'
 
 export const colors: readonly ColorToken[] = [
   // Light system
@@ -39,9 +40,9 @@ export const colors: readonly ColorToken[] = [
   {
     label: 'Muted',
     name: 'ink-muted',
-    value: '#898989',
+    value: '#6E6E6E',
     ground: 'paper',
-    role: 'Supporting sentences and the avatar dot. The one grey allowed to carry running text. Renamed from --color-muted (spec 5.1).',
+    role: 'Supporting sentences. The one grey allowed to carry running text. Renamed from --color-muted (spec 5.1).',
   },
   { label: 'black', name: 'black', value: '#000000', ground: 'both', role: "The eyebrow pill's label and the inherited default ink." },
   { label: 'white', name: 'white', value: '#FFFFFF', ground: 'both', role: 'Labels on dark fills and headings on midnight (spec 5.1 keeps white and black).' },
@@ -58,7 +59,8 @@ export const colors: readonly ColorToken[] = [
   { label: 'line-strong', name: 'line-strong', value: '#D3D3D3', ground: 'paper', role: UNDESCRIBED },
   { label: 'line-faint', name: 'line-faint', value: '#EEEEEE', ground: 'paper', role: UNDESCRIBED },
   { label: 'Slot Grey', name: 'slot', value: '#E5E7EB', ground: 'paper', role: 'The fill for a day with reports in the activity calendar. Never a surface.' },
-  { label: 'track', name: 'track', value: '#E0E0E0', ground: 'paper', role: 'The setting toggle track.' },
+  { label: 'track', name: 'track', value: '#898989', ground: 'both', role: 'The switch track when off. Dark enough for the track and for the knob on it.' },
+  { label: 'Control Edge', name: 'control-edge', value: '#898989', ground: 'paper', role: 'The outline of fields and unchecked controls. Never text.' },
   { label: 'Selected Slate', name: 'selected', value: '#374151', ground: 'paper', role: UNDESCRIBED },
   { label: 'label-muted', name: 'label-muted', value: '#9CA3AF', ground: 'paper', role: UNDESCRIBED },
   { label: 'label-dim', name: 'label-dim', value: '#6B7280', ground: 'paper', role: 'The weekday labels in the activity calendar.' },
@@ -112,7 +114,7 @@ export const colors: readonly ColorToken[] = [
   { label: 'night-chip-alt', name: 'night-chip-alt', value: '#2C2D42', ground: 'night', role: UNDESCRIBED },
   { label: 'night-border', name: 'night-border', value: '#352F4B', ground: 'night', role: UNDESCRIBED },
   { label: 'Violet', name: 'violet', value: '#6349EA', ground: 'night', role: 'The only saturated accent; the start of every violet gradient.' },
-  { label: 'Violet Light', name: 'violet-light', value: '#875FE0', ground: 'night', role: "The CTA gradient's end stop. Never a flat fill alone." },
+  { label: 'Violet Light', name: 'violet-light', value: '#845CDE', ground: 'night', role: "The CTA gradient's end stop. Never a flat fill alone." },
   {
     label: 'Night Error',
     name: 'night-error',
@@ -151,7 +153,13 @@ export const colors: readonly ColorToken[] = [
   { label: 'violet-pale', name: 'violet-pale', value: '#C292FF', ground: 'night', role: 'The end stop of the violet text gradient.' },
   { label: 'Night Ink', name: 'night-ink', value: 'rgba(255, 255, 255, 0.7)', ground: 'night', role: 'Body copy on midnight.' },
   { label: 'night-ink-soft', name: 'night-ink-soft', value: 'rgba(255, 255, 255, 0.6)', ground: 'night', role: UNDESCRIBED },
-  { label: 'night-ink-dim', name: 'night-ink-dim', value: 'rgba(255, 255, 255, 0.4)', ground: 'night', role: 'Decoration only, never text (spec 5.2).' },
+  {
+    label: 'night-ink-dim',
+    name: 'night-ink-dim',
+    value: 'rgba(255, 255, 255, 0.4)',
+    ground: 'night',
+    role: 'The outline of fields and unchecked controls on midnight. Never text.',
+  },
   {
     label: 'night-fill',
     name: 'night-fill',
@@ -286,7 +294,7 @@ export const shadows: readonly ScalarToken[] = [
   { name: 'tile', value: 'rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.06) 0px 0px 2px 0px', role: UNDESCRIBED },
   {
     name: 'focus-night',
-    value: 'rgb(43, 37, 75) 0px 0px 0px 3px, rgb(44, 43, 90) 0px 0px 0px 4px, rgb(12, 6, 30) 0px 0px 0px 1px',
+    value: 'rgb(43, 37, 75) 0px 0px 0px 3px, rgb(194, 146, 255) 0px 0px 0px 4px, rgb(12, 6, 30) 0px 0px 0px 1px',
     role: 'Focus ring on midnight.',
   },
 ]
@@ -294,7 +302,7 @@ export const shadows: readonly ScalarToken[] = [
 /*
  * Semantic variables (spec 5.4). They switch with data-ground on <html>, and components use only
  * these, never a colour token directly. Values name a colour token, or a raw CSS value where
- * DESIGN.md or spec 5.3 gives one. Each mapping is listed in OPEN-QUESTIONS.md for review.
+ * spec 5.3 gives one. Each mapping is listed in OPEN-QUESTIONS.md for review.
  */
 export interface SemanticToken {
   readonly name: string
@@ -327,7 +335,7 @@ export const semantic: readonly SemanticToken[] = [
   { name: 'accent', paper: 'panel', night: 'night-bubble', role: 'Hover and highlighted rows: one surface step up (spec 5.3).' },
   { name: 'accent-foreground', paper: 'ink', night: 'white', role: 'Ink on the accent surface.' },
   { name: 'border', paper: 'rule', night: 'night-border', role: 'Hairline rules and dividers.' },
-  { name: 'input', paper: 'rule', night: 'night-border', role: 'C8: field outlines.' },
+  { name: 'input', paper: 'control-edge', night: 'night-ink-dim', role: 'The outline of fields and unchecked controls.' },
   { name: 'ring', paper: 'ink', night: 'violet-pale', role: 'Focus outline colour (spec 5.3: 2px Ink on Paper).' },
   { name: 'overlay', paper: 'veil', night: 'rgba(0, 0, 0, 0.6)', role: 'Overlay backdrop (spec 5.3).' },
   { name: 'destructive', paper: 'error', night: 'night-error', role: 'Form errors (ADR 0023) and the action that cannot be undone (ADR 0024).' },
@@ -342,7 +350,7 @@ export const semantic: readonly SemanticToken[] = [
   { name: 'alert-error', paper: 'error-wash', night: 'night-error-wash', role: 'The fill of an error alert.' },
   { name: 'alert-error-foreground', paper: 'error', night: 'night-error', role: 'The icon and title of an error alert.' },
   { name: 'secondary-on-card', paper: 'chip-end', night: 'night-fill', role: 'The quiet fill of chips, tracks and the current entry of a menu.' },
-  // The Minerva components (DESIGN.md, Components).
+  // The Minerva components (docs/components).
   { name: 'pill-foreground', paper: 'black', night: 'white', role: 'The label of the eyebrow pill.' },
   { name: 'sunken', paper: 'card-sunken', night: 'night-bubble', role: 'The reporter feedback card, and the quieter eyebrow pill.' },
   { name: 'anchor', paper: 'link-ink', night: 'white', role: 'Links in the footer.' },
@@ -351,19 +359,19 @@ export const semantic: readonly SemanticToken[] = [
   { name: 'info-flag-foreground', paper: 'info', night: 'info', role: 'The words of the info flag, on Paper only.' },
   { name: 'day-reports', paper: 'slot', night: 'slot', role: 'A day with reports in the activity calendar, on Paper only.' },
   { name: 'day-selected', paper: 'ink', night: 'ink', role: 'The selected day in the activity calendar, on Paper only.' },
-  // Single-token homes for the provisional pairs (spec 5.2, rule 1).
+  // One token for each use, so a colour can change without touching a component (spec 5.2).
   { name: 'weekday-ink', paper: 'label-dim', night: 'label-dim', role: 'The weekday labels in the activity calendar, on Paper only.' },
   { name: 'day-selected-ink', paper: 'white', night: 'white', role: 'The numeral on the selected day.' },
-  { name: 'toggle-track', paper: 'track', night: 'track', role: 'C6: the toggle track when off.' },
-  { name: 'focus-ring-night', paper: 'shadow:focus-night', night: 'shadow:focus-night', role: 'C7: the focus ring stack on midnight.' },
-  // Button fills (DESIGN.md Components). Paper: the Ink gradient with its top light. Midnight:
+  { name: 'toggle-track', paper: 'track', night: 'track', role: 'The switch track when off.' },
+  { name: 'focus-ring-night', paper: 'shadow:focus-night', night: 'shadow:focus-night', role: 'The focus ring stack on midnight.' },
+  // Button fills. Paper: the Ink gradient with its top light. Midnight:
   // the violet CTA gradient. Hover and press follow shadcn and mix from `primary` and `secondary`.
   { name: 'primary-fill', kind: 'fill', paper: 'gradient:primary', night: 'gradient:violet', role: 'Primary button, as a background image.' },
   { name: 'primary-inset', paper: 'shadow:inset-dark', night: 'none', role: 'Top light on the primary button.' },
 ]
 
 /*
- * Pairs the contrast script checks (spec section 12). Each one is a use that DESIGN.md describes.
+ * Pairs the contrast script checks (spec section 12). Each one is a use in a component.
  * `min` is 4.5 for text and 3 for controls and focus rings (WCAG 2.2 AA). A background may name a
  * gradient: then every stop is checked. Only pairs in contrast-exceptions.json may fail.
  */
@@ -407,8 +415,11 @@ export const contrastPairs: readonly ContrastPair[] = [
   // Paper: controls and focus
   { fg: 'ink', bg: 'paper', min: 3, use: 'Focus ring on Paper' },
   { fg: 'ink', bg: 'card', min: 3, use: 'Focus ring and toggle on-state on Card' },
-  { fg: 'track', bg: 'card', min: 3, use: 'Toggle track on Card' },
-  { fg: 'rule', bg: 'card', min: 3, use: 'Field outline on Card' },
+  { fg: 'track', bg: 'card', min: 3, use: 'Switch track on Card' },
+  { fg: 'track', bg: 'paper', min: 3, use: 'Switch track on Paper' },
+  { fg: 'white', bg: 'track', min: 3, use: 'Switch knob on the track' },
+  { fg: 'control-edge', bg: 'card', min: 3, use: 'Field outline on Card' },
+  { fg: 'control-edge', bg: 'paper', min: 3, use: 'Field outline on Paper' },
   // Night: text
   { fg: 'white', bg: 'night', min: 4.5, use: 'Headings on Midnight' },
   { fg: 'white', bg: 'night-card', min: 4.5, use: 'Headings on Night Card' },
@@ -431,7 +442,12 @@ export const contrastPairs: readonly ContrastPair[] = [
   { fg: 'white', bg: 'night-marker-wash', min: 4.5, use: 'Text of a warning on Midnight' },
   // Night: focus
   { fg: 'shadow:focus-night', bg: 'night', min: 3, use: 'Night focus ring on Midnight' },
-  { fg: 'night-border', bg: 'night-card', min: 3, use: 'Field outline on Night Card' },
+  { fg: 'shadow:focus-night', bg: 'night-card', min: 3, use: 'Night focus ring on Night Card' },
+  // Night: controls
+  { fg: 'track', bg: 'night-card', min: 3, use: 'Switch track on Night Card' },
+  { fg: 'night-card', bg: 'track', min: 3, use: 'Switch knob on the track on midnight' },
+  { fg: 'night-ink-dim', bg: 'night-card', min: 3, use: 'Field outline on Night Card' },
+  { fg: 'night-ink-dim', bg: 'night', min: 3, use: 'Field outline on Midnight' },
 ]
 
 /** The surface a translucent colour sits on, for compositing. */
@@ -449,7 +465,7 @@ export interface Surface {
   readonly purpose: string
 }
 
-/* DESIGN.md "Surfaces": the elevation order on each ground. */
+/* The elevation order on each ground. */
 export const surfaces: readonly Surface[] = [
   { level: '0', color: 'paper', ground: 'paper', purpose: 'Body ground for Report, Respond, Understand and Educate.' },
   { level: '1', color: 'panel', ground: 'paper', purpose: 'Bands and table rows, such as the quarantine list.' },

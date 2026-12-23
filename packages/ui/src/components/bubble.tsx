@@ -7,7 +7,7 @@ import { cn } from '../lib/cn.ts'
  * - `default` is the ground reversed, as in Badge, and not the primary fill: violet on Midnight marks
  *   the suggested next step (DESIGN.md).
  * - In `destructive` the words keep the full ink, as in Alert (ADR 0029).
- * - No `tinted` variant: it mixes a colour that DESIGN.md does not have. No BubbleReactions.
+ * - No `tinted` variant: it mixes a colour that is no token. No BubbleReactions.
  */
 
 export type BubbleVariant = 'default' | 'secondary' | 'muted' | 'outline' | 'ghost' | 'destructive'

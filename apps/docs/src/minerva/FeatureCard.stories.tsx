@@ -40,7 +40,7 @@ export const OnPaper = meta.story({
     const title = canvas.getByRole('heading', { level: 2, name: 'Report in seconds' })
     await expect(title).toBeVisible()
     await expectMeasures(title, { type: '18px / 300 / 23.4px / -0.2px', ink: '#242424' })
-    await expectMeasures(slot(canvasElement, 'feature-card-description'), { type: '16px / 300 / 24px / normal', ink: '#898989' })
+    await expectMeasures(slot(canvasElement, 'feature-card-description'), { type: '16px / 300 / 24px / normal', ink: '#6E6E6E' })
   },
 })
 

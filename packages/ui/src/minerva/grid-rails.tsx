@@ -2,7 +2,7 @@ import type { ComponentProps, ReactElement } from 'react'
 import { cn } from '../lib/cn.ts'
 
 /*
- * DESIGN.md, Layout: the grid is drawn. Two hairline rails run along the content column, and a small
+ * For websites (DESIGN.md, Choose the layout): the grid is drawn. Two hairline rails run along the content column, and a small
  * plus stands where a section rule crosses them. All of it is decoration, so it is hidden from screen
  * readers and never catches the pointer. The column is Container's.
  */

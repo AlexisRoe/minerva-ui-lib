@@ -10,7 +10,7 @@ import { SafeLink, type SafeLinkProps } from '../security/safe-link.tsx'
 
 export type BottomNavProps = ComponentProps<'nav'>
 
-/** Three to five main places at the bottom of a phone app. Named "Main" unless you set `aria-label`. */
+/** Three to five main places at the bottom of an app made only for phones. Named "Main" unless you set `aria-label`. */
 export function BottomNav({ className, children, ...props }: BottomNavProps): ReactElement {
   const { t } = useTranslation('ui')
   return (

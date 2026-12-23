@@ -1,6 +1,6 @@
 # 0024. Phase 2 review: a red destructive button, exception C8, higher budgets
 
-- **Status:** Accepted. What red means is extended by [0029](0029-red-alert-for-failures.md).
+- **Status:** Accepted. What red means is extended by [0029](0029-red-alert-for-failures.md). Decision 2 is replaced by [0032](0032-colours-that-pass-aa.md).
 - **Date:** 2026-12-23
 - **Decided by:** Owner, 23 December 2026, at the Phase 2 stop
 - **Related:** spec sections 5.2, 5.3 and 12, [0023](0023-error-colour-and-shadcn-interaction.md), `docs/design/OPEN-QUESTIONS.md` Q1, P2-4, P2-6

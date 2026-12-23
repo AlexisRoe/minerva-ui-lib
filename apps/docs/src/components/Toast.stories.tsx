@@ -136,6 +136,6 @@ export const OnMidnight = meta.story({
     await expect(copied).toHaveFocus()
     // Focus opens the stack, like hover.
     await expect(copied).toHaveAttribute('data-expanded')
-    await expect(getComputedStyle(copied).boxShadow).toContain('rgb(44, 43, 90) 0px 0px 0px 4px')
+    await expect(getComputedStyle(copied).boxShadow).toContain('rgb(194, 146, 255) 0px 0px 0px 4px')
   },
 })

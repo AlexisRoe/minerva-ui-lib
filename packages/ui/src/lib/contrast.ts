@@ -11,7 +11,7 @@ export interface Rgba {
   readonly a: number
 }
 
-/** Parses `#RRGGBB`, `rgb(r, g, b)` and `rgba(r, g, b, a)`, the only forms DESIGN.md uses. */
+/** Parses `#RRGGBB`, `rgb(r, g, b)` and `rgba(r, g, b, a)`, the only forms the tokens use. */
 export function parseColor(value: string): Rgba {
   const hex = /^#([0-9a-f]{6})$/i.exec(value.trim())
   if (hex?.[1]) {
@@ -50,7 +50,7 @@ export function contrastRatio(a: Rgba, b: Rgba): number {
   return (hi + 0.05) / (lo + 0.05)
 }
 
-/** Two decimals, as spec 5.2 and DESIGN.md write ratios. */
+/** Two decimals, as spec 5.2 writes ratios. */
 export function roundRatio(ratio: number): number {
   return Math.round(ratio * 100) / 100
 }

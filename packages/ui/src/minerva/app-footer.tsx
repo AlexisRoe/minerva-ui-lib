@@ -4,7 +4,7 @@ import { cn } from '../lib/cn.ts'
 import { SafeLink, type SafeLinkProps } from '../security/safe-link.tsx'
 
 /*
- * DESIGN.md, Layout: a matrix of links, one column per capability, with licence, version, language,
+ * For websites (DESIGN.md, Choose the layout): a matrix of links, one column per capability, with licence, version, language,
  * status and connectors on the left. It brings no links of its own (spec 6.4). Each list is named by
  * the title of its column.
  */

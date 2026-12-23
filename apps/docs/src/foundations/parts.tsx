@@ -4,8 +4,8 @@
  */
 import type { CSSProperties, ReactNode } from 'react'
 import { expect, within } from 'storybook/test'
+import exceptionsFile from '../../../../packages/ui/contrast-exceptions.json' with { type: 'json' }
 
-export { default as exceptionsFile } from '../../../../packages/ui/contrast-exceptions.json' with { type: 'json' }
 export { measurePair } from '../../../../packages/ui/src/lib/contrast.ts'
 export {
   colors,
@@ -20,6 +20,9 @@ export {
   text,
   tracking,
 } from '../../../../packages/ui/src/lib/tokens.ts'
+
+/** Pairs allowed below WCAG AA. The list may be empty, so its type is written here. */
+export const exceptions: readonly { foreground: string; background: string }[] = exceptionsFile.exceptions
 
 export function Page({ title, intro, children }: { title: string; intro: string; children: ReactNode }): ReactNode {
   return (

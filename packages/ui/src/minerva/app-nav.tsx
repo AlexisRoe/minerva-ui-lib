@@ -6,7 +6,7 @@ import { IconButton } from '../components/icon-button.tsx'
 import { cn } from '../lib/cn.ts'
 
 /*
- * DESIGN.md, Layout: a floating white pill at the top, with the logo left, the sections in the centre
+ * For websites (DESIGN.md, Choose the layout): a floating white pill at the top, with the logo left, the sections in the centre
  * and the actions right. It brings no links of its own: every route belongs to the app (spec 6.4).
  *
  * Below 1024px the sections move into a drawer behind a menu button (OPEN-QUESTIONS P6-3), so the bar

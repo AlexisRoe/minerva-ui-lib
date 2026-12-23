@@ -127,7 +127,7 @@ export const OpenOnMidnight = meta.story({
     // The focused option shows the night ring.
     const all = screen.getByRole('option', { name: 'All teams' })
     await waitFor(() => expect(all).toHaveFocus())
-    await expect(getComputedStyle(all).boxShadow).toContain('rgb(44, 43, 90) 0px 0px 0px 4px')
+    await expect(getComputedStyle(all).boxShadow).toContain('rgb(194, 146, 255) 0px 0px 0px 4px')
   },
 })
 

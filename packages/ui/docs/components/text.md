@@ -39,7 +39,7 @@ Other props go to the `<p>`. Data attribute: `data-size`.
 ## What must stay as it is, and why?
 
 - Keep `body` for anything longer than two lines. Small light text is tiring to read.
-- Don't use grey for something people have to act on. Its contrast is low.
+- Don't use grey for something people have to act on. It reads as less important.
 
 ## Keyboard and screen reader
 

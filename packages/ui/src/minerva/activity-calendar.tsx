@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { cn } from '../lib/cn.ts'
 
 /*
- * DESIGN.md, Activity Day Cell. It counts what a team reported, never what one person did: the props
+ * It counts what a team reported, never what one person did: the props
  * take dates and numbers, and there is no place for a name (threat model TM9). Both components are
  * closed on purpose (spec 6.2): no children.
  *

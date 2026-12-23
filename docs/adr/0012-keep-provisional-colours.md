@@ -1,6 +1,6 @@
 # 0012. Keep the DESIGN.md colours for now, as recorded provisional exceptions
 
-- **Status:** Accepted
+- **Status:** Replaced by [0032](0032-colours-that-pass-aa.md)
 - **Date:** 2026-12-22
 - **Decided by:** Owner, 22 December 2026 (`docs/specs/INITIAL.md`, sections 5.2 and 15)
 - **Related:** `docs/design/DESIGN.md` "Provisional colours", spec section 5.2
