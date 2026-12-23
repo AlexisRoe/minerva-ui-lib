@@ -3,10 +3,20 @@
   "compilerOptions": {
     // dom: browser callbacks in the Playwright scripts, and the package code its tests import.
     "lib": ["es2024", "dom", "dom.iterable"],
+    // The package's component tests render with react-dom/server.
+    "jsx": "react-jsx",
     "types": ["node"]
   },
   // Node-side code: repository scripts, tests (including the package's), and the font settings.
-  "include": ["scripts/**/*.ts", "tests/**/*.ts", "vitest.config.ts", "packages/ui/src/**/*.test.ts", "packages/ui/tests/**/*.ts", "tools/fonts/settings.ts"],
+  "include": [
+    "scripts/**/*.ts",
+    "tests/**/*.ts",
+    "vitest.config.ts",
+    "packages/ui/src/**/*.test.ts",
+    "packages/ui/src/**/*.test.tsx",
+    "packages/ui/tests/**/*.ts",
+    "tools/fonts/settings.ts"
+  ],
   // generate-icons.ts imports sharp, which arrives with the CLI in Phase 7 (spec section 6.6).
   // It moves to packages/ui/src/cli/icons.ts then and is type-checked from there.
   // tools/fonts/subset.ts imports subset-font, which only `pnpm fonts` installs.

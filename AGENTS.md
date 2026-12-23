@@ -42,6 +42,7 @@ Instructions for coding agents and people who change this library. Apps that *us
 | `pnpm typecheck` | `tsc --noEmit` on every package |
 | `pnpm lint` | `biome ci .` |
 | `pnpm test` | Vitest: unit tests, and every story in Chromium with axe |
+| `pnpm test:coverage` | Unit tests with line coverage; fails below 90% in `security/` (spec 12) |
 | `pnpm build` | Builds `packages/ui` with tsdown, publint and attw |
 | `pnpm build:docs` | Builds Storybook (`apps/docs`) and writes its `_headers`. Cloudflare runs this; don't rename it (spec 10.2) |
 

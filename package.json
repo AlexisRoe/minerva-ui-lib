@@ -34,9 +34,10 @@
     "lint": "biome ci .",
     "format": "biome check --write .",
     "test": "vitest run",
+    "test:coverage": "vitest run --project unit --coverage",
     "build": "pnpm --filter minerva-ui-lib build",
     "build:docs": "pnpm --filter @minerva/docs build",
-    "verify": "pnpm check:pinned && pnpm check:generated && pnpm check:contrast && pnpm typecheck && pnpm lint && pnpm test && pnpm build && pnpm check:consumer && pnpm build:docs && pnpm check:docs-csp"
+    "verify": "pnpm check:pinned && pnpm check:generated && pnpm check:contrast && pnpm typecheck && pnpm lint && pnpm test && pnpm test:coverage && pnpm build && pnpm check:consumer && pnpm build:docs && pnpm check:docs-csp"
   },
   "devDependencies": {
     "@biomejs/biome": "catalog:",

@@ -9,10 +9,21 @@ export default defineConfig({
         test: {
           name: 'unit',
           environment: 'node',
-          include: ['tests/**/*.test.ts', 'packages/ui/src/**/*.test.ts', 'packages/ui/tests/**/*.test.ts'],
+          include: ['tests/**/*.test.ts', 'packages/ui/src/**/*.test.{ts,tsx}', 'packages/ui/tests/**/*.test.ts'],
         },
       },
       'apps/docs/vitest.config.ts',
     ],
+    // `pnpm test:coverage`: line coverage of the unit tests (spec section 12). security/ must
+    // reach 90%; app/ and cli/ join the threshold in the phases that build them.
+    coverage: {
+      provider: 'v8',
+      include: ['packages/ui/src/**/*.{ts,tsx}'],
+      exclude: ['**/*.test.{ts,tsx}'],
+      reporter: ['text-summary', 'text'],
+      thresholds: {
+        'packages/ui/src/security/**': { lines: 90 },
+      },
+    },
   },
 })
