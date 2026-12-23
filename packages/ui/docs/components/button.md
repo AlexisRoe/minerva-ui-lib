@@ -28,7 +28,7 @@ import { Button } from 'minerva-ui-lib/components/button'
 | --- | --- | --- | --- |
 | `variant` | `'primary' \| 'secondary' \| 'ghost' \| 'destructive'` | `'primary'` | |
 | `disabled` | `boolean` | `false` | Write the reason beside it. |
-| `render` | element or function | | Renders another element, such as a link, with the button's styles and behaviour. |
+| `render` | element or function | | Renders another element with the button's styles and behaviour. Not for links: they would be announced as buttons. |
 | `className` | string or function of state | | Layout only, such as `mt-6 w-full`. |
 
 Other props go to the `<button>` element. Data attributes: `data-variant`, `data-disabled`.
@@ -45,6 +45,7 @@ Hover and press follow shadcn (ADR 0023). On hover, `primary` shows its flat col
 1. Pick a `variant`.
 2. Place it with `className`: `className="w-full sm:w-auto"`.
 3. Compose: `<DialogClose render={<Button variant="secondary" />}>Keep in quarantine</DialogClose>`.
+4. A link that should look like a button takes the classes only: `<Link href="/lessons" className={`${buttonVariants({ variant: 'primary' })} no-underline`}>`.
 
 ## What must stay as it is, and why?
 

@@ -25,6 +25,17 @@ export const uiEn = {
     /** What screen readers call the input, instead of "edit text". */
     role: 'Number field',
   },
+  pagination: {
+    /** What screen readers call the navigation. */
+    label: 'Pagination',
+    previous: 'Previous',
+    next: 'Next',
+    /** The full names, for screen readers and for narrow screens, where only the arrow shows. */
+    previousPage: 'Go to previous page',
+    nextPage: 'Go to next page',
+    /** The three dots that stand for pages left out. */
+    more: 'More pages',
+  },
   searchField: {
     clear: 'Clear search',
   },
