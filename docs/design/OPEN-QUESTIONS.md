@@ -28,7 +28,7 @@ No value in the supplied CSS differs from DESIGN.md.
 
 ## Gaps filled by the spec (section 5.3), for review
 
-The spec fills these gaps in DESIGN.md. They are in use unless you change them (spec section 15, Q1: default yes).
+The spec fills these gaps in DESIGN.md. They are provisional: in use now, decided by the owner at the Phase 2 stop after seeing them in Button, Dialog and Field (decision of 23 December 2026, spec section 15, Q1).
 
 | Gap | Value used |
 | --- | --- |

@@ -913,7 +913,7 @@ Continue with the default on these unless the owner says otherwise.
 
 | # | Question | Default |
 | --- | --- | --- |
-| Q1 | Are the gap values in 5.3 accepted? | Yes |
+| Q1 | Are the gap values in 5.3 accepted? | Provisional. The owner decides at the Phase 2 stop, after seeing them in Button, Dialog and Field (23 December 2026) |
 | Q2 | Languages at launch | English, with the structure ready for more |
 | Q3 | Logo | Decided 23 December 2026: final, in `packages/ui/assets/logo/` (section 6.5, ADR 0014) |
 | Q4 | Code host | GitHub |
