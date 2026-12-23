@@ -1,0 +1,122 @@
+import { Button } from 'minerva-ui-lib/components/button'
+import { Popover, PopoverClose, PopoverContent, PopoverDescription, PopoverHeader, PopoverTitle, PopoverTrigger } from 'minerva-ui-lib/components/popover'
+import { expect, screen, userEvent, waitFor, within } from 'storybook/test'
+import preview from '../../.storybook/preview.tsx'
+
+const meta = preview.meta({
+  title: 'Components/Popover',
+  component: Popover,
+  // The popover renders in a portal on body, so axe checks the whole page.
+  parameters: { layout: 'centered', grounds: ['paper', 'night'], a11y: { context: 'body' } },
+})
+
+function Held({ onCard = false }: { onCard?: boolean }) {
+  return (
+    <div className={onCard ? 'rounded-xl bg-card p-6' : undefined}>
+      <Popover>
+        <PopoverTrigger render={<Button variant="secondary" />}>Why was this held?</PopoverTrigger>
+        <PopoverContent>
+          <PopoverHeader>
+            <PopoverTitle>Held for review</PopoverTitle>
+            <PopoverDescription>The sender's address was registered two days ago.</PopoverDescription>
+          </PopoverHeader>
+          <PopoverClose render={<Button variant="secondary" />}>Close</PopoverClose>
+        </PopoverContent>
+      </Popover>
+    </div>
+  )
+}
+
+async function openWithKeyboard(canvasElement: HTMLElement): Promise<HTMLElement> {
+  await userEvent.tab()
+  await expect(within(canvasElement).getByRole('button', { name: 'Why was this held?' })).toHaveFocus()
+  await userEvent.keyboard('{Enter}')
+  return screen.findByRole('dialog', { name: 'Held for review' })
+}
+
+/** Opens with the keyboard, moves focus in, closes on Escape and returns focus. */
+export const Keyboard = meta.story({
+  name: 'Keyboard',
+  render: () => <Held />,
+  play: async ({ canvasElement }) => {
+    const popover = await openWithKeyboard(canvasElement)
+    await expect(popover).toHaveAccessibleDescription(/two days ago/)
+    await waitFor(() => expect(within(popover).getByRole('button', { name: 'Close' })).toHaveFocus())
+    await userEvent.keyboard('{Escape}')
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+    await expect(within(canvasElement).getByRole('button', { name: 'Why was this held?' })).toHaveFocus()
+    // The close button inside works too.
+    await userEvent.keyboard('{Enter}')
+    await userEvent.click(await screen.findByRole('button', { name: 'Close' }))
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+  },
+})
+
+/** Left open, so axe and the contrast check run on it. */
+export const OpenOnPaper = meta.story({
+  name: 'Open on Paper',
+  globals: { ground: 'paper' },
+  render: () => <Held />,
+  play: async ({ canvasElement }) => {
+    await openWithKeyboard(canvasElement)
+  },
+})
+
+/** Over a Night Card, the hairline ring is what separates the popover from the card. */
+export const OpenOnMidnight = meta.story({
+  name: 'Open on Midnight',
+  globals: { ground: 'night' },
+  render: () => <Held onCard={true} />,
+  play: async ({ canvasElement }) => {
+    const popover = await openWithKeyboard(canvasElement)
+    await expect(getComputedStyle(popover).backgroundColor).toBe('rgb(21, 20, 46)')
+    await expect(getComputedStyle(popover).boxShadow).toContain('rgb(53, 47, 75) 0px 0px 0px 1px')
+  },
+})
+
+/** With nothing to press inside, focus goes to the panel, which is no control and shows no ring. */
+export const TextOnly = meta.story({
+  name: 'Text only, named by aria-label',
+  render: () => (
+    <Popover>
+      <PopoverTrigger render={<Button variant="secondary" />}>What is this?</PopoverTrigger>
+      <PopoverContent aria-label="About the report button" side="right">
+        <PopoverDescription>The report button sends an email to your security team.</PopoverDescription>
+      </PopoverContent>
+    </Popover>
+  ),
+  play: async ({ canvasElement }) => {
+    await userEvent.tab()
+    await userEvent.keyboard('{Enter}')
+    const popover = await screen.findByRole('dialog', { name: 'About the report button' })
+    await waitFor(() => expect(popover).toHaveFocus())
+    await expect(getComputedStyle(popover).outlineStyle).toBe('none')
+    await userEvent.click(canvasElement)
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+    await expect(within(canvasElement).getByRole('button')).toBeVisible()
+  },
+})
+
+/** In development, a popover without a name logs an error that says how to fix it. */
+export const MissingTitle = meta.story({
+  name: 'Development error: no title',
+  // For the tests only: the built Storybook is a production build, which logs nothing.
+  tags: ['!dev', '!autodocs'],
+  render: () => (
+    <Popover>
+      <PopoverTrigger render={<Button variant="secondary" />}>Open</PopoverTrigger>
+      <PopoverContent>
+        <PopoverClose render={<Button variant="secondary" />}>Close</PopoverClose>
+      </PopoverContent>
+    </Popover>
+  ),
+  play: async ({ canvasElement }) => {
+    await userEvent.click(within(canvasElement).getByRole('button', { name: 'Open' }))
+    await screen.findByRole('dialog')
+    const error = console.error as unknown as { mock: { calls: unknown[][] }; mockClear: () => void }
+    await waitFor(() => expect(error.mock.calls.flat().join(' ')).toContain('PopoverContent has no PopoverTitle'))
+    error.mockClear()
+    await userEvent.keyboard('{Escape}')
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+  },
+})

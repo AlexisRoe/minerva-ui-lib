@@ -7,7 +7,7 @@ Detail or a short task beside the page, such as the findings for one email in a 
 ## When should I use something else?
 
 - A decision: `Dialog`. One that cannot be undone: `AlertDialog`.
-- A few lines about one element: `Popover` (Phase 4).
+- A few lines about one element: `Popover`.
 - Something people need to link to or keep open while they work: a page.
 
 ## How do I import it?

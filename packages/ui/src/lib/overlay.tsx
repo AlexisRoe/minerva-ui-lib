@@ -1,7 +1,7 @@
 import { type Context, createContext, type ReactElement, type RefObject, use, useEffect } from 'react'
 import { cn } from './cn.ts'
 
-/* Shared by the components that cover the page: Dialog and AlertDialog. */
+/* Shared by the components that open above the page. */
 
 const fade = 'transition-opacity duration-120 data-starting-style:opacity-0 data-ending-style:opacity-0'
 /* The panel also zooms from 95%, as in shadcn (OPEN-QUESTIONS P2-9). Reduced motion turns it off. */
@@ -16,6 +16,13 @@ export const panelClass: string = cn(
   'fixed top-1/2 left-1/2 z-50 grid w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 gap-4',
   'rounded-xl bg-popover p-6 text-popover-foreground shadow-card',
   // Secondary buttons on a white card take the darker fill (DESIGN.md, Secondary Button).
+  '[--secondary:var(--secondary-on-card)] [--secondary-fill:var(--secondary-fill-on-card)]',
+  fadeAndZoom,
+)
+
+/** A small panel placed next to its trigger (DESIGN.md, List Popup): card shadow and hairline ring. */
+export const popupClass: string = cn(
+  'origin-(--transform-origin) rounded-lg bg-popover text-popover-foreground shadow-card ring-1 ring-border',
   '[--secondary:var(--secondary-on-card)] [--secondary-fill:var(--secondary-fill-on-card)]',
   fadeAndZoom,
 )
