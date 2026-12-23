@@ -1,0 +1,87 @@
+import { Field, FieldDescription, FieldError, FieldLabel } from 'minerva-ui-lib/components/field'
+import { NumberField, NumberFieldDecrement, NumberFieldGroup, NumberFieldIncrement, NumberFieldInput } from 'minerva-ui-lib/components/number-field'
+import { expect, userEvent, within } from 'storybook/test'
+import preview from '../../.storybook/preview.tsx'
+
+const meta = preview.meta({
+  title: 'Components/NumberField',
+  component: NumberField,
+  parameters: { layout: 'centered', grounds: ['paper', 'night'] },
+})
+
+function Days({ invalid = false, disabled = false }: { invalid?: boolean; disabled?: boolean }) {
+  return (
+    <div className="w-72 rounded-xl bg-card p-6 shadow-card">
+      <Field invalid={invalid} disabled={disabled} name="days">
+        <FieldLabel>Days in quarantine</FieldLabel>
+        <NumberField defaultValue={30} min={1} max={90}>
+          <NumberFieldGroup>
+            <NumberFieldDecrement />
+            <NumberFieldInput />
+            <NumberFieldIncrement />
+          </NumberFieldGroup>
+        </NumberField>
+        <FieldDescription>{disabled ? 'Set by your organisation.' : 'From 1 to 90.'}</FieldDescription>
+        <FieldError>Enter a number from 1 to 90.</FieldError>
+      </Field>
+    </div>
+  )
+}
+
+/** Arrows step, Home and End go to the limits, and typing works. The buttons are for the mouse. */
+export const OnPaper = meta.story({
+  name: 'NumberField on Paper',
+  globals: { ground: 'paper' },
+  render: () => <Days />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const input = canvas.getByRole('textbox', { name: 'Days in quarantine' })
+    await expect(input).toHaveAccessibleDescription('From 1 to 90.')
+    await userEvent.tab()
+    await expect(input).toHaveFocus()
+    await expect(getComputedStyle(input).outlineWidth).toBe('2px')
+    await userEvent.keyboard('{ArrowUp}')
+    await expect(input).toHaveValue('31')
+    await userEvent.click(canvas.getByRole('button', { name: 'Decrease' }))
+    await expect(input).toHaveValue('30')
+    await userEvent.click(canvas.getByRole('button', { name: 'Increase' }))
+    await expect(input).toHaveValue('31')
+    // Typing past the limit is corrected when focus leaves.
+    await userEvent.clear(input)
+    await userEvent.type(input, '400')
+    await userEvent.tab()
+    await expect(input).toHaveValue('90')
+    await expect(canvas.getByRole('button', { name: 'Increase' })).toBeDisabled()
+  },
+})
+
+/** On Night Card. */
+export const OnMidnight = meta.story({
+  name: 'NumberField on Midnight',
+  globals: { ground: 'night' },
+  render: () => <Days />,
+  play: async ({ canvasElement }) => {
+    await expect(getComputedStyle(within(canvasElement).getByRole('textbox', { name: 'Days in quarantine' })).backgroundColor).toBe('rgb(21, 20, 46)')
+  },
+})
+
+/** Invalid: the ring goes around the whole field (ADR 0023). */
+export const Invalid = meta.story({
+  render: () => <Days invalid />,
+  play: async ({ canvasElement }) => {
+    const input = within(canvasElement).getByRole('textbox', { name: 'Days in quarantine' })
+    await expect(input).toHaveAttribute('aria-invalid', 'true')
+    await expect(input).toHaveAccessibleDescription(/Check this: Enter a number/)
+    await expect(getComputedStyle(input).boxShadow).toBe('rgb(198, 40, 40) 0px 0px 0px 2px inset')
+  },
+})
+
+/** Disabled, with the written reason (spec 5.3). */
+export const Disabled = meta.story({
+  render: () => <Days disabled />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await expect(canvas.getByRole('textbox', { name: 'Days in quarantine' })).toBeDisabled()
+    await expect(canvas.getByRole('button', { name: 'Increase' })).toBeDisabled()
+  },
+})

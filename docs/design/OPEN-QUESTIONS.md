@@ -39,10 +39,11 @@ None open (23 December 2026). All moved to "Decided".
 
 ## Smaller points
 
-None open (23 December 2026).
-
 | # | Question | Default until decided |
 | --- | --- | --- |
+| P4-1 | The fill of a checked checkbox, a selected radio button and the chosen part of a slider. shadcn uses `primary`, which is violet on Midnight | `foreground`: Ink on Paper, as with shadcn, and white on Midnight. DESIGN.md keeps violet for the suggested next step. |
+| P4-2 | DESIGN.md and spec 5.3 describe the toggle on Paper only (track Ink when on, knob white) | On Midnight the track is white when on and the knob Night Card, because an Ink track cannot be seen on Night Card. The off track stays `--toggle-track` (C6). Size 36 by 20px, close to shadcn's 32 by 18px. |
+| P4-3 | The edge of a list popup. DESIGN.md describes cards and dialogs, not menus, and on Midnight a Night Card popup over a Night Card cannot be told apart | The card shadow with a 1px hairline ring (`--border`), as a shadow and not a border. shadcn has the same ring in its own colour. 12px radius, 8px for the options. |
 
 ## Decided
 
