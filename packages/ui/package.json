@@ -34,6 +34,10 @@
       "types": "./dist/components/input.d.mts",
       "default": "./dist/components/input.mjs"
     },
+    "./components/label": {
+      "types": "./dist/components/label.d.mts",
+      "default": "./dist/components/label.mjs"
+    },
     "./components/textarea": {
       "types": "./dist/components/textarea.d.mts",
       "default": "./dist/components/textarea.mjs"
