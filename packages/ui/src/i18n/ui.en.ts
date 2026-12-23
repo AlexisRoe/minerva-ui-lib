@@ -156,11 +156,23 @@ export const uiEn = {
     /** What screen readers call the box around a table that is too wide for its place. */
     scrolls: 'Table, scrolls sideways',
   },
+  timeSlots: {
+    /** After a time that is no longer free, for screen readers. */
+    full: 'full',
+  },
   toast: {
     /** The button that dismisses a toast. */
     close: 'Dismiss',
     /** What screen readers call the corner where toasts appear. */
     region: 'Notifications',
+  },
+  weekCalendar: {
+    /** What screen readers call the buttons that choose the day where there is room for one only. */
+    day: 'Day',
+    empty: 'No meetings',
+    /** After the time of the current meeting. */
+    now: 'now',
+    times: '{{start}} to {{end}}',
   },
 } as const
 
