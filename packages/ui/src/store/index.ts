@@ -1,0 +1,77 @@
+import { create, type StateCreator, type StoreApi, type UseBoundStore } from 'zustand'
+import { devtools, type PersistOptions, persist } from 'zustand/middleware'
+import { onClientReset, runClientResets } from '../lib/client-state.ts'
+
+export interface AppStorePersistence<T> {
+  /**
+   * The keys to keep in the browser, by name. Everything else stays in memory. Never list tokens,
+   * email content, or anything about a named employee.
+   */
+  keys: readonly (keyof T & string)[]
+  /** Raise it when the meaning of a key changes. What an older version stored is then ignored. */
+  version?: number | undefined
+}
+
+export interface AppStoreOptions<T> {
+  /** Off unless you list the keys. */
+  persist?: AppStorePersistence<T> | undefined
+}
+
+export type AppStore<T> = UseBoundStore<StoreApi<T>>
+
+function pick<T extends object>(state: T, keys: readonly (keyof T & string)[]): Partial<T> {
+  const picked: Partial<T> = {}
+  for (const key of keys) if (Object.hasOwn(state, key)) picked[key] = state[key]
+  return picked
+}
+
+/**
+ * A Zustand store for client state that several distant components need. Data from the server
+ * belongs in React Query, view state people can share in the URL, the rest in `useState`.
+ *
+ * `resetClientState` returns it to its first state. The name shows in Redux DevTools, in
+ * development only, and is the storage key when `persist` is on, so give each store its own.
+ */
+export function createAppStore<T extends object>(name: string, initializer: StateCreator<T>, options: AppStoreOptions<T> = {}): AppStore<T> {
+  const { persist: persistence } = options
+  let creator = initializer
+  let clearStorage: (() => void) | undefined
+
+  if (persistence && persistence.keys.length > 0) {
+    const { keys, version = 0 } = persistence
+    const persistOptions: PersistOptions<T, Partial<T>> = {
+      name,
+      version,
+      partialize: (state) => pick(state, keys),
+      // Only the listed keys come back, whatever the storage holds.
+      merge: (stored, current) => ({ ...current, ...pick((stored ?? {}) as T, keys) }),
+      // An older version is dropped. Without this, Zustand logs an error.
+      migrate: () => ({}),
+    }
+    const persisted = persist(initializer, persistOptions)
+    creator = (set, get, api) => {
+      const state = (persisted as unknown as StateCreator<T>)(set, get, api)
+      clearStorage = () => (api as unknown as { persist?: { clearStorage: () => void } }).persist?.clearStorage()
+      return state
+    }
+  }
+  if (process.env.NODE_ENV !== 'production') creator = devtools(creator, { name }) as unknown as StateCreator<T>
+
+  const store = create<T>()(creator)
+  onClientReset(() => {
+    store.setState(store.getInitialState(), true)
+    // Last, because setting the state writes to the storage again.
+    clearStorage?.()
+  })
+  return store
+}
+
+/**
+ * Clears the React Query cache of every `createQueryClient` and returns every `createAppStore` to
+ * its first state, its stored keys included. Call it at sign-out, so that the next person at a
+ * shared computer sees nothing of the last one. `useState` inside mounted components is out of its
+ * reach: leave the signed-in pages as well.
+ */
+export function resetClientState(): void {
+  runClientResets()
+}

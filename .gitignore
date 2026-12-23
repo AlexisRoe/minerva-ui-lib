@@ -164,6 +164,7 @@ storybook-static/
 # Vitest browser mode: screenshots and attachments written when a story test fails.
 __screenshots__/
 .vitest-attachments/
+.vitest/
 
 # Copied from the root by the package build (spec section 4, "Build").
 packages/ui/THIRD-PARTY-NOTICES.md

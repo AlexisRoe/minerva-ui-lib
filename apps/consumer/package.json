@@ -2,7 +2,7 @@
   "name": "@minerva/consumer",
   "private": true,
   "type": "module",
-  "description": "Test app: installs the packed minerva-ui-lib tarball like a real app and runs under the full CSP (spec section 14, Phase 2). Not published, not in the workspace.",
+  "description": "Test app: installs the packed minerva-ui-lib tarball like a real app and runs under the full CSP (spec section 14, Phases 2 and 5). Not published, not in the workspace.",
   "license": "MIT",
   "packageManager": "pnpm@12.30.1",
   "scripts": {
@@ -11,14 +11,18 @@
     "preview": "vite preview",
     "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.node.json",
     "lint": "biome ci .",
-    "size": "node scripts/size.ts"
+    "size": "node scripts/size.ts",
+    "test": "vitest run"
   },
   "dependencies": {
+    "@tanstack/react-query": "5.108.9",
     "i18next": "27.2.15",
     "minerva-ui-lib": "file:.pack/minerva-ui-lib.tgz",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "react-i18next": "18.0.4"
+    "react-i18next": "18.0.4",
+    "react-router": "8.5.5",
+    "zustand": "5.1.0"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.11",
@@ -27,8 +31,11 @@
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react": "6.3.1",
+    "@vitest/browser-playwright": "5.1.2",
+    "playwright": "1.66.1",
     "tailwindcss": "4.3.5",
     "typescript": "7.1.2",
-    "vite": "8.4.4"
+    "vite": "8.4.4",
+    "vitest": "5.1.2"
   }
 }

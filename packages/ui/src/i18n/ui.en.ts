@@ -15,6 +15,12 @@ export const uiEn = {
     /** The button that opens the list. */
     open: 'Show options',
   },
+  errorPage: {
+    /** The page shown instead of the app when something in it failed. */
+    title: 'This page could not be shown',
+    description: 'Something went wrong on our side. Reload the page, or try again in a few minutes.',
+    reload: 'Reload page',
+  },
   field: {
     /** Starts every error message (spec 5.3, "Invalid field"). */
     errorPrefix: 'Check this:',
@@ -22,6 +28,11 @@ export const uiEn = {
   navigationMenu: {
     /** What screen readers call the navigation, unless the app names it. */
     label: 'Main',
+  },
+  notFoundPage: {
+    title: 'This page does not exist',
+    description: 'The link may be old, or the page has moved.',
+    home: 'Go to the start page',
   },
   numberField: {
     decrease: 'Decrease',

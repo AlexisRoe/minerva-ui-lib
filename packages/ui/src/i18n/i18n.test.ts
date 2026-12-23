@@ -34,4 +34,47 @@ describe('createI18n', () => {
   it('refuses a fallback that is not a supported language', () => {
     expect(() => createI18n({ languages: ['de'], fallback: 'en' })).toThrow(/fallback "en"/)
   })
+
+  it.each([
+    [['fr', 'de-AT', 'en'], 'de'],
+    [['DE'], 'de'],
+    [['fr'], 'en'],
+  ])('starts in the first supported language of a browser set to %j', (languages, expected) => {
+    vi.stubGlobal('navigator', { languages })
+    expect(createI18n({ languages: ['en', 'de'], fallback: 'en' }).language).toBe(expected)
+    vi.unstubAllGlobals()
+  })
+
+  describe('with a language loaded on demand', () => {
+    const en = { app: { hello: 'Hello' } }
+
+    it('loads it once, when it is first used', async () => {
+      const de = vi.fn(async () => ({ default: { app: { hello: 'Hallo' } } }))
+      const i18n = createI18n({ languages: ['en', 'de'], fallback: 'en', language: 'en', resources: { en, de } })
+      expect(i18n.t('hello')).toBe('Hello')
+      expect(de).not.toHaveBeenCalled()
+      await i18n.changeLanguage('de')
+      expect(i18n.t('hello')).toBe('Hallo')
+      expect(i18n.t('field.errorPrefix', { ns: 'ui' })).toBe(uiEn.field.errorPrefix)
+      await i18n.changeLanguage('en')
+      await i18n.changeLanguage('de')
+      expect(de).toHaveBeenCalledTimes(1)
+    })
+
+    it('starts in it, once it has loaded', async () => {
+      const i18n = createI18n({ languages: ['en', 'de'], fallback: 'en', language: 'de', resources: { en, de: async () => ({ app: { hello: 'Hallo' } }) } })
+      await vi.waitFor(() => expect(i18n.hasLoadedNamespace('app')).toBe(true))
+      expect(i18n.t('hello')).toBe('Hallo')
+    })
+
+    it('falls back and says so when it cannot be loaded', async () => {
+      const log = vi.spyOn(console, 'error').mockImplementation(() => undefined)
+      const de = () => Promise.reject(new Error('offline'))
+      const i18n = createI18n({ languages: ['en', 'de'], fallback: 'en', language: 'en', resources: { en, de } })
+      await i18n.changeLanguage('de')
+      expect(i18n.t('hello')).toBe('Hello')
+      expect(log).toHaveBeenCalledWith(expect.stringContaining('"de" could not be loaded'), expect.any(Error))
+      log.mockRestore()
+    })
+  })
 })

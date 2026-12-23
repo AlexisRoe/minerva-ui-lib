@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 /*
- * The Phase 2 gate (spec section 14): the consumer app installs the packed tarball and runs under
- * the full CSP with zero violations, and Button is within budget.
+ * The gates of Phases 2 and 5 (spec section 14): the consumer app installs the packed tarball, uses
+ * every factory, and runs under the full CSP with zero violations, and Button is within budget.
  *
  *  1. Pack packages/ui (run `pnpm build` first) into apps/consumer/.pack/.
  *  2. Install it in apps/consumer. The lockfile is committed; only the tarball's integrity line
  *     may differ, because the package changes with every commit. Anything else fails.
- *  3. Type-check, lint, build and size-check the consumer app with the shipped presets.
+ *  3. Type-check, lint, test, build and size-check the consumer app with the shipped presets.
  *  4. Open it in Chromium three ways, each with the real policy, and use every component:
  *     the built files served with dist-headers/security-headers.json, Vite's preview server,
  *     and Vite's dev server with its nonce.
@@ -120,6 +120,37 @@ async function useTheApp(page: Page): Promise<void> {
   if (!fonts.some((f) => f.includes('Inter'))) throw new Error(`Inter did not load (loaded: ${fonts.join(', ') || 'none'}).`)
 }
 
+/** The app foundation (spec section 7): router, query, store, language, toast, ground and reset. */
+async function useTheFoundation(page: Page): Promise<void> {
+  const title = (text: string) => page.waitForFunction((wanted) => document.title === wanted, `${text} · Minerva consumer test`)
+  const ground = (): Promise<string | undefined> => page.evaluate(() => document.documentElement.dataset.ground)
+  const stored = async (): Promise<string | undefined> => {
+    const { origins } = await page.context().storageState()
+    return origins.flatMap((origin) => origin.localStorage).find((item) => item.name === 'table-settings')?.value
+  }
+  await title('Quarantine')
+
+  await page.getByRole('link', { name: 'Reports' }).click()
+  await page.getByText('Parcel waiting').waitFor()
+  await title('Reports')
+  await page.waitForFunction(() => document.activeElement?.tagName === 'H1')
+  if ((await ground()) !== 'night') throw new Error('useGround did not set Midnight.')
+  await page.getByRole('button', { name: 'Compact rows' }).click()
+  await page.locator('ul[data-compact]').waitFor()
+  if (!(await stored())?.includes('"compact":true')) throw new Error('The store did not keep its listed key.')
+  if ((await stored())?.includes('opened')) throw new Error('The store kept a key that is not listed.')
+
+  await page.getByRole('button', { name: 'Sign out' }).click()
+  await page.getByRole('dialog', { name: 'You are signed out.' }).waitFor()
+  await title('Quarantine')
+  if ((await stored()) !== undefined) throw new Error('resetClientState left something in the browser storage.')
+  if ((await ground()) !== 'paper') throw new Error('useGround did not restore Paper.')
+
+  const response = await page.goto(new URL('/nowhere', page.url()).href)
+  if (!response?.ok()) throw new Error('The server has no fallback to index.html.')
+  await page.getByRole('heading', { name: 'This page does not exist' }).waitFor()
+}
+
 async function check(target: string, url: string, failures: string[]): Promise<void> {
   for (const engine of engines) await checkIn(engine, `${target}, ${engine.name()}`, url, failures)
 }
@@ -135,6 +166,7 @@ async function checkIn(engine: (typeof engines)[number], name: string, url: stri
       failures.push(`${name}: the response has no full policy (${policy || 'none'})`)
     try {
       await useTheApp(page)
+      await useTheFoundation(page)
     } catch (error) {
       failures.push(`${name}: ${(error as Error).message.split('\n')[0]}`)
     }
@@ -151,6 +183,7 @@ async function checkIn(engine: (typeof engines)[number], name: string, url: stri
 packAndInstall()
 run('pnpm', ['typecheck'], app)
 run('pnpm', ['lint'], app)
+run('pnpm', ['test'], app)
 run('pnpm', ['build'], app)
 run('pnpm', ['size'], app)
 

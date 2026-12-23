@@ -55,9 +55,9 @@ jobs:
         run: pnpm typecheck
       - name: Lint and format
         run: pnpm lint
-      - name: Unit and Storybook tests
+      - name: Unit, browser and Storybook tests
         run: pnpm test
-      - name: Unit coverage (90% of lines in security/)
+      - name: Coverage (90% of lines in security/ and the app foundation)
         run: pnpm test:coverage
       - name: Build the package
         run: pnpm build

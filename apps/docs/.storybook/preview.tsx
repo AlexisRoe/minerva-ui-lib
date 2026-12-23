@@ -91,7 +91,8 @@ export default definePreview({
       const ground = allowedGrounds.includes(wanted) ? wanted : (allowedGrounds[0] ?? 'paper')
       return (
         <GroundFrame ground={ground} docs={viewMode === 'docs'}>
-          <MinervaProviders i18n={i18n}>
+          {/* Toast stories bring their own Toaster, and a story that throws must fail its test. */}
+          <MinervaProviders i18n={i18n} toast={false} errorBoundary={false}>
             <Story />
           </MinervaProviders>
         </GroundFrame>
