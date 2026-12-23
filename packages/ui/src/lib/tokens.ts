@@ -309,7 +309,8 @@ export const semantic: readonly SemanticToken[] = [
   { name: 'input', paper: 'rule', night: 'night-border', role: 'C8: field outlines.' },
   { name: 'ring', paper: 'ink', night: 'violet-pale', role: 'Focus outline colour (spec 5.3: 2px Ink on Paper).' },
   { name: 'overlay', paper: 'veil', night: 'rgba(0, 0, 0, 0.6)', role: 'Overlay backdrop (spec 5.3).' },
-  { name: 'destructive', paper: 'error', night: 'night-error', role: 'Form errors: invalid ring, icon and message (ADR 0023). shadcn calls it destructive.' },
+  { name: 'destructive', paper: 'error', night: 'night-error', role: 'Form errors (ADR 0023) and the action that cannot be undone (ADR 0024).' },
+  { name: 'destructive-foreground', paper: 'white', night: 'night-card', role: 'Label on the destructive button (ADR 0024).' },
   { name: 'marker', paper: 'marker-wash', night: 'night-marker-wash', role: 'The chip that makes a hidden character visible in untrusted text (ADR 0025).' },
   { name: 'marker-foreground', paper: 'marker', night: 'night-marker', role: 'The code point on the marker chip.' },
   { name: 'secondary-on-card', paper: 'chip-end', night: 'night-fill', role: 'The secondary button on a card, under its gradient; its hover mixes from here.' },
@@ -370,6 +371,7 @@ export const contrastPairs: readonly ContrastPair[] = [
   { fg: 'info', bg: 'info-wash', min: 4.5, use: 'Info text on Info Wash' },
   { fg: 'error', bg: 'card', min: 4.5, use: 'Error message on Card' },
   { fg: 'error', bg: 'paper', min: 4.5, use: 'Error message on Paper' },
+  { fg: 'white', bg: 'error', min: 4.5, use: 'Destructive button label on Paper' },
   { fg: 'marker', bg: 'marker-wash', min: 4.5, use: 'Hidden-character marker' },
   // Paper: controls and focus
   { fg: 'ink', bg: 'paper', min: 3, use: 'Focus ring on Paper' },
@@ -390,6 +392,7 @@ export const contrastPairs: readonly ContrastPair[] = [
   { fg: 'violet-pale', bg: 'night', min: 4.5, use: 'Violet text gradient end on Midnight' },
   { fg: 'night-error', bg: 'night-card', min: 4.5, use: 'Error message on Night Card' },
   { fg: 'night-error', bg: 'night', min: 4.5, use: 'Error message on Midnight' },
+  { fg: 'night-card', bg: 'night-error', min: 4.5, use: 'Destructive button label on Midnight' },
   { fg: 'night-marker', bg: 'night-marker-wash', min: 4.5, use: 'Hidden-character marker on midnight' },
   // Night: focus
   { fg: 'shadow:focus-night', bg: 'night', min: 3, use: 'Night focus ring on Midnight' },

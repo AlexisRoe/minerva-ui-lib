@@ -126,6 +126,7 @@
   --color-ring: var(--ring);
   --color-overlay: var(--overlay);
   --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
   --color-marker: var(--marker);
   --color-marker-foreground: var(--marker-foreground);
   --color-secondary-on-card: var(--secondary-on-card);
@@ -185,6 +186,7 @@
   --ring: #242424;
   --overlay: rgba(36, 36, 36, 0.2);
   --destructive: #C62828;
+  --destructive-foreground: #FFFFFF;
   --marker: #FFF4D6;
   --marker-foreground: #7A4B00;
   --secondary-on-card: #EAEAEB;
@@ -221,6 +223,7 @@
   --ring: #C292FF;
   --overlay: rgba(0, 0, 0, 0.6);
   --destructive: #F97066;
+  --destructive-foreground: #15142E;
   --marker: #3A2E12;
   --marker-foreground: #FCD58A;
   --secondary-on-card: rgba(255, 255, 255, 0.1);
