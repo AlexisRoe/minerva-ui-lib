@@ -50,7 +50,7 @@ Medusa's head, the symbol of deterrence, is left out on purpose: Minerva support
 | Name | Value | Token | Role |
 |------|-------|-------|------|
 | Paper | `#F4F4F4` | `--color-paper` | The light ground, painted on `body`. Never a card fill. |
-| Panel | `#FCFCFC` | `--color-panel` | Table rows and bands, such as the quarantine list; the secondary button's top stop. |
+| Panel | `#FCFCFC` | `--color-panel` | Table rows and bands, such as the quarantine list. |
 | Card | `#FFFFFF` | `--color-card` | Card fill and every eyebrow pill. Keep it the only true white. |
 | Ink | `#242424` | `--color-ink` | Heading and display ink; the dark end of the primary button. Not pure black. |
 | Ink Soft | `#292929` | `--color-ink-soft` | Nav labels, table rows, the light end of the button gradient. |
@@ -222,7 +222,7 @@ An anchor or button. Fill: a vertical gradient `#292929` → `#242424`; padding 
 
 ### Secondary Button
 **Role:** The paired alternative — view findings, release an email, undo.
-Two light variants. One fills `#FCFCFC` → `#FFFFFF`; the other fills darker, `#F7F7F8` → `#EAEAEB`. Both take padding 8px 12px, radius 12px, border none, and the harder inset `rgb(255, 255, 255) 0px 2px 0px 0px` at full opacity. Use `#FCFCFC` on paper, `#F7F7F8` on a white card.
+White (`#FFFFFF`) with a 1px Ink border, label in Ink. On midnight Night Card (`#15142E`) with a white border and label. Padding 8px 12px, radius 12px, no shadow. The same on the ground, on a card and in a dialog. On hover the fill takes 5% of the ink.
 
 ### Section Eyebrow Pill
 **Role:** The capsule that names a section — Report, Respond, Understand, Educate.
@@ -406,7 +406,7 @@ An inline chip: `--marker` fill (`#FFF4D6` on paper, `#3A2E12` on midnight), `--
 
 ### Violet CTA
 **Role:** The suggested next step in the Inspect view, such as "Quarantine email".
-Padding 12px / 16px, radius 12px, border none, shadow none, fill a `#6349EA` → `#875FE0` gradient. Its ghost sibling fills `rgba(255, 255, 255, 0.1)` and carries the alternative, such as "Mark as safe". Both stay available, because the administrator decides. A headline may borrow the accent: a span runs `#6349EA` → `#C292FF` across a few words, as in "Every finding, in plain language".
+Padding 12px / 16px, radius 12px, border none, shadow none, fill a `#6349EA` → `#875FE0` gradient. The Secondary Button beside it carries the alternative, such as "Mark as safe". Both stay available, because the administrator decides. A headline may borrow the accent: a span runs `#6349EA` → `#C292FF` across a few words, as in "Every finding, in plain language".
 
 ## Do's and Don'ts
 
@@ -415,7 +415,7 @@ Padding 12px / 16px, radius 12px, border none, shadow none, fill a `#6349EA` →
 - Reach for 12px radius first, 16px for card-sized things.
 - Let size carry hierarchy and leave tracking at normal. The 64px hero ("Report easily. Respond confidently. Learn continuously.") and a 48px section heading ("See the risk, not the person") both use normal letter-spacing.
 - Build elevation from `--shadow-card`, and add the 1px spread ring only where a white card sits on white, as the Email Summary Card does.
-- Give every dark button the 2px white top-inset: 15% on the `#242424` gradient, full opacity on the near-white secondary.
+- Give every dark button the 2px white top-inset: 15% on the `#242424` gradient.
 - Draw the section grid with `rgba(20, 20, 20, 0.15)` as a 1px fill, full-bleed, crossing at the corners.
 - Keep the info blue and its wash as a pair: `#006FBF` on the "New lesson" text, `#EFF6FE` behind it.
 - Write for someone without security expertise: finding, reason, suggested next step. Explain a technical term where it first appears.
@@ -490,7 +490,7 @@ The words match the type: short sentences, no alarm, no blame. Write "Thanks for
 2. **Feature Card**: Card introducing one Minerva capability, filled `#FFFFFF`, 24px padding, radius 16px, no border, `box-shadow: rgba(36,36,36,0.7) 0px 1px 5px -4px, rgba(36,36,36,0.05) 0px 4px 8px 0px`. A 32px gap between copy and product view; heading Inter 18px/300/23.4px, −0.2px, `#242424`; paragraph same face 16px/300/24px, `#898989`.
 3. **Section Header Block**: Centre an eyebrow pill reading "Educate" (`#FFFFFF` fill, `#000000` ink, padding 4px 8px, radius 9999px, `box-shadow: rgba(34,42,53,0.05) 0px 4px 8px 0px`) above an h2 in Inter 48px/600/52.8px, tracking normal, `#242424`, then a deck in Inter 16px/300/24px, `#898989`. Wrap in 96px vertical section padding on `#F4F4F4`.
 4. **Team Reporting Calendar**: 7-column grid of day cells, padding 4px, radius 4px, no border, no shadow. No reports unfilled; reports received `#E5E7EB`; selected `#242424`. Numerals Inter 14px/500/16px, `#242424`, white on the selected day. Weekday labels 14px in `#6B7280`. Team totals only, no employee names.
-5. **Inspect View**: Ground `#0D0C27`. Card filled `#15142E`, 24px padding, radius 16px, `box-shadow: rgba(36,36,36,0.7) 0px 1px 5px -4px, rgba(36,36,36,0.05) 0px 4px 8px 0px`. Inside, the findings as a DescriptionList: the name says what was checked ("Sender", "Links", "Attachment"), then one sentence, and the technical detail as Code. The "Quarantine email" CTA is a `#6349EA` → `#875FE0` gradient, padding 12px 16px, radius 12px; "Mark as safe" sits beside it in `rgba(255,255,255,0.1)`.
+5. **Inspect View**: Ground `#0D0C27`. Card filled `#15142E`, 24px padding, radius 16px, `box-shadow: rgba(36,36,36,0.7) 0px 1px 5px -4px, rgba(36,36,36,0.05) 0px 4px 8px 0px`. Inside, the findings as a DescriptionList: the name says what was checked ("Sender", "Links", "Attachment"), then one sentence, and the technical detail as Code. The "Quarantine email" CTA is a `#6349EA` → `#875FE0` gradient, padding 12px 16px, radius 12px; "Mark as safe" sits beside it as a Secondary Button.
 
 ## Similar Brands
 - **Cal.com** — the source of this system's tokens, type scale and component measurements.

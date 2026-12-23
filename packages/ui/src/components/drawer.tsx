@@ -105,8 +105,6 @@ export function DrawerContent({ className, children, showCloseButton = true, ...
               'absolute flex bg-popover text-popover-foreground shadow-card outline-none',
               // Follows the finger; the slide in and out sets `translate`, so the two don't clash.
               'transform-[translate3d(var(--drawer-swipe-movement-x,0px),var(--drawer-swipe-movement-y,0px),0)] transition-[translate,transform] duration-200 data-swiping:duration-0',
-              // Secondary buttons on a white card take the darker fill (DESIGN.md, Secondary Button).
-              '[--secondary:var(--secondary-on-card)] [--secondary-fill:var(--secondary-fill-on-card)]',
               sides[swipeDirection],
             ),
             className,

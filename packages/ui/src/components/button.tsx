@@ -35,9 +35,10 @@ export const buttonVariants: (props?: { variant?: ButtonVariant | undefined }) =
       variant: {
         // shadcn: hover:bg-primary/80. The gradient gives way to the flat colour at 80%.
         primary: 'bg-primary [background-image:var(--primary-fill)] text-primary-foreground shadow-primary-inset hover:bg-primary/80 hover:bg-none',
-        // shadcn: secondary mixed with 5% of the ink on hover.
+        // White with an Ink border on Paper, Night Card with a white one on Midnight. The border is an
+        // inset ring, so the button is as high as the others. shadcn: mixed with 5% of the ink on hover.
         secondary:
-          'bg-secondary [background-image:var(--secondary-fill)] text-secondary-foreground shadow-secondary-inset hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)] hover:bg-none',
+          'bg-secondary text-secondary-foreground ring-1 ring-foreground ring-inset hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)]',
         // A flat red with a label that reads on each ground (ADR 0024). Hover mixes in the ink, not
         // transparency: at 80% the label would lose contrast.
         destructive: 'bg-destructive text-destructive-foreground hover:bg-[color-mix(in_oklab,var(--destructive),var(--foreground)_10%)]',
@@ -51,7 +52,7 @@ export const buttonVariants: (props?: { variant?: ButtonVariant | undefined }) =
 
 export type ButtonProps = ComponentProps<typeof ButtonPrimitive> & {
   /**
-   * `primary` is the one call to action in a view. `secondary` is the paired alternative.
+   * `primary` is the one call to action in a view. `secondary` is the paired alternative, white with a border.
    * `ghost` is a quiet action without a fill. `destructive` confirms an action that cannot be
    * undone, only inside a Dialog with `variant="alert"`.
    * @default 'primary'

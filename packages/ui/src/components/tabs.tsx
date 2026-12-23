@@ -65,7 +65,7 @@ const tab = cn(
 const variants: Record<TabsVariant, string> = {
   // White on the track; on Midnight a second 10% of white. The focus ring there is a shadow too.
   default:
-    'data-active:bg-card data-active:shadow-card in-data-[ground=night]:data-active:bg-secondary in-data-[ground=night]:focus-visible:shadow-focus-ring-night',
+    'data-active:bg-card data-active:shadow-card in-data-[ground=night]:data-active:bg-(--secondary-on-card) in-data-[ground=night]:focus-visible:shadow-focus-ring-night',
   line: cn(
     "hover:bg-muted after:absolute after:bg-foreground after:opacity-0 after:transition-opacity after:duration-120 after:content-[''] data-active:after:opacity-100",
     'data-[orientation=horizontal]:after:inset-x-0 data-[orientation=horizontal]:after:-bottom-1 data-[orientation=horizontal]:after:h-0.5',

@@ -346,12 +346,7 @@ export function SidebarInset({ className, id = 'main', ...props }: SidebarInsetP
         data-slot="sidebar-inset"
         id={id}
         tabIndex={-1}
-        className={cn(
-          'min-w-0 flex-1 overflow-y-auto rounded-xl bg-card text-card-foreground shadow-card outline-none',
-          // Secondary buttons on a white card take the darker fill (DESIGN.md, Secondary Button).
-          '[--secondary:var(--secondary-on-card)] [--secondary-fill:var(--secondary-fill-on-card)]',
-          className,
-        )}
+        className={cn('min-w-0 flex-1 overflow-y-auto rounded-xl bg-card text-card-foreground shadow-card outline-none', className)}
         {...props}
       />
     </div>

@@ -18,14 +18,7 @@ export function WorkflowStep({ className, children, ...props }: WorkflowStepProp
   return (
     <li data-slot="workflow-step" className="group/step flex min-w-0 flex-col items-center" {...props}>
       <span aria-hidden="true" className="h-5 w-px bg-foreground group-first/step:hidden" />
-      <div
-        data-slot="workflow-step-card"
-        className={cn(
-          'w-full min-w-0 rounded-xl bg-card text-card-foreground shadow-card ring-1 ring-border',
-          '[--secondary:var(--secondary-on-card)] [--secondary-fill:var(--secondary-fill-on-card)]',
-          className,
-        )}
-      >
+      <div data-slot="workflow-step-card" className={cn('w-full min-w-0 rounded-xl bg-card text-card-foreground shadow-card ring-1 ring-border', className)}>
         {children}
       </div>
     </li>

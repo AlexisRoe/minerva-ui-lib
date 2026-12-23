@@ -26,8 +26,6 @@ export function Card({ className, size = 'default', ...props }: CardProps): Reac
       className={cn(
         'flex flex-col gap-(--card-space) rounded-xl bg-card py-(--card-space) font-body text-body font-light text-card-foreground shadow-card',
         '[--card-space:--spacing(6)] data-[size=sm]:[--card-space:--spacing(4)]',
-        // Secondary buttons on a white card take the darker fill (DESIGN.md, Secondary Button).
-        '[--secondary:var(--secondary-on-card)] [--secondary-fill:var(--secondary-fill-on-card)]',
         // An image at the top or bottom reaches the edge.
         'has-[>img:first-child]:pt-0 has-[>img:last-child]:pb-0 [&>img:first-child]:rounded-t-xl [&>img:last-child]:rounded-b-xl',
         className,

@@ -92,7 +92,6 @@ export function Toast({ className, toast: item, ...props }: ToastProps): ReactEl
         cn(
           stack,
           'pointer-events-auto rounded-lg bg-popover text-popover-foreground shadow-card ring-1 ring-border select-none',
-          '[--secondary:var(--secondary-on-card)] [--secondary-fill:var(--secondary-fill-on-card)]',
           // The night focus ring is a box shadow, which the card shadow would replace.
           'in-data-[ground=night]:focus-visible:shadow-focus-ring-night',
         ),

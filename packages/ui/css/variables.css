@@ -140,7 +140,7 @@
   --popover-foreground: #242424;
   --primary: #242424;
   --primary-foreground: #FFFFFF;
-  --secondary: #FCFCFC;
+  --secondary: #FFFFFF;
   --secondary-foreground: #242424;
   --muted: #F3F4F6;
   --muted-foreground: #898989;
@@ -175,9 +175,6 @@
   --focus-ring-night: rgb(43, 37, 75) 0px 0px 0px 3px, rgb(44, 43, 90) 0px 0px 0px 4px, rgb(12, 6, 30) 0px 0px 0px 1px;
   --primary-fill: linear-gradient(#292929, #242424);
   --primary-inset: rgba(255, 255, 255, 0.15) 0px 2px 0px 0px inset;
-  --secondary-fill: linear-gradient(#FCFCFC, #FFFFFF);
-  --secondary-fill-on-card: linear-gradient(#F7F7F8, #EAEAEB);
-  --secondary-inset: rgb(255, 255, 255) 0px 2px 0px 0px inset;
 }
 
 [data-ground='night'] {
@@ -190,7 +187,7 @@
   --popover-foreground: #FFFFFF;
   --primary: #6349EA;
   --primary-foreground: #FFFFFF;
-  --secondary: rgba(255, 255, 255, 0.1);
+  --secondary: #15142E;
   --secondary-foreground: #FFFFFF;
   --muted: #1D1C3C;
   --muted-foreground: rgba(255, 255, 255, 0.7);
@@ -225,7 +222,4 @@
   --focus-ring-night: rgb(43, 37, 75) 0px 0px 0px 3px, rgb(44, 43, 90) 0px 0px 0px 4px, rgb(12, 6, 30) 0px 0px 0px 1px;
   --primary-fill: linear-gradient(#6349EA, #875FE0);
   --primary-inset: none;
-  --secondary-fill: none;
-  --secondary-fill-on-card: none;
-  --secondary-inset: none;
 }

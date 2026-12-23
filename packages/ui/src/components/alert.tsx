@@ -44,8 +44,6 @@ export function Alert({ className, variant = 'default', role = 'alert', icon, ch
       role={role}
       className={cn(
         'grid w-full grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-y-1 rounded-lg p-4 font-body text-label font-light text-card-foreground ring-1 [--tone:var(--card-foreground)]',
-        // Secondary buttons on a white card take the darker fill (DESIGN.md, Secondary Button).
-        '[--secondary:var(--secondary-on-card)] [--secondary-fill:var(--secondary-fill-on-card)]',
         '[&>svg]:col-start-1 [&>svg]:row-span-3 [&>svg]:mr-2.5 [&>svg]:size-5 [&>svg]:text-(--tone) *:data-[slot=alert-title]:text-(--tone)',
         looks[variant],
         className,

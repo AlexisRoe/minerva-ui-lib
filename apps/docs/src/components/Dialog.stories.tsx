@@ -55,8 +55,6 @@ export const OnPaper = meta.story({
     await expect(within(dialog).getByRole('button', { name: 'Close' })).toHaveFocus()
     await userEvent.tab()
     await expect(keep).toHaveFocus()
-    // Secondary on the white dialog takes the darker fill (DESIGN.md).
-    await expect(getComputedStyle(keep).backgroundImage).toContain('rgb(247, 247, 248)')
     await userEvent.keyboard('{Escape}')
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
     await expect(within(canvasElement).getByRole('button', { name: 'Release email' })).toHaveFocus()
