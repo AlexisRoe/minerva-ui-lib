@@ -98,6 +98,10 @@
       "types": "./dist/components/file-input.d.mts",
       "default": "./dist/components/file-input.mjs"
     },
+    "./components/heading": {
+      "types": "./dist/components/heading.d.mts",
+      "default": "./dist/components/heading.mjs"
+    },
     "./components/input": {
       "types": "./dist/components/input.d.mts",
       "default": "./dist/components/input.mjs"
