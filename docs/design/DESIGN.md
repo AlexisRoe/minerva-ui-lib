@@ -325,6 +325,10 @@ Table's type and hairlines: names at 500, values at 300, 10px above and below ea
 **Role:** Stands where content would be — "No emails match this filter".
 Centred, at most 24rem wide, 24px padding, no surface of its own. An optional 40px icon tile with 8px radius in the `--secondary-on-card` fill, a Card Title, one sentence in `--muted-foreground`, and one button. Say what is true: "No reported emails", never "All safe".
 
+### Error and Not-Found Pages
+**Role:** Replace the whole page when it cannot be shown, or does not exist.
+An EmptyState centred on the ground, with its 40px icon tile, a Card Title as the page's only `h1`, one sentence, and one primary button. The icon is in ink, never red: a circle with an exclamation mark for an error, a page with a question mark for not found. Say what happened and what to do next, never the technical details.
+
 ### Alert
 **Role:** A message that stays in the page — "Reports could not be loaded".
 A `--card` surface: 12px radius, 16px padding, the card shadow and a hairline ring. Text 14px / 300, the title at 500. When something failed, the icon and the title take `--destructive` and the description keeps its ink. Never red for a warning or an email verdict (ADR 0029).

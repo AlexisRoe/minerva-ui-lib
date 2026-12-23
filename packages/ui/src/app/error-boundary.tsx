@@ -1,4 +1,5 @@
 import type { i18n as I18n } from 'i18next'
+import { CircleAlert } from 'lucide-react'
 import { Component, type ErrorInfo, type ReactElement, type ReactNode, use } from 'react'
 import { I18nContext } from 'react-i18next'
 import { Button } from '../components/button.tsx'
@@ -43,7 +44,7 @@ function ErrorPage({ i18n }: { i18n: I18n | undefined }): ReactElement {
   // Not useTranslation: this page must also work when the providers below it are what failed.
   const text = (key: keyof typeof uiEn.errorPage): string => i18n?.t(`errorPage.${key}`, { ns: 'ui' }) ?? uiEn.errorPage[key]
   return (
-    <StatusPage title={text('title')} description={text('description')}>
+    <StatusPage icon={CircleAlert} title={text('title')} description={text('description')}>
       <Button onClick={() => window.location.reload()}>{text('reload')}</Button>
     </StatusPage>
   )

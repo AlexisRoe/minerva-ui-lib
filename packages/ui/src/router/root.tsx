@@ -1,3 +1,4 @@
+import { CircleAlert, FileQuestionMark } from 'lucide-react'
 import { type ReactElement, type RefObject, useEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import { isRouteErrorResponse, Link, Outlet, ScrollRestoration, useLocation, useMatches, useRouteError } from 'react-router'
@@ -96,7 +97,7 @@ export function RootLayout({ appName }: { appName: string }): ReactElement {
 export function NotFoundPage({ headingRef }: { headingRef?: RefObject<HTMLHeadingElement | null> | undefined }): ReactElement {
   const { t } = useTranslation('ui')
   return (
-    <StatusPage title={t('notFoundPage.title')} description={t('notFoundPage.description')} headingRef={headingRef}>
+    <StatusPage icon={FileQuestionMark} title={t('notFoundPage.title')} description={t('notFoundPage.description')} headingRef={headingRef}>
       <Link to="/" className={buttonVariants()}>
         {t('notFoundPage.home')}
       </Link>
@@ -116,7 +117,7 @@ export function RootError({ appName }: { appName: string }): ReactElement {
   }, [])
   if (notFound) return <NotFoundPage headingRef={heading} />
   return (
-    <StatusPage title={t('errorPage.title')} description={t('errorPage.description')} headingRef={heading}>
+    <StatusPage icon={CircleAlert} title={t('errorPage.title')} description={t('errorPage.description')} headingRef={heading}>
       <Button onClick={() => window.location.reload()}>{t('errorPage.reload')}</Button>
     </StatusPage>
   )
