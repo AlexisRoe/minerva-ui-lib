@@ -42,6 +42,10 @@
       "types": "./dist/components/breadcrumb.d.mts",
       "default": "./dist/components/breadcrumb.mjs"
     },
+    "./components/bubble": {
+      "types": "./dist/components/bubble.d.mts",
+      "default": "./dist/components/bubble.mjs"
+    },
     "./components/button": {
       "types": "./dist/components/button.d.mts",
       "default": "./dist/components/button.mjs"
@@ -118,6 +122,10 @@
       "types": "./dist/components/input.d.mts",
       "default": "./dist/components/input.mjs"
     },
+    "./components/input-group": {
+      "types": "./dist/components/input-group.d.mts",
+      "default": "./dist/components/input-group.mjs"
+    },
     "./components/label": {
       "types": "./dist/components/label.d.mts",
       "default": "./dist/components/label.mjs"
@@ -125,6 +133,10 @@
     "./components/link": {
       "types": "./dist/components/link.d.mts",
       "default": "./dist/components/link.mjs"
+    },
+    "./components/message": {
+      "types": "./dist/components/message.d.mts",
+      "default": "./dist/components/message.mjs"
     },
     "./components/navigation-menu": {
       "types": "./dist/components/navigation-menu.d.mts",
@@ -169,6 +181,10 @@
     "./components/separator": {
       "types": "./dist/components/separator.d.mts",
       "default": "./dist/components/separator.mjs"
+    },
+    "./components/sidebar": {
+      "types": "./dist/components/sidebar.d.mts",
+      "default": "./dist/components/sidebar.mjs"
     },
     "./components/skeleton": {
       "types": "./dist/components/skeleton.d.mts",
@@ -238,6 +254,10 @@
       "types": "./dist/minerva/app-nav.d.mts",
       "default": "./dist/minerva/app-nav.mjs"
     },
+    "./minerva/bottom-nav": {
+      "types": "./dist/minerva/bottom-nav.d.mts",
+      "default": "./dist/minerva/bottom-nav.mjs"
+    },
     "./minerva/connector-chip": {
       "types": "./dist/minerva/connector-chip.d.mts",
       "default": "./dist/minerva/connector-chip.mjs"
@@ -266,13 +286,29 @@
       "types": "./dist/minerva/reporter-feedback-card.d.mts",
       "default": "./dist/minerva/reporter-feedback-card.mjs"
     },
+    "./minerva/stat-card": {
+      "types": "./dist/minerva/stat-card.d.mts",
+      "default": "./dist/minerva/stat-card.mjs"
+    },
     "./minerva/step-numeral": {
       "types": "./dist/minerva/step-numeral.d.mts",
       "default": "./dist/minerva/step-numeral.mjs"
     },
+    "./minerva/time-slots": {
+      "types": "./dist/minerva/time-slots.d.mts",
+      "default": "./dist/minerva/time-slots.mjs"
+    },
     "./minerva/topic-tile": {
       "types": "./dist/minerva/topic-tile.d.mts",
       "default": "./dist/minerva/topic-tile.mjs"
+    },
+    "./minerva/week-calendar": {
+      "types": "./dist/minerva/week-calendar.d.mts",
+      "default": "./dist/minerva/week-calendar.mjs"
+    },
+    "./minerva/workflow-steps": {
+      "types": "./dist/minerva/workflow-steps.d.mts",
+      "default": "./dist/minerva/workflow-steps.mjs"
     },
     "./night/finding-bubble": {
       "types": "./dist/night/finding-bubble.d.mts",

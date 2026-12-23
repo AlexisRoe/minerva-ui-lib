@@ -34,14 +34,17 @@ Other `<svg>` props are passed on. The colour is that of the text.
 | --- | --- |
 | `ArrowLeftIcon` | Back to the page before |
 | `ArrowRightIcon` | On to the next page or step |
+| `ArrowUpIcon` | Sends what was written |
 | `BellIcon` | Notifications |
 | `BookOpenIcon` | Lessons and security terms |
 | `CalendarIcon` | A date or a period |
+| `ChartColumnIcon` | Figures and analytics |
 | `CheckIcon` | Done, or chosen |
 | `ChevronDownIcon` | Opens something below |
 | `ChevronLeftIcon` | The previous one |
 | `ChevronRightIcon` | The next one |
 | `CircleAlertIcon` | Something failed |
+| `CircleCheckIcon` | Done, or looked up |
 | `CircleQuestionMarkIcon` | Help |
 | `ClockIcon` | A time, or waiting |
 | `CopyIcon` | Copies something |
@@ -59,18 +62,28 @@ Other `<svg>` props are passed on. The colour is that of the text.
 | `MailOpenIcon` | An email that was read or released |
 | `MailWarningIcon` | The topic phishing |
 | `MenuIcon` | Opens the navigation on a phone |
+| `MessageCircleIcon` | A message |
+| `MicIcon` | Speak instead of typing |
+| `MinusIcon` | Makes a panel small |
+| `NotebookPenIcon` | Notes |
+| `PanelLeftIcon` | Opens and collapses the sidebar |
 | `PaperclipIcon` | An attachment |
 | `PencilIcon` | Changes something |
 | `PlusIcon` | Adds something |
 | `RefreshCwIcon` | Loads again |
 | `SearchIcon` | Searches |
 | `SettingsIcon` | Settings |
+| `SparklesIcon` | The assistant |
+| `SunriseIcon` | Today |
+| `TicketIcon` | An event |
 | `TrashIcon` | Deletes something |
 | `UndoIcon` | Takes an action back |
 | `UsbIcon` | The topic USB sticks |
 | `UserIcon` | One person |
 | `UsersIcon` | A team |
+| `VideoIcon` | A video call |
 | `XIcon` | Closes or clears |
+| `ZapIcon` | What starts a workflow |
 
 ## How do I adapt it?
 

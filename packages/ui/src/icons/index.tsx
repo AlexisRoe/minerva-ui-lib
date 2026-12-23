@@ -1,14 +1,17 @@
 import {
   ArrowLeft,
   ArrowRight,
+  ArrowUp,
   Bell,
   BookOpen,
   Calendar,
+  ChartColumn,
   Check,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
   CircleAlert,
+  CircleCheck,
   CircleQuestionMark,
   Clock,
   Copy,
@@ -26,18 +29,28 @@ import {
   MailOpen,
   MailWarning,
   Menu,
+  MessageCircle,
+  Mic,
+  Minus,
+  NotebookPen,
+  PanelLeft,
   Paperclip,
   Pencil,
   Plus,
   RefreshCw,
   Search,
   Settings,
+  Sparkles,
+  Sunrise,
+  Ticket,
   Trash2,
   Undo2,
   Usb,
   User,
   Users,
+  Video,
   X,
+  Zap,
 } from 'lucide-react'
 import type { ReactElement } from 'react'
 import { Icon, type IconProps } from './icon.tsx'
@@ -243,4 +256,69 @@ export function UsersIcon(props: IconProps): ReactElement {
 /** Closes or clears. */
 export function XIcon(props: IconProps): ReactElement {
   return <Icon drawing={X} {...props} />
+}
+
+/** Sends what was written. */
+export function ArrowUpIcon(props: IconProps): ReactElement {
+  return <Icon drawing={ArrowUp} {...props} />
+}
+
+/** Figures and analytics. */
+export function ChartColumnIcon(props: IconProps): ReactElement {
+  return <Icon drawing={ChartColumn} {...props} />
+}
+
+/** Done, or looked up. */
+export function CircleCheckIcon(props: IconProps): ReactElement {
+  return <Icon drawing={CircleCheck} {...props} />
+}
+
+/** A message. */
+export function MessageCircleIcon(props: IconProps): ReactElement {
+  return <Icon drawing={MessageCircle} {...props} />
+}
+
+/** Speak instead of typing. */
+export function MicIcon(props: IconProps): ReactElement {
+  return <Icon drawing={Mic} {...props} />
+}
+
+/** Makes a panel small. */
+export function MinusIcon(props: IconProps): ReactElement {
+  return <Icon drawing={Minus} {...props} />
+}
+
+/** Notes. */
+export function NotebookPenIcon(props: IconProps): ReactElement {
+  return <Icon drawing={NotebookPen} {...props} />
+}
+
+/** Opens and collapses the sidebar. */
+export function PanelLeftIcon(props: IconProps): ReactElement {
+  return <Icon drawing={PanelLeft} {...props} />
+}
+
+/** The assistant. */
+export function SparklesIcon(props: IconProps): ReactElement {
+  return <Icon drawing={Sparkles} {...props} />
+}
+
+/** Today. */
+export function SunriseIcon(props: IconProps): ReactElement {
+  return <Icon drawing={Sunrise} {...props} />
+}
+
+/** An event. */
+export function TicketIcon(props: IconProps): ReactElement {
+  return <Icon drawing={Ticket} {...props} />
+}
+
+/** A video call. */
+export function VideoIcon(props: IconProps): ReactElement {
+  return <Icon drawing={Video} {...props} />
+}
+
+/** What starts a workflow. */
+export function ZapIcon(props: IconProps): ReactElement {
+  return <Icon drawing={Zap} {...props} />
 }

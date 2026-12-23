@@ -22,6 +22,10 @@ export const uiEn = {
     /** The button that closes it. */
     close: 'Close menu',
   },
+  bottomNav: {
+    /** What screen readers call the navigation, unless the app names it. */
+    label: 'Main',
+  },
   breadcrumb: {
     /** What screen readers call the navigation. */
     label: 'Breadcrumb',
@@ -129,6 +133,17 @@ export const uiEn = {
       copied: 'Copied in a form that does not open as a link.',
       copyFailed: 'Could not copy. Select the address and copy it by hand.',
     },
+  },
+  sidebar: {
+    /** What screen readers call the navigation, unless the app names it. */
+    label: 'Main',
+    /** The button that opens the drawer on a narrow screen, and the title of the drawer. */
+    menu: 'Menu',
+    /** The button that closes the drawer. */
+    close: 'Close menu',
+    /** The button that switches between the open sidebar and the rail of icons. */
+    collapse: 'Collapse the sidebar',
+    expand: 'Open the sidebar',
   },
   skipLink: {
     label: 'Skip to main content',
