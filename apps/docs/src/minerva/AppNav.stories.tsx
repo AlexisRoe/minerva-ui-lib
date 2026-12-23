@@ -56,5 +56,8 @@ export const Narrow = meta.story({
     await expect(window.innerWidth).toBe(320)
     await expectMeasures(slot(canvasElement, 'app-nav'), { radius: '16px' })
     await expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(320)
+    // It wraps, and Tab still goes from top to bottom.
+    const tops = [...canvasElement.querySelectorAll('a')].map((link) => Math.round(link.getBoundingClientRect().top))
+    await expect(tops).toEqual(tops.toSorted((a, b) => a - b))
   },
 })

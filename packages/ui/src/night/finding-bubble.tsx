@@ -9,6 +9,9 @@ import { UntrustedText } from '../security/untrusted-text.tsx'
  * UntrustedText (threat model TM1). Closed on purpose (spec 6.2): strings, no children.
  */
 
+/** A long address breaks anywhere, so the attacker's text cannot make the page wider than the screen. */
+const wrap = 'wrap-anywhere'
+
 export type FindingBubbleProps = Omit<ComponentProps<'div'>, 'children' | 'dangerouslySetInnerHTML'> & {
   /** What was checked: "Sender", "Links", "Attachment". */
   label: string
@@ -33,11 +36,11 @@ export function FindingBubble({ label, finding, detail, className, ref: outer, .
         {label}
       </p>
       <p data-slot="finding-bubble-finding">
-        <UntrustedText text={finding} />
+        <UntrustedText text={finding} className={wrap} />
       </p>
       {detail !== undefined && (
         <p data-slot="finding-bubble-detail" className="text-label">
-          <UntrustedText text={detail} />
+          <UntrustedText text={detail} className={wrap} />
         </p>
       )}
     </div>

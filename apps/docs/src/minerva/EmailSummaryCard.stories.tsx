@@ -90,3 +90,27 @@ export const Hostile = meta.story({
     await outside(canvasElement)
   },
 })
+
+/** Text without a space breaks, also in a grid, which would otherwise grow with it. */
+export const Long = meta.story({
+  name: 'Long values at 320px',
+  globals: { ground: 'paper', viewport: { value: 'w320', isRotated: false } },
+  render: () => {
+    const word = 'long'.repeat(20)
+    return (
+      <div className="grid p-4">
+        <EmailSummaryCard
+          sender={word}
+          address={`${word}@example.com`}
+          subject={word}
+          links={[`https://${word}.example.com/${word}`, `data:${word}`]}
+          attachments={[word]}
+        />
+      </div>
+    )
+  },
+  play: async () => {
+    await expect(window.innerWidth).toBe(320)
+    await expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(320)
+  },
+})

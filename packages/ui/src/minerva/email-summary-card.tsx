@@ -14,6 +14,9 @@ import { UntrustedUrl } from '../security/untrusted-url.tsx'
  * Closed on purpose (spec 6.2): no children.
  */
 
+/** A long word breaks anywhere, so the attacker's text cannot make the page wider than the screen. */
+const wrap = 'wrap-anywhere'
+
 export type EmailSummaryCardProps = Omit<ComponentProps<'div'>, 'children' | 'dangerouslySetInnerHTML'> & {
   /** The display name, exactly as it arrived. */
   sender: string
@@ -72,27 +75,27 @@ export function EmailSummaryCard({
           {row(
             'subject',
             <DescriptionDetails>
-              <UntrustedText text={subject} />
+              <UntrustedText text={subject} className={wrap} />
             </DescriptionDetails>,
           )}
           {row(
             'sender',
             <DescriptionDetails>
-              <UntrustedText text={sender} />
+              <UntrustedText text={sender} className={wrap} />
             </DescriptionDetails>,
           )}
           {address !== undefined &&
             row(
               'address',
               <DescriptionDetails>
-                <UntrustedText text={address} className="break-all" />
+                <UntrustedText text={address} className={wrap} />
               </DescriptionDetails>,
             )}
           {received !== undefined &&
             row(
               'received',
               <DescriptionDetails>
-                <UntrustedText text={received} />
+                <UntrustedText text={received} className={wrap} />
               </DescriptionDetails>,
             )}
           {links.length > 0 &&
@@ -100,7 +103,7 @@ export function EmailSummaryCard({
               'links',
               keyed(links).map(({ key, value }) => (
                 <DescriptionDetails key={key}>
-                  <UntrustedUrl url={value} copyable={false} />
+                  <UntrustedUrl url={value} copyable={false} className={wrap} />
                 </DescriptionDetails>
               )),
             )}
@@ -109,7 +112,7 @@ export function EmailSummaryCard({
               'attachments',
               keyed(attachments).map(({ key, value }) => (
                 <DescriptionDetails key={key}>
-                  <UntrustedText text={value} />
+                  <UntrustedText text={value} className={wrap} />
                 </DescriptionDetails>
               )),
             )}

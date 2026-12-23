@@ -36,15 +36,9 @@ export function AppNavBrand({ className, ...props }: AppNavBrandProps): ReactEle
 
 export type AppNavLinksProps = ComponentProps<'div'>
 
-/** The main sections: a NavigationMenu. On a narrow screen it takes a row of its own, last. */
+/** The main sections: a NavigationMenu. On a narrow screen it takes a row of its own, in the same order as for Tab. */
 export function AppNavLinks({ className, ...props }: AppNavLinksProps): ReactElement {
-  return (
-    <div
-      data-slot="app-nav-links"
-      className={cn('order-last flex w-full min-w-0 justify-start lg:order-none lg:w-auto lg:justify-center', className)}
-      {...props}
-    />
-  )
+  return <div data-slot="app-nav-links" className={cn('flex w-full min-w-0 justify-start lg:w-auto lg:justify-center', className)} {...props} />
 }
 
 export type AppNavActionsProps = ComponentProps<'div'>

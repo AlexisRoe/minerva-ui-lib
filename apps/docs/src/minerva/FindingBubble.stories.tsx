@@ -53,6 +53,22 @@ export const HostileDetail = meta.story({
   },
 })
 
+/** Text without a space breaks, also in a grid, which would otherwise grow with it. */
+export const LongDetail = meta.story({
+  name: 'Long detail at 320px',
+  parameters: { layout: 'fullscreen' },
+  globals: { ground: 'night', viewport: { value: 'w320', isRotated: false } },
+  render: () => (
+    <div className="grid p-4">
+      <FindingBubble label="Links" finding={'long'.repeat(20)} detail={`https://${'long.'.repeat(20)}example.com`} />
+    </div>
+  ),
+  play: async () => {
+    await expect(window.innerWidth).toBe(320)
+    await expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(320)
+  },
+})
+
 /** In development, the console says so when the ground is wrong. */
 export const WrongGround = meta.story({
   name: 'On Paper it logs an error',

@@ -59,4 +59,4 @@ import { AppNav, AppNavActions, AppNavBrand, AppNavLinks } from 'minerva-ui-lib/
 ## Keyboard and screen reader
 
 - It is the banner of the page. The `NavigationMenu` inside is the navigation, named "Main".
-- Tab goes through logo, sections and actions, in the order they are shown on a wide screen.
+- Tab goes through logo, sections and actions, in the order they are shown.
