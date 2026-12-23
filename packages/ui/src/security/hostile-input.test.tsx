@@ -278,11 +278,16 @@ describe('UntrustedText', () => {
 })
 
 describe('UntrustedEmailAddress', () => {
-  /** What a reader sees in the domain, without the markers' hidden names. */
+  /** The text a reader sees, without the names the markers have for screen readers. */
+  function shown(html: string): string {
+    return [...html.matchAll(/<span([^>]*)>([^<]+)/g)]
+      .filter(([, attributes]) => !attributes?.includes('sr-only'))
+      .map(([, , text]) => text)
+      .join('')
+  }
+
   function domain(html: string): string {
-    return (html.split('data-slot="untrusted-email-address-domain">')[1]?.split('</bdi>')[0] ?? '')
-      .replace(/<span class="sr-only">[^<]*<\/span>/g, '')
-      .replace(/<[^>]*>/g, '')
+    return shown(html.split('data-slot="untrusted-email-address-domain">')[1]?.split('</bdi>')[0] ?? '')
   }
 
   it.each([
@@ -314,7 +319,7 @@ describe('UntrustedEmailAddress', () => {
 
   it('shows an ordinary address as it is, without a note', () => {
     const html = render(<UntrustedEmailAddress address="Help.Desk@Example.com" />)
-    expect(html.replace(/<[^>]*>/g, '')).toBe('Help.Desk@Example.com')
+    expect(shown(html)).toBe('Help.Desk@Example.com')
   })
 
   it.each([
