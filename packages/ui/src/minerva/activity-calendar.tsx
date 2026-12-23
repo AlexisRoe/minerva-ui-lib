@@ -1,0 +1,189 @@
+import { useRender } from '@base-ui/react/use-render'
+import { type ComponentProps, type KeyboardEvent, type MouseEvent, type ReactElement, useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import { cn } from '../lib/cn.ts'
+
+/*
+ * DESIGN.md, Activity Day Cell. It counts what a team reported, never what one person did: the props
+ * take dates and numbers, and there is no place for a name (threat model TM9). Both components are
+ * closed on purpose (spec 6.2): no children.
+ *
+ * A day with reports also shows how many, because its fill alone would carry the state by colour
+ * (spec 6.1, rule 6). Dates are plain calendar days, so all arithmetic is in UTC.
+ */
+
+const DAY = 86_400_000
+const parse = (date: string): Date => new Date(`${date}T00:00:00Z`)
+const iso = (date: Date): string => date.toISOString().slice(0, 10)
+
+export type ActivityDayCellProps = Omit<ComponentProps<'button'>, 'children' | 'dangerouslySetInnerHTML' | 'type' | 'onSelect'> & {
+  /** The day, as `2026-12-23`. */
+  date: string
+  /** How many emails the whole team reported on that day. */
+  reports: number
+  selected?: boolean | undefined
+  /** Makes the day a button. */
+  onSelect?: ((date: string) => void) | undefined
+}
+
+/** One day of the team's calendar. ActivityCalendar places them; use it alone only in a legend. */
+export function ActivityDayCell({ date, reports, selected = false, onSelect, className, onClick, ref, ...rest }: ActivityDayCellProps): ReactElement | null {
+  const { children: _children, dangerouslySetInnerHTML: _html, ...props } = rest as ComponentProps<'button'>
+  const { t, i18n } = useTranslation('ui')
+  const day = parse(date)
+  const long = new Intl.DateTimeFormat(i18n.language, { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(day)
+  return useRender({
+    defaultTagName: 'span',
+    render: onSelect ? <button type="button" /> : undefined,
+    ref,
+    props: {
+      'data-slot': 'activity-day-cell',
+      'data-date': date,
+      'data-reports': reports > 0 ? '' : undefined,
+      'data-selected': selected ? '' : undefined,
+      ...(onSelect ? { 'aria-pressed': selected } : {}),
+      ...props,
+      onClick: (event: MouseEvent<HTMLButtonElement>) => {
+        onClick?.(event)
+        if (!event.defaultPrevented) onSelect?.(date)
+      },
+      className: cn(
+        'flex min-h-11 w-full min-w-6 flex-col items-center rounded-sm p-1 font-interface text-label leading-4 font-medium tracking-normal text-foreground',
+        'data-reports:bg-day-reports data-selected:bg-day-selected data-selected:text-day-selected-ink',
+        onSelect && 'cursor-pointer',
+        className,
+      ),
+      children: (
+        <>
+          <span className="sr-only">{t('activityCalendar.day', { date: long, reports: t('activityCalendar.reports', { count: reports }) })}</span>
+          <span aria-hidden="true">{day.getUTCDate()}</span>
+          {reports > 0 && (
+            <span aria-hidden="true" data-slot="activity-day-cell-count" className="font-body text-caption font-light">
+              {reports}
+            </span>
+          )}
+        </>
+      ),
+    },
+  })
+}
+
+export type ActivityCalendarProps = Omit<ComponentProps<'div'>, 'children' | 'dangerouslySetInnerHTML'> & {
+  /** The month, as `2026-12`. */
+  month: string
+  /** Reports of the whole team per day: `{ '2026-12-03': 4 }`. Days left out have none. */
+  totals: Readonly<Record<string, number>>
+  /** The selected day, as `2026-12-03`. */
+  selected?: string | undefined
+  /** Makes the days buttons. Leave it out for a calendar that only shows. */
+  onSelectedChange?: ((date: string) => void) | undefined
+  /**
+   * The first column: 1 is Monday, 0 or 7 is Sunday.
+   * @default 1
+   */
+  weekStartsOn?: number | undefined
+}
+
+/** The days of the month in rows of seven, with `undefined` before the first and after the last. */
+function weeksOf(month: string, weekStartsOn: number): (string | undefined)[][] {
+  const first = parse(`${month}-01`)
+  const days: (string | undefined)[] = Array.from({ length: (first.getUTCDay() - weekStartsOn + 14) % 7 }, () => undefined)
+  for (let day = first; day.getUTCMonth() === first.getUTCMonth(); day = new Date(day.getTime() + DAY)) days.push(iso(day))
+  while (days.length % 7 !== 0) days.push(undefined)
+  return Array.from({ length: days.length / 7 }, (_, week) => days.slice(week * 7, week * 7 + 7))
+}
+
+const steps: Readonly<Record<string, number>> = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }
+
+/**
+ * What a team reported in one month. Totals only: it never shows who reported. Arrow keys move
+ * between the days, and Tab leaves the calendar.
+ */
+export function ActivityCalendar({ month, totals, selected, onSelectedChange, weekStartsOn = 1, className, ...rest }: ActivityCalendarProps): ReactElement {
+  const { children: _children, dangerouslySetInnerHTML: _html, ...props } = rest as ComponentProps<'div'>
+  const { t, i18n } = useTranslation('ui')
+  const [focused, setFocused] = useState<string>()
+  if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(month)) throw new Error(`ActivityCalendar: month is "${month}", but must look like "2026-12".`)
+
+  const format = (options: Intl.DateTimeFormatOptions): Intl.DateTimeFormat => new Intl.DateTimeFormat(i18n.language, { ...options, timeZone: 'UTC' })
+  const weeks = weeksOf(month, weekStartsOn)
+  const days = weeks.flat().filter((day) => day !== undefined)
+  const reportsOn = (day: string): number => totals[day] ?? 0
+  const inMonth = (day: string | undefined): string | undefined => (day !== undefined && days.includes(day) ? day : undefined)
+  // One day at a time is in the Tab order.
+  const reachable = inMonth(focused) ?? inMonth(selected) ?? days[0]
+  const chosen = inMonth(selected)
+  const summary = chosen
+    ? t('activityCalendar.day', {
+        date: format({ day: 'numeric', month: 'long' }).format(parse(chosen)),
+        reports: t('activityCalendar.reports', { count: reportsOn(chosen) }),
+      })
+    : t('activityCalendar.month', { reports: t('activityCalendar.reports', { count: days.reduce((sum, day) => sum + reportsOn(day), 0) }) })
+
+  function move(event: KeyboardEvent<HTMLElement>, from: string): void {
+    const step = steps[event.key]
+    if (step === undefined) return
+    event.preventDefault()
+    const target = inMonth(iso(new Date(parse(from).getTime() + step * DAY)))
+    if (target) event.currentTarget.closest('table')?.querySelector<HTMLElement>(`[data-date="${target}"]`)?.focus()
+  }
+
+  return (
+    <div data-slot="activity-calendar" className={cn('flex min-w-0 flex-col gap-3 text-foreground', className)} {...props}>
+      <table className="w-full table-fixed border-separate border-spacing-0.5">
+        <caption className="pb-3 text-left font-body text-label font-light">{format({ month: 'long', year: 'numeric' }).format(parse(`${month}-01`))}</caption>
+        <thead>
+          <tr>
+            {Array.from({ length: 7 }, (_, column) => {
+              // 4 January 1970 was a Sunday.
+              const day = new Date((3 + weekStartsOn + column) * DAY)
+              const weekend = day.getUTCDay() % 6 === 0
+              return (
+                <th
+                  key={day.getTime()}
+                  scope="col"
+                  data-slot="activity-weekday"
+                  className={cn('pb-1 font-interface text-label font-light tracking-normal', weekend ? 'text-weekday-ink' : 'text-weekday-ink-strong')}
+                >
+                  <span className="sr-only">{format({ weekday: 'long' }).format(day)}</span>
+                  <span aria-hidden="true">{format({ weekday: 'short' }).format(day)}</span>
+                </th>
+              )
+            })}
+          </tr>
+        </thead>
+        <tbody>
+          {weeks.map((week) => (
+            <tr key={week.find((day) => day !== undefined)}>
+              {/* The empty places of the first and the last week. */}
+              {week[0] === undefined && <td colSpan={week.lastIndexOf(undefined) + 1} />}
+              {week.map((day) =>
+                day === undefined ? null : (
+                  <td key={day} className="p-0">
+                    {onSelectedChange ? (
+                      <ActivityDayCell
+                        date={day}
+                        reports={reportsOn(day)}
+                        selected={day === selected}
+                        onSelect={onSelectedChange}
+                        tabIndex={day === reachable ? 0 : -1}
+                        onFocus={() => setFocused(day)}
+                        onKeyDown={(event) => move(event, day)}
+                      />
+                    ) : (
+                      <ActivityDayCell date={day} reports={reportsOn(day)} selected={day === selected} />
+                    )}
+                  </td>
+                ),
+              )}
+              {week[6] === undefined && <td colSpan={7 - week.indexOf(undefined)} />}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p data-slot="activity-calendar-summary" role="status" className="font-body text-label font-light">
+        {summary}
+      </p>
+    </div>
+  )
+}
