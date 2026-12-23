@@ -6,7 +6,7 @@ One form field: its label, a control such as `Input`, an optional description, a
 
 ## When should I use something else?
 
-- A group of checkboxes or radio buttons: `Fieldset` (Phase 4).
+- Several related checkboxes: a native `<fieldset>` with a `<legend>`.
 - A search box in a toolbar: `SearchField` (Phase 4).
 
 ## How do I import it?
@@ -33,6 +33,7 @@ import { Input } from 'minerva-ui-lib/components/input'
 | --- | --- | --- |
 | `Field` | `<div>` | `invalid` for errors from a server or form library. `validate` and `validationMode` for checks in the field. `disabled`, `name`. |
 | `FieldLabel` | `<label>` | Required. |
+| `FieldItem` | `<div>` | One option of a group, such as a `RadioGroupItem` with its own `FieldLabel`. |
 | `FieldDescription` | `<p>` | A hint, linked with `aria-describedby`. |
 | `FieldError` | `<div>` | Shown while the field is invalid. Starts with an icon and "Check this:". `match` picks a validity state, such as `"valueMissing"`. |
 
