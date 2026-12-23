@@ -1,21 +1,26 @@
-/* A conversation. shadcn has parts for this: Message, Bubble, MessageScroller, InputGroup. */
-import { ArrowUp, CircleCheck, Mic } from 'lucide-react'
+/* A conversation, built with Message, Bubble and InputGroup. */
+import { Bubble, BubbleContent } from 'minerva-ui-lib/components/bubble'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from 'minerva-ui-lib/components/collapsible'
-import { IconButton } from 'minerva-ui-lib/components/icon-button'
+import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupTextarea } from 'minerva-ui-lib/components/input-group'
+import { Message, MessageContent } from 'minerva-ui-lib/components/message'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from 'minerva-ui-lib/components/table'
 import { Text } from 'minerva-ui-lib/components/text'
-import { Textarea } from 'minerva-ui-lib/components/textarea'
-import { ChevronRightIcon } from 'minerva-ui-lib/icons'
+import { ArrowUpIcon, ChevronRightIcon, CircleCheckIcon, MicIcon } from 'minerva-ui-lib/icons'
 import { type FormEvent, type ReactElement, type ReactNode, useState } from 'react'
-import { Line } from './parts.tsx'
 
 /** What the person wrote. */
 export function Question({ children }: { children: ReactNode }): ReactElement {
   return (
-    <div className="ml-auto max-w-4/5 rounded-xl bg-muted px-4 py-3 font-body text-body font-light wrap-anywhere">
-      <span className="sr-only">You: </span>
-      {children}
-    </div>
+    <Message align="end">
+      <MessageContent>
+        <Bubble variant="muted">
+          <BubbleContent>
+            <span className="sr-only">You: </span>
+            {children}
+          </BubbleContent>
+        </Bubble>
+      </MessageContent>
+    </Message>
   )
 }
 
@@ -24,7 +29,7 @@ export function Lookup({ title, children }: { title: string; children: ReactNode
   return (
     <Collapsible className="flex flex-col gap-1">
       <CollapsibleTrigger className="group/lookup flex min-h-6 w-fit cursor-pointer items-center gap-2 font-body text-label font-light pointer-coarse:min-h-11">
-        <Line icon={CircleCheck} />
+        <CircleCheckIcon />
         {title}
         <ChevronRightIcon className="transition-[rotate] duration-200 group-data-panel-open/lookup:rotate-90" />
       </CollapsibleTrigger>
@@ -90,7 +95,9 @@ export function Conversation({
     <div className="flex min-h-0 flex-1 flex-col gap-4">
       <div role="log" aria-label="Conversation" className="flex flex-1 flex-col gap-6">
         <Question>{question}</Question>
-        <div className="flex min-w-0 flex-col gap-3">{children}</div>
+        <Message>
+          <MessageContent>{children}</MessageContent>
+        </Message>
         {asked.map(({ id, text: words }) => (
           <div key={id} className="flex flex-col gap-6">
             <Question>{words}</Question>
@@ -101,23 +108,17 @@ export function Conversation({
       <form onSubmit={send} className="sticky bottom-0 flex flex-col gap-2 bg-card pb-4">
         <div className="rounded-xl bg-muted">
           {context}
-          <div className="flex flex-col gap-2 rounded-xl border border-input bg-card p-2 shadow-card">
-            <Textarea
-              aria-label="Your question"
-              placeholder="Ask a follow-up..."
-              value={text}
-              onValueChange={setText}
-              className="resize-none border-transparent"
-            />
-            <div className="flex items-center justify-end gap-2">
-              <IconButton aria-label="Dictate">
-                <Line icon={Mic} />
-              </IconButton>
-              <IconButton type="submit" variant="primary" aria-label="Send" className="rounded-full">
-                <Line icon={ArrowUp} />
-              </IconButton>
-            </div>
-          </div>
+          <InputGroup className="rounded-xl shadow-card">
+            <InputGroupTextarea aria-label="Your question" placeholder="Ask a follow-up..." value={text} onValueChange={setText} />
+            <InputGroupAddon align="block-end">
+              <InputGroupButton size="icon-sm" aria-label="Dictate" className="ml-auto">
+                <MicIcon />
+              </InputGroupButton>
+              <InputGroupButton type="submit" variant="primary" size="icon-sm" aria-label="Send" className="rounded-full">
+                <ArrowUpIcon />
+              </InputGroupButton>
+            </InputGroupAddon>
+          </InputGroup>
         </div>
         {note && (
           <Text size="label" className="px-2">

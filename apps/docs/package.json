@@ -22,7 +22,6 @@
     "@vitejs/plugin-react": "catalog:",
     "@vitest/browser-playwright": "catalog:",
     "axe-core": "catalog:",
-    "lucide-react": "catalog:",
     "minerva-ui-lib": "workspace:*",
     "playwright": "catalog:",
     "react": "catalog:",

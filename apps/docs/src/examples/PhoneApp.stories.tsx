@@ -1,4 +1,3 @@
-import { Ticket, Video } from 'lucide-react'
 import { Badge } from 'minerva-ui-lib/components/badge'
 import { Button } from 'minerva-ui-lib/components/button'
 import { Heading } from 'minerva-ui-lib/components/heading'
@@ -6,12 +5,26 @@ import { IconButton } from 'minerva-ui-lib/components/icon-button'
 import { Link } from 'minerva-ui-lib/components/link'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from 'minerva-ui-lib/components/select'
 import { Text } from 'minerva-ui-lib/components/text'
-import { CalendarIcon, CheckIcon, ChevronLeftIcon, ClockIcon, EllipsisIcon, LinkIcon, MailIcon, SearchIcon, UserIcon, XIcon } from 'minerva-ui-lib/icons'
+import {
+  CalendarIcon,
+  CheckIcon,
+  ChevronLeftIcon,
+  ClockIcon,
+  EllipsisIcon,
+  LinkIcon,
+  MailIcon,
+  SearchIcon,
+  TicketIcon,
+  UserIcon,
+  VideoIcon,
+  XIcon,
+} from 'minerva-ui-lib/icons'
+import { BottomNav, BottomNavItem } from 'minerva-ui-lib/minerva/bottom-nav'
 import { type ReactElement, type ReactNode, useState } from 'react'
 import { expect, screen, userEvent } from 'storybook/test'
 import preview from '../../.storybook/preview.tsx'
 import { expectView } from '../views/frame.tsx'
-import { Line, Toasts, useToastManager } from './parts.tsx'
+import { Toasts, useToastManager } from './parts.tsx'
 
 const meta = preview.meta({ title: 'Examples/Phone app', parameters: { grounds: ['paper'], a11y: { context: 'body' } } })
 
@@ -40,31 +53,20 @@ const filters = [
 const places = [
   { label: 'Bookings', href: '/bookings', icon: <CalendarIcon size={20} /> },
   { label: 'Links', href: '/links', icon: <LinkIcon size={20} /> },
-  { label: 'Events', href: '/events', icon: <Line icon={Ticket} size={20} /> },
+  { label: 'Events', href: '/events', icon: <TicketIcon size={20} /> },
   { label: 'Times', href: '/times', icon: <ClockIcon size={20} /> },
   { label: 'More', href: '/more', icon: <EllipsisIcon size={20} /> },
 ]
 
-/** The main places at the bottom, in reach of a thumb. */
-function BottomNavigation({ current }: { current: string }): ReactElement {
+function Places({ current }: { current: string }): ReactElement {
   return (
-    <nav aria-label="Main" className="sticky bottom-2 -mx-2 mt-auto rounded-xl bg-card p-2 shadow-card ring-1 ring-border">
-      <ul className="flex list-none">
-        {places.map(({ label, href, icon }) => (
-          <li key={href} className="min-w-0 flex-1">
-            <Link
-              href={href}
-              aria-current={href === current ? 'page' : undefined}
-              className="group/place flex min-h-11 flex-col items-center gap-1 rounded-lg py-1 font-interface text-caption no-underline aria-[current]:font-medium"
-            >
-              {/* The fill is behind the icon only, so a long label never touches its edge. */}
-              <span className="flex h-7 w-12 items-center justify-center rounded-full group-aria-[current]/place:bg-(--secondary-on-card)">{icon}</span>
-              {label}
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </nav>
+    <BottomNav className="-mx-2 mt-auto">
+      {places.map(({ label, href, icon }) => (
+        <BottomNavItem key={href} href={href} icon={icon} active={href === current}>
+          {label}
+        </BottomNavItem>
+      ))}
+    </BottomNav>
   )
 }
 
@@ -141,14 +143,14 @@ function Bookings(): ReactElement {
                 </div>
               ) : (
                 <Text size="label" className="flex items-center gap-2">
-                  <Line icon={Video} />
+                  <VideoIcon />
                   {booking.place ?? 'Video call'}
                 </Text>
               )}
             </li>
           ))}
         </ul>
-        <BottomNavigation current="/bookings" />
+        <Places current="/bookings" />
       </main>
     </div>
   )
@@ -158,7 +160,7 @@ const facts: readonly { icon: ReactNode; name: string; text: string }[] = [
   { icon: <CalendarIcon />, name: 'When', text: 'Today, 10:00 – 10:45' },
   { icon: <UserIcon />, name: 'Who', text: 'Maya Patel, Northwind' },
   { icon: <MailIcon />, name: 'Email', text: 'maya@example.com' },
-  { icon: <Line icon={Video} />, name: 'Where', text: 'Video call' },
+  { icon: <VideoIcon />, name: 'Where', text: 'Video call' },
 ]
 
 function BookingDetails(): ReactElement {
@@ -177,7 +179,7 @@ function BookingDetails(): ReactElement {
         <Text>45 minutes with Maya Patel</Text>
       </div>
       <Button className="min-h-11 w-full rounded-full" disabled={cancelled}>
-        <Line icon={Video} />
+        <VideoIcon />
         Join video call
       </Button>
       <div className="grid w-full grid-cols-2 gap-2">

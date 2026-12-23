@@ -1,20 +1,20 @@
-import { Minus } from 'lucide-react'
 import { Button } from 'minerva-ui-lib/components/button'
 import { Drawer, DrawerClose, DrawerContent, DrawerTitle } from 'minerva-ui-lib/components/drawer'
 import { EmptyState, EmptyStateDescription, EmptyStateHeader, EmptyStateTitle } from 'minerva-ui-lib/components/empty-state'
 import { Heading } from 'minerva-ui-lib/components/heading'
 import { IconButton } from 'minerva-ui-lib/components/icon-button'
 import { Text } from 'minerva-ui-lib/components/text'
-import { CalendarIcon, XIcon } from 'minerva-ui-lib/icons'
+import { CalendarIcon, MinusIcon, XIcon } from 'minerva-ui-lib/icons'
 import { type ReactElement, type ReactNode, useState } from 'react'
 import { expect, screen, userEvent, waitFor, within } from 'storybook/test'
 import preview from '../../.storybook/preview.tsx'
+import { slot } from '../measure.ts'
 import { expectView } from '../views/frame.tsx'
 import { AppShell } from './AppShell.tsx'
 import { Conversation, Figures, Lookup } from './chat.tsx'
 import { Insights } from './Insights.tsx'
-import { footer, groups } from './navigation.ts'
-import { Line, useMediaQuery } from './parts.tsx'
+import { footer, groups } from './navigation.tsx'
+import { useMediaQuery } from './parts.tsx'
 import { WeekCalendar } from './WeekCalendar.tsx'
 
 const meta = preview.meta({ title: 'Examples/Desktop app', parameters: { grounds: ['paper'], a11y: { context: 'body' } } })
@@ -74,7 +74,7 @@ function CalendarPage(): ReactElement {
               Summarize my week
             </Heading>
             <IconButton aria-label="Close the assistant" onClick={() => setPanel(false)}>
-              <Line icon={Minus} />
+              <MinusIcon />
             </IconButton>
           </div>
           <WeekSummary />
@@ -140,10 +140,10 @@ function pageAt(href: string, go: (href: string) => void): ReactNode {
 }
 
 /** The navigation works: every page changes in place, as with a router. */
-function App({ start, collapsed }: { start: string; collapsed?: boolean }): ReactElement {
+function App({ start, open }: { start: string; open?: boolean }): ReactElement {
   const [current, setCurrent] = useState(start)
   return (
-    <AppShell groups={groups} footer={footer} current={current} onNavigate={setCurrent} {...(collapsed === undefined ? {} : { defaultCollapsed: collapsed })}>
+    <AppShell current={current} onNavigate={setCurrent} {...(open === undefined ? {} : { defaultOpen: open })}>
       {pageAt(current, setCurrent)}
     </AppShell>
   )
@@ -154,7 +154,7 @@ const at = (value: string) => ({ ground: 'paper', viewport: { value, isRotated: 
 export const Calendar = meta.story({
   name: 'Calendar at 1280px',
   globals: at('w1280'),
-  render: () => <App start="/calendar" collapsed />,
+  render: () => <App start="/calendar" open={false} />,
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('heading', { name: 'November 2026', level: 1 })).toBeVisible()
     await expect(within(canvas.getByRole('region', { name: 'Monday, November 2' })).getAllByRole('listitem')).toHaveLength(4)
@@ -179,7 +179,7 @@ export const CalendarNarrow = meta.story({
 export const Assistant = meta.story({
   name: 'Assistant',
   globals: at('w1280'),
-  render: () => <App start="/assistant" collapsed />,
+  render: () => <App start="/assistant" open={false} />,
   play: async ({ canvas }) => {
     await userEvent.type(canvas.getByRole('textbox', { name: 'Your question' }), 'And in October?')
     await userEvent.click(canvas.getByRole('button', { name: 'Send' }))
@@ -208,7 +208,7 @@ export const InsightsPage = meta.story({
     // 8px around the content.
     const main = canvas.getByRole('main').getBoundingClientRect()
     await expect([main.top, window.innerWidth - main.right, window.innerHeight - main.bottom]).toEqual([8, 8, 8])
-    await expect(canvasElement.querySelector('[data-slot="example-sidebar"]')?.clientWidth).toBe(240)
+    await expect(slot(canvasElement, 'sidebar')?.clientWidth).toBe(240)
     await expectView(1280)
   },
 })
@@ -219,7 +219,7 @@ export const Rail = meta.story({
   render: () => <App start="/insights/usage" />,
   play: async ({ canvas, canvasElement }) => {
     // Between a phone and a desktop it starts as a rail.
-    await expect(canvasElement.querySelector('[data-slot="example-sidebar"]')?.clientWidth).toBe(64)
+    await expect(slot(canvasElement, 'sidebar')?.clientWidth).toBe(64)
     canvas.getByRole('button', { name: 'Insights' }).focus()
     await userEvent.keyboard('{Enter}')
     await userEvent.click(await screen.findByRole('menuitem', { name: 'Teams' }))
