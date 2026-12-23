@@ -13,31 +13,25 @@ const buttonVariants = cva(
   [
     'inline-flex shrink-0 items-center justify-center gap-2 rounded-lg px-3 py-2 whitespace-nowrap select-none',
     'font-body text-label font-light',
-    // Tailwind v4 leaves buttons with the default arrow; Minerva shows the pointer.
-    'cursor-pointer data-disabled:cursor-not-allowed',
+    // shadcn's interaction: the fill changes on hover, and the button moves down 1px while pressed.
+    // Each fill sits on its flat colour, so the hover colour fades in without passing through
+    // transparent. Reduced motion keeps the button still.
+    'cursor-pointer transition-[color,background-color,translate] duration-120 active:not-aria-[haspopup]:translate-y-px motion-reduce:active:translate-y-0',
     // 24px is the minimum target; main touch actions get 44px on a coarse pointer (spec 6.1, rule 5).
     'min-h-6 pointer-coarse:min-h-11',
-    'data-disabled:opacity-50',
+    'data-disabled:pointer-events-none data-disabled:opacity-50',
     '[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*=size-])]:size-4',
   ],
   {
     variants: {
       variant: {
-        // Hover and active: one surface step up, no movement (spec 5.3). The fills swap between a
-        // gradient and a flat colour, which cannot be animated: a transition would fade through
-        // transparent and the label would flicker. So the swap is instant; ghost fades over 120ms.
-        primary: [
-          'text-primary-foreground shadow-primary-inset',
-          '[background:var(--primary-fill)] hover:[background:var(--primary-fill-hover)] active:[background:var(--primary-fill-hover)]',
-          'data-disabled:hover:[background:var(--primary-fill)]',
-        ],
-        secondary: [
-          'text-secondary-foreground shadow-secondary-inset',
-          '[background:var(--secondary-fill)] hover:[background:var(--secondary-fill-hover)] active:[background:var(--secondary-fill-hover)]',
-          'data-disabled:hover:[background:var(--secondary-fill)]',
-        ],
-        ghost:
-          'bg-transparent text-foreground transition-colors duration-120 hover:bg-accent hover:text-accent-foreground active:bg-accent data-disabled:hover:bg-transparent',
+        // shadcn: hover:bg-primary/80. The gradient gives way to the flat colour at 80%.
+        primary: 'bg-primary [background-image:var(--primary-fill)] text-primary-foreground shadow-primary-inset hover:bg-primary/80 hover:bg-none',
+        // shadcn: secondary mixed with 5% of the ink on hover.
+        secondary:
+          'bg-secondary [background-image:var(--secondary-fill)] text-secondary-foreground shadow-secondary-inset hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)] hover:bg-none',
+        // shadcn: hover:bg-muted.
+        ghost: 'bg-transparent text-foreground hover:bg-muted hover:text-foreground',
       },
     },
     defaultVariants: { variant: 'primary' },

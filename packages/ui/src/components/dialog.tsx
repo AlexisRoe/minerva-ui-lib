@@ -80,7 +80,7 @@ export function DialogContent({ className, children, ...props }: DialogContentPr
             'fixed top-1/2 left-1/2 z-50 grid w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 gap-4',
             'rounded-xl bg-popover p-6 text-popover-foreground shadow-card',
             // Secondary buttons on a white card take the darker fill (DESIGN.md, Secondary Button).
-            '[--secondary-fill:var(--secondary-fill-on-card)] [--secondary-fill-hover:var(--secondary-fill-on-card-hover)]',
+            '[--secondary:var(--secondary-on-card)] [--secondary-fill:var(--secondary-fill-on-card)]',
             fade,
           ),
           className,

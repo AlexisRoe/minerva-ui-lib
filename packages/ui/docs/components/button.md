@@ -38,7 +38,7 @@ Other props go to the `<button>` element. Data attributes: `data-variant`, `data
 | Paper | Ink gradient, white label, top light | Panel gradient (darker chip gradient on a card or dialog), Ink label |
 | Midnight | Violet gradient, white label | White at 10%, white label |
 
-Hover and active move one surface step up, without movement. `primary` and `secondary` swap their fill at once, because a gradient cannot fade into a flat colour without passing through transparent; `ghost` fades over 120ms. On Midnight there is no step above violet yet (OPEN-QUESTIONS, P2-1). The pointer shows the hand cursor; a disabled button shows "not allowed".
+Hover and press follow shadcn (ADR 0023). On hover, `primary` shows its flat colour at 80%, `secondary` mixes in 5% of the foreground, and `ghost` gets the `muted` fill, over 120ms. While pressed, the button moves down 1px; with reduced motion it stays still. The pointer shows the hand cursor. A disabled button is dimmed and ignores the pointer.
 
 ## How do I adapt it?
 

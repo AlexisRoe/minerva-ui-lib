@@ -53,8 +53,9 @@ export function FieldDescription({ className, ...props }: FieldDescriptionProps)
 export type FieldErrorProps = ComponentProps<typeof FieldPrimitive.Error>
 
 /**
- * The error message, shown while the field is invalid. It starts with "Check this:" and an icon,
- * so the state never depends on colour (spec 5.3). Say what to change: "Enter an email address".
+ * The error message, shown while the field is invalid. In the error colour (ADR 0023), and it
+ * starts with "Check this:" and an icon, so the state never depends on colour alone (spec 5.3).
+ * Say what to change: "Enter an email address".
  */
 export function FieldError({ className, children, match, ...props }: FieldErrorProps): ReactElement {
   const { t } = useTranslation('ui')
@@ -63,7 +64,7 @@ export function FieldError({ className, children, match, ...props }: FieldErrorP
     <FieldPrimitive.Error
       data-slot="field-error"
       match={match ?? (invalid || undefined)}
-      className={withClassName('flex items-start gap-2 font-body text-label font-light text-foreground', className)}
+      className={withClassName('flex items-start gap-2 font-body text-label font-light text-destructive', className)}
       {...props}
     >
       <CircleAlert aria-hidden="true" focusable="false" strokeWidth={1.5} absoluteStrokeWidth className="mt-0.5 size-4 shrink-0" />

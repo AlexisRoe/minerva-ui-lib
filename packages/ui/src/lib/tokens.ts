@@ -70,6 +70,13 @@ export const colors: readonly ColorToken[] = [
     role: 'Small editorial notes only, and only on Info Wash (ADR 0022). Never a CTA, never a verdict.',
   },
   { label: 'Info Wash', name: 'info-wash', value: '#EFF6FE', ground: 'paper', role: 'The 4px chip behind the info flag.' },
+  {
+    label: 'Error',
+    name: 'error',
+    value: '#C62828',
+    ground: 'paper',
+    role: 'Form errors only: the invalid ring, icon and message (ADR 0023). Never a verdict.',
+  },
   { label: 'chip-start', name: 'chip-start', value: '#F7F7F8', ground: 'paper', role: "The darker secondary button's top stop, used on a white card." },
   { label: 'chip-end', name: 'chip-end', value: '#EAEAEB', ground: 'paper', role: "The darker secondary button's bottom stop." },
   { label: 'chip-ghost', name: 'chip-ghost', value: 'rgba(255, 255, 255, 0.8)', ground: 'paper', role: 'The footer connector chip on paper.' },
@@ -91,6 +98,13 @@ export const colors: readonly ColorToken[] = [
   { label: 'night-border', name: 'night-border', value: '#352F4B', ground: 'night', role: UNDESCRIBED },
   { label: 'Violet', name: 'violet', value: '#6349EA', ground: 'night', role: 'The only saturated accent; the start of every violet gradient.' },
   { label: 'Violet Light', name: 'violet-light', value: '#875FE0', ground: 'night', role: "The CTA gradient's end stop. Never a flat fill alone." },
+  {
+    label: 'Night Error',
+    name: 'night-error',
+    value: '#F97066',
+    ground: 'night',
+    role: 'Form errors on midnight: the invalid ring, icon and message (ADR 0023). Never a verdict.',
+  },
   { label: 'violet-pale', name: 'violet-pale', value: '#C292FF', ground: 'night', role: 'The end stop of the violet text gradient.' },
   { label: 'Night Ink', name: 'night-ink', value: 'rgba(255, 255, 255, 0.7)', ground: 'night', role: 'Body copy on midnight.' },
   { label: 'night-ink-soft', name: 'night-ink-soft', value: 'rgba(255, 255, 255, 0.6)', ground: 'night', role: UNDESCRIBED },
@@ -273,26 +287,26 @@ export const semantic: readonly SemanticToken[] = [
   { name: 'input', paper: 'rule', night: 'night-border', role: 'Field outlines.' },
   { name: 'ring', paper: 'ink', night: 'violet-pale', role: 'Focus outline colour (spec 5.3: 2px Ink on Paper).' },
   { name: 'overlay', paper: 'veil', night: 'rgba(0, 0, 0, 0.6)', role: 'Overlay backdrop (spec 5.3).' },
+  { name: 'destructive', paper: 'error', night: 'night-error', role: 'Form errors: invalid ring, icon and message (ADR 0023). shadcn calls it destructive.' },
+  { name: 'secondary-on-card', paper: 'chip-end', night: 'night-fill', role: 'The secondary button on a card, under its gradient; its hover mixes from here.' },
   // Single-token homes for the provisional pairs (spec 5.2, rule 1).
   { name: 'weekday-ink', paper: 'label-muted', night: 'label-muted', role: 'C3: the lighter weekday label.' },
   { name: 'day-selected-ink', paper: 'ink', night: 'ink', role: 'C4: the numeral on the selected day.' },
   { name: 'violet-cta-ink', paper: 'white', night: 'white', role: 'C5: the label on the violet CTA.' },
   { name: 'toggle-track', paper: 'track', night: 'track', role: 'C6: the toggle track when off.' },
   { name: 'focus-ring-night', paper: 'shadow:focus-night', night: 'shadow:focus-night', role: 'C7: the focus ring stack on midnight.' },
-  // Button fills (DESIGN.md Components, spec 5.3). Paper: the Ink and light gradients with their top
-  // light. Midnight: the violet CTA and its ghost sibling, without shadow. `none` is a raw value.
-  { name: 'primary-fill', kind: 'fill', paper: 'gradient:primary', night: 'gradient:violet', role: 'Primary button.' },
-  { name: 'primary-fill-hover', kind: 'fill', paper: 'ink-soft', night: 'gradient:violet', role: 'Primary button on hover: one step up.' },
+  // Button fills (DESIGN.md Components). Paper: the Ink and light gradients with their top light.
+  // Midnight: the violet CTA gradient, and its ghost sibling as a flat colour (`none` here, so the
+  // `secondary` colour shows). Hover and press follow shadcn and mix from `primary` and `secondary`.
+  { name: 'primary-fill', kind: 'fill', paper: 'gradient:primary', night: 'gradient:violet', role: 'Primary button, as a background image.' },
   { name: 'primary-inset', paper: 'shadow:inset-dark', night: 'none', role: 'Top light on the primary button.' },
-  { name: 'secondary-fill', kind: 'fill', paper: 'gradient:secondary', night: 'night-fill', role: 'Secondary button on the ground.' },
-  { name: 'secondary-fill-hover', kind: 'fill', paper: 'card', night: 'night-fill', role: 'Secondary button on hover: one step up.' },
-  { name: 'secondary-fill-on-card', kind: 'fill', paper: 'gradient:tertiary', night: 'night-fill', role: 'Secondary button on a card or dialog.' },
+  { name: 'secondary-fill', kind: 'fill', paper: 'gradient:secondary', night: 'none', role: 'Secondary button on the ground, as a background image.' },
   {
-    name: 'secondary-fill-on-card-hover',
+    name: 'secondary-fill-on-card',
     kind: 'fill',
-    paper: 'gradient:secondary',
-    night: 'night-fill',
-    role: 'Secondary button on a card, on hover: one step up.',
+    paper: 'gradient:tertiary',
+    night: 'none',
+    role: 'Secondary button on a card or dialog, as a background image.',
   },
   { name: 'secondary-inset', paper: 'shadow:inset-light', night: 'none', role: 'Top light on the secondary button.' },
 ]
@@ -322,7 +336,6 @@ export const contrastPairs: readonly ContrastPair[] = [
   { fg: 'ink-muted', bg: 'card', min: 4.5, use: 'Muted text on Card' },
   { fg: 'black', bg: 'card', min: 4.5, use: 'Eyebrow pill label' },
   { fg: 'white', bg: 'gradient:primary', min: 4.5, use: 'Primary button label' },
-  { fg: 'white', bg: 'ink-soft', min: 4.5, use: 'Primary button label on hover' },
   { fg: 'ink', bg: 'gradient:secondary', min: 4.5, use: 'Secondary button label on paper' },
   { fg: 'ink', bg: 'gradient:tertiary', min: 4.5, use: 'Secondary button label on a card' },
   { fg: 'step-ink', bg: 'card', min: 4.5, use: 'Step numerals on a topic tile' },
@@ -331,6 +344,8 @@ export const contrastPairs: readonly ContrastPair[] = [
   { fg: 'ink', bg: 'slot', min: 4.5, use: 'Numeral on a day with reports' },
   { fg: 'ink', bg: 'selected', min: 4.5, use: 'Numeral on the selected day' },
   { fg: 'info', bg: 'info-wash', min: 4.5, use: 'Info text on Info Wash' },
+  { fg: 'error', bg: 'card', min: 4.5, use: 'Error message on Card' },
+  { fg: 'error', bg: 'paper', min: 4.5, use: 'Error message on Paper' },
   // Paper: controls and focus
   { fg: 'ink', bg: 'paper', min: 3, use: 'Focus ring on Paper' },
   { fg: 'ink', bg: 'card', min: 3, use: 'Focus ring and toggle on-state on Card' },
@@ -347,6 +362,8 @@ export const contrastPairs: readonly ContrastPair[] = [
   { fg: 'white', bg: 'gradient:violet', min: 4.5, use: 'White label on the violet CTA' },
   { fg: 'white', bg: 'night-fill', min: 4.5, use: 'Label on the ghost action ("Mark as safe")' },
   { fg: 'violet-pale', bg: 'night', min: 4.5, use: 'Violet text gradient end on Midnight' },
+  { fg: 'night-error', bg: 'night-card', min: 4.5, use: 'Error message on Night Card' },
+  { fg: 'night-error', bg: 'night', min: 4.5, use: 'Error message on Midnight' },
   // Night: focus
   { fg: 'shadow:focus-night', bg: 'night', min: 3, use: 'Night focus ring on Midnight' },
 ]

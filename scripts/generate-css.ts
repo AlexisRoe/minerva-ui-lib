@@ -144,13 +144,13 @@ function stylesCss(): string {
     box-shadow: var(--focus-ring-night);
   }
 
-  /* Invalid field: a 2px Ink ring inside the control (spec 5.3). On Midnight it joins the focus ring. */
+  /* Invalid field: a 2px ring in the error colour inside the control (spec 5.3, ADR 0023). On Midnight it joins the focus ring. */
   [aria-invalid='true'] {
-    box-shadow: inset 0 0 0 2px var(--ring);
+    box-shadow: inset 0 0 0 2px var(--destructive);
   }
 
   [data-ground='night'] [aria-invalid='true']:focus-visible {
-    box-shadow: var(--focus-ring-night), inset 0 0 0 2px var(--ring);
+    box-shadow: var(--focus-ring-night), inset 0 0 0 2px var(--destructive);
   }
 
   /* Reduced motion: all transitions off (spec 5.3). */

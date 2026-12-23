@@ -26,7 +26,7 @@ export const OnPaper = meta.story({
   render: () => (
     <div className="flex flex-col gap-6">
       <Variants />
-      <div className="rounded-xl bg-card shadow-card [--secondary-fill:var(--secondary-fill-on-card)] [--secondary-fill-hover:var(--secondary-fill-on-card-hover)]">
+      <div className="rounded-xl bg-card shadow-card [--secondary:var(--secondary-on-card)] [--secondary-fill:var(--secondary-fill-on-card)]">
         <Variants />
       </div>
     </div>
@@ -41,14 +41,17 @@ export const OnPaper = meta.story({
   },
 })
 
-/** Hover swaps the fill at once: no fade through transparent, so the label never flickers. */
+/**
+ * Hover lightens the fill and pressing moves the button down 1px, as in shadcn. The gradient sits
+ * on its flat colour, so the hover colour fades in without passing through transparent.
+ */
 export const Hover = meta.story({
   args: { children: 'Report email' },
   play: async ({ args, canvasElement }) => {
     const button = within(canvasElement).getByRole('button', { name: 'Report email' })
     await expect(getComputedStyle(button).cursor).toBe('pointer')
-    // The fill changes from a gradient to a flat colour. Animating that fades through transparent.
-    await expect(getComputedStyle(button).transitionDuration).toBe('0s')
+    // Under the gradient: Ink, not transparent. A transparent base made the label flicker.
+    await expect(getComputedStyle(button).backgroundColor).toBe('rgb(36, 36, 36)')
     await userEvent.click(button)
     await expect(args.onClick).toHaveBeenCalledTimes(1)
   },
