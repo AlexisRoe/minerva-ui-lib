@@ -139,7 +139,6 @@
   --color-info-flag-foreground: var(--info-flag-foreground);
   --color-day-reports: var(--day-reports);
   --color-day-selected: var(--day-selected);
-  --color-weekday-ink-strong: var(--weekday-ink-strong);
   --color-weekday-ink: var(--weekday-ink);
   --color-day-selected-ink: var(--day-selected-ink);
   --color-violet-cta-ink: var(--violet-cta-ink);
@@ -208,10 +207,9 @@
   --info-flag: #EFF6FE;
   --info-flag-foreground: #006FBF;
   --day-reports: #E5E7EB;
-  --day-selected: #374151;
-  --weekday-ink-strong: #374151;
-  --weekday-ink: #9CA3AF;
-  --day-selected-ink: #242424;
+  --day-selected: #242424;
+  --weekday-ink: #6B7280;
+  --day-selected-ink: #FFFFFF;
   --violet-cta-ink: #FFFFFF;
   --toggle-track: #E0E0E0;
   --focus-ring-night: rgb(43, 37, 75) 0px 0px 0px 3px, rgb(44, 43, 90) 0px 0px 0px 4px, rgb(12, 6, 30) 0px 0px 0px 1px;
@@ -255,10 +253,9 @@
   --info-flag: #EFF6FE;
   --info-flag-foreground: #006FBF;
   --day-reports: #E5E7EB;
-  --day-selected: #374151;
-  --weekday-ink-strong: #374151;
-  --weekday-ink: #9CA3AF;
-  --day-selected-ink: #242424;
+  --day-selected: #242424;
+  --weekday-ink: #6B7280;
+  --day-selected-ink: #FFFFFF;
   --violet-cta-ink: #FFFFFF;
   --toggle-track: #E0E0E0;
   --focus-ring-night: rgb(43, 37, 75) 0px 0px 0px 3px, rgb(44, 43, 90) 0px 0px 0px 4px, rgb(12, 6, 30) 0px 0px 0px 1px;

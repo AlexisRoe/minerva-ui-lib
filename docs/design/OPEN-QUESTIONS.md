@@ -43,12 +43,7 @@ None open (23 December 2026). All moved to "Decided".
 
 ## Phase 6 points
 
-Two are open. The owner has screenshots that should answer both. The build uses the default until then.
-
-| # | Question | Default in use |
-| --- | --- | --- |
-| P6-7 | Two day states of the calendar differ by colour only, which spec 6.1 rule 6 does not allow | The number of reports stands under the day, and a sentence below the month repeats the selected day. DESIGN.md does not say which weekday has which ink: weekdays are `#374151`, the weekend is `#9CA3AF`. |
-| P6-8 | The numeral of the selected day is `#242424` on `#374151` (exception C4), which is very hard to read | Built as DESIGN.md says. The sentence below the calendar gives the day and its total. **Recommendation:** a white numeral on the selected day. |
+None open (23 December 2026). All moved to "Decided".
 
 ## Smaller points
 
@@ -151,3 +146,5 @@ None open (23 December 2026). All moved to "Decided".
 | P6-12 | The size of a finding's technical detail is not specified | Changed from label size to the style of `Code`: Roboto Mono 14px / 600. DESIGN.md updated. | 2026-12-23 | No ADR: easy to reverse |
 | P6-13 | A sender address with a look-alike domain is shown as it arrived. `UntrustedUrl` shows a link's host in Punycode, but no `/security` component does this for an email address | Yes, in Punycode. New `UntrustedEmailAddress` in `/security`, used by `EmailSummaryCard`, with the note `UntrustedUrl` has. It renders and does not judge, so ADR 0026 stands. Hidden characters stay visible as markers. Spec 8.2 and threat model TM1 updated. | 2026-12-23 | [ADR 0026](../adr/0026-frontend-renders-backend-judges.md) applies |
 | P6-14 | The Outlook task pane has no design of its own | The Report view without navigation, footer and logo. Outlook shows the add-in's name above the pane. | 2026-12-23 | No ADR: easy to reverse |
+| P6-7 | Two day states of the calendar differ by colour only, and DESIGN.md does not say which weekday has which ink | The number of reports stays under the day, and the sentence below the month. All weekday labels have one ink, `#6B7280` (4.83:1), as in the owner's screenshot. Exception C3 is removed. | 2026-12-23 | No ADR: one token, easy to reverse |
+| P6-8 | The numeral of the selected day was `#242424` on `#374151` (1.51:1) | White on Ink (15.52:1), as in the owner's screenshot. Exception C4 is removed. Selected Slate has no role left. | 2026-12-23 | No ADR: two tokens, easy to reverse |

@@ -38,14 +38,14 @@ Data attributes on a day: `data-reports`, `data-selected`. Month and weekdays fo
 
 ## How do I adapt it?
 
-1. Put it on a white card, such as a `FeatureCardView`. The weekday colours are made for white.
+1. Put it on a white card, such as a `FeatureCardView`. The weekday colour is made for white.
 2. For other months, keep `month` in your state and put two `IconButton`s above the calendar.
 
 ## What must stay as it is, and why?
 
 - It takes dates and numbers. There is no prop for a name, on purpose: analytics show teams, never people (threat model TM9). For a very small team, a total can still point to one person, so add small teams together.
 - Don't rank days or teams, and don't colour a day as good or bad.
-- The sentence below the calendar stays. The number on the selected day is hard to read for now (provisional colour C4), and the sentence says it in words.
+- The sentence below the calendar stays. It says in words what the fill of the selected day shows.
 
 ## Keyboard and screen reader
 

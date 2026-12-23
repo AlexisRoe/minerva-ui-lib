@@ -137,13 +137,12 @@ export function ActivityCalendar({ month, totals, selected, onSelectedChange, we
             {Array.from({ length: 7 }, (_, column) => {
               // 4 January 1970 was a Sunday.
               const day = new Date((3 + weekStartsOn + column) * DAY)
-              const weekend = day.getUTCDay() % 6 === 0
               return (
                 <th
                   key={day.getTime()}
                   scope="col"
                   data-slot="activity-weekday"
-                  className={cn('pb-1 font-interface text-label font-light tracking-normal', weekend ? 'text-weekday-ink' : 'text-weekday-ink-strong')}
+                  className="pb-1 font-interface text-label font-light tracking-normal text-weekday-ink"
                 >
                   <span className="sr-only">{format({ weekday: 'long' }).format(day)}</span>
                   <span aria-hidden="true">{format({ weekday: 'short' }).format(day)}</span>

@@ -52,10 +52,10 @@ export const Selected = meta.story({
     const cell = { padding: '4px', radius: '4px', type: '14px / 500 / 16px / normal', ink: '#242424' }
     await expectMeasures(canvas.getByRole('button', { name: 'December 2: no reports' }), { ...cell, fill: 'transparent' })
     await expectMeasures(canvas.getByRole('button', { name: 'December 8: 1 report' }), { ...cell, fill: '#E5E7EB' })
-    await expectMeasures(canvas.getByRole('button', { name: 'December 17: 12 reports' }), { ...cell, fill: '#374151' })
+    await expectMeasures(canvas.getByRole('button', { name: 'December 17: 12 reports' }), { ...cell, fill: '#242424', ink: '#FFFFFF' })
     const weekdays = canvasElement.querySelectorAll('[data-slot="activity-weekday"]')
-    await expectMeasures(weekdays[0] ?? null, { ink: '#374151' })
-    await expectMeasures(weekdays[6] ?? null, { ink: '#9CA3AF' })
+    await expectMeasures(weekdays[0] ?? null, { ink: '#6B7280' })
+    await expectMeasures(weekdays[6] ?? null, { ink: '#6B7280' })
   },
 })
 

@@ -58,7 +58,7 @@ Medusa's head, the symbol of deterrence, is left out on purpose: Minerva support
 | Muted | `#898989` | `--color-muted` | Supporting sentences and the avatar dot. The one grey allowed to carry running text. |
 | Hairline | `rgba(20, 20, 20, 0.15)` | `--color-rule` | Section rules and in-card dividers, painted as a fill on 1px divs. |
 | Slot Grey | `#E5E7EB` | `--color-slot` | The fill for a day with reports in the activity calendar. Never a surface. |
-| Selected Slate | `#374151` | `--color-selected` | The selected day's fill and the weekday rail's ink. Selection wins by luminance. |
+| Selected Slate | `#374151` | `--color-selected` | No role since the activity calendar selects in Ink. Kept for a later use. |
 | Info Blue | `#006FBF` | `--color-info` | Small editorial notes only, such as a "New lesson" flag, and only on Info Wash. A help address is an ordinary Ink link. Never a CTA, never a verdict. |
 | Info Wash | `#EFF6FE` | `--color-info-wash` | The 4px chip behind that flag. |
 | Marker | `#7A4B00` | `--color-marker` | The code point in a hidden-character marker, on Marker Wash (ADR 0025). Never a verdict. |
@@ -81,8 +81,6 @@ The palette has no green. Red marks only form errors, actions that cannot be und
 | ID | Where | Current value | Contrast |
 |----|-------|---------------|----------|
 | C1 | Muted text on Paper | `#898989` on `#F4F4F4` | 3.18 |
-| C3 | Weekday label on Card | `#9CA3AF` on `#FFFFFF` | 2.54 |
-| C4 | Numeral on the selected day | `#242424` on `#374151` | 1.51 |
 | C5 | White label at the violet end stop | `#FFFFFF` on `#875FE0` | 4.43 |
 | C6 | Toggle track on Card | `#E0E0E0` on `#FFFFFF` | 1.32 |
 | C7 | Night focus ring on Midnight | `#2C2B5A` on `#0D0C27` | 1.46 |
@@ -246,7 +244,7 @@ Fill `#F5F5F5`, padding 16px, radius 12px, border none, `--shadow-card-ring-stro
 
 ### Activity Day Cell
 **Role:** A single day in the team reporting calendar.
-Three states, all padding 4px, radius 4px, border none, shadow none. Unfilled cells are days without reports; `#E5E7EB` marks a day with reports, `#374151` the selected one. Numerals are Inter 14px / 500 / 16px in `#242424`. The weekday rail paints two inks, `#9CA3AF` and `#374151`. Cells count a team's reports, never one person's.
+Three states, all padding 4px, radius 4px, border none, shadow none. Unfilled cells are days without reports; `#E5E7EB` marks a day with reports, Ink (`#242424`) the selected one. Numerals are Inter 14px / 500 / 16px in `#242424`, white on the selected day. The weekday rail has one ink, `#6B7280`. The number of reports stands below the numeral, because a fill alone would say it by colour. Cells count a team's reports, never one person's.
 
 ### Setting Toggle
 **Role:** The on/off switch in administrator settings, such as enabling a connector.
@@ -457,7 +455,7 @@ The words match the type: short sentences, no alarm, no blame. Write "Thanks for
 1. **Primary Button**: "Report email" button with a vertical gradient `#292929` → `#242424`, padding 8px 12px, radius 12px, no border, `box-shadow: rgba(255,255,255,0.15) 0px 2px 0px 0px inset`. Label in Inter 14px/300, line-height 20px, −0.2px, `#FFFFFF`, an 8px gap before a small chevron.
 2. **Feature Card**: Card introducing one Minerva capability, filled `#FFFFFF`, 24px padding, radius 16px, no border, `box-shadow: rgba(36,36,36,0.7) 0px 1px 5px -4px, rgba(36,36,36,0.05) 0px 4px 8px 0px`. A 32px gap between copy and product view; heading Inter 18px/300/23.4px, −0.2px, `#242424`; paragraph same face 16px/300/24px, `#898989`.
 3. **Section Header Block**: Centre an eyebrow pill reading "Educate" (`#FFFFFF` fill, `#000000` ink, padding 4px 8px, radius 9999px, `box-shadow: rgba(34,42,53,0.05) 0px 4px 8px 0px`) above an h2 in Inter 48px/600/52.8px, tracking normal, `#242424`, then a deck in Inter 16px/300/24px, `#898989`. Wrap in 96px vertical section padding on `#F4F4F4`.
-4. **Team Reporting Calendar**: 7-column grid of day cells, padding 4px, radius 4px, no border, no shadow. No reports unfilled; reports received `#E5E7EB`; selected `#374151`. Numerals Inter 14px/500/16px, `#242424`. Weekday labels 14px in `#9CA3AF` and `#374151`. Team totals only, no employee names.
+4. **Team Reporting Calendar**: 7-column grid of day cells, padding 4px, radius 4px, no border, no shadow. No reports unfilled; reports received `#E5E7EB`; selected `#242424`. Numerals Inter 14px/500/16px, `#242424`, white on the selected day. Weekday labels 14px in `#6B7280`. Team totals only, no employee names.
 5. **Inspect View**: Ground `#0D0C27`. Card filled `#15142E`, 24px padding, radius 16px, `box-shadow: rgba(36,36,36,0.7) 0px 1px 5px -4px, rgba(36,36,36,0.05) 0px 4px 8px 0px`. Inside, finding bubbles filled `#1D1C3C`, padding 12px, radius 12px, no shadow; labels ("Sender", "Links", "Attachment") Inter 14px/600/16.8px `#FFFFFF`; body copy `rgba(255,255,255,0.7)`. The "Quarantine email" CTA is a `#6349EA` → `#875FE0` gradient, padding 12px 16px, radius 12px; "Mark as safe" sits beside it in `rgba(255,255,255,0.1)`.
 
 ## Similar Brands

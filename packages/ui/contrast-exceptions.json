@@ -3,8 +3,6 @@
   "exceptions": [
     { "id": "C1", "use": "Muted text on Paper", "foreground": "#898989", "background": "#F4F4F4", "ratio": 3.18, "status": "provisional" },
     { "id": "C1", "use": "Muted text on Card", "foreground": "#898989", "background": "#FFFFFF", "ratio": 3.5, "status": "provisional" },
-    { "id": "C3", "use": "Weekday label on Card", "foreground": "#9CA3AF", "background": "#FFFFFF", "ratio": 2.54, "status": "provisional" },
-    { "id": "C4", "use": "Numeral on the selected day", "foreground": "#242424", "background": "#374151", "ratio": 1.51, "status": "provisional" },
     { "id": "C5", "use": "White label at the violet end stop", "foreground": "#FFFFFF", "background": "#875FE0", "ratio": 4.43, "status": "provisional" },
     { "id": "C6", "use": "Toggle track edge on Card", "foreground": "#E0E0E0", "background": "#FFFFFF", "ratio": 1.32, "status": "provisional" },
     { "id": "C7", "use": "Night focus ring on Midnight", "foreground": "#2C2B5A", "background": "#0D0C27", "ratio": 1.46, "status": "provisional" },
