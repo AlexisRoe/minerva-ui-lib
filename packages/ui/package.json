@@ -70,6 +70,10 @@
       "types": "./dist/components/dropdown-menu.d.mts",
       "default": "./dist/components/dropdown-menu.mjs"
     },
+    "./components/empty-state": {
+      "types": "./dist/components/empty-state.d.mts",
+      "default": "./dist/components/empty-state.mjs"
+    },
     "./components/field": {
       "types": "./dist/components/field.d.mts",
       "default": "./dist/components/field.mjs"
