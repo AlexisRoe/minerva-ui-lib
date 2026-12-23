@@ -210,7 +210,7 @@ Two full-round values coexist — 100px on dots and night chips, 9999px on the e
 | Night focus ring | `rgb(43, 37, 75) 0px 0px 0px 3px, rgb(44, 43, 90) 0px 0px 0px 4px, rgb(12, 6, 30) 0px 0px 0px 1px` | `--shadow-focus-night` |
 
 ### Layout
-- **Page max-width:** not specified. The content column is centred between two full-height hairline rails, bands running edge to edge behind it.
+- **Page max-width:** 1280px, with 16px at the sides and 24px from 640px. The content column is centred between two full-height hairline rails, bands running edge to edge behind it.
 - **Section gap:** 96px standard, on every page; 80px the shorter alternate; 48px only in the Inspect view.
 - **Card padding:** 24px standard; 16px on the sunken feedback card; 28px top / 8px side on the topic tile; 12px on the finding bubble.
 - **Element gap:** 10px default, 4px and 8px inside controls, 12px and 16px inside cards, 24px between grid tiles, 48px between stacked blocks.
@@ -336,6 +336,26 @@ A full-round bar, 8px high, `--border` filled with `--foreground`; never violet.
 ### Spinner and Skeleton
 **Role:** Something is going on; something is about to appear.
 The spinner is an open circle in the colour of the text, 16px, one turn a second. A skeleton block has the `--secondary-on-card` fill and 8px radius, and pulses over 2s. Under reduced motion both stand still, so a long wait also needs words.
+
+### Accordion
+**Role:** Parts under each other that open one at a time — common questions.
+No surface of its own. Headings 14px / 500, content 14px / 300, hairlines between the parts. A part opens over 200ms while the arrow turns; at once under reduced motion. A Collapsible has no look of its own.
+
+### Scrollbar
+**Role:** Shows and moves the position in a scrolling box.
+A full-round thumb, 6px wide, in `--border`, without a track. It is there whenever something can be scrolled. It is faint, so the content must show that there is more.
+
+### Heading
+**Role:** The outline of a page.
+Level 1 is 48px, level 2 32px and level 3 20px, all at 600; levels 4 to 6 are the 18px card heading at 300. Any size can be set on any level. Phones keep the sizes, and long words break.
+
+### Code
+**Role:** A technical value inside a sentence — a header name.
+Roboto Mono 14px / 600 on the `--secondary-on-card` fill, 4px radius, padding 2px / 4px. Long values break, never cut off.
+
+### Toggle Button
+**Role:** Stays on until pressed again — "Unread only".
+The button's measurements, 36px high and 44px on touch screens. On, the ground is reversed: Ink with white words on paper, white with dark words on midnight, as in the Setting Toggle. Never violet. In a group they stand 4px apart.
 
 ### Hidden-Character Marker
 **Role:** Makes a character a reader cannot see visible inside untrusted text, such as the right-to-left override in a disguised file name.
