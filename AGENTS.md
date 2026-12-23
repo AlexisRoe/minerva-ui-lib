@@ -30,6 +30,7 @@ Instructions for coding agents and people who change this library. Apps that *us
 | Command | What it does |
 | --- | --- |
 | `pnpm check` | Prerequisites for working on this repository |
+| `pnpm dev` | Starts Storybook at http://localhost:6099, with the components loaded from source |
 | `pnpm verify` | Everything CI runs: pins, generated files, contrast, types, lint, tests, builds, both CSP checks |
 | `pnpm check:pinned` | Fails on any version that is not exact |
 | `pnpm check:generated` | Fails if the generated CSS, token names or fonts are stale |

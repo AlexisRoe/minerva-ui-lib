@@ -22,6 +22,7 @@
   },
   "scripts": {
     "check": "node packages/ui/bin/check-prerequisites.cjs --profile repo",
+    "dev": "pnpm --filter @minerva/docs dev",
     "check:pinned": "node scripts/check-pinned.mjs",
     "check:generated": "node scripts/generate-css.ts --check && node scripts/check-fonts.ts",
     "check:contrast": "node scripts/check-contrast.ts",
