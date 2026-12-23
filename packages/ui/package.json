@@ -54,6 +54,10 @@
       "types": "./dist/components/context-menu.d.mts",
       "default": "./dist/components/context-menu.mjs"
     },
+    "./components/description-list": {
+      "types": "./dist/components/description-list.d.mts",
+      "default": "./dist/components/description-list.mjs"
+    },
     "./components/dialog": {
       "types": "./dist/components/dialog.d.mts",
       "default": "./dist/components/dialog.mjs"
