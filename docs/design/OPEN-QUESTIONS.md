@@ -39,10 +39,9 @@ None open (23 December 2026). All moved to "Decided".
 
 ## Smaller points
 
-None open (23 December 2026).
-
 | # | Question | Default until decided |
 | --- | --- | --- |
+| P4-3 | The edge of a list popup. DESIGN.md describes cards and dialogs, not menus, and on Midnight a Night Card popup over a Night Card cannot be told apart | The card shadow with a 1px hairline ring (`--border`), as a shadow and not a border. shadcn has the same ring in its own colour. 12px radius, 8px for the options. |
 
 ## Decided
 
