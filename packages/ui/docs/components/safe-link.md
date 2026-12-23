@@ -43,6 +43,7 @@ Refused, and rendered as text with a development warning:
 - `//host` and `/\host`, also percent-encoded.
 - A name or password before the host: `https://example.com@evil.example`.
 - Control, invisible and bidirectional characters, and leading or trailing spaces.
+- A `render` element that sets its own `href`.
 
 The rendered text has `data-blocked`.
 
@@ -65,7 +66,7 @@ It throws if `fallback` is itself unsafe, because that is a mistake in the app.
 
 ## What must stay as it is, and why?
 
-- Never set `href` on the element you pass to `render`. It would bypass the check.
+- Never set `href` on the element you pass to `render`. SafeLink refuses such an element and renders text, because that `href` would replace the checked one.
 - Don't turn the blocked text back into a link. The value failed the check for a reason (threat model TM3).
 - Always pass a fixed path as the fallback of `safeRedirectPath`, such as `'/'`.
 

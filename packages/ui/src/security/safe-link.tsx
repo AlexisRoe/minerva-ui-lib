@@ -1,5 +1,5 @@
 import { useRender } from '@base-ui/react/use-render'
-import type { ComponentProps, ReactElement } from 'react'
+import { type ComponentProps, isValidElement, type ReactElement } from 'react'
 import { cn } from '../lib/cn.ts'
 import { checkLinkTarget } from './paths.ts'
 
@@ -7,8 +7,8 @@ export type SafeLinkProps = Omit<ComponentProps<'a'>, 'href'> & {
   /** A same-origin path (`/reports`), a `mailto:` address, or an `https:` URL. */
   href: string
   /**
-   * Renders another element, such as the router's link, with the checked `href`. Never set
-   * `href` on the element itself: it would bypass the check.
+   * Renders another element, such as the router's link, with the checked `href`. An element
+   * that sets its own `href` is refused, because Base UI would let it replace the checked one.
    */
   render?: useRender.RenderProp | undefined
 }
@@ -36,7 +36,9 @@ function externalRel(rel: string | undefined): string {
  * Styled as shadcn's link, always underlined so it does not rely on colour (OPEN-QUESTIONS P3-3).
  */
 export function SafeLink({ href, rel, className, render, children, ref, ...props }: SafeLinkProps): ReactElement {
-  const target = checkLinkTarget(href, currentOrigin())
+  // Base UI merges an element's own props over the component's, so its href would win.
+  const ownHref = isValidElement<{ href?: unknown }>(render) && render.props.href !== undefined
+  const target = ownHref ? undefined : checkLinkTarget(href, currentOrigin())
   const linkClassName = cn('text-foreground underline underline-offset-4 hover:decoration-2', className)
 
   const link = useRender({
@@ -56,7 +58,11 @@ export function SafeLink({ href, rel, className, render, children, ref, ...props
   if (link) return link
 
   if (process.env.NODE_ENV !== 'production') {
-    console.warn(`SafeLink: "${String(href)}" is not a same-origin path, mailto: or https: address, so it renders as text (docs/components/safe-link.md).`)
+    console.warn(
+      ownHref
+        ? "SafeLink: the element in `render` sets its own href, which would bypass the check, so it renders as text. Pass the target as SafeLink's href."
+        : `SafeLink: "${String(href)}" is not a same-origin path, mailto: or https: address, so it renders as text (docs/components/safe-link.md).`,
+    )
   }
   return (
     <span data-slot="safe-link" data-blocked="" className={cn('text-foreground', className)}>

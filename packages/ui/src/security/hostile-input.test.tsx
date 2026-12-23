@@ -138,6 +138,13 @@ describe('SafeLink', () => {
     expect(html).toContain('href="/reports"')
   })
 
+  it('refuses a render element that brings its own href, which would replace the checked one', () => {
+    const html = render(<SafeLink href="/reports" render={<RouterLink href="https://evil.example/" />} />)
+    expect(html).not.toContain('evil.example')
+    expect(html).toContain('data-blocked=""')
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining('sets its own href'))
+  })
+
   it.each([
     ['javascript URL', 'javascript:alert(1)'],
     ['upper-case javascript URL', 'JAVASCRIPT:alert(document.domain)'],
