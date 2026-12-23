@@ -2,6 +2,7 @@ import { type ComponentProps, type ReactElement, type ReactNode, useId } from 'r
 import { useTranslation } from 'react-i18next'
 import { DescriptionDetails, DescriptionItem, DescriptionList, DescriptionTerm } from '../components/description-list.tsx'
 import { cn } from '../lib/cn.ts'
+import { UntrustedEmailAddress } from '../security/untrusted-email-address.tsx'
 import { UntrustedText } from '../security/untrusted-text.tsx'
 import { UntrustedUrl } from '../security/untrusted-url.tsx'
 
@@ -88,7 +89,7 @@ export function EmailSummaryCard({
             row(
               'address',
               <DescriptionDetails>
-                <UntrustedText text={address} className={wrap} />
+                <UntrustedEmailAddress address={address} />
               </DescriptionDetails>,
             )}
           {received !== undefined &&

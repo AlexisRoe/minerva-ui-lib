@@ -1,0 +1,51 @@
+import { tokenize } from './characters.ts'
+
+/*
+ * What UntrustedEmailAddress shows about an address from an email: the part before @ as it arrived,
+ * and the domain with every non-ASCII label in Punycode, as UntrustedUrl does for a host (ADR 0026).
+ */
+
+export interface EmailAddressAnalysis {
+  /** Everything up to and including the last @. Empty if there is none. */
+  local: string
+  /** Only ASCII and hidden characters, which the component replaces with markers. */
+  domain: string
+  /** Whether the domain has a label in its coded form. */
+  punycode: boolean
+}
+
+const NON_ASCII = /\P{ASCII}/u
+
+/** `U+0430`, for a letter no domain may contain: nothing non-ASCII gets through as itself. */
+const escaped = (text: string): string => text.replace(/\P{ASCII}/gu, (char) => `[U+${(char.codePointAt(0) ?? 0).toString(16).toUpperCase().padStart(4, '0')}]`)
+
+/** One visible run of a label. The platform's URL parser encodes it, as for a link. */
+function encode(run: string): string {
+  if (!NON_ASCII.test(run)) return run
+  // The parser would read these as the end of the host, or decode them.
+  if (/[\s/\\?#@:%[\]]/.test(run)) return escaped(run)
+  try {
+    // The extra label keeps a run of digits from being read as an IP address.
+    return new URL(`http://${run}.a`).hostname.slice(0, -2)
+  } catch {
+    return escaped(run)
+  }
+}
+
+/**
+ * Splits an email address at its last @, or one that looks like it, and encodes the domain. Hidden
+ * characters stay, so that the component can mark them: the URL parser alone would drop them silently.
+ */
+export function analyseEmailAddress(input: string): EmailAddressAnalysis {
+  const at = Math.max(input.lastIndexOf('@'), input.lastIndexOf('\uFF20'), input.lastIndexOf('\uFE6B'))
+  const domain = input
+    .slice(at + 1)
+    .split('.')
+    .map((label) =>
+      tokenize(label)
+        .map((token) => (token.kind === 'text' ? encode(token.value) : token.value))
+        .join(''),
+    )
+    .join('.')
+  return { local: input.slice(0, at + 1), domain, punycode: /(?:^|\.)xn--/i.test(domain) }
+}

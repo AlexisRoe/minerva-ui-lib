@@ -1,10 +1,11 @@
-import { CircleAlert, Copy } from 'lucide-react'
+import { Copy } from 'lucide-react'
 import { type ComponentProps, type ReactElement, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '../components/button.tsx'
 import { cn } from '../lib/cn.ts'
 import { shorten } from './characters.ts'
 import { MarkedText } from './marked-text.tsx'
+import { Note } from './note.tsx'
 import { UntrustedText } from './untrusted-text.tsx'
 import { analyseUrl } from './url.ts'
 
@@ -28,15 +29,6 @@ export type UntrustedUrlProps = Omit<ComponentProps<'span'>, 'children' | 'dange
 }
 
 type CopyState = 'idle' | 'copied' | 'failed'
-
-function Note({ children }: { children: string }): ReactElement {
-  return (
-    <span data-slot="untrusted-url-note" className="flex items-start gap-1.5 font-body text-caption text-foreground">
-      <CircleAlert aria-hidden="true" focusable="false" strokeWidth={1.5} absoluteStrokeWidth className="mt-px size-3.5 shrink-0" />
-      <span>{children}</span>
-    </span>
-  )
-}
 
 /**
  * Shows an address from a hostile source as text, never as a link (spec 8.2). The host the
@@ -111,7 +103,7 @@ export function UntrustedUrl(props: UntrustedUrlProps): ReactElement {
           {t('security.truncated', { shown: restShort.shown, total: restShort.total })}
         </span>
       )}
-      {punycode && <Note>{t('security.url.punycode')}</Note>}
+      {punycode && <Note slot="untrusted-url-note">{t('security.url.punycode')}</Note>}
       {copyable && (
         <span className="flex flex-wrap items-center gap-2">
           <Button variant="ghost" data-slot="untrusted-url-copy" onClick={copy}>

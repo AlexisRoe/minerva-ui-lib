@@ -3,10 +3,10 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { I18nextProvider } from 'react-i18next'
 import { afterEach, beforeEach, describe, expect, it, type MockInstance, vi } from 'vitest'
 import { createI18n } from '../i18n/index.ts'
-import { SafeLink, safeRedirectPath, UntrustedText, UntrustedUrl } from './index.ts'
+import { SafeLink, safeRedirectPath, UntrustedEmailAddress, UntrustedText, UntrustedUrl } from './index.ts'
 
 /*
- * Hostile input for the four exports of minerva-ui-lib/security (spec 8.2, threat model TM1 and
+ * Hostile input for the exports of minerva-ui-lib/security (spec 8.2, threat model TM1 and
  * TM3). Each case is input an attacker controls: a reported email, a query parameter, an API
  * response. The spec asks for at least 40 cases; `it.each` counts each row as one.
  */
@@ -274,6 +274,63 @@ describe('UntrustedText', () => {
   it('shows a non-string value as text', () => {
     const html = render(<UntrustedText text={42 as unknown as string} />)
     expect(html).toContain('42')
+  })
+})
+
+describe('UntrustedEmailAddress', () => {
+  /** What a reader sees in the domain, without the markers' hidden names. */
+  function domain(html: string): string {
+    return (html.split('data-slot="untrusted-email-address-domain">')[1]?.split('</bdi>')[0] ?? '')
+      .replace(/<span class="sr-only">[^<]*<\/span>/g, '')
+      .replace(/<[^>]*>/g, '')
+  }
+
+  it.each([
+    ['Cyrillic mixed with Latin', 'support@ex\u0430mple.com', 'xn--exmple-4nf.com'],
+    ['Greek mixed with Latin', 'support@p\u03B1ypal.com', 'xn--pypal-d9d.com'],
+    ['a whole-script Cyrillic look-alike', 'support@\u0430\u0440\u0440\u04CF\u0435.com', 'xn--80ak6aa92e.com'],
+    ['a look-alike below another domain', 'support@p\u0430ypal.example.com', 'xn--pypal-4ve.example.com'],
+    ['Punycode input', 'support@xn--pple-43d.com', 'xn--pple-43d.com'],
+    ['a second @ before the real one', 'support@example.com@ex\u0430mple.com', 'xn--exmple-4nf.com'],
+    ['a full-width @', `support${'\uFF20'}ex\u0430mple.com`, 'xn--exmple-4nf.com'],
+  ])('shows %s in Punycode, with the note', (_name, address, expected) => {
+    const html = render(<UntrustedEmailAddress address={address} />)
+    expect(domain(html)).toBe(expected)
+    expect(html).toContain('International address, shown in its coded form (Punycode).')
+  })
+
+  it.each([
+    ['a zero-width space beside a look-alike letter', 'a@ex\u200B\u0430mple.com', /^exU\+200Bxn--.*\.com$/],
+    ['a direction override', `a@${RLO}moc.elpmaxe`, /^U\+202Emoc\.elpmaxe$/],
+    ['a soft hyphen the parser would drop', 'a@exam\u00ADple.com', /^examU\+00ADple\.com$/],
+    ['a letter no domain may contain', 'a@ex\u0430 mple.com', /^ex\[U\+0430\] mple\.com$/],
+    ['a full-width slash', 'a@ex\u0430\uFF0Fmple.com', /^ex\[U\+0430\]\[U\+FF0F\]mple\.com$/],
+    ['a lone surrogate', 'a@ex\uD800mple.com', /^exU\+D800mple\.com$/],
+  ])('hides nothing for %s', (_name, address, expected) => {
+    const html = render(<UntrustedEmailAddress address={address} />)
+    expect(domain(html)).toMatch(expected)
+    expect(html).not.toMatch(/\P{ASCII}/u)
+  })
+
+  it('shows an ordinary address as it is, without a note', () => {
+    const html = render(<UntrustedEmailAddress address="Help.Desk@Example.com" />)
+    expect(html.replace(/<[^>]*>/g, '')).toBe('Help.Desk@Example.com')
+  })
+
+  it.each([
+    ['markup', `${IMG}@example.com`],
+    ['a script', `a@${SCRIPT}`],
+    ['nothing', ''],
+    ['no @', 'example'],
+  ])('renders %s as text, never as an element or a link', (_name, address) => {
+    const html = render(<UntrustedEmailAddress address={address} />)
+    expect(html).not.toMatch(/<(img|script|a)\b/)
+  })
+
+  it('cuts a long part before the @, says so, and keeps the domain', () => {
+    const html = render(<UntrustedEmailAddress address={`${'a'.repeat(500)}@evil.example`} />)
+    expect(domain(html)).toBe('evil.example')
+    expect(html).toContain('Shortened: showing 200 of 501 characters.')
   })
 })
 

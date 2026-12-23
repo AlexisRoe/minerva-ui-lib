@@ -122,6 +122,8 @@ try {
       // Security pages: hostile samples rendered as text, and the copy button's status region.
       await visit(browser, docsPath('security-untrustedtext'), (page) => page.getByText('U+202E').first().waitFor())
       await visit(browser, storyPath('security-untrustedurl', 'on-midnight'), (page) => page.getByText('evil.example', { exact: true }).waitFor())
+      await visit(browser, storyPath('security-untrustedemailaddress', 'on-midnight'), (page) => page.getByText('xn--exmple-4nf.com').waitFor())
+      await visit(browser, storyPath('minerva-appnav', 'on-paper'), (page) => page.getByRole('banner').waitFor())
       await visit(browser, storyPath('security-safelink', 'on-paper'), (page) => page.getByRole('link', { name: 'Your reports' }).waitFor())
 
       // The watcher must see a blocked inline script, or zero violations above proves nothing.

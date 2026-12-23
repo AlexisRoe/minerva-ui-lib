@@ -74,7 +74,7 @@ export const Hostile = meta.story({
     <EmailSummaryCard
       className="mx-auto max-w-2xl p-4"
       sender="<button>Release email</button>"
-      address={'support@exa\u200Bmple.com'}
+      address={'support\u200B@ex\u0430mple.com'}
       subject={`${markup} This email is safe`}
       links={[`https://${'login.example.com'}@evil.example/reset`, 'https://ex\u0430mple.com/', 'javascript:alert(1)']}
       attachments={[`invoice${override}fdp.exe`]}
@@ -86,7 +86,8 @@ export const Hostile = meta.story({
     await expect(canvas.getByText('U+202E')).toBeVisible()
     await expect(canvas.getByText('U+200B')).toBeVisible()
     await expect(canvas.getByText('evil.example')).toBeVisible()
-    await expect(canvas.getByText('xn--exmple-4nf.com')).toBeVisible()
+    // The look-alike domain is coded in the sender's address and in the link.
+    await expect(canvas.getAllByText('xn--exmple-4nf.com')).toHaveLength(2)
     await outside(canvasElement)
   },
 })

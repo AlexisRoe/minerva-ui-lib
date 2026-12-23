@@ -6,7 +6,7 @@ Shows a reported or quarantined email as a quotation inside a ring, with Minerva
 
 ## When should I use something else?
 
-- One string from an email: `UntrustedText`. One address: `UntrustedUrl`.
+- One string from an email: `UntrustedText`. One link: `UntrustedUrl`. One email address: `UntrustedEmailAddress`.
 - Many emails to compare: `Table`, with `UntrustedText` in the cells.
 - The HTML body of an email: not supported (threat model, section 6).
 
@@ -33,7 +33,7 @@ import { EmailSummaryCard } from 'minerva-ui-lib/minerva/email-summary-card'
 | Prop | Type | Notes |
 | --- | --- | --- |
 | `sender` | `string` | The display name, as it arrived. |
-| `address` | `string` | The address behind it. Pass it whenever you have it: the two often disagree. |
+| `address` | `string` | The address behind it. Pass it whenever you have it: the two often disagree. A non-ASCII domain is shown in Punycode. |
 | `subject` | `string` | |
 | `received` | `string` | Formatted for the reader. |
 | `links` | `string[]` | Shown as text, never as links. |

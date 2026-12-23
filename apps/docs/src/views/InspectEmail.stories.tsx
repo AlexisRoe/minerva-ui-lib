@@ -120,7 +120,7 @@ const contained = (width: 320 | 1280) =>
     const email = within(canvasElement).getByRole('region', { name: 'Reported email' })
     await expect(email.querySelectorAll('img, a, button, script')).toHaveLength(0)
     await expect(within(email).getByText('U+202E')).toBeVisible()
-    await expect(within(email).getByText('xn--exmple-4nf.com')).toBeVisible()
+    await expect(within(email).getAllByText('xn--exmple-4nf.com')).toHaveLength(2)
     await expect(within(email).getByText(/<img src=x/)).toBeVisible()
     await expect(within(canvasElement).getByText(`support@${coded}`)).toBeVisible()
     // The only button of this name is Minerva's.

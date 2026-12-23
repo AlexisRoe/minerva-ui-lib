@@ -11,7 +11,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from 'm
 import { Text } from 'minerva-ui-lib/components/text'
 import { InboxIcon } from 'minerva-ui-lib/icons'
 import { createQueryClient } from 'minerva-ui-lib/query'
-import { UntrustedText } from 'minerva-ui-lib/security'
+import { UntrustedEmailAddress, UntrustedText } from 'minerva-ui-lib/security'
 import { useState } from 'react'
 import { expect, screen, userEvent, within } from 'storybook/test'
 import preview from '../../.storybook/preview.tsx'
@@ -114,7 +114,7 @@ function List({ load }: { load: () => Promise<readonly Email[]> }) {
                       <UntrustedText text={email.subject} maxLength={80} />
                     </TableCell>
                     <TableCell className="wrap-anywhere">
-                      <UntrustedText text={email.address} maxLength={80} />
+                      <UntrustedEmailAddress address={email.address} maxLength={80} />
                     </TableCell>
                     <TableCell>{email.reason}</TableCell>
                     <TableCell>
