@@ -7,7 +7,7 @@ A little more about one element, or a small set of controls, next to the button 
 ## When should I use something else?
 
 - The name of an icon button: `Tooltip`.
-- A list of actions: `DropdownMenu` (Phase 4).
+- A list of actions: `DropdownMenu`.
 - A choice from a list in a form: `Select` or `Combobox`.
 - A decision that needs full attention: `Dialog`.
 

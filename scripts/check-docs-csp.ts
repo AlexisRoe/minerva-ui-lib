@@ -51,6 +51,7 @@ try {
       await visit(browser, storyPath('components-drawer', 'right'), (page) => page.getByRole('dialog', { name: 'Findings' }).waitFor())
       await visit(browser, storyPath('components-popover', 'open-on-paper'), (page) => page.locator('[data-slot="popover-content"]').waitFor())
       await visit(browser, storyPath('components-tooltip', 'open-on-paper'), (page) => page.locator('[data-slot="tooltip-content"]').waitFor())
+      await visit(browser, storyPath('components-dropdownmenu', 'open-on-paper'), (page) => page.locator('[data-slot="dropdown-menu-content"]').waitFor())
       await visit(browser, storyPath('components-field', 'invalid'), (page) => page.getByText('Check this:').waitFor())
       await visit(browser, storyPath('components-select', 'open-on-paper'), (page) => page.getByRole('listbox').waitFor())
       await visit(browser, storyPath('components-combobox', 'open-on-paper'), (page) => page.getByRole('listbox').waitFor())
