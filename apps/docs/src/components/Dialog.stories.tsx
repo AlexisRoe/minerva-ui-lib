@@ -99,6 +99,8 @@ export const OpenOnMidnight = meta.story({
 /** In development, a dialog without DialogTitle logs an error that says how to fix it. */
 export const MissingTitle = meta.story({
   name: 'Development error: no title',
+  // For the tests only: the built Storybook is a production build, which logs nothing.
+  tags: ['!dev', '!autodocs'],
   render: () => (
     <Dialog>
       <DialogTrigger render={<Button variant="secondary" />}>Open</DialogTrigger>

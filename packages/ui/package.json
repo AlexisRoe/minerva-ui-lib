@@ -38,6 +38,10 @@
       "types": "./dist/components/dialog.d.mts",
       "default": "./dist/components/dialog.mjs"
     },
+    "./components/drawer": {
+      "types": "./dist/components/drawer.d.mts",
+      "default": "./dist/components/drawer.mjs"
+    },
     "./components/field": {
       "types": "./dist/components/field.d.mts",
       "default": "./dist/components/field.mjs"
