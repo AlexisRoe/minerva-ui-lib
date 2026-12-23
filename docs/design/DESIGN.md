@@ -84,7 +84,7 @@ The palette has no red, amber or green. State a verdict in words, such as "Suspi
 | C6 | Toggle track on Card | `#E0E0E0` on `#FFFFFF` | 1.32 |
 | C7 | Night focus ring on Midnight | `#2C2B5A` on `#0D0C27` | 1.46 |
 
-Candidate replacements are in section 5.2 of `SPEC.md`. Until this list is empty, Minerva doesn't claim WCAG AA conformance.
+Candidate replacements are in section 5.2 of `docs/specs/INITIAL.md`. Until this list is empty, Minerva doesn't claim WCAG AA conformance.
 
 ## Tokens — Typography
 
