@@ -106,6 +106,10 @@
       "types": "./dist/components/heading.d.mts",
       "default": "./dist/components/heading.mjs"
     },
+    "./components/icon-button": {
+      "types": "./dist/components/icon-button.d.mts",
+      "default": "./dist/components/icon-button.mjs"
+    },
     "./components/input": {
       "types": "./dist/components/input.d.mts",
       "default": "./dist/components/input.mjs"
