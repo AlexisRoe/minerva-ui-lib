@@ -48,6 +48,7 @@ try {
       await visit(browser, storyPath('components-dialog', 'open-on-paper'), (page) => page.getByRole('dialog', { name: 'Release this email?' }).waitFor())
       await visit(browser, storyPath('components-dialog', 'open-on-midnight'), (page) => page.getByRole('dialog', { name: 'Release this email?' }).waitFor())
       await visit(browser, storyPath('components-alertdialog', 'open-on-paper'), (page) => page.getByRole('alertdialog').waitFor())
+      await visit(browser, storyPath('components-drawer', 'right'), (page) => page.getByRole('dialog', { name: 'Findings' }).waitFor())
       await visit(browser, storyPath('components-field', 'invalid'), (page) => page.getByText('Check this:').waitFor())
       await visit(browser, storyPath('components-select', 'open-on-paper'), (page) => page.getByRole('listbox').waitFor())
       await visit(browser, storyPath('components-combobox', 'open-on-paper'), (page) => page.getByRole('listbox').waitFor())
