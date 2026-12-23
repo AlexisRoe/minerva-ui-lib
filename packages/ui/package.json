@@ -46,6 +46,10 @@
       "types": "./dist/components/button.d.mts",
       "default": "./dist/components/button.mjs"
     },
+    "./components/button-group": {
+      "types": "./dist/components/button-group.d.mts",
+      "default": "./dist/components/button-group.mjs"
+    },
     "./components/card": {
       "types": "./dist/components/card.d.mts",
       "default": "./dist/components/card.mjs"

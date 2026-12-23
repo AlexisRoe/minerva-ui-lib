@@ -1,0 +1,17 @@
+import { Controls, Markdown, Meta, Stories } from '@storybook/addon-docs/blocks'
+import doc from '../../../../packages/ui/docs/components/button-group.md?raw'
+import * as stories from './ButtonGroup.stories.tsx'
+
+<Meta of={stories} />
+
+{/* One source for people and agents (spec 10.3): this page renders the shipped Markdown. */}
+
+<Markdown>{doc}</Markdown>
+
+## Examples
+
+<Stories title="" />
+
+## Props
+
+<Controls />
