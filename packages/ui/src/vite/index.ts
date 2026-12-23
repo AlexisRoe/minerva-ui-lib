@@ -5,6 +5,7 @@ import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { loadEnv, mergeConfig, type Plugin, type PluginOption, type UserConfig } from 'vite'
 import { type HeaderProfile, type SecurityHeaderOptions, securityHeaders, toCaddyfile, toJson, toNginx } from '../headers/index.ts'
+import { DEDUPE } from '../lib/dedupe.ts'
 
 export interface MinervaConfigOptions {
   /** @default 'app' */
@@ -19,8 +20,6 @@ export interface MinervaConfigOptions {
   overrides?: UserConfig | undefined
 }
 
-/** Shared-instance libraries: two copies break hooks and context (D4). */
-const DEDUPE = ['react', 'react-dom', 'react-router', '@tanstack/react-query', 'zustand', 'i18next', 'react-i18next']
 const SECRET_WORDS = ['SECRET', 'TOKEN', 'PASSWORD', 'PRIVATE']
 const DEFAULT_PORT = 5173
 const DEPLOY_DIR = 'dist-headers'
