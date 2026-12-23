@@ -82,6 +82,9 @@ export const uiEn = {
       copyFailed: 'Could not copy. Select the address and copy it by hand.',
     },
   },
+  skipLink: {
+    label: 'Skip to main content',
+  },
   toast: {
     /** The button that dismisses a toast. */
     close: 'Dismiss',

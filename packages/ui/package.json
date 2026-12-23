@@ -98,6 +98,10 @@
       "types": "./dist/components/select.d.mts",
       "default": "./dist/components/select.mjs"
     },
+    "./components/skip-link": {
+      "types": "./dist/components/skip-link.d.mts",
+      "default": "./dist/components/skip-link.mjs"
+    },
     "./components/slider": {
       "types": "./dist/components/slider.d.mts",
       "default": "./dist/components/slider.mjs"
