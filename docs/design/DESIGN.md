@@ -193,7 +193,7 @@ Inter for everything, Roboto Mono for technical values and step numerals. The sy
 
 | State | How it shows |
 | --- | --- |
-| Hover | One visible step in the fill. Never the only sign that something can be pressed. |
+| Hover | One visible step in the fill: `accent`, the same for every quiet control, row and option. Muted text turns to full ink on it. Never the only sign that something can be pressed. |
 | Pressed | The button moves down slightly |
 | Current place | Quiet fill and a heavier label |
 | On, selected | The reversed ground |

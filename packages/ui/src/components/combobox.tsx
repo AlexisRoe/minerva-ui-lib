@@ -22,7 +22,7 @@ export function Combobox<Value, Multiple extends boolean | undefined = false, It
 }
 
 const iconButton = [
-  'flex size-8 cursor-pointer items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground pointer-coarse:size-11',
+  'flex size-8 cursor-pointer items-center justify-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground pointer-coarse:size-11',
   'data-disabled:pointer-events-none data-disabled:opacity-50',
 ].join(' ')
 
@@ -128,7 +128,7 @@ export function ComboboxItem({ className, children, ...props }: ComboboxItemProp
         cn(
           'relative flex w-full cursor-default items-center gap-2 rounded-md py-1.5 pr-8 pl-2 select-none pointer-coarse:min-h-11',
           'font-body text-body font-light data-disabled:pointer-events-none data-disabled:opacity-50',
-          'outline-ring data-highlighted:bg-muted data-highlighted:outline-2 data-highlighted:-outline-offset-2',
+          'outline-ring data-highlighted:bg-accent data-highlighted:[--muted-foreground:var(--accent-foreground)] data-highlighted:outline-2 data-highlighted:-outline-offset-2',
         ),
         className,
       )}

@@ -54,7 +54,7 @@ export function CollapsibleTrigger({ className, children, ...props }: Collapsibl
       className={withClassName(
         cn(
           'group flex w-full cursor-pointer items-start gap-2 rounded-lg px-4 py-3 text-start pointer-coarse:min-h-11',
-          'font-body text-label font-medium transition-colors duration-120 hover:bg-muted',
+          'font-body text-label font-medium transition-colors duration-120 hover:bg-accent',
           'data-disabled:pointer-events-none data-disabled:opacity-50',
         ),
         className,

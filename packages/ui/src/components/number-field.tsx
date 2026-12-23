@@ -48,7 +48,7 @@ export function NumberFieldInput({ className, ...props }: NumberFieldInputProps)
 }
 
 const step = [
-  'absolute top-1/2 flex size-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-md text-foreground hover:bg-muted pointer-coarse:size-11',
+  'absolute top-1/2 flex size-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-md text-foreground hover:bg-accent pointer-coarse:size-11',
   'data-disabled:pointer-events-none data-disabled:opacity-50',
 ].join(' ')
 

@@ -117,7 +117,7 @@ export function SelectItem({ className, children, ...props }: SelectItemProps): 
       className={withClassName(
         cn(
           'relative flex w-full cursor-default items-center gap-2 rounded-md py-1.5 pr-8 pl-2 select-none pointer-coarse:min-h-11',
-          'font-body text-body font-light -outline-offset-2 data-highlighted:bg-muted data-disabled:pointer-events-none data-disabled:opacity-50',
+          'font-body text-body font-light -outline-offset-2 data-highlighted:bg-accent data-highlighted:[--muted-foreground:var(--accent-foreground)] data-disabled:pointer-events-none data-disabled:opacity-50',
         ),
         className,
       )}
