@@ -37,6 +37,16 @@ None open (23 December 2026). All moved to "Decided".
 
 None open (23 December 2026). All moved to "Decided".
 
+## Phase 5 points
+
+| # | Question | Default in use |
+| --- | --- | --- |
+| P5-1 | `MinervaProviders` with i18n and query is 59.7 KB, over its 45 KB budget (spec 12). Without the Toaster the same parts are 43.4 KB. `toast={false}` does not make it smaller, because the import stays. | Built as spec section 7 says, Toaster included. The size check reports the overrun and does not fail (a gate from Phase 8). Options: raise the budget to 62 KB (recommended, because most apps show toasts), or take the Toaster out of `MinervaProviders` and let apps add it. |
+| P5-2 | DESIGN.md has no error or not-found page. | `EmptyState` centred on the ground, with one primary button. No icon and no red. The words are in `ui.en.ts`. |
+| P5-3 | Spec 9 does not say which test files belong to which Vitest project. | `*.test.ts` runs in Node, `*.test.tsx` in Chromium. |
+| P5-4 | Spec 9 asks to fail on "an unhandled request". | `fetch` and `XMLHttpRequest`, which covers API calls. Images, styles, WebSockets and `sendBeacon` are not watched. |
+| P5-5 | Spec 7 does not say what happens to keys stored by an older version of a store. | They are ignored. There is no migration hook until an app needs one. |
+
 ## Smaller points
 
 None open (23 December 2026). All moved to "Decided".
