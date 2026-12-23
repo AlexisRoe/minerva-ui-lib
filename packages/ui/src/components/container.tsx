@@ -3,8 +3,7 @@ import type { ReactElement } from 'react'
 import { cn } from '../lib/cn.ts'
 
 /*
- * shadcn has no Container. DESIGN.md asks for a centred content column and gives no width, so the
- * width is Tailwind's 6xl (OPEN-QUESTIONS P4-20). The sides are 16px, and 24px from 640px.
+ * shadcn has no Container. The column is at most 1280px wide (DESIGN.md, Layout). The sides are 16px, and 24px from 640px.
  */
 
 export type ContainerProps = useRender.ComponentProps<'div'>
@@ -15,6 +14,6 @@ export function Container({ className, render, ref, ...props }: ContainerProps):
     defaultTagName: 'div',
     render,
     ref,
-    props: { 'data-slot': 'container', ...props, className: cn('mx-auto w-full max-w-6xl px-4 sm:px-6', className) },
+    props: { 'data-slot': 'container', ...props, className: cn('mx-auto w-full max-w-7xl px-4 sm:px-6', className) },
   })
 }
