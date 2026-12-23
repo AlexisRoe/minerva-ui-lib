@@ -25,6 +25,7 @@ Interface icons come from Lucide, through the `lucide-react` dependency, which s
 | --- | --- |
 | `Check`, `Minus` | `Checkbox` |
 | `CircleAlert` | `FieldError` |
+| `Check`, `ChevronDown`, `ChevronUp` | `Select` |
 
 ## Component source
 

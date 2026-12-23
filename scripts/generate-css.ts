@@ -153,6 +153,11 @@ function stylesCss(): string {
     box-shadow: var(--focus-ring-night), inset 0 0 0 2px var(--destructive);
   }
 
+  /* Base UI would inject this rule in a <style> element, which the policy blocks (spec 8.3). */
+  .base-ui-disable-scrollbar {
+    scrollbar-width: none;
+  }
+
   /* Reduced motion: all transitions off (spec 5.3). */
   @media (prefers-reduced-motion: reduce) {
     *,
