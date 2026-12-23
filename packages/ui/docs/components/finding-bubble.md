@@ -31,7 +31,7 @@ import { FindingBubble } from 'minerva-ui-lib/night/finding-bubble'
 | --- | --- | --- |
 | `label` | `string` | What was checked: "Sender", "Links", "Attachment". |
 | `finding` | `string` | One plain sentence. |
-| `detail` | `string` | Optional. The technical side. |
+| `detail` | `string` | Optional. The technical side, such as an address or a header, shown as `Code`. |
 
 Other `<div>` props are passed on, except `children`. `finding` and `detail` are shown through `UntrustedText`, so 300 characters at most, and hidden characters become visible.
 

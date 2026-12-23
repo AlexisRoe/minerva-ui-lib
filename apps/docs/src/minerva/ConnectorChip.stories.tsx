@@ -32,6 +32,7 @@ export const OnPaper = meta.story({
   render: () => <Chips />,
   play: async ({ canvas, canvasElement }) => {
     await expectMeasures(slot(canvasElement, 'connector-chip'), { fill: 'rgba(255, 255, 255, 0.8)', ink: '#111111', padding: '0px 10px', radius: '7px' })
+    await expect(slot(canvasElement, 'connector-chip')?.getBoundingClientRect().height).toBe(36)
     await userEvent.tab()
     await expect(canvas.getByRole('link', { name: 'Outlook add-on' })).toHaveFocus()
   },

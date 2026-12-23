@@ -49,6 +49,7 @@ export const OnPaper = meta.story({
       shadow: 'rgba(36, 36, 36, 0.7) 0px 1px 5px -4px, rgba(36, 36, 36, 0.05) 0px 4px 8px 0px',
     })
     await expectMeasures(slot(canvasElement, 'topic-tile-title'), { type: '14px / 600 / 18.2px / normal', ink: '#242424', family: 'Inter' })
+    await expect(slot(canvasElement, 'topic-tile-icon')?.getBoundingClientRect().height).toBe(20)
     // Each tile is one link, named by its title.
     for (const { name } of topics) {
       await userEvent.tab()

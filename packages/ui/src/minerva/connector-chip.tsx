@@ -15,7 +15,7 @@ export function ConnectorChip({ className, ...props }: ConnectorChipProps): Reac
     <SafeLink
       data-slot="connector-chip"
       className={cn(
-        'inline-flex min-h-8 w-fit items-center gap-2 rounded-chip bg-connector-chip px-2.5 font-body text-label font-light text-anchor no-underline pointer-coarse:min-h-11',
+        'inline-flex min-h-9 w-fit items-center gap-2 rounded-chip bg-connector-chip px-2.5 font-body text-label font-light text-anchor no-underline pointer-coarse:min-h-11',
         '[&_img]:size-4 [&_svg]:size-4 [&_svg]:shrink-0',
         className,
       )}

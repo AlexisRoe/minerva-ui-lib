@@ -32,7 +32,7 @@ import { KeyRoundIcon } from 'minerva-ui-lib/icons'
 | Part | Renders | Notes |
 | --- | --- | --- |
 | `TopicTile` | `<a>` | Takes the props of `Link`: `href` is checked, `render` takes your router's link. |
-| `TopicTileIcon` | `<span>` | A 40px square. Hidden from screen readers. |
+| `TopicTileIcon` | `<span>` | Holds one icon, 20px. Hidden from screen readers. |
 | `TopicTileTitle` | `<span>` | The name of the topic, and of the link. |
 
 ## How do I adapt it?

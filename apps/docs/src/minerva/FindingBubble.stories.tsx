@@ -30,6 +30,7 @@ export const OnMidnight = meta.story({
     const bubble = slot(canvasElement, 'finding-bubble')
     await expectMeasures(bubble, { fill: '#1D1C3C', padding: '12px', radius: '12px', shadow: 'none', ink: 'rgba(255, 255, 255, 0.7)' })
     await expectMeasures(slot(canvasElement, 'finding-bubble-label'), { type: '14px / 600 / 16.8px / normal', ink: '#FFFFFF' })
+    await expectMeasures(slot(canvasElement, 'code'), { type: '14px / 600 / 14px / normal', family: 'Roboto Mono' })
     // What was checked, the finding, then the detail.
     await expect([...(bubble?.children ?? [])].map((part) => part.getAttribute('data-slot'))).toEqual([
       'finding-bubble-label',

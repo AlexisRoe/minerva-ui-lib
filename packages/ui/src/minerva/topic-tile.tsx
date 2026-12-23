@@ -23,16 +23,9 @@ export function TopicTile({ className, ...props }: TopicTileProps): ReactElement
 
 export type TopicTileIconProps = ComponentProps<'span'>
 
-/** A square behind one icon, as decoration. */
+/** Holds one icon of 20px, as decoration. */
 export function TopicTileIcon({ className, ...props }: TopicTileIconProps): ReactElement {
-  return (
-    <span
-      data-slot="topic-tile-icon"
-      aria-hidden="true"
-      className={cn('flex size-10 shrink-0 items-center justify-center rounded-md bg-(--secondary-on-card)', className)}
-      {...props}
-    />
-  )
+  return <span data-slot="topic-tile-icon" aria-hidden="true" className={cn('flex shrink-0 items-center justify-center', className)} {...props} />
 }
 
 export type TopicTileTitleProps = ComponentProps<'span'>

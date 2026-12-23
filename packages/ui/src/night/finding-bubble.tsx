@@ -1,4 +1,5 @@
 import type { ComponentProps, ReactElement } from 'react'
+import { Code } from '../components/code.tsx'
 import { cn } from '../lib/cn.ts'
 import { useNightOnly } from '../lib/night-only.ts'
 import { UntrustedText } from '../security/untrusted-text.tsx'
@@ -39,8 +40,10 @@ export function FindingBubble({ label, finding, detail, className, ref: outer, .
         <UntrustedText text={finding} className={wrap} />
       </p>
       {detail !== undefined && (
-        <p data-slot="finding-bubble-detail" className="text-label">
-          <UntrustedText text={detail} className={wrap} />
+        <p data-slot="finding-bubble-detail">
+          <Code>
+            <UntrustedText text={detail} className={wrap} />
+          </Code>
         </p>
       )}
     </div>
