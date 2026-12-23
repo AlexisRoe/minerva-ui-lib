@@ -291,7 +291,7 @@ export function SidebarMenuGroup({ icon, label, active = false, children }: Side
   }
 
   return (
-    <Collapsible open={open ?? active} onOpenChange={setOpen}>
+    <Collapsible variant="plain" open={open ?? active} onOpenChange={setOpen}>
       <CollapsibleTrigger data-slot="sidebar-menu-group" className={cn(row, 'group/level', active && 'font-medium')}>
         {icon}
         <span className="min-w-0 flex-1 truncate">{label}</span>

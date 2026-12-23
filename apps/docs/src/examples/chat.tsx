@@ -27,7 +27,7 @@ export function Question({ children }: { children: ReactNode }): ReactElement {
 /** What the assistant looked at, closed until somebody asks. */
 export function Lookup({ title, children }: { title: string; children: ReactNode }): ReactElement {
   return (
-    <Collapsible className="flex flex-col gap-1">
+    <Collapsible variant="plain" className="flex flex-col gap-1">
       <CollapsibleTrigger className="group/lookup flex min-h-6 w-fit cursor-pointer items-center gap-2 font-body text-label font-light pointer-coarse:min-h-11">
         <CircleCheckIcon />
         {title}

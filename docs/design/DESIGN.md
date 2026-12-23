@@ -378,7 +378,11 @@ The spinner is an open circle in the colour of the text, 16px, one turn a second
 
 ### Accordion
 **Role:** Parts under each other that open one at a time — common questions.
-No surface of its own. Headings 14px / 500, content 14px / 300, hairlines between the parts. A part opens over 200ms while the arrow turns; at once under reduced motion. A Collapsible has no look of its own.
+No surface of its own. Headings 14px / 500, content 14px / 300, hairlines between the parts. A part opens over 200ms while the arrow turns; at once under reduced motion.
+
+### Collapsible
+**Role:** One part that opens and closes — technical details.
+A `--card` surface with 12px radius and a hairline ring, no shadow. The title 14px / 500, padding 12px / 16px, with a 16px arrow in front that turns by 90° over 200ms; `--muted` under the pointer. The content 14px / 300, in line with the title. The plain variant has no look, for menus and other parts that bring their own.
 
 ### Scrollbar
 **Role:** Shows and moves the position in a scrolling box.
