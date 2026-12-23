@@ -381,7 +381,7 @@ pnpm exec minerva-ui-lib icons --master mark.svg --check
 
 | Output | Details |
 | --- | --- |
-| `favicon.svg` | Only with an SVG master |
+| `favicon.svg` | Only with an SVG master. Adds one `<style>` rule that paints the artwork white under `prefers-color-scheme: dark`, so the mark stays visible on dark browser tabs (owner's decision, 23 December 2026, ADR 0017). |
 | `favicon.ico` | 16, 32 and 48px in one file |
 | `apple-touch-icon.png` | 180px, opaque, with padding |
 | `icons/icon-192.png`, `icons/icon-512.png` | Transparent, purpose `any` |

@@ -92,7 +92,7 @@ Status: **Planned** means the control is specified and has a phase. **In place**
 
 1. Is TM1's marker approach enough for homoglyph domains, such as Cyrillic `а` in `pаypal.example`, or should `UntrustedUrl` also flag mixed-script host names? (Default: show Punycode, which reveals them, and flag mixed scripts as a "could" requirement in Phase 3.)
 2. Should `doctor` exit non-zero on a missing CSS import, or only warn? (Default: as the spec says, non-zero on every reported problem.)
-3. The supplied `packages/ui/assets/logo/favicon.svg` contains a `<style>` element. `assertSafeSvg` allows it and browsers isolate SVG images from the page's CSP, but should the build-time cleaner (spec 5.6) strip `<style>` from owner SVGs too? (Default: allow plain `<style>` without `@import` or `url()`, as `assertSafeSvg` does.)
+3. **Resolved 23 December 2026 by [ADR 0017](../adr/0017-favicon-dark-mode-switch.md):** SVGs may contain a plain `<style>` element without `@import` or `url()`, as `assertSafeSvg` already allows. The generated `favicon.svg` uses one for its dark-mode rule, so the build-time cleaner (spec 5.6) keeps such `<style>` elements and still removes everything else it lists.
 
 ## 8. Review triggers
 

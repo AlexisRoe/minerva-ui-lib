@@ -46,7 +46,6 @@ The spec fills these gaps in DESIGN.md. They are in use unless you change them (
 
 | # | Question | Default until decided |
 | --- | --- | --- |
-| OQ10 | The supplied `logo/favicon.svg` switches to white in dark mode with a `<style>` media query. The icon generator (spec 6.6) writes its own `favicon.svg` from the small mark, without that switch. Keep your favicon, or use the generated one? | Decide in Phase 7. Until then, the supplied file is the reference. |
 | OQ11 | `LICENSE` names "Alexis Roehrling" as the copyright holder. Spec section 15, Q5 defaults to "Minerva contributors". Which one is meant? | Keep `LICENSE` as it is. It is the legal text, and the spec only states a default. |
 
 ## Decided
@@ -62,3 +61,4 @@ The spec fills these gaps in DESIGN.md. They are in use unless you change them (
 | OQ7 | Spec section 4 left `bin` out of `files`, but section 11.1 puts the CLI entry and the prerequisite script there | `bin` added to `files` in spec section 4 and in `packages/ui/package.json`. `pnpm pack --dry-run` lists `bin/check-prerequisites.cjs`, and the root `LICENSE` is added automatically. | 2026-12-23 | No ADR: corrects an omission in the spec |
 | OQ8 | tsdown ships an agent skill that pnpm offers for approval | Never approve agent skills from dependencies in this repository. Rule added to `AGENTS.md` and threat model TM11. | 2026-12-23 | [ADR 0016](../adr/0016-no-dependency-agent-skills.md) |
 | OQ9 | Local pnpm (12.16.1) differed from the pinned 12.30.1 | `brew upgrade pnpm` reported 12.30.1 already installed, and `pnpm --version` now prints 12.30.1. Local and CI match. | 2026-12-23 | No ADR: local machine only |
+| OQ10 | Supplied favicon has a dark-mode switch, the generator's output does not | The generator adds a `prefers-color-scheme: dark` rule that paints the artwork white. Spec 6.6 updated. Also resolves threat-model question 3: plain `<style>` elements are allowed in SVGs. | 2026-12-23 | [ADR 0017](../adr/0017-favicon-dark-mode-switch.md) |
