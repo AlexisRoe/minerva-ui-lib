@@ -1,0 +1,43 @@
+# Separator
+
+## What is it for?
+
+A hairline between two groups that belong to the same thing.
+
+## When should I use something else?
+
+- Space alone is often enough. Try that first.
+- Rows of a table, or a list of details: `Table` and `DescriptionList` draw their own lines.
+- Inside a menu: the separator of `DropdownMenu` or `ContextMenu`.
+
+## How do I import it?
+
+```tsx
+import { Separator } from 'minerva-ui-lib/components/separator'
+```
+
+## Smallest working example
+
+```tsx
+<Separator />
+```
+
+## Parts, props and states
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | A vertical one is as high as the flex row it stands in. |
+
+Other props go to the `<div>`. Data attribute: `data-orientation`.
+
+## How do I adapt it?
+
+1. Set the space around it on the parent, with `gap`, or with `className="my-4"`.
+
+## What must stay as it is, and why?
+
+- Keep the hairline colour. A stronger line reads as an edge of something people can press.
+
+## Keyboard and screen reader
+
+- It takes no focus. Screen readers call it a separator. If it is only decoration, add `aria-hidden="true"`.

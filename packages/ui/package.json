@@ -130,6 +130,10 @@
       "types": "./dist/components/select.d.mts",
       "default": "./dist/components/select.mjs"
     },
+    "./components/separator": {
+      "types": "./dist/components/separator.d.mts",
+      "default": "./dist/components/separator.mjs"
+    },
     "./components/skeleton": {
       "types": "./dist/components/skeleton.d.mts",
       "default": "./dist/components/skeleton.mjs"
