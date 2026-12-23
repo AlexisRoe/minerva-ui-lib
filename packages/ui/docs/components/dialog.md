@@ -58,14 +58,14 @@ import {
 | `DialogClose` | `<button>` | Closes the dialog. Label it with a verb. |
 | `DialogOverlay`, `DialogPortal` | | For custom layouts. `DialogContent` already includes both. |
 
-States: `data-open`, `data-closed` and `data-starting-style`, `data-ending-style` during the 120ms fade.
+States: `data-open`, `data-closed` and `data-starting-style`, `data-ending-style` during the 120ms fade and zoom from 95% (off under reduced motion).
 
 There is no close icon in the corner, so the library carries no English text here. Escape closes the dialog, and the footer holds a labelled `DialogClose`.
 
 ## How do I adapt it?
 
 1. Control it with `open` and `onOpenChange` when the app decides when to close.
-2. Change the width with `className`: `<DialogContent className="max-w-lg">`.
+2. Change the width with `className`: `<DialogContent className="max-w-md">`. The default is `max-w-lg`, 32rem.
 3. Leave out parts you don't need, such as the footer.
 4. Wrap it in an app component, such as `ReleaseEmailDialog`, in `src/components/`.
 

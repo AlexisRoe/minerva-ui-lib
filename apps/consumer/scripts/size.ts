@@ -14,18 +14,20 @@ const KB = 1024
 /*
  * `gate` marks the budgets a phase gate requires now. Phase 2 requires Button (spec section 14);
  * the others become gates with section 12 in Phase 8. Until then an overrun is reported, loudly,
- * and listed in OPEN-QUESTIONS.md for the owner; the budget itself is never raised here.
+ * and listed in OPEN-QUESTIONS.md for the owner. Only the owner raises a budget.
  */
 const entries: Record<string, { code: string; budget: number; gate: boolean; mustNotContain: string[] }> = {
   button: {
     code: "export { Button } from 'minerva-ui-lib/components/button'\n",
-    budget: 15 * KB,
+    // Raised from 15 KB by the owner, 23 December 2026 (OPEN-QUESTIONS P2-6).
+    budget: 17 * KB,
     gate: true,
     mustNotContain: ['dialog-content', 'i18next', 'useTranslation'],
   },
   'button-dialog': {
     code: "export { Button } from 'minerva-ui-lib/components/button'\nexport * from 'minerva-ui-lib/components/dialog'\n",
-    budget: 35 * KB,
+    // Raised from 35 KB by the owner, 23 December 2026 (OPEN-QUESTIONS P2-6).
+    budget: 40 * KB,
     gate: false,
     mustNotContain: ['i18next'],
   },

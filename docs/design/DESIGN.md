@@ -83,6 +83,7 @@ The palette has no red, amber or green. State a verdict in words, such as "Suspi
 | C5 | White label at the violet end stop | `#FFFFFF` on `#875FE0` | 4.43 |
 | C6 | Toggle track on Card | `#E0E0E0` on `#FFFFFF` | 1.32 |
 | C7 | Night focus ring on Midnight | `#2C2B5A` on `#0D0C27` | 1.46 |
+| C8 | Field outline on Card (and on Night Card) | Hairline on `#FFFFFF` (`#352F4B` on `#15142E`) | 1.37 (1.42) |
 
 Candidate replacements are in section 5.2 of `docs/specs/INITIAL.md`. Until this list is empty, Minerva doesn't claim WCAG AA conformance.
 
@@ -255,6 +256,18 @@ An anchor filled `rgba(255, 255, 255, 0.8)`, padding 0 / 10px, radius 7px, borde
 ### Finding Bubble
 **Role:** One finding in the inspector's plain-language explanation of an email.
 Fill `#1D1C3C`, padding 12px, radius 12px, border none, shadow none — separation is luminance alone, one step up from the `#15142E` card and two from the `#0D0C27` ground. The label names what was checked ("Sender", "Links", "Attachment") in Inter 14px / 600 / 16.8px, `#FFFFFF` — the heaviest Inter weight in the system. Message ink not specified; `--color-night-ink` is the body default on midnight. Example: "The display name says your bank, but the address belongs to another domain."
+
+### Destructive Button
+**Role:** Confirms an action that cannot be undone, such as deleting an email, inside an Alert Dialog that names the consequence.
+The Primary Button's shape with a flat Error fill: `#C62828` with a white label on paper; on midnight `#F97066` with a `#15142E` label, because white on that red fails contrast. Never on its own outside a dialog, never for an email verdict (ADR 0024).
+
+### Text Field
+**Role:** One line of text — a sender address, a search term.
+The button's measurements: padding 8px / 12px, radius 12px. Fill `--card` (white on paper, `#15142E` on midnight), a 1px `--input` edge (Hairline on paper, `#352F4B` on midnight; provisional C8), Inter Light 16px so phones don't zoom. Invalid: a 2px inset ring in `--destructive`. 36px high with a mouse, 44px on a touch screen.
+
+### Dialog
+**Role:** A short decision that needs full attention — release an email, confirm a change.
+A `--popover` card: 16px radius, the card shadow, 24px padding, at most 32rem wide (the screen minus 2rem on phones), over `--overlay`. Opens and closes with a 120ms fade and a zoom from 95%, as in shadcn; still under reduced motion.
 
 ### Violet CTA
 **Role:** The suggested next step in the Inspect view, such as "Quarantine email".

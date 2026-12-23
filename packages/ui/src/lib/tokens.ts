@@ -284,7 +284,7 @@ export const semantic: readonly SemanticToken[] = [
   { name: 'accent', paper: 'panel', night: 'night-bubble', role: 'Hover and highlighted rows: one surface step up (spec 5.3).' },
   { name: 'accent-foreground', paper: 'ink', night: 'white', role: 'Ink on the accent surface.' },
   { name: 'border', paper: 'rule', night: 'night-border', role: 'Hairline rules and dividers.' },
-  { name: 'input', paper: 'rule', night: 'night-border', role: 'Field outlines.' },
+  { name: 'input', paper: 'rule', night: 'night-border', role: 'C8: field outlines.' },
   { name: 'ring', paper: 'ink', night: 'violet-pale', role: 'Focus outline colour (spec 5.3: 2px Ink on Paper).' },
   { name: 'overlay', paper: 'veil', night: 'rgba(0, 0, 0, 0.6)', role: 'Overlay backdrop (spec 5.3).' },
   { name: 'destructive', paper: 'error', night: 'night-error', role: 'Form errors: invalid ring, icon and message (ADR 0023). shadcn calls it destructive.' },
@@ -350,6 +350,7 @@ export const contrastPairs: readonly ContrastPair[] = [
   { fg: 'ink', bg: 'paper', min: 3, use: 'Focus ring on Paper' },
   { fg: 'ink', bg: 'card', min: 3, use: 'Focus ring and toggle on-state on Card' },
   { fg: 'track', bg: 'card', min: 3, use: 'Toggle track on Card' },
+  { fg: 'rule', bg: 'card', min: 3, use: 'Field outline on Card' },
   // Night: text
   { fg: 'white', bg: 'night', min: 4.5, use: 'Headings on Midnight' },
   { fg: 'white', bg: 'night-card', min: 4.5, use: 'Headings on Night Card' },
@@ -366,6 +367,7 @@ export const contrastPairs: readonly ContrastPair[] = [
   { fg: 'night-error', bg: 'night', min: 4.5, use: 'Error message on Midnight' },
   // Night: focus
   { fg: 'shadow:focus-night', bg: 'night', min: 3, use: 'Night focus ring on Midnight' },
+  { fg: 'night-border', bg: 'night-card', min: 3, use: 'Field outline on Night Card' },
 ]
 
 /** The surface a translucent colour sits on, for compositing. */

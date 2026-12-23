@@ -2,24 +2,23 @@
 /*
  * Spec section 12, "Storybook": the built site runs with zero CSP violations. Serves
  * apps/docs/storybook-static with the generated _headers, as Cloudflare would, and opens the
- * manager, a docs page and stories in Chromium. Run `pnpm build:docs` first.
+ * manager, a docs page and stories in Chromium, Firefox and WebKit. Run `pnpm build:docs` first.
  */
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
-import { chromium } from 'playwright'
-import { probeInlineScript, watchViolations } from './lib/csp-probe.ts'
+import type { Browser } from 'playwright'
+import { engines, probeInlineScript, watchViolations } from './lib/csp-probe.ts'
 import { headersFor, parseHeadersFile, serveStatic } from './lib/static-server.ts'
 
 const out = fileURLToPath(new URL('../apps/docs/storybook-static/', import.meta.url))
 const rules = parseHeadersFile(readFileSync(`${out}_headers`, 'utf8'))
 const server = await serveStatic(out, (path) => headersFor(rules, path))
-const browser = await chromium.launch()
 const failures: string[] = []
 /** A story or docs page in the preview iframe, by Storybook id: the title, then the export name. */
 const storyPath = (title: string, story: string): string => `/iframe.html?viewMode=story&id=${title}--${story}`
 const docsPath = (title: string): string => `/iframe.html?viewMode=docs&id=${title}--docs`
 
-async function visit(path: string, ready: (page: import('playwright').Page) => Promise<unknown>): Promise<void> {
+async function visit(browser: Browser, path: string, ready: (page: import('playwright').Page) => Promise<unknown>): Promise<void> {
   const page = await browser.newPage()
   const log = await watchViolations(page)
   const response = await page.goto(server.url + path)
@@ -32,29 +31,38 @@ async function visit(path: string, ready: (page: import('playwright').Page) => P
   }
   await page.waitForTimeout(300)
   const violations = await log.all()
-  console.log(`${violations.length === 0 ? 'ok  ' : 'FAIL'} ${path}: ${violations.length} violations`)
-  for (const v of violations) failures.push(`${path}: ${v}`)
+  const where = `${browser.browserType().name()} ${path}`
+  console.log(`${violations.length === 0 ? 'ok  ' : 'FAIL'} ${where}: ${violations.length} violations`)
+  for (const v of violations) failures.push(`${where}: ${v}`)
   await page.close()
 }
 
 try {
-  await visit('/index.html', (page) => page.frameLocator('#storybook-preview-iframe').locator('#storybook-root > *, #storybook-docs > *').first().waitFor())
-  await visit(docsPath('components-button'), (page) => page.getByRole('heading', { name: 'Button', level: 1 }).waitFor())
-  await visit(storyPath('components-dialog', 'open-on-paper'), (page) => page.getByRole('dialog', { name: 'Release this email?' }).waitFor())
-  await visit(storyPath('components-dialog', 'open-on-midnight'), (page) => page.getByRole('dialog', { name: 'Release this email?' }).waitFor())
-  await visit(storyPath('components-field', 'invalid'), (page) => page.getByText('Check this:').waitFor())
-  await visit(storyPath('foundations-colours', 'palette'), (page) => page.getByRole('table').waitFor())
+  for (const engine of engines) {
+    const browser = await engine.launch()
+    try {
+      await visit(browser, '/index.html', (page) =>
+        page.frameLocator('#storybook-preview-iframe').locator('#storybook-root > *, #storybook-docs > *').first().waitFor(),
+      )
+      await visit(browser, docsPath('components-button'), (page) => page.getByRole('heading', { name: 'Button', level: 1 }).waitFor())
+      await visit(browser, storyPath('components-dialog', 'open-on-paper'), (page) => page.getByRole('dialog', { name: 'Release this email?' }).waitFor())
+      await visit(browser, storyPath('components-dialog', 'open-on-midnight'), (page) => page.getByRole('dialog', { name: 'Release this email?' }).waitFor())
+      await visit(browser, storyPath('components-field', 'invalid'), (page) => page.getByText('Check this:').waitFor())
+      await visit(browser, storyPath('foundations-colours', 'palette'), (page) => page.getByRole('table').waitFor())
 
-  // The watcher must see a blocked inline script, or zero violations above proves nothing.
-  const probePage = await browser.newPage()
-  await watchViolations(probePage)
-  await probePage.goto(server.url + storyPath('components-button', 'keyboard'))
-  await probePage.getByRole('button').first().waitFor()
-  const probe = await probeInlineScript(probePage)
-  if (probe.length === 0) failures.push('probe: an inline script was blocked but not recorded')
-  else console.log(`ok   probe: the blocked inline script was recorded (${probe[0]})`)
+      // The watcher must see a blocked inline script, or zero violations above proves nothing.
+      const probePage = await browser.newPage()
+      await watchViolations(probePage)
+      await probePage.goto(server.url + storyPath('components-button', 'keyboard'))
+      await probePage.getByRole('button').first().waitFor()
+      const probe = await probeInlineScript(probePage)
+      if (probe.length === 0) failures.push(`${engine.name()} probe: an inline script was blocked but not recorded`)
+      else console.log(`ok   ${engine.name()} probe: the blocked inline script was recorded (${probe[0]})`)
+    } finally {
+      await browser.close()
+    }
+  }
 } finally {
-  await browser.close()
   await server.close()
 }
 

@@ -35,8 +35,8 @@ Instructions for coding agents and people who change this library. Apps that *us
 | `pnpm check:pinned` | Fails on any version that is not exact |
 | `pnpm check:generated` | Fails if the generated CSS, token names or fonts are stale |
 | `pnpm check:contrast` | Checks every token colour pair; only `contrast-exceptions.json` may fail |
-| `pnpm check:consumer` | Packs the package, installs it in `apps/consumer`, checks types, lint, size budgets, and runs it under the full CSP in Chromium (run `pnpm build` first) |
-| `pnpm check:docs-csp` | Serves the built Storybook with its `_headers` and fails on any CSP violation (run `pnpm build:docs` first) |
+| `pnpm check:consumer` | Packs the package, installs it in `apps/consumer`, checks types, lint, size budgets, and runs it under the full CSP in Chromium, Firefox and WebKit (run `pnpm build` first) |
+| `pnpm check:docs-csp` | Serves the built Storybook with its `_headers` and fails on any CSP violation in Chromium, Firefox or WebKit (run `pnpm build:docs` first). Locally, `CSP_ENGINES=chromium,webkit` leaves out Firefox if Playwright's build won't start; CI refuses it |
 | `pnpm generate` | Writes the CSS and the token names for `cn` from `packages/ui/src/lib/tokens.ts` |
 | `pnpm fonts` | Installs the font tool and regenerates the woff2 files (ADR 0020) |
 | `pnpm typecheck` | `tsc --noEmit` on every package |

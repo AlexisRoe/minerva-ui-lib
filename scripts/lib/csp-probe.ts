@@ -3,7 +3,18 @@
  * console messages for the cases the event misses. The init script runs before the page's own
  * scripts and is not subject to the page's policy.
  */
-import type { Page } from 'playwright'
+import { type BrowserType, chromium, firefox, type Page, webkit } from 'playwright'
+
+/**
+ * The engines the CSP checks run in (OPEN-QUESTIONS P2-14): Chrome and Edge, Firefox, Safari.
+ * CSP_ENGINES can leave one out locally, where Playwright's Firefox may not start on a new macOS.
+ * CI always runs all three: the variable is refused there.
+ */
+const all = [chromium, firefox, webkit]
+const chosen = process.env.CSP_ENGINES?.split(',')
+if (chosen !== undefined && process.env.CI) throw new Error('CSP_ENGINES is for local runs only. CI checks every engine.')
+export const engines: readonly BrowserType[] = all.filter((engine) => chosen === undefined || chosen.includes(engine.name()))
+if (engines.length < all.length) console.log(`CSP check limited to ${engines.map((e) => e.name()).join(', ')} by CSP_ENGINES.`)
 
 declare global {
   interface Window {

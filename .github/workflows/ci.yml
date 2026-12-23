@@ -33,8 +33,9 @@ jobs:
         with:
           node-version-file: .node-version
           require-lockfile: true
-      - name: Test browser
-        run: pnpm exec playwright install --with-deps chromium
+      - name: Test browsers
+        # Stories run in Chromium; both CSP checks run in all three engines (OPEN-QUESTIONS P2-14).
+        run: pnpm exec playwright install --with-deps chromium firefox webkit
       - name: Prerequisites
         run: node packages/ui/bin/check-prerequisites.cjs --profile repo
       - name: Everything is pinned

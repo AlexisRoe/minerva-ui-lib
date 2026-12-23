@@ -185,7 +185,7 @@ There is no root `.` export. Subpaths keep Node code out of browser bundles and 
 - `tsdown` with `unbundle: true`, `dts: true`, `format: 'esm'`, `publint: true`, and `attw` with the `esm-only` profile. Exclude the CSS and JSON exports from `attw`. TypeScript 7.1 produces clean declarations this way **[verified]**.
 - Do **not** set `dts: { oxc: true }`. tsdown 0.23.11 crashes on it **[verified]**.
 - Set `isolatedDeclarations: true`. Exported functions then need explicit return types. Keep `cva` variant objects unexported and write their prop types by hand.
-- Stories and tests sit beside their component as `*.stories.tsx` and `*.test.tsx`. Exclude both from the `tsdown` entry globs and from the tarball.
+- Unit tests sit beside their module as `*.test.ts`. Stories live in `apps/docs/src/`, and import the public paths (`minerva-ui-lib/components/button`) as an app does, so the package has no Storybook dependency (decided 23 December 2026). Exclude tests from the `tsdown` entry globs and from the tarball.
 - `"homepage": "https://minerva-ui.mnrv.cc"`
 - `"license": "MIT"`, with `LICENSE` and `THIRD-PARTY-NOTICES.md` copied into the tarball.
 - `"sideEffects": ["**/*.css"]`. No module may run code on import.
@@ -227,6 +227,7 @@ These pairs are below WCAG 2.2 AA, which asks for 4.5:1 for text and 3:1 for con
 | C5 | White label at the violet end stop | `#875FE0` | 4.43 | `#845CDE` | 4.60 |
 | C6 | Toggle track edge on Card | `#E0E0E0` | 1.32 | 1px inset ring in `#898989` | 3.50 |
 | C7 | Night focus ring on Midnight | `#2C2B5A` | 1.46 | outer ring in `#C292FF` | 8.05 |
+| C8 | Field outline on Card (on Night Card: `#352F4B`, 1.42). Added by the owner, 23 December 2026 | `rgba(20, 20, 20, 0.15)` | 1.37 | `#898989` (on Night Card: Night Ink Dim, 3.81) | 3.50 |
 
 How to handle them:
 
@@ -243,16 +244,16 @@ A later colour change is a minor release before 1.0, with a changelog entry and 
 
 ### 5.3 Gaps filled by this spec
 
-`DESIGN.md` does not define these. Use the values below and list them in `OPEN-QUESTIONS.md` for review.
+`DESIGN.md` does not define these. The owner accepted the values below at the Phase 2 stop on 23 December 2026 (Q1, ADR 0023, ADR 0024).
 
 | Gap | Value |
 | --- | --- |
 | Focus ring on Paper | 2px Ink outline, 2px offset, on `:focus-visible` |
 | Toggle on-state and knob | Track Ink, knob white. Always pair with a written state. |
-| Invalid field | 2px Ink ring, an icon, and a message starting with "Check this:" linked by `aria-describedby` |
-| Destructive action | The normal primary button, inside an Alert Dialog that names the consequence. No red. |
-| Disabled | 50% opacity with a written reason nearby. Prefer an explained, enabled control. |
-| Hover and active | One surface step up, 120ms, no movement |
+| Invalid field | 2px ring in `--destructive` (red), an icon, and a red message starting with "Check this:" linked by `aria-describedby`. The label stays Ink (ADR 0023). |
+| Destructive action | A red `destructive` button, inside an Alert Dialog that names the consequence. Red means a form error or an action that cannot be undone, never an email verdict (ADR 0024). |
+| Disabled | The control at 50% opacity, with a written reason nearby at full contrast; the label is not dimmed. Prefer an explained, enabled control. |
+| Hover and active | As shadcn: the fill changes over 120ms, and a pressed button moves down 1px; reduced motion keeps it still (ADR 0023) |
 | Overlay backdrop | `--color-veil` on Paper, 60% black on Midnight |
 | Reduced motion | All transitions off under `prefers-reduced-motion` |
 | Breakpoints | Tailwind defaults. Smallest supported width 320px. |
@@ -470,7 +471,7 @@ require-trusted-types-for 'script'
 
 - It holds only if `CSPProvider` has `disableStyleElements`, `build.assetsInlineLimit` is `0`, and the library's CSS supplies the scrollbar-hiding rules Base UI would have injected.
 - **Development:** generate a nonce when the server starts, pass it to `html.cspNonce`, add it to `script-src` and `style-src`, and allow the local websocket in `connect-src`. Trusted Types stay on.
-- Test in Firefox and WebKit too **[unverified]**.
+- Test in Firefox and WebKit too. `pnpm check:consumer` and `pnpm check:docs-csp` run in Chromium, Firefox and WebKit on every pull request (decided 23 December 2026).
 
 ### 8.4 Secure headers
 
@@ -850,8 +851,8 @@ Port these tests, which pass with the supplied script on Linux **[verified]**: N
 
 | Import | Budget |
 | --- | --- |
-| Button only | 15 KB (prototype: 12.3 KB) |
-| Button and Dialog | 35 KB |
+| Button only | 17 KB (prototype: 12.3 KB; raised from 15 KB by the owner, 23 December 2026) |
+| Button and Dialog | 40 KB (raised from 35 KB by the owner, 23 December 2026) |
 | `MinervaProviders` with i18n and query | 45 KB |
 | CSS for the consumer app | 25 KB |
 
@@ -914,7 +915,7 @@ Continue with the default on these unless the owner says otherwise.
 
 | # | Question | Default |
 | --- | --- | --- |
-| Q1 | Are the gap values in 5.3 accepted? | Provisional. The owner decides at the Phase 2 stop, after seeing them in Button, Dialog and Field (23 December 2026) |
+| Q1 | Are the gap values in 5.3 accepted? | Decided 23 December 2026 at the Phase 2 stop: accepted, with a red invalid field and shadcn's hover and press (ADR 0023), and a red destructive button (ADR 0024) |
 | Q2 | Languages at launch | English, with the structure ready for more |
 | Q3 | Logo | Decided 23 December 2026: final, in `packages/ui/assets/logo/` (section 6.5, ADR 0014) |
 | Q4 | Code host | GitHub |

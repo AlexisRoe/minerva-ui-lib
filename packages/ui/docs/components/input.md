@@ -31,7 +31,7 @@ Always inside a `Field`, so it has a label:
 
 Every prop of `<input>`, plus `className` as a string or a function of state. Inside a `Field` it takes the field's `data-invalid`, `data-disabled`, `data-touched`, `data-dirty`, `data-filled` and `data-focused`.
 
-Text is 16px, so mobile browsers do not zoom in. The field is a card-coloured box with a 12px radius and the button's padding; DESIGN.md has no field style yet (OPEN-QUESTIONS, P2-3).
+Text is 16px, so mobile browsers do not zoom in. The field is a card-coloured box with a 12px radius and the button's padding (DESIGN.md, Text Field). Its 1px edge is under the 3:1 WCAG asks for, a provisional exception (C8).
 
 ## How do I adapt it?
 

@@ -1,6 +1,6 @@
 # 0023. An error colour, and shadcn's hover and press
 
-- **Status:** Accepted
+- **Status:** Accepted. The "Destructive action" line is replaced by [0024](0024-phase-2-review-decisions.md).
 - **Date:** 2026-12-23
 - **Decided by:** Owner, 23 December 2026
 - **Related:** spec section 5.3, `docs/design/OPEN-QUESTIONS.md` P2-1, P2-2, P2-4

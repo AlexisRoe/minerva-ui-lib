@@ -14,8 +14,8 @@
 import { type ChildProcess, execFileSync, spawn } from 'node:child_process'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
-import { chromium, type Page } from 'playwright'
-import { probeInlineScript, watchViolations } from './lib/csp-probe.ts'
+import type { Page } from 'playwright'
+import { engines, probeInlineScript, watchViolations } from './lib/csp-probe.ts'
 import { serveStatic } from './lib/static-server.ts'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
@@ -101,8 +101,12 @@ async function useTheApp(page: Page): Promise<void> {
   if (!fonts.some((f) => f.includes('Inter'))) throw new Error(`Inter did not load (loaded: ${fonts.join(', ') || 'none'}).`)
 }
 
-async function check(name: string, url: string, failures: string[]): Promise<void> {
-  const browser = await chromium.launch()
+async function check(target: string, url: string, failures: string[]): Promise<void> {
+  for (const engine of engines) await checkIn(engine, `${target}, ${engine.name()}`, url, failures)
+}
+
+async function checkIn(engine: (typeof engines)[number], name: string, url: string, failures: string[]): Promise<void> {
+  const browser = await engine.launch()
   try {
     const page = await browser.newPage()
     const log = await watchViolations(page)

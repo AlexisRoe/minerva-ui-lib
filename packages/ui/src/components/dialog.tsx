@@ -7,11 +7,15 @@ import { cn, withClassName } from '../lib/cn.ts'
  * close, closes on Escape and links the title and description. Changes from shadcn:
  * - No built-in close button, so the dialog carries no English text. Put a DialogClose in the
  *   footer and label it with a verb.
- * - Opening and closing fade over 120ms; the base layer turns this off under reduced motion.
+ * - Opening and closing fade over 120ms, and the panel zooms from 95%; the base layer turns this
+ *   off under reduced motion.
  * - In development, a dialog without a title logs an error (spec 6.3).
  */
 
 const fade = 'transition-opacity duration-120 data-starting-style:opacity-0 data-ending-style:opacity-0'
+/* The panel also zooms from 95%, as in shadcn (OPEN-QUESTIONS P2-9). Reduced motion turns it off. */
+const fadeAndZoom =
+  'transition-[opacity,scale] duration-120 data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0'
 
 export type DialogProps = ComponentProps<typeof DialogPrimitive.Root>
 
@@ -77,11 +81,11 @@ export function DialogContent({ className, children, ...props }: DialogContentPr
         data-slot="dialog-content"
         className={withClassName(
           cn(
-            'fixed top-1/2 left-1/2 z-50 grid w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 gap-4',
+            'fixed top-1/2 left-1/2 z-50 grid w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 gap-4',
             'rounded-xl bg-popover p-6 text-popover-foreground shadow-card',
             // Secondary buttons on a white card take the darker fill (DESIGN.md, Secondary Button).
             '[--secondary:var(--secondary-on-card)] [--secondary-fill:var(--secondary-fill-on-card)]',
-            fade,
+            fadeAndZoom,
           ),
           className,
         )}
