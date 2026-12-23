@@ -34,6 +34,10 @@
       "types": "./dist/components/combobox.d.mts",
       "default": "./dist/components/combobox.mjs"
     },
+    "./components/context-menu": {
+      "types": "./dist/components/context-menu.d.mts",
+      "default": "./dist/components/context-menu.mjs"
+    },
     "./components/dialog": {
       "types": "./dist/components/dialog.d.mts",
       "default": "./dist/components/dialog.mjs"
