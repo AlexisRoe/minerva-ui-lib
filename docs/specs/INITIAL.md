@@ -134,7 +134,6 @@ minerva-ui-lib/
 │   ├── src/
 │   │   ├── components/          one file per component
 │   │   ├── minerva/             components named in DESIGN.md
-│   │   ├── night/               Midnight-only components
 │   │   ├── security/            untrusted content and safe URL helpers
 │   │   ├── app/                 providers, i18n, router, query, store
 │   │   ├── icons/               the owner's icons, plus Lucide for gaps
@@ -167,7 +166,6 @@ minerva-ui-lib/
 | --- | --- | --- |
 | `minerva-ui-lib/components/<name>` | Base components | browser |
 | `minerva-ui-lib/minerva/<name>` | Minerva components for Paper | browser |
-| `minerva-ui-lib/night/<name>` | Finding Bubble, Suggested Action | browser |
 | `minerva-ui-lib/security` | `UntrustedText`, `UntrustedUrl`, `UntrustedEmailAddress`, `SafeLink`, `safeRedirectPath` | browser |
 | `minerva-ui-lib/app` | `MinervaProviders`, `AppErrorBoundary`, `useGround` | browser |
 | `minerva-ui-lib/i18n`, `/router`, `/query`, `/store` | One factory each | browser |
@@ -250,7 +248,7 @@ A later colour change is a minor release before 1.0, with a changelog entry and 
 | Focus ring on Paper | 2px Ink outline, 2px offset, on `:focus-visible` |
 | Toggle on-state and knob | Track Ink, knob white. Always pair with a written state. |
 | Invalid field | 2px ring in `--destructive` (red), an icon, and a red message starting with "Check this:" linked by `aria-describedby`. The label stays Ink (ADR 0023). |
-| Destructive action | A red `destructive` button, inside an Alert Dialog that names the consequence. Red means a form error, an action that cannot be undone, or something that failed (`Alert`), never an email verdict (ADRs 0024, 0029). |
+| Destructive action | A red `destructive` button, inside a `Dialog` with `variant="alert"` that names the consequence. Red means a form error, an action that cannot be undone, or something that failed (`Alert`), never an email verdict (ADRs 0024, 0031). |
 | Disabled | The control at 50% opacity, with a written reason nearby at full contrast; the label is not dimmed. Prefer an explained, enabled control. |
 | Hover and active | As shadcn: the fill changes over 120ms, and a pressed button moves down 1px; reduced motion keeps it still (ADR 0023) |
 | Overlay backdrop | `--color-veil` on Paper, 60% black on Midnight |
@@ -319,7 +317,7 @@ Two points differ from the original, because the platform moved on: `ref` is a n
 | --- | --- |
 | Actions | Button (`primary`, `secondary`, `ghost`), IconButton (requires a label), ButtonGroup, Toggle, ToggleGroup |
 | Forms | Field, Label, Input, InputGroup, Textarea, Select, Combobox, Checkbox, RadioGroup, Switch, Slider, NumberField, SearchField, FileInput |
-| Overlays | Dialog, AlertDialog, Drawer (all four sides), Popover, Tooltip, DropdownMenu, ContextMenu, Toast |
+| Overlays | Dialog (default and alert), Drawer (all four sides), Popover, Tooltip, DropdownMenu, ContextMenu, Toast |
 | Navigation | Link, Breadcrumb, Tabs, Pagination, NavigationMenu, Sidebar, SkipLink |
 | Data | Table (markup and style only), Badge, Avatar, Card, DescriptionList, EmptyState |
 | Feedback | Alert, Progress, Spinner, Skeleton |
@@ -329,8 +327,8 @@ Two points differ from the original, because the platform moved on: `ref` is a n
 
 Details that matter:
 
-- **Drawer and Dialog** trap focus, return focus on close, close on Escape, and need a title. A missing title is a type error where possible and a development error otherwise.
-- **AlertDialog** puts initial focus on the least harmful action and labels buttons with verbs ("Release email", not "OK").
+- **Drawer and Dialog** trap focus, return focus on close, close on Escape, have a close button in the corner that can be left out, and need a title. A missing title is a type error where possible and a development error otherwise.
+- **Dialog with `variant="alert"`** ignores clicks outside, puts initial focus on the least harmful action and labels buttons with verbs ("Release email", not "OK").
 - **Toast** suits confirmations with Undo. Never use it as the only place for an error. A toast with an action stays until dismissed.
 - **Tooltip** never holds essential information, because touch users cannot open it.
 - **Heading** refuses the display face below 20px, as `DESIGN.md` requires.
@@ -346,7 +344,6 @@ Take measurements from `DESIGN.md`. Never use the class names in its appendix.
 | EmailSummaryCard | `/minerva` | Sender, subject and links accept plain strings and render through `/security`. Actions sit in a separate slot outside the quoted email. |
 | ReporterFeedbackCard | `/minerva` | Thanks, outcome, one recommendation, as three separate props |
 | ActivityCalendar, ActivityDayCell | `/minerva` | Props accept team totals only. No prop takes an employee name. |
-| ConnectorChip | `/minerva` | The only component that may show a provider name or logo |
 | AppNav, AppFooter | `/minerva` | Slots for links, language select and sign-in. No hard-coded routes. Below 1024px the sections are behind a menu button. |
 | WeekCalendar | `/minerva` | The hour grid only; the app brings the toolbar. One day at a time where it is narrow. |
 | TimeSlots | `/minerva` | Exactly one time. A full slot says so in more than colour. |
@@ -355,8 +352,6 @@ Take measurements from `DESIGN.md`. Never use the class names in its appendix.
 | BottomNav | `/minerva` | Three to five places with labels. No hard-coded routes. |
 | GridRails, SectionRule | `/minerva` | Hairlines and corner crosses, `aria-hidden` |
 | InfoFlag | `/minerva` | "New lesson" and similar notes. Never a verdict. |
-| FindingBubble | `/night` | `label`, `finding`, optional `detail`, in that order |
-| SuggestedAction, AlternativeAction | `/night` | Exported as a pair. SuggestedAction requires an alternative beside it, because the administrator decides. |
 
 ### 6.5 Icons and logo
 

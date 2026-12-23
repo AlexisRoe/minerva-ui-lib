@@ -1,6 +1,6 @@
 # 0025. Hidden-character markers are amber
 
-- **Status:** Accepted
+- **Status:** Accepted, changed in part by [0031](0031-coloured-alerts-and-the-design-review.md)
 - **Date:** 2026-12-23
 - **Decided by:** Owner, 23 December 2026, while reviewing Phase 3 (`docs/design/OPEN-QUESTIONS.md` P3-1)
 - **Related:** spec 8.2, threat model TM1, [0022](0022-info-blue-only-on-info-wash.md), [0023](0023-error-colour-and-shadcn-interaction.md), [0024](0024-phase-2-review-decisions.md)

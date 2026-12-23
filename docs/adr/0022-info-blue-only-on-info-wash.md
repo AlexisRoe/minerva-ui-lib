@@ -1,6 +1,6 @@
 # 0022. Info Blue text only on Info Wash
 
-- **Status:** Accepted
+- **Status:** Accepted, changed in part by [0031](0031-coloured-alerts-and-the-design-review.md)
 - **Date:** 2026-12-23
 - **Decided by:** Owner, 23 December 2026
 - **Related:** spec section 5.2, [0012](0012-keep-provisional-colours.md), `docs/design/OPEN-QUESTIONS.md` P1-5
