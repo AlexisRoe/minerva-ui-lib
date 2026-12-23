@@ -1,5 +1,5 @@
 import { AppNav } from 'minerva-ui-lib/minerva/app-nav'
-import { expect, userEvent } from 'storybook/test'
+import { expect, screen, userEvent, waitFor, within } from 'storybook/test'
 import preview from '../../.storybook/preview.tsx'
 import { expectMeasures, slot } from '../measure.ts'
 import { Navigation, sections } from './parts.tsx'
@@ -48,16 +48,73 @@ export const OnMidnight = meta.story({
   ),
 })
 
+const phone = { value: 'w320', isRotated: false }
+
+/** One row, with the action in view, and the sections in the menu. */
+async function openMenu(canvasElement: HTMLElement): Promise<HTMLElement> {
+  await expect(window.innerWidth).toBe(320)
+  await expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(320)
+  const canvas = within(canvasElement)
+  await expect(canvas.queryByRole('link', { name: 'Inspect' })).toBeNull()
+  canvas.getByRole('button', { name: 'Menu' }).focus()
+  await userEvent.keyboard('{Enter}')
+  const menu = await screen.findByRole('dialog', { name: 'Menu' })
+  for (const name of [...sections, 'Sign in']) await expect(within(menu).getByRole('link', { name })).toBeVisible()
+  await expect(within(menu).getByRole('link', { name: 'Report' })).toHaveAttribute('aria-current', 'page')
+  return menu
+}
+
 export const Narrow = meta.story({
   name: 'At 320px',
-  globals: { ground: 'paper', viewport: { value: 'w320', isRotated: false } },
+  globals: { ground: 'paper', viewport: phone },
+  render: () => <Page />,
+  play: async ({ canvas, canvasElement }) => {
+    await expectMeasures(slot(canvasElement, 'app-nav'), { radius: '9999px' })
+    await expect(slot(canvasElement, 'app-nav')?.getBoundingClientRect().height).toBe(52)
+    await expect(canvas.getByRole('link', { name: 'Report email' })).toBeVisible()
+    // Escape closes the menu and gives focus back to its button.
+    await openMenu(canvasElement)
+    await userEvent.keyboard('{Escape}')
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+    await expect(canvas.getByRole('button', { name: 'Menu' })).toHaveFocus()
+  },
+})
+
+export const MenuOnPaper = meta.story({
+  name: 'Open menu on Paper',
+  parameters: { a11y: { context: 'body' } },
+  globals: { ground: 'paper', viewport: phone },
   render: () => <Page />,
   play: async ({ canvasElement }) => {
-    await expect(window.innerWidth).toBe(320)
-    await expectMeasures(slot(canvasElement, 'app-nav'), { radius: '16px' })
-    await expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(320)
-    // It wraps, and Tab still goes from top to bottom.
-    const tops = [...canvasElement.querySelectorAll('a')].map((link) => Math.round(link.getBoundingClientRect().top))
-    await expect(tops).toEqual(tops.toSorted((a, b) => a - b))
+    await openMenu(canvasElement)
+  },
+})
+
+export const MenuOnMidnight = meta.story({
+  name: 'Open menu on Midnight',
+  parameters: { a11y: { context: 'body' } },
+  globals: { ground: 'night', viewport: phone },
+  render: () => <Page />,
+  play: async ({ canvasElement }) => {
+    await openMenu(canvasElement)
+  },
+})
+
+/** In an app that changes pages without a reload, a link closes the menu and focus stays off its button. */
+export const Follow = meta.story({
+  name: 'A link closes the menu',
+  globals: { ground: 'paper', viewport: phone },
+  render: () => <Page />,
+  play: async ({ canvas, canvasElement }) => {
+    const menu = await openMenu(canvasElement)
+    const stay = (event: Event): void => event.preventDefault()
+    document.addEventListener('click', stay)
+    try {
+      await userEvent.click(within(menu).getByRole('link', { name: 'Inspect' }))
+      await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+      await expect(canvas.getByRole('button', { name: 'Menu' })).not.toHaveFocus()
+    } finally {
+      document.removeEventListener('click', stay)
+    }
   },
 })

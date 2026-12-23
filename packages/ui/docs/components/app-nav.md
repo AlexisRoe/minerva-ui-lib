@@ -13,7 +13,7 @@ The bar at the top of every page: the logo left, the sections in the centre, sig
 ## How do I import it?
 
 ```tsx
-import { AppNav, AppNavActions, AppNavBrand, AppNavLinks } from 'minerva-ui-lib/minerva/app-nav'
+import { AppNav, AppNavActions, AppNavBrand, AppNavLinks, AppNavMenu } from 'minerva-ui-lib/minerva/app-nav'
 ```
 
 ## Smallest working example
@@ -30,6 +30,9 @@ import { AppNav, AppNavActions, AppNavBrand, AppNavLinks } from 'minerva-ui-lib/
   </AppNavLinks>
   <AppNavActions>
     <Button>Report email</Button>
+    <AppNavMenu>
+      <NavigationMenu>…</NavigationMenu>
+    </AppNavMenu>
   </AppNavActions>
 </AppNav>
 ```
@@ -38,19 +41,22 @@ import { AppNav, AppNavActions, AppNavBrand, AppNavLinks } from 'minerva-ui-lib/
 
 | Part | Renders | Notes |
 | --- | --- | --- |
-| `AppNav` | `<header>` | Stays in view from 1024px. Below that it wraps and scrolls away. |
+| `AppNav` | `<header>` | One row that stays in view while the page scrolls. |
 | `AppNavBrand` | `<div>` | The logo, in a link to the start page. |
-| `AppNavLinks` | `<div>` | A `NavigationMenu`. |
-| `AppNavActions` | `<div>` | Language select, sign-in, one primary button. |
+| `AppNavLinks` | `<div>` | A `NavigationMenu`. Hidden below 1024px. |
+| `AppNavActions` | `<div>` | Language select, sign-in, one primary button, and `AppNavMenu` last. |
+| `AppNavMenu` | a button and a `Drawer` | Below 1024px only. Holds the same sections again. A link in it closes the drawer. |
 
 ## How do I adapt it?
 
 1. Leave out the parts you don't need.
-2. On phones, a `Drawer` can hold the sections: hide `AppNavLinks` below 1024px (`max-lg:hidden`) and put the button that opens the drawer in `AppNavActions`.
-3. Put it inside a `Container`, so it lines up with the page.
+2. Phones have room for the logo, one action and the menu button. Use the mark alone there, and move the rest, such as sign-in, into `AppNavMenu` (`max-lg:hidden` in the bar).
+3. In the menu, set the sections in a column: `<NavigationMenuList className="flex-col items-stretch">`.
+4. Put it inside a `Container`, so it lines up with the page.
 
 ## What must stay as it is, and why?
 
+- Always add `AppNavMenu`. Without it, phones have no way to the sections.
 - It holds no links of its own. Your app knows its routes.
 - Put a `SkipLink` before it, so keyboard users can jump over it.
 - Only one primary button. In the Inspect view leave it out: there the violet button marks the suggested step.
@@ -60,3 +66,4 @@ import { AppNav, AppNavActions, AppNavBrand, AppNavLinks } from 'minerva-ui-lib/
 
 - It is the banner of the page. The `NavigationMenu` inside is the navigation, named "Main".
 - Tab goes through logo, sections and actions, in the order they are shown.
+- The menu button is named "Menu". Enter opens the drawer, Escape closes it and returns focus to the button. After a link, focus is left to the new page.

@@ -16,6 +16,12 @@ export const uiEn = {
     /** What screen readers call the navigation, unless the app names it. */
     label: 'Footer',
   },
+  appNav: {
+    /** The button that opens the sections on a narrow screen, and the title of what it opens. */
+    menu: 'Menu',
+    /** The button that closes it. */
+    close: 'Close menu',
+  },
   breadcrumb: {
     /** What screen readers call the navigation. */
     label: 'Breadcrumb',

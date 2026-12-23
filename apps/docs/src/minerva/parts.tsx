@@ -6,7 +6,7 @@ import { Link } from 'minerva-ui-lib/components/link'
 import { NavigationMenu, NavigationMenuItem, NavigationMenuLink, NavigationMenuList } from 'minerva-ui-lib/components/navigation-menu'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from 'minerva-ui-lib/components/select'
 import { AppFooter, AppFooterAside, AppFooterColumn, AppFooterLink, AppFooterList, AppFooterNav, AppFooterTitle } from 'minerva-ui-lib/minerva/app-footer'
-import { AppNav, AppNavActions, AppNavBrand, AppNavLinks } from 'minerva-ui-lib/minerva/app-nav'
+import { AppNav, AppNavActions, AppNavBrand, AppNavLinks, AppNavMenu } from 'minerva-ui-lib/minerva/app-nav'
 import { ConnectorChip } from 'minerva-ui-lib/minerva/connector-chip'
 import type { ReactElement } from 'react'
 
@@ -18,30 +18,39 @@ const languages = [
   { value: 'de', label: 'Deutsch' },
 ]
 
+/** The sections, in a row in the bar and in a column in the menu. */
+function Sections({ current, column = false }: { current: SectionName | undefined; column?: boolean }): ReactElement {
+  return (
+    <NavigationMenu className={column ? 'max-w-none flex-none' : undefined}>
+      <NavigationMenuList className={column ? 'flex-col items-stretch' : undefined}>
+        {sections.map((name) => (
+          <NavigationMenuItem key={name}>
+            <NavigationMenuLink href={`/${name.toLowerCase()}`} active={name === current}>
+              {name}
+            </NavigationMenuLink>
+          </NavigationMenuItem>
+        ))}
+      </NavigationMenuList>
+    </NavigationMenu>
+  )
+}
+
 /** On Midnight the one primary button belongs to the suggested action, so `report` leaves this one out. */
 export function Navigation({ current, report = true }: { current?: SectionName; report?: boolean }): ReactElement {
   return (
     <AppNav>
       <AppNavBrand>
         <Link href="/" aria-label="Minerva, start page" className="flex min-h-9 items-center">
-          <Logo size={24} />
+          {/* On a phone the mark alone leaves room for the action. */}
+          <Logo size={24} className="max-sm:hidden" />
+          <Logo size={24} variant="mark" className="sm:hidden" />
         </Link>
       </AppNavBrand>
       <AppNavLinks>
-        <NavigationMenu>
-          <NavigationMenuList>
-            {sections.map((name) => (
-              <NavigationMenuItem key={name}>
-                <NavigationMenuLink href={`/${name.toLowerCase()}`} active={name === current}>
-                  {name}
-                </NavigationMenuLink>
-              </NavigationMenuItem>
-            ))}
-          </NavigationMenuList>
-        </NavigationMenu>
+        <Sections current={current} />
       </AppNavLinks>
       <AppNavActions>
-        <Link href="/sign-in" className={buttonVariants({ variant: 'ghost' }).concat(' no-underline')}>
+        <Link href="/sign-in" className={buttonVariants({ variant: 'ghost' }).concat(' no-underline max-lg:hidden')}>
           Sign in
         </Link>
         {report && (
@@ -49,6 +58,12 @@ export function Navigation({ current, report = true }: { current?: SectionName; 
             Report email
           </Link>
         )}
+        <AppNavMenu>
+          <Sections current={current} column />
+          <Link href="/sign-in" className={buttonVariants({ variant: 'secondary' }).concat(' no-underline')}>
+            Sign in
+          </Link>
+        </AppNavMenu>
       </AppNavActions>
     </AppNav>
   )
