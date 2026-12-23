@@ -12,7 +12,7 @@ const meta = preview.meta({
 
 function NotLoaded() {
   return (
-    <Alert>
+    <Alert variant="destructive">
       <svg aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={1.5}>
         <path d="M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM8 5v3.5M8 11v.1" />
       </svg>
@@ -36,8 +36,11 @@ function Alerts() {
   )
 }
 
-async function check(canvasElement: HTMLElement): Promise<void> {
+async function check(canvasElement: HTMLElement, red: string): Promise<void> {
   const canvas = within(canvasElement)
+  // The title is red, and what to read is not.
+  await expect(getComputedStyle(canvas.getByText('Reports could not be loaded')).color).toBe(red)
+  await expect(getComputedStyle(canvas.getByText(/^The server did not answer/)).color).not.toBe(red)
   await expect(canvas.getByRole('alert')).toHaveTextContent('Reports could not be loaded')
   await expect(canvas.getByRole('note')).toBeVisible()
   await userEvent.tab()
@@ -48,14 +51,14 @@ export const OnPaper = meta.story({
   name: 'On Paper',
   globals: { ground: 'paper' },
   render: () => <Alerts />,
-  play: async ({ canvasElement }) => check(canvasElement),
+  play: async ({ canvasElement }) => check(canvasElement, 'rgb(198, 40, 40)'),
 })
 
 export const OnMidnight = meta.story({
   name: 'On Midnight',
   globals: { ground: 'night' },
   render: () => <Alerts />,
-  play: async ({ canvasElement }) => check(canvasElement),
+  play: async ({ canvasElement }) => check(canvasElement, 'rgb(249, 112, 102)'),
 })
 
 function Load() {

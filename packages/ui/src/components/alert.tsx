@@ -3,27 +3,37 @@ import { cn } from '../lib/cn.ts'
 
 /*
  * Adapted from shadcn's base-nova Alert (shadcn 4.24.1). Changes from shadcn:
- * - No red variant. Red means a form error or an action that cannot be undone (ADR 0024), so an
- *   alert says in words what is wrong (OPEN-QUESTIONS P4-15).
+ * - In the `destructive` variant only the icon and the title are red (ADR 0029). The description
+ *   keeps the full ink, because it is there to be read.
  * - The action stands beside the text, or below it on narrow screens, and never over it.
  */
 
-export type AlertProps = ComponentProps<'div'>
+export type AlertVariant = 'default' | 'destructive'
+
+export type AlertProps = ComponentProps<'div'> & {
+  /**
+   * `destructive` is red, for something that failed. Never for the verdict on an email.
+   * @default 'default'
+   */
+  variant?: AlertVariant | undefined
+}
 
 /**
  * A message in the page. Screen readers read it at once when it appears. For something less urgent
  * set `role="status"`, and for text that is there from the start `role="note"`.
  */
-export function Alert({ className, role = 'alert', ...props }: AlertProps): ReactElement {
+export function Alert({ className, variant = 'default', role = 'alert', ...props }: AlertProps): ReactElement {
   return (
     <div
       data-slot="alert"
+      data-variant={variant}
       role={role}
       className={cn(
         'grid w-full grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-y-1 rounded-lg bg-card p-4 font-body text-label font-light text-card-foreground shadow-card ring-1 ring-border',
         // Secondary buttons on a white card take the darker fill (DESIGN.md, Secondary Button).
         '[--secondary:var(--secondary-on-card)] [--secondary-fill:var(--secondary-fill-on-card)]',
         '[&>svg]:col-start-1 [&>svg]:row-span-3 [&>svg]:mt-0.5 [&>svg]:mr-2.5 [&>svg]:size-4',
+        'data-[variant=destructive]:[&>svg]:text-destructive data-[variant=destructive]:*:data-[slot=alert-title]:text-destructive',
         className,
       )}
       {...props}
