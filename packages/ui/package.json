@@ -142,6 +142,10 @@
       "types": "./dist/components/search-field.d.mts",
       "default": "./dist/components/search-field.mjs"
     },
+    "./components/section": {
+      "types": "./dist/components/section.d.mts",
+      "default": "./dist/components/section.mjs"
+    },
     "./components/select": {
       "types": "./dist/components/select.d.mts",
       "default": "./dist/components/select.mjs"
