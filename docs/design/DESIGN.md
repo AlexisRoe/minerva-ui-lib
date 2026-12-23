@@ -281,6 +281,18 @@ The button's measurements: padding 8px / 12px, radius 12px. Fill `--card` (white
 **Role:** A short decision that needs full attention — release an email, confirm a change.
 A `--popover` card: 16px radius, the card shadow, 24px padding, at most 32rem wide (the screen minus 2rem on phones), over `--overlay`. Opens and closes with a 120ms fade and a zoom from 95%, as in shadcn; still under reduced motion.
 
+### Drawer
+**Role:** Detail beside the page, from any side — the findings for one email.
+The Dialog's surface, padding and shadow over `--overlay`, with the 16px radius on the inner corners only. From the left or right it is three quarters of the screen, at most 24rem; from the top or bottom it leaves 6rem free. Slides over 200ms, because it travels further than a Dialog; still under reduced motion.
+
+### Tooltip
+**Role:** The name of an icon button.
+The ground reversed: `--foreground` fill with a `--background` label, so Ink on paper and white on midnight. 8px radius, padding 6px / 12px, caption size, an 8px arrow, at most 20rem wide. Never holds essential information.
+
+### Toast
+**Role:** Confirms an action, best with Undo — "Email released".
+A List Popup surface: 12px radius, 16px padding, the card shadow and hairline ring. Bottom right and 24rem wide, across the bottom on phones. Up to three form a stack: the newest in front, each older one 12px higher and 10% smaller. Hover or focus opens it, 12px apart. Moves over 200ms; still under reduced motion. No icon or colour for success or failure: words carry the state.
+
 ### Hidden-Character Marker
 **Role:** Makes a character a reader cannot see visible inside untrusted text, such as the right-to-left override in a disguised file name.
 An inline chip: `--marker` fill (`#FFF4D6` on paper, `#3A2E12` on midnight), `--marker-foreground` text (`#7A4B00`, `#FCD58A`), radius 8px, padding 0 4px, Inter 500 at 12px. It shows the code point, such as `U+202E`; screen readers and the tooltip get its name. Amber means "something is hidden here", never a verdict (ADR 0025).

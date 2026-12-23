@@ -8,7 +8,7 @@ import { descriptionClass, TitleCheck, TitleContext, titleClass, useMarkTitle } 
  * traps focus, returns it on close, closes on Escape and on a swipe. Changes from shadcn:
  * - The content scrolls when it is longer than the drawer.
  * - No snap points and no stacked look for nested drawers; both need design values we don't have.
- * - It slides over 120ms, like Dialog (OPEN-QUESTIONS P4-4).
+ * - It slides over 200ms, not 450ms (DESIGN.md, Drawer).
  * - In development, a drawer without a title logs an error (spec 6.3).
  */
 
@@ -62,7 +62,7 @@ export function DrawerOverlay({ className, ...props }: DrawerOverlayProps): Reac
     <DrawerPrimitive.Backdrop
       data-slot="drawer-overlay"
       className={withClassName(
-        'fixed inset-0 z-50 bg-overlay opacity-[calc(1-var(--drawer-swipe-progress,0))] transition-opacity duration-120 select-none data-starting-style:opacity-0 data-ending-style:opacity-0 data-swiping:duration-0',
+        'fixed inset-0 z-50 bg-overlay opacity-[calc(1-var(--drawer-swipe-progress,0))] transition-opacity duration-200 select-none data-starting-style:opacity-0 data-ending-style:opacity-0 data-swiping:duration-0',
         className,
       )}
       {...props}
@@ -96,7 +96,7 @@ export function DrawerContent({ className, children, ...props }: DrawerContentPr
               // The panel is no control, so it shows no ring; everything inside keeps its own.
               'absolute flex bg-popover text-popover-foreground shadow-card outline-none',
               // Follows the finger; the slide in and out sets `translate`, so the two don't clash.
-              'transform-[translate3d(var(--drawer-swipe-movement-x,0px),var(--drawer-swipe-movement-y,0px),0)] transition-[translate,transform] duration-120 data-swiping:duration-0',
+              'transform-[translate3d(var(--drawer-swipe-movement-x,0px),var(--drawer-swipe-movement-y,0px),0)] transition-[translate,transform] duration-200 data-swiping:duration-0',
               // Secondary buttons on a white card take the darker fill (DESIGN.md, Secondary Button).
               '[--secondary:var(--secondary-on-card)] [--secondary-fill:var(--secondary-fill-on-card)]',
               sides[swipeDirection],

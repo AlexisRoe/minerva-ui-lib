@@ -39,11 +39,7 @@ None open (23 December 2026). All moved to "Decided".
 
 ## Smaller points
 
-| # | Question | Default until decided |
-| --- | --- | --- |
-| P4-4 | DESIGN.md has no Drawer | The Dialog's surface, padding and 16px radius on the inner corners. It slides over 120ms, like Dialog; shadcn takes 450ms. A side drawer is three quarters of the screen, at most 24rem, and a top or bottom one leaves 6rem free, as in shadcn. |
-| P4-5 | DESIGN.md has no Tooltip | shadcn's: the ground reversed, so Ink with a Paper label, and white with a Midnight label on Midnight. 8px radius, caption size, an 8px arrow, at most 20rem wide. |
-| P4-6 | DESIGN.md has no Toast | List Popup's surface and hairline ring, 12px radius, 16px padding, bottom right and 24rem wide, across the bottom on phones. Toasts stand in a list, at most three; shadcn stacks them and opens the stack on hover. No icons or colours by type. |
+None open (23 December 2026). All moved to "Decided".
 
 ## Decided
 
@@ -105,3 +101,6 @@ None open (23 December 2026). All moved to "Decided".
 | P4-1 | The fill of a checked checkbox, a selected radio button and the chosen part of a slider. shadcn uses `primary`, which is violet on Midnight | Keep `foreground`: Ink on Paper, as with shadcn, and white on Midnight. Violet stays reserved for the suggested next step. DESIGN.md gains "Checkbox, Radio Button and Slider". | 2026-12-23 | No ADR: one token per component, easy to reverse |
 | P4-2 | DESIGN.md and spec 5.3 describe the toggle on Paper only (track Ink when on, knob white) | On Midnight the track is white when on and the knob Night Card, because an Ink track cannot be seen on Night Card. The off track stays `--toggle-track` (C6). Size 36 by 20px, close to shadcn's 32 by 18px. DESIGN.md's "Setting Toggle" updated. | 2026-12-23 | No ADR: classes in one component, easy to reverse |
 | P4-3 | The edge of a list popup. DESIGN.md describes cards and dialogs, not menus, and on Midnight a Night Card popup over a Night Card cannot be told apart | Keep the card shadow with a 1px hairline ring (`--border`), as a shadow and not a border. shadcn has the same ring in its own colour. 12px radius, 8px for the options. Later menus and popovers follow it. DESIGN.md gains "List Popup". | 2026-12-23 | No ADR: follows shadcn, easy to reverse |
+| P4-4 | DESIGN.md had no Drawer | The Dialog's surface, padding and 16px radius on the inner corners. A side drawer is three quarters of the screen, at most 24rem; a top or bottom one leaves 6rem free, as in shadcn. It slides over 200ms, not the 120ms first built: it travels further than a Dialog. shadcn takes 450ms. DESIGN.md gains "Drawer". | 2026-12-23 | No ADR: classes in one component, easy to reverse |
+| P4-5 | DESIGN.md had no Tooltip | Keep shadcn's: the ground reversed, so Ink with a Paper label, and white with a Midnight label on Midnight. 8px radius, caption size, an 8px arrow, at most 20rem wide. DESIGN.md gains "Tooltip". | 2026-12-23 | No ADR: follows shadcn, easy to reverse |
+| P4-6 | DESIGN.md had no Toast | shadcn's stack, not the list first built: the newest in front, up to two behind it, opened by hover or focus. List Popup's surface and hairline ring, 12px radius, 16px padding, bottom right and 24rem wide, across the bottom on phones. It moves over 200ms, like Drawer; shadcn takes 500ms. No icons or colours by type. DESIGN.md gains "Toast". | 2026-12-23 | No ADR: follows shadcn, easy to reverse |
