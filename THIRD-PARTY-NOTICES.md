@@ -15,6 +15,6 @@ Both fonts are licensed under the SIL Open Font License, Version 1.1. The full l
 
 | Material | Origin | Licence |
 | --- | --- | --- |
-| Minerva logo, mark and app icons (`packages/ui/assets/logo/`) | The owner's own work. Not yet confirmed, see `docs/design/OPEN-QUESTIONS.md`, OQ3. | MIT, unless the owner says otherwise |
+| Minerva logo, mark and app icons (`packages/ui/assets/logo/`) | The owner's own work, designed with AI assistance (Claude, reviewed in Gemini). Copyright as in `LICENSE`. | MIT, the same licence as the code ([ADR 0015](docs/adr/0015-logo-under-mit.md)) |
 
 Interface icons from Lucide (ISC licence) will be listed here when the first one is used.

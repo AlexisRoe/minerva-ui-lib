@@ -2,12 +2,6 @@
 
 Questions for the owner. Each has a default, which the build uses until the owner decides (spec section 0, rule 3). When one is decided, move it to "Decided" with the date, and write an ADR if it is hard to reverse.
 
-## Needs a decision before Phase 1
-
-| # | Question | Found | Default until decided |
-| --- | --- | --- | --- |
-| OQ3 | Where do the logo and icon files come from, and under which licence? `THIRD-PARTY-NOTICES.md` must record it (spec 5.6). | Phase 0 inventory | Recorded as "the owner's own work, MIT, like the code" until you say otherwise. |
-
 ## Assets inventory (spec section 5.6)
 
 **Present in `packages/ui/assets/`:**
@@ -59,6 +53,7 @@ The spec fills these gaps in DESIGN.md. They are in use unless you change them (
 | OQ8 | `pnpm install` lists tsdown's bundled agent skill as "awaiting approval". Approving it links tsdown's skill into `.claude/skills`. | Not approved. A person decides. |
 | OQ9 | This machine runs pnpm 12.16.1. The repository pins 12.30.1 (`packageManager` and the lockfile). Installs work, because `devEngines` asks for 12.0.0 or newer, but local and CI versions differ. | Run `pnpm self-update 12.30.1` when convenient. |
 | OQ10 | The supplied `logo/favicon.svg` switches to white in dark mode with a `<style>` media query. The icon generator (spec 6.6) writes its own `favicon.svg` from the small mark, without that switch. Keep your favicon, or use the generated one? | Decide in Phase 7. Until then, the supplied file is the reference. |
+| OQ11 | `LICENSE` names "Alexis Roehrling" as the copyright holder. Spec section 15, Q5 defaults to "Minerva contributors". Which one is meant? | Keep `LICENSE` as it is. It is the legal text, and the spec only states a default. |
 
 ## Decided
 
@@ -66,3 +61,4 @@ The spec fills these gaps in DESIGN.md. They are in use unless you change them (
 | --- | --- | --- | --- | --- |
 | OQ1 | The supplied Cal Sans is static, with no GEOM or weight axis. How to set display type? | Use Inter at weight 600 for `font-display`. CSS, tokens, DESIGN.md and the spec updated. | 2026-12-23 | [ADR 0013](../adr/0013-inter-replaces-cal-sans-for-display.md) |
 | OQ2 | The logo files had arrived in `packages/icons/`. Final, and where do they live? | Final. Moved to `packages/ui/assets/logo/`. `Logo` is built from the `currentColor` SVGs, and the icon generator uses the ink mark as master. | 2026-12-23 | [ADR 0014](../adr/0014-final-logo-in-assets.md) |
+| OQ3 | Origin and licence of the logo and icon files | The owner's own work, made with AI assistance, released under MIT like the code. Recorded in `THIRD-PARTY-NOTICES.md`. | 2026-12-23 | [ADR 0015](../adr/0015-logo-under-mit.md) |
