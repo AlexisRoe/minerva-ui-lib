@@ -168,7 +168,7 @@ minerva-ui-lib/
 | `minerva-ui-lib/components/<name>` | Base components | browser |
 | `minerva-ui-lib/minerva/<name>` | Minerva components for Paper | browser |
 | `minerva-ui-lib/night/<name>` | Finding Bubble, Suggested Action | browser |
-| `minerva-ui-lib/security` | `UntrustedText`, `UntrustedUrl`, `SafeLink`, `safeRedirectPath` | browser |
+| `minerva-ui-lib/security` | `UntrustedText`, `UntrustedUrl`, `UntrustedEmailAddress`, `SafeLink`, `safeRedirectPath` | browser |
 | `minerva-ui-lib/app` | `MinervaProviders`, `AppErrorBoundary`, `useGround` | browser |
 | `minerva-ui-lib/i18n`, `/router`, `/query`, `/store` | One factory each | browser |
 | `minerva-ui-lib/icons`, `/brand` | Icons, logo | browser |
@@ -221,22 +221,21 @@ These pairs are below WCAG 2.2 AA, which asks for 4.5:1 for text and 3:1 for con
 | ID | Use | Current value | Ratio | Candidate | Ratio |
 | --- | --- | --- | --- | --- | --- |
 | C1 | Muted text on Paper (3.50 on Card) | `#898989` | 3.18 | `#6E6E6E` | 4.64 |
-| C2 | Info text on Info Wash | `#0099FF` | 2.75 | `#006FBF` | 4.79 |
-| C3 | Weekday label on Card | `#9CA3AF` | 2.54 | `#6B7280`, on white only | 4.83 |
-| C4 | Numeral on the selected day | `#242424` on `#374151` | 1.51 | `#FFFFFF` | 10.31 |
 | C5 | White label at the violet end stop | `#875FE0` | 4.43 | `#845CDE` | 4.60 |
 | C6 | Toggle track edge on Card | `#E0E0E0` | 1.32 | 1px inset ring in `#898989` | 3.50 |
 | C7 | Night focus ring on Midnight | `#2C2B5A` | 1.46 | outer ring in `#C292FF` | 8.05 |
 | C8 | Field outline on Card (on Night Card: `#352F4B`, 1.42). Added by the owner, 23 December 2026 | `rgba(20, 20, 20, 0.15)` | 1.37 | `#898989` (on Night Card: Night Ink Dim, 3.81) | 3.50 |
 
+C2, Info text on Info Wash, was resolved by the owner on 23 December 2026: `#006FBF` (4.79) replaces `#0099FF` (2.75). So were C3, `#6B7280` for every weekday label (4.83), and C4, a white numeral on Ink (15.52).
+
 How to handle them:
 
-1. **Make each one a single-token change.** Components use semantic tokens only, never a hex value. Give C3 to C7 their own tokens (for example `--day-selected-ink`, `--focus-ring-night`), so a later fix doesn't touch a component.
+1. **Make each one a single-token change.** Components use semantic tokens only, never a hex value. Give C5 to C7 their own tokens (for example `--focus-ring-night`), so a later fix doesn't touch a component.
 2. **List them in `contrast-exceptions.json`** with ID, foreground, background, ratio and status `provisional`. The contrast script and the axe tests ignore exactly these pairs. **Any other failing pair fails the build.** In Storybook, turn off `color-contrast` in the a11y addon only because your own check replaces it: an `afterEach` in `preview.tsx` runs axe's `color-contrast` rule, compares each result's `fgColor` and `bgColor` with the JSON file, and throws on anything else. A listed pair passed and an unlisted one failed in the prototype **[verified]**. axe can't judge text on gradients (C5), so the contrast script covers those.
 3. **Never add an entry without the owner's approval.** An entry whose pair now passes must be removed, and the script fails until it is.
 4. **Say so in the docs.** Generate `docs/accessibility-status.md` from the JSON file. Open it with: "These colours are provisional and may change after testing. Use the tokens, not the hex values." Link it from the tokens page and from every affected component page.
 5. **Do not claim WCAG AA conformance** in the README, docs or Storybook while the list has entries.
-6. **Test them.** At the Phase 2 and Phase 8 stops, show the affected components with current and candidate values side by side. C4 and C7 come first: a number that can't be read and a focus ring that can't be seen stop people from using the control.
+6. **Test them.** At the Phase 2 and Phase 8 stops, show the affected components with current and candidate values side by side. C7 comes first: a focus ring that can't be seen stops people from using the control.
 
 A later colour change is a minor release before 1.0, with a changelog entry and refreshed screenshots.
 
@@ -347,7 +346,7 @@ Take measurements from `DESIGN.md`. Never use the class names in its appendix.
 | ReporterFeedbackCard | `/minerva` | Thanks, outcome, one recommendation, as three separate props |
 | ActivityCalendar, ActivityDayCell | `/minerva` | Props accept team totals only. No prop takes an employee name. |
 | ConnectorChip | `/minerva` | The only component that may show a provider name or logo |
-| AppNav, AppFooter | `/minerva` | Slots for links, language select and sign-in. No hard-coded routes. |
+| AppNav, AppFooter | `/minerva` | Slots for links, language select and sign-in. No hard-coded routes. Below 1024px the sections are behind a menu button. |
 | GridRails, SectionRule | `/minerva` | Hairlines and corner crosses, `aria-hidden` |
 | InfoFlag | `/minerva` | "New lesson" and similar notes. Never a verdict. |
 | FindingBubble | `/night` | `label`, `finding`, optional `detail`, in that order |
@@ -446,10 +445,11 @@ Write `docs/security/threat-model.md` in Phase 0, before any component. MISSION.
 
 - `UntrustedText`: renders a string as text. Makes control, zero-width and bidirectional characters visible as labelled markers. Isolates direction with `<bdi>`. Truncates at a set length and says so.
 - `UntrustedUrl`: shows a URL as **text, never as an anchor**. Emphasises the real host name, shows Punycode for non-ASCII hosts, and copies a defanged form (`hxxps://example[.]com`). It renders; it does not judge. Look-alike domains are reported by the backend (ADR 0026, which replaces ADR 0018).
+- `UntrustedEmailAddress`: shows an email address as text, with a non-ASCII domain in Punycode and the same note. Hidden characters become markers. It does not judge either (owner's decision, 23 December 2026).
 - `SafeLink`: for Minerva's own links. Allows `https:`, `mailto:` and same-origin paths. Anything else renders as text. External links get `rel="noopener noreferrer"`.
 - `safeRedirectPath(input, fallback)`: accepts same-origin paths only. Rejects `//host`, `/\host`, encoded variants and control characters.
 
-Write a hostile-input test file covering all four, with at least 40 cases.
+Write a hostile-input test file covering all five, with at least 40 cases.
 
 ### 8.3 Content Security Policy
 
@@ -646,7 +646,7 @@ Storybook (`apps/docs`) is the workshop, the visual reference, the test bench an
 | **Minerva** | Section 6.4, including the Midnight components |
 | **Patterns** | Form with validation, confirm and undo, loading, empty state, error state, table with row actions, navigation and page frame |
 | **Views** | The composed examples below |
-| **Security** | `UntrustedText`, `UntrustedUrl` and `SafeLink` with hostile sample input |
+| **Security** | `UntrustedText`, `UntrustedUrl`, `UntrustedEmailAddress` and `SafeLink` with hostile sample input |
 | **Accessibility status** | The provisional colours from 5.2, current and candidate side by side, in the real component |
 
 **Foundations are generated from the token source, never typed by hand.** Each entry shows a live sample, token name, CSS variable, Tailwind class, value and role. Colour entries add the contrast against each allowed surface and a "provisional" label where 5.2 applies. Typography shows every role in its real font, weight and line height. The icon page is searchable. A token without an entry fails CI.

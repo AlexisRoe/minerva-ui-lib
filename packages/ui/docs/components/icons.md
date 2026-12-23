@@ -1,0 +1,87 @@
+# Icons
+
+## What is it for?
+
+The icons of the interface, one component each. An app ships only the ones it imports.
+
+## When should I use something else?
+
+- The Minerva owl: `Logo`.
+- A button with only an icon: `IconButton`, which asks for a name.
+
+## How do I import it?
+
+```tsx
+import { SearchIcon } from 'minerva-ui-lib/icons'
+```
+
+## Smallest working example
+
+```tsx
+<SearchIcon />
+```
+
+## Parts, props and states
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `size` | `16 \| 20` | `16` | The stroke is 1.5px at both sizes. |
+| `label` | `string` | | What it means, for screen readers. Without it the icon is decoration. |
+
+Other `<svg>` props are passed on. The colour is that of the text.
+
+| Icon | For |
+| --- | --- |
+| `ArrowLeftIcon` | Back to the page before |
+| `ArrowRightIcon` | On to the next page or step |
+| `BellIcon` | Notifications |
+| `BookOpenIcon` | Lessons and security terms |
+| `CalendarIcon` | A date or a period |
+| `CheckIcon` | Done, or chosen |
+| `ChevronDownIcon` | Opens something below |
+| `ChevronLeftIcon` | The previous one |
+| `ChevronRightIcon` | The next one |
+| `CircleAlertIcon` | Something failed |
+| `CircleQuestionMarkIcon` | Help |
+| `ClockIcon` | A time, or waiting |
+| `CopyIcon` | Copies something |
+| `DoorOpenIcon` | The topic tailgating |
+| `EllipsisIcon` | More actions |
+| `ExternalLinkIcon` | Leaves Minerva |
+| `FlagIcon` | Reports something |
+| `GlobeIcon` | The topic safe browsing, and languages |
+| `InboxIcon` | An inbox, or an empty list |
+| `InfoIcon` | A note |
+| `KeyRoundIcon` | The topic passwords |
+| `LinkIcon` | An address |
+| `ListFilterIcon` | Filters a list |
+| `MailIcon` | An email |
+| `MailOpenIcon` | An email that was read or released |
+| `MailWarningIcon` | The topic phishing |
+| `MenuIcon` | Opens the navigation on a phone |
+| `PaperclipIcon` | An attachment |
+| `PencilIcon` | Changes something |
+| `PlusIcon` | Adds something |
+| `RefreshCwIcon` | Loads again |
+| `SearchIcon` | Searches |
+| `SettingsIcon` | Settings |
+| `TrashIcon` | Deletes something |
+| `UndoIcon` | Takes an action back |
+| `UsbIcon` | The topic USB sticks |
+| `UserIcon` | One person |
+| `UsersIcon` | A team |
+| `XIcon` | Closes or clears |
+
+## How do I adapt it?
+
+1. An icon that is missing here: open an issue. Importing `lucide-react` yourself breaks the lint rule, and mixes strokes.
+
+## What must stay as it is, and why?
+
+- Pass `label` only when no words beside it say the same. Otherwise screen readers say it twice.
+- An icon never carries a verdict. Write it.
+- There is no padlock, shield or owl, on purpose (DESIGN.md, Imagery).
+
+## Keyboard and screen reader
+
+- Icons take no focus.

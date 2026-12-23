@@ -226,6 +226,70 @@
       "types": "./dist/components/tooltip.d.mts",
       "default": "./dist/components/tooltip.mjs"
     },
+    "./minerva/activity-calendar": {
+      "types": "./dist/minerva/activity-calendar.d.mts",
+      "default": "./dist/minerva/activity-calendar.mjs"
+    },
+    "./minerva/app-footer": {
+      "types": "./dist/minerva/app-footer.d.mts",
+      "default": "./dist/minerva/app-footer.mjs"
+    },
+    "./minerva/app-nav": {
+      "types": "./dist/minerva/app-nav.d.mts",
+      "default": "./dist/minerva/app-nav.mjs"
+    },
+    "./minerva/connector-chip": {
+      "types": "./dist/minerva/connector-chip.d.mts",
+      "default": "./dist/minerva/connector-chip.mjs"
+    },
+    "./minerva/email-summary-card": {
+      "types": "./dist/minerva/email-summary-card.d.mts",
+      "default": "./dist/minerva/email-summary-card.mjs"
+    },
+    "./minerva/eyebrow-pill": {
+      "types": "./dist/minerva/eyebrow-pill.d.mts",
+      "default": "./dist/minerva/eyebrow-pill.mjs"
+    },
+    "./minerva/feature-card": {
+      "types": "./dist/minerva/feature-card.d.mts",
+      "default": "./dist/minerva/feature-card.mjs"
+    },
+    "./minerva/grid-rails": {
+      "types": "./dist/minerva/grid-rails.d.mts",
+      "default": "./dist/minerva/grid-rails.mjs"
+    },
+    "./minerva/info-flag": {
+      "types": "./dist/minerva/info-flag.d.mts",
+      "default": "./dist/minerva/info-flag.mjs"
+    },
+    "./minerva/reporter-feedback-card": {
+      "types": "./dist/minerva/reporter-feedback-card.d.mts",
+      "default": "./dist/minerva/reporter-feedback-card.mjs"
+    },
+    "./minerva/step-numeral": {
+      "types": "./dist/minerva/step-numeral.d.mts",
+      "default": "./dist/minerva/step-numeral.mjs"
+    },
+    "./minerva/topic-tile": {
+      "types": "./dist/minerva/topic-tile.d.mts",
+      "default": "./dist/minerva/topic-tile.mjs"
+    },
+    "./night/finding-bubble": {
+      "types": "./dist/night/finding-bubble.d.mts",
+      "default": "./dist/night/finding-bubble.mjs"
+    },
+    "./night/suggested-action": {
+      "types": "./dist/night/suggested-action.d.mts",
+      "default": "./dist/night/suggested-action.mjs"
+    },
+    "./icons": {
+      "types": "./dist/icons/index.d.mts",
+      "default": "./dist/icons/index.mjs"
+    },
+    "./brand": {
+      "types": "./dist/brand/index.d.mts",
+      "default": "./dist/brand/index.mjs"
+    },
     "./app": {
       "types": "./dist/app/index.d.mts",
       "default": "./dist/app/index.mjs"

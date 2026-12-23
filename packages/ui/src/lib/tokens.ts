@@ -59,13 +59,13 @@ export const colors: readonly ColorToken[] = [
   { label: 'line-faint', name: 'line-faint', value: '#EEEEEE', ground: 'paper', role: UNDESCRIBED },
   { label: 'Slot Grey', name: 'slot', value: '#E5E7EB', ground: 'paper', role: 'The fill for a day with reports in the activity calendar. Never a surface.' },
   { label: 'track', name: 'track', value: '#E0E0E0', ground: 'paper', role: 'The setting toggle track.' },
-  { label: 'Selected Slate', name: 'selected', value: '#374151', ground: 'paper', role: "The selected day's fill and the weekday rail's ink." },
-  { label: 'label-muted', name: 'label-muted', value: '#9CA3AF', ground: 'paper', role: 'The lighter weekday label in the activity calendar.' },
-  { label: 'label-dim', name: 'label-dim', value: '#6B7280', ground: 'paper', role: UNDESCRIBED },
+  { label: 'Selected Slate', name: 'selected', value: '#374151', ground: 'paper', role: UNDESCRIBED },
+  { label: 'label-muted', name: 'label-muted', value: '#9CA3AF', ground: 'paper', role: UNDESCRIBED },
+  { label: 'label-dim', name: 'label-dim', value: '#6B7280', ground: 'paper', role: 'The weekday labels in the activity calendar.' },
   {
     label: 'Info Blue',
     name: 'info',
-    value: '#0099FF',
+    value: '#006FBF',
     ground: 'paper',
     role: 'Small editorial notes only, and only on Info Wash (ADR 0022). Never a CTA, never a verdict.',
   },
@@ -314,9 +314,19 @@ export const semantic: readonly SemanticToken[] = [
   { name: 'marker', paper: 'marker-wash', night: 'night-marker-wash', role: 'The chip that makes a hidden character visible in untrusted text (ADR 0025).' },
   { name: 'marker-foreground', paper: 'marker', night: 'night-marker', role: 'The code point on the marker chip.' },
   { name: 'secondary-on-card', paper: 'chip-end', night: 'night-fill', role: 'The secondary button on a card, under its gradient; its hover mixes from here.' },
+  // The Minerva components (DESIGN.md, Components).
+  { name: 'pill-foreground', paper: 'black', night: 'white', role: 'The label of the eyebrow pill.' },
+  { name: 'sunken', paper: 'card-sunken', night: 'night-bubble', role: 'The reporter feedback card, and the quieter eyebrow pill.' },
+  { name: 'connector-chip', paper: 'chip-ghost', night: 'night-chip-alt', role: 'The footer connector chip.' },
+  { name: 'anchor', paper: 'link-ink', night: 'white', role: 'Links in the footer.' },
+  { name: 'step-numeral', paper: 'step-ink', night: 'night-ink', role: 'Step numerals.' },
+  { name: 'info-flag', paper: 'info-wash', night: 'info-wash', role: 'The chip of the info flag, on Paper only.' },
+  { name: 'info-flag-foreground', paper: 'info', night: 'info', role: 'The words of the info flag, on Paper only.' },
+  { name: 'day-reports', paper: 'slot', night: 'slot', role: 'A day with reports in the activity calendar, on Paper only.' },
+  { name: 'day-selected', paper: 'ink', night: 'ink', role: 'The selected day in the activity calendar, on Paper only.' },
   // Single-token homes for the provisional pairs (spec 5.2, rule 1).
-  { name: 'weekday-ink', paper: 'label-muted', night: 'label-muted', role: 'C3: the lighter weekday label.' },
-  { name: 'day-selected-ink', paper: 'ink', night: 'ink', role: 'C4: the numeral on the selected day.' },
+  { name: 'weekday-ink', paper: 'label-dim', night: 'label-dim', role: 'The weekday labels in the activity calendar, on Paper only.' },
+  { name: 'day-selected-ink', paper: 'white', night: 'white', role: 'The numeral on the selected day.' },
   { name: 'violet-cta-ink', paper: 'white', night: 'white', role: 'C5: the label on the violet CTA.' },
   { name: 'toggle-track', paper: 'track', night: 'track', role: 'C6: the toggle track when off.' },
   { name: 'focus-ring-night', paper: 'shadow:focus-night', night: 'shadow:focus-night', role: 'C7: the focus ring stack on midnight.' },
@@ -364,10 +374,12 @@ export const contrastPairs: readonly ContrastPair[] = [
   { fg: 'ink', bg: 'gradient:secondary', min: 4.5, use: 'Secondary button label on paper' },
   { fg: 'ink', bg: 'gradient:tertiary', min: 4.5, use: 'Secondary button label on a card' },
   { fg: 'step-ink', bg: 'card', min: 4.5, use: 'Step numerals on a topic tile' },
-  { fg: 'label-muted', bg: 'card', min: 4.5, use: 'Weekday label on Card' },
-  { fg: 'selected', bg: 'card', min: 4.5, use: 'Weekday rail ink on Card' },
+  { fg: 'step-ink', bg: 'paper', min: 4.5, use: 'Step numerals on Paper' },
+  { fg: 'black', bg: 'card-sunken', min: 4.5, use: 'Label of the quieter eyebrow pill' },
+  { fg: 'link-ink', bg: 'chip-ghost', min: 4.5, use: 'Connector chip label on Paper' },
+  { fg: 'label-dim', bg: 'card', min: 4.5, use: 'Weekday label on Card' },
   { fg: 'ink', bg: 'slot', min: 4.5, use: 'Numeral on a day with reports' },
-  { fg: 'ink', bg: 'selected', min: 4.5, use: 'Numeral on the selected day' },
+  { fg: 'white', bg: 'ink', min: 4.5, use: 'Numeral on the selected day' },
   { fg: 'info', bg: 'info-wash', min: 4.5, use: 'Info text on Info Wash' },
   { fg: 'error', bg: 'card', min: 4.5, use: 'Error message on Card' },
   { fg: 'error', bg: 'paper', min: 4.5, use: 'Error message on Paper' },
@@ -402,6 +414,7 @@ export const contrastPairs: readonly ContrastPair[] = [
 /** The surface a translucent colour sits on, for compositing. */
 export const translucentBase: Readonly<Record<string, string>> = {
   'night-fill': 'night-card',
+  'chip-ghost': 'paper',
 }
 
 export interface Surface {

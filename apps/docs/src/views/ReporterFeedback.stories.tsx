@@ -1,0 +1,35 @@
+import { Avatar, AvatarFallback } from 'minerva-ui-lib/components/avatar'
+import { Heading } from 'minerva-ui-lib/components/heading'
+import { Link } from 'minerva-ui-lib/components/link'
+import { ReporterFeedbackCard } from 'minerva-ui-lib/minerva/reporter-feedback-card'
+import preview from '../../.storybook/preview.tsx'
+import { expectView, onPaper, PageFrame, viewParameters } from './frame.tsx'
+
+const meta = preview.meta({ title: 'Views/Reporter feedback (concept)', parameters: { grounds: ['paper'], ...viewParameters } })
+
+const View = () => (
+  <PageFrame current="Respond">
+    <Heading level={1} size="h3">
+      Your report from 23 December
+    </Heading>
+    <ReporterFeedbackCard
+      className="max-w-xl"
+      sender="IT team"
+      avatar={
+        <Avatar aria-hidden="true">
+          <AvatarFallback>IT</AvatarFallback>
+        </Avatar>
+      }
+      thanks="Thanks for reporting this."
+      outcome="It was a phishing email, and it is now in quarantine. Eleven colleagues had it too, and nobody can open it any more."
+      recommendation={
+        <>
+          Two minutes well spent: <Link href="/lessons/sender-address">How to read a sender address</Link>.
+        </>
+      }
+    />
+  </PageFrame>
+)
+
+export const Wide = meta.story({ name: 'At 1280px', globals: onPaper.wide, render: () => <View />, play: () => expectView(1280) })
+export const Narrow = meta.story({ name: 'At 320px', globals: onPaper.narrow, render: () => <View />, play: () => expectView(320) })

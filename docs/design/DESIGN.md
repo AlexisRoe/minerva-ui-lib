@@ -58,8 +58,8 @@ Medusa's head, the symbol of deterrence, is left out on purpose: Minerva support
 | Muted | `#898989` | `--color-muted` | Supporting sentences and the avatar dot. The one grey allowed to carry running text. |
 | Hairline | `rgba(20, 20, 20, 0.15)` | `--color-rule` | Section rules and in-card dividers, painted as a fill on 1px divs. |
 | Slot Grey | `#E5E7EB` | `--color-slot` | The fill for a day with reports in the activity calendar. Never a surface. |
-| Selected Slate | `#374151` | `--color-selected` | The selected day's fill and the weekday rail's ink. Selection wins by luminance. |
-| Info Blue | `#0099FF` | `--color-info` | Small editorial notes only, such as a "New lesson" flag, and only on Info Wash. A help address is an ordinary Ink link. Never a CTA, never a verdict. |
+| Selected Slate | `#374151` | `--color-selected` | No role since the activity calendar selects in Ink. Kept for a later use. |
+| Info Blue | `#006FBF` | `--color-info` | Small editorial notes only, such as a "New lesson" flag, and only on Info Wash. A help address is an ordinary Ink link. Never a CTA, never a verdict. |
 | Info Wash | `#EFF6FE` | `--color-info-wash` | The 4px chip behind that flag. |
 | Marker | `#7A4B00` | `--color-marker` | The code point in a hidden-character marker, on Marker Wash (ADR 0025). Never a verdict. |
 | Marker Wash | `#FFF4D6` | `--color-marker-wash` | The chip behind a hidden-character marker. |
@@ -81,9 +81,6 @@ The palette has no green. Red marks only form errors, actions that cannot be und
 | ID | Where | Current value | Contrast |
 |----|-------|---------------|----------|
 | C1 | Muted text on Paper | `#898989` on `#F4F4F4` | 3.18 |
-| C2 | Info text on Info Wash | `#0099FF` on `#EFF6FE` | 2.75 |
-| C3 | Weekday label on Card | `#9CA3AF` on `#FFFFFF` | 2.54 |
-| C4 | Numeral on the selected day | `#242424` on `#374151` | 1.51 |
 | C5 | White label at the violet end stop | `#FFFFFF` on `#875FE0` | 4.43 |
 | C6 | Toggle track on Card | `#E0E0E0` on `#FFFFFF` | 1.32 |
 | C7 | Night focus ring on Midnight | `#2C2B5A` on `#0D0C27` | 1.46 |
@@ -227,7 +224,7 @@ Two light variants. One fills `#FCFCFC` → `#FFFFFF`; the other fills darker, `
 
 ### Section Eyebrow Pill
 **Role:** The capsule that names a section — Report, Respond, Understand, Educate.
-An anchor filled `#FFFFFF`, ink `#000000`, padding 4px 8px, radius 9999px, border none, `rgba(34, 42, 53, 0.05) 0px 4px 8px 0px` — a shadow with no ring. Internal gap not specified. A `#F5F5F5` variant at padding 4px 12px, 4px gap, is available on the home page.
+An anchor filled `#FFFFFF`, ink `#000000`, padding 4px 8px, radius 9999px, border none, `rgba(34, 42, 53, 0.05) 0px 4px 8px 0px` — a shadow with no ring. Internal gap not specified. A `#F5F5F5` variant at padding 4px 12px, 4px gap, is available on the home page. On midnight it is Night Card (`#15142E`) with a white label, and the quieter variant Night Bubble (`#1D1C3C`).
 
 ### Feature Card
 **Role:** The workhorse — a heading, a paragraph, and a product view beneath. Use it for a capability, a team summary or a lesson.
@@ -235,19 +232,19 @@ Fill `#FFFFFF`, padding 24px, radius 16px, border none, `--shadow-card`, 32px ga
 
 ### Email Summary Card
 **Role:** The ringed card, for a reported or quarantined email that needs a defined edge against white.
-Fill `#FFFFFF`, padding 24px, radius 16px, border none. The shadow adds a spread ring, `rgba(34, 42, 53, 0.08) 0px 0px 0px 1px`, between the 1px blur and the 4px lift — the system's border. The ring separates hostile content from Minerva's own interface: keep Minerva's buttons outside the quoted email, and show links as plain text.
+Fill `#FFFFFF`, padding 24px, radius 16px, border none. The shadow adds a spread ring, `rgba(34, 42, 53, 0.08) 0px 0px 0px 1px`, between the 1px blur and the 4px lift — the system's border. The ring separates hostile content from Minerva's own interface: keep Minerva's buttons outside the quoted email, and show links as plain text. On midnight the ring cannot be seen, so the List Popup's hairline replaces it. Nothing inside the ring can be clicked, copy buttons included. A non-ASCII domain, in a link or in the sender's address, is shown in Punycode.
 
 ### Training Topic Tile
 **Role:** The small grid tile for a training topic — an icon over a short name: phishing, passwords, safe browsing, USB sticks, tailgating, security terms.
-Fill `#FFFFFF`, padding 28px top / 8px sides, radius 16px, border none, `--shadow-card`, 24px internal gap. The caption is Inter SemiBold 14px / 600 / 18.2px in `#242424`.
+Fill `#FFFFFF`, padding 28px top / 8px sides, radius 16px, border none, `--shadow-card`, 24px internal gap. The caption is Inter SemiBold 14px / 600 / 18.2px in `#242424`. 28px at the bottom too. The icon is 20px, with nothing behind it.
 
 ### Reporter Feedback Card
 **Role:** The reply an employee receives after a verdict — avatar, sender, short message. Thank them, state the outcome, give one recommendation.
-Fill `#F5F5F5`, padding 16px, radius 12px, border none, `--shadow-card-ring-strong`, ring at 10% rather than 8%. Message ink not specified. Shown to the reporter, never on a public wall.
+Fill `#F5F5F5`, padding 16px, radius 12px, border none, `--shadow-card-ring-strong`, ring at 10% rather than 8%. Shown to the reporter, never on a public wall. The message is body text in `--foreground`.
 
 ### Activity Day Cell
 **Role:** A single day in the team reporting calendar.
-Three states, all padding 4px, radius 4px, border none, shadow none. Unfilled cells are days without reports; `#E5E7EB` marks a day with reports, `#374151` the selected one. Numerals are Inter 14px / 500 / 16px in `#242424`. The weekday rail paints two inks, `#9CA3AF` and `#374151`. Cells count a team's reports, never one person's.
+Three states, all padding 4px, radius 4px, border none, shadow none. Unfilled cells are days without reports; `#E5E7EB` marks a day with reports, Ink (`#242424`) the selected one. Numerals are Inter 14px / 500 / 16px in `#242424`, white on the selected day. The weekday rail has one ink, `#6B7280`. The number of reports stands below the numeral, because a fill alone would say it by colour. Cells count a team's reports, never one person's.
 
 ### Setting Toggle
 **Role:** The on/off switch in administrator settings, such as enabling a connector.
@@ -263,11 +260,11 @@ A `--popover` surface: 12px radius, 8px for each option, the card shadow plus a 
 
 ### Footer Connector Chip
 **Role:** Links at the foot of every page — the Outlook add-on and the Microsoft Exchange, Google and AWS connectors, as each becomes available.
-An anchor filled `rgba(255, 255, 255, 0.8)`, padding 0 / 10px, radius 7px, border none, shadow none — paper grey shows through. In the Inspect view it becomes an opaque `#2C2D42` at identical padding and radius. Set the label ink explicitly, or the browser's default `#0000EE` shows through.
+An anchor filled `rgba(255, 255, 255, 0.8)`, padding 0 / 10px, radius 7px, border none, shadow none — paper grey shows through. In the Inspect view it becomes an opaque `#2C2D42` at identical padding and radius. Set the label ink explicitly, or the browser's default `#0000EE` shows through. 36px high, as a button.
 
 ### Finding Bubble
 **Role:** One finding in the inspector's plain-language explanation of an email.
-Fill `#1D1C3C`, padding 12px, radius 12px, border none, shadow none — separation is luminance alone, one step up from the `#15142E` card and two from the `#0D0C27` ground. The label names what was checked ("Sender", "Links", "Attachment") in Inter 14px / 600 / 16.8px, `#FFFFFF` — the heaviest Inter weight in the system. Message ink not specified; `--color-night-ink` is the body default on midnight. Example: "The display name says your bank, but the address belongs to another domain."
+Fill `#1D1C3C`, padding 12px, radius 12px, border none, shadow none — separation is luminance alone, one step up from the `#15142E` card and two from the `#0D0C27` ground. The label names what was checked ("Sender", "Links", "Attachment") in Inter 14px / 600 / 16.8px, `#FFFFFF` — the heaviest Inter weight in the system. Message ink not specified; `--color-night-ink` is the body default on midnight. Example: "The display name says your bank, but the address belongs to another domain." The technical detail below it is set as Code: Roboto Mono 14px / 600.
 
 ### Destructive Button
 **Role:** Confirms an action that cannot be undone, such as deleting an email, inside an Alert Dialog that names the consequence.
@@ -296,6 +293,14 @@ A List Popup surface: 12px radius, 16px padding, the card shadow and hairline ri
 ### Tabs
 **Role:** Views of the same thing, one at a time — an email's message, headers and links.
 Two styles. The track: `--secondary-on-card` fill (`#EAEAEB` on paper, white at 10% on midnight), 12px radius, 4px padding, tabs with 8px radius; the active tab is a white card with the card shadow, on midnight a second 10% of white. The line: no fill, a 2px line in `--foreground` at the active tab. Labels 14px / 300 in full ink. The track suits a card, the line a whole page.
+
+### AppNav
+**Role:** The bar at the top of every page: logo, sections, sign-in and one action.
+A white pill (Night Card on midnight) with the card shadow, 52px high, 16px from the top while the page scrolls. Padding 8px / 24px, 8px / 16px below 1024px. There the sections move into a Drawer behind a menu button, and the one action stays in the bar.
+
+### Info Flag
+**Role:** A small editorial note, such as "New lesson". Paper only.
+Info Blue on Info Wash: Inter 500 at 12px, padding 2px / 8px, 4px radius.
 
 ### NavigationMenu
 **Role:** The main sections of an app, in a row.
@@ -378,7 +383,7 @@ Padding 12px / 16px, radius 12px, border none, shadow none, fill a `#6349EA` →
 - Build elevation from `--shadow-card`, and add the 1px spread ring only where a white card sits on white, as the Email Summary Card does.
 - Give every dark button the 2px white top-inset: 15% on the `#242424` gradient, full opacity on the near-white secondary.
 - Draw the section grid with `rgba(20, 20, 20, 0.15)` as a 1px fill, full-bleed, crossing at the corners.
-- Keep the info blue and its wash as a pair: `#0099FF` on the "New lesson" text, `#EFF6FE` behind it.
+- Keep the info blue and its wash as a pair: `#006FBF` on the "New lesson" text, `#EFF6FE` behind it.
 - Write for someone without security expertise: finding, reason, suggested next step. Explain a technical term where it first appears.
 - State verdicts in words, never by colour alone.
 
@@ -428,7 +433,7 @@ No photography, no illustration. That includes hooded hackers, padlocks, owls an
 
 ## Layout
 
-Full-bleed bands, a centred content column, hairline rails running the page height on either side; where a section rule crosses a rail, the intersection is a small plus. The vertical rhythm is 96px standard, 80px tighter. The composition alternates two shapes: a white card spanning the column (hero, Outlook add-on, closing CTA), and a bare-paper band holding a centred eyebrow pill, a 48px headline, a 16px muted deck, then a grid of cards at 24px gaps. The nav is a floating white pill fixed to the top — logo left, six items centre (Report, Inspect, Respond, Understand, Educate, Docs), sign-in and a black "Report email" CTA right. The footer is a five-column link matrix, one column per capability, with licence and version badges, a language select, a status chip and the connector chips on the left.
+Full-bleed bands, a centred content column, hairline rails running the page height on either side; where a section rule crosses a rail, the intersection is a small plus with 4px arms in Muted. The vertical rhythm is 96px standard, 80px tighter. The composition alternates two shapes: a white card spanning the column (hero, Outlook add-on, closing CTA), and a bare-paper band holding a centred eyebrow pill, a 48px headline, a 16px muted deck, then a grid of cards at 24px gaps. The nav is a floating white pill fixed to the top — logo left, six items centre (Report, Inspect, Respond, Understand, Educate, Docs), sign-in and a black "Report email" CTA right. The footer is a five-column link matrix, one column per capability, with licence and version badges, a language select, a status chip and the connector chips on the left.
 
 ## Typography Voice
 
@@ -450,7 +455,7 @@ The words match the type: short sentences, no alarm, no blame. Write "Thanks for
 1. **Primary Button**: "Report email" button with a vertical gradient `#292929` → `#242424`, padding 8px 12px, radius 12px, no border, `box-shadow: rgba(255,255,255,0.15) 0px 2px 0px 0px inset`. Label in Inter 14px/300, line-height 20px, −0.2px, `#FFFFFF`, an 8px gap before a small chevron.
 2. **Feature Card**: Card introducing one Minerva capability, filled `#FFFFFF`, 24px padding, radius 16px, no border, `box-shadow: rgba(36,36,36,0.7) 0px 1px 5px -4px, rgba(36,36,36,0.05) 0px 4px 8px 0px`. A 32px gap between copy and product view; heading Inter 18px/300/23.4px, −0.2px, `#242424`; paragraph same face 16px/300/24px, `#898989`.
 3. **Section Header Block**: Centre an eyebrow pill reading "Educate" (`#FFFFFF` fill, `#000000` ink, padding 4px 8px, radius 9999px, `box-shadow: rgba(34,42,53,0.05) 0px 4px 8px 0px`) above an h2 in Inter 48px/600/52.8px, tracking normal, `#242424`, then a deck in Inter 16px/300/24px, `#898989`. Wrap in 96px vertical section padding on `#F4F4F4`.
-4. **Team Reporting Calendar**: 7-column grid of day cells, padding 4px, radius 4px, no border, no shadow. No reports unfilled; reports received `#E5E7EB`; selected `#374151`. Numerals Inter 14px/500/16px, `#242424`. Weekday labels 14px in `#9CA3AF` and `#374151`. Team totals only, no employee names.
+4. **Team Reporting Calendar**: 7-column grid of day cells, padding 4px, radius 4px, no border, no shadow. No reports unfilled; reports received `#E5E7EB`; selected `#242424`. Numerals Inter 14px/500/16px, `#242424`, white on the selected day. Weekday labels 14px in `#6B7280`. Team totals only, no employee names.
 5. **Inspect View**: Ground `#0D0C27`. Card filled `#15142E`, 24px padding, radius 16px, `box-shadow: rgba(36,36,36,0.7) 0px 1px 5px -4px, rgba(36,36,36,0.05) 0px 4px 8px 0px`. Inside, finding bubbles filled `#1D1C3C`, padding 12px, radius 12px, no shadow; labels ("Sender", "Links", "Attachment") Inter 14px/600/16.8px `#FFFFFF`; body copy `rgba(255,255,255,0.7)`. The "Quarantine email" CTA is a `#6349EA` → `#875FE0` gradient, padding 12px 16px, radius 12px; "Mark as safe" sits beside it in `rgba(255,255,255,0.1)`.
 
 ## Similar Brands
@@ -492,7 +497,7 @@ Load `fonts.css` first, then `variables.css` for plain CSS or `theme.css` for Ta
   --color-selected: #374151;
   --color-label-muted: #9CA3AF;
   --color-label-dim: #6B7280;
-  --color-info: #0099FF;
+  --color-info: #006FBF;
   --color-info-wash: #EFF6FE;
   --color-marker: #7A4B00;
   --color-marker-wash: #FFF4D6;
@@ -612,7 +617,7 @@ Load `fonts.css` first, then `variables.css` for plain CSS or `theme.css` for Ta
   --color-selected: #374151;
   --color-label-muted: #9CA3AF;
   --color-label-dim: #6B7280;
-  --color-info: #0099FF;
+  --color-info: #006FBF;
   --color-info-wash: #EFF6FE;
   --color-marker: #7A4B00;
   --color-marker-wash: #FFF4D6;

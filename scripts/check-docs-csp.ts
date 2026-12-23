@@ -98,9 +98,32 @@ try {
       await visit(browser, storyPath('patterns-error-pages', 'not-found-on-paper'), (page) =>
         page.getByRole('link', { name: 'Go to the start page' }).waitFor(),
       )
+      // Phase 6: the logo, the calendar and every view, the hostile email included.
+      await visit(browser, storyPath('foundations-logo', 'on-paper'), (page) => page.getByRole('img', { name: 'Minerva' }).first().waitFor())
+      await visit(browser, storyPath('minerva-activitycalendar', 'selected'), (page) => page.locator('[data-slot="activity-calendar"]').first().waitFor())
+      await visit(browser, storyPath('views-report-an-email', 'wide'), (page) => page.getByRole('heading', { name: 'Report an email', level: 1 }).waitFor())
+      await visit(browser, storyPath('views-inspect-an-email', 'wide'), (page) => page.getByRole('heading', { name: 'Inspect an email', level: 1 }).waitFor())
+      await visit(browser, storyPath('views-quarantine-list-concept', 'wide'), (page) => page.getByRole('heading', { name: 'Quarantine', level: 1 }).waitFor())
+      await visit(browser, storyPath('views-release-an-email-concept', 'wide'), (page) =>
+        page.getByRole('heading', { name: 'Release this email?', level: 1 }).waitFor(),
+      )
+      await visit(browser, storyPath('views-reporter-feedback-concept', 'wide'), (page) =>
+        page.getByRole('heading', { name: 'Your report from 23 December', level: 1 }).waitFor(),
+      )
+      await visit(browser, storyPath('views-team-overview-concept', 'wide'), (page) =>
+        page.getByRole('heading', { name: 'What your teams reported', level: 1 }).waitFor(),
+      )
+      await visit(browser, storyPath('views-lesson-concept', 'wide'), (page) =>
+        page.getByRole('heading', { name: 'How to read a sender address', level: 1 }).waitFor(),
+      )
+      await visit(browser, storyPath('views-connector-settings', 'wide'), (page) => page.getByRole('heading', { name: 'Connectors', level: 1 }).waitFor())
+      await visit(browser, storyPath('views-outlook-task-pane', 'wide'), (page) => page.getByRole('heading', { name: 'Report an email' }).waitFor())
+      await visit(browser, storyPath('views-inspect-an-email', 'hostile'), (page) => page.getByText('U+202E').first().waitFor())
       // Security pages: hostile samples rendered as text, and the copy button's status region.
       await visit(browser, docsPath('security-untrustedtext'), (page) => page.getByText('U+202E').first().waitFor())
       await visit(browser, storyPath('security-untrustedurl', 'on-midnight'), (page) => page.getByText('evil.example', { exact: true }).waitFor())
+      await visit(browser, storyPath('security-untrustedemailaddress', 'on-midnight'), (page) => page.getByText('xn--exmple-4nf.com').waitFor())
+      await visit(browser, storyPath('minerva-appnav', 'on-paper'), (page) => page.getByRole('banner').waitFor())
       await visit(browser, storyPath('security-safelink', 'on-paper'), (page) => page.getByRole('link', { name: 'Your reports' }).waitFor())
 
       // The watcher must see a blocked inline script, or zero violations above proves nothing.

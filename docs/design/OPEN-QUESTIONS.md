@@ -20,10 +20,10 @@ Questions for the owner. Each has a default, which the build uses until the owne
 
 | Expected | Effect |
 | --- | --- |
-| `assets/icons/`, the owner's interface icons | Every interface icon comes from Lucide (spec 6.5). The added icons are listed when they are used. |
+| `assets/icons/`, the owner's interface icons | Every interface icon comes from Lucide (spec 6.5, P6-1). `THIRD-PARTY-NOTICES.md` lists them. |
 | `assets/svg/`, other SVGs | None needed so far. |
 
-No value in the supplied CSS differs from DESIGN.md.
+One value in the supplied CSS differs from DESIGN.md: Info Blue, which the owner changed later (P6-4).
 
 ## Gaps filled by the spec (section 5.3)
 
@@ -38,6 +38,10 @@ None open (23 December 2026). All moved to "Decided".
 None open (23 December 2026). All moved to "Decided".
 
 ## Phase 5 points
+
+None open (23 December 2026). All moved to "Decided".
+
+## Phase 6 points
 
 None open (23 December 2026). All moved to "Decided".
 
@@ -130,3 +134,17 @@ None open (23 December 2026). All moved to "Decided".
 | P5-3 | Spec 9 did not say which test files belong to which Vitest project | `*.test.ts` runs in Node, `*.test.tsx` in Chromium. Spec 9 updated. | 2026-12-23 | [ADR 0030](../adr/0030-phase-5-review-decisions.md) |
 | P5-4 | Spec 9 asks to fail on "an unhandled request" | `fetch` and `XMLHttpRequest` only. Images, styles, WebSocket, EventSource and `sendBeacon` are not watched. Spec 9 updated. | 2026-12-23 | No ADR: more can be added later |
 | P5-5 | Spec 7 did not say what happens to keys stored by an older version of a store | They are ignored. No migration until an app needs one. | 2026-12-23 | No ADR: an addition later breaks nothing |
+| P6-1 | The owner's interface icons have not arrived (`assets/icons/`) | Keep the 39 Lucide icons in `/icons`, as `XxxIcon`, until the owner's set arrives. It replaces the drawings under the same names. | 2026-12-23 | No ADR: easy to reverse |
+| P6-2 | DESIGN.md has the eyebrow pill on Paper only | Keep as built: Night Card with a white label, the quieter variant Night Bubble. DESIGN.md updated. | 2026-12-23 | No ADR: easy to reverse |
+| P6-3 | DESIGN.md has no main navigation bar | One row at every width, a pill that stays in view. Below 1024px the sections move into a `Drawer` behind a menu button (`AppNavMenu`); the first build wrapped them. DESIGN.md gains "AppNav". Spec 6.4 updated. | 2026-12-23 | No ADR: easy to reverse |
+| P6-4 | DESIGN.md gives the info flag its two blues only | Keep the shape: Inline Badge's type and padding, with the 4px radius DESIGN.md gives. **The blue changes** from `#0099FF` to `#006FBF`, the candidate in spec 5.2: 4.79:1 instead of 2.75:1. Exception C2 is removed. Info Blue still appears only on Info Wash (ADR 0022). | 2026-12-23 | No ADR: easy to reverse |
+| P6-5 | DESIGN.md gives the connector chip padding 0 / 10px and no height | 36px, as a button, not the 32px first built. DESIGN.md updated. | 2026-12-23 | No ADR: easy to reverse |
+| P6-6 | The topic tile has a top and side padding, no bottom one, and no icon size | 28px at the bottom, as at the top. The 20px icon stands without a tile behind it; the first build had one. DESIGN.md updated. | 2026-12-23 | No ADR: easy to reverse |
+| P6-9 | DESIGN.md names the plus where a section rule crosses a rail, without a size or colour | Keep as built: 4px arms in Muted, on hairline rails. DESIGN.md updated. | 2026-12-23 | No ADR: easy to reverse |
+| P6-10 | The ring of the email summary card cannot be seen on Midnight | Keep both: List Popup's hairline on Midnight, and no copy button inside the ring. DESIGN.md updated. | 2026-12-23 | No ADR: easy to reverse |
+| P6-11 | The message ink and size of the reporter feedback card are not specified | Keep as built: body text in `--foreground`. DESIGN.md updated. | 2026-12-23 | No ADR: easy to reverse |
+| P6-12 | The size of a finding's technical detail is not specified | Changed from label size to the style of `Code`: Roboto Mono 14px / 600. DESIGN.md updated. | 2026-12-23 | No ADR: easy to reverse |
+| P6-13 | A sender address with a look-alike domain is shown as it arrived. `UntrustedUrl` shows a link's host in Punycode, but no `/security` component does this for an email address | Yes, in Punycode. New `UntrustedEmailAddress` in `/security`, used by `EmailSummaryCard`, with the note `UntrustedUrl` has. It renders and does not judge, so ADR 0026 stands. Hidden characters stay visible as markers. Spec 8.2 and threat model TM1 updated. | 2026-12-23 | [ADR 0026](../adr/0026-frontend-renders-backend-judges.md) applies |
+| P6-14 | The Outlook task pane has no design of its own | The Report view without navigation, footer and logo. Outlook shows the add-in's name above the pane. | 2026-12-23 | No ADR: easy to reverse |
+| P6-7 | Two day states of the calendar differ by colour only, and DESIGN.md does not say which weekday has which ink | The number of reports stays under the day, and the sentence below the month. All weekday labels have one ink, `#6B7280` (4.83:1), as in the owner's screenshot. Exception C3 is removed. | 2026-12-23 | No ADR: one token, easy to reverse |
+| P6-8 | The numeral of the selected day was `#242424` on `#374151` (1.51:1) | White on Ink (15.52:1), as in the owner's screenshot. Exception C4 is removed. Selected Slate has no role left. | 2026-12-23 | No ADR: two tokens, easy to reverse |

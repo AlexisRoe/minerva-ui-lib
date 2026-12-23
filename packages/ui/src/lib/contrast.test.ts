@@ -10,7 +10,7 @@ describe('contrast maths', () => {
   it('matches the ratios in spec 5.2', () => {
     const ratio = (a: string, b: string): number => roundRatio(contrastRatio(parseColor(a), parseColor(b)))
     expect(ratio('#898989', '#F4F4F4')).toBe(3.18)
-    expect(ratio('#0099FF', '#EFF6FE')).toBe(2.75)
+    expect(ratio('#6B7280', '#FFFFFF')).toBe(4.83)
     expect(ratio('#242424', '#374151')).toBe(1.51)
     expect(ratio('#FFFFFF', '#875FE0')).toBe(4.43)
     expect(ratio('#000000', '#FFFFFF')).toBe(21)
@@ -26,15 +26,15 @@ describe('contrast maths', () => {
 })
 
 describe('contrast-exceptions.json', () => {
-  it('lets exactly the listed exceptions fail: the seven of the phase 1 gate, and C8 added by the owner (ADR 0024)', () => {
+  it('lets exactly the listed exceptions fail: those of the phase 1 gate without C2, C3 and C4, which the owner resolved, and C8 added by the owner (ADR 0024)', () => {
     const report = checkContrast(exceptions)
     expect(report.problems).toEqual([])
-    expect(report.allowed).toEqual(['C1', 'C2', 'C3', 'C4', 'C5', 'C6', 'C7', 'C8'])
+    expect(report.allowed).toEqual(['C1', 'C5', 'C6', 'C7', 'C8'])
   })
 
   it('fails on a failing pair that is not listed', () => {
-    const report = checkContrast(exceptions.filter((e) => e.id !== 'C4'))
-    expect(report.problems.join('\n')).toMatch(/Numeral on the selected day.*not in contrast-exceptions\.json/)
+    const report = checkContrast(exceptions.filter((e) => e.id !== 'C7'))
+    expect(report.problems.join('\n')).toMatch(/Night focus ring on Midnight.*not in contrast-exceptions\.json/)
   })
 
   it('fails on a listed pair that now passes', () => {
@@ -43,8 +43,8 @@ describe('contrast-exceptions.json', () => {
   })
 
   it('fails when a ratio drifts from the recorded one', () => {
-    const drifted = exceptions.map((e) => (e.id === 'C2' ? { ...e, ratio: 2.9 } : e))
-    expect(checkContrast(drifted).problems.join('\n')).toMatch(/C2 .* says 2\.9/)
+    const drifted = exceptions.map((e) => (e.id === 'C5' ? { ...e, ratio: 2.9 } : e))
+    expect(checkContrast(drifted).problems.join('\n')).toMatch(/C5 .* says 2\.9/)
   })
 
   it('marks every entry provisional (spec 5.2)', () => {

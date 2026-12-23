@@ -24,8 +24,8 @@ export default defineConfig({
         // Tests import the public paths, as an app does. Here they resolve to the source, not dist.
         resolve: {
           alias: [
-            { find: /^minerva-ui-lib\/(components\/[\w-]+)$/, replacement: `${src}$1.tsx` },
-            { find: /^minerva-ui-lib\/(app|router)$/, replacement: `${src}$1/index.tsx` },
+            { find: /^minerva-ui-lib\/((?:components|minerva|night)\/[\w-]+)$/, replacement: `${src}$1.tsx` },
+            { find: /^minerva-ui-lib\/(app|brand|icons|router)$/, replacement: `${src}$1/index.tsx` },
             { find: /^minerva-ui-lib\/(i18n|query|store)$/, replacement: `${src}$1/index.ts` },
           ],
         },

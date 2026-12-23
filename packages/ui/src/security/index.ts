@@ -4,5 +4,6 @@
  */
 export { safeRedirectPath } from './paths.ts'
 export { SafeLink, type SafeLinkProps } from './safe-link.tsx'
+export { UNTRUSTED_EMAIL_ADDRESS_MAX_LENGTH, UntrustedEmailAddress, type UntrustedEmailAddressProps } from './untrusted-email-address.tsx'
 export { UNTRUSTED_TEXT_MAX_LENGTH, UntrustedText, type UntrustedTextProps } from './untrusted-text.tsx'
 export { UNTRUSTED_URL_MAX_LENGTH, UntrustedUrl, type UntrustedUrlProps } from './untrusted-url.tsx'

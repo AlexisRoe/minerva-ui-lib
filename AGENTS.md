@@ -15,7 +15,7 @@ Instructions for coding agents and people who change this library. Apps that *us
 - **Security wins.** Spec section 8 beats the spec, which beats `DESIGN.md`, which beats shadcn defaults.
 - **Never weaken a check to make it pass.** No `unsafe-inline`, no `unsafe-eval`, no `biome-ignore` on a security rule, no skipped test. If a check cannot pass, stop and report.
 - **Never invent a design value.** Use the closest token and add a line to `docs/design/OPEN-QUESTIONS.md`.
-- **Tokens live in `packages/ui/src/lib/tokens.ts`.** Never edit the generated CSS or `src/lib/merge-names.ts`; run `pnpm generate`.
+- **Tokens live in `packages/ui/src/lib/tokens.ts`.** Never edit the generated CSS, `src/lib/merge-names.ts` or `src/brand/artwork.ts`; run `pnpm generate`.
 - **Components use semantic tokens only** (`bg-card`, `text-muted-foreground`, `[background:var(--primary-fill)]`), never a palette colour, so they follow the ground.
 - **Exact versions only.** `pnpm add --save-exact`. Shared versions go in the `catalog` of `pnpm-workspace.yaml`. Only `peerDependencies` are ranges.
 - **Ask before** adding a runtime dependency, a GitHub Action or a Storybook addon.
@@ -33,11 +33,11 @@ Instructions for coding agents and people who change this library. Apps that *us
 | `pnpm dev` | Starts Storybook at http://localhost:6099, with the components loaded from source |
 | `pnpm verify` | Everything CI runs: pins, generated files, contrast, types, lint, tests, builds, both CSP checks |
 | `pnpm check:pinned` | Fails on any version that is not exact |
-| `pnpm check:generated` | Fails if the generated CSS, token names or fonts are stale |
+| `pnpm check:generated` | Fails if the generated CSS, token names, logo or fonts are stale |
 | `pnpm check:contrast` | Checks every token colour pair; only `contrast-exceptions.json` may fail |
 | `pnpm check:consumer` | Packs the package, installs it in `apps/consumer`, checks types, lint, tests, size budgets, and runs it under the full CSP in Chromium, Firefox and WebKit (run `pnpm build` first) |
 | `pnpm check:docs-csp` | Serves the built Storybook with its `_headers` and fails on any CSP violation in Chromium, Firefox or WebKit (run `pnpm build:docs` first). Locally, `CSP_ENGINES=chromium,webkit` leaves out Firefox if Playwright's build won't start; CI refuses it |
-| `pnpm generate` | Writes the CSS and the token names for `cn` from `packages/ui/src/lib/tokens.ts` |
+| `pnpm generate` | Writes the CSS and the token names for `cn` from `packages/ui/src/lib/tokens.ts`, and the logo from the SVGs in `packages/ui/assets/logo/` |
 | `pnpm fonts` | Installs the font tool and regenerates the woff2 files (ADR 0020) |
 | `pnpm typecheck` | `tsc --noEmit` on every package |
 | `pnpm lint` | `biome ci .` |
