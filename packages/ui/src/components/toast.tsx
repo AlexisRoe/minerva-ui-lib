@@ -3,7 +3,7 @@ import { X } from 'lucide-react'
 import { type ComponentProps, type ReactElement, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { cn, withClassName } from '../lib/cn.ts'
-import { descriptionClass, popupClass } from '../lib/overlay.tsx'
+import { descriptionClass } from '../lib/overlay.tsx'
 import { Button } from './button.tsx'
 
 /*
@@ -11,7 +11,7 @@ import { Button } from './button.tsx'
  * announces toasts, pauses their timers on hover and focus, and moves focus to them on F6. Changes
  * from shadcn:
  * - A toast with an action stays until it is dismissed (spec 6.3), whatever `timeout` says.
- * - Toasts stand in a list, not in a stack that opens on hover, so all of them can be read.
+ * - The stack moves over 200ms, not 500ms (DESIGN.md, Toast).
  * - No icons or colours by type: the words carry the state.
  * - The close button is never hidden from screen readers.
  */
@@ -46,13 +46,36 @@ export function ToastViewport({ className, ...props }: ToastViewportProps): Reac
     <ToastPrimitive.Viewport
       data-slot="toast-viewport"
       aria-label={t('toast.region')}
-      className={withClassName('pointer-events-none fixed inset-x-4 bottom-4 z-50 flex flex-col-reverse gap-2.5 outline-none sm:left-auto sm:w-96', className)}
+      className={withClassName('pointer-events-none fixed inset-x-4 bottom-4 z-50 outline-none sm:left-auto sm:w-96', className)}
       {...props}
     />
   )
 }
 
 export type ToastProps = ComponentProps<typeof ToastPrimitive.Root>
+
+/*
+ * The stack, from shadcn. Collapsed, each older toast stands 12px higher and 10% smaller behind the
+ * newest, all at the newest one's height. Hover or focus expands it: every toast at its own height,
+ * 12px apart. Base UI sets the --toast-* variables.
+ */
+const stack = cn(
+  '[--gap:0.75rem] [--peek:0.75rem] [--scale:max(0,1-var(--toast-index)*0.1)] [--height:var(--toast-frontmost-height,var(--toast-height))]',
+  '[--expanded-y:calc(var(--toast-swipe-movement-y,0px)-var(--toast-offset-y)-var(--toast-index)*var(--gap))]',
+  'absolute right-0 bottom-0 z-[calc(1000-var(--toast-index))] h-(--height) w-full origin-bottom',
+  'transform-[translate(var(--toast-swipe-movement-x,0px),calc(var(--toast-swipe-movement-y,0px)-var(--toast-index)*var(--peek)-(1-var(--scale))*var(--height)))_scale(var(--scale))]',
+  'data-expanded:h-(--toast-height) data-expanded:transform-[translate(var(--toast-swipe-movement-x,0px),var(--expanded-y))]',
+  'transition-[transform,opacity,height] duration-200 data-swiping:transition-none',
+  // Keeps the pointer inside while it crosses the gap between two toasts.
+  "after:absolute after:top-full after:left-0 after:h-(--gap) after:w-full after:content-['']",
+  // Comes in from below, and leaves the way it was swiped, or down.
+  '[--below:translate(0,150%)]',
+  '[--aside:translate(150%,var(--expanded-y))]',
+  'data-limited:opacity-0 data-ending-style:opacity-0',
+  'data-starting-style:transform-(--below)',
+  'data-ending-style:not-data-limited:transform-(--below)',
+  'data-ending-style:data-[swipe-direction=right]:transform-(--aside)',
+)
 
 /** One toast. Can be swiped away to the right or down. */
 export function Toast({ className, toast: item, ...props }: ToastProps): ReactElement {
@@ -67,10 +90,9 @@ export function Toast({ className, toast: item, ...props }: ToastProps): ReactEl
       toast={item}
       className={withClassName(
         cn(
-          popupClass,
-          'pointer-events-auto w-full select-none data-limited:hidden',
-          // Follows the finger while it is swiped, then fades.
-          'transform-[translate(var(--toast-swipe-movement-x,0px),var(--toast-swipe-movement-y,0px))] transition-[opacity,scale,transform] data-swiping:transition-none',
+          stack,
+          'pointer-events-auto rounded-lg bg-popover text-popover-foreground shadow-card ring-1 ring-border select-none',
+          '[--secondary:var(--secondary-on-card)] [--secondary-fill:var(--secondary-fill-on-card)]',
           // The night focus ring is a box shadow, which the card shadow would replace.
           'in-data-[ground=night]:focus-visible:shadow-focus-ring-night',
         ),
@@ -83,9 +105,22 @@ export function Toast({ className, toast: item, ...props }: ToastProps): ReactEl
 
 export type ToastContentProps = ComponentProps<typeof ToastPrimitive.Content>
 
-/** The row inside a toast: text, action and close button. */
+/** The row inside a toast: text, action and close button. Hidden while it stands behind another. */
 export function ToastContent({ className, ...props }: ToastContentProps): ReactElement {
-  return <ToastPrimitive.Content data-slot="toast-content" className={withClassName('flex items-center gap-2.5 p-4', className)} {...props} />
+  return (
+    <ToastPrimitive.Content
+      data-slot="toast-content"
+      className={withClassName(
+        cn(
+          'flex items-center gap-2.5 p-4 transition-opacity duration-120',
+          // Its own height, not the toast's: Base UI measures it, and the two would resize each other.
+          'data-behind:pointer-events-none data-behind:opacity-0 data-expanded:pointer-events-auto data-expanded:opacity-100',
+        ),
+        className,
+      )}
+      {...props}
+    />
+  )
 }
 
 export type ToastTitleProps = ComponentProps<typeof ToastPrimitive.Title>

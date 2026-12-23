@@ -52,7 +52,9 @@ const id = toast.add({
 | `timeout` | Milliseconds. Ignored when there is an action. |
 | `priority` | `high` announces it at once. Keep the default `low` for confirmations. |
 
-States: `data-swiping`, `data-limited`, and `data-starting-style`, `data-ending-style` during the 120ms fade and zoom (off under reduced motion).
+Several toasts form a stack: the newest in front, older ones peeking out behind it. Hover, a tap or focus opens the stack, so every toast and its action can be reached.
+
+States: `data-expanded`, `data-behind` (on the content), `data-swiping`, `data-limited`, and `data-starting-style`, `data-ending-style` during the 200ms slide (off under reduced motion).
 
 ## How do I adapt it?
 
@@ -69,5 +71,5 @@ States: `data-swiping`, `data-limited`, and `data-starting-style`, `data-ending-
 ## Keyboard and screen reader
 
 - New toasts are announced without moving focus.
-- F6 moves focus to the toasts, and Tab goes through their buttons. Escape closes the focused toast.
+- F6 moves focus to the toasts and opens the stack, and Tab goes through their buttons. Escape closes the focused toast.
 - Timers pause while the pointer or the focus is on a toast.

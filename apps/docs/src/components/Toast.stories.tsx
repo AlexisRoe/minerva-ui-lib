@@ -83,6 +83,26 @@ export const Keyboard = meta.story({
   },
 })
 
+/** Hover opens the stack: both toasts readable, 12px apart, and Undo can be pressed. */
+export const Expanded = meta.story({
+  name: 'Hover opens the stack',
+  render: () => <Release timeout={0} />,
+  play: async ({ canvasElement }) => {
+    onUndo.mockClear()
+    await press(canvasElement, 'Release email')
+    await press(canvasElement, 'Copy link')
+    const copied = await screen.findByRole('dialog', { name: 'Link copied' })
+    const released = screen.getByRole('dialog', { name: 'Email released' })
+    await waitFor(() => expect(copied).toBeVisible())
+    await userEvent.hover(copied)
+    await waitFor(() => expect(Math.round(copied.getBoundingClientRect().top - released.getBoundingClientRect().bottom)).toBe(12))
+    await waitFor(() => expect(within(released).getByText('It is back in 12 inboxes.')).toBeVisible())
+    await userEvent.click(within(released).getByRole('button', { name: 'Undo' }))
+    await waitFor(() => expect(released).not.toBeInTheDocument())
+    await expect(onUndo).toHaveBeenCalledTimes(1)
+  },
+})
+
 /** Two toasts, left open, so axe and the contrast check run on them. */
 export const OnPaper = meta.story({
   name: 'Two toasts on Paper',
@@ -92,6 +112,10 @@ export const OnPaper = meta.story({
     await press(canvasElement, 'Release email')
     await press(canvasElement, 'Copy link')
     await waitFor(() => expect(screen.getByRole('dialog', { name: 'Link copied' })).toBeVisible())
+    // The newest is in front; the older one waits behind it, blank.
+    const content = (name: string) => screen.getByRole('dialog', { name }).querySelector('[data-slot="toast-content"]') as HTMLElement
+    await waitFor(() => expect(getComputedStyle(content('Email released')).opacity).toBe('0'))
+    await expect(getComputedStyle(content('Link copied')).opacity).toBe('1')
     // A close button that takes focus must not be hidden from screen readers.
     await expect(screen.getAllByRole('button', { name: 'Dismiss' })).toHaveLength(2)
   },
@@ -110,6 +134,8 @@ export const OnMidnight = meta.story({
     await userEvent.keyboard('{F6}')
     await userEvent.tab()
     await expect(copied).toHaveFocus()
+    // Focus opens the stack, like hover.
+    await expect(copied).toHaveAttribute('data-expanded')
     await expect(getComputedStyle(copied).boxShadow).toContain('rgb(44, 43, 90) 0px 0px 0px 4px')
   },
 })
