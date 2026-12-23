@@ -7,7 +7,7 @@ A number from a range where the rough position matters more than the exact figur
 ## When should I use something else?
 
 - An exact number: `NumberField` (Phase 4).
-- A few named steps: `RadioGroup` (Phase 4).
+- A few named steps: `RadioGroup`.
 
 ## How do I import it?
 
