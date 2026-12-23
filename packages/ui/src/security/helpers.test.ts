@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { codePointLabel, hiddenName, shorten, tokenize } from './characters.ts'
-import { checkLinkTarget, isSafePath, MAX_PATH_LENGTH } from './paths.ts'
+import { checkLinkTarget, isSafePath } from './paths.ts'
 import { analyseUrl } from './url.ts'
 
 // Unit tests for the internal helpers. The hostile inputs for the four public exports are in
@@ -96,8 +96,7 @@ describe('analyseUrl', () => {
 })
 
 describe('isSafePath and checkLinkTarget', () => {
-  it('refuses inputs that are too long or not text', () => {
-    expect(isSafePath(`/${'a'.repeat(MAX_PATH_LENGTH)}`)).toBe(false)
+  it('refuses inputs that are not text, malformed or encoded too deep', () => {
     expect(isSafePath(42)).toBe(false)
     expect(isSafePath('')).toBe(false)
     expect(isSafePath('/%E0%A4%A')).toBe(false)

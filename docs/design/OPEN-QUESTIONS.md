@@ -35,11 +35,7 @@ None open (23 December 2026). All moved to "Decided".
 
 ## Phase 3 points
 
-Defaults chosen while building `/security` (23 December 2026). Each is one line to change.
-
-| # | Question | Default until decided |
-| --- | --- | --- |
-| P3-6 | Which characters `safeRedirectPath` and `SafeLink` refuse besides the spec's list | All control, invisible formatting (bidi included), surrogate and line or paragraph separator characters, in every percent-decoded layer, query included; backslashes in the path; dot segments that resolve to `//`; over 2,048 characters. `SafeLink` also refuses `https://name@host`. |
+None open (23 December 2026). All moved to "Decided".
 
 ## Smaller points
 
@@ -104,3 +100,4 @@ None open (23 December 2026).
 | P3-3 | `SafeLink` needs a link style before Link exists (Phase 4) | Keep shadcn's link: `text-foreground`, always underlined (spec 6.1, rule 6), `underline-offset-4`, thicker on hover. Link in Phase 4 shares it. | 2026-12-23 | No ADR: follows shadcn, classes in one component |
 | P3-4 | ADR 0018 flags "every host label that mixes scripts". Japanese, Chinese and Korean names combine Han with kana, Hangul or Bopomofo by design | Keep as built. Han with kana, Hangul or Bopomofo is not flagged (UTS 39 "highly restrictive"); every other mix is, Latin with Han included. Whole-script look-alikes such as all-Cyrillic `аррӏе.com` get the Punycode note only. Labels are not compared with each other. **Replaced by ADR 0026:** no script checks in the frontend at all. | 2026-12-23 | [ADR 0026](../adr/0026-frontend-renders-backend-judges.md) |
 | P3-5 | Notes in `UntrustedUrl` beyond the spec | Removed. Judging an address belongs to the backend; the frontend only renders safely. `UntrustedUrl` still emphasises the real host and shows the text before `@` muted, as spec 8.2 asks. The follow-up applies the same to the mixed-script note, replacing ADR 0018. | 2026-12-23 | [ADR 0026](../adr/0026-frontend-renders-backend-judges.md) |
+| P3-6 | Which characters `safeRedirectPath` and `SafeLink` refuse besides the spec's list | Only the spec's list. `safeRedirectPath` refuses absolute URLs, `//host`, `/\host`, every percent-encoded layer of those, and control characters (`\p{Cc}`). `SafeLink` allows same-origin paths, `mailto:` and `https:`. Dropped: invisible and bidi characters, backslashes later in the path, the dot-segment check, the 2,048 limit, the `name@host` refusal. Kept: the refusal of a `render` element with its own `href`, which would bypass the check itself. Residual risk R7. | 2026-12-23 | No ADR: follows the spec; risk R7 in the threat model |

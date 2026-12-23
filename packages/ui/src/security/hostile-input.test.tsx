@@ -51,7 +51,6 @@ describe('safeRedirectPath', () => {
     ['triple slash', '///evil.example'],
     ['slash and backslash', '/\\evil.example'],
     ['two backslashes', '\\\\evil.example'],
-    ['backslash in the path', '/a\\..\\..\\evil.example'],
     ['absolute https URL', 'https://evil.example/'],
     ['upper-case scheme', 'HTTPS://evil.example/'],
     ['javascript URL', 'javascript:alert(1)'],
@@ -73,14 +72,23 @@ describe('safeRedirectPath', () => {
     ['encoded tab before a second slash', '/%09/evil.example'],
     ['encoded CRLF header injection', '/x%0D%0ASet-Cookie:%20a=b'],
     ['null character', '/reports\u0000'],
-    ['right-to-left override', '/\u202Eelpmaxe.live//'],
-    ['zero-width space', '/\u200B/evil.example'],
-    ['dot segment to a protocol-relative path', '/.//evil.example'],
-    ['parent segment to a protocol-relative path', '/x/..//evil.example'],
-    ['far too long', `/${'a'.repeat(5000)}`],
     ['empty string', ''],
   ])('falls back on %s', (_name, input) => {
     expect(safeRedirectPath(input, '/home')).toBe('/home')
+  })
+
+  // Beyond the spec's list, so accepted by the owner's decision (OPEN-QUESTIONS P3-6). Each still
+  // resolves to this origin. Threat model R7 covers the dot segments.
+  it.each([
+    ['a backslash in the path', '/a\\..\\..\\evil.example'],
+    ['a right-to-left override', '/\u202Eelpmaxe.live//'],
+    ['a zero-width space', '/\u200B/evil.example'],
+    ['a dot segment to a protocol-relative path', '/.//evil.example'],
+    ['a parent segment to a protocol-relative path', '/x/..//evil.example'],
+    ['a very long path', `/${'a'.repeat(5000)}`],
+  ])('keeps %s, which stays on this origin', (_name, input) => {
+    expect(safeRedirectPath(input, '/home')).toBe(input)
+    expect(new URL(input, 'https://app.example').origin).toBe('https://app.example')
   })
 
   it.each([[null], [undefined], [42], [{ toString: () => '/reports' }], [['/reports']]])('falls back on the non-string %j', (input) => {
@@ -125,6 +133,16 @@ describe('SafeLink', () => {
     expect(html).toContain('rel="external noopener noreferrer"')
   })
 
+  // Beyond the spec's list, so linked by the owner's decision (OPEN-QUESTIONS P3-6).
+  it.each([
+    ['a name before the host', 'https://example.com@evil.example/'],
+    ['a name and password', 'https://user:pw@example.com/'],
+  ])('links an https URL with %s, as external', (_name, href) => {
+    const html = render(<SafeLink href={href}>Open</SafeLink>)
+    expect(html).toMatch(/^<a /)
+    expect(html).toContain('rel="noopener noreferrer"')
+  })
+
   it('treats an https link to its own origin as internal', () => {
     vi.stubGlobal('window', { location: { origin: 'https://app.example.com' } })
     const html = render(<SafeLink href="https://app.example.com/reports">Reports</SafeLink>)
@@ -159,9 +177,6 @@ describe('SafeLink', () => {
     ['protocol-relative host', '//evil.example'],
     ['slash and backslash', '/\\evil.example'],
     ['encoded double slash', '/%2F%2Fevil.example'],
-    ['name before the host', 'https://example.com@evil.example/'],
-    ['name and password', 'https://user:pw@example.com/'],
-    ['right-to-left override', 'https://example.com/\u202Efdp.exe'],
     ['relative path', 'reports'],
     ['empty string', ''],
   ])('renders text, never a link, for a %s', (_name, href) => {

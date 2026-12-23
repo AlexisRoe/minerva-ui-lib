@@ -1,36 +1,27 @@
 /*
- * Same-origin paths and Minerva's own link targets (spec 8.2, threat model TM3). Both checks
- * accept only what they can prove safe, and read the input the way a browser or a server that
- * decodes it might: every percent-decoded layer must pass too.
+ * Same-origin paths and Minerva's own link targets (spec 8.2, threat model TM3). The rules are the
+ * spec's list and no more (OPEN-QUESTIONS P3-6). They read the input the way a browser or a server
+ * that decodes it might: every percent-decoded layer must pass too.
  */
-
-/** Longer inputs are refused. No Minerva route comes close. */
-export const MAX_PATH_LENGTH = 2048
 
 /** Layers of percent-encoding inspected before an input is refused as too deep. */
 const MAX_DECODE_DEPTH = 5
 
-/** Control, invisible formatting, surrogate and line or paragraph separator characters. */
-const UNSAFE_CHAR = /[\p{Cc}\p{Cf}\p{Cs}\u2028\u2029]/u
+/** Control characters (spec 8.2). */
+const CONTROL_CHAR = /\p{Cc}/u
 
 const PROBE_ORIGIN = 'https://minerva.invalid'
 
-/** One layer: rooted, not `//` or `/\`, no backslash in the path, no hidden characters. */
+/** One layer: rooted, not `//` or `/\`, no control characters. */
 function isSafeLayer(layer: string): boolean {
   if (!layer.startsWith('/') || layer[1] === '/' || layer[1] === '\\') return false
-  if (UNSAFE_CHAR.test(layer)) return false
-  const path = layer.split(/[?#]/u, 1)[0] ?? ''
-  return !path.includes('\\')
+  return !CONTROL_CHAR.test(layer)
 }
 
-/**
- * Whether the input is a path on this origin, also after the browser resolves dot segments:
- * `/.//evil.example` resolves to `//evil.example`, which a later `location.href` would follow.
- */
+/** Whether the browser resolves the input to this origin. */
 function staysOnOrigin(input: string): boolean {
   try {
-    const url = new URL(input, PROBE_ORIGIN)
-    return url.origin === PROBE_ORIGIN && !url.pathname.startsWith('//')
+    return new URL(input, PROBE_ORIGIN).origin === PROBE_ORIGIN
   } catch {
     return false
   }
@@ -38,7 +29,7 @@ function staysOnOrigin(input: string): boolean {
 
 /** Whether the input is a same-origin path that is safe to navigate to. */
 export function isSafePath(input: unknown): input is string {
-  if (typeof input !== 'string' || input.length === 0 || input.length > MAX_PATH_LENGTH) return false
+  if (typeof input !== 'string' || input.length === 0) return false
   let layer = input
   for (let depth = 0; depth <= MAX_DECODE_DEPTH; depth++) {
     if (!isSafeLayer(layer)) return false
@@ -57,8 +48,8 @@ export function isSafePath(input: unknown): input is string {
 /**
  * The path to go to after sign-in or another redirect, taken from a query parameter or other
  * untrusted input. Returns `input` if it is a path on this origin, otherwise `fallback`. Rejects
- * `//host`, `/\host`, absolute URLs, encoded variants such as `/%2F%2Fhost`, and control,
- * invisible and bidirectional characters.
+ * `//host`, `/\host`, absolute URLs, encoded variants such as `/%2F%2Fhost`, and control
+ * characters.
  *
  * Throws if `fallback` itself is not a safe path, because that is a mistake in the app.
  *
@@ -73,14 +64,14 @@ export function safeRedirectPath(input: unknown, fallback: string): string {
 export type LinkTarget = { kind: 'path' | 'mailto'; href: string; external: false } | { kind: 'https'; href: string; external: boolean }
 
 /**
- * Checks a target for SafeLink: a same-origin path, a `mailto:` address, or an `https:` URL
- * without a name or password before the host. Anything else is undefined. `origin` is the app's
+ * Checks a target for SafeLink: a same-origin path, a `mailto:` address, or an `https:` URL.
+ * Anything else is undefined. The URL parser reads the scheme as a browser would, so
+ * `JAVASCRIPT:` and `java\tscript:` are refused too. `origin` is the app's
  * own, to tell external links apart; without one, every `https:` link counts as external.
  */
 export function checkLinkTarget(href: unknown, origin: string | undefined): LinkTarget | undefined {
-  if (typeof href !== 'string' || href.length === 0 || href.length > MAX_PATH_LENGTH) return undefined
+  if (typeof href !== 'string' || href.length === 0) return undefined
   if (href.startsWith('/')) return isSafePath(href) ? { kind: 'path', href, external: false } : undefined
-  if (UNSAFE_CHAR.test(href) || href.trim() !== href) return undefined
   let url: URL
   try {
     url = new URL(href)
@@ -88,6 +79,6 @@ export function checkLinkTarget(href: unknown, origin: string | undefined): Link
     return undefined
   }
   if (url.protocol === 'mailto:') return { kind: 'mailto', href, external: false }
-  if (url.protocol !== 'https:' || !url.hostname || url.username || url.password) return undefined
+  if (url.protocol !== 'https:' || !url.hostname) return undefined
   return { kind: 'https', href, external: url.origin !== origin }
 }

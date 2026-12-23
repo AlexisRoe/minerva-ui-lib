@@ -40,10 +40,10 @@ Every other `<a>` prop is passed on.
 Refused, and rendered as text with a development warning:
 
 - Any scheme other than `https:` and `mailto:`, plain `http:` included.
-- `//host` and `/\host`, also percent-encoded.
-- A name or password before the host: `https://example.com@evil.example`.
-- Control, invisible and bidirectional characters, and leading or trailing spaces.
+- `//host` and `/\host`, also percent-encoded, and control characters in a path.
 - A `render` element that sets its own `href`.
+
+The scheme is read as the browser reads it, so `JAVASCRIPT:` and `java\tscript:` are refused too.
 
 The rendered text has `data-blocked`.
 
@@ -51,11 +51,12 @@ The rendered text has `data-blocked`.
 
 Returns `input` if it is a path on this origin, otherwise `fallback`. It refuses:
 
-- absolute URLs, `//host`, `/\host` and backslashes in the path;
+- absolute URLs, `//host` and `/\host`;
 - every percent-encoded layer of those, such as `/%2F%2Fhost` and `/%252F%252Fhost`;
-- paths whose dot segments resolve to `//host`, such as `/.//host`;
-- control, invisible and bidirectional characters, encoded or not;
-- anything that is not a string, and anything over 2,048 characters.
+- control characters, encoded or not;
+- anything that is not a string.
+
+Use the returned path as it is. A path such as `/.//host` is accepted: it stays on this origin, but the browser resolves it to the path `//host`. Never copy a resolved path (`location.pathname`) into `location.href` (threat model R7).
 
 It throws if `fallback` is itself unsafe, because that is a mistake in the app.
 
