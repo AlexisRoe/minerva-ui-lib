@@ -1,0 +1,55 @@
+# Heading
+
+## What is it for?
+
+The heading of a page or of a part of it.
+
+## When should I use something else?
+
+- The title of a `Card`, `Dialog` or `Alert`: `CardTitle`, `DialogTitle`, `AlertTitle`.
+- Bold words that head nothing: `Text`.
+
+## How do I import it?
+
+```tsx
+import { Heading } from 'minerva-ui-lib/components/heading'
+```
+
+## Smallest working example
+
+```tsx
+<Heading level={1}>Reported emails</Heading>
+```
+
+## Parts, props and states
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `level` | 1 to 6 | required | `<h1>` to `<h6>`: the place in the outline. |
+| `size` | see below | follows the level | |
+
+| `size` | Look | Default for |
+| --- | --- | --- |
+| `display`, `display-alt` | 64px, 57px, weight 600 | |
+| `h2` | 48px, weight 600 | level 1 |
+| `h3` | 32px, weight 600 | level 2 |
+| `quote` | 24px, weight 600 | |
+| `title` | 20px, weight 600 | level 3 |
+| `lead` | 18px, weight 300 | levels 4 to 6 |
+
+Other props go to the heading. Data attribute: `data-size`.
+
+## How do I adapt it?
+
+1. A smaller first heading, as in most apps: `<Heading level={1} size="h3">`.
+2. A smaller size on phones: `className="max-sm:text-h3"`.
+
+## What must stay as it is, and why?
+
+- Never choose a level for its size. Many people who use a screen reader move from heading to heading, and a missing level sounds like missing content.
+- Use one level 1 on each page.
+- Don't make it smaller than 20px with `className`. The display style is not made for that; `lead` is.
+
+## Keyboard and screen reader
+
+- It takes no focus. Screen readers list it with its level.
