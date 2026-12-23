@@ -168,7 +168,7 @@ minerva-ui-lib/
 | `minerva-ui-lib/components/<name>` | Base components | browser |
 | `minerva-ui-lib/minerva/<name>` | Minerva components for Paper | browser |
 | `minerva-ui-lib/night/<name>` | Finding Bubble, Suggested Action | browser |
-| `minerva-ui-lib/security` | `UntrustedText`, `UntrustedUrl`, `SafeLink`, `safeRedirectPath` | browser |
+| `minerva-ui-lib/security` | `UntrustedText`, `UntrustedUrl`, `UntrustedEmailAddress`, `SafeLink`, `safeRedirectPath` | browser |
 | `minerva-ui-lib/app` | `MinervaProviders`, `AppErrorBoundary`, `useGround` | browser |
 | `minerva-ui-lib/i18n`, `/router`, `/query`, `/store` | One factory each | browser |
 | `minerva-ui-lib/icons`, `/brand` | Icons, logo | browser |
@@ -221,13 +221,14 @@ These pairs are below WCAG 2.2 AA, which asks for 4.5:1 for text and 3:1 for con
 | ID | Use | Current value | Ratio | Candidate | Ratio |
 | --- | --- | --- | --- | --- | --- |
 | C1 | Muted text on Paper (3.50 on Card) | `#898989` | 3.18 | `#6E6E6E` | 4.64 |
-| C2 | Info text on Info Wash | `#0099FF` | 2.75 | `#006FBF` | 4.79 |
 | C3 | Weekday label on Card | `#9CA3AF` | 2.54 | `#6B7280`, on white only | 4.83 |
 | C4 | Numeral on the selected day | `#242424` on `#374151` | 1.51 | `#FFFFFF` | 10.31 |
 | C5 | White label at the violet end stop | `#875FE0` | 4.43 | `#845CDE` | 4.60 |
 | C6 | Toggle track edge on Card | `#E0E0E0` | 1.32 | 1px inset ring in `#898989` | 3.50 |
 | C7 | Night focus ring on Midnight | `#2C2B5A` | 1.46 | outer ring in `#C292FF` | 8.05 |
 | C8 | Field outline on Card (on Night Card: `#352F4B`, 1.42). Added by the owner, 23 December 2026 | `rgba(20, 20, 20, 0.15)` | 1.37 | `#898989` (on Night Card: Night Ink Dim, 3.81) | 3.50 |
+
+C2, Info text on Info Wash, was resolved by the owner on 23 December 2026: `#006FBF` (4.79) replaces `#0099FF` (2.75).
 
 How to handle them:
 
@@ -347,7 +348,7 @@ Take measurements from `DESIGN.md`. Never use the class names in its appendix.
 | ReporterFeedbackCard | `/minerva` | Thanks, outcome, one recommendation, as three separate props |
 | ActivityCalendar, ActivityDayCell | `/minerva` | Props accept team totals only. No prop takes an employee name. |
 | ConnectorChip | `/minerva` | The only component that may show a provider name or logo |
-| AppNav, AppFooter | `/minerva` | Slots for links, language select and sign-in. No hard-coded routes. |
+| AppNav, AppFooter | `/minerva` | Slots for links, language select and sign-in. No hard-coded routes. Below 1024px the sections are behind a menu button. |
 | GridRails, SectionRule | `/minerva` | Hairlines and corner crosses, `aria-hidden` |
 | InfoFlag | `/minerva` | "New lesson" and similar notes. Never a verdict. |
 | FindingBubble | `/night` | `label`, `finding`, optional `detail`, in that order |
@@ -446,10 +447,11 @@ Write `docs/security/threat-model.md` in Phase 0, before any component. MISSION.
 
 - `UntrustedText`: renders a string as text. Makes control, zero-width and bidirectional characters visible as labelled markers. Isolates direction with `<bdi>`. Truncates at a set length and says so.
 - `UntrustedUrl`: shows a URL as **text, never as an anchor**. Emphasises the real host name, shows Punycode for non-ASCII hosts, and copies a defanged form (`hxxps://example[.]com`). It renders; it does not judge. Look-alike domains are reported by the backend (ADR 0026, which replaces ADR 0018).
+- `UntrustedEmailAddress`: shows an email address as text, with a non-ASCII domain in Punycode and the same note. Hidden characters become markers. It does not judge either (owner's decision, 23 December 2026).
 - `SafeLink`: for Minerva's own links. Allows `https:`, `mailto:` and same-origin paths. Anything else renders as text. External links get `rel="noopener noreferrer"`.
 - `safeRedirectPath(input, fallback)`: accepts same-origin paths only. Rejects `//host`, `/\host`, encoded variants and control characters.
 
-Write a hostile-input test file covering all four, with at least 40 cases.
+Write a hostile-input test file covering all five, with at least 40 cases.
 
 ### 8.3 Content Security Policy
 
@@ -646,7 +648,7 @@ Storybook (`apps/docs`) is the workshop, the visual reference, the test bench an
 | **Minerva** | Section 6.4, including the Midnight components |
 | **Patterns** | Form with validation, confirm and undo, loading, empty state, error state, table with row actions, navigation and page frame |
 | **Views** | The composed examples below |
-| **Security** | `UntrustedText`, `UntrustedUrl` and `SafeLink` with hostile sample input |
+| **Security** | `UntrustedText`, `UntrustedUrl`, `UntrustedEmailAddress` and `SafeLink` with hostile sample input |
 | **Accessibility status** | The provisional colours from 5.2, current and candidate side by side, in the real component |
 
 **Foundations are generated from the token source, never typed by hand.** Each entry shows a live sample, token name, CSS variable, Tailwind class, value and role. Colour entries add the contrast against each allowed surface and a "provisional" label where 5.2 applies. Typography shows every role in its real font, weight and line height. The icon page is searchable. A token without an entry fails CI.
