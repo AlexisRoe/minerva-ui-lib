@@ -6,7 +6,7 @@ Confirming an action that cannot be undone, such as "Delete this email?". It nam
 
 ## When should I use something else?
 
-- A decision that can be undone: `Dialog`, or just do it and offer Undo in a `Toast` (Phase 4).
+- A decision that can be undone: `Dialog`, or just do it and offer Undo in a `Toast`.
 - An error message: put it beside the thing that failed, not in a dialog.
 - A form: `Dialog`.
 
