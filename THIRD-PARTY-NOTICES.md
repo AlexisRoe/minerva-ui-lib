@@ -34,6 +34,7 @@ Interface icons come from Lucide, through the `lucide-react` dependency, which s
 | `Check`, `ChevronDown`, `X` | `Combobox` |
 | `Check`, `ChevronRight` | `DropdownMenu`, `ContextMenu` |
 | `Check`, `ChevronDown`, `ChevronUp` | `Select` |
+| `LoaderCircle` | `Spinner` |
 
 ## Component source
 
