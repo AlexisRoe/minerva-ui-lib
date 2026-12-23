@@ -1,0 +1,97 @@
+import { useRender } from '@base-ui/react/use-render'
+import type { ComponentProps, ReactElement } from 'react'
+import { cn } from '../lib/cn.ts'
+import { descriptionClass, titleClass } from '../lib/overlay.tsx'
+
+/*
+ * Adapted from shadcn's base-nova Card (shadcn 4.24.1), with the measures of DESIGN.md: 24px
+ * padding, 16px radius, the card shadow and no border. Changes from shadcn: the title can be a real
+ * heading through `render`, and the footer has a hairline without a fill.
+ */
+
+export type CardProps = ComponentProps<'div'> & {
+  /**
+   * `default` has 24px padding, `sm` 16px.
+   * @default 'default'
+   */
+  size?: 'default' | 'sm' | undefined
+}
+
+/** A white surface on Paper, Night Card on Midnight. */
+export function Card({ className, size = 'default', ...props }: CardProps): ReactElement {
+  return (
+    <div
+      data-slot="card"
+      data-size={size}
+      className={cn(
+        'flex flex-col gap-(--card-space) rounded-xl bg-card py-(--card-space) font-body text-body font-light text-card-foreground shadow-card',
+        '[--card-space:--spacing(6)] data-[size=sm]:[--card-space:--spacing(4)]',
+        // Secondary buttons on a white card take the darker fill (DESIGN.md, Secondary Button).
+        '[--secondary:var(--secondary-on-card)] [--secondary-fill:var(--secondary-fill-on-card)]',
+        // An image at the top or bottom reaches the edge.
+        'has-[>img:first-child]:pt-0 has-[>img:last-child]:pb-0 [&>img:first-child]:rounded-t-xl [&>img:last-child]:rounded-b-xl',
+        className,
+      )}
+      {...props}
+    />
+  )
+}
+
+export type CardHeaderProps = ComponentProps<'div'>
+
+/** Title and description, with room for a CardAction on the right. */
+export function CardHeader({ className, ...props }: CardHeaderProps): ReactElement {
+  return (
+    <div
+      data-slot="card-header"
+      className={cn('grid auto-rows-min items-start gap-x-4 gap-y-1 px-(--card-space) has-data-[slot=card-action]:grid-cols-[1fr_auto]', className)}
+      {...props}
+    />
+  )
+}
+
+export type CardTitleProps = useRender.ComponentProps<'div'>
+
+/** The title. Make it a heading of the right level: `render={(props) => <h2 {...props} />}`. */
+export function CardTitle({ className, render, ref, ...props }: CardTitleProps): ReactElement | null {
+  return useRender({
+    defaultTagName: 'div',
+    render,
+    ref,
+    props: { 'data-slot': 'card-title', ...props, className: cn(titleClass, className) },
+  })
+}
+
+export type CardDescriptionProps = ComponentProps<'div'>
+
+/** One or two supporting sentences. */
+export function CardDescription({ className, ...props }: CardDescriptionProps): ReactElement {
+  return <div data-slot="card-description" className={cn(descriptionClass, className)} {...props} />
+}
+
+export type CardActionProps = ComponentProps<'div'>
+
+/** A control at the top right of the header. */
+export function CardAction({ className, ...props }: CardActionProps): ReactElement {
+  return <div data-slot="card-action" className={cn('col-start-2 row-span-2 row-start-1 self-start justify-self-end', className)} {...props} />
+}
+
+export type CardContentProps = ComponentProps<'div'>
+
+/** The body. */
+export function CardContent({ className, ...props }: CardContentProps): ReactElement {
+  return <div data-slot="card-content" className={cn('px-(--card-space)', className)} {...props} />
+}
+
+export type CardFooterProps = ComponentProps<'div'>
+
+/** Actions, under a hairline. */
+export function CardFooter({ className, ...props }: CardFooterProps): ReactElement {
+  return (
+    <div
+      data-slot="card-footer"
+      className={cn('flex flex-wrap items-center gap-2.5 border-t border-border px-(--card-space) pt-(--card-space)', className)}
+      {...props}
+    />
+  )
+}
