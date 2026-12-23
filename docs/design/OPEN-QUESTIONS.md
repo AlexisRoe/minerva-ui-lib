@@ -33,6 +33,19 @@ Decided by the owner at the Phase 2 stop, 23 December 2026 (Q1). The values are 
 
 None open (23 December 2026). All moved to "Decided".
 
+## Phase 3 points
+
+Defaults chosen while building `/security` (23 December 2026). Each is one line to change.
+
+| # | Question | Default until decided |
+| --- | --- | --- |
+| P3-1 | DESIGN.md has no style for a hidden-character marker | A chip: `rounded-md` (8px, "inline badge"), `bg-muted`, `text-foreground`, `px-1`, Inter 500 at `text-caption` (the finding-label face). Visible text is the code point (`U+202E`); the name is for screen readers and on hover. |
+| P3-2 | Spec 8.2 says `UntrustedText` "truncates at a set length" without a number | 300 characters, counted as graphemes. `UntrustedUrl` cuts path, query and fragment at 200 and never cuts the host. Both are props. |
+| P3-3 | `SafeLink` needs a link style before Link exists (Phase 4) | shadcn's link: `underline-offset-4`, in `text-foreground`, always underlined (spec 6.1, rule 6), thicker on hover. Link in Phase 4 should share it. |
+| P3-4 | ADR 0018 flags "every host label that mixes scripts". Japanese, Chinese and Korean names combine Han with kana, Hangul or Bopomofo by design | Not flagged, as Unicode's "highly restrictive" profile (UTS 39) allows. Every other mix is, Latin with Han included. Whole-script look-alikes (all-Cyrillic `аррӏе.com`) get the Punycode note but no mixed-script note, since no single label mixes. |
+| P3-5 | Notes in `UntrustedUrl` beyond the spec | Added "The text before “@” is not the address" for `https://good.example@evil.example`: the real host is already emphasised, and the note says why in words. |
+| P3-6 | Which characters `safeRedirectPath` and `SafeLink` refuse besides the spec's list | All control, invisible formatting (bidi included), surrogate and line or paragraph separator characters, in every percent-decoded layer, query included; backslashes in the path; dot segments that resolve to `//`; over 2,048 characters. `SafeLink` also refuses `https://name@host`. |
+
 ## Smaller points
 
 None open (23 December 2026).
