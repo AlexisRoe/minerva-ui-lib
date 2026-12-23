@@ -6,7 +6,7 @@ Picking a file from the person's device, such as a saved email.
 
 ## When should I use something else?
 
-- Text: `Input` or `Textarea` (Phase 4).
+- Text: `Input` or `Textarea`.
 
 ## How do I import it?
 
