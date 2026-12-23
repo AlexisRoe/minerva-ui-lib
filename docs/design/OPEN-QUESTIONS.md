@@ -43,6 +43,7 @@ None open (23 December 2026). All moved to "Decided".
 | --- | --- | --- |
 | P4-18 | DESIGN.md has no Accordion or Collapsible | As shadcn, in Table's type: headings 14px / 500, content 14px / 300, hairlines between the parts, no surface. It opens over 200ms, as other things that travel, and the arrow turns. Collapsible has no look of its own. |
 | P4-19 | DESIGN.md has no scrollbar. shadcn's thumb has the hairline colour, 1.37:1 on a card | A thumb of 6px in `--muted-foreground`, so it can be found, without a track. It is there whenever something can be scrolled. |
+| P4-20 | DESIGN.md says "Page max-width: not specified" | Container: a centred column of at most 1152px (Tailwind's `6xl`), with 16px at the sides and 24px from 640px. |
 
 ## Decided
 

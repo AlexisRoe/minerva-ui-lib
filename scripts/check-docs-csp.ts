@@ -81,6 +81,7 @@ try {
       )
       await visit(browser, storyPath('components-scrollarea', 'on-paper'), (page) => page.getByRole('group', { name: 'Senders' }).waitFor())
       await visit(browser, storyPath('components-stack', 'on-paper'), (page) => page.getByRole('list', { name: 'Reports' }).waitFor())
+      await visit(browser, storyPath('components-container', 'on-paper'), (page) => page.getByRole('main').waitFor())
       await visit(browser, storyPath('components-field', 'invalid'), (page) => page.getByText('Check this:').waitFor())
       await visit(browser, storyPath('components-select', 'open-on-paper'), (page) => page.getByRole('listbox').waitFor())
       await visit(browser, storyPath('components-combobox', 'open-on-paper'), (page) => page.getByRole('listbox').waitFor())
