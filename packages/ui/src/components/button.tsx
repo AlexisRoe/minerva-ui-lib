@@ -19,6 +19,9 @@ const buttonVariants = cva(
     'cursor-pointer transition-[color,background-color,translate] duration-120 active:not-aria-[haspopup]:translate-y-px motion-reduce:active:translate-y-0',
     // 24px is the minimum target; main touch actions get 44px on a coarse pointer (spec 6.1, rule 5).
     'min-h-6 pointer-coarse:min-h-11',
+    // The night focus ring is a box shadow in the base layer. The fill's inset shadow would replace
+    // it, so the button sets the ring itself.
+    'in-data-[ground=night]:focus-visible:shadow-focus-ring-night',
     'data-disabled:pointer-events-none data-disabled:opacity-50',
     '[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*=size-])]:size-4',
   ],

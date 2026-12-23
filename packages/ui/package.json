@@ -22,6 +22,10 @@
       "types": "./dist/components/button.d.mts",
       "default": "./dist/components/button.mjs"
     },
+    "./components/checkbox": {
+      "types": "./dist/components/checkbox.d.mts",
+      "default": "./dist/components/checkbox.mjs"
+    },
     "./components/dialog": {
       "types": "./dist/components/dialog.d.mts",
       "default": "./dist/components/dialog.mjs"
@@ -34,9 +38,17 @@
       "types": "./dist/components/input.d.mts",
       "default": "./dist/components/input.mjs"
     },
+    "./components/label": {
+      "types": "./dist/components/label.d.mts",
+      "default": "./dist/components/label.mjs"
+    },
     "./components/radio-group": {
       "types": "./dist/components/radio-group.d.mts",
       "default": "./dist/components/radio-group.mjs"
+    },
+    "./components/textarea": {
+      "types": "./dist/components/textarea.d.mts",
+      "default": "./dist/components/textarea.mjs"
     },
     "./app": {
       "types": "./dist/app/index.d.mts",
