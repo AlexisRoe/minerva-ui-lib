@@ -12,6 +12,6 @@ export const OnPaper = meta.story({
   name: 'On Paper',
   render: () => <InfoFlag>New lesson</InfoFlag>,
   play: async ({ canvas }) => {
-    await expectMeasures(canvas.getByText('New lesson'), { fill: '#EFF6FE', ink: '#0099FF', radius: '4px' })
+    await expectMeasures(canvas.getByText('New lesson'), { fill: '#EFF6FE', ink: '#006FBF', radius: '4px' })
   },
 })

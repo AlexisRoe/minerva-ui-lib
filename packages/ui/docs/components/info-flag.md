@@ -33,7 +33,6 @@ It has no props of its own. All `<span>` props are passed on. Paper only.
 ## What must stay as it is, and why?
 
 - It is the only place for Info Blue, always on its own wash. Never use it for a verdict or an action.
-- Its colours are provisional: the text is below the contrast WCAG AA asks for. So never put something in it that is not also said elsewhere.
 
 ## Keyboard and screen reader
 

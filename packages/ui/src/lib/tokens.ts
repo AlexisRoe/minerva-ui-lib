@@ -65,7 +65,7 @@ export const colors: readonly ColorToken[] = [
   {
     label: 'Info Blue',
     name: 'info',
-    value: '#0099FF',
+    value: '#006FBF',
     ground: 'paper',
     role: 'Small editorial notes only, and only on Info Wash (ADR 0022). Never a CTA, never a verdict.',
   },
@@ -321,7 +321,7 @@ export const semantic: readonly SemanticToken[] = [
   { name: 'anchor', paper: 'link-ink', night: 'white', role: 'Links in the footer.' },
   { name: 'step-numeral', paper: 'step-ink', night: 'night-ink', role: 'Step numerals.' },
   { name: 'info-flag', paper: 'info-wash', night: 'info-wash', role: 'The chip of the info flag, on Paper only.' },
-  { name: 'info-flag-foreground', paper: 'info', night: 'info', role: 'C2: the words of the info flag, on Paper only.' },
+  { name: 'info-flag-foreground', paper: 'info', night: 'info', role: 'The words of the info flag, on Paper only.' },
   { name: 'day-reports', paper: 'slot', night: 'slot', role: 'A day with reports in the activity calendar, on Paper only.' },
   { name: 'day-selected', paper: 'selected', night: 'selected', role: 'The selected day in the activity calendar, on Paper only.' },
   { name: 'weekday-ink-strong', paper: 'selected', night: 'selected', role: 'The darker weekday label, on Paper only.' },
