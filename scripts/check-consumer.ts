@@ -56,14 +56,20 @@ function diffLines(before: string, after: string): string[] {
 }
 
 async function waitForServer(url: string, child: ChildProcess): Promise<void> {
+  let last = 'no answer'
   for (let i = 0; i < 100; i++) {
     if (child.exitCode !== null) throw new Error(`The server for ${url} exited with ${child.exitCode}.`)
     try {
-      if ((await fetch(url)).ok) return
-    } catch {}
+      const response = await fetch(url)
+      if (response.ok) return
+      last = `status ${response.status}`
+    } catch (error) {
+      const { message, cause } = error as Error
+      last = `${message}: ${cause instanceof AggregateError ? cause.errors.join('; ') : cause}`
+    }
     await new Promise((resolve) => setTimeout(resolve, 200))
   }
-  throw new Error(`${url} did not start.`)
+  throw new Error(`${url} did not start (${last}).`)
 }
 
 function startVite(args: string[]): ChildProcess {
