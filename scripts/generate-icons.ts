@@ -105,7 +105,10 @@ async function load(path: string): Promise<Source> {
   if ((await sharp(image).stats()).isOpaque) {
     console.warn(`Note: ${path} has no transparency, so its own background stays visible in every icon.`)
   } else {
-    image = await sharp(image).trim({ background: { r: 0, g: 0, b: 0, alpha: 0 }, threshold: 1 }).png().toBuffer()
+    image = await sharp(image)
+      .trim({ background: { r: 0, g: 0, b: 0, alpha: 0 }, threshold: 1 })
+      .png()
+      .toBuffer()
   }
   const { width = 0, height = 0 } = await sharp(image).metadata()
   return { bytes, isSvg, image, width, height }

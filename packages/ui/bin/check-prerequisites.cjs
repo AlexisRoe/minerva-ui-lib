@@ -75,7 +75,8 @@ function nodeFix() {
   if (env.NVM_DIR) return 'nvm install ' + major + ' && nvm alias default ' + major
   if (env.FNM_DIR) return 'fnm install ' + major + ' && fnm default ' + major
   if (env.VOLTA_HOME) return 'volta install node@' + major
-  if (isMac && (where.indexOf('/Cellar/') !== -1 || where.indexOf('/homebrew/') !== -1)) return 'brew install node@' + major + ', then follow the PATH note it prints'
+  if (isMac && (where.indexOf('/Cellar/') !== -1 || where.indexOf('/homebrew/') !== -1))
+    return 'brew install node@' + major + ', then follow the PATH note it prints'
   if (isWindows) return 'winget install OpenJS.NodeJS.LTS, or download it from https://nodejs.org/en/download'
   return 'Download Node.js ' + major + ' from https://nodejs.org/en/download, or install it with a version manager such as fnm'
 }
@@ -154,7 +155,14 @@ const CHECKS = {
     }
   },
   browser: function () {
-    const result = { name: 'browser', status: 'missing', found: null, wanted: 'Chromium for Playwright', message: 'the tests run in Chromium through Playwright', fix: 'pnpm exec playwright install chromium' }
+    const result = {
+      name: 'browser',
+      status: 'missing',
+      found: null,
+      wanted: 'Chromium for Playwright',
+      message: 'the tests run in Chromium through Playwright',
+      fix: 'pnpm exec playwright install chromium',
+    }
     const file = findPackage('playwright')
     if (!file) {
       result.message = 'cannot check, because Playwright is not installed yet'
