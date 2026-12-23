@@ -8,7 +8,7 @@ A short list of actions or settings behind one button, such as "More actions" on
 
 - A value in a form: `Select` or `Combobox`.
 - Text or controls beside an element: `Popover`.
-- The same actions on right-click: `ContextMenu` (Phase 4), as an addition to this one.
+- The same actions on right-click: `ContextMenu`, as an addition to this one.
 - One or two actions: show them as buttons.
 
 ## How do I import it?
