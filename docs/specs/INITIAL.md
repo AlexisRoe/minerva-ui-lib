@@ -318,11 +318,12 @@ Two points differ from the original, because the platform moved on: `ref` is a n
 | Group | Components |
 | --- | --- |
 | Actions | Button (`primary`, `secondary`, `ghost`), IconButton (requires a label), ButtonGroup, Toggle, ToggleGroup |
-| Forms | Field, Label, Input, Textarea, Select, Combobox, Checkbox, RadioGroup, Switch, Slider, NumberField, SearchField, FileInput |
+| Forms | Field, Label, Input, InputGroup, Textarea, Select, Combobox, Checkbox, RadioGroup, Switch, Slider, NumberField, SearchField, FileInput |
 | Overlays | Dialog, AlertDialog, Drawer (all four sides), Popover, Tooltip, DropdownMenu, ContextMenu, Toast |
-| Navigation | Link, Breadcrumb, Tabs, Pagination, NavigationMenu, SkipLink |
+| Navigation | Link, Breadcrumb, Tabs, Pagination, NavigationMenu, Sidebar, SkipLink |
 | Data | Table (markup and style only), Badge, Avatar, Card, DescriptionList, EmptyState |
 | Feedback | Alert, Progress, Spinner, Skeleton |
+| Conversation | Message, Bubble |
 | Layout | Accordion, Collapsible, Separator, ScrollArea, Stack, Container, Section |
 | Type | Heading, Text, Code |
 
@@ -347,6 +348,11 @@ Take measurements from `DESIGN.md`. Never use the class names in its appendix.
 | ActivityCalendar, ActivityDayCell | `/minerva` | Props accept team totals only. No prop takes an employee name. |
 | ConnectorChip | `/minerva` | The only component that may show a provider name or logo |
 | AppNav, AppFooter | `/minerva` | Slots for links, language select and sign-in. No hard-coded routes. Below 1024px the sections are behind a menu button. |
+| WeekCalendar | `/minerva` | The hour grid only; the app brings the toolbar. One day at a time where it is narrow. |
+| TimeSlots | `/minerva` | Exactly one time. A full slot says so in more than colour. |
+| StatCard | `/minerva` | Totals of teams. No employee name. |
+| WorkflowSteps | `/minerva` | An ordered list. States in words. |
+| BottomNav | `/minerva` | Three to five places with labels. No hard-coded routes. |
 | GridRails, SectionRule | `/minerva` | Hairlines and corner crosses, `aria-hidden` |
 | InfoFlag | `/minerva` | "New lesson" and similar notes. Never a verdict. |
 | FindingBubble | `/night` | `label`, `finding`, optional `detail`, in that order |

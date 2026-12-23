@@ -306,6 +306,38 @@ Info Blue on Info Wash: Inter 500 at 12px, padding 2px / 8px, 4px radius.
 **Role:** The main sections of an app, in a row.
 Rows like the ghost button: 36px high, 8px radius, padding 8px / 12px, labels 14px / 300. The current page has the `--secondary-on-card` fill and weight 500. A section with several pages opens a List Popup, which moves over 200ms; still under reduced motion.
 
+### Sidebar
+**Role:** The frame of a desktop application: navigation left, content right.
+On the ground, without a fill: 240px open, 64px as a rail of 20px icons, a Drawer below 768px. Entries 36px high, 12px radius, padding 8px / 12px, 12px between icon and label, labels 14px / 300. The current page has the `--secondary-on-card` fill, weight 500 and a 4px bar in `--foreground` at the edge. The second level is indented by 32px, or a List Popup beside the rail. The content is a white card with 16px radius, the card shadow and 8px of ground around it. The width changes over 200ms.
+
+### BottomNav
+**Role:** The main places of a phone app. Three to five.
+A white bar 8px from the edges: 16px radius, 8px padding, the card shadow and a hairline ring. Icons 20px, labels 12px / 300 below them. The current place has the `--secondary-on-card` fill behind its icon only, 48px by 28px and fully round, and a label at weight 500.
+
+### Stat Card
+**Role:** One figure and what it means — reported emails this month, all teams.
+A frame in `--muted` with 16px radius and 4px padding: a title at 18px / 600 and a line at 14px / 300. In it a white panel with 16px radius, 20px padding and a hairline ring, holding the figure in Inter Display at the H3 size, a hairline and a few facts at 16px / 300.
+
+### Workflow Steps
+**Role:** What happens in a workflow, in order.
+White cards with 16px radius, the card shadow and a hairline ring, joined by a line 1px wide and 20px long in `--foreground`. The header has a 32px tile in `--foreground` with a 16px icon in `--background`, a 14px title, and room for a Badge. A hairline, then the details at 14px / 300.
+
+### Week Calendar
+**Role:** The hours of a week, with the meetings in them.
+Columns with hairlines, 52px for each hour, so half an hour is a 24px target. A meeting is a `--secondary-on-card` block with 8px radius, a bar at its left, the title at 14px and the time at 12px. The current meeting is the ground reversed, and a 2px line in `--foreground` marks the time. Meetings at the same time share the width. Narrower than 768px it shows one day.
+
+### Time Slots
+**Role:** Pick exactly one time.
+Like the outline Toggle: a hairline edge, the ground reversed when selected. A full slot is at 50%, crossed out, and read as "full".
+
+### Bubble
+**Role:** One thing that somebody said.
+16px radius, padding 8px / 16px, 16px / 300, at most 80% wide. The fills are the ground reversed, `--secondary-on-card`, `--muted`, a hairline, or none for a long answer. A failed message has the error colour at 10% and words in full ink. Never violet. For what Minerva found in an email, use Finding Bubble.
+
+### Input Group
+**Role:** A text field with buttons or an icon inside its edge.
+The look of the Text Field, with one focus ring around the whole. Buttons inside are 24px or 32px with 8px radius, 44px on touch screens.
+
 ### SkipLink
 **Role:** Lets keyboard users jump over the navigation.
 Hidden until it has focus, then a List Popup surface at the top left, 16px from the edges: 12px radius, 36px high, a 14px label.
