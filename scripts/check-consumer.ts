@@ -135,6 +135,14 @@ async function useTheFoundation(page: Page): Promise<void> {
   await title('Reports')
   await page.waitForFunction(() => document.activeElement?.tagName === 'H1')
   if ((await ground()) !== 'night') throw new Error('useGround did not set Midnight.')
+  // The Minerva components (spec 6.4). The quoted email stays text, and Minerva's buttons stand outside it.
+  await page.getByRole('img', { name: 'Minerva' }).waitFor()
+  const email = page.getByRole('region', { name: 'Reported email' })
+  await email.getByText('U+202E').waitFor()
+  if ((await email.locator('img, a, button').count()) > 0) throw new Error('Hostile content in EmailSummaryCard became markup.')
+  await page.getByRole('button', { name: 'Quarantine email' }).click()
+  await page.getByText('In quarantine.').waitFor()
+
   await page.getByRole('button', { name: 'Compact rows' }).click()
   await page.locator('ul[data-compact]').waitFor()
   if (!(await stored())?.includes('"compact":true')) throw new Error('The store did not keep its listed key.')

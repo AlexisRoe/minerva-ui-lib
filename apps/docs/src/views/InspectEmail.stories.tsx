@@ -24,9 +24,12 @@ const parcelFindings: Finding[] = [
   { label: 'Attachment', finding: 'There is no attachment.' },
 ]
 
+/* Findings come from the backend, which judges addresses (ADR 0026). It sends the coded host, because the
+   Cyrillic letter looks the same as the Latin one. */
+const coded = 'xn--exmple-4nf.com'
 const hostileFindings: Finding[] = [
-  { label: 'Sender', finding: 'The address imitates another domain with a letter from a different alphabet.', detail: hostile.address },
-  { label: 'Links', finding: 'The text before the @ sign poses as the real address.', detail: hostile.links[0] },
+  { label: 'Sender', finding: 'The address imitates another domain with a letter from a different alphabet.', detail: `support@${coded}` },
+  { label: 'Links', finding: 'The text before the @ sign poses as the real address.', detail: `https://login.example.com@${coded}/reset` },
   { label: 'Attachment', finding: 'The file name hides that this is a program.', detail: hostile.attachments[0] },
 ]
 
@@ -119,6 +122,7 @@ const contained = (width: 320 | 1280) =>
     await expect(within(email).getByText('U+202E')).toBeVisible()
     await expect(within(email).getByText('xn--exmple-4nf.com')).toBeVisible()
     await expect(within(email).getByText(/<img src=x/)).toBeVisible()
+    await expect(within(canvasElement).getByText(`support@${coded}`)).toBeVisible()
     // The only button of this name is Minerva's.
     await expect(screen.getAllByRole('button', { name: 'Mark as safe' })).toHaveLength(1)
     await expectView(width)
