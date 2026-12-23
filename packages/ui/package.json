@@ -46,6 +46,10 @@
       "types": "./dist/components/label.d.mts",
       "default": "./dist/components/label.mjs"
     },
+    "./components/number-field": {
+      "types": "./dist/components/number-field.d.mts",
+      "default": "./dist/components/number-field.mjs"
+    },
     "./components/radio-group": {
       "types": "./dist/components/radio-group.d.mts",
       "default": "./dist/components/radio-group.mjs"
