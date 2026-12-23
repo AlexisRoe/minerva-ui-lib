@@ -39,7 +39,9 @@ None open (23 December 2026). All moved to "Decided".
 
 ## Smaller points
 
-None open (23 December 2026). All moved to "Decided".
+| # | Question | Default until decided |
+| --- | --- | --- |
+| P4-4 | DESIGN.md has no Drawer | The Dialog's surface, padding and 16px radius on the inner corners. It slides over 120ms, like Dialog; shadcn takes 450ms. A side drawer is three quarters of the screen, at most 24rem, and a top or bottom one leaves 6rem free, as in shadcn. |
 
 ## Decided
 
