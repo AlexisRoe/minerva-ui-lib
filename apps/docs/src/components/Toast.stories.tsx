@@ -1,0 +1,115 @@
+import { Button } from 'minerva-ui-lib/components/button'
+import { createToastManager, Toaster, type ToasterProps } from 'minerva-ui-lib/components/toast'
+import { useState } from 'react'
+import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
+import preview from '../../.storybook/preview.tsx'
+
+const meta = preview.meta({
+  title: 'Components/Toast',
+  component: Toaster,
+  // Toasts render in a portal on body, so axe checks the whole page.
+  parameters: { layout: 'centered', grounds: ['paper', 'night'], a11y: { context: 'body' } },
+})
+
+const onUndo = fn()
+
+/** Each story has its own queue. An app uses the ready-made `toast` instead. */
+function Release(props: Omit<ToasterProps, 'toastManager'>) {
+  const [manager] = useState(() => createToastManager())
+  function release() {
+    const id = manager.add({
+      title: 'Email released',
+      description: 'It is back in 12 inboxes.',
+      actionProps: {
+        children: 'Undo',
+        onClick: () => {
+          onUndo()
+          manager.close(id)
+        },
+      },
+    })
+  }
+  return (
+    <div className="flex gap-2.5">
+      <Button onClick={release}>Release email</Button>
+      <Button variant="secondary" onClick={() => manager.add({ title: 'Link copied' })}>
+        Copy link
+      </Button>
+      <Toaster toastManager={manager} {...props} />
+    </div>
+  )
+}
+
+const pause = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
+const press = (canvasElement: HTMLElement, name: string) => userEvent.click(within(canvasElement).getByRole('button', { name }))
+
+/** The plain toast goes after its timeout. The one with an action stays (spec 6.3). */
+export const Timeout = meta.story({
+  name: 'A toast with an action stays',
+  render: () => <Release timeout={300} />,
+  play: async ({ canvasElement }) => {
+    onUndo.mockClear()
+    await press(canvasElement, 'Release email')
+    await press(canvasElement, 'Copy link')
+    await expect(await screen.findByRole('dialog', { name: 'Link copied' })).toBeInTheDocument()
+    await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Link copied' })).toBeNull(), { timeout: 3000 })
+    await pause(600)
+    const released = screen.getByRole('dialog', { name: 'Email released' })
+    await expect(released).toHaveAccessibleDescription('It is back in 12 inboxes.')
+    await userEvent.click(within(released).getByRole('button', { name: 'Undo' }))
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+    await expect(onUndo).toHaveBeenCalledTimes(1)
+  },
+})
+
+/** F6 moves focus to the toasts; Tab reaches Undo and the close button. */
+export const Keyboard = meta.story({
+  name: 'Keyboard',
+  render: () => <Release />,
+  play: async ({ canvasElement }) => {
+    await press(canvasElement, 'Release email')
+    const released = await screen.findByRole('dialog', { name: 'Email released' })
+    await expect(screen.getByRole('region', { name: 'Notifications' })).toContainElement(released)
+    await userEvent.keyboard('{F6}')
+    await waitFor(() => expect(screen.getByRole('region', { name: 'Notifications' })).toHaveFocus())
+    await userEvent.tab()
+    await expect(released).toHaveFocus()
+    await userEvent.tab()
+    await expect(within(released).getByRole('button', { name: 'Undo' })).toHaveFocus()
+    await userEvent.tab()
+    await expect(within(released).getByRole('button', { name: 'Dismiss' })).toHaveFocus()
+    await userEvent.keyboard('{Enter}')
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+  },
+})
+
+/** Two toasts, left open, so axe and the contrast check run on them. */
+export const OnPaper = meta.story({
+  name: 'Two toasts on Paper',
+  globals: { ground: 'paper' },
+  render: () => <Release timeout={0} />,
+  play: async ({ canvasElement }) => {
+    await press(canvasElement, 'Release email')
+    await press(canvasElement, 'Copy link')
+    await waitFor(() => expect(screen.getByRole('dialog', { name: 'Link copied' })).toBeVisible())
+    // A close button that takes focus must not be hidden from screen readers.
+    await expect(screen.getAllByRole('button', { name: 'Dismiss' })).toHaveLength(2)
+  },
+})
+
+export const OnMidnight = meta.story({
+  name: 'Two toasts on Midnight',
+  globals: { ground: 'night' },
+  render: () => <Release timeout={0} />,
+  play: async ({ canvasElement }) => {
+    await press(canvasElement, 'Release email')
+    await press(canvasElement, 'Copy link')
+    const copied = await screen.findByRole('dialog', { name: 'Link copied' })
+    await waitFor(() => expect(copied).toBeVisible())
+    await expect(getComputedStyle(copied).backgroundColor).toBe('rgb(21, 20, 46)')
+    await userEvent.keyboard('{F6}')
+    await userEvent.tab()
+    await expect(copied).toHaveFocus()
+    await expect(getComputedStyle(copied).boxShadow).toContain('rgb(44, 43, 90) 0px 0px 0px 4px')
+  },
+})
