@@ -39,10 +39,9 @@ None open (23 December 2026). All moved to "Decided".
 
 ## Smaller points
 
-None open (23 December 2026).
-
 | # | Question | Default until decided |
 | --- | --- | --- |
+| P4-1 | The fill of a checked checkbox or a selected radio button. shadcn uses `primary`, which is violet on Midnight | `foreground`: Ink on Paper, as with shadcn, and white on Midnight. DESIGN.md keeps violet for the suggested next step. |
 
 ## Decided
 
