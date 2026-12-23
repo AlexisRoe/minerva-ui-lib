@@ -26,6 +26,10 @@
       "types": "./dist/components/checkbox.d.mts",
       "default": "./dist/components/checkbox.mjs"
     },
+    "./components/combobox": {
+      "types": "./dist/components/combobox.d.mts",
+      "default": "./dist/components/combobox.mjs"
+    },
     "./components/dialog": {
       "types": "./dist/components/dialog.d.mts",
       "default": "./dist/components/dialog.mjs"

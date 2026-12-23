@@ -6,7 +6,7 @@ Exactly one choice from a few options that should all be visible, such as how of
 
 ## When should I use something else?
 
-- More than about five options: `Select` or `Combobox` (Phase 4).
+- More than about five options: `Select` or `Combobox`.
 - Several choices at once: `Checkbox`.
 - On or off: `Switch`.
 

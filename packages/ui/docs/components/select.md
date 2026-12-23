@@ -7,7 +7,7 @@ One choice from a list that is too long to show, such as a team. With `multiple`
 ## When should I use something else?
 
 - Up to about five options: `RadioGroup`, so people see them all.
-- A long list that people search by typing: `Combobox` (Phase 4).
+- A long list that people search by typing: `Combobox`.
 - A list of actions: `DropdownMenu` (Phase 4).
 
 ## How do I import it?
