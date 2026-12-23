@@ -2,9 +2,16 @@ import { Button } from 'minerva-ui-lib/components/button'
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from 'minerva-ui-lib/components/dialog'
 import { Field, FieldDescription, FieldError, FieldLabel } from 'minerva-ui-lib/components/field'
 import { Input } from 'minerva-ui-lib/components/input'
+import { SafeLink, safeRedirectPath, UntrustedText, UntrustedUrl } from 'minerva-ui-lib/security'
 import { type FormEvent, type ReactElement, useState } from 'react'
 
-/** Every Phase 2 component, public exports only (spec 10.1). Invented data. */
+/** A reported email, as an API would deliver it: hostile strings (spec 8.2). Invented data. */
+const reported = {
+  subject: 'invoice_2026\u202Efdp.exe <img src=x onerror=alert(1)>',
+  link: 'https://login.example.com@evil.example/reset',
+}
+
+/** Every Phase 2 and 3 export, public paths only (spec 10.1). Invented data. */
 export function App(): ReactElement {
   const [address, setAddress] = useState('')
   const [submitted, setSubmitted] = useState(false)
@@ -19,6 +26,15 @@ export function App(): ReactElement {
   return (
     <main className="mx-auto flex max-w-xl flex-col gap-6 p-6">
       <h1 className="font-display text-h3 font-semibold">Quarantine</h1>
+      <section aria-label="Reported email" className="flex flex-col gap-3 rounded-xl bg-card p-6 shadow-card-ring">
+        <p className="text-body">
+          <UntrustedText text={reported.subject} />
+        </p>
+        <UntrustedUrl url={reported.link} className="text-label" />
+      </section>
+      <SafeLink href={safeRedirectPath(new URLSearchParams(window.location.search).get('next'), '/')} className="self-start">
+        Back to the list
+      </SafeLink>
       <form noValidate onSubmit={save} className="flex flex-col gap-4 rounded-xl bg-card p-6 shadow-card">
         <Field invalid={invalid}>
           <FieldLabel>Help address</FieldLabel>

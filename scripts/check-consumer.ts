@@ -93,6 +93,19 @@ async function useTheApp(page: Page): Promise<void> {
   await dialog.getByRole('button', { name: 'Release email' }).click()
   await page.getByRole('status').getByText('Released.').waitFor()
 
+  // Hostile content stays text: a marker for the override, no image, the real host, no link.
+  const email = page.getByRole('region', { name: 'Reported email' })
+  await email.getByText('U+202E').waitFor()
+  if ((await email.locator('img, a').count()) > 0) throw new Error('Hostile content in the reported email became markup.')
+  await email.getByText('evil.example', { exact: true }).waitFor()
+  // The copy button works under the policy. The browser may refuse the clipboard; both outcomes are text.
+  await email.getByRole('button', { name: 'Copy address' }).click()
+  await email
+    .getByRole('status')
+    .getByText(/Copied|Could not copy/)
+    .waitFor()
+  if ((await page.getByRole('link', { name: 'Back to the list' }).getAttribute('href')) !== '/') throw new Error('safeRedirectPath did not fall back to "/".')
+
   // The self-hosted fonts loaded under font-src 'self'.
   const fonts = await page.evaluate(async () => {
     await document.fonts.ready

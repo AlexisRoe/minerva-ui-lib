@@ -50,6 +50,8 @@ jobs:
         run: pnpm lint
       - name: Unit and Storybook tests
         run: pnpm test
+      - name: Unit coverage (90% of lines in security/)
+        run: pnpm test:coverage
       - name: Build the package
         run: pnpm build
       - name: Consumer app installs the tarball and runs under the full CSP

@@ -33,6 +33,10 @@ Decided by the owner at the Phase 2 stop, 23 December 2026 (Q1). The values are 
 
 None open (23 December 2026). All moved to "Decided".
 
+## Phase 3 points
+
+None open (23 December 2026). All moved to "Decided".
+
 ## Smaller points
 
 None open (23 December 2026).
@@ -89,5 +93,11 @@ None open (23 December 2026).
 | P2-D3 | App presets: `.ts` and `.tsx` import paths | `allowImportingTsExtensions` in `tsconfig/app.json` and `tsconfig/node.json`, as in this repository. Node runs `.ts` files directly only with the extension. | 2026-12-23 | No ADR: easy to reverse |
 | P2-D4 | Biome read `configs/biome.json` as a second root configuration | The preset file is `configs/biome-preset.json`; the export `minerva-ui-lib/biome` is unchanged. | 2026-12-23 | No ADR: file name only |
 | P1-D2 | Storybook brings esbuild, whose install script pnpm blocks (`strictDepBuilds`) | Denied in `allowBuilds`. The script only checks the platform binary, which pnpm already installs; Storybook builds and runs without it. | 2026-12-23 | No ADR: denying is the safe default, easy to reverse |
-| TM-Q1 | Threat model question 1: is Punycode enough for look-alike domains? | No. `UntrustedUrl` must also flag mixed-script host labels in plain language. Spec 8.2 and threat model updated. | 2026-12-23 | [ADR 0018](../adr/0018-flag-mixed-script-hosts.md) |
+| TM-Q1 | Threat model question 1: is Punycode enough for look-alike domains? | No. `UntrustedUrl` must also flag mixed-script host labels in plain language. Spec 8.2 and threat model updated. **Replaced the same day by ADR 0026** (P3-5): the backend judges look-alikes; `UntrustedUrl` shows Punycode only. | 2026-12-23 | [ADR 0018](../adr/0018-flag-mixed-script-hosts.md) |
 | TM-Q2 | Threat model question 2: should `doctor` fail on a missing CSS import? | Yes. Every reported problem exits non-zero, as the spec says. Only the agent-pointer note never fails. | 2026-12-23 | No ADR: confirms spec section 11 |
+| P3-1 | DESIGN.md had no style for a hidden-character marker | An amber chip: `--marker` fill (`#FFF4D6`, `#3A2E12` on Midnight) and `--marker-foreground` text (`#7A4B00`, `#FCD58A`), 8px radius, Inter 500 at 12px, showing the code point. Amber is used for nothing else. DESIGN.md gains the colours and "Hidden-Character Marker". | 2026-12-23 | [ADR 0025](../adr/0025-amber-hidden-character-marker.md) |
+| P3-2 | Spec 8.2 says `UntrustedText` "truncates at a set length" without a number | Keep the defaults: 300 characters for `UntrustedText`, counted as graphemes; 200 for path, query and fragment in `UntrustedUrl`, which never cuts the host. Both are `maxLength` props. | 2026-12-23 | No ADR: a default, one prop each |
+| P3-3 | `SafeLink` needs a link style before Link exists (Phase 4) | Keep shadcn's link: `text-foreground`, always underlined (spec 6.1, rule 6), `underline-offset-4`, thicker on hover. Link in Phase 4 shares it. | 2026-12-23 | No ADR: follows shadcn, classes in one component |
+| P3-4 | ADR 0018 flags "every host label that mixes scripts". Japanese, Chinese and Korean names combine Han with kana, Hangul or Bopomofo by design | Keep as built. Han with kana, Hangul or Bopomofo is not flagged (UTS 39 "highly restrictive"); every other mix is, Latin with Han included. Whole-script look-alikes such as all-Cyrillic `аррӏе.com` get the Punycode note only. Labels are not compared with each other. **Replaced by ADR 0026:** no script checks in the frontend at all. | 2026-12-23 | [ADR 0026](../adr/0026-frontend-renders-backend-judges.md) |
+| P3-5 | Notes in `UntrustedUrl` beyond the spec | Removed. Judging an address belongs to the backend; the frontend only renders safely. `UntrustedUrl` still emphasises the real host and shows the text before `@` muted, as spec 8.2 asks. The follow-up applies the same to the mixed-script note, replacing ADR 0018. | 2026-12-23 | [ADR 0026](../adr/0026-frontend-renders-backend-judges.md) |
+| P3-6 | Which characters `safeRedirectPath` and `SafeLink` refuse besides the spec's list | Only the spec's list. `safeRedirectPath` refuses absolute URLs, `//host`, `/\host`, every percent-encoded layer of those, and control characters (`\p{Cc}`). `SafeLink` allows same-origin paths, `mailto:` and `https:`. Dropped: invisible and bidi characters, backslashes later in the path, the dot-segment check, the 2,048 limit, the `name@host` refusal. Kept: the refusal of a `render` element with its own `href`, which would bypass the check itself. Residual risk R7. | 2026-12-23 | No ADR: follows the spec; risk R7 in the threat model |

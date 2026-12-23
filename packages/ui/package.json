@@ -38,6 +38,10 @@
       "types": "./dist/app/index.d.mts",
       "default": "./dist/app/index.mjs"
     },
+    "./security": {
+      "types": "./dist/security/index.d.mts",
+      "default": "./dist/security/index.mjs"
+    },
     "./i18n": {
       "types": "./dist/i18n/index.d.mts",
       "default": "./dist/i18n/index.mjs"

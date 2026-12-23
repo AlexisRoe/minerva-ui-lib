@@ -29,6 +29,8 @@
   --color-info: #0099FF;
   --color-info-wash: #EFF6FE;
   --color-error: #C62828;
+  --color-marker: #7A4B00;
+  --color-marker-wash: #FFF4D6;
   --color-chip-start: #F7F7F8;
   --color-chip-end: #EAEAEB;
   --color-chip-ghost: rgba(255, 255, 255, 0.8);
@@ -44,6 +46,8 @@
   --color-violet: #6349EA;
   --color-violet-light: #875FE0;
   --color-night-error: #F97066;
+  --color-night-marker: #FCD58A;
+  --color-night-marker-wash: #3A2E12;
   --color-violet-pale: #C292FF;
   --color-night-ink: rgba(255, 255, 255, 0.7);
   --color-night-ink-soft: rgba(255, 255, 255, 0.6);
@@ -144,6 +148,8 @@
   --ring: #242424;
   --overlay: rgba(36, 36, 36, 0.2);
   --destructive: #C62828;
+  --marker: #FFF4D6;
+  --marker-foreground: #7A4B00;
   --secondary-on-card: #EAEAEB;
   --weekday-ink: #9CA3AF;
   --day-selected-ink: #242424;
@@ -178,6 +184,8 @@
   --ring: #C292FF;
   --overlay: rgba(0, 0, 0, 0.6);
   --destructive: #F97066;
+  --marker: #3A2E12;
+  --marker-foreground: #FCD58A;
   --secondary-on-card: rgba(255, 255, 255, 0.1);
   --weekday-ink: #9CA3AF;
   --day-selected-ink: #242424;
