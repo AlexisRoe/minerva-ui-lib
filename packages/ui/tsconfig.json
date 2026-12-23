@@ -5,7 +5,7 @@
     "jsx": "react-jsx",
     "isolatedDeclarations": true,
     "declaration": true,
-    "types": []
+    "types": ["node"]
   },
   "include": ["src", "tsdown.config.ts"],
   "exclude": ["src/**/*.stories.tsx", "src/**/*.test.ts", "src/**/*.test.tsx"]

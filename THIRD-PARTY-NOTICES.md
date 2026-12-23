@@ -19,4 +19,36 @@ The package ships modified versions: subset to Latin and Latin Extended, convert
 | --- | --- | --- |
 | Minerva logo, mark and app icons (`packages/ui/assets/logo/`) | The owner's own work, designed with AI assistance (Claude, reviewed in Gemini). Copyright as in `LICENSE`. | MIT, the same licence as the code ([ADR 0015](docs/adr/0015-logo-under-mit.md)) |
 
-Interface icons from Lucide (ISC licence) will be listed here when the first one is used.
+Interface icons come from Lucide, through the `lucide-react` dependency, which ships its own licence (ISC, Copyright (c) 2026 Lucide Icons and Contributors). The owner's icon set has not arrived yet (OPEN-QUESTIONS, assets inventory), so these Lucide icons are in use:
+
+| Icon | Used in |
+| --- | --- |
+| `CircleAlert` | `FieldError` |
+
+## Component source
+
+Button, Dialog and Input started from shadcn/ui's `base-nova` source (shadcn CLI 4.24.1) and were adapted to Minerva's tokens (spec 6.1). Field is built on Base UI's Field instead.
+
+```
+MIT License
+
+Copyright (c) 2023 shadcn
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```

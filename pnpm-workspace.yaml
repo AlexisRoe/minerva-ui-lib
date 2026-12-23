@@ -2,6 +2,8 @@
 packages:
   - packages/ui
   - apps/*
+  # Installs the packed tarball like a real app, with its own lockfile (scripts/check-consumer.ts).
+  - '!apps/consumer'
 
 saveExact: true                # pnpm add writes 1.2.3, not ^1.2.3
 minimumReleaseAge: 4320        # 3 days, the pnpm default is 1 day
@@ -18,6 +20,7 @@ allowBuilds:
 # One exact version per tool, shared by every package in the workspace (spec section 8.7).
 catalog:
   '@arethetypeswrong/core': 0.18.5
+  '@base-ui/react': 1.10.0
   '@biomejs/biome': 2.6.11
   '@storybook/addon-a11y': 11.0.7
   '@storybook/addon-docs': 11.0.7
@@ -25,16 +28,20 @@ catalog:
   '@storybook/react-vite': 11.0.7
   '@tailwindcss/vite': 4.3.5
   '@types/node': 26.6.12
-  '@types/react': 19.3.4
   '@types/react-dom': 19.3.0
+  '@types/react': 19.3.4
   '@vitejs/plugin-react': 6.3.1
   '@vitest/browser-playwright': 5.1.2
   axe-core: 4.14.1
+  class-variance-authority: 0.7.1
   clsx: 2.1.1
+  i18next: 27.2.15
+  lucide-react: 1.94.0
   playwright: 1.66.1
   publint: 0.3.25
-  react: 19.3.1
   react-dom: 19.3.1
+  react-i18next: 18.0.4
+  react: 19.3.1
   storybook: 11.0.7
   tailwind-merge: 3.7.3
   tailwindcss: 4.3.5

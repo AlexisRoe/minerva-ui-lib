@@ -73,6 +73,10 @@ jobs:
         if: ${{ !cancelled() }}
         # tools/fonts is a separate pnpm project with its own lockfile (pnpm fonts).
         run: pnpm --dir tools/fonts audit --dev --audit-level high
+      - name: Known vulnerabilities in the consumer app
+        if: ${{ !cancelled() }}
+        # apps/consumer is a separate pnpm project with its own lockfile (pnpm check:consumer).
+        run: pnpm --dir apps/consumer audit --audit-level moderate
 
   new-dependencies:
     name: New dependencies

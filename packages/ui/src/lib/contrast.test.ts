@@ -26,10 +26,10 @@ describe('contrast maths', () => {
 })
 
 describe('contrast-exceptions.json', () => {
-  it('lets exactly the seven listed exceptions fail (spec phase 1 gate)', () => {
+  it('lets exactly the listed exceptions fail: the seven of the phase 1 gate, and C8 added by the owner (ADR 0024)', () => {
     const report = checkContrast(exceptions)
     expect(report.problems).toEqual([])
-    expect(report.allowed).toEqual(['C1', 'C2', 'C3', 'C4', 'C5', 'C6', 'C7'])
+    expect(report.allowed).toEqual(['C1', 'C2', 'C3', 'C4', 'C5', 'C6', 'C7', 'C8'])
   })
 
   it('fails on a failing pair that is not listed', () => {

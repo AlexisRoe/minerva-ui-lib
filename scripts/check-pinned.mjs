@@ -29,9 +29,14 @@ function* walk(folder) {
 const name = (path) => relative(root, path).replaceAll('\\', '/')
 const report = (path, message) => problems.push(`${name(path)}: ${message}`)
 
-/* "workspace:" is code from this repository. "catalog:" is checked in pnpm-workspace.yaml. */
+/*
+ * "workspace:" is code from this repository. "catalog:" is checked in pnpm-workspace.yaml.
+ * "file:.pack/<name>.tgz" is this repository's own package, packed by scripts/check-consumer.ts;
+ * its lockfile records the tarball's integrity. Only that exact form is accepted.
+ */
 function isPinned(version) {
   if (/^(workspace|catalog):/.test(version)) return true
+  if (/^file:\.pack\/[\w.-]+\.tgz$/.test(version)) return true
   const alias = /^npm:(?:@[^/]+\/)?[^@]+@(.+)$/.exec(version)
   return EXACT.test(alias ? alias[1] : version)
 }

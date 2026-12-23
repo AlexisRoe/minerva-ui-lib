@@ -16,8 +16,13 @@ interface ContrastData {
   contrastRatio?: number
 }
 
+/* axe refuses to start while another run is going, so runs wait for each other. */
+let queue: Promise<unknown> = Promise.resolve()
+
 export async function assertContrast(root: Element): Promise<void> {
-  const results = await axe.run(root, { runOnly: { type: 'rule', values: ['color-contrast'] }, resultTypes: ['violations'] })
+  const run = queue.then(() => axe.run(root, { runOnly: { type: 'rule', values: ['color-contrast'] }, resultTypes: ['violations'] }))
+  queue = run.catch(() => undefined)
+  const results = await run
   const unlisted = results.violations
     .flatMap((violation) => violation.nodes)
     .map((node) => ({ node, data: (node.any[0]?.data ?? {}) as ContrastData }))

@@ -1,6 +1,8 @@
 {
   "extends": "./tsconfig.base.json",
   "compilerOptions": {
+    // dom: browser callbacks in the Playwright scripts, and the package code its tests import.
+    "lib": ["es2024", "dom", "dom.iterable"],
     "types": ["node"]
   },
   // Node-side code: repository scripts, tests (including the package's), and the font settings.

@@ -1,0 +1,4 @@
+{
+  "extends": "minerva-ui-lib/tsconfig/app.json",
+  "include": ["src"]
+}

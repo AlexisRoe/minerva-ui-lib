@@ -1,0 +1,61 @@
+# Button
+
+## What is it for?
+
+Starting an action: report an email, release it, undo. `primary` is the one call to action in a view. `secondary` is the paired alternative. `ghost` is a quiet action without a fill.
+
+## When should I use something else?
+
+- Going to another page: use `Link` (Phase 4), not a button.
+- An icon without words: use `IconButton`, which requires a label (Phase 4).
+- An on/off setting: use `Switch` or `Toggle`, with the state written beside it.
+
+## How do I import it?
+
+```tsx
+import { Button } from 'minerva-ui-lib/components/button'
+```
+
+## Smallest working example
+
+```tsx
+<Button onClick={report}>Report email</Button>
+```
+
+## Parts, props and states
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `variant` | `'primary' \| 'secondary' \| 'ghost'` | `'primary'` | |
+| `disabled` | `boolean` | `false` | Write the reason beside it. |
+| `render` | element or function | | Renders another element, such as a link, with the button's styles and behaviour. |
+| `className` | string or function of state | | Layout only, such as `mt-6 w-full`. |
+
+Other props go to the `<button>` element. Data attributes: `data-variant`, `data-disabled`.
+
+| Ground | `primary` | `secondary` |
+| --- | --- | --- |
+| Paper | Ink gradient, white label, top light | Panel gradient (darker chip gradient on a card or dialog), Ink label |
+| Midnight | Violet gradient, white label | White at 10%, white label |
+
+Hover and press follow shadcn (ADR 0023). On hover, `primary` shows its flat colour at 80%, `secondary` mixes in 5% of the foreground, and `ghost` gets the `muted` fill, over 120ms. While pressed, the button moves down 1px; with reduced motion it stays still. The pointer shows the hand cursor. A disabled button is dimmed and ignores the pointer.
+
+## How do I adapt it?
+
+1. Pick a `variant`.
+2. Place it with `className`: `className="w-full sm:w-auto"`.
+3. Compose: `<DialogClose render={<Button variant="secondary" />}>Keep in quarantine</DialogClose>`.
+
+## What must stay as it is, and why?
+
+- Name the action: "Report email", not "Submit" or "OK". People decide by the label.
+- One `primary` per view, so the next step is obvious.
+- No colours for meaning. A destructive action is a normal primary button inside an `AlertDialog` that names the consequence (spec 5.3).
+- Don't override the focus ring.
+- Don't use violet on Paper. The library switches the fill by ground; don't force it.
+
+## Keyboard and screen reader
+
+- Tab moves to the button; Enter and Space activate it.
+- A disabled button is skipped by Tab. If people need to find it, use `focusableWhenDisabled` and explain the reason in text linked with `aria-describedby`.
+- At least 24 by 24 pixels, 44 pixels high on touch screens.

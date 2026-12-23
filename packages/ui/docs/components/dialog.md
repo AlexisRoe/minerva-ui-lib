@@ -1,0 +1,83 @@
+# Dialog
+
+## What is it for?
+
+A decision that needs full attention before the page continues, such as "Release this email?". The rest of the page is inert while it is open.
+
+## When should I use something else?
+
+- A destructive or irreversible action: `AlertDialog` (Phase 4). It puts focus on the least harmful action.
+- Extra detail beside the page: `Drawer` (Phase 4).
+- A confirmation after the fact: a `Toast` with Undo (Phase 4).
+- A hint: `Popover` or `Tooltip` (Phase 4).
+
+## How do I import it?
+
+```tsx
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from 'minerva-ui-lib/components/dialog'
+```
+
+## Smallest working example
+
+```tsx
+<Dialog>
+  <DialogTrigger render={<Button variant="secondary" />}>Release email</DialogTrigger>
+  <DialogContent>
+    <DialogHeader>
+      <DialogTitle>Release this email?</DialogTitle>
+      <DialogDescription>It goes back to the inboxes of 12 people.</DialogDescription>
+    </DialogHeader>
+    <DialogFooter>
+      <DialogClose render={<Button variant="secondary" />}>Keep in quarantine</DialogClose>
+      <DialogClose render={<Button />} onClick={release}>Release email</DialogClose>
+    </DialogFooter>
+  </DialogContent>
+</Dialog>
+```
+
+## Parts, props and states
+
+| Part | Renders | Notes |
+| --- | --- | --- |
+| `Dialog` | nothing | `open`, `onOpenChange`, `defaultOpen`. Controlled or not. |
+| `DialogTrigger` | `<button>` | Use `render={<Button />}`. |
+| `DialogContent` | portal, backdrop and panel | Needs a `DialogTitle`. |
+| `DialogHeader` | `<div>` | Title and description. |
+| `DialogTitle` | `<h2>` | Announced when the dialog opens. |
+| `DialogDescription` | `<p>` | The consequence of the main action. |
+| `DialogFooter` | `<div>` | Actions. Stacked below 640px, the main action on top. |
+| `DialogClose` | `<button>` | Closes the dialog. Label it with a verb. |
+| `DialogOverlay`, `DialogPortal` | | For custom layouts. `DialogContent` already includes both. |
+
+States: `data-open`, `data-closed` and `data-starting-style`, `data-ending-style` during the 120ms fade and zoom from 95% (off under reduced motion).
+
+There is no close icon in the corner, so the library carries no English text here. Escape closes the dialog, and the footer holds a labelled `DialogClose`.
+
+## How do I adapt it?
+
+1. Control it with `open` and `onOpenChange` when the app decides when to close.
+2. Change the width with `className`: `<DialogContent className="max-w-md">`. The default is `max-w-lg`, 32rem.
+3. Leave out parts you don't need, such as the footer.
+4. Wrap it in an app component, such as `ReleaseEmailDialog`, in `src/components/`.
+
+## What must stay as it is, and why?
+
+- Every dialog needs a `DialogTitle`. Without it, a screen reader announces only "dialog". In development, a dialog without one logs an error.
+- Buttons are verbs that name the result, not "OK" and "Cancel".
+- Don't put a reported email's content or links inside Minerva's own buttons.
+
+## Keyboard and screen reader
+
+- Enter or Space on the trigger opens the dialog and moves focus inside it.
+- Tab and Shift+Tab stay inside the dialog.
+- Escape closes it, and focus returns to the trigger.
+- The title and description are linked to the panel with `aria-labelledby` and `aria-describedby`.

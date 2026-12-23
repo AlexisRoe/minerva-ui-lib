@@ -1,0 +1,108 @@
+{
+  "formatter": {
+    "enabled": true,
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineWidth": 160
+  },
+  "javascript": {
+    "formatter": {
+      "quoteStyle": "single",
+      "semicolons": "asNeeded"
+    }
+  },
+  "css": {
+    "parser": {
+      "tailwindDirectives": true
+    },
+    "formatter": {
+      "quoteStyle": "single"
+    }
+  },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "preset": "recommended",
+      "a11y": "error",
+      "security": {
+        "noDangerouslySetInnerHtml": "error",
+        "noBlankTarget": "error",
+        "noGlobalEval": "error",
+        "noScriptUrl": "error",
+        "noSecrets": "error"
+      },
+      "suspicious": {
+        "noExplicitAny": "error"
+      },
+      "nursery": {
+        "noFloatingPromises": "error"
+      },
+      "style": {
+        "useImportType": "error",
+        "noRestrictedGlobals": {
+          "level": "error",
+          "options": {
+            "deniedGlobals": {
+              "localStorage": "Browser storage outlives the session. Use createAppStore from minerva-ui-lib/store.",
+              "sessionStorage": "Browser storage outlives the session. Use createAppStore from minerva-ui-lib/store."
+            }
+          }
+        },
+        "noRestrictedImports": {
+          "level": "error",
+          "options": {
+            "paths": {
+              "lucide-react": "Import icons from minerva-ui-lib/icons, so they match the library's size and stroke.",
+              "@base-ui/react": "Use the components from minerva-ui-lib/components. Base UI is allowed only in src/components/custom/ (docs/adapting.md, step 5).",
+              "sonner": "Use the Toast from minerva-ui-lib/components/toast."
+            },
+            "patterns": [
+              {
+                "group": ["lucide-react/*"],
+                "message": "Import icons from minerva-ui-lib/icons, so they match the library's size and stroke."
+              },
+              {
+                "group": ["@base-ui/react/*"],
+                "message": "Use the components from minerva-ui-lib/components. Base UI is allowed only in src/components/custom/ (docs/adapting.md, step 5)."
+              },
+              {
+                "group": ["minerva-ui-lib/dist/*", "minerva-ui-lib/src/*"],
+                "message": "Import only from the paths minerva-ui-lib exports (docs/adapting.md)."
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "overrides": [
+    {
+      "includes": ["**/src/components/custom/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "paths": {
+                  "lucide-react": "Import icons from minerva-ui-lib/icons, so they match the library's size and stroke.",
+                  "sonner": "Use the Toast from minerva-ui-lib/components/toast."
+                },
+                "patterns": [
+                  {
+                    "group": ["lucide-react/*"],
+                    "message": "Import icons from minerva-ui-lib/icons, so they match the library's size and stroke."
+                  },
+                  {
+                    "group": ["minerva-ui-lib/dist/*", "minerva-ui-lib/src/*"],
+                    "message": "Import only from the paths minerva-ui-lib exports (docs/adapting.md)."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

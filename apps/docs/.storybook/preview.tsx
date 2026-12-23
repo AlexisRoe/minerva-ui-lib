@@ -2,15 +2,50 @@ import './tailwind.css'
 import addonA11y from '@storybook/addon-a11y'
 import addonDocs from '@storybook/addon-docs'
 import { definePreview } from '@storybook/react-vite'
+import { MinervaProviders } from 'minerva-ui-lib/app'
+import { createI18n } from 'minerva-ui-lib/i18n'
 import type { ReactNode } from 'react'
+import { type MockInstance, spyOn } from 'storybook/test'
 import { assertContrast } from './contrast-guard.ts'
+
+/** A missing translation fails the story (spec section 7). */
+const i18n = createI18n({
+  languages: ['en'],
+  fallback: 'en',
+  language: 'en',
+  onMissingKey: (language, namespace, key) => {
+    throw new Error(`Missing translation "${namespace}:${key}" for "${language}".`)
+  },
+})
+
+/* A console.error fails the story, unless the story expects it and clears the spy (spec section 9). */
+let consoleError: MockInstance<typeof console.error> | undefined
 
 type Ground = 'paper' | 'night'
 
-/** A story lists the grounds it allows (spec 10.1). The toolbar switch respects that. */
-function GroundFrame({ ground, children }: { ground: Ground; children: ReactNode }): ReactNode {
-  document.documentElement.dataset.ground = ground
-  return children
+/**
+ * A story lists the grounds it allows (spec 10.1). The toolbar switch respects that. A story on
+ * its own sets the ground on <html>, as an app does, so overlays in portals inherit it.
+ *
+ * A docs page shows several stories at once on Paper, so each gets its ground on its own frame.
+ * Overlays open in a portal on <body>, outside the frame, so a frame hands its ground to <html>
+ * when someone presses or focuses inside it. The iframe also outlives navigation, so a docs page
+ * first resets <html> to Paper; otherwise a Midnight story seen before would stay on it.
+ */
+function GroundFrame({ ground, docs, children }: { ground: Ground; docs: boolean; children: ReactNode }): ReactNode {
+  if (!docs) {
+    document.documentElement.dataset.ground = ground
+    return children
+  }
+  document.documentElement.dataset.ground = 'paper'
+  const claim = (): void => {
+    document.documentElement.dataset.ground = ground
+  }
+  return (
+    <div data-ground={ground} className="bg-background text-foreground" onPointerDownCapture={claim} onFocusCapture={claim}>
+      {children}
+    </div>
+  )
 }
 
 export default definePreview({
@@ -50,18 +85,30 @@ export default definePreview({
     },
   },
   decorators: [
-    (Story, { globals, parameters }) => {
+    (Story, { globals, parameters, viewMode }) => {
       const allowedGrounds = (parameters.grounds ?? ['paper']) as Ground[]
       const wanted = globals.ground as Ground
       const ground = allowedGrounds.includes(wanted) ? wanted : (allowedGrounds[0] ?? 'paper')
       return (
-        <GroundFrame ground={ground}>
-          <Story />
+        <GroundFrame ground={ground} docs={viewMode === 'docs'}>
+          <MinervaProviders i18n={i18n}>
+            <Story />
+          </MinervaProviders>
         </GroundFrame>
       )
     },
   ],
-  async afterEach({ canvasElement }) {
-    await assertContrast(canvasElement)
+  beforeEach() {
+    consoleError = spyOn(console, 'error')
+    return () => consoleError?.mockRestore()
+  },
+  async afterEach({ canvasElement, viewMode }) {
+    // The checks belong to the story view and the tests. A docs page renders many stories at once.
+    if (viewMode === 'docs') return
+    const calls = consoleError?.mock.calls ?? []
+    if (calls.length > 0) throw new Error(`console.error was called:\n${calls.map((c) => c.map(String).join(' ')).join('\n')}`)
+    // Overlays render in a portal on body, so check the whole document while one is open.
+    const overlayOpen = document.querySelector('[role=dialog]') !== null
+    await assertContrast(overlayOpen ? document.body : canvasElement)
   },
 })

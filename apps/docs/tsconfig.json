@@ -3,7 +3,14 @@
   "compilerOptions": {
     "lib": ["es2024", "dom", "dom.iterable"],
     "jsx": "react-jsx",
-    "types": ["node", "vite/client"]
+    "types": ["node", "vite/client"],
+    // Mirrors the aliases in .storybook/main.ts: public paths, resolved to the package source.
+    "paths": {
+      "minerva-ui-lib/components/*": ["../../packages/ui/src/components/*.tsx"],
+      "minerva-ui-lib/app": ["../../packages/ui/src/app/index.tsx"],
+      "minerva-ui-lib/i18n": ["../../packages/ui/src/i18n/index.ts"],
+      "minerva-ui-lib/headers": ["../../packages/ui/src/headers/index.ts"]
+    }
   },
-  "include": ["src", ".storybook", "vitest.config.ts"]
+  "include": ["src", ".storybook", "scripts", "vitest.config.ts"]
 }

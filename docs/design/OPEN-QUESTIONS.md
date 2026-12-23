@@ -25,21 +25,13 @@ Questions for the owner. Each has a default, which the build uses until the owne
 
 No value in the supplied CSS differs from DESIGN.md.
 
-## Gaps filled by the spec (section 5.3), for review
+## Gaps filled by the spec (section 5.3)
 
-The spec fills these gaps in DESIGN.md. They are provisional: in use now, decided by the owner at the Phase 2 stop after seeing them in Button, Dialog and Field (decision of 23 December 2026, spec section 15, Q1).
+Decided by the owner at the Phase 2 stop, 23 December 2026 (Q1). The values are in spec section 5.3; the decisions are in the table below.
 
-| Gap | Value used |
-| --- | --- |
-| Focus ring on Paper | 2px Ink outline, 2px offset, on `:focus-visible` |
-| Toggle on-state and knob | Track Ink, knob white. Always paired with a written state. |
-| Invalid field | 2px Ink ring, an icon, and a message starting with "Check this:" linked by `aria-describedby` |
-| Destructive action | The normal primary button, inside an Alert Dialog that names the consequence. No red. |
-| Disabled | 50% opacity with a written reason nearby. Prefer an explained, enabled control. |
-| Hover and active | One surface step up, 120ms, no movement |
-| Overlay backdrop | `--color-veil` on Paper, 60% black on Midnight |
-| Reduced motion | All transitions off under `prefers-reduced-motion` |
-| Breakpoints | Tailwind defaults. Smallest supported width 320px. |
+## Phase 2 points
+
+None open (23 December 2026). All moved to "Decided".
 
 ## Smaller points
 
@@ -77,6 +69,25 @@ None open (23 December 2026).
 | P1-10 | Focus on Midnight | The DESIGN.md ring stack as `box-shadow`, plus a transparent outline that the system paints in forced-colours mode. | 2026-12-23 | No ADR: accessibility fallback, easy to reverse |
 | P1-11 | Spec 10.1: attach the Storybook build to each pull request (needs `actions/upload-artifact`) | No artifacts until the owner asks. CI keeps building Storybook, because the Phase 2 CSP test needs the output and it protects the Cloudflare deploy of `main`. No new action added. Spec 10.1 updated. | 2026-12-23 | No ADR: no change to CI, easy to reverse |
 | P1-D1 | Spec 5.5 needs a font subsetter; section 3 lists none | `subset-font` 2.10.0, in a separate pnpm project in `tools/fonts/`, installed only by `pnpm fonts`. Generated files committed; CI checks hashes. | 2026-12-23 | [ADR 0020](../adr/0020-font-subsetting-in-a-separate-project.md) |
+| Q1 | Are the gap values in spec 5.3 accepted? | Accepted, with three changes: an invalid field is red and hover and press follow shadcn (ADR 0023), and a destructive action gets a red button inside the Alert Dialog (ADR 0024). Spec 5.3 updated. | 2026-12-23 | [ADR 0023](../adr/0023-error-colour-and-shadcn-interaction.md), [ADR 0024](../adr/0024-phase-2-review-decisions.md) |
+| P2-1 | Hover on Midnight: DESIGN.md gives no step above Violet or Night Fill | shadcn's hover: primary at 80%, secondary mixed with 5% of the foreground, ghost on `muted`. | 2026-12-23 | [ADR 0023](../adr/0023-error-colour-and-shadcn-interaction.md) |
+| P2-2 | Hover and press per variant (spec 5.3) | shadcn's hover, and a pressed button moves down 1px; reduced motion keeps it still. | 2026-12-23 | [ADR 0023](../adr/0023-error-colour-and-shadcn-interaction.md) |
+| P2-3 | DESIGN.md has no text field style | Keep the button's measurements: 8px by 12px padding, 12px radius, `bg-card`, a 1px `--input` edge, 16px text. DESIGN.md gains "Text Field". | 2026-12-23 | No ADR: one component's classes |
+| P2-4 | The field outline is 1.37:1 on Card and 1.42:1 on Night Card; WCAG asks 3:1 | Keep the light edge as provisional exception C8. Candidate fix: `--input` to Muted and Night Ink Dim. | 2026-12-23 | [ADR 0024](../adr/0024-phase-2-review-decisions.md) |
+| P2-5 | DESIGN.md's button is 36px; spec 6.1 asks 44px for touch | 36px with a mouse, at least 44px on a coarse pointer, for buttons and inputs. | 2026-12-23 | No ADR: one class |
+| P2-6 | Button + Dialog was 37.0 KB against 35 KB; Button was at its 15 KB limit | Budgets raised: Button 17 KB, Button + Dialog 40 KB. tailwind-merge stays. | 2026-12-23 | [ADR 0024](../adr/0024-phase-2-review-decisions.md) |
+| P2-7 | Spec 4 put stories beside each component | Stories stay in `apps/docs/src/`, importing the public paths. Spec 4 updated. | 2026-12-23 | No ADR: easy to move |
+| P2-8 | shadcn's dialog has a corner close icon | Add it with IconButton in Phase 4, its label from the `ui` namespace, with an option to turn it off. | 2026-12-23 | No ADR: an addition |
+| P2-9 | Dialog width and motion: DESIGN.md has neither | 32rem (`max-w-lg`), the screen minus 2rem on phones. A 120ms fade and a zoom from 95%, as in shadcn; off under reduced motion. DESIGN.md gains "Dialog". | 2026-12-23 | No ADR: classes in one component |
+| P2-10 | `createI18n` and `MinervaProviders` are Phase 5 items | Accepted in their first form now; query, tooltip, toast and the error boundary join in Phase 5. | 2026-12-23 | No ADR: schedule |
+| P2-11 | A disabled field at 50% would make its written reason fail contrast | Only the control dims; the label and the reason stay at full contrast. Spec 5.3 clarified. | 2026-12-23 | No ADR: accessibility, easy to reverse |
+| P2-12 | Where the invalid ring lives | In the base layer of `styles.css`, on `[aria-invalid='true']`: an inset 2px ring in `--destructive`, joining the focus ring stack on Midnight. | 2026-12-23 | [ADR 0023](../adr/0023-error-colour-and-shadcn-interaction.md) |
+| P2-13 | Storybook's language and reduced-motion switches (spec 10.1) | Phase 7, with the remaining Storybook pages. | 2026-12-23 | No ADR: schedule |
+| P2-14 | CSP checked in Chromium only | Both CSP checks run in Chromium, Firefox and WebKit, locally and in CI. Locally `CSP_ENGINES` may leave one out (Playwright's Firefox does not start on macOS 27); CI refuses it. Spec 8.3 and threat model R4 updated. | 2026-12-23 | No ADR: test coverage |
+| P2-D1 | `THIRD-PARTY-NOTICES.md` was listed in `files` but missing from the tarball | The package build copies it from the root; the copy is git-ignored. `pnpm pack` lists it. | 2026-12-23 | No ADR: corrects an omission |
+| P2-D2 | The consumer app's lockfile records the tarball's integrity, which changes with every package change | `pnpm check:consumer` installs with `--update-checksums` and fails if any other lockfile line changes, then restores the committed lockfile. `check-pinned` accepts exactly `file:.pack/<name>.tgz`. | 2026-12-23 | No ADR: test tooling |
+| P2-D3 | App presets: `.ts` and `.tsx` import paths | `allowImportingTsExtensions` in `tsconfig/app.json` and `tsconfig/node.json`, as in this repository. Node runs `.ts` files directly only with the extension. | 2026-12-23 | No ADR: easy to reverse |
+| P2-D4 | Biome read `configs/biome.json` as a second root configuration | The preset file is `configs/biome-preset.json`; the export `minerva-ui-lib/biome` is unchanged. | 2026-12-23 | No ADR: file name only |
 | P1-D2 | Storybook brings esbuild, whose install script pnpm blocks (`strictDepBuilds`) | Denied in `allowBuilds`. The script only checks the platform binary, which pnpm already installs; Storybook builds and runs without it. | 2026-12-23 | No ADR: denying is the safe default, easy to reverse |
 | TM-Q1 | Threat model question 1: is Punycode enough for look-alike domains? | No. `UntrustedUrl` must also flag mixed-script host labels in plain language. Spec 8.2 and threat model updated. | 2026-12-23 | [ADR 0018](../adr/0018-flag-mixed-script-hosts.md) |
 | TM-Q2 | Threat model question 2: should `doctor` fail on a missing CSS import? | Yes. Every reported problem exits non-zero, as the spec says. Only the agent-pointer note never fails. | 2026-12-23 | No ADR: confirms spec section 11 |

@@ -4,8 +4,8 @@ version: 2
 updates:
   # "npm" is also the value for pnpm.
   - package-ecosystem: npm
-    # tools/fonts is a separate pnpm project with its own lockfile.
-    directories: [/, /tools/fonts]
+    # tools/fonts and apps/consumer are separate pnpm projects with their own lockfiles.
+    directories: [/, /tools/fonts, /apps/consumer]
     schedule:
       interval: weekly
       day: monday
