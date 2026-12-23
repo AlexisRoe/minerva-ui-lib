@@ -8,7 +8,7 @@ One choice from a list that is too long to show, such as a team. With `multiple`
 
 - Up to about five options: `RadioGroup`, so people see them all.
 - A long list that people search by typing: `Combobox`.
-- A list of actions: `DropdownMenu` (Phase 4).
+- A list of actions: `DropdownMenu`.
 
 ## How do I import it?
 
