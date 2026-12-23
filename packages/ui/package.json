@@ -22,6 +22,10 @@
       "types": "./dist/components/alert-dialog.d.mts",
       "default": "./dist/components/alert-dialog.mjs"
     },
+    "./components/badge": {
+      "types": "./dist/components/badge.d.mts",
+      "default": "./dist/components/badge.mjs"
+    },
     "./components/breadcrumb": {
       "types": "./dist/components/breadcrumb.d.mts",
       "default": "./dist/components/breadcrumb.mjs"
