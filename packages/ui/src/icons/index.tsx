@@ -1,0 +1,246 @@
+import {
+  ArrowLeft,
+  ArrowRight,
+  Bell,
+  BookOpen,
+  Calendar,
+  Check,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  CircleAlert,
+  CircleQuestionMark,
+  Clock,
+  Copy,
+  DoorOpen,
+  Ellipsis,
+  ExternalLink,
+  Flag,
+  Globe,
+  Inbox,
+  Info,
+  KeyRound,
+  Link,
+  ListFilter,
+  Mail,
+  MailOpen,
+  MailWarning,
+  Menu,
+  Paperclip,
+  Pencil,
+  Plus,
+  RefreshCw,
+  Search,
+  Settings,
+  Trash2,
+  Undo2,
+  Usb,
+  User,
+  Users,
+  X,
+} from 'lucide-react'
+import type { ReactElement } from 'react'
+import { Icon, type IconProps } from './icon.tsx'
+
+export type { IconProps }
+
+/*
+ * minerva-ui-lib/icons (spec 6.5). The owner's icons come first; none have arrived yet, so every icon
+ * here is from Lucide. Each one is a named export, so an app ships only the icons it imports. To add
+ * one, add it here and to THIRD-PARTY-NOTICES.md. No padlock, shield or owl (DESIGN.md, Imagery).
+ */
+
+/** Back to the page before. */
+export function ArrowLeftIcon(props: IconProps): ReactElement {
+  return <Icon drawing={ArrowLeft} {...props} />
+}
+
+/** On to the next page or step. */
+export function ArrowRightIcon(props: IconProps): ReactElement {
+  return <Icon drawing={ArrowRight} {...props} />
+}
+
+/** Notifications. */
+export function BellIcon(props: IconProps): ReactElement {
+  return <Icon drawing={Bell} {...props} />
+}
+
+/** Lessons and security terms. */
+export function BookOpenIcon(props: IconProps): ReactElement {
+  return <Icon drawing={BookOpen} {...props} />
+}
+
+/** A date or a period. */
+export function CalendarIcon(props: IconProps): ReactElement {
+  return <Icon drawing={Calendar} {...props} />
+}
+
+/** Done, or chosen. */
+export function CheckIcon(props: IconProps): ReactElement {
+  return <Icon drawing={Check} {...props} />
+}
+
+/** Opens something below. */
+export function ChevronDownIcon(props: IconProps): ReactElement {
+  return <Icon drawing={ChevronDown} {...props} />
+}
+
+/** The previous one. */
+export function ChevronLeftIcon(props: IconProps): ReactElement {
+  return <Icon drawing={ChevronLeft} {...props} />
+}
+
+/** The next one. */
+export function ChevronRightIcon(props: IconProps): ReactElement {
+  return <Icon drawing={ChevronRight} {...props} />
+}
+
+/** Something failed. */
+export function CircleAlertIcon(props: IconProps): ReactElement {
+  return <Icon drawing={CircleAlert} {...props} />
+}
+
+/** Help. */
+export function CircleQuestionMarkIcon(props: IconProps): ReactElement {
+  return <Icon drawing={CircleQuestionMark} {...props} />
+}
+
+/** A time, or waiting. */
+export function ClockIcon(props: IconProps): ReactElement {
+  return <Icon drawing={Clock} {...props} />
+}
+
+/** Copies something. */
+export function CopyIcon(props: IconProps): ReactElement {
+  return <Icon drawing={Copy} {...props} />
+}
+
+/** The topic tailgating. */
+export function DoorOpenIcon(props: IconProps): ReactElement {
+  return <Icon drawing={DoorOpen} {...props} />
+}
+
+/** More actions. */
+export function EllipsisIcon(props: IconProps): ReactElement {
+  return <Icon drawing={Ellipsis} {...props} />
+}
+
+/** Leaves Minerva. */
+export function ExternalLinkIcon(props: IconProps): ReactElement {
+  return <Icon drawing={ExternalLink} {...props} />
+}
+
+/** Reports something. */
+export function FlagIcon(props: IconProps): ReactElement {
+  return <Icon drawing={Flag} {...props} />
+}
+
+/** The topic safe browsing, and languages. */
+export function GlobeIcon(props: IconProps): ReactElement {
+  return <Icon drawing={Globe} {...props} />
+}
+
+/** An inbox, or an empty list. */
+export function InboxIcon(props: IconProps): ReactElement {
+  return <Icon drawing={Inbox} {...props} />
+}
+
+/** A note. */
+export function InfoIcon(props: IconProps): ReactElement {
+  return <Icon drawing={Info} {...props} />
+}
+
+/** The topic passwords. */
+export function KeyRoundIcon(props: IconProps): ReactElement {
+  return <Icon drawing={KeyRound} {...props} />
+}
+
+/** An address. */
+export function LinkIcon(props: IconProps): ReactElement {
+  return <Icon drawing={Link} {...props} />
+}
+
+/** Filters a list. */
+export function ListFilterIcon(props: IconProps): ReactElement {
+  return <Icon drawing={ListFilter} {...props} />
+}
+
+/** An email. */
+export function MailIcon(props: IconProps): ReactElement {
+  return <Icon drawing={Mail} {...props} />
+}
+
+/** An email that was read or released. */
+export function MailOpenIcon(props: IconProps): ReactElement {
+  return <Icon drawing={MailOpen} {...props} />
+}
+
+/** The topic phishing. */
+export function MailWarningIcon(props: IconProps): ReactElement {
+  return <Icon drawing={MailWarning} {...props} />
+}
+
+/** Opens the navigation on a phone. */
+export function MenuIcon(props: IconProps): ReactElement {
+  return <Icon drawing={Menu} {...props} />
+}
+
+/** An attachment. */
+export function PaperclipIcon(props: IconProps): ReactElement {
+  return <Icon drawing={Paperclip} {...props} />
+}
+
+/** Changes something. */
+export function PencilIcon(props: IconProps): ReactElement {
+  return <Icon drawing={Pencil} {...props} />
+}
+
+/** Adds something. */
+export function PlusIcon(props: IconProps): ReactElement {
+  return <Icon drawing={Plus} {...props} />
+}
+
+/** Loads again. */
+export function RefreshCwIcon(props: IconProps): ReactElement {
+  return <Icon drawing={RefreshCw} {...props} />
+}
+
+/** Searches. */
+export function SearchIcon(props: IconProps): ReactElement {
+  return <Icon drawing={Search} {...props} />
+}
+
+/** Settings. */
+export function SettingsIcon(props: IconProps): ReactElement {
+  return <Icon drawing={Settings} {...props} />
+}
+
+/** Deletes something. */
+export function TrashIcon(props: IconProps): ReactElement {
+  return <Icon drawing={Trash2} {...props} />
+}
+
+/** Takes an action back. */
+export function UndoIcon(props: IconProps): ReactElement {
+  return <Icon drawing={Undo2} {...props} />
+}
+
+/** The topic USB sticks. */
+export function UsbIcon(props: IconProps): ReactElement {
+  return <Icon drawing={Usb} {...props} />
+}
+
+/** One person. */
+export function UserIcon(props: IconProps): ReactElement {
+  return <Icon drawing={User} {...props} />
+}
+
+/** A team. */
+export function UsersIcon(props: IconProps): ReactElement {
+  return <Icon drawing={Users} {...props} />
+}
+
+/** Closes or clears. */
+export function XIcon(props: IconProps): ReactElement {
+  return <Icon drawing={X} {...props} />
+}
