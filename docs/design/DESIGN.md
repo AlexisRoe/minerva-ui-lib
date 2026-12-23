@@ -251,7 +251,15 @@ Three states, all padding 4px, radius 4px, border none, shadow none. Unfilled ce
 
 ### Setting Toggle
 **Role:** The on/off switch in administrator settings, such as enabling a connector.
-Fill `#E0E0E0`, padding 0, radius 29px, border none, `rgba(0, 0, 0, 0.16) 0px 1px 1.9px 0px inset`. The 29px radius is a hard-coded half-height, not a full-round token. Knob fill and on-state fill not specified; pair every toggle with a written state.
+Fill `#E0E0E0`, padding 0, radius 29px, border none, `rgba(0, 0, 0, 0.16) 0px 1px 1.9px 0px inset`. The 29px radius is a hard-coded half-height, not a full-round token. On paper the track turns Ink when on and the knob is white; on midnight the track turns white and the knob is Night Card (`#15142E`). 36px by 20px. Pair every toggle with a written state.
+
+### Checkbox, Radio Button and Slider
+**Role:** A choice in a form: one or more options, exactly one, or a value in a range.
+A checked box, a selected option and the chosen part of a slider fill with `--foreground`: Ink on paper, white on midnight. Never violet, which marks the suggested next step.
+
+### List Popup
+**Role:** The list a Select or Combobox opens, and later menus and popovers.
+A `--popover` surface: 12px radius, 8px for each option, the card shadow plus a 1px hairline ring in `--border`, drawn as a shadow. On midnight the ring is what separates it from the card behind it.
 
 ### Footer Connector Chip
 **Role:** Links at the foot of every page — the Outlook add-on and the Microsoft Exchange, Google and AWS connectors, as each becomes available.
