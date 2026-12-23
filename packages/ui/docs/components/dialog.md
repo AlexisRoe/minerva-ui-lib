@@ -9,7 +9,7 @@ A decision that needs full attention before the page continues, such as "Release
 - A destructive or irreversible action: `AlertDialog`. It puts focus on the least harmful action.
 - Extra detail beside the page: `Drawer`.
 - A confirmation after the fact: a `Toast` with Undo (Phase 4).
-- A hint: `Popover`, or `Tooltip` (Phase 4).
+- A hint: `Popover` or `Tooltip`.
 
 ## How do I import it?
 

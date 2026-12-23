@@ -108,7 +108,7 @@ export default definePreview({
     const calls = consoleError?.mock.calls ?? []
     if (calls.length > 0) throw new Error(`console.error was called:\n${calls.map((c) => c.map(String).join(' ')).join('\n')}`)
     // Overlays render in a portal on body, so check the whole document while one is open.
-    const overlayOpen = document.querySelector('[role=dialog], [role=alertdialog], [role=listbox]') !== null
+    const overlayOpen = document.querySelector('[role=dialog], [role=alertdialog], [role=listbox], [data-slot=tooltip-content]') !== null
     await assertContrast(overlayOpen ? document.body : canvasElement)
   },
 })
