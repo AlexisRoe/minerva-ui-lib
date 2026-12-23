@@ -22,6 +22,10 @@
       "types": "./dist/components/alert-dialog.d.mts",
       "default": "./dist/components/alert-dialog.mjs"
     },
+    "./components/breadcrumb": {
+      "types": "./dist/components/breadcrumb.d.mts",
+      "default": "./dist/components/breadcrumb.mjs"
+    },
     "./components/button": {
       "types": "./dist/components/button.d.mts",
       "default": "./dist/components/button.mjs"
