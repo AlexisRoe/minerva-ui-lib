@@ -1,0 +1,69 @@
+import { Search, X } from 'lucide-react'
+import { type ComponentProps, type ReactElement, useRef, useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import { cn } from '../lib/cn.ts'
+import { Input, type InputProps } from './input.tsx'
+
+/*
+ * shadcn has no search field, so this wraps Input: a magnifier in front, and a button that empties
+ * it. The browser's own clear button is hidden, because it has no name and no keyboard access.
+ */
+
+export type SearchFieldProps = Omit<InputProps, 'type' | 'value' | 'defaultValue' | 'onValueChange' | 'className' | 'ref'> & {
+  /** The search text, when the app controls it. */
+  value?: string | undefined
+  /** The search text at the start, when the app does not control it. */
+  defaultValue?: string | undefined
+  /** Called with the new text on every change, and with an empty string when it is cleared. */
+  onValueChange?: ((value: string) => void) | undefined
+  /** Layout classes for the outer box. */
+  className?: string | undefined
+  /** The outer box. */
+  ref?: ComponentProps<'div'>['ref']
+}
+
+/** A search box with a clear button. Give it a name: a FieldLabel, or `aria-label` in a toolbar. */
+export function SearchField({ className, ref, value, defaultValue = '', onValueChange, ...props }: SearchFieldProps): ReactElement {
+  const { t } = useTranslation('ui')
+  const input = useRef<HTMLInputElement>(null)
+  const [own, setOwn] = useState(defaultValue)
+  const text = value ?? own
+  const change = (next: string): void => {
+    setOwn(next)
+    onValueChange?.(next)
+  }
+  return (
+    <div ref={ref} data-slot="search-field" className={cn('relative w-full', className)}>
+      <Search
+        aria-hidden="true"
+        focusable="false"
+        strokeWidth={1.5}
+        absoluteStrokeWidth
+        className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
+      />
+      <Input
+        {...props}
+        ref={input}
+        type="search"
+        value={text}
+        onValueChange={change}
+        className="pr-10 pl-9 pointer-coarse:pr-12 [&::-webkit-search-cancel-button]:appearance-none"
+      />
+      {text !== '' && !props.disabled && !props.readOnly ? (
+        <button
+          type="button"
+          data-slot="search-field-clear"
+          aria-label={t('searchField.clear')}
+          onClick={() => {
+            change('')
+            // The button disappears, so focus goes back to the text.
+            input.current?.focus()
+          }}
+          className="absolute top-1/2 right-1 flex size-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground pointer-coarse:right-0 pointer-coarse:size-11"
+        >
+          <X aria-hidden="true" focusable="false" strokeWidth={1.5} absoluteStrokeWidth className="size-4" />
+        </button>
+      ) : null}
+    </div>
+  )
+}

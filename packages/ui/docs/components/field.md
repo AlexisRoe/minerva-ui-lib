@@ -7,7 +7,7 @@ One form field: its label, a control such as `Input`, an optional description, a
 ## When should I use something else?
 
 - A group of checkboxes or radio buttons: `Fieldset` (Phase 4).
-- A search box in a toolbar: `SearchField` (Phase 4).
+- A search box in a toolbar: `SearchField`.
 
 ## How do I import it?
 
