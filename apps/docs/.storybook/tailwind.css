@@ -3,6 +3,9 @@
 /* Storybook's stylesheet: the package's styles.css plus every token class the Foundations pages use. */
 @import 'minerva-ui-lib/styles.css';
 
+/* Stories import the components from source, not from dist. */
+@source '../../../packages/ui/src';
+
 @source inline("text-{display,display-alt,h2,h3,quote,title,lead,body,label,caption,mono}");
 @source inline("font-{display,body,ui,interface,mono}");
 @source inline("rounded-{xs,sm,tool,chip,md,lg,xl,track,pill,full}");

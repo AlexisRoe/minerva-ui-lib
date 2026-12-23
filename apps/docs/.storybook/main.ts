@@ -1,14 +1,26 @@
+import { fileURLToPath } from 'node:url'
 import { defineMain } from '@storybook/react-vite/node'
 import tailwindcss from '@tailwindcss/vite'
+
+const src = fileURLToPath(new URL('../../../packages/ui/src/', import.meta.url))
 
 // Spec section 10.1: docs, a11y and vitest addons only; no telemetry, no cloud service.
 export default defineMain({
   framework: '@storybook/react-vite',
-  stories: ['../src/**/*.stories.tsx'],
+  stories: ['../src/**/*.mdx', '../src/**/*.stories.tsx'],
   addons: ['@storybook/addon-docs', '@storybook/addon-a11y', '@storybook/addon-vitest'],
   core: { disableTelemetry: true },
   async viteFinal(config) {
     config.plugins = [...(config.plugins ?? []), tailwindcss()]
+    // Stories import the public paths, as an app does. Here they resolve to the source, not dist.
+    const alias = [
+      { find: /^minerva-ui-lib\/(components|minerva|night)\/([\w-]+)$/, replacement: `${src}$1/$2.tsx` },
+      { find: /^minerva-ui-lib\/(app)$/, replacement: `${src}$1/index.tsx` },
+      { find: /^minerva-ui-lib\/(i18n|headers|security)$/, replacement: `${src}$1/index.ts` },
+    ]
+    const existing = config.resolve?.alias ?? []
+    const before = Array.isArray(existing) ? existing : Object.entries(existing).map(([find, replacement]) => ({ find, replacement }))
+    config.resolve = { ...config.resolve, alias: [...alias, ...before], dedupe: ['react', 'react-dom', 'i18next', 'react-i18next'] }
     return config
   },
 })

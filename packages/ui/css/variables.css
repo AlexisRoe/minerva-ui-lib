@@ -146,6 +146,14 @@
   --violet-cta-ink: #FFFFFF;
   --toggle-track: #E0E0E0;
   --focus-ring-night: rgb(43, 37, 75) 0px 0px 0px 3px, rgb(44, 43, 90) 0px 0px 0px 4px, rgb(12, 6, 30) 0px 0px 0px 1px;
+  --primary-fill: linear-gradient(#292929, #242424);
+  --primary-fill-hover: #292929;
+  --primary-inset: rgba(255, 255, 255, 0.15) 0px 2px 0px 0px inset;
+  --secondary-fill: linear-gradient(#FCFCFC, #FFFFFF);
+  --secondary-fill-hover: #FFFFFF;
+  --secondary-fill-on-card: linear-gradient(#F7F7F8, #EAEAEB);
+  --secondary-fill-on-card-hover: linear-gradient(#FCFCFC, #FFFFFF);
+  --secondary-inset: rgb(255, 255, 255) 0px 2px 0px 0px inset;
 }
 
 [data-ground='night'] {
@@ -173,4 +181,12 @@
   --violet-cta-ink: #FFFFFF;
   --toggle-track: #E0E0E0;
   --focus-ring-night: rgb(43, 37, 75) 0px 0px 0px 3px, rgb(44, 43, 90) 0px 0px 0px 4px, rgb(12, 6, 30) 0px 0px 0px 1px;
+  --primary-fill: linear-gradient(#6349EA, #875FE0);
+  --primary-fill-hover: linear-gradient(#6349EA, #875FE0);
+  --primary-inset: none;
+  --secondary-fill: rgba(255, 255, 255, 0.1);
+  --secondary-fill-hover: rgba(255, 255, 255, 0.1);
+  --secondary-fill-on-card: rgba(255, 255, 255, 0.1);
+  --secondary-fill-on-card-hover: rgba(255, 255, 255, 0.1);
+  --secondary-inset: none;
 }

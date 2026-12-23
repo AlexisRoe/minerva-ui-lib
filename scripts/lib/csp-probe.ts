@@ -1,0 +1,60 @@
+/*
+ * Records every CSP and Trusted Types violation in a page: the securitypolicyviolation event, and
+ * console messages for the cases the event misses. The init script runs before the page's own
+ * scripts and is not subject to the page's policy.
+ */
+import type { Page } from 'playwright'
+
+declare global {
+  interface Window {
+    __cspViolations: string[]
+  }
+}
+
+export interface ViolationLog {
+  /** Everything recorded so far, from all frames. */
+  all: () => Promise<string[]>
+}
+
+export async function watchViolations(page: Page): Promise<ViolationLog> {
+  const console: string[] = []
+  page.on('console', (message) => {
+    const text = message.text()
+    if (/Content Security Policy|Trusted Type|TrustedHTML|TrustedScript/i.test(text)) console.push(`console: ${text}`)
+  })
+  page.on('pageerror', (error) => {
+    if (/Content Security Policy|Trusted Type/i.test(error.message)) console.push(`pageerror: ${error.message}`)
+  })
+  await page.addInitScript(() => {
+    window.__cspViolations = []
+    document.addEventListener('securitypolicyviolation', (event) => {
+      window.__cspViolations.push(`${event.violatedDirective}: ${event.blockedURI || 'inline'} (${event.sourceFile}:${event.lineNumber}) ${event.sample}`)
+    })
+  })
+  return {
+    async all() {
+      const fromFrames = await Promise.all(page.frames().map((frame) => frame.evaluate(() => window.__cspViolations ?? []).catch(() => [] as string[])))
+      return [...new Set([...fromFrames.flat(), ...console])]
+    },
+  }
+}
+
+/**
+ * Proves the watcher works: an inline script must be blocked and recorded. Without this, a broken
+ * watcher or a missing header would let the test pass with zero violations.
+ */
+export async function probeInlineScript(page: Page): Promise<string[]> {
+  await page.evaluate(() => {
+    const script = document.createElement('script')
+    try {
+      script.textContent = 'window.__probeRan = true'
+    } catch {
+      // Trusted Types refuse the assignment itself; that is a recorded violation too.
+    }
+    document.body.append(script)
+  })
+  await page.waitForTimeout(100)
+  const ran = await page.evaluate(() => (window as unknown as { __probeRan?: boolean }).__probeRan === true)
+  if (ran) throw new Error('The probe inline script ran: the page has no working Content-Security-Policy.')
+  return page.evaluate(() => window.__cspViolations)
+}

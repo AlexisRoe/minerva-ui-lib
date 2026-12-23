@@ -25,6 +25,8 @@
     "check:pinned": "node scripts/check-pinned.mjs",
     "check:generated": "node scripts/generate-css.ts --check && node scripts/check-fonts.ts",
     "check:contrast": "node scripts/check-contrast.ts",
+    "check:consumer": "node scripts/check-consumer.ts",
+    "check:docs-csp": "node scripts/check-docs-csp.ts",
     "generate": "node scripts/generate-css.ts",
     "fonts": "pnpm --dir tools/fonts install --frozen-lockfile && node tools/fonts/subset.ts",
     "typecheck": "tsc --noEmit -p tsconfig.json && pnpm -r --if-present typecheck",
@@ -32,8 +34,8 @@
     "format": "biome check --write .",
     "test": "vitest run",
     "build": "pnpm --filter minerva-ui-lib build",
-    "build:storybook": "pnpm --filter @minerva/docs build",
-    "verify": "pnpm check:pinned && pnpm check:generated && pnpm check:contrast && pnpm typecheck && pnpm lint && pnpm test && pnpm build && pnpm build:storybook"
+    "build:docs": "pnpm --filter @minerva/docs build",
+    "verify": "pnpm check:pinned && pnpm check:generated && pnpm check:contrast && pnpm typecheck && pnpm lint && pnpm test && pnpm build && pnpm check:consumer && pnpm build:docs && pnpm check:docs-csp"
   },
   "devDependencies": {
     "@biomejs/biome": "catalog:",

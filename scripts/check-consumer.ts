@@ -1,0 +1,162 @@
+#!/usr/bin/env node
+/*
+ * The Phase 2 gate (spec section 14): the consumer app installs the packed tarball and runs under
+ * the full CSP with zero violations, and Button is within budget.
+ *
+ *  1. Pack packages/ui (run `pnpm build` first) into apps/consumer/.pack/.
+ *  2. Install it in apps/consumer. The lockfile is committed; only the tarball's integrity line
+ *     may differ, because the package changes with every commit. Anything else fails.
+ *  3. Type-check, lint, build and size-check the consumer app with the shipped presets.
+ *  4. Open it in Chromium three ways, each with the real policy, and use every component:
+ *     the built files served with dist-headers/security-headers.json, Vite's preview server,
+ *     and Vite's dev server with its nonce.
+ */
+import { type ChildProcess, execFileSync, spawn } from 'node:child_process'
+import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
+import { chromium, type Page } from 'playwright'
+import { probeInlineScript, watchViolations } from './lib/csp-probe.ts'
+import { serveStatic } from './lib/static-server.ts'
+
+const root = fileURLToPath(new URL('../', import.meta.url))
+const app = fileURLToPath(new URL('../apps/consumer/', import.meta.url))
+const lockfile = `${app}pnpm-lock.yaml`
+
+function run(command: string, args: string[], cwd: string): void {
+  console.log(`\n$ ${command} ${args.join(' ')}`)
+  execFileSync(command, args, { cwd, stdio: 'inherit' })
+}
+
+function packAndInstall(): void {
+  if (!existsSync(`${root}packages/ui/dist/components/button.mjs`)) throw new Error('packages/ui/dist is missing. Run: pnpm build')
+  run('pnpm', ['--dir', 'packages/ui', 'pack', '--out', '../../apps/consumer/.pack/minerva-ui-lib.tgz'], root)
+  const committed = readFileSync(lockfile, 'utf8')
+  try {
+    run('pnpm', ['install', '--update-checksums', '--prefer-offline'], app)
+    const changed = diffLines(committed, readFileSync(lockfile, 'utf8')).filter(
+      (line) => !/^\s+resolution: \{integrity: sha512-[^,]+, tarball: file:\.pack\/minerva-ui-lib\.tgz\}$/.test(line),
+    )
+    if (changed.length > 0) {
+      throw new Error(
+        `apps/consumer/pnpm-lock.yaml changed beyond the tarball's integrity:\n${changed.join('\n')}\n` +
+          'The package probably gained or lost a dependency. Run `pnpm --dir apps/consumer install` and commit the lockfile.',
+      )
+    }
+  } finally {
+    writeFileSync(lockfile, committed)
+  }
+}
+
+function diffLines(before: string, after: string): string[] {
+  const a = before.split('\n')
+  const b = after.split('\n')
+  if (a.length !== b.length) return [`(line count ${a.length} -> ${b.length})`]
+  return b.filter((line, i) => line !== a[i])
+}
+
+async function waitForServer(url: string, child: ChildProcess): Promise<void> {
+  for (let i = 0; i < 100; i++) {
+    if (child.exitCode !== null) throw new Error(`The server for ${url} exited with ${child.exitCode}.`)
+    try {
+      if ((await fetch(url)).ok) return
+    } catch {}
+    await new Promise((resolve) => setTimeout(resolve, 200))
+  }
+  throw new Error(`${url} did not start.`)
+}
+
+function startVite(args: string[]): ChildProcess {
+  return spawn('pnpm', ['exec', 'vite', ...args], { cwd: app, stdio: ['ignore', 'inherit', 'inherit'] })
+}
+
+/** Uses every component as a person would, by keyboard where it matters. */
+async function useTheApp(page: Page): Promise<void> {
+  await page.getByRole('heading', { name: 'Quarantine' }).waitFor()
+  const input = page.getByRole('textbox', { name: 'Help address' })
+  await page.getByRole('button', { name: 'Save address' }).click()
+  await page.getByText('Check this:').waitFor()
+  if ((await input.getAttribute('aria-invalid')) !== 'true') throw new Error('The invalid field has no aria-invalid.')
+  await input.fill('help@example.com')
+  await page.getByRole('button', { name: 'Save address' }).click()
+  await page.getByText('Check this:').waitFor({ state: 'detached' })
+
+  const trigger = page.getByRole('button', { name: 'Release email' })
+  await trigger.focus()
+  await page.keyboard.press('Enter')
+  const dialog = page.getByRole('dialog', { name: 'Release this email?' })
+  await dialog.waitFor()
+  await page.keyboard.press('Escape')
+  await dialog.waitFor({ state: 'detached' })
+  if (!(await trigger.evaluate((el) => el === document.activeElement))) throw new Error('Focus did not return to the trigger.')
+  await trigger.click()
+  await dialog.getByRole('button', { name: 'Release email' }).click()
+  await page.getByRole('status').getByText('Released.').waitFor()
+
+  // The self-hosted fonts loaded under font-src 'self'.
+  const fonts = await page.evaluate(async () => {
+    await document.fonts.ready
+    return [...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family)
+  })
+  if (!fonts.some((f) => f.includes('Inter'))) throw new Error(`Inter did not load (loaded: ${fonts.join(', ') || 'none'}).`)
+}
+
+async function check(name: string, url: string, failures: string[]): Promise<void> {
+  const browser = await chromium.launch()
+  try {
+    const page = await browser.newPage()
+    const log = await watchViolations(page)
+    const response = await page.goto(url)
+    const policy = response?.headers()['content-security-policy'] ?? ''
+    if (!policy.includes("default-src 'none'") || !policy.includes("require-trusted-types-for 'script'"))
+      failures.push(`${name}: the response has no full policy (${policy || 'none'})`)
+    try {
+      await useTheApp(page)
+    } catch (error) {
+      failures.push(`${name}: ${(error as Error).message.split('\n')[0]}`)
+    }
+    const violations = await log.all()
+    for (const v of violations) failures.push(`${name}: ${v}`)
+    const probe = await probeInlineScript(page)
+    if (probe.length === 0) failures.push(`${name}: the probe inline script was blocked but not recorded`)
+    console.log(`${violations.length === 0 ? 'ok  ' : 'FAIL'} ${name}: ${violations.length} violations; probe recorded ${probe.length}`)
+  } finally {
+    await browser.close()
+  }
+}
+
+packAndInstall()
+run('pnpm', ['typecheck'], app)
+run('pnpm', ['lint'], app)
+run('pnpm', ['build'], app)
+run('pnpm', ['size'], app)
+
+const failures: string[] = []
+const deployHeaders = JSON.parse(readFileSync(`${app}dist-headers/security-headers.json`, 'utf8')) as Record<string, string>
+for (const file of ['nginx.conf', 'Caddyfile']) if (!existsSync(`${app}dist-headers/${file}`)) failures.push(`dist-headers/${file} is missing`)
+
+console.log('\nCSP in Chromium')
+const server = await serveStatic(`${app}dist`, () => deployHeaders, true)
+try {
+  await check('built files with dist-headers/security-headers.json', `${server.url}/`, failures)
+} finally {
+  await server.close()
+}
+
+for (const [name, args, url] of [
+  ['vite preview', ['preview', '--port', '4173'], 'http://localhost:4173/'],
+  ['vite dev server', [], 'http://localhost:5173/'],
+] as const) {
+  const child = startVite([...args])
+  try {
+    await waitForServer(url, child)
+    await check(name, url, failures)
+  } finally {
+    child.kill('SIGTERM')
+  }
+}
+
+if (failures.length > 0) {
+  console.error(`\nConsumer check failed:\n${failures.join('\n')}`)
+  process.exit(1)
+}
+console.log('\nThe consumer app installs the tarball and runs under the full CSP with zero violations.')

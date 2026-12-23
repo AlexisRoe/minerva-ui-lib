@@ -6,7 +6,7 @@
     "useIgnoreFile": true
   },
   "files": {
-    "includes": ["**", "!**/node_modules", "!**/dist", "!**/storybook-static", "!**/coverage", "!packages/ui/assets", "!pnpm-lock.yaml"]
+    "includes": ["**", "!**/node_modules", "!**/dist", "!**/storybook-static", "!**/coverage", "!packages/ui/assets", "!pnpm-lock.yaml", "!apps/consumer"]
   },
   "formatter": {
     "enabled": true,
@@ -98,7 +98,7 @@
       }
     },
     {
-      "includes": ["packages/ui/css/**", "apps/docs/.storybook/tailwind.css"],
+      "includes": ["packages/ui/css/**", "packages/ui/src/lib/merge-names.ts", "apps/docs/.storybook/tailwind.css"],
       "formatter": {
         "enabled": false
       },

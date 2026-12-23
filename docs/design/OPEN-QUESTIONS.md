@@ -41,6 +41,27 @@ The spec fills these gaps in DESIGN.md. They are provisional: in use now, decide
 | Reduced motion | All transitions off under `prefers-reduced-motion` |
 | Breakpoints | Tailwind defaults. Smallest supported width 320px. |
 
+## Phase 2 points, for the review stop
+
+Found while building Button, Dialog, Field and Input (23 December 2026). Each has a default in use.
+
+| # | Question | Default until decided |
+| --- | --- | --- |
+| P2-1 | Hover on Midnight: DESIGN.md gives no step above Violet or Night Fill. | No fill change on hover on Midnight. The cursor and focus ring still respond. |
+| P2-2 | Hover on Paper, "one surface step up" (spec 5.3), per variant. | Primary: Ink gradient to flat Ink Soft. Secondary: Panel gradient to Card white; on a card, the chip gradient to the Panel gradient. Ghost: transparent to `accent` (Panel; Night Bubble on Midnight). On a white card, Panel is barely visible. Values in `semantic` in `tokens.ts`. |
+| P2-3 | DESIGN.md has no text field style. | The button's measurements: 8px by 12px padding, 12px radius. `bg-card`, a 1px `--input` border, 16px body text so mobile browsers don't zoom. |
+| P2-4 | **Accessibility:** the field outline is 1.37:1 on white (Hairline) and 1.42:1 on Night Card (Night Border). WCAG 2.2 AA (1.4.11) asks 3:1 for the edge that shows where a field is. The white field on Paper is 1.10:1, so the fill doesn't help. | Kept as decided in P1-2 (`--input` = Hairline / Night Border), and **not** added to `contrast-exceptions.json`, because the Phase 1 gate fixed the list at seven. Candidates: Muted `#898989` (3.50 on Card, 3.18 on Paper) and Night Ink Dim (3.81 on Night Card). Owner to choose: change `--input`, or list it as provisional C8. |
+| P2-5 | DESIGN.md's button is 36px high; spec 6.1 asks 44px for main touch actions. | DESIGN.md's size with a mouse; at least 44px high on a coarse pointer (`pointer-coarse:min-h-11`). Inputs the same. |
+| P2-6 | **Size budget:** Button and Dialog measure 37.0 KB gzip against 35 KB (spec 12). Button alone is 14.9 KB of 15 KB. | Reported, not raised. Cause: Base UI's Dialog is 25.9 KB on its own (focus trap, scroll lock, floating UI), and tailwind-merge is 9.9 KB, two thirds of the Button budget. The token names `cn` needs are now generated without the token data (saved 1.5 KB, which brought Button under budget). Options: accept a higher budget, or drop tailwind-merge from components and join classes plainly (className is for layout only, spec 6.2). The size script enforces Button now, as the Phase 2 gate requires; the others become gates with section 12 in Phase 8. |
+| P2-7 | Spec 4 puts stories beside each component in `packages/ui/src`. | In `apps/docs/src/components/`, like the Foundations stories. The package then needs no Storybook dependency, and stories import the public paths (`minerva-ui-lib/components/button`) as an app does; Storybook and `tsconfig` map those paths to the source. |
+| P2-8 | shadcn's dialog has a close icon with the hidden text "Close". | Left out, so the dialog carries no English (spec 6.1, rule 3). Escape closes it, and the footer holds a labelled `DialogClose`. An icon close button comes with `IconButton` in Phase 4. |
+| P2-9 | Dialog width and motion: DESIGN.md has neither. | `max-w-md` (28rem), full width minus 2rem below that. Opening and closing fade over 120ms, the only duration in spec 5.3; off under reduced motion. |
+| P2-10 | `createI18n` and `MinervaProviders` are Phase 5 items. | Delivered now in a first form, because FieldError's "Check this:" needs the `ui` namespace and the consumer app needs `CSPProvider` with `disableStyleElements`. `MinervaProviders` composes CSP and i18n so far; query, tooltip, toast and the error boundary join in Phase 5. |
+| P2-11 | Disabled field at 50% (spec 5.3): the written reason would fail contrast at 50%. | Only the control dims. The label and the reason stay at full contrast. |
+| P2-12 | Where the invalid ring lives. | In the base layer of `styles.css`, on `[aria-invalid='true']`: an inset 2px ring in `--ring` (Ink on Paper, Violet Pale on Midnight). On Midnight it joins the focus ring stack instead of replacing it. |
+| P2-13 | Storybook toolbar: spec 10.1 also lists language and reduced motion. | Not yet: one language so far. Both come with the remaining Storybook pages in Phase 7. |
+| P2-14 | CSP in Firefox and WebKit (spec 8.3, unverified). | Chromium only so far, in `pnpm check:consumer` and `pnpm check:docs-csp`. |
+
 ## Smaller points
 
 None open (23 December 2026).
@@ -77,6 +98,10 @@ None open (23 December 2026).
 | P1-10 | Focus on Midnight | The DESIGN.md ring stack as `box-shadow`, plus a transparent outline that the system paints in forced-colours mode. | 2026-12-23 | No ADR: accessibility fallback, easy to reverse |
 | P1-11 | Spec 10.1: attach the Storybook build to each pull request (needs `actions/upload-artifact`) | No artifacts until the owner asks. CI keeps building Storybook, because the Phase 2 CSP test needs the output and it protects the Cloudflare deploy of `main`. No new action added. Spec 10.1 updated. | 2026-12-23 | No ADR: no change to CI, easy to reverse |
 | P1-D1 | Spec 5.5 needs a font subsetter; section 3 lists none | `subset-font` 2.10.0, in a separate pnpm project in `tools/fonts/`, installed only by `pnpm fonts`. Generated files committed; CI checks hashes. | 2026-12-23 | [ADR 0020](../adr/0020-font-subsetting-in-a-separate-project.md) |
+| P2-D1 | `THIRD-PARTY-NOTICES.md` was listed in `files` but missing from the tarball | The package build copies it from the root; the copy is git-ignored. `pnpm pack` lists it. | 2026-12-23 | No ADR: corrects an omission |
+| P2-D2 | The consumer app's lockfile records the tarball's integrity, which changes with every package change | `pnpm check:consumer` installs with `--update-checksums` and fails if any other lockfile line changes, then restores the committed lockfile. `check-pinned` accepts exactly `file:.pack/<name>.tgz`. | 2026-12-23 | No ADR: test tooling |
+| P2-D3 | App presets: `.ts` and `.tsx` import paths | `allowImportingTsExtensions` in `tsconfig/app.json` and `tsconfig/node.json`, as in this repository. Node runs `.ts` files directly only with the extension. | 2026-12-23 | No ADR: easy to reverse |
+| P2-D4 | Biome read `configs/biome.json` as a second root configuration | The preset file is `configs/biome-preset.json`; the export `minerva-ui-lib/biome` is unchanged. | 2026-12-23 | No ADR: file name only |
 | P1-D2 | Storybook brings esbuild, whose install script pnpm blocks (`strictDepBuilds`) | Denied in `allowBuilds`. The script only checks the platform binary, which pnpm already installs; Storybook builds and runs without it. | 2026-12-23 | No ADR: denying is the safe default, easy to reverse |
 | TM-Q1 | Threat model question 1: is Punycode enough for look-alike domains? | No. `UntrustedUrl` must also flag mixed-script host labels in plain language. Spec 8.2 and threat model updated. | 2026-12-23 | [ADR 0018](../adr/0018-flag-mixed-script-hosts.md) |
 | TM-Q2 | Threat model question 2: should `doctor` fail on a missing CSS import? | Yes. Every reported problem exits non-zero, as the spec says. Only the agent-pointer note never fails. | 2026-12-23 | No ADR: confirms spec section 11 |

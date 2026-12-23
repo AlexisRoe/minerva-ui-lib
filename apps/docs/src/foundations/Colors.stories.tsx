@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import preview from '../../.storybook/preview.tsx'
 import { Cell, colors, contrastPairs, exceptionsFile, expectRows, gradients, measurePair, Page, Swatch, semantic, Table } from './parts.tsx'
 
@@ -40,12 +41,12 @@ function Colors() {
 
 function Semantic() {
   return (
-    <Page title="Semantic colours" intro="Components use only these. They switch with data-ground on <html>.">
+    <Page title="Semantic tokens" intro="Components use only these: colours, shadows and button fills. They switch with data-ground on <html>.">
       <Table label="Semantic tokens" head={['Paper', 'Midnight', 'CSS variable', 'Paper value', 'Midnight value', 'Role']}>
         {semantic.map((s) => (
           <tr key={s.name}>
-            <Cell>{s.paper.startsWith('shadow:') ? '—' : <Swatch style={{ background: lookup(s.paper) }} />}</Cell>
-            <Cell>{s.night.startsWith('shadow:') ? '—' : <Swatch style={{ background: lookup(s.night) }} />}</Cell>
+            <Cell>{sample(s.paper)}</Cell>
+            <Cell>{sample(s.night)}</Cell>
             <Cell mono>--{s.name}</Cell>
             <Cell mono>{s.paper}</Cell>
             <Cell mono>{s.night}</Cell>
@@ -76,8 +77,11 @@ function Gradients() {
   )
 }
 
-function lookup(ref: string): string {
-  return colors.find((c) => c.name === ref)?.value ?? ref
+/** A swatch for a colour or gradient reference; shadows and `none` have no swatch. */
+function sample(ref: string): ReactNode {
+  if (ref === 'none' || ref.startsWith('shadow:')) return '—'
+  if (ref.startsWith('gradient:')) return <Swatch style={{ backgroundImage: `var(--gradient-${ref.slice('gradient:'.length)})` }} />
+  return <Swatch style={{ background: colors.find((c) => c.name === ref)?.value ?? ref }} />
 }
 
 const meta = preview.meta({ title: 'Foundations/Colours' })

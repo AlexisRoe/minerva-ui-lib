@@ -22,7 +22,7 @@ jobs:
   verify:
     name: Verify
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 30
     permissions:
       contents: read
     steps:
@@ -51,5 +51,10 @@ jobs:
         run: pnpm test
       - name: Build the package
         run: pnpm build
-      - name: Build Storybook
-        run: pnpm build:storybook
+      - name: Consumer app installs the tarball and runs under the full CSP
+        # apps/consumer has its own lockfile; only the tarball's integrity line may differ.
+        run: pnpm check:consumer
+      - name: Build Storybook with its headers
+        run: pnpm build:docs
+      - name: Storybook runs under its CSP
+        run: pnpm check:docs-csp

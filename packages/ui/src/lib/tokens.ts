@@ -244,6 +244,14 @@ export interface SemanticToken {
   readonly paper: string
   readonly night: string
   readonly role: string
+  /** A fill is a colour or a gradient, used as `background`. Fills get no Tailwind colour class. */
+  readonly kind?: 'fill'
+}
+
+/** What a semantic variable holds: a colour (a Tailwind colour class), a shadow or a fill. */
+export function semanticKind(token: SemanticToken): 'color' | 'shadow' | 'fill' {
+  if (token.kind === 'fill') return 'fill'
+  return token.paper.startsWith('shadow:') ? 'shadow' : 'color'
 }
 
 export const semantic: readonly SemanticToken[] = [
@@ -271,6 +279,22 @@ export const semantic: readonly SemanticToken[] = [
   { name: 'violet-cta-ink', paper: 'white', night: 'white', role: 'C5: the label on the violet CTA.' },
   { name: 'toggle-track', paper: 'track', night: 'track', role: 'C6: the toggle track when off.' },
   { name: 'focus-ring-night', paper: 'shadow:focus-night', night: 'shadow:focus-night', role: 'C7: the focus ring stack on midnight.' },
+  // Button fills (DESIGN.md Components, spec 5.3). Paper: the Ink and light gradients with their top
+  // light. Midnight: the violet CTA and its ghost sibling, without shadow. `none` is a raw value.
+  { name: 'primary-fill', kind: 'fill', paper: 'gradient:primary', night: 'gradient:violet', role: 'Primary button.' },
+  { name: 'primary-fill-hover', kind: 'fill', paper: 'ink-soft', night: 'gradient:violet', role: 'Primary button on hover: one step up.' },
+  { name: 'primary-inset', paper: 'shadow:inset-dark', night: 'none', role: 'Top light on the primary button.' },
+  { name: 'secondary-fill', kind: 'fill', paper: 'gradient:secondary', night: 'night-fill', role: 'Secondary button on the ground.' },
+  { name: 'secondary-fill-hover', kind: 'fill', paper: 'card', night: 'night-fill', role: 'Secondary button on hover: one step up.' },
+  { name: 'secondary-fill-on-card', kind: 'fill', paper: 'gradient:tertiary', night: 'night-fill', role: 'Secondary button on a card or dialog.' },
+  {
+    name: 'secondary-fill-on-card-hover',
+    kind: 'fill',
+    paper: 'gradient:secondary',
+    night: 'night-fill',
+    role: 'Secondary button on a card, on hover: one step up.',
+  },
+  { name: 'secondary-inset', paper: 'shadow:inset-light', night: 'none', role: 'Top light on the secondary button.' },
 ]
 
 /*
@@ -298,6 +322,7 @@ export const contrastPairs: readonly ContrastPair[] = [
   { fg: 'ink-muted', bg: 'card', min: 4.5, use: 'Muted text on Card' },
   { fg: 'black', bg: 'card', min: 4.5, use: 'Eyebrow pill label' },
   { fg: 'white', bg: 'gradient:primary', min: 4.5, use: 'Primary button label' },
+  { fg: 'white', bg: 'ink-soft', min: 4.5, use: 'Primary button label on hover' },
   { fg: 'ink', bg: 'gradient:secondary', min: 4.5, use: 'Secondary button label on paper' },
   { fg: 'ink', bg: 'gradient:tertiary', min: 4.5, use: 'Secondary button label on a card' },
   { fg: 'step-ink', bg: 'card', min: 4.5, use: 'Step numerals on a topic tile' },

@@ -1,0 +1,8 @@
+# The consumer app is its own project, outside the root workspace, so it installs minerva-ui-lib
+# from the packed tarball as an app would (spec section 14, Phase 2). Same supply-chain settings
+# as the root (spec section 8.5).
+saveExact: true
+minimumReleaseAge: 4320
+blockExoticSubdeps: true
+strictDepBuilds: true
+trustPolicy: no-downgrade

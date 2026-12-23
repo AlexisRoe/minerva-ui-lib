@@ -2,8 +2,24 @@ import './tailwind.css'
 import addonA11y from '@storybook/addon-a11y'
 import addonDocs from '@storybook/addon-docs'
 import { definePreview } from '@storybook/react-vite'
+import { MinervaProviders } from 'minerva-ui-lib/app'
+import { createI18n } from 'minerva-ui-lib/i18n'
 import type { ReactNode } from 'react'
+import { type MockInstance, spyOn } from 'storybook/test'
 import { assertContrast } from './contrast-guard.ts'
+
+/** A missing translation fails the story (spec section 7). */
+const i18n = createI18n({
+  languages: ['en'],
+  fallback: 'en',
+  language: 'en',
+  onMissingKey: (language, namespace, key) => {
+    throw new Error(`Missing translation "${namespace}:${key}" for "${language}".`)
+  },
+})
+
+/* A console.error fails the story, unless the story expects it and clears the spy (spec section 9). */
+let consoleError: MockInstance<typeof console.error> | undefined
 
 type Ground = 'paper' | 'night'
 
@@ -56,12 +72,22 @@ export default definePreview({
       const ground = allowedGrounds.includes(wanted) ? wanted : (allowedGrounds[0] ?? 'paper')
       return (
         <GroundFrame ground={ground}>
-          <Story />
+          <MinervaProviders i18n={i18n}>
+            <Story />
+          </MinervaProviders>
         </GroundFrame>
       )
     },
   ],
+  beforeEach() {
+    consoleError = spyOn(console, 'error')
+    return () => consoleError?.mockRestore()
+  },
   async afterEach({ canvasElement }) {
-    await assertContrast(canvasElement)
+    const calls = consoleError?.mock.calls ?? []
+    if (calls.length > 0) throw new Error(`console.error was called:\n${calls.map((c) => c.map(String).join(' ')).join('\n')}`)
+    // Overlays render in a portal on body, so check the whole document while one is open.
+    const overlayOpen = document.querySelector('[role=dialog]') !== null
+    await assertContrast(overlayOpen ? document.body : canvasElement)
   },
 })

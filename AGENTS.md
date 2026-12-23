@@ -15,7 +15,8 @@ Instructions for coding agents and people who change this library. Apps that *us
 - **Security wins.** Spec section 8 beats the spec, which beats `DESIGN.md`, which beats shadcn defaults.
 - **Never weaken a check to make it pass.** No `unsafe-inline`, no `unsafe-eval`, no `biome-ignore` on a security rule, no skipped test. If a check cannot pass, stop and report.
 - **Never invent a design value.** Use the closest token and add a line to `docs/design/OPEN-QUESTIONS.md`.
-- **Tokens live in `packages/ui/src/lib/tokens.ts`.** Never edit the generated CSS; run `pnpm generate`.
+- **Tokens live in `packages/ui/src/lib/tokens.ts`.** Never edit the generated CSS or `src/lib/merge-names.ts`; run `pnpm generate`.
+- **Components use semantic tokens only** (`bg-card`, `text-muted-foreground`, `[background:var(--primary-fill)]`), never a palette colour, so they follow the ground.
 - **Exact versions only.** `pnpm add --save-exact`. Shared versions go in the `catalog` of `pnpm-workspace.yaml`. Only `peerDependencies` are ranges.
 - **Ask before** adding a runtime dependency, a GitHub Action or a Storybook addon.
 - **Never approve** an agent skill from a dependency (`pnpm approve`). The install notice about tsdown's skill is expected ([ADR 0016](docs/adr/0016-no-dependency-agent-skills.md)).
@@ -29,17 +30,19 @@ Instructions for coding agents and people who change this library. Apps that *us
 | Command | What it does |
 | --- | --- |
 | `pnpm check` | Prerequisites for working on this repository |
-| `pnpm verify` | Everything CI runs: pins, generated files, contrast, types, lint, tests, builds |
+| `pnpm verify` | Everything CI runs: pins, generated files, contrast, types, lint, tests, builds, both CSP checks |
 | `pnpm check:pinned` | Fails on any version that is not exact |
-| `pnpm check:generated` | Fails if the generated CSS or fonts are stale |
+| `pnpm check:generated` | Fails if the generated CSS, token names or fonts are stale |
 | `pnpm check:contrast` | Checks every token colour pair; only `contrast-exceptions.json` may fail |
-| `pnpm generate` | Writes the CSS from `packages/ui/src/lib/tokens.ts` |
+| `pnpm check:consumer` | Packs the package, installs it in `apps/consumer`, checks types, lint, size budgets, and runs it under the full CSP in Chromium (run `pnpm build` first) |
+| `pnpm check:docs-csp` | Serves the built Storybook with its `_headers` and fails on any CSP violation (run `pnpm build:docs` first) |
+| `pnpm generate` | Writes the CSS and the token names for `cn` from `packages/ui/src/lib/tokens.ts` |
 | `pnpm fonts` | Installs the font tool and regenerates the woff2 files (ADR 0020) |
 | `pnpm typecheck` | `tsc --noEmit` on every package |
 | `pnpm lint` | `biome ci .` |
 | `pnpm test` | Vitest: unit tests, and every story in Chromium with axe |
 | `pnpm build` | Builds `packages/ui` with tsdown, publint and attw |
-| `pnpm build:storybook` | Builds Storybook (`apps/docs`) |
+| `pnpm build:docs` | Builds Storybook (`apps/docs`) and writes its `_headers`. Cloudflare runs this; don't rename it (spec 10.2) |
 
 ## Pull requests
 
