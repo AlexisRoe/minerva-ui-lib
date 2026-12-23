@@ -18,6 +18,9 @@
     "**/*.css"
   ],
   "exports": {
+    "./styles.css": "./css/styles.css",
+    "./variables.css": "./css/variables.css",
+    "./fonts.css": "./css/fonts.css",
     "./package.json": "./package.json"
   },
   "files": [
@@ -37,10 +40,29 @@
     "build": "tsdown",
     "typecheck": "tsc --noEmit -p tsconfig.json"
   },
+  "peerDependencies": {
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
+    "tailwindcss": "^4.3.0"
+  },
+  "peerDependenciesMeta": {
+    "tailwindcss": {
+      "optional": true
+    }
+  },
+  "dependencies": {
+    "clsx": "catalog:",
+    "tailwind-merge": "catalog:"
+  },
   "devDependencies": {
     "@arethetypeswrong/core": "catalog:",
     "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
     "publint": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "tailwindcss": "catalog:",
     "tsdown": "catalog:",
     "typescript": "catalog:"
   }

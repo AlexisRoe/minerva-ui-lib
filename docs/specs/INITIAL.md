@@ -104,6 +104,7 @@ One `pnpm add minerva-ui-lib`, followed by one explicit `init` command, gives a 
 | `tailwind-merge` | 3.7.3 | `^3.7.0` | dependency |
 | `lucide-react` | 1.95.0 | `^1.90.0` | dependency |
 | `tsdown` | 0.23.11 | `^0.23.0` | dev |
+| `subset-font` | 2.10.0 | `^2.10.0` | dev, in the separate `tools/fonts` project only (ADR 0020) |
 | `storybook`, `@storybook/react-vite`, and the `docs`, `a11y`, `vitest` addons | 11.1.0 | `^11.0.7` | dev |
 | `sharp` | 0.35.6 | `^0.35.0` | optional peer, icon generator only |
 | `publint`, `@arethetypeswrong/core` | 0.3.25, 0.18.x | same major | dev |

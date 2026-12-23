@@ -8,7 +8,8 @@ const config: UserConfig = defineConfig({
   dts: true,
   clean: true,
   publint: { strict: true },
-  attw: { profile: 'esm-only', level: 'error' },
+  // CSS and JSON exports carry no types, so attw skips them (spec section 4, "Build").
+  attw: { profile: 'esm-only', level: 'error', excludeEntrypoints: [/\.(css|json)$/] },
 })
 
 export default config

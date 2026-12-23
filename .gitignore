@@ -158,3 +158,9 @@ vite.config.ts.timestamp-*
 
 # Custom
 NEXT-STEPS.md
+# Storybook build output (pnpm build:storybook). CI rebuilds it; the owner's Cloudflare build publishes main.
+storybook-static/
+
+# Vitest browser mode: screenshots and attachments written when a story test fails.
+__screenshots__/
+.vitest-attachments/

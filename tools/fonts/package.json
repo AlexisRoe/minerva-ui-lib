@@ -1,0 +1,11 @@
+{
+  "name": "@minerva/font-tools",
+  "private": true,
+  "type": "module",
+  "description": "Subsets the owner's fonts into woff2. A separate pnpm project, installed only by `pnpm fonts`. Not published.",
+  "license": "MIT",
+  "packageManager": "pnpm@12.30.1",
+  "devDependencies": {
+    "subset-font": "2.10.0"
+  }
+}

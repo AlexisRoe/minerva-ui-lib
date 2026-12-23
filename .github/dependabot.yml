@@ -4,7 +4,8 @@ version: 2
 updates:
   # "npm" is also the value for pnpm.
   - package-ecosystem: npm
-    directory: /
+    # tools/fonts is a separate pnpm project with its own lockfile.
+    directories: [/, /tools/fonts]
     schedule:
       interval: weekly
       day: monday

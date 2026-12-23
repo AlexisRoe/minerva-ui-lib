@@ -45,6 +45,17 @@ The spec fills these gaps in DESIGN.md. They are provisional: in use now, decide
 
 | # | Question | Default until decided |
 | --- | --- | --- |
+| P1-1 | 13 tokens appear only in DESIGN.md's CSS blocks, with no role: `card-alt`, `ink-title`, `rule-soft`, `line`, `line-strong`, `line-faint`, `label-dim`, `night-raised`, `night-border`, `night-ink-soft`, gradients `panel` and `violet-deep`, shadow `tile`. What are they for? | Shipped in the CSS and shown in Foundations as "Not described in DESIGN.md". No component uses them until they have a role. `night-border` is the night value of `--border` and `--input` (P1-2). |
+| P1-2 | How do shadcn's semantic variables map on each ground? | As in `semantic` in `packages/ui/src/lib/tokens.ts`. On Midnight: `primary` Violet, `secondary` Night Fill, `muted` and `accent` Night Bubble, `muted-foreground` Night Ink, `border` and `input` Night Border, `ring` Violet Pale, `foreground` white. On Paper: `accent` Panel (one surface step up, spec 5.3). |
+| P1-3 | DESIGN.md's Card (`#FFFFFF`) and shadcn's `card` share a name | `bg-card` follows the ground (white on Paper, Night Card on Midnight). Card's value is the Paper value of `--card`; for literal white use `bg-white`. `--color-card: #FFFFFF` stays in `variables.css`. |
+| P1-4 | C1 covers muted text on Paper (3.18) and on Card (3.50, spec 5.2 names both) | `contrast-exceptions.json` has 8 entries for the 7 IDs: C1 appears once per surface. |
+| P1-5 | Which pairs does the contrast script check? | Uses DESIGN.md describes, listed in `contrastPairs` (38 checks). Info Blue only on Info Wash, because DESIGN.md does not say where the help address sits (on white it is 2.98). Hairlines are decoration, not control borders. Night Ink Dim is decoration only (spec 5.2). |
+| P1-6 | Which parts of the fonts to ship? | Roman only; DESIGN.md uses no italics. Inter weights 300 to 700 with the whole optical-size axis; Roboto Mono pinned to 600. The 200 KB budget counts the Latin subset (109.9 KB); with Latin Extended the total is 246.5 KB. |
+| P1-7 | Spec 5.1 asks for font sizes in rem. Line heights too? | Yes, so line heights grow with the browser's text size. Letter spacing stays in px, as DESIGN.md writes it. |
+| P1-8 | Spec 5.1 resets Tailwind's colours. Its other default radii and shadows? | Kept (`rounded-2xl` to `4xl`, `shadow-2xs` to `2xl`): the spec resets colours only. Minerva's names replace `xs` to `xl`. |
+| P1-9 | Browser form controls and scrollbars on Midnight | `color-scheme: light` on Paper and `dark` on Midnight. |
+| P1-10 | Focus on Midnight | The DESIGN.md ring stack as `box-shadow`, with a transparent outline that stays visible in forced-colours mode. |
+| P1-11 | Storybook parts not in Phase 1 | The language and reduced-motion toolbar items arrive with i18n (Phase 2 and 5). The hairline grid, motion, icons and logo Foundations pages have no tokens yet (Phase 6). The Start section is Phase 7. Attaching the build to pull requests needs `actions/upload-artifact`, which is not an approved action: **ask the owner**. |
 
 ## Decided
 
@@ -63,5 +74,7 @@ The spec fills these gaps in DESIGN.md. They are provisional: in use now, decide
 | OQ11 | `LICENSE` named the owner, spec Q5 defaulted to "Minerva contributors" | Keep the owner's name in `LICENSE`. Spec Q5 updated. | 2026-12-23 | No ADR: confirms the existing `LICENSE` |
 | OQ12 | The root `.npmignore` had no effect (private root, `files` allow-list in the package) and named `wrangler.jsonc` | Deleted. `pnpm pack --dry-run` lists the same files before and after. | 2026-12-23 | No ADR: tooling cleanup, easy to reverse |
 | — | Remove the unused Cal Sans files? | Deleted `packages/ui/assets/fonts/Cal_Sans/`. Still in git history. | 2026-12-23 | [ADR 0019](../adr/0019-remove-cal-sans-files.md) |
+| P1-D1 | Spec 5.5 needs a font subsetter; section 3 lists none | `subset-font` 2.10.0, in a separate pnpm project in `tools/fonts/`, installed only by `pnpm fonts`. Generated files committed; CI checks hashes. | 2026-12-23 | [ADR 0020](../adr/0020-font-subsetting-in-a-separate-project.md) |
+| P1-D2 | Storybook brings esbuild, whose install script pnpm blocks (`strictDepBuilds`) | Denied in `allowBuilds`. The script only checks the platform binary, which pnpm already installs; Storybook builds and runs without it. | 2026-12-23 | No ADR: denying is the safe default, easy to reverse |
 | TM-Q1 | Threat model question 1: is Punycode enough for look-alike domains? | No. `UntrustedUrl` must also flag mixed-script host labels in plain language. Spec 8.2 and threat model updated. | 2026-12-23 | [ADR 0018](../adr/0018-flag-mixed-script-hosts.md) |
 | TM-Q2 | Threat model question 2: should `doctor` fail on a missing CSS import? | Yes. Every reported problem exits non-zero, as the spec says. Only the agent-pointer note never fails. | 2026-12-23 | No ADR: confirms spec section 11 |

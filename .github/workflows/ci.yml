@@ -39,11 +39,17 @@ jobs:
         run: node packages/ui/bin/check-prerequisites.cjs --profile repo
       - name: Everything is pinned
         run: pnpm check:pinned
+      - name: Generated CSS and fonts are current
+        run: pnpm check:generated
+      - name: Contrast
+        run: pnpm check:contrast
       - name: Types
         run: pnpm typecheck
       - name: Lint and format
         run: pnpm lint
-      - name: Unit tests
+      - name: Unit and Storybook tests
         run: pnpm test
       - name: Build the package
         run: pnpm build
+      - name: Build Storybook
+        run: pnpm build:storybook

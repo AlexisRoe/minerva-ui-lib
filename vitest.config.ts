@@ -1,7 +1,7 @@
 import { defineConfig } from 'vitest/config'
 
-// Phase 0: the Node "unit" project only. The Chromium "browser" project arrives with
-// the first component in Phase 2 (spec section 9, defineMinervaTestConfig).
+// Two projects: "unit" in Node, and "storybook", where every story runs in Chromium with axe
+// (spec sections 10.1 and 12). The storybook project lives in apps/docs with its dependencies.
 export default defineConfig({
   test: {
     projects: [
@@ -9,9 +9,10 @@ export default defineConfig({
         test: {
           name: 'unit',
           environment: 'node',
-          include: ['tests/**/*.test.ts', 'packages/ui/src/**/*.test.ts'],
+          include: ['tests/**/*.test.ts', 'packages/ui/src/**/*.test.ts', 'packages/ui/tests/**/*.test.ts'],
         },
       },
+      'apps/docs/vitest.config.ts',
     ],
   },
 })
