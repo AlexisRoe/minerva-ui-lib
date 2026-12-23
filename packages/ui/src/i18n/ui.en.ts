@@ -89,6 +89,10 @@ export const uiEn = {
   skipLink: {
     label: 'Skip to main content',
   },
+  table: {
+    /** What screen readers call the box around a table that is too wide for its place. */
+    scrolls: 'Table, scrolls sideways',
+  },
   toast: {
     /** The button that dismisses a toast. */
     close: 'Dismiss',
