@@ -6,7 +6,7 @@ An exact number that people type or step to, such as the days an email stays in 
 
 ## When should I use something else?
 
-- A rough position in a range: `Slider` (Phase 4).
+- A rough position in a range: `Slider`.
 - Digits that are not a quantity, such as a postcode or a code: `Input` with `inputMode="numeric"`.
 
 ## How do I import it?
