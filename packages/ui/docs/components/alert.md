@@ -20,7 +20,7 @@ import { Alert, AlertAction, AlertDescription, AlertTitle } from 'minerva-ui-lib
 ## Smallest working example
 
 ```tsx
-<Alert>
+<Alert variant="destructive">
   <AlertTitle>Reports could not be loaded</AlertTitle>
   <AlertDescription>The server did not answer. Nothing was lost.</AlertDescription>
 </Alert>
@@ -30,10 +30,12 @@ import { Alert, AlertAction, AlertDescription, AlertTitle } from 'minerva-ui-lib
 
 | Part | Renders | Notes |
 | --- | --- | --- |
-| `Alert` | `<div role="alert">` | `role="status"` waits until the reader has finished, `role="note"` announces nothing. |
+| `Alert` | `<div role="alert">` | `variant`: `default` or `destructive`. `role="status"` waits until the reader has finished, `role="note"` announces nothing. |
 | `AlertTitle` | `<div>` | |
 | `AlertDescription` | `<div>` | |
 | `AlertAction` | `<div>` | One button or link. Below the text under 640px. |
+
+`destructive` is for something that failed: the icon and the title are red, and the description keeps its ink. Data attribute: `data-variant`.
 
 An `<svg>` as the first child stands to the left of the text.
 
@@ -44,8 +46,9 @@ An `<svg>` as the first child stands to the left of the text.
 
 ## What must stay as it is, and why?
 
-- There is no red, amber or green alert. Red means a form error or an action that cannot be undone. Say in the title what is wrong.
-- Never use it for the verdict on an email.
+- Say in the title what is wrong. Red only helps people find it, and many cannot see the colour.
+- Never use the red one for the verdict on an email, or for a warning. It means that something failed (ADR 0029).
+- There is no amber or green alert.
 - Add it to the page when the thing happens. Screen readers announce what appears, not what was already there.
 - Don't make it disappear by itself. People need time to read it.
 - Don't show raw error messages from a server. They can hold details that help an attacker.

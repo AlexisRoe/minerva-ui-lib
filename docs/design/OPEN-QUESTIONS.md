@@ -39,11 +39,7 @@ None open (23 December 2026). All moved to "Decided".
 
 ## Smaller points
 
-| # | Question | Default in use |
-| --- | --- | --- |
-| P4-15 | DESIGN.md has no Alert, and red means only a form error or an action that cannot be undone (ADR 0024). shadcn has a red variant for errors | One neutral look, and the words say what is wrong: a card with 12px radius, 16px padding, the card shadow and a hairline ring, label size, the title at 500. |
-| P4-16 | DESIGN.md has no progress bar | Slider's track: 4px high, `--border`, filled with `--foreground`, never violet. It grows over 200ms. Without a known value the full bar pulses; under reduced motion it stands still at 50%. |
-| P4-17 | DESIGN.md has no loading states. Reduced motion turns every animation off (spec 5.3) | shadcn's spinner: an open circle in the colour of the text, 16px, one turn a second. Under reduced motion it stands still, so the docs ask for words beside it. Skeleton: the darker chip fill with 8px radius, pulsing over 2s, and still under reduced motion. |
+None open (23 December 2026). All moved to "Decided".
 
 ## Decided
 
@@ -116,3 +112,6 @@ None open (23 December 2026). All moved to "Decided".
 | P4-12 | DESIGN.md gave table rows only Ink Soft, −0.2px and the Panel band | Keep it as built. Label size (14px, 300), headings at 500, 40px high, 8px cell padding, so a one-line row is 36px high, hairlines between rows. The row under the pointer takes `--accent` (Panel), a selected one `--muted`. Text in `--foreground`, not `#292929`, so that it follows the ground. DESIGN.md gains "Table". | 2026-12-23 | No ADR: classes in one component, easy to reverse |
 | P4-13 | DESIGN.md had no description list | Keep it as built. Table's type and hairlines: label size (14px, 300), names at 500, 10px above and below each pair, 16px between name and value. One third to two thirds from 24rem of its own width, stacked below that. DESIGN.md gains "DescriptionList". | 2026-12-23 | No ADR: classes in one component, easy to reverse |
 | P4-14 | DESIGN.md had no empty state | Keep it as built. shadcn's layout: centred, at most 24rem wide, 24px padding, Card Title and body text. The icon tile is 40px with 8px corners in the darker chip fill, the icon 20px. No surface of its own. DESIGN.md gains "EmptyState". | 2026-12-23 | No ADR: classes in one component, easy to reverse |
+| P4-15 | DESIGN.md had no Alert, and red meant only a form error or an action that cannot be undone | Two styles. Neutral: a card with 12px radius, 16px padding, the card shadow and a hairline ring, label size, the title at 500. `destructive`, for something that failed: the same card with a red icon and title. DESIGN.md gains "Alert". | 2026-12-23 | [ADR 0029](../adr/0029-red-alert-for-failures.md) |
+| P4-16 | DESIGN.md had no progress bar | 8px high, not the 4px first built, so it is easier to see. `--border`, filled with `--foreground`, never violet. It grows over 200ms. Without a known value the full bar pulses; under reduced motion it stands still at 50%. DESIGN.md gains "Progress". | 2026-12-23 | No ADR: one class, easy to reverse |
+| P4-17 | DESIGN.md had no loading states. Reduced motion turns every animation off (spec 5.3) | Keep it as built, without an exception. Spinner: an open circle in the colour of the text, 16px, one turn a second. Skeleton: the darker chip fill with 8px radius, pulsing over 2s. Both stand still under reduced motion, so a long wait needs visible words. DESIGN.md gains "Spinner and Skeleton". | 2026-12-23 | No ADR: follows shadcn and spec 5.3 |

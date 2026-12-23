@@ -251,7 +251,7 @@ A later colour change is a minor release before 1.0, with a changelog entry and 
 | Focus ring on Paper | 2px Ink outline, 2px offset, on `:focus-visible` |
 | Toggle on-state and knob | Track Ink, knob white. Always pair with a written state. |
 | Invalid field | 2px ring in `--destructive` (red), an icon, and a red message starting with "Check this:" linked by `aria-describedby`. The label stays Ink (ADR 0023). |
-| Destructive action | A red `destructive` button, inside an Alert Dialog that names the consequence. Red means a form error or an action that cannot be undone, never an email verdict (ADR 0024). |
+| Destructive action | A red `destructive` button, inside an Alert Dialog that names the consequence. Red means a form error, an action that cannot be undone, or something that failed (`Alert`), never an email verdict (ADRs 0024, 0029). |
 | Disabled | The control at 50% opacity, with a written reason nearby at full contrast; the label is not dimmed. Prefer an explained, enabled control. |
 | Hover and active | As shadcn: the fill changes over 120ms, and a pressed button moves down 1px; reduced motion keeps it still (ADR 0023) |
 | Overlay backdrop | `--color-veil` on Paper, 60% black on Midnight |
