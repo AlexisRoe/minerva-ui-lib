@@ -29,7 +29,7 @@ import { Container } from 'minerva-ui-lib/components/container'
 | --- | --- | --- |
 | `render` | element or function | Renders another element, such as `<main>`. |
 
-At most 1152px wide, with 16px at the sides, and 24px from 640px. Other props go to the element.
+At most 1280px wide, with 16px at the sides, and 24px from 640px. Other props go to the element.
 
 ## How do I adapt it?
 

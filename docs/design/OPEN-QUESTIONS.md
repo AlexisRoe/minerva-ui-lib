@@ -39,14 +39,7 @@ None open (23 December 2026). All moved to "Decided".
 
 ## Smaller points
 
-| # | Question | Default in use |
-| --- | --- | --- |
-| P4-18 | DESIGN.md has no Accordion or Collapsible | As shadcn, in Table's type: headings 14px / 500, content 14px / 300, hairlines between the parts, no surface. It opens over 200ms, as other things that travel, and the arrow turns. Collapsible has no look of its own. |
-| P4-19 | DESIGN.md has no scrollbar. shadcn's thumb has the hairline colour, 1.37:1 on a card | A thumb of 6px in `--muted-foreground`, so it can be found, without a track. It is there whenever something can be scrolled. |
-| P4-20 | DESIGN.md says "Page max-width: not specified" | Container: a centred column of at most 1152px (Tailwind's `6xl`), with 16px at the sides and 24px from 640px. |
-| P4-21 | DESIGN.md sizes headings for its website and names no size for each level, or for phones | Heading: level 1 is 48px, level 2 32px, level 3 20px, levels 4 to 6 18px in Inter Light. `size` sets another one. The sizes stay the same on phones, and long words break. |
-| P4-22 | DESIGN.md has Roboto Mono only for step numerals | Code: Roboto Mono 14px / 600, as there, on the darker chip fill with 4px radius, as in shadcn. |
-| P4-23 | DESIGN.md has no pressed button. shadcn fills it with `muted`, which cannot be seen on Paper | Toggle and ToggleGroup: Button's measurements. When on, the ground is reversed: Ink with white words on Paper, white with dark words on Midnight, as in Switch. Never violet. |
+None open (23 December 2026). All moved to "Decided".
 
 ## Decided
 
@@ -122,3 +115,9 @@ None open (23 December 2026). All moved to "Decided".
 | P4-15 | DESIGN.md had no Alert, and red meant only a form error or an action that cannot be undone | Two styles. Neutral: a card with 12px radius, 16px padding, the card shadow and a hairline ring, label size, the title at 500. `destructive`, for something that failed: the same card with a red icon and title. DESIGN.md gains "Alert". | 2026-12-23 | [ADR 0029](../adr/0029-red-alert-for-failures.md) |
 | P4-16 | DESIGN.md had no progress bar | 8px high, not the 4px first built, so it is easier to see. `--border`, filled with `--foreground`, never violet. It grows over 200ms. Without a known value the full bar pulses; under reduced motion it stands still at 50%. DESIGN.md gains "Progress". | 2026-12-23 | No ADR: one class, easy to reverse |
 | P4-17 | DESIGN.md had no loading states. Reduced motion turns every animation off (spec 5.3) | Keep it as built, without an exception. Spinner: an open circle in the colour of the text, 16px, one turn a second. Skeleton: the darker chip fill with 8px radius, pulsing over 2s. Both stand still under reduced motion, so a long wait needs visible words. DESIGN.md gains "Spinner and Skeleton". | 2026-12-23 | No ADR: follows shadcn and spec 5.3 |
+| P4-18 | DESIGN.md had no Accordion or Collapsible | Keep it as built: Table's type, hairlines between the parts, no surface. Opens over 200ms. Collapsible has no look of its own. DESIGN.md gains "Accordion". | 2026-12-23 | No ADR: follows shadcn |
+| P4-19 | DESIGN.md had no scrollbar. The first build used `--muted-foreground`, so it could be found | Very light, as shadcn: a 6px thumb in `--border`, 1.37:1 on a card. Wheel, touch and keyboard scroll without it. The docs ask that the content shows that there is more. DESIGN.md gains "Scrollbar". | 2026-12-23 | No ADR: follows shadcn, one class |
+| P4-20 | DESIGN.md said "Page max-width: not specified" | 1280px (Tailwind's `7xl`), not the 1152px first built, for wide tables. 16px at the sides, 24px from 640px. DESIGN.md, Layout, updated. | 2026-12-23 | No ADR: one class, easy to reverse |
+| P4-21 | DESIGN.md sized headings for its website and named no size for each level, or for phones | Keep it as built: 48px, 32px, 20px, then 18px in Inter Light, on phones too. `size` sets another one. DESIGN.md gains "Heading". | 2026-12-23 | No ADR: easy to reverse |
+| P4-22 | DESIGN.md had Roboto Mono only for step numerals | Keep it as built: 14px / 600 on the darker chip fill with 4px radius. DESIGN.md gains "Code". | 2026-12-23 | No ADR: follows shadcn |
+| P4-23 | DESIGN.md had no pressed button. shadcn's `muted` fill cannot be seen on Paper | Keep it as built: the reversed ground, as in Switch. DESIGN.md gains "Toggle Button". | 2026-12-23 | No ADR: easy to reverse |

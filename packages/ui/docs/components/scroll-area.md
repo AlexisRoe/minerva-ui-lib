@@ -31,7 +31,7 @@ import { ScrollArea, ScrollBar } from 'minerva-ui-lib/components/scroll-area'
 | `ScrollArea` | Needs a height, or a width for sideways scrolling, in `className`. `aria-label` or `aria-labelledby` names the part that takes focus. |
 | `ScrollBar` | The vertical one is built in. Add `<ScrollBar orientation="horizontal" />` inside `ScrollArea` to scroll sideways. |
 
-A scrollbar is there only when there is something to scroll.
+A scrollbar is there only when there is something to scroll. It is very light.
 
 ## How do I adapt it?
 
@@ -41,6 +41,7 @@ A scrollbar is there only when there is something to scroll.
 ## What must stay as it is, and why?
 
 - Always give it a name. People who use a keyboard stop at it, and without a name they do not learn what it holds.
+- Don't rely on the scrollbar to show that there is more. Choose a height that cuts through a line, or say how many there are.
 - Don't put one inside another. The inner one catches the wheel.
 
 ## Keyboard and screen reader
