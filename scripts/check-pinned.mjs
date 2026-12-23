@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * Fails if a dependency, tool or GitHub Action is not pinned to one exact version.
+ * Fails if a dependency, tool, GitHub Action or container image is not pinned to one exact version.
  *
  *   node scripts/check-pinned.mjs [folder]
  *
@@ -72,6 +72,22 @@ function checkWorkspace(path) {
   }
 }
 
+/* The Playwright image holds the test browsers, so its tag must match the installed Playwright. */
+function playwrightVersion() {
+  const path = join(root, 'pnpm-workspace.yaml')
+  if (!existsSync(path)) return undefined
+  return /^\s+(['"]?)playwright\1:\s+(['"]?)([^\s'"#]+)\2/m.exec(readFileSync(path, 'utf8'))?.[3]
+}
+
+function checkImage(path, line, image) {
+  if (!/@sha256:[0-9a-f]{64}$/.test(image)) report(path, `line ${line} uses image ${image}, not a full sha256 digest`)
+  const tag = /^mcr\.microsoft\.com\/playwright(?::v([^-@]+))?/.exec(image)
+  const wanted = playwrightVersion()
+  if (tag && tag[1] !== wanted) {
+    report(path, `line ${line} uses the Playwright image ${tag[1] ?? 'without a version'}, but pnpm-workspace.yaml has ${wanted}`)
+  }
+}
+
 function checkWorkflow(path) {
   readFileSync(path, 'utf8')
     .split(/\r?\n/)
@@ -80,6 +96,8 @@ function checkWorkflow(path) {
       if (uses && !uses.startsWith('./') && !/@[0-9a-f]{40}$/.test(uses) && !/@sha256:[0-9a-f]{64}$/.test(uses)) {
         report(path, `line ${index + 1} uses ${uses}, not a full commit SHA`)
       }
+      const image = /^\s*(?:-\s+)?(?:image|container):\s*['"]?([^\s'"#]+)/.exec(line)?.[1]
+      if (image) checkImage(path, index + 1, image)
       if (/^\s*runs-on:.*-latest/.test(line)) report(path, `line ${index + 1} uses a "-latest" runner`)
     })
 }

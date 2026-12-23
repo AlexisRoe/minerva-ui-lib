@@ -559,7 +559,8 @@ These files are supplied. Keep them, and extend them only with a reason in the p
 | Node.js | Exact version in `.node-version`, used by CI. `engines` and `devEngines` state the minimum. |
 | GitHub Actions | Full commit SHA. Runner images by version, never `-latest`. |
 | Tools run once, such as the shadcn CLI | Exact version in the command |
-| Test browser | Comes with the pinned Playwright version |
+| Container images in workflows | Version tag plus full `sha256` digest |
+| Test browser | Comes with the pinned Playwright version. In CI, with Playwright's image of the same version (ADR 0027). |
 | `peerDependencies` | **Range with an upper limit** |
 
 **Why peer dependencies stay ranges.** They install nothing in an app that declares its own versions. They only say what the library works with. If the library demanded exactly React 19.3.1, an app on 19.3.2 would get a conflict, and every React patch would need a library release first. Apps still pin exactly, because `init` writes exact versions.
