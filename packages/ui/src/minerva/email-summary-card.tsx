@@ -1,0 +1,125 @@
+import { type ComponentProps, type ReactElement, type ReactNode, useId } from 'react'
+import { useTranslation } from 'react-i18next'
+import { DescriptionDetails, DescriptionItem, DescriptionList, DescriptionTerm } from '../components/description-list.tsx'
+import { cn } from '../lib/cn.ts'
+import { UntrustedText } from '../security/untrusted-text.tsx'
+import { UntrustedUrl } from '../security/untrusted-url.tsx'
+
+/*
+ * DESIGN.md, Email Summary Card, and threat model TM1. Everything inside the ringed card came from an
+ * attacker: it takes strings only, and each one goes through /security. Minerva's own buttons stand
+ * below the ring and never in it, so an email cannot pass as Minerva's interface. For the same reason
+ * the addresses have no copy button here.
+ *
+ * Closed on purpose (spec 6.2): no children.
+ */
+
+export type EmailSummaryCardProps = Omit<ComponentProps<'div'>, 'children' | 'dangerouslySetInnerHTML'> & {
+  /** The display name, exactly as it arrived. */
+  sender: string
+  /** The address behind the name. Show it whenever you have it: the two often disagree. */
+  address?: string | undefined
+  subject: string
+  /** When it arrived, formatted for the reader. */
+  received?: string | undefined
+  /** Shown as text, never as links. */
+  links?: readonly string[] | undefined
+  /** File names. */
+  attachments?: readonly string[] | undefined
+  /** Minerva's own buttons. They stand outside the quoted email. */
+  actions?: ReactNode
+}
+
+/** The same address can stand in an email twice, so the position is part of the key. */
+const keyed = (values: readonly string[]): { key: string; value: string }[] => values.map((value, index) => ({ key: `${index}:${value}`, value }))
+
+/** A reported or quarantined email, quoted inside a ring, with Minerva's actions below it. */
+export function EmailSummaryCard({
+  sender,
+  address,
+  subject,
+  received,
+  links = [],
+  attachments = [],
+  actions,
+  className,
+  ...rest
+}: EmailSummaryCardProps): ReactElement {
+  const { children: _children, dangerouslySetInnerHTML: _html, ...props } = rest as ComponentProps<'div'>
+  const { t } = useTranslation('ui')
+  const label = useId()
+  const row = (name: string, value: ReactNode): ReactElement => (
+    <DescriptionItem>
+      <DescriptionTerm>{t(`emailSummaryCard.${name}`)}</DescriptionTerm>
+      {value}
+    </DescriptionItem>
+  )
+  return (
+    <div data-slot="email-summary-card" className={cn('flex min-w-0 flex-col gap-4', className)} {...props}>
+      <section
+        data-slot="email-summary-card-email"
+        aria-labelledby={label}
+        className={cn(
+          'flex min-w-0 flex-col gap-3 rounded-xl bg-card p-6 text-card-foreground shadow-card-ring',
+          // The ring of the shadow cannot be seen on Midnight. The hairline there is the List Popup's.
+          'in-data-[ground=night]:shadow-card in-data-[ground=night]:ring-1 in-data-[ground=night]:ring-border',
+        )}
+      >
+        <p id={label} className="font-body text-label font-light text-muted-foreground">
+          {t('emailSummaryCard.label')}
+        </p>
+        <DescriptionList>
+          {row(
+            'subject',
+            <DescriptionDetails>
+              <UntrustedText text={subject} />
+            </DescriptionDetails>,
+          )}
+          {row(
+            'sender',
+            <DescriptionDetails>
+              <UntrustedText text={sender} />
+            </DescriptionDetails>,
+          )}
+          {address !== undefined &&
+            row(
+              'address',
+              <DescriptionDetails>
+                <UntrustedText text={address} className="break-all" />
+              </DescriptionDetails>,
+            )}
+          {received !== undefined &&
+            row(
+              'received',
+              <DescriptionDetails>
+                <UntrustedText text={received} />
+              </DescriptionDetails>,
+            )}
+          {links.length > 0 &&
+            row(
+              'links',
+              keyed(links).map(({ key, value }) => (
+                <DescriptionDetails key={key}>
+                  <UntrustedUrl url={value} copyable={false} />
+                </DescriptionDetails>
+              )),
+            )}
+          {attachments.length > 0 &&
+            row(
+              'attachments',
+              keyed(attachments).map(({ key, value }) => (
+                <DescriptionDetails key={key}>
+                  <UntrustedText text={value} />
+                </DescriptionDetails>
+              )),
+            )}
+        </DescriptionList>
+      </section>
+      {actions !== undefined && actions !== null && (
+        <div data-slot="email-summary-card-actions" className="flex flex-wrap items-center gap-2.5">
+          {actions}
+        </div>
+      )}
+    </div>
+  )
+}

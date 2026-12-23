@@ -3,6 +3,19 @@
  * language adds a file with the same keys; the type below makes a missing key a type error.
  */
 export const uiEn = {
+  activityCalendar: {
+    /** One day in words, for screen readers and below the calendar. */
+    day: '{{date}}: {{reports}}',
+    /** Below the calendar while no day is selected. */
+    month: 'This month: {{reports}}',
+    reports_zero: 'no reports',
+    reports_one: '{{count}} report',
+    reports_other: '{{count}} reports',
+  },
+  appFooter: {
+    /** What screen readers call the navigation, unless the app names it. */
+    label: 'Footer',
+  },
   breadcrumb: {
     /** What screen readers call the navigation. */
     label: 'Breadcrumb',
@@ -14,6 +27,16 @@ export const uiEn = {
     clear: 'Clear',
     /** The button that opens the list. */
     open: 'Show options',
+  },
+  emailSummaryCard: {
+    /** Says that what follows is quoted, and not Minerva speaking. */
+    label: 'Reported email',
+    subject: 'Subject',
+    sender: 'Sender',
+    address: 'Address',
+    received: 'Received',
+    links: 'Links',
+    attachments: 'Attachments',
   },
   errorPage: {
     /** The page shown instead of the app when something in it failed. */
