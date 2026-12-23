@@ -70,6 +70,12 @@ export const OnMidnight = meta.story({
     const primary = within(canvasElement).getByRole('button', { name: 'Report email' })
     await expect(getComputedStyle(primary).backgroundImage).toContain('rgb(99, 73, 234)')
     await expect(getComputedStyle(primary).boxShadow).toBe('none')
+    // Every variant shows the night focus ring (spec 6.1, rule 5).
+    for (const button of within(canvasElement).getAllByRole('button')) {
+      await userEvent.tab()
+      await expect(button).toHaveFocus()
+      await expect(getComputedStyle(button).boxShadow).toContain('rgb(44, 43, 90) 0px 0px 0px 4px')
+    }
   },
 })
 
