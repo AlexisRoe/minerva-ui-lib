@@ -302,6 +302,17 @@ Padding 12px / 16px, radius 12px, border none, shadow none, fill a `#6349EA` →
 
 Depth is carried three ways and they do not mix. On paper it is shadow: a 1px blur at −4px spread plus a 4px/8px lift at 5%, plus a 1px spread ring where a card sits on true white. Inside controls it reverses — a 1.9px inset on the toggle track, a 2px inset white line at the top edge of every button. On midnight, shadow nearly disappears and depth becomes luminance: `#0D0C27` to `#15142E` to `#1D1C3C` to `#262543`, four small steps, no blur. The dark system's one real shadow is a focus stack of three rings at 3px, 4px and 1px.
 
+## Logo
+
+The Guardian Owl is the only owl in Minerva. It appears as the logo and app icon, never as an illustration, mascot or status symbol.
+
+- **Colour:** `#242424` on paper and white cards; `#FFFFFF` on midnight. Never violet, blue or a gradient.
+- **Small sizes:** use the small version from 16px to 32px and the master above 32px.
+- **Minimum size:** symbol 16px wide; symbol with name 20px high.
+- **Clear space:** at least one eye's width on every side.
+- **Don't** rotate, outline, animate the eyes, add a beak, or place it inside a reported email.
+- **Never a verdict:** the owl does not signal "safe" or "suspicious".
+
 ## Imagery
 
 No photography, no illustration. That includes hooded hackers, padlocks, owls and goddesses. The imagery *is* the product: flat renders of the report button in Outlook, the email inspector, the quarantine list, the team overview and a lesson, drawn with the same white cards, 12px radii and hairline dividers. Sample emails use invented senders and `example.com` addresses. Connector logos (Microsoft Exchange, Google, AWS) keep their brand colours in the integrations grid — the only saturated colour on paper besides the info-blue flag. The greyscale logo rail is reserved for organisations that really use Minerva; leave it out until there are some. Faces appear only as small circular avatars. The Inspect view narrows to one frame with the email and its findings, and a video poster may repeat the headline in white and violet.

@@ -355,7 +355,7 @@ Take measurements from `DESIGN.md`. Never use the class names in its appendix.
 
 - Icons: the owner's icons come first. Build one component per SVG and export it by name from `/icons`. Fill gaps from Lucide, 1.5px stroke, 16 or 20px, so both sets look alike, and list the ones you added. Decorative by default (`aria-hidden`), labelled when `label` is passed. Never import the whole icon set.
 - **The logo is final** (owner's decision, 23 December 2026, ADR 0014). The masters are in `packages/ui/assets/logo/`: the mark (`minerva-mark-*`), a simplified small mark for 32px and below (`minerva-mark-small-*`), the lockup (`minerva-lockup-*`), the wordmark, an app tile, favicons and PNG sizes. Each SVG comes in ink, white and, where useful, `currentColor`.
-- Ship `Logo` in `/brand` with the API `variant: 'full' | 'mark'`, `title`, `size`. `full` is the lockup, `mark` the mark alone. Build both from the `currentColor` SVGs, cleaned at build time (section 5.6), so the logo takes the text colour on both grounds. Below 32px, `mark` uses the small mark. Do not draw an owl, shield or helmet.
+- Ship `Logo` in `/brand` with the API `variant: 'full' | 'mark'`, `title`, `size`. `full` is the lockup, `mark` the mark alone. Build both from the `currentColor` SVGs, cleaned at build time (section 5.6), so the logo takes the text colour on both grounds. At 32px and below, `mark` uses the small mark (DESIGN.md, Logo). Do not draw an owl, shield or helmet.
 
 ### 6.6 Icon asset generator
 
