@@ -46,7 +46,6 @@ The spec fills these gaps in DESIGN.md. They are in use unless you change them (
 
 | # | Question | Default until decided |
 | --- | --- | --- |
-| OQ5 | `.npmrc` sets `package-lock=true`, an npm setting that invites a second lockfile next to `pnpm-lock.yaml`. pnpm 12 reads its settings from `pnpm-workspace.yaml`. Remove the non-auth lines? | Leave the file. pnpm ignores these settings. |
 | OQ6 | `.nvmrc` duplicates `.node-version` (both `26.15.1`). The spec names only `.node-version`. Two copies can drift. | Keep both. Dependabot does not update either, so raise both by hand. |
 | OQ7 | Spec section 4 says `files` lists "exactly" ten entries, without `bin`. Section 11.1 puts the prerequisite script and the CLI entry in `packages/ui/bin/`. | Add `bin` to `files` in Phase 7, when the `bin` entry is wired. |
 | OQ8 | `pnpm install` lists tsdown's bundled agent skill as "awaiting approval". Approving it links tsdown's skill into `.claude/skills`. | Not approved. A person decides. |
@@ -62,3 +61,4 @@ The spec fills these gaps in DESIGN.md. They are in use unless you change them (
 | OQ2 | The logo files had arrived in `packages/icons/`. Final, and where do they live? | Final. Moved to `packages/ui/assets/logo/`. `Logo` is built from the `currentColor` SVGs, and the icon generator uses the ink mark as master. | 2026-12-23 | [ADR 0014](../adr/0014-final-logo-in-assets.md) |
 | OQ3 | Origin and licence of the logo and icon files | The owner's own work, made with AI assistance, released under MIT like the code. Recorded in `THIRD-PARTY-NOTICES.md`. | 2026-12-23 | [ADR 0015](../adr/0015-logo-under-mit.md) |
 | OQ4 | The spec is `docs/specs/INITIAL.md`, but DESIGN.md called it `SPEC.md` | Keep `INITIAL.md`. DESIGN.md now points to `docs/specs/INITIAL.md`. `NEXT-STEPS.md` is untracked and left as it is. | 2026-12-23 | No ADR: a reference fix, easy to reverse |
+| OQ5 | `.npmrc` held npm settings that pnpm 12 ignores, including `package-lock=true` | Deleted. `pnpm config get` shows the same values with and without it. `saveExact` comes from `pnpm-workspace.yaml`. | 2026-12-23 | No ADR: tooling cleanup, easy to reverse |
