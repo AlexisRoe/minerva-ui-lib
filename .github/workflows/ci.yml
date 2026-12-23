@@ -25,6 +25,14 @@ jobs:
     name: Verify
     runs-on: ubuntu-24.04
     timeout-minutes: 30
+    # Playwright's own image holds the three test browsers and their system packages, so CI doesn't
+    # download them from Ubuntu's mirror (ADR 0027). Stories run in Chromium; both CSP checks run in
+    # all three engines (OPEN-QUESTIONS P2-14). `pnpm check:pinned` fails unless the tag matches
+    # the Playwright version in pnpm-workspace.yaml. Raise both together.
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
+      # The runner's own user, not root: Firefox refuses to start as root in a folder it doesn't own.
+      options: --user 1001
     permissions:
       contents: read
     steps:
@@ -35,11 +43,6 @@ jobs:
         with:
           node-version-file: .node-version
           require-lockfile: true
-      - name: Test browsers
-        # Takes 1 to 2 minutes. A stuck download once held a run for the full 30.
-        timeout-minutes: 6
-        # Stories run in Chromium; both CSP checks run in all three engines (OPEN-QUESTIONS P2-14).
-        run: pnpm exec playwright install --with-deps chromium firefox webkit
       - name: Prerequisites
         run: node packages/ui/bin/check-prerequisites.cjs --profile repo
       - name: Everything is pinned
