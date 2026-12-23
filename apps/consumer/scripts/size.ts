@@ -2,7 +2,7 @@
 /*
  * Size budgets from spec section 12, measured as an app gets them: bundled and minified from the
  * installed tarball, gzip, React excluded. Also checks success criterion 2: an app importing only
- * Button ships no code from Dialog or i18n.
+ * Button ships no code from Dialog, i18n, router or query.
  */
 import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { gzipSync } from 'node:zlib'
@@ -22,7 +22,7 @@ const entries: Record<string, { code: string; budget: number; gate: boolean; mus
     // Raised from 15 KB by the owner, 23 December 2026 (OPEN-QUESTIONS P2-6).
     budget: 17 * KB,
     gate: true,
-    mustNotContain: ['dialog-content', 'i18next', 'useTranslation'],
+    mustNotContain: ['dialog-content', 'i18next', 'useTranslation', 'QueryClient', 'RouterProvider', 'ScrollRestoration'],
   },
   'button-dialog': {
     code: "export { Button } from 'minerva-ui-lib/components/button'\nexport * from 'minerva-ui-lib/components/dialog'\n",
@@ -30,6 +30,12 @@ const entries: Record<string, { code: string; budget: number; gate: boolean; mus
     budget: 40 * KB,
     gate: false,
     mustNotContain: ['i18next'],
+  },
+  providers: {
+    code: "export { MinervaProviders } from 'minerva-ui-lib/app'\nexport { createI18n } from 'minerva-ui-lib/i18n'\nexport { createQueryClient } from 'minerva-ui-lib/query'\n",
+    budget: 45 * KB,
+    gate: false,
+    mustNotContain: ['dialog-content', 'RouterProvider', 'ScrollRestoration'],
   },
 }
 

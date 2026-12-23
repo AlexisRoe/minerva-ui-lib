@@ -12,7 +12,7 @@ const reported = {
 }
 
 /** Every Phase 2 and 3 export, public paths only (spec 10.1). Invented data. */
-export function App(): ReactElement {
+export function Quarantine(): ReactElement {
   const [address, setAddress] = useState('')
   const [submitted, setSubmitted] = useState(false)
   const [released, setReleased] = useState(false)

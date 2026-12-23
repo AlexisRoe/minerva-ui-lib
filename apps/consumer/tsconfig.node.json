@@ -1,4 +1,4 @@
 {
   "extends": "minerva-ui-lib/tsconfig/node.json",
-  "include": ["vite.config.ts", "scripts"]
+  "include": ["vite.config.ts", "vitest.config.ts", "scripts"]
 }
