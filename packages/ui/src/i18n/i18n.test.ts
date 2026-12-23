@@ -35,6 +35,16 @@ describe('createI18n', () => {
     expect(() => createI18n({ languages: ['de'], fallback: 'en' })).toThrow(/fallback "en"/)
   })
 
+  it.each([
+    [['fr', 'de-AT', 'en'], 'de'],
+    [['DE'], 'de'],
+    [['fr'], 'en'],
+  ])('starts in the first supported language of a browser set to %j', (languages, expected) => {
+    vi.stubGlobal('navigator', { languages })
+    expect(createI18n({ languages: ['en', 'de'], fallback: 'en' }).language).toBe(expected)
+    vi.unstubAllGlobals()
+  })
+
   describe('with a language loaded on demand', () => {
     const en = { app: { hello: 'Hello' } }
 
