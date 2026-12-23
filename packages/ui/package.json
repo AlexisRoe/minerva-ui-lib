@@ -54,6 +54,10 @@
       "types": "./dist/components/checkbox.d.mts",
       "default": "./dist/components/checkbox.mjs"
     },
+    "./components/code": {
+      "types": "./dist/components/code.d.mts",
+      "default": "./dist/components/code.mjs"
+    },
     "./components/collapsible": {
       "types": "./dist/components/collapsible.d.mts",
       "default": "./dist/components/collapsible.mjs"
