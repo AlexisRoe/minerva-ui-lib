@@ -65,6 +65,7 @@ try {
       await visit(browser, storyPath('components-card', 'on-paper'), (page) => page.getByRole('heading', { name: 'Weekly summary' }).waitFor())
       await visit(browser, storyPath('components-badge', 'on-paper'), (page) => page.getByText('In quarantine').first().waitFor())
       await visit(browser, storyPath('components-avatar', 'on-paper'), (page) => page.getByText('6 people').waitFor())
+      await visit(browser, storyPath('components-table', 'on-paper'), (page) => page.getByRole('table').waitFor())
       await visit(browser, storyPath('components-field', 'invalid'), (page) => page.getByText('Check this:').waitFor())
       await visit(browser, storyPath('components-select', 'open-on-paper'), (page) => page.getByRole('listbox').waitFor())
       await visit(browser, storyPath('components-combobox', 'open-on-paper'), (page) => page.getByRole('listbox').waitFor())
