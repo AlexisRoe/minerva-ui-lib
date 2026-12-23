@@ -3,9 +3,9 @@ import type { ComponentProps, ReactElement } from 'react'
 import { withClassName } from '../lib/cn.ts'
 
 /*
- * Adapted from shadcn's base-nova ScrollArea (shadcn 4.24.1). Changes from shadcn:
- * - `aria-label` and `aria-labelledby` go to the part that takes focus, so it has a name there.
- * - The thumb is the muted ink, not the hairline, because it has to be found and dragged.
+ * Adapted from shadcn's base-nova ScrollArea (shadcn 4.24.1). Change from shadcn: `aria-label` and
+ * `aria-labelledby` go to the part that takes focus, so it has a name there. The thumb keeps shadcn's
+ * hairline colour (OPEN-QUESTIONS P4-19).
  */
 
 export type ScrollAreaProps = ComponentProps<typeof ScrollAreaPrimitive.Root>
@@ -38,7 +38,7 @@ export function ScrollBar({ className, orientation = 'vertical', ...props }: Scr
       )}
       {...props}
     >
-      <ScrollAreaPrimitive.Thumb data-slot="scroll-area-thumb" className="relative flex-1 rounded-full bg-muted-foreground" />
+      <ScrollAreaPrimitive.Thumb data-slot="scroll-area-thumb" className="relative flex-1 rounded-full bg-border" />
     </ScrollAreaPrimitive.Scrollbar>
   )
 }
