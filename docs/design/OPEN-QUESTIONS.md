@@ -39,7 +39,9 @@ None open (23 December 2026). All moved to "Decided".
 
 ## Smaller points
 
-None open (23 December 2026). All moved to "Decided".
+| # | Question | Default in use |
+| --- | --- | --- |
+| P4-15 | DESIGN.md has no Alert, and red means only a form error or an action that cannot be undone (ADR 0024). shadcn has a red variant for errors | One neutral look, and the words say what is wrong: a card with 12px radius, 16px padding, the card shadow and a hairline ring, label size, the title at 500. |
 
 ## Decided
 
