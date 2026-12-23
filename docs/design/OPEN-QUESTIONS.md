@@ -46,7 +46,6 @@ The spec fills these gaps in DESIGN.md. They are in use unless you change them (
 
 | # | Question | Default until decided |
 | --- | --- | --- |
-| OQ6 | `.nvmrc` duplicates `.node-version` (both `26.15.1`). The spec names only `.node-version`. Two copies can drift. | Keep both. Dependabot does not update either, so raise both by hand. |
 | OQ7 | Spec section 4 says `files` lists "exactly" ten entries, without `bin`. Section 11.1 puts the prerequisite script and the CLI entry in `packages/ui/bin/`. | Add `bin` to `files` in Phase 7, when the `bin` entry is wired. |
 | OQ8 | `pnpm install` lists tsdown's bundled agent skill as "awaiting approval". Approving it links tsdown's skill into `.claude/skills`. | Not approved. A person decides. |
 | OQ9 | This machine runs pnpm 12.16.1. The repository pins 12.30.1 (`packageManager` and the lockfile). Installs work, because `devEngines` asks for 12.0.0 or newer, but local and CI versions differ. | Run `pnpm self-update 12.30.1` when convenient. |
@@ -62,3 +61,4 @@ The spec fills these gaps in DESIGN.md. They are in use unless you change them (
 | OQ3 | Origin and licence of the logo and icon files | The owner's own work, made with AI assistance, released under MIT like the code. Recorded in `THIRD-PARTY-NOTICES.md`. | 2026-12-23 | [ADR 0015](../adr/0015-logo-under-mit.md) |
 | OQ4 | The spec is `docs/specs/INITIAL.md`, but DESIGN.md called it `SPEC.md` | Keep `INITIAL.md`. DESIGN.md now points to `docs/specs/INITIAL.md`. `NEXT-STEPS.md` is untracked and left as it is. | 2026-12-23 | No ADR: a reference fix, easy to reverse |
 | OQ5 | `.npmrc` held npm settings that pnpm 12 ignores, including `package-lock=true` | Deleted. `pnpm config get` shows the same values with and without it. `saveExact` comes from `pnpm-workspace.yaml`. | 2026-12-23 | No ADR: tooling cleanup, easy to reverse |
+| OQ6 | `.nvmrc` duplicated `.node-version` | Deleted. `.node-version` is the one source, read by CI (`pnpm/setup`), Cloudflare, fnm and mise. nvm users run `nvm use 26`. | 2026-12-23 | No ADR: tooling cleanup, easy to reverse |
