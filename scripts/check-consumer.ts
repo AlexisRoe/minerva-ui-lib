@@ -166,9 +166,11 @@ try {
   await server.close()
 }
 
+// Listen on IPv4 explicitly. In a container "localhost" can mean ::1 to the server and 127.0.0.1 to
+// the client. The browsers still open http://localhost.
 for (const [name, args, url] of [
-  ['vite preview', ['preview', '--port', '4173'], 'http://localhost:4173/'],
-  ['vite dev server', [], 'http://localhost:5173/'],
+  ['vite preview', ['preview', '--host', '127.0.0.1', '--port', '4173'], 'http://localhost:4173/'],
+  ['vite dev server', ['--host', '127.0.0.1'], 'http://localhost:5173/'],
 ] as const) {
   const child = startVite([...args])
   try {
