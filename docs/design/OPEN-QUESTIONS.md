@@ -42,6 +42,7 @@ None open (23 December 2026). All moved to "Decided".
 | # | Question | Default in use |
 | --- | --- | --- |
 | P4-15 | DESIGN.md has no Alert, and red means only a form error or an action that cannot be undone (ADR 0024). shadcn has a red variant for errors | One neutral look, and the words say what is wrong: a card with 12px radius, 16px padding, the card shadow and a hairline ring, label size, the title at 500. |
+| P4-16 | DESIGN.md has no progress bar | Slider's track: 4px high, `--border`, filled with `--foreground`, never violet. It grows over 200ms. Without a known value the full bar pulses; under reduced motion it stands still at 50%. |
 
 ## Decided
 
