@@ -7,6 +7,12 @@ export const uiEn = {
     /** Starts every error message (spec 5.3, "Invalid field"). */
     errorPrefix: 'Check this:',
   },
+  numberField: {
+    decrease: 'Decrease',
+    increase: 'Increase',
+    /** What screen readers call the input, instead of "edit text". */
+    role: 'Number field',
+  },
   security: {
     hidden: {
       /** Read by screen readers and shown on hover for each marker in untrusted text. */

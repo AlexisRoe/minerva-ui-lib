@@ -7,7 +7,7 @@ A single line of text: an email address, a name, a search term.
 ## When should I use something else?
 
 - Several lines: `Textarea` (Phase 4).
-- A number with steps: `NumberField` (Phase 4).
+- A number with steps: `NumberField`.
 - A choice from a list: `Select` or `Combobox` (Phase 4).
 
 ## How do I import it?
