@@ -85,6 +85,7 @@ try {
       await visit(browser, storyPath('components-section', 'on-paper'), (page) => page.getByRole('region').first().waitFor())
       await visit(browser, storyPath('components-heading', 'on-paper'), (page) => page.getByRole('heading').first().waitFor())
       await visit(browser, storyPath('components-text', 'on-paper'), (page) => page.getByText('Your team reported 12 emails.').waitFor())
+      await visit(browser, storyPath('components-code', 'on-paper'), (page) => page.getByText('Reply-To').waitFor())
       await visit(browser, storyPath('components-field', 'invalid'), (page) => page.getByText('Check this:').waitFor())
       await visit(browser, storyPath('components-select', 'open-on-paper'), (page) => page.getByRole('listbox').waitFor())
       await visit(browser, storyPath('components-combobox', 'open-on-paper'), (page) => page.getByRole('listbox').waitFor())
