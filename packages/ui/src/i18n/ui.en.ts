@@ -19,6 +19,10 @@ export const uiEn = {
     /** Starts every error message (spec 5.3, "Invalid field"). */
     errorPrefix: 'Check this:',
   },
+  navigationMenu: {
+    /** What screen readers call the navigation, unless the app names it. */
+    label: 'Main',
+  },
   numberField: {
     decrease: 'Decrease',
     increase: 'Increase',

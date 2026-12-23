@@ -42,6 +42,7 @@ None open (23 December 2026). All moved to "Decided".
 | # | Question | Default in use |
 | --- | --- | --- |
 | P4-7 | DESIGN.md has no Tabs | shadcn's two variants. The track is the darker chip fill (`--secondary-on-card`: `#EAEAEB`, white at 10% on Midnight), because `muted` is one step from Paper and cannot be seen. 12px track, 8px tabs, 4px between. The active tab is white with the card shadow; on Midnight a second 10% of white. The `line` variant has a 2px line in `--foreground`. |
+| P4-8 | DESIGN.md has no main navigation, only "nav anchors" in Link Ink | shadcn's NavigationMenu. Rows look like the ghost button, 36px high with 8px corners, in `--foreground`. The current page has the darker chip fill and weight 500. The panel is a List Popup and moves over 200ms, like Drawer and Toast; shadcn takes 350ms. |
 | P4-9 | DESIGN.md has no skip link | While it has focus, a List Popup surface at the top left, 16px from the edges: 12px radius, the card shadow and hairline ring, a button label, 36px high. |
 
 ## Decided

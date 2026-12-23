@@ -109,7 +109,9 @@ export default definePreview({
     if (calls.length > 0) throw new Error(`console.error was called:\n${calls.map((c) => c.map(String).join(' ')).join('\n')}`)
     // Overlays render in a portal on body, so check the whole document while one is open.
     const overlayOpen =
-      document.querySelector('[role=dialog], [role=alertdialog], [role=listbox], [role=menu], [data-slot=tooltip-content], [data-slot=toast]') !== null
+      document.querySelector(
+        '[role=dialog], [role=alertdialog], [role=listbox], [role=menu], [data-slot=tooltip-content], [data-slot=navigation-menu-popup], [data-slot=toast]',
+      ) !== null
     await assertContrast(overlayOpen ? document.body : canvasElement)
   },
 })
