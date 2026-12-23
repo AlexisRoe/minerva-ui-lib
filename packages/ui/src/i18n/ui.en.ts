@@ -3,6 +3,12 @@
  * language adds a file with the same keys; the type below makes a missing key a type error.
  */
 export const uiEn = {
+  combobox: {
+    /** The button that empties the field. */
+    clear: 'Clear',
+    /** The button that opens the list. */
+    open: 'Show options',
+  },
   field: {
     /** Starts every error message (spec 5.3, "Invalid field"). */
     errorPrefix: 'Check this:',

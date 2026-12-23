@@ -28,6 +28,13 @@ export function Field({ className, ...props }: FieldProps): ReactElement {
   )
 }
 
+export type FieldItemProps = ComponentProps<typeof FieldPrimitive.Item>
+
+/** One option of a group inside the field, such as a radio button with its own FieldLabel. */
+export function FieldItem({ className, ...props }: FieldItemProps): ReactElement {
+  return <FieldPrimitive.Item data-slot="field-item" className={withClassName('flex flex-col gap-2', className)} {...props} />
+}
+
 export type FieldLabelProps = ComponentProps<typeof FieldPrimitive.Label>
 
 /** The field's visible name. Every field needs one. */
