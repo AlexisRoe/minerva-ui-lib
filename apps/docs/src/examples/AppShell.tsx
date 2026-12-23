@@ -38,7 +38,8 @@ function Brand(): ReactElement {
 export function AppShell({ current, onNavigate, defaultOpen, children }: AppShellProps): ReactElement {
   const go = (href: string) => ({
     href,
-    active: href === current,
+    // A page below, such as one booking, marks the entry it belongs to.
+    active: href === current || current.startsWith(`${href}/`),
     onClick: (event: MouseEvent) => {
       if (event.ctrlKey || event.metaKey || event.shiftKey) return
       event.preventDefault()

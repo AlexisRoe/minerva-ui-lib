@@ -2,6 +2,8 @@
 
 Whole screens after screenshots from the owner, built with the library's components. All names, addresses and figures are invented. The gauge in `Insights.tsx` is a drawing in place of a chart.
 
+`App.tsx` is one app, shown twice: "Desktop app", and "Desktop app on a phone" at 320px. There the navigation is a bar at the top, and the content a white card with 8px around it.
+
 ## Not in the library yet
 
 | Part | How it could be built | New dependency |
