@@ -97,7 +97,7 @@ async function useTheApp(page: Page): Promise<void> {
   const email = page.getByRole('region', { name: 'Reported email' })
   await email.getByText('U+202E').waitFor()
   if ((await email.locator('img, a').count()) > 0) throw new Error('Hostile content in the reported email became markup.')
-  await email.getByText('The address is evil.example.').waitFor()
+  await email.getByText('evil.example', { exact: true }).waitFor()
   // The copy button works under the policy. The browser may refuse the clipboard; both outcomes are text.
   await email.getByRole('button', { name: 'Copy address' }).click()
   await email

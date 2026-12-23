@@ -39,7 +39,6 @@ Defaults chosen while building `/security` (23 December 2026). Each is one line 
 
 | # | Question | Default until decided |
 | --- | --- | --- |
-| P3-5 | Notes in `UntrustedUrl` beyond the spec | Added "The text before “@” is not the address" for `https://good.example@evil.example`: the real host is already emphasised, and the note says why in words. |
 | P3-6 | Which characters `safeRedirectPath` and `SafeLink` refuse besides the spec's list | All control, invisible formatting (bidi included), surrogate and line or paragraph separator characters, in every percent-decoded layer, query included; backslashes in the path; dot segments that resolve to `//`; over 2,048 characters. `SafeLink` also refuses `https://name@host`. |
 
 ## Smaller points
@@ -104,3 +103,4 @@ None open (23 December 2026).
 | P3-2 | Spec 8.2 says `UntrustedText` "truncates at a set length" without a number | Keep the defaults: 300 characters for `UntrustedText`, counted as graphemes; 200 for path, query and fragment in `UntrustedUrl`, which never cuts the host. Both are `maxLength` props. | 2026-12-23 | No ADR: a default, one prop each |
 | P3-3 | `SafeLink` needs a link style before Link exists (Phase 4) | Keep shadcn's link: `text-foreground`, always underlined (spec 6.1, rule 6), `underline-offset-4`, thicker on hover. Link in Phase 4 shares it. | 2026-12-23 | No ADR: follows shadcn, classes in one component |
 | P3-4 | ADR 0018 flags "every host label that mixes scripts". Japanese, Chinese and Korean names combine Han with kana, Hangul or Bopomofo by design | Keep as built. Han with kana, Hangul or Bopomofo is not flagged (UTS 39 "highly restrictive"); every other mix is, Latin with Han included. Whole-script look-alikes such as all-Cyrillic `аррӏе.com` get the Punycode note only. Labels are not compared with each other. | 2026-12-23 | No ADR: applies ADR 0018 as written, per label |
+| P3-5 | Notes in `UntrustedUrl` beyond the spec | Removed. Judging an address belongs to the backend; the frontend only renders safely. `UntrustedUrl` still emphasises the real host and shows the text before `@` muted, as spec 8.2 asks. | 2026-12-23 | No ADR: removes an addition beyond the spec |

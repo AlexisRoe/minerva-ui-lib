@@ -53,9 +53,10 @@ function scriptList(labels: readonly MixedLabel[], language: string | undefined)
 
 /**
  * Shows an address from a hostile source as text, never as a link (spec 8.2). The host the
- * browser would really visit is emphasised, a non-ASCII host is shown in Punycode, and plain
- * notes say when a host name mixes alphabets (ADR 0018) or hides behind text before `@`. The copy
- * button copies a defanged form.
+ * browser would really visit is emphasised, also when text before `@` imitates another host, a
+ * non-ASCII host is shown in Punycode, and a plain note says when a host name mixes alphabets
+ * (ADR 0018). The copy button copies a defanged form. Judging an address is the backend's job
+ * (OPEN-QUESTIONS P3-5): this component only shows it safely.
  *
  * Closed on purpose (spec 6.2): it takes a string, not children.
  */
@@ -98,7 +99,6 @@ export function UntrustedUrl(props: UntrustedUrlProps): ReactElement {
       data-slot="untrusted-url"
       data-mixed-script={mixedLabels.length > 0 || undefined}
       data-punycode={punycode || undefined}
-      data-userinfo={parts.userinfo ? '' : undefined}
       className={cn('inline-flex max-w-full flex-col items-start gap-1.5 font-body text-foreground', className)}
       {...rest}
     >
@@ -126,7 +126,6 @@ export function UntrustedUrl(props: UntrustedUrlProps): ReactElement {
           {t('security.truncated', { shown: restShort.shown, total: restShort.total })}
         </span>
       )}
-      {parts.userinfo && <Note>{t('security.url.userinfo', { host: parts.host })}</Note>}
       {mixedLabels.length > 0 && <Note>{t('security.url.mixedScript', { scripts: scriptList(mixedLabels, i18n.language) })}</Note>}
       {punycode && <Note>{t('security.url.punycode')}</Note>}
       {copyable && (

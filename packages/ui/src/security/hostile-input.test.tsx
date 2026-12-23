@@ -313,7 +313,7 @@ describe('UntrustedUrl', () => {
   it('emphasises the real host after a name before @', () => {
     const html = render(<UntrustedUrl url="https://www.paypal.com@evil.example/login" />)
     expect(host(html)).toBe('evil.example')
-    expect(html).toContain('The text before “@” is not the address. The address is evil.example.')
+    expect(html).toMatch(/data-slot="untrusted-url-userinfo"[^>]*>.*www\.paypal\.com.*@<\/span>/s)
   })
 
   it.each([

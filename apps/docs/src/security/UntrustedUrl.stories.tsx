@@ -35,7 +35,6 @@ async function checkSamples(canvasElement: HTMLElement): Promise<void> {
   await expect(canvas.getByText('xn--pypal-4ve.example.com')).toBeVisible()
   await expect(canvas.getByText('This name mixes alphabets: Latin and Cyrillic.')).toBeVisible()
   await expect(canvas.getByText('evil.example')).toBeVisible()
-  await expect(canvas.getByText('The text before “@” is not the address. The address is evil.example.')).toBeVisible()
   await expect(canvas.getByText('javascript:alert(document.domain)')).toBeVisible()
   // Only addresses with a host get a copy button.
   await expect(canvas.getAllByRole('button', { name: 'Copy address' })).toHaveLength(2)

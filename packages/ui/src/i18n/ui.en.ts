@@ -47,8 +47,6 @@ export const uiEn = {
       /** `scripts` is a list such as "Latin and Cyrillic", in the reader's language. */
       mixedScript: 'This name mixes alphabets: {{scripts}}.',
       punycode: 'International address, shown in its coded form (Punycode).',
-      /** `host` is the real host name. */
-      userinfo: 'The text before “@” is not the address. The address is {{host}}.',
       copy: 'Copy address',
       copied: 'Copied in a form that does not open as a link.',
       copyFailed: 'Could not copy. Select the address and copy it by hand.',

@@ -2,7 +2,7 @@
 
 ## What is it for?
 
-Showing a link from a hostile source, such as a reported email, so a reader can judge it safely. It shows the address as text, **never as a link**. It emphasises the host the browser would really visit, shows a non-ASCII host in Punycode, and says in plain words when something is built to mislead.
+Showing a link from a hostile source, such as a reported email, so a reader can judge it safely. It shows the address as text, **never as a link**. It emphasises the host the browser would really visit, shows a non-ASCII host in Punycode, and says in plain words when a host name mixes alphabets. It shows the address; judging it is the backend's job.
 
 ## When should I use something else?
 
@@ -34,7 +34,7 @@ Every other `<span>` prop is passed on, except `children`, `dangerouslySetInnerH
 
 What it shows:
 
-- **The real host**, emphasised, as the browser's URL parser reads it. `https://login.example.com@evil.example/` shows `evil.example`, with the note "The text before “@” is not the address."
+- **The real host**, emphasised, as the browser's URL parser reads it. In `https://login.example.com@evil.example/`, `evil.example` is emphasised and the text before `@` is shown muted.
 - **Punycode** for a non-ASCII host, with the note "International address, shown in its coded form (Punycode)."
 - **Mixed alphabets** in one part of the host name, such as a Cyrillic "а" among Latin letters: "This name mixes alphabets: Latin and Cyrillic." Script names come from the browser, in the reader's language. Japanese, Chinese and Korean names that combine Han with their own scripts are not flagged ([ADR 0018](https://github.com/AlexisRoe/minerva-ui-lib/blob/main/docs/adr/0018-flag-mixed-script-hosts.md)).
 - **Hidden characters** in the path as markers, as in `UntrustedText`.
@@ -42,7 +42,7 @@ What it shows:
 
 The copy button copies a defanged form, `hxxps://example[.]com/path`, so pasting it into a ticket or chat makes no working link. A status line says whether copying worked.
 
-State attributes on the root: `data-mixed-script`, `data-punycode`, `data-userinfo`.
+State attributes on the root: `data-mixed-script`, `data-punycode`.
 
 ## How do I adapt it?
 
