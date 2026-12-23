@@ -65,6 +65,12 @@ export const uiEn = {
       copyFailed: 'Could not copy. Select the address and copy it by hand.',
     },
   },
+  toast: {
+    /** The button that dismisses a toast. */
+    close: 'Dismiss',
+    /** What screen readers call the corner where toasts appear. */
+    region: 'Notifications',
+  },
 } as const
 
 type Strings<T> = { readonly [K in keyof T]: T[K] extends string ? string : Strings<T[K]> }

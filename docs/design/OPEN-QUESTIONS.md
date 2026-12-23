@@ -43,6 +43,7 @@ None open (23 December 2026). All moved to "Decided".
 | --- | --- | --- |
 | P4-4 | DESIGN.md has no Drawer | The Dialog's surface, padding and 16px radius on the inner corners. It slides over 120ms, like Dialog; shadcn takes 450ms. A side drawer is three quarters of the screen, at most 24rem, and a top or bottom one leaves 6rem free, as in shadcn. |
 | P4-5 | DESIGN.md has no Tooltip | shadcn's: the ground reversed, so Ink with a Paper label, and white with a Midnight label on Midnight. 8px radius, caption size, an 8px arrow, at most 20rem wide. |
+| P4-6 | DESIGN.md has no Toast | List Popup's surface and hairline ring, 12px radius, 16px padding, bottom right and 24rem wide, across the bottom on phones. Toasts stand in a list, at most three; shadcn stacks them and opens the stack on hover. No icons or colours by type. |
 
 ## Decided
 
