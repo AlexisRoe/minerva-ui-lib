@@ -60,6 +60,7 @@ try {
       await visit(browser, storyPath('components-breadcrumb', 'on-paper'), (page) => page.getByRole('navigation', { name: 'Breadcrumb' }).waitFor())
       await visit(browser, storyPath('components-tabs', 'on-paper'), (page) => page.getByRole('tablist').waitFor())
       await visit(browser, storyPath('components-pagination', 'on-paper'), (page) => page.getByRole('navigation', { name: 'Pagination' }).waitFor())
+      await visit(browser, storyPath('components-navigationmenu', 'open-on-paper'), (page) => page.getByRole('link', { name: 'Phishing' }).waitFor())
       await visit(browser, storyPath('components-skiplink', 'on-paper'), (page) => page.getByRole('link', { name: 'Skip to main content' }).waitFor())
       await visit(browser, storyPath('components-field', 'invalid'), (page) => page.getByText('Check this:').waitFor())
       await visit(browser, storyPath('components-select', 'open-on-paper'), (page) => page.getByRole('listbox').waitFor())

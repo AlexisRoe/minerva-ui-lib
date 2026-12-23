@@ -74,6 +74,10 @@
       "types": "./dist/components/link.d.mts",
       "default": "./dist/components/link.mjs"
     },
+    "./components/navigation-menu": {
+      "types": "./dist/components/navigation-menu.d.mts",
+      "default": "./dist/components/navigation-menu.mjs"
+    },
     "./components/number-field": {
       "types": "./dist/components/number-field.d.mts",
       "default": "./dist/components/number-field.mjs"
