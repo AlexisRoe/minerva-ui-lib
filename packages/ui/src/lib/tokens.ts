@@ -300,8 +300,8 @@ export const shadows: readonly ScalarToken[] = [
   { name: 'tile', value: 'rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.06) 0px 0px 2px 0px', role: UNDESCRIBED },
   {
     name: 'focus-night',
-    value: 'rgb(43, 37, 75) 0px 0px 0px 3px, rgb(194, 146, 255) 0px 0px 0px 4px, rgb(12, 6, 30) 0px 0px 0px 1px',
-    role: 'Focus ring on midnight.',
+    value: 'rgb(43, 37, 75) 0px 0px 0px 2px, rgb(194, 146, 255) 0px 0px 0px 4px, rgb(12, 6, 30) 0px 0px 0px 1px',
+    role: 'Focus ring on Midnight: a 2px gap, then a 2px line, as strong as on Paper.',
   },
 ]
 

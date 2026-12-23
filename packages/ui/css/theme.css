@@ -106,7 +106,7 @@
   --shadow-inset-light: rgb(255, 255, 255) 0px 2px 0px 0px inset;
   --shadow-track: rgba(0, 0, 0, 0.16) 0px 1px 1.9px 0px inset;
   --shadow-tile: rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.06) 0px 0px 2px 0px;
-  --shadow-focus-night: rgb(43, 37, 75) 0px 0px 0px 3px, rgb(194, 146, 255) 0px 0px 0px 4px, rgb(12, 6, 30) 0px 0px 0px 1px;
+  --shadow-focus-night: rgb(43, 37, 75) 0px 0px 0px 2px, rgb(194, 146, 255) 0px 0px 0px 4px, rgb(12, 6, 30) 0px 0px 0px 1px;
 }
 
 /* Semantic classes follow the ground. Card (#FFFFFF) is the Paper value of --card. */
@@ -223,7 +223,7 @@
   --weekday-ink: #6B7280;
   --day-selected-ink: #FFFFFF;
   --toggle-track: #898989;
-  --focus-ring-night: rgb(43, 37, 75) 0px 0px 0px 3px, rgb(194, 146, 255) 0px 0px 0px 4px, rgb(12, 6, 30) 0px 0px 0px 1px;
+  --focus-ring-night: rgb(43, 37, 75) 0px 0px 0px 2px, rgb(194, 146, 255) 0px 0px 0px 4px, rgb(12, 6, 30) 0px 0px 0px 1px;
   --primary-fill: linear-gradient(#292929, #242424);
   --primary-inset: rgba(255, 255, 255, 0.15) 0px 2px 0px 0px inset;
 }
@@ -270,7 +270,7 @@
   --weekday-ink: #6B7280;
   --day-selected-ink: #FFFFFF;
   --toggle-track: #898989;
-  --focus-ring-night: rgb(43, 37, 75) 0px 0px 0px 3px, rgb(194, 146, 255) 0px 0px 0px 4px, rgb(12, 6, 30) 0px 0px 0px 1px;
+  --focus-ring-night: rgb(43, 37, 75) 0px 0px 0px 2px, rgb(194, 146, 255) 0px 0px 0px 4px, rgb(12, 6, 30) 0px 0px 0px 1px;
   --primary-fill: linear-gradient(#6349EA, #845CDE);
   --primary-inset: none;
 }
