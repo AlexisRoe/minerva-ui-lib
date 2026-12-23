@@ -33,7 +33,8 @@ const entries: Record<string, { code: string; budget: number; gate: boolean; mus
   },
   providers: {
     code: "export { MinervaProviders } from 'minerva-ui-lib/app'\nexport { createI18n } from 'minerva-ui-lib/i18n'\nexport { createQueryClient } from 'minerva-ui-lib/query'\n",
-    budget: 45 * KB,
+    // Raised from 45 KB by the owner, 23 December 2026 (ADR 0030).
+    budget: 62 * KB,
     gate: false,
     mustNotContain: ['dialog-content', 'RouterProvider', 'ScrollRestoration'],
   },

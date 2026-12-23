@@ -39,13 +39,7 @@ None open (23 December 2026). All moved to "Decided".
 
 ## Phase 5 points
 
-| # | Question | Default in use |
-| --- | --- | --- |
-| P5-1 | `MinervaProviders` with i18n and query is 59.7 KB, over its 45 KB budget (spec 12). Without the Toaster the same parts are 43.4 KB. `toast={false}` does not make it smaller, because the import stays. | Built as spec section 7 says, Toaster included. The size check reports the overrun and does not fail (a gate from Phase 8). Options: raise the budget to 62 KB (recommended, because most apps show toasts), or take the Toaster out of `MinervaProviders` and let apps add it. |
-| P5-2 | DESIGN.md has no error or not-found page. | `EmptyState` centred on the ground, with one primary button. No icon and no red. The words are in `ui.en.ts`. |
-| P5-3 | Spec 9 does not say which test files belong to which Vitest project. | `*.test.ts` runs in Node, `*.test.tsx` in Chromium. |
-| P5-4 | Spec 9 asks to fail on "an unhandled request". | `fetch` and `XMLHttpRequest`, which covers API calls. Images, styles, WebSockets and `sendBeacon` are not watched. |
-| P5-5 | Spec 7 does not say what happens to keys stored by an older version of a store. | They are ignored. There is no migration hook until an app needs one. |
+None open (23 December 2026). All moved to "Decided".
 
 ## Smaller points
 
@@ -131,3 +125,8 @@ None open (23 December 2026). All moved to "Decided".
 | P4-21 | DESIGN.md sized headings for its website and named no size for each level, or for phones | Keep it as built: 48px, 32px, 20px, then 18px in Inter Light, on phones too. `size` sets another one. DESIGN.md gains "Heading". | 2026-12-23 | No ADR: easy to reverse |
 | P4-22 | DESIGN.md had Roboto Mono only for step numerals | Keep it as built: 14px / 600 on the darker chip fill with 4px radius. DESIGN.md gains "Code". | 2026-12-23 | No ADR: follows shadcn |
 | P4-23 | DESIGN.md had no pressed button. shadcn's `muted` fill cannot be seen on Paper | Keep it as built: the reversed ground, as in Switch. DESIGN.md gains "Toggle Button". | 2026-12-23 | No ADR: easy to reverse |
+| P5-1 | `MinervaProviders` with i18n and query was 59.7 KB against a budget of 45 KB; 43.4 KB without the Toaster | Budget raised to 62 KB. The Toaster stays built in. Spec 12 updated. | 2026-12-23 | [ADR 0030](../adr/0030-phase-5-review-decisions.md) |
+| P5-2 | DESIGN.md had no error or not-found page | `EmptyState` centred on the ground with one primary button, and, changed from the first build, an icon in ink: `CircleAlert` and `FileQuestionMark`. DESIGN.md gains "Error and Not-Found Pages". | 2026-12-23 | No ADR: one internal component, easy to reverse |
+| P5-3 | Spec 9 did not say which test files belong to which Vitest project | `*.test.ts` runs in Node, `*.test.tsx` in Chromium. Spec 9 updated. | 2026-12-23 | [ADR 0030](../adr/0030-phase-5-review-decisions.md) |
+| P5-4 | Spec 9 asks to fail on "an unhandled request" | `fetch` and `XMLHttpRequest` only. Images, styles, WebSocket, EventSource and `sendBeacon` are not watched. Spec 9 updated. | 2026-12-23 | No ADR: more can be added later |
+| P5-5 | Spec 7 did not say what happens to keys stored by an older version of a store | They are ignored. No migration until an app needs one. | 2026-12-23 | No ADR: an addition later breaks nothing |

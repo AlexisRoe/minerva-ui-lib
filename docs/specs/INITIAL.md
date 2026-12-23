@@ -595,7 +595,7 @@ It returns a normal Vite config and accepts `overrides`, merged last. If an over
 
 ### Vitest: `defineMinervaTestConfig()`
 
-Two projects: `unit` in Node, and `browser` in Chromium through Playwright. Setup fails a test on `console.error`, on an unhandled request, and on a missing translation key.
+Two projects: `unit` in Node for `*.test.ts`, and `browser` in Chromium through Playwright for `*.test.tsx` (ADR 0030). Setup fails a test on `console.error`, on an unhandled `fetch` or `XMLHttpRequest`, and on a missing translation key.
 
 ### TypeScript
 
@@ -854,7 +854,7 @@ Port these tests, which pass with the supplied script on Linux **[verified]**: N
 | --- | --- |
 | Button only | 17 KB (prototype: 12.3 KB; raised from 15 KB by the owner, 23 December 2026) |
 | Button and Dialog | 40 KB (raised from 35 KB by the owner, 23 December 2026) |
-| `MinervaProviders` with i18n and query | 45 KB |
+| `MinervaProviders` with i18n and query | 62 KB (raised from 45 KB by the owner, 23 December 2026, ADR 0030) |
 | CSS for the consumer app | 25 KB |
 
 If a budget proves wrong after an honest attempt, report the measured number and the cause. Do not raise it yourself.

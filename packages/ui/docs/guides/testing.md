@@ -18,7 +18,7 @@ In both, a test fails when
 
 - something calls `console.error`,
 - a translation is missing,
-- code sends a request that the test did not mock, with `fetch` or `XMLHttpRequest`. The request is never sent.
+- code sends a request that the test did not mock, with `fetch` or `XMLHttpRequest`. The request is never sent. Images, styles, WebSocket, EventSource and `sendBeacon` are not watched.
 
 When a test expects one of these, replace the function first, and restore it afterwards:
 
