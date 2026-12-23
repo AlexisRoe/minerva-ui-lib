@@ -130,6 +130,10 @@
       "types": "./dist/components/select.d.mts",
       "default": "./dist/components/select.mjs"
     },
+    "./components/skeleton": {
+      "types": "./dist/components/skeleton.d.mts",
+      "default": "./dist/components/skeleton.mjs"
+    },
     "./components/skip-link": {
       "types": "./dist/components/skip-link.d.mts",
       "default": "./dist/components/skip-link.mjs"

@@ -6,8 +6,8 @@ Fills the place of a list or a page that has nothing to show: says why, and what
 
 ## When should I use something else?
 
-- Something went wrong: `Alert` (Phase 4, Feedback). An error is not an empty list.
-- Still loading: `Skeleton` or `Spinner` (Phase 4, Feedback).
+- Something went wrong: `Alert`. An error is not an empty list.
+- Still loading: `Skeleton` or `Spinner`.
 
 ## How do I import it?
 
