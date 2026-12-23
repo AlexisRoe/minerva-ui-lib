@@ -93,6 +93,10 @@ export const uiEn = {
   skipLink: {
     label: 'Skip to main content',
   },
+  spinner: {
+    /** Hidden text for screen readers. */
+    loading: 'Loading',
+  },
   table: {
     /** What screen readers call the box around a table that is too wide for its place. */
     scrolls: 'Table, scrolls sideways',

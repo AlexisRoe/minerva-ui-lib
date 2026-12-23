@@ -43,6 +43,7 @@ None open (23 December 2026). All moved to "Decided".
 | --- | --- | --- |
 | P4-15 | DESIGN.md has no Alert, and red means only a form error or an action that cannot be undone (ADR 0024). shadcn has a red variant for errors | One neutral look, and the words say what is wrong: a card with 12px radius, 16px padding, the card shadow and a hairline ring, label size, the title at 500. |
 | P4-16 | DESIGN.md has no progress bar | Slider's track: 4px high, `--border`, filled with `--foreground`, never violet. It grows over 200ms. Without a known value the full bar pulses; under reduced motion it stands still at 50%. |
+| P4-17 | DESIGN.md has no loading states. Reduced motion turns every animation off (spec 5.3) | shadcn's spinner: an open circle in the colour of the text, 16px, one turn a second. Under reduced motion it stands still, so the docs ask for words beside it. Skeleton: the darker chip fill with 8px radius, pulsing over 2s, and still under reduced motion. |
 
 ## Decided
 

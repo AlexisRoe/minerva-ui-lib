@@ -138,6 +138,10 @@
       "types": "./dist/components/slider.d.mts",
       "default": "./dist/components/slider.mjs"
     },
+    "./components/spinner": {
+      "types": "./dist/components/spinner.d.mts",
+      "default": "./dist/components/spinner.mjs"
+    },
     "./components/switch": {
       "types": "./dist/components/switch.d.mts",
       "default": "./dist/components/switch.mjs"
