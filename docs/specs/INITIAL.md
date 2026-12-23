@@ -917,7 +917,7 @@ Continue with the default on these unless the owner says otherwise.
 | Q2 | Languages at launch | English, with the structure ready for more |
 | Q3 | Logo | Decided 23 December 2026: final, in `packages/ui/assets/logo/` (section 6.5, ADR 0014) |
 | Q4 | Code host | GitHub |
-| Q5 | Copyright name in `LICENSE` | "Minerva contributors" |
+| Q5 | Copyright name in `LICENSE` | Decided 23 December 2026: the owner's name, as `LICENSE` states |
 | Q6 | Final values for the seven colours in 5.2 | Decide after testing, before 1.0 |
 
 ---

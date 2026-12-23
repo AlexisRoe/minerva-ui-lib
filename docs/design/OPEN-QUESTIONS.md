@@ -46,7 +46,6 @@ The spec fills these gaps in DESIGN.md. They are in use unless you change them (
 
 | # | Question | Default until decided |
 | --- | --- | --- |
-| OQ11 | `LICENSE` names "Alexis Roehrling" as the copyright holder. Spec section 15, Q5 defaults to "Minerva contributors". Which one is meant? | Keep `LICENSE` as it is. It is the legal text, and the spec only states a default. |
 
 ## Decided
 
@@ -62,3 +61,4 @@ The spec fills these gaps in DESIGN.md. They are in use unless you change them (
 | OQ8 | tsdown ships an agent skill that pnpm offers for approval | Never approve agent skills from dependencies in this repository. Rule added to `AGENTS.md` and threat model TM11. | 2026-12-23 | [ADR 0016](../adr/0016-no-dependency-agent-skills.md) |
 | OQ9 | Local pnpm (12.16.1) differed from the pinned 12.30.1 | `brew upgrade pnpm` reported 12.30.1 already installed, and `pnpm --version` now prints 12.30.1. Local and CI match. | 2026-12-23 | No ADR: local machine only |
 | OQ10 | Supplied favicon has a dark-mode switch, the generator's output does not | The generator adds a `prefers-color-scheme: dark` rule that paints the artwork white. Spec 6.6 updated. Also resolves threat-model question 3: plain `<style>` elements are allowed in SVGs. | 2026-12-23 | [ADR 0017](../adr/0017-favicon-dark-mode-switch.md) |
+| OQ11 | `LICENSE` named the owner, spec Q5 defaulted to "Minerva contributors" | Keep the owner's name in `LICENSE`. Spec Q5 updated. | 2026-12-23 | No ADR: confirms the existing `LICENSE` |
