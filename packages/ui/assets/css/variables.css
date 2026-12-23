@@ -54,8 +54,7 @@
   --gradient-violet-deep: linear-gradient(#352F4B, #875FE0);
   --gradient-violet-text: linear-gradient(#6349EA, #C292FF);
   /* Typography — Families */
-  --font-display: 'Cal Sans', ui-sans-serif, system-ui, sans-serif;
-  --font-display-settings: "GEOM" 50;
+  --font-display: 'Inter', ui-sans-serif, system-ui, sans-serif;
   --font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
   --font-ui: 'Inter', ui-sans-serif, system-ui, sans-serif;
   --font-interface: 'Inter', ui-sans-serif, system-ui, sans-serif;

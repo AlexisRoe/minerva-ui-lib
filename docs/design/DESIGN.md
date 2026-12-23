@@ -6,7 +6,7 @@
 
 Minerva helps small and medium-sized companies turn their employees into an active defence against cyber threats, starting with email. The interface serves two groups who are not security specialists: employees who need to report something in seconds, and IT administrators who need to reach a sound verdict. It should feel calm, plain and exact. *Report easily. Respond confidently. Learn continuously.*
 
-Two systems live here, and the seam is a single link in the nav. Reporting, response, analytics and training run on a paper-grey ground — #F4F4F4 under white cards, near-black ink, a black gradient button for every call to action. The Inspect view swaps the ground for midnight indigo and lets a violet gradient mark the suggested next step, keeping the nav, footer and type. That type is the through-line: Cal Sans at weight 600 for every display line, Inter at weight 300 for every sentence beneath it, so hierarchy comes from size at normal tracking. Depth is a whisper: a 5px blur pulled back by a −4px spread, sometimes a 1px ring. The grid is drawn, not implied — hairline rules run full-bleed and cross at the section corners.
+Two systems live here, and the seam is a single link in the nav. Reporting, response, analytics and training run on a paper-grey ground — #F4F4F4 under white cards, near-black ink, a black gradient button for every call to action. The Inspect view swaps the ground for midnight indigo and lets a violet gradient mark the suggested next step, keeping the nav, footer and type. That type is the through-line: Inter at weight 600 for every display line, Inter at weight 300 for every sentence beneath it, so hierarchy comes from size at normal tracking. Depth is a whisper: a 5px blur pulled back by a −4px spread, sometimes a 1px ring. The grid is drawn, not implied — hairline rules run full-bleed and cross at the section corners.
 
 ## Minerva in the System
 
@@ -88,20 +88,19 @@ Candidate replacements are in section 5.2 of `SPEC.md`. Until this list is empty
 
 ## Tokens — Typography
 
-Three font files carry the whole system, all self-hosted and all under the SIL Open Font License 1.1. `fonts.css` loads them; no page requests a font from a third party.
+Two font families carry the whole system, all self-hosted and all under the SIL Open Font License 1.1. `fonts.css` loads them; no page requests a font from a third party.
 
 | Family | File | Weights in the file | Tokens |
 |--------|------|---------------------|--------|
-| Cal Sans | `fonts/CalSans-Variable.ttf` | 400–700 | `font-display` |
-| Inter | `fonts/Inter-Variable.ttf` | 100–900 | `font-body`, `font-ui`, `font-interface` |
+| Inter | `fonts/Inter-Variable.ttf` | 100–900, optical size 14–32 | `font-display`, `font-body`, `font-ui`, `font-interface` |
 | Roboto Mono | `fonts/RobotoMono-Variable.ttf` | 100–700 | `font-mono` |
 
-Inter fills three roles that differ by weight: 300 for reading, 400–600 for captions and product data. Keep the three tokens separate, so one role can change without the others.
+Inter fills four roles that differ by weight: 600 for display, 300 for reading, 400–600 for captions and product data. Keep the four tokens separate, so one role can change without the others.
 
-### Cal Sans · `--font-display`
-- **Substitute:** Poppins, Gilroy, Futura PT
+### Inter Display · `--font-display`
+- **Substitute:** Söhne, Helvetica Now Display, system-ui
 - **Weights:** 400, 600, 700
-- **Letterforms:** set `font-variation-settings: "GEOM" 50`, the standard Cal Sans shapes. The font file defaults to 0, which draws different letters. Leave `font-optical-sizing` at `auto`.
+- **Letterforms:** leave `font-optical-sizing` at `auto`. Inter's optical-size axis then draws its display cut at 32px and above, and the text cut below.
 - **Sizes:** 12px, 20px, 24px, 32px, 48px, 57px, 64px
 - **Line height:** 62.7–70.4px at the display sizes (a 1.1 ratio); 30–38.4px in the 20–32px range
 - **Letter spacing:** normal at every heading size, including the 64px hero; the one exception is a 20px/400 label at 0.2px.
@@ -278,7 +277,7 @@ Padding 12px / 16px, radius 12px, border none, shadow none, fill a `#6349EA` →
 - Don't put violet on the light canvas. `#6349EA`, `#875FE0` and `#C292FF` belong to the Inspect view.
 - Don't treat `#0000EE` as a brand blue. It is the browser's default anchor ink.
 - Don't add a border to a card. Both card types use `border: none`; where an edge is needed, use a shadow ring.
-- Don't set a heading in the display face below 20px. The 18px card heading is Inter Light, not Cal Sans.
+- Don't set a heading in the display style (Inter 600) below 20px. The 18px card heading is Inter Light, at 300.
 - Don't blur a shadow past 8px — the largest blur in the core card shadows, paired with a 5px blur pulled back by a −4px spread.
 - Don't mix the two grounds in one view: Inspect swaps `body` to `#0D0C27` wholesale rather than dropping a dark section into paper.
 - Don't use pure black for headings. `#242424` carries every heading; `#000000` is the eyebrow pill's label and inherited default ink.
@@ -313,7 +312,7 @@ Full-bleed bands, a centred content column, hairline rails running the page heig
 
 ## Typography Voice
 
-The system runs two modes and refuses the middle. Mode one is Cal Sans at 600 — geometric, tall open counters — at 64px, 57px, 48px and 32px with 1.1 line-heights at the display sizes and no tracking adjustment. It states the point. Mode two is Inter at 300: paragraphs at 16px/24px, labels at 14px/20px, card headings at 18px/23.4px, micro-copy at 12px. It explains the point calmly. Running text never goes to 400 or 500; those weights are kept for captions and product data. Cal Sans steps from 600 to 700, its heaviest weight, for a single 57px emphasis span. A card heading and its paragraph share a weight and nearly a size; hierarchy inside a card falls to ink, `#242424` against `#898989`. Tracking inverts the usual: display normal, small text −0.2px. Roboto Mono at 600/14px set solid, in black at 60%, is the only other texture.
+The system runs two modes and refuses the middle. Mode one is Inter at 600, in its display optical size, at 64px, 57px, 48px and 32px with 1.1 line-heights at the display sizes and no tracking adjustment. It states the point. Mode two is Inter at 300: paragraphs at 16px/24px, labels at 14px/20px, card headings at 18px/23.4px, micro-copy at 12px. It explains the point calmly. Running text never goes to 400 or 500; those weights are kept for captions and product data. The display style steps from 600 to 700 for a single 57px emphasis span. A card heading and its paragraph share a weight and nearly a size; hierarchy inside a card falls to ink, `#242424` against `#898989`. Tracking inverts the usual: display normal, small text −0.2px. Roboto Mono at 600/14px set solid, in black at 60%, is the only other texture.
 
 The words match the type: short sentences, no alarm, no blame. Write "Thanks for reporting this. It was a phishing email, and it is now in quarantine." Don't write "Threat detected!" or "You failed the phishing test."
 
@@ -330,7 +329,7 @@ The words match the type: short sentences, no alarm, no blame. Write "Thanks for
 ## Example Component Prompts
 1. **Primary Button**: "Report email" button with a vertical gradient `#292929` → `#242424`, padding 8px 12px, radius 12px, no border, `box-shadow: rgba(255,255,255,0.15) 0px 2px 0px 0px inset`. Label in Inter 14px/300, line-height 20px, −0.2px, `#FFFFFF`, an 8px gap before a small chevron.
 2. **Feature Card**: Card introducing one Minerva capability, filled `#FFFFFF`, 24px padding, radius 16px, no border, `box-shadow: rgba(36,36,36,0.7) 0px 1px 5px -4px, rgba(36,36,36,0.05) 0px 4px 8px 0px`. A 32px gap between copy and product view; heading Inter 18px/300/23.4px, −0.2px, `#242424`; paragraph same face 16px/300/24px, `#898989`.
-3. **Section Header Block**: Centre an eyebrow pill reading "Educate" (`#FFFFFF` fill, `#000000` ink, padding 4px 8px, radius 9999px, `box-shadow: rgba(34,42,53,0.05) 0px 4px 8px 0px`) above an h2 in Cal Sans 48px/600/52.8px, `font-variation-settings: "GEOM" 50`, tracking normal, `#242424`, then a deck in Inter 16px/300/24px, `#898989`. Wrap in 96px vertical section padding on `#F4F4F4`.
+3. **Section Header Block**: Centre an eyebrow pill reading "Educate" (`#FFFFFF` fill, `#000000` ink, padding 4px 8px, radius 9999px, `box-shadow: rgba(34,42,53,0.05) 0px 4px 8px 0px`) above an h2 in Inter 48px/600/52.8px, tracking normal, `#242424`, then a deck in Inter 16px/300/24px, `#898989`. Wrap in 96px vertical section padding on `#F4F4F4`.
 4. **Team Reporting Calendar**: 7-column grid of day cells, padding 4px, radius 4px, no border, no shadow. No reports unfilled; reports received `#E5E7EB`; selected `#374151`. Numerals Inter 14px/500/16px, `#242424`. Weekday labels 14px in `#9CA3AF` and `#374151`. Team totals only, no employee names.
 5. **Inspect View**: Ground `#0D0C27`. Card filled `#15142E`, 24px padding, radius 16px, `box-shadow: rgba(36,36,36,0.7) 0px 1px 5px -4px, rgba(36,36,36,0.05) 0px 4px 8px 0px`. Inside, finding bubbles filled `#1D1C3C`, padding 12px, radius 12px, no shadow; labels ("Sender", "Links", "Attachment") Inter 14px/600/16.8px `#FFFFFF`; body copy `rgba(255,255,255,0.7)`. The "Quarantine email" CTA is a `#6349EA` → `#875FE0` gradient, padding 12px 16px, radius 12px; "Mark as safe" sits beside it in `rgba(255,255,255,0.1)`.
 
@@ -344,7 +343,7 @@ The words match the type: short sentences, no alarm, no blame. Write "Thanks for
 
 ## Quick Start
 
-Load `fonts.css` first, then `variables.css` for plain CSS or `theme.css` for Tailwind v4. In plain CSS, give every `--font-display` element `font-variation-settings: var(--font-display-settings)`; Tailwind's `font-display` class applies it by itself.
+Load `fonts.css` first, then `variables.css` for plain CSS or `theme.css` for Tailwind v4.
 
 ### CSS Custom Properties
 ```css
@@ -404,8 +403,7 @@ Load `fonts.css` first, then `variables.css` for plain CSS or `theme.css` for Ta
   --gradient-violet-deep: linear-gradient(#352F4B, #875FE0);
   --gradient-violet-text: linear-gradient(#6349EA, #C292FF);
   /* Typography — Families */
-  --font-display: 'Cal Sans', ui-sans-serif, system-ui, sans-serif;
-  --font-display-settings: "GEOM" 50;
+  --font-display: 'Inter', ui-sans-serif, system-ui, sans-serif;
   --font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
   --font-ui: 'Inter', ui-sans-serif, system-ui, sans-serif;
   --font-interface: 'Inter', ui-sans-serif, system-ui, sans-serif;
@@ -511,8 +509,7 @@ Load `fonts.css` first, then `variables.css` for plain CSS or `theme.css` for Ta
   --color-night-ink-soft: rgba(255, 255, 255, 0.6);
   --color-night-ink-dim: rgba(255, 255, 255, 0.4);
   --color-night-fill: rgba(255, 255, 255, 0.1);
-  --font-display: 'Cal Sans', ui-sans-serif, system-ui, sans-serif;
-  --font-display--font-variation-settings: "GEOM" 50;
+  --font-display: 'Inter', ui-sans-serif, system-ui, sans-serif;
   --font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
   --font-ui: 'Inter', ui-sans-serif, system-ui, sans-serif;
   --font-interface: 'Inter', ui-sans-serif, system-ui, sans-serif;
@@ -587,9 +584,10 @@ The component measurements were taken from Cal.com's site. This table keeps the 
 | Info flag chip | "Save 25%" flag | `.framer-mwmt7d` |
 | Other violet carriers | AI page accents | `.framer-11yqvm8`, `.framer-1jzsd5m` |
 
-Two typefaces were replaced with Inter so that every font can be self-hosted under an open licence. Sizes, line heights and tracking stayed the same.
+Three typefaces were replaced with Inter so that every font can be self-hosted under an open licence. Sizes, line heights and tracking stayed the same.
 
 | Token | Original typeface | Now |
 |-------|-------------------|-----|
+| `font-display` | Cal Sans, weight 600 | Inter, weight 600 (decided 23 December 2026: the supplied Cal Sans file was static, without the GEOM and weight axes) |
 | `font-body` | Cal Sans UI Variable Light | Inter, weight 300 |
 | `font-ui` | Matter Regular, Medium, SemiBold | Inter, weights 400, 500, 600 |

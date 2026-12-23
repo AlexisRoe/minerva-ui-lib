@@ -1,19 +1,10 @@
 /* Minerva — self-hosted fonts, all under the SIL Open Font License 1.1.
-   Put the three files in a "fonts" folder next to this stylesheet, renamed as in
+   Put the two files in a "fonts" folder next to this stylesheet, renamed as in
    the src lines, and load this file before variables.css or theme.css.
    Keep each font's OFL.txt with it when you distribute Minerva. */
 
-/* Headlines: var(--font-display). Weights 400 to 700.
-   Also needs "GEOM" 50, the standard Cal Sans letterforms; the file defaults to 0. */
-@font-face {
-  font-family: 'Cal Sans';
-  src: url('./fonts/CalSans-Variable.ttf') format('truetype');
-  font-weight: 400 700;
-  font-style: normal;
-  font-display: swap;
-}
-
-/* Body, captions and product data: var(--font-body), var(--font-ui), var(--font-interface) */
+/* Headlines, body, captions and product data: var(--font-display), var(--font-body),
+   var(--font-ui), var(--font-interface). Headlines use weight 600; optical sizing stays auto. */
 @font-face {
   font-family: 'Inter';
   src: url('./fonts/Inter-Variable.ttf') format('truetype');

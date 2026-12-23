@@ -6,7 +6,6 @@ Questions for the owner. Each has a default, which the build uses until the owne
 
 | # | Question | Found | Default until decided |
 | --- | --- | --- | --- |
-| OQ1 | **Cal Sans is a different file from the one DESIGN.md describes.** The supplied `assets/fonts/Cal_Sans/CalSans-Regular.ttf` is a static font: no `fvar` table, so no GEOM axis and no weight axis. DESIGN.md describes `CalSans-Variable.ttf` with weights 400 to 700 and a GEOM axis that defaults to 0. With this file, `"GEOM" 50` has no effect and weight 600 is synthesised by the browser (faux bold). Can you supply the variable build DESIGN.md was written from? | Phase 0, by reading the font's table directory | Use the supplied file at weight 400 with no faux bold (`font-synthesis: none`) and report how headings look at the Phase 2 stop. Do not swap in the npm `cal-sans` package (spec 5.5). |
 | OQ2 | **The logo has arrived, but the spec says it has not** (spec 6.5). `packages/icons/` holds the mark (ink, white, `currentColor`), a small mark, lockups, a wordmark, an app tile, favicons and PNGs from 16 to 2048px. It sits outside `packages/ui/assets/`, where spec 5.6 and 6.5 expect it (`assets/logo/`). Are these final, and may they move to `packages/ui/assets/logo/`? | Phase 0 inventory | Leave them untouched. In Phase 6, build `Logo` from the `currentColor` SVGs instead of the text placeholder, if you confirm they are final. |
 | OQ3 | Where do the logo and icon files come from, and under which licence? `THIRD-PARTY-NOTICES.md` must record it (spec 5.6). | Phase 0 inventory | Recorded as "the owner's own work, MIT, like the code" until you say otherwise. |
 
@@ -16,10 +15,10 @@ Questions for the owner. Each has a default, which the build uses until the owne
 
 | Path | Content | Notes |
 | --- | --- | --- |
-| `fonts/Cal_Sans/` | `CalSans-Regular.ttf` (99 KB), `OFL.txt` | Static, see OQ1. OFL names https://github.com/calcom/font. No README. |
+| `fonts/Cal_Sans/` | `CalSans-Regular.ttf` (99 KB), `OFL.txt` | Static font, no GEOM or weight axis. No longer used ([ADR 0013](../adr/0013-inter-replaces-cal-sans-for-display.md)). Remove it whenever you like. It is never published. |
 | `fonts/Inter/` | Variable roman and italic (`opsz` 14–32, `wght` 100–900), 54 static files, `OFL.txt`, `README.txt` | The roman variable file alone is 854 KB as TTF. The 200 KB Latin budget (spec 5.5) needs subsetting to `latin` and `latin-ext`. |
 | `fonts/Roboto_Mono/` | Variable roman and italic (`wght` 100–700), 14 static files, `OFL.txt`, `README.txt` | Only 600 is used (DESIGN.md). |
-| `css/fonts.css` | Three `@font-face` rules | Points to renamed files (`CalSans-Variable.ttf`, `Inter-Variable.ttf`, `RobotoMono-Variable.ttf`) that do not exist. Used as input only. |
+| `css/fonts.css` | Two `@font-face` rules (Cal Sans removed 23 December 2026) | Points to renamed files (`Inter-Variable.ttf`, `RobotoMono-Variable.ttf`) that do not exist. Used as input only. |
 | `css/variables.css` | `:root` tokens | Identical to the DESIGN.md "CSS Custom Properties" block. |
 | `css/theme.css` | Tailwind `@theme` | Identical to the DESIGN.md "Tailwind v4" block, so it carries the four problems in spec 5.1. Not imported directly. |
 | `tokens/tokens.json` | A subset: 18 colours, fonts, radius, spacing, layout notes | All 18 colours match DESIGN.md. Not used as the token source. DESIGN.md is. |
@@ -65,4 +64,6 @@ The spec fills these gaps in DESIGN.md. They are in use unless you change them (
 
 ## Decided
 
-None yet.
+| # | Question | Decision | Date | Record |
+| --- | --- | --- | --- | --- |
+| OQ1 | The supplied Cal Sans is static, with no GEOM or weight axis. How to set display type? | Use Inter at weight 600 for `font-display`. CSS, tokens, DESIGN.md and the spec updated. | 2026-12-23 | [ADR 0013](../adr/0013-inter-replaces-cal-sans-for-display.md) |

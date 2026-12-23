@@ -266,9 +266,9 @@ A later colour change is a minor release before 1.0, with a changelog entry and 
 
 ### 5.5 Fonts
 
-- Three families, self-hosted as `woff2`: Cal Sans, Inter, Roboto Mono. No request to a third party.
-- The owner adds the font files and `fonts.css` to `packages/ui/assets/` (section 5.6). Convert TTF to `woff2`. **Do not swap in the npm `cal-sans` package.** Its `GEOM` axis defaults to 25, while `DESIGN.md` describes a file that defaults to 0, so it is a different build.
-- `font-display` must set `font-variation-settings: "GEOM" 50`.
+- Two families, self-hosted as `woff2`: Inter and Roboto Mono. No request to a third party.
+- **Changed on 23 December 2026, owner's decision:** Inter at weight 600 replaces Cal Sans for `font-display`. The supplied Cal Sans file was static, without the GEOM and weight axes that `DESIGN.md` relied on. Leave `font-optical-sizing` at `auto`, so display sizes use Inter's display cut. See ADR 0013.
+- The owner adds the font files and `fonts.css` to `packages/ui/assets/` (section 5.6). Convert TTF to `woff2`.
 - Subset to `latin` and `latin-ext` with `unicode-range`. Use `font-display: swap`. Preload nothing by default.
 - Ship each font's OFL licence text beside it.
 - Budget: 200 KB total for the Latin subset.
@@ -354,7 +354,7 @@ Take measurements from `DESIGN.md`. Never use the class names in its appendix.
 ### 6.5 Icons and logo
 
 - Icons: the owner's icons come first. Build one component per SVG and export it by name from `/icons`. Fill gaps from Lucide, 1.5px stroke, 16 or 20px, so both sets look alike, and list the ones you added. Decorative by default (`aria-hidden`), labelled when `label` is passed. Never import the whole icon set.
-- **The logo is not finished.** Ship `Logo` in `/brand` with its final API now: `variant: 'full' | 'mark'`, `title`, `size`. Until the file arrives it renders the word "Minerva" in Cal Sans 600, and `mark` renders "M". Do not draw a placeholder owl, shield or helmet.
+- **The logo is not finished.** Ship `Logo` in `/brand` with its final API now: `variant: 'full' | 'mark'`, `title`, `size`. Until the file arrives it renders the word "Minerva" in the display style (Inter 600), and `mark` renders "M". Do not draw a placeholder owl, shield or helmet.
 - When the logo arrives: save the masters in `packages/ui/assets/logo/`, turn the SVG into the `Logo` component, using `currentColor` where the design allows, and run the icon generator (6.6). Release a minor version. No consumer should need a code change.
 
 ### 6.6 Icon asset generator
@@ -395,7 +395,7 @@ Rules:
 - **The master is checked, not repaired.** Scripts, event handlers, external references, embedded images, `<text>` and DOCTYPEs stop the run with a clear message, because `favicon.svg` is published as it is. Use the same `assertSafeSvg` function for the icons in 6.5.
 - **`icons.lock.json`** in the project root stores hashes of the input and output. `--check` compares hashes and does not draw again, because pixels can differ slightly between operating systems. Commit the lock file and run `--check` in CI.
 - No network request. No writing outside the project, links included.
-- **This library uses it too.** `pnpm icons` builds the default Minerva icons into `templates/public`, and `init` copies them, so a new app has icons without `sharp`. Apps run the command only when they need their own icon. Until the logo exists, use a plain "M", drawn as outlines from Cal Sans.
+- **This library uses it too.** `pnpm icons` builds the default Minerva icons into `templates/public`, and `init` copies them, so a new app has icons without `sharp`. Apps run the command only when they need their own icon. Until the logo exists, use a plain "M", drawn as outlines from Inter 600.
 - `init` adds the matching `<link>` tags to `index.html`. `doctor` reports missing icon files or tags.
 - The Storybook icons page shows every generated file at real size on light and dark, with the maskable circle drawn over it.
 
