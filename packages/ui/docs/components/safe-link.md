@@ -9,6 +9,7 @@
 ## When should I use something else?
 
 - An address from a reported email: `UntrustedUrl`, which never renders a link.
+- An everyday link in the app: `Link`, which is this component under a shorter path.
 - A button that runs an action: `Button`.
 
 ## How do I import it?
