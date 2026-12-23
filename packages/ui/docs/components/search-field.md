@@ -6,7 +6,7 @@ A search box that filters what is on the page, such as the quarantine list.
 
 ## When should I use something else?
 
-- Choosing one of a fixed set of values: `Combobox` (Phase 4).
+- Choosing one of a fixed set of values: `Combobox`.
 - Any other single line of text: `Input`.
 
 ## How do I import it?
