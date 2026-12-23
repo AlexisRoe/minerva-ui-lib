@@ -7,7 +7,7 @@ One form field: its label, a control such as `Input`, an optional description, a
 ## When should I use something else?
 
 - Several related checkboxes: a native `<fieldset>` with a `<legend>`.
-- A search box in a toolbar: `SearchField` (Phase 4).
+- A search box in a toolbar: `SearchField`.
 
 ## How do I import it?
 

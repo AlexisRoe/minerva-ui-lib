@@ -54,6 +54,10 @@
       "types": "./dist/components/radio-group.d.mts",
       "default": "./dist/components/radio-group.mjs"
     },
+    "./components/search-field": {
+      "types": "./dist/components/search-field.d.mts",
+      "default": "./dist/components/search-field.mjs"
+    },
     "./components/select": {
       "types": "./dist/components/select.d.mts",
       "default": "./dist/components/select.mjs"

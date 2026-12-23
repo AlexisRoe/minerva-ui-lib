@@ -19,6 +19,9 @@ export const uiEn = {
     /** What screen readers call the input, instead of "edit text". */
     role: 'Number field',
   },
+  searchField: {
+    clear: 'Clear search',
+  },
   security: {
     hidden: {
       /** Read by screen readers and shown on hover for each marker in untrusted text. */

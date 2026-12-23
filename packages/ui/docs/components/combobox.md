@@ -7,7 +7,7 @@ One choice from a long list, found by typing, such as a sender domain.
 ## When should I use something else?
 
 - A short list: `Select`, or `RadioGroup` for up to about five options.
-- Free text or a search: `Input` or `SearchField` (Phase 4). The value of a combobox is always one of its options.
+- Free text or a search: `Input` or `SearchField`. The value of a combobox is always one of its options.
 
 ## How do I import it?
 
