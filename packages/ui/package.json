@@ -42,6 +42,10 @@
       "types": "./dist/components/drawer.d.mts",
       "default": "./dist/components/drawer.mjs"
     },
+    "./components/dropdown-menu": {
+      "types": "./dist/components/dropdown-menu.d.mts",
+      "default": "./dist/components/dropdown-menu.mjs"
+    },
     "./components/field": {
       "types": "./dist/components/field.d.mts",
       "default": "./dist/components/field.mjs"
