@@ -218,6 +218,10 @@
       "types": "./dist/components/toggle.d.mts",
       "default": "./dist/components/toggle.mjs"
     },
+    "./components/toggle-group": {
+      "types": "./dist/components/toggle-group.d.mts",
+      "default": "./dist/components/toggle-group.mjs"
+    },
     "./components/tooltip": {
       "types": "./dist/components/tooltip.d.mts",
       "default": "./dist/components/tooltip.mjs"
