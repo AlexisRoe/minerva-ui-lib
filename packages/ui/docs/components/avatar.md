@@ -1,0 +1,53 @@
+# Avatar
+
+## What is it for?
+
+A small round picture of a colleague or a team, with initials when there is no picture.
+
+## When should I use something else?
+
+- The sender of a reported email: their name and address, with `UntrustedText`. A picture makes a stranger look trustworthy.
+- A company or provider logo: `ConnectorChip` (Phase 5).
+
+## How do I import it?
+
+```tsx
+import { Avatar, AvatarFallback, AvatarGroup, AvatarGroupCount, AvatarImage } from 'minerva-ui-lib/components/avatar'
+```
+
+## Smallest working example
+
+```tsx
+<Avatar>
+  <AvatarImage src={user.picture} alt="" />
+  <AvatarFallback aria-hidden="true">AM</AvatarFallback>
+</Avatar>
+<span>Ada Moreno</span>
+```
+
+## Parts, props and states
+
+| Part | Renders | Notes |
+| --- | --- | --- |
+| `Avatar` | `<span>` | `size`: `sm` (24px), `default` (32px) or `lg` (40px). |
+| `AvatarImage` | `<img>` | Shown once it has loaded. |
+| `AvatarFallback` | `<span>` | Shown until then, and when loading fails. |
+| `AvatarGroup` | `<div>` | Avatars that overlap. |
+| `AvatarGroupCount` | `<div>` | "+3" after the last one. |
+
+## How do I adapt it?
+
+1. In a group on another surface than the page or a `Card`, set the edge colour: `className="[--behind:var(--popover)]"`.
+2. For a person without initials, put an icon in `AvatarFallback`.
+
+## What must stay as it is, and why?
+
+- Write the name beside it whenever there is room. Initials alone are easy to mix up.
+- Pictures come from your own origin. The security policy blocks others, because loading one tells that server who is looking.
+- Never load a picture whose address comes from an email. It can be a tracking pixel.
+- There is no status dot. Write "Away", so that nobody has to know what a colour means.
+
+## Keyboard and screen reader
+
+- It takes no focus.
+- With the name beside it, hide the picture and the initials (`alt=""`, `aria-hidden`), or people hear the name twice. Without a name, put it in `alt`, and in the fallback as hidden text: `<span className="sr-only">Ada Moreno</span>`.

@@ -45,6 +45,7 @@ None open (23 December 2026). All moved to "Decided".
 | P4-8 | DESIGN.md has no main navigation, only "nav anchors" in Link Ink | shadcn's NavigationMenu. Rows look like the ghost button, 36px high with 8px corners, in `--foreground`. The current page has the darker chip fill and weight 500. The panel is a List Popup and moves over 200ms, like Drawer and Toast; shadcn takes 350ms. |
 | P4-9 | DESIGN.md has no skip link | While it has focus, a List Popup surface at the top left, 16px from the edges: 12px radius, the card shadow and hairline ring, a button label, 36px high. |
 | P4-10 | DESIGN.md gives an inline badge only its 8px radius | Inter 500 at 12px, padding 2px / 8px. Three variants: the ground reversed (`default`), the darker chip fill (`secondary`), a hairline (`outline`). shadcn's `default` is the primary fill, which is violet on Midnight and marks the next step. |
+| P4-11 | DESIGN.md has only an "avatar dot" (100px radius, `#898989`) | shadcn's sizes, 24, 32 and 40px, 100px radius, a hairline edge. Initials in Inter 500 on the darker chip fill, in full ink, because `#898989` there would fail contrast. A group overlaps by 4px, not 8px, so the initials can be read. No status dot. |
 
 ## Decided
 
