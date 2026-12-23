@@ -20,7 +20,7 @@ Questions for the owner. Each has a default, which the build uses until the owne
 
 | Expected | Effect |
 | --- | --- |
-| `assets/icons/`, the owner's interface icons | Every interface icon comes from Lucide (spec 6.5). The added icons are listed when they are used. |
+| `assets/icons/`, the owner's interface icons | Every interface icon comes from Lucide (spec 6.5, P6-1). `THIRD-PARTY-NOTICES.md` lists them. |
 | `assets/svg/`, other SVGs | None needed so far. |
 
 No value in the supplied CSS differs from DESIGN.md.
@@ -40,6 +40,27 @@ None open (23 December 2026). All moved to "Decided".
 ## Phase 5 points
 
 None open (23 December 2026). All moved to "Decided".
+
+## Phase 6 points
+
+For the owner. The build uses the default until each is decided.
+
+| # | Question | Default in use |
+| --- | --- | --- |
+| P6-1 | The owner's interface icons have not arrived (`assets/icons/`) | `/icons` exports 39 Lucide icons as `XxxIcon`, 16px or 20px, with a 1.5px line. They change to the owner's artwork later without a new name. |
+| P6-2 | DESIGN.md has the eyebrow pill on Paper only | On Midnight the pill is Night Card with a white label, and the quieter variant Night Bubble. |
+| P6-3 | DESIGN.md has no main navigation bar | `AppNav` is a white pill with the card shadow. Below 1024px it wraps, takes a 16px radius, and does not stick to the top. There is no menu button. An app makes it sticky itself. |
+| P6-4 | DESIGN.md gives the info flag its two blues only | Type, padding and radius as Inline Badge. Paper only. Its contrast is the known exception C2, so the words beside it must say the same. |
+| P6-5 | DESIGN.md gives the connector chip padding 0 / 10px and no height | 32px high, as a small target. The label is in Link Ink, white on Midnight. |
+| P6-6 | The topic tile has a top and side padding, no bottom one, and no icon size | 28px at the bottom, as at the top. The icon stands in EmptyState's 40px tile. |
+| P6-7 | Two day states of the calendar differ by colour only, which spec 6.1 rule 6 does not allow | The number of reports stands under the day, and a sentence below the month repeats the selected day. DESIGN.md does not say which weekday has which ink: weekdays are `#374151`, the weekend is `#9CA3AF`. |
+| P6-8 | The numeral of the selected day is `#242424` on `#374151` (exception C4), which is very hard to read | Built as DESIGN.md says. The sentence below the calendar gives the day and its total. **Recommendation:** a white numeral on the selected day. |
+| P6-9 | DESIGN.md names the plus where a section rule crosses a rail, without a size or colour | 4px arms in Muted. The rails and rules are hairlines. |
+| P6-10 | The ring of the email summary card cannot be seen on Midnight | List Popup's 1px hairline there. The links have no copy button: a button inside the ring would look like part of the email. |
+| P6-11 | The message ink and size of the reporter feedback card are not specified | Body text in `--foreground`. |
+| P6-12 | The size of a finding's technical detail is not specified | Label size (14px) in Night Ink, as the finding itself. Both go through `UntrustedText`. |
+| P6-13 | A sender address with a look-alike domain is shown as it arrived. `UntrustedUrl` shows a link's host in Punycode, but no `/security` component does this for an email address, so `support@exаmple.com` with a Cyrillic letter reads as the real one in `EmailSummaryCard` | No change to `/security`: ADR 0026 leaves look-alikes to the backend, whose finding should carry the coded address. The hostile Inspect story shows it that way. **Recommendation:** also show the host of an email address in Punycode. That renders the address and does not judge it, as for links. |
+| P6-14 | The Outlook task pane has no design of its own | The Report view without navigation and footer, 16px at the sides. |
 
 ## Smaller points
 
