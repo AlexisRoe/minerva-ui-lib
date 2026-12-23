@@ -72,7 +72,7 @@ Medusa's head, the symbol of deterrence, is left out on purpose: Minerva support
 | Night Marker | `#FCD58A` | `--color-night-marker` | The code point in a hidden-character marker on midnight, on Night Marker Wash (ADR 0025). |
 | Night Marker Wash | `#3A2E12` | `--color-night-marker-wash` | The chip behind a hidden-character marker on midnight. |
 
-The palette has no green. Red marks only form errors and actions that cannot be undone (ADRs 0023, 0024); amber marks only hidden characters in untrusted text (ADR 0025). State a verdict in words, such as "Suspicious" or "Safe to release", with the reason beside it. Neither violet nor blue stands for a verdict.
+The palette has no green. Red marks only form errors, actions that cannot be undone, and an alert that something failed (ADRs 0023, 0024, 0029); amber marks only hidden characters in untrusted text (ADR 0025). State a verdict in words, such as "Suspicious" or "Safe to release", with the reason beside it. Neither violet nor blue stands for a verdict.
 
 ### Provisional colours
 
@@ -324,6 +324,18 @@ Table's type and hairlines: names at 500, values at 300, 10px above and below ea
 ### EmptyState
 **Role:** Stands where content would be — "No emails match this filter".
 Centred, at most 24rem wide, 24px padding, no surface of its own. An optional 40px icon tile with 8px radius in the `--secondary-on-card` fill, a Card Title, one sentence in `--muted-foreground`, and one button. Say what is true: "No reported emails", never "All safe".
+
+### Alert
+**Role:** A message that stays in the page — "Reports could not be loaded".
+A `--card` surface: 12px radius, 16px padding, the card shadow and a hairline ring. Text 14px / 300, the title at 500. When something failed, the icon and the title take `--destructive` and the description keeps its ink. Never red for a warning or an email verdict (ADR 0029).
+
+### Progress
+**Role:** How far something has come.
+A full-round bar, 8px high, `--border` filled with `--foreground`; never violet. Grows over 200ms. While nobody knows the value the whole bar pulses; under reduced motion it stands still at 50%, so it never looks finished.
+
+### Spinner and Skeleton
+**Role:** Something is going on; something is about to appear.
+The spinner is an open circle in the colour of the text, 16px, one turn a second. A skeleton block has the `--secondary-on-card` fill and 8px radius, and pulses over 2s. Under reduced motion both stand still, so a long wait also needs words.
 
 ### Hidden-Character Marker
 **Role:** Makes a character a reader cannot see visible inside untrusted text, such as the right-to-left override in a disguised file name.
