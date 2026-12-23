@@ -1,4 +1,4 @@
-# Build, lint and test on every push and pull request.
+# Build, lint and test every pull request, and main after each merge.
 #
 # Rules for this file (spec sections 8.6 and 8.7):
 # - Only actions already approved in security.yml, each pinned to a full commit SHA.
@@ -8,7 +8,9 @@ name: CI
 
 on:
   push:
-    branches-ignore: ['dependabot/**']
+    # Other branches are checked through their pull request. Running on both events checked every
+    # commit twice.
+    branches: [main]
   pull_request:
   workflow_dispatch:
 
@@ -34,6 +36,8 @@ jobs:
           node-version-file: .node-version
           require-lockfile: true
       - name: Test browsers
+        # Takes 1 to 2 minutes. A stuck download once held a run for the full 30.
+        timeout-minutes: 6
         # Stories run in Chromium; both CSP checks run in all three engines (OPEN-QUESTIONS P2-14).
         run: pnpm exec playwright install --with-deps chromium firefox webkit
       - name: Prerequisites
