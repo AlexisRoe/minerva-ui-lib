@@ -15,8 +15,8 @@ export default defineMain({
     // Stories import the public paths, as an app does. Here they resolve to the source, not dist.
     const alias = [
       { find: /^minerva-ui-lib\/(components|minerva|night)\/([\w-]+)$/, replacement: `${src}$1/$2.tsx` },
-      { find: /^minerva-ui-lib\/(app)$/, replacement: `${src}$1/index.tsx` },
-      { find: /^minerva-ui-lib\/(i18n|headers|security)$/, replacement: `${src}$1/index.ts` },
+      { find: /^minerva-ui-lib\/(app|router)$/, replacement: `${src}$1/index.tsx` },
+      { find: /^minerva-ui-lib\/(i18n|headers|query|security|store)$/, replacement: `${src}$1/index.ts` },
     ]
     const existing = config.resolve?.alias ?? []
     const before = Array.isArray(existing) ? existing : Object.entries(existing).map(([find, replacement]) => ({ find, replacement }))
