@@ -6,7 +6,7 @@ A yes-or-no choice in a form that takes effect when the form is saved, or severa
 
 ## When should I use something else?
 
-- A setting that takes effect at once: `Switch` (Phase 4).
+- A setting that takes effect at once: `Switch`.
 - Exactly one of several options: `RadioGroup`.
 
 ## How do I import it?

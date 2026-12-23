@@ -6,7 +6,7 @@ A setting that is on or off and takes effect at once, such as a connector.
 
 ## When should I use something else?
 
-- A choice that is saved with a form: `Checkbox` (Phase 4).
+- A choice that is saved with a form: `Checkbox`.
 - An action: `Button`.
 
 ## How do I import it?
