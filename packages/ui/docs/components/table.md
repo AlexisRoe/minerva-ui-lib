@@ -49,10 +49,10 @@ import {
 
 | Part | Renders | Notes |
 | --- | --- | --- |
-| `Table` | `<div>` and `<table>` | The box scrolls sideways when the table is too wide. |
+| `Table` | `<div>` and `<table>` | `layout`: `auto` (default) or `fixed`. The box scrolls sideways when the table is too wide. |
 | `TableHeader`, `TableBody`, `TableFooter` | `<thead>`, `<tbody>`, `<tfoot>` | |
 | `TableRow` | `<tr>` | `data-selected` marks a selected row. |
-| `TableHead` | `<th>` | `scope` is `col`. Set `scope="row"` for the heading of a row. |
+| `TableHead` | `<th>` | `scope` is `col`. Set `scope="row"` for the heading of a row. `short`: a shorter heading for a narrow fixed table. |
 | `TableCell` | `<td>` | Wraps. |
 | `TableCaption` | `<caption>` | Names the table, below it. |
 
@@ -63,13 +63,29 @@ It is markup and style only. Sorting, selecting and paging belong to your app.
 1. Align numbers to the end: `className="text-end tabular-nums"`, on the heading too.
 2. For a sorted column, put a `Button` in `TableHead` and set `aria-sort` on the `TableHead`.
 3. To keep something on one line, such as a date, use `className="whitespace-nowrap"`.
-4. For pages, add `Pagination` below.
+4. To set the widths yourself, use `layout="fixed"` with a width on the headings. Columns without a width share the rest, and a heading that does not fit ends in "…".
+5. On phones, give long headings a `short` form. It is shown where a fixed table is narrower than 28rem.
+
+   ```tsx
+   <Table layout="fixed" aria-label="Bookings by week">
+     <TableHeader>
+       <TableRow>
+         <TableHead className="w-20">Week of</TableHead>
+         <TableHead short="Sched." className="text-end">Scheduled</TableHead>
+       </TableRow>
+     </TableHeader>
+     …
+   </Table>
+   ```
+
+6. For pages, add `Pagination` below.
 
 ## What must stay as it is, and why?
 
 - Give every table a name, with `TableCaption` or `aria-label`.
 - Everything from an email, such as subject and sender, goes through `UntrustedText`.
 - A selected row has a checked checkbox too. Its fill alone is easy to miss.
+- Don't rely on "…" on a touch screen: nobody can see the rest there. Use `short`, or a shorter word.
 - Don't make a whole row a link. Put the link on the words that name the thing.
 
 ## Keyboard and screen reader

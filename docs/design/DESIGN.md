@@ -350,7 +350,7 @@ A circle (100px radius) of 24, 32 or 40px with a hairline edge. A photo fills th
 
 ### Table
 **Role:** Things with the same details, to go through or compare — the quarantine list.
-Text 14px / 300 / −0.2px in `--foreground`, headings at 500 and 40px high, 8px cell padding, so a one-line row is 36px. Hairlines between rows. The row under the pointer takes `--accent`; a selected one `--muted` and a checked checkbox. Long text wraps.
+Text 14px / 300 / −0.2px in `--foreground`, headings at 500 and 40px high, 8px cell padding, so a one-line row is 36px. With fixed widths a heading that does not fit ends in "…", or shows a short form where the table is narrower than 28rem. Numbers stand at the end of their column. Hairlines between rows. The row under the pointer takes `--accent`; a selected one `--muted` and a checked checkbox. Long text wraps.
 
 ### DescriptionList
 **Role:** The details of one thing, as names and values.

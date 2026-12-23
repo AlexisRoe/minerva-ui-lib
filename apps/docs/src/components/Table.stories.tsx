@@ -122,3 +122,72 @@ export const Wide = meta.story({
     await expect(box.scrollWidth).toBeGreaterThan(box.clientWidth)
   },
 })
+
+function Weeks({ short = false }: { short?: boolean }) {
+  return (
+    <Table layout="fixed" aria-label="Bookings by week">
+      <TableHeader>
+        <TableRow>
+          <TableHead className="w-20">Week of</TableHead>
+          <TableHead short={short ? 'Sched.' : undefined} className="text-end">
+            Scheduled
+          </TableHead>
+          <TableHead short={short ? 'Done' : undefined} className="text-end">
+            Completed
+          </TableHead>
+          <TableHead short={short ? 'Canc.' : undefined} className="text-end">
+            Cancelled
+          </TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        {[
+          ['Oct 12', 16, 15, 0],
+          ['Oct 19', 18, 16, 1],
+        ].map(([week, ...numbers]) => (
+          <TableRow key={week}>
+            <TableCell>{week}</TableCell>
+            {numbers.map((number, i) => (
+              <TableCell key={`${week}-${i + 1}`} className="text-end tabular-nums">
+                {number}
+              </TableCell>
+            ))}
+          </TableRow>
+        ))}
+      </TableBody>
+    </Table>
+  )
+}
+
+/** The first column is 80px, the others share the rest. A heading without room ends in "…", or shows its short form. */
+export const FixedWidths = meta.story({
+  name: 'Fixed widths, long and short headings',
+  render: () => (
+    <div className="flex flex-col gap-8 p-4">
+      <div className="w-68">
+        <Weeks />
+      </div>
+      <div className="w-68">
+        <Weeks short />
+      </div>
+      <div className="max-w-xl">
+        <Weeks short />
+      </div>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    // Screen readers get the full words in every table.
+    await expect(canvas.getAllByRole('columnheader', { name: 'Scheduled' })).toHaveLength(3)
+    const heads = canvas.getAllByRole('columnheader').slice(0, 4)
+    await expect(heads.map((head) => Math.round(head.getBoundingClientRect().width))).toEqual([80, 64, 64, 64])
+    const [cut] = canvas.getAllByText('Scheduled')
+    await expect(cut?.scrollWidth).toBeGreaterThan(cut?.clientWidth ?? 0)
+    const [short, roomy] = canvas.getAllByText('Sched.')
+    await expect(short).toBeVisible()
+    await expect(short?.scrollWidth).toBe(short?.clientWidth)
+    if (window.innerWidth > 640) await expect(roomy).not.toBeVisible()
+    // None of them scrolls sideways.
+    await expect(canvas.queryByRole('group')).toBeNull()
+  },
+})

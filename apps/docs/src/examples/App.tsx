@@ -41,7 +41,7 @@ function WeekSummary(): ReactElement {
     >
       <Lookup title="Looked up 1 thing">Your calendar, 2 to 6 November.</Lookup>
       <Text>15 meetings this week, 12.5 hours in all. Monday is the busiest with 4, and Friday is clear after the retro.</Text>
-      <Figures label="Meetings by day" columns={['Day', 'Meetings', 'Hours']} rows={weekDays} />
+      <Figures label="Meetings by day" columns={[{ label: 'Day' }, { label: 'Meetings' }, { label: 'Hours' }]} rows={weekDays} />
     </Conversation>
   )
 }
@@ -87,11 +87,18 @@ function CalendarPage(): ReactElement {
   )
 }
 
+const bookingColumns = [
+  { label: 'Week of' },
+  { label: 'Scheduled', short: 'Sched.' },
+  { label: 'Completed', short: 'Done' },
+  { label: 'Cancelled', short: 'Canc.' },
+]
+
 const bookings = [
-  ['Oct 12 - Oct 18', '16', '15', '0'],
-  ['Oct 19 - Oct 25', '18', '16', '1'],
-  ['Oct 26 - Nov 1', '21', '19', '1'],
-  ['Nov 2 - Nov 8', '20', '18', '0'],
+  ['Oct 12', '16', '15', '0'],
+  ['Oct 19', '18', '16', '1'],
+  ['Oct 26', '21', '19', '1'],
+  ['Nov 2', '20', '18', '0'],
 ]
 
 function AssistantPage(): ReactElement {
@@ -103,7 +110,7 @@ function AssistantPage(): ReactElement {
       <Conversation question="How did my bookings go since September?" note="Answers can be wrong.">
         <Lookup title="Looked up 2 things">Your bookings since 1 September, and the nine weeks before.</Lookup>
         <Text>You had 164 bookings in the last 9 weeks, 18% more than the 9 weeks before. These are the last four.</Text>
-        <Figures label="Bookings by week" columns={['Week', 'Scheduled', 'Completed', 'Cancelled']} rows={bookings} />
+        <Figures label="Bookings by week" columns={bookingColumns} rows={bookings} />
       </Conversation>
     </div>
   )
