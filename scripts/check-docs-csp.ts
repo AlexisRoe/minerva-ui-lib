@@ -80,6 +80,7 @@ try {
         page.getByText('Your security team looks at it and writes back to you.').waitFor(),
       )
       await visit(browser, storyPath('components-scrollarea', 'on-paper'), (page) => page.getByRole('group', { name: 'Senders' }).waitFor())
+      await visit(browser, storyPath('components-stack', 'on-paper'), (page) => page.getByRole('list', { name: 'Reports' }).waitFor())
       await visit(browser, storyPath('components-field', 'invalid'), (page) => page.getByText('Check this:').waitFor())
       await visit(browser, storyPath('components-select', 'open-on-paper'), (page) => page.getByRole('listbox').waitFor())
       await visit(browser, storyPath('components-combobox', 'open-on-paper'), (page) => page.getByRole('listbox').waitFor())
