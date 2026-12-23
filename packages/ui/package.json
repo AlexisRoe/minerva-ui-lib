@@ -62,6 +62,10 @@
       "types": "./dist/components/number-field.d.mts",
       "default": "./dist/components/number-field.mjs"
     },
+    "./components/popover": {
+      "types": "./dist/components/popover.d.mts",
+      "default": "./dist/components/popover.mjs"
+    },
     "./components/radio-group": {
       "types": "./dist/components/radio-group.d.mts",
       "default": "./dist/components/radio-group.mjs"
