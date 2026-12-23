@@ -293,6 +293,38 @@ The ground reversed: `--foreground` fill with a `--background` label, so Ink on 
 **Role:** Confirms an action, best with Undo — "Email released".
 A List Popup surface: 12px radius, 16px padding, the card shadow and hairline ring. Bottom right and 24rem wide, across the bottom on phones. Up to three form a stack: the newest in front, each older one 12px higher and 10% smaller. Hover or focus opens it, 12px apart. Moves over 200ms; still under reduced motion. No icon or colour for success or failure: words carry the state.
 
+### Tabs
+**Role:** Views of the same thing, one at a time — an email's message, headers and links.
+Two styles. The track: `--secondary-on-card` fill (`#EAEAEB` on paper, white at 10% on midnight), 12px radius, 4px padding, tabs with 8px radius; the active tab is a white card with the card shadow, on midnight a second 10% of white. The line: no fill, a 2px line in `--foreground` at the active tab. Labels 14px / 300 in full ink. The track suits a card, the line a whole page.
+
+### NavigationMenu
+**Role:** The main sections of an app, in a row.
+Rows like the ghost button: 36px high, 8px radius, padding 8px / 12px, labels 14px / 300. The current page has the `--secondary-on-card` fill and weight 500. A section with several pages opens a List Popup, which moves over 200ms; still under reduced motion.
+
+### SkipLink
+**Role:** Lets keyboard users jump over the navigation.
+Hidden until it has focus, then a List Popup surface at the top left, 16px from the edges: 12px radius, 36px high, a 14px label.
+
+### Inline Badge
+**Role:** A short label — a category, a count, a state in words.
+8px radius, padding 2px / 8px, Inter 12px / 500. Three neutral styles: the ground reversed, the `--secondary-on-card` fill, or a hairline. Never violet, never a colour for a verdict.
+
+### Avatar
+**Role:** A colleague or a team, next to the name.
+A circle (100px radius) of 24, 32 or 40px with a hairline edge. Without a picture, initials in Inter 500, full ink on the `--secondary-on-card` fill. In a group they overlap by 4px, so every initial can be read. No status dot, and never a picture from an email.
+
+### Table
+**Role:** Things with the same details, to go through or compare — the quarantine list.
+Text 14px / 300 / −0.2px in `--foreground`, headings at 500 and 40px high, 8px cell padding, so a one-line row is 36px. Hairlines between rows. The row under the pointer takes `--accent`; a selected one `--muted` and a checked checkbox. Long text wraps.
+
+### DescriptionList
+**Role:** The details of one thing, as names and values.
+Table's type and hairlines: names at 500, values at 300, 10px above and below each pair, 16px between. Side by side from 24rem of its own width, one third to two thirds; stacked below that.
+
+### EmptyState
+**Role:** Stands where content would be — "No emails match this filter".
+Centred, at most 24rem wide, 24px padding, no surface of its own. An optional 40px icon tile with 8px radius in the `--secondary-on-card` fill, a Card Title, one sentence in `--muted-foreground`, and one button. Say what is true: "No reported emails", never "All safe".
+
 ### Hidden-Character Marker
 **Role:** Makes a character a reader cannot see visible inside untrusted text, such as the right-to-left override in a disguised file name.
 An inline chip: `--marker` fill (`#FFF4D6` on paper, `#3A2E12` on midnight), `--marker-foreground` text (`#7A4B00`, `#FCD58A`), radius 8px, padding 0 4px, Inter 500 at 12px. It shows the code point, such as `U+202E`; screen readers and the tooltip get its name. Amber means "something is hidden here", never a verdict (ADR 0025).
