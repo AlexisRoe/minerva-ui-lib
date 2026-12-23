@@ -37,7 +37,7 @@ We will use **C**.
 - **Better:** `contrast-exceptions.json` is empty, and no component code changed. The check also covers the knob, and fields and switches on both grounds.
 - **Worse:** fields, checkboxes and the switch look stronger than in the original design.
 - **Security and privacy:** a visible focus ring makes it less likely that an administrator acts on the wrong control. Closes risk R1 of the threat model.
-- **Follow-up work:** none for the listed pairs. This is not a claim of WCAG conformance. That also needs tests with a keyboard and a screen reader, and a look at pairs that are not listed, such as the slider and progress tracks.
+- **Follow-up work:** none for the listed pairs. This is not a claim of WCAG conformance. That also needs tests with a keyboard and a screen reader, and a look at pairs that are not listed, such as the slider and progress tracks (done since, see D6 in `OPEN-QUESTIONS.md`).
 
 ## Evidence
 

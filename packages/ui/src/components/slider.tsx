@@ -60,7 +60,7 @@ export function SliderControl({ className, getAriaLabel, getAriaValueText, ...pr
       )}
       {...props}
     >
-      <SliderPrimitive.Track data-slot="slider-track" className="h-1 w-full rounded-full bg-border">
+      <SliderPrimitive.Track data-slot="slider-track" className="h-1 w-full rounded-full bg-toggle-track">
         <SliderPrimitive.Indicator data-slot="slider-range" className="rounded-full bg-foreground" />
         {Array.from({ length: count }, (_, index) => index).map((index) => (
           <SliderPrimitive.Thumb

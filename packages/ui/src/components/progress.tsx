@@ -25,7 +25,7 @@ export function Progress({ className, children, getAriaValueText, locale, ...pro
       {...props}
     >
       {children}
-      <ProgressPrimitive.Track data-slot="progress-track" className="h-2 w-full overflow-hidden rounded-full bg-border">
+      <ProgressPrimitive.Track data-slot="progress-track" className="h-1 w-full overflow-hidden rounded-full bg-toggle-track">
         <ProgressPrimitive.Indicator
           data-slot="progress-indicator"
           className="h-full rounded-full bg-foreground transition-[width] duration-200 data-indeterminate:w-full data-indeterminate:animate-pulse motion-reduce:data-indeterminate:opacity-50"

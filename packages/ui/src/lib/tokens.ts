@@ -59,7 +59,13 @@ export const colors: readonly ColorToken[] = [
   { label: 'line-strong', name: 'line-strong', value: '#D3D3D3', ground: 'paper', role: UNDESCRIBED },
   { label: 'line-faint', name: 'line-faint', value: '#EEEEEE', ground: 'paper', role: UNDESCRIBED },
   { label: 'Slot Grey', name: 'slot', value: '#E5E7EB', ground: 'paper', role: 'The fill for a day with reports in the activity calendar. Never a surface.' },
-  { label: 'track', name: 'track', value: '#898989', ground: 'both', role: 'The switch track when off. Dark enough for the track and for the knob on it.' },
+  {
+    label: 'track',
+    name: 'track',
+    value: '#898989',
+    ground: 'both',
+    role: 'The track of a switch that is off, and of a slider and a progress bar. Dark enough to be seen, and for the knob on it.',
+  },
   { label: 'Control Edge', name: 'control-edge', value: '#898989', ground: 'paper', role: 'The outline of fields and unchecked controls. Never text.' },
   { label: 'Selected Slate', name: 'selected', value: '#374151', ground: 'paper', role: UNDESCRIBED },
   { label: 'label-muted', name: 'label-muted', value: '#9CA3AF', ground: 'paper', role: UNDESCRIBED },
@@ -367,7 +373,7 @@ export const semantic: readonly SemanticToken[] = [
   // One token for each use, so a colour can change without touching a component (spec 5.2).
   { name: 'weekday-ink', paper: 'label-dim', night: 'label-dim', role: 'The weekday labels in the activity calendar, on Paper only.' },
   { name: 'day-selected-ink', paper: 'white', night: 'white', role: 'The numeral on the selected day.' },
-  { name: 'toggle-track', paper: 'track', night: 'track', role: 'The switch track when off.' },
+  { name: 'toggle-track', paper: 'track', night: 'track', role: 'The track of a switch that is off, and of a slider and a progress bar.' },
   { name: 'focus-ring-night', paper: 'shadow:focus-night', night: 'shadow:focus-night', role: 'The focus ring stack on midnight.' },
   // Button fills. Paper: the Ink gradient with its top light. Midnight:
   // the violet CTA gradient. Hover and press follow shadcn and mix from `primary` and `secondary`.
@@ -422,9 +428,10 @@ export const contrastPairs: readonly ContrastPair[] = [
   // Paper: controls and focus
   { fg: 'ink', bg: 'paper', min: 3, use: 'Focus ring on Paper' },
   { fg: 'ink', bg: 'card', min: 3, use: 'Focus ring and toggle on-state on Card' },
-  { fg: 'track', bg: 'card', min: 3, use: 'Switch track on Card' },
-  { fg: 'track', bg: 'paper', min: 3, use: 'Switch track on Paper' },
-  { fg: 'white', bg: 'track', min: 3, use: 'Switch knob on the track' },
+  { fg: 'track', bg: 'card', min: 3, use: 'Switch, slider and progress track on Card' },
+  { fg: 'track', bg: 'paper', min: 3, use: 'Switch, slider and progress track on Paper' },
+  { fg: 'white', bg: 'track', min: 3, use: 'Switch knob on the track; filled part of a bar on Midnight' },
+  { fg: 'ink', bg: 'track', min: 3, use: 'Filled part of a slider or progress bar on Paper' },
   { fg: 'control-edge', bg: 'card', min: 3, use: 'Field outline on Card' },
   { fg: 'control-edge', bg: 'paper', min: 3, use: 'Field outline on Paper' },
   // Night: text
@@ -451,7 +458,8 @@ export const contrastPairs: readonly ContrastPair[] = [
   { fg: 'shadow:focus-night', bg: 'night', min: 3, use: 'Night focus ring on Midnight' },
   { fg: 'shadow:focus-night', bg: 'night-card', min: 3, use: 'Night focus ring on Night Card' },
   // Night: controls
-  { fg: 'track', bg: 'night-card', min: 3, use: 'Switch track on Night Card' },
+  { fg: 'track', bg: 'night-card', min: 3, use: 'Switch, slider and progress track on Night Card' },
+  { fg: 'track', bg: 'night', min: 3, use: 'Slider and progress track on Midnight' },
   { fg: 'night-card', bg: 'track', min: 3, use: 'Switch knob on the track on midnight' },
   { fg: 'night-ink-dim', bg: 'night-card', min: 3, use: 'Field outline on Night Card' },
   { fg: 'night-ink-dim', bg: 'night', min: 3, use: 'Field outline on Midnight' },
