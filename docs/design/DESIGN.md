@@ -51,7 +51,7 @@ There are two layouts. Decide this first, because it settles navigation, density
 | Content | One card that fills the window and scrolls by itself | Bands over the full width, then `AppFooter` |
 | Density | Compact: lists, tables, hairlines | Spacious: one idea for each band |
 | Leave out | Hero, `EyebrowPill`, `GridRails`, `AppFooter` | `Sidebar`, `BottomNav` |
-| See in Storybook | **Examples / Desktop app**, **Desktop app on a phone** | **Patterns / Navigation and page frame** |
+| See in Storybook | **Examples / Desktop app**, **Desktop app on a phone**, every page under **Views** | **Examples / Website** |
 
 Don't mix the two in one product area. A website may link into an application; the frame changes there.
 
@@ -71,7 +71,7 @@ Don't mix the two in one product area. A website may link into an application; t
 
 - **Frame.** The navigation stands on the ground without a surface of its own. The content is one card with a narrow margin of ground around it.
 - **Navigation.** Every place has an icon and a label. Two levels at most; a third belongs on the page as `Tabs`. Settings stand at the bottom. The sidebar is open on wide windows, a rail of icons on medium ones and a drawer on phones.
-- **Inside the card.** The content already lies on a card, so don't fill it with more shadowed cards. Separate things with space, hairlines and quiet fills. `StatCard` is made for this place.
+- **Inside the card.** The content already lies on a card, so don't fill it with more shadowed cards. Separate things with space, hairlines and quiet fills. `StatCard` is made for this place. White tiles, such as `TopicTile`, stand on a quiet frame. A quoted email keeps its own card, because the edge is what marks it as foreign.
 - **Page title.** One `h1`, in the `h3` or `title` size. Large headlines belong to websites.
 - **Width follows the task:**
 

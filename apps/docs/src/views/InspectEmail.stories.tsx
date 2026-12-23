@@ -1,6 +1,5 @@
 import { useGround } from 'minerva-ui-lib/app'
 import { Button } from 'minerva-ui-lib/components/button'
-import { Card } from 'minerva-ui-lib/components/card'
 import { Code } from 'minerva-ui-lib/components/code'
 import { DescriptionDetails, DescriptionItem, DescriptionList, DescriptionTerm } from 'minerva-ui-lib/components/description-list'
 import { Heading } from 'minerva-ui-lib/components/heading'
@@ -58,10 +57,10 @@ function Decision({ email, findings }: { email: Email; findings: Finding[] }) {
         </Heading>
         <Text className="text-muted-foreground">One person reported it. Minerva found three things to look at.</Text>
       </div>
-      <div className="grid gap-12 lg:grid-cols-2">
+      <div className="grid gap-8 lg:grid-cols-2">
         <EmailSummaryCard {...email} />
-        <Card className="gap-6 px-6">
-          <Heading level={2} size="title">
+        <section aria-labelledby="findings" className="flex min-w-0 flex-col gap-6">
+          <Heading level={2} size="title" id="findings">
             What Minerva found
           </Heading>
           <DescriptionList>
@@ -92,7 +91,7 @@ function Decision({ email, findings }: { email: Email; findings: Finding[] }) {
           <Text role="status" size="label">
             {states[state]}
           </Text>
-        </Card>
+        </section>
       </div>
     </>
   )
@@ -101,7 +100,7 @@ function Decision({ email, findings }: { email: Email; findings: Finding[] }) {
 function View({ hostile: isHostile = false }: { hostile?: boolean }) {
   useGround('night')
   return (
-    <PageFrame current="Inspect" report={false}>
+    <PageFrame current="/inspect">
       <Decision email={isHostile ? hostile : parcel} findings={isHostile ? hostileFindings : parcelFindings} />
     </PageFrame>
   )

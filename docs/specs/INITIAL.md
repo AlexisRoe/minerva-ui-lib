@@ -635,7 +635,7 @@ Storybook (`apps/docs`) is the workshop, the visual reference, the test bench an
 
 **Foundations are generated from the token source, never typed by hand.** Each entry shows a live sample, token name, CSS variable, Tailwind class, value and role. Colour entries add the contrast against each surface they are used on. Typography shows every role in its real font, weight and line height. The icon page is searchable. A token without an entry fails CI.
 
-**Views** show how the parts fit together:
+**Views** show how the parts fit together, in the application layout ([ADR 0034](../adr/0034-application-and-website-layouts.md)). The Outlook task pane has no layout of its own. "Examples / Website" shows the website layout:
 
 | View | Ground | Shows |
 | --- | --- | --- |

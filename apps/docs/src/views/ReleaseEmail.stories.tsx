@@ -1,6 +1,5 @@
 import { useGround } from 'minerva-ui-lib/app'
 import { Button } from 'minerva-ui-lib/components/button'
-import { Card } from 'minerva-ui-lib/components/card'
 import { DescriptionDetails, DescriptionItem, DescriptionList, DescriptionTerm } from 'minerva-ui-lib/components/description-list'
 import { Heading } from 'minerva-ui-lib/components/heading'
 import { Text } from 'minerva-ui-lib/components/text'
@@ -33,10 +32,10 @@ function Decision() {
         </Heading>
         <Text className="text-muted-foreground">Safe to release. The sender is a supplier you know, and the link leads to their own site.</Text>
       </div>
-      <div className="grid gap-12 lg:grid-cols-2">
+      <div className="grid gap-8 lg:grid-cols-2">
         <EmailSummaryCard {...parcel} />
-        <Card className="gap-6 px-6">
-          <Heading level={2} size="title">
+        <section aria-labelledby="consequences" className="flex min-w-0 flex-col gap-6">
+          <Heading level={2} size="title" id="consequences">
             What happens
           </Heading>
           <DescriptionList>
@@ -56,7 +55,7 @@ function Decision() {
           <Text role="status" size="label">
             {released ? 'Released.' : 'In quarantine.'}
           </Text>
-        </Card>
+        </section>
       </div>
     </>
   )
@@ -65,7 +64,7 @@ function Decision() {
 function View() {
   useGround('night')
   return (
-    <PageFrame current="Respond" report={false}>
+    <PageFrame current="/quarantine/4711" trail={{ label: 'Quarantine', href: '/quarantine', here: 'Email 4711' }}>
       <Decision />
     </PageFrame>
   )

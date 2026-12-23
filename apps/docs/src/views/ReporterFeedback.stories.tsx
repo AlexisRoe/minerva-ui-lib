@@ -8,12 +8,11 @@ import { expectView, onPaper, PageFrame, viewParameters } from './frame.tsx'
 const meta = preview.meta({ title: 'Views/Reporter feedback (concept)', parameters: { grounds: ['paper'], ...viewParameters } })
 
 const View = () => (
-  <PageFrame current="Respond">
+  <PageFrame current="/my-reports/4711" width="narrow" trail={{ label: 'My reports', href: '/my-reports', here: '23 December' }}>
     <Heading level={1} size="h3">
       Your report from 23 December
     </Heading>
     <ReporterFeedbackCard
-      className="max-w-xl"
       sender="IT team"
       avatar={
         <Avatar aria-hidden="true">

@@ -2,7 +2,6 @@ import { Heading } from 'minerva-ui-lib/components/heading'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from 'minerva-ui-lib/components/table'
 import { Text } from 'minerva-ui-lib/components/text'
 import { ActivityCalendar } from 'minerva-ui-lib/minerva/activity-calendar'
-import { FeatureCard, FeatureCardDescription, FeatureCardHeader, FeatureCardTitle, FeatureCardView } from 'minerva-ui-lib/minerva/feature-card'
 import { useState } from 'react'
 import { expect, userEvent, within } from 'storybook/test'
 import preview from '../../.storybook/preview.tsx'
@@ -23,47 +22,49 @@ const teams = [
 function View() {
   const [day, setDay] = useState<string>()
   return (
-    <PageFrame current="Understand">
+    <PageFrame current="/teams">
       <div className="flex flex-col gap-2">
         <Heading level={1} size="h3">
           What your teams reported
         </Heading>
         <Text>Totals for each team. Minerva does not show who reported what.</Text>
       </div>
-      <div className="grid gap-6 lg:grid-cols-2">
-        <FeatureCard>
-          <FeatureCardHeader>
-            <FeatureCardTitle render={(props) => <h2 {...props} />}>Reports by day</FeatureCardTitle>
-            <FeatureCardDescription>All teams together. Choose a day to see its total.</FeatureCardDescription>
-          </FeatureCardHeader>
-          <FeatureCardView>
-            <ActivityCalendar month="2026-12" totals={totals} selected={day} onSelectedChange={setDay} />
-          </FeatureCardView>
-        </FeatureCard>
-        <FeatureCard>
-          <FeatureCardHeader>
-            <FeatureCardTitle render={(props) => <h2 {...props} />}>Reports by team</FeatureCardTitle>
-            <FeatureCardDescription>More reports mean more eyes on your inboxes.</FeatureCardDescription>
-          </FeatureCardHeader>
-          <FeatureCardView>
-            <Table aria-label="Reports by team in December">
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Team</TableHead>
-                  <TableHead>Reported emails</TableHead>
+      <div className="grid gap-12 lg:grid-cols-2">
+        <section aria-labelledby="by-day" className="flex min-w-0 flex-col gap-6">
+          <div className="flex flex-col gap-1">
+            <Heading level={2} size="title" id="by-day">
+              Reports by day
+            </Heading>
+            <Text className="text-muted-foreground">All teams together. Choose a day to see its total.</Text>
+          </div>
+
+          <ActivityCalendar month="2026-12" totals={totals} selected={day} onSelectedChange={setDay} />
+        </section>
+        <section aria-labelledby="by-team" className="flex min-w-0 flex-col gap-6">
+          <div className="flex flex-col gap-1">
+            <Heading level={2} size="title" id="by-team">
+              Reports by team
+            </Heading>
+            <Text className="text-muted-foreground">More reports mean more eyes on your inboxes.</Text>
+          </div>
+
+          <Table aria-label="Reports by team in December">
+            <TableHeader>
+              <TableRow>
+                <TableHead>Team</TableHead>
+                <TableHead>Reported emails</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {teams.map(({ name, reported }) => (
+                <TableRow key={name}>
+                  <TableCell>{name}</TableCell>
+                  <TableCell>{reported}</TableCell>
                 </TableRow>
-              </TableHeader>
-              <TableBody>
-                {teams.map(({ name, reported }) => (
-                  <TableRow key={name}>
-                    <TableCell>{name}</TableCell>
-                    <TableCell>{reported}</TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </FeatureCardView>
-        </FeatureCard>
+              ))}
+            </TableBody>
+          </Table>
+        </section>
       </div>
     </PageFrame>
   )
