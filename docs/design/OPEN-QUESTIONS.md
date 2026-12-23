@@ -39,10 +39,9 @@ None open (23 December 2026). All moved to "Decided".
 
 ## Smaller points
 
-None open (23 December 2026).
-
 | # | Question | Default until decided |
 | --- | --- | --- |
+| P4-2 | DESIGN.md and spec 5.3 describe the toggle on Paper only (track Ink when on, knob white) | On Midnight the track is white when on and the knob Night Card, because an Ink track cannot be seen on Night Card. The off track stays `--toggle-track` (C6). Size 36 by 20px, close to shadcn's 32 by 18px. |
 
 ## Decided
 
