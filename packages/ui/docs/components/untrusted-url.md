@@ -50,7 +50,7 @@ State attribute on the root: `data-punycode`.
 
 ## What must stay as it is, and why?
 
-- Never wrap it in a link or make it clickable. An address from an email is evidence, not a destination (DESIGN.md principle 1).
+- Never wrap it in a link or make it clickable. An address from an email is evidence, not a destination.
 - Keep Punycode. A look-alike host cannot pass as the real one in its coded form.
 - Show the backend's finding beside the address, not a verdict of your own.
 

@@ -9,7 +9,7 @@ import { beforeClose, descriptionClass, TitleCheck, TitleContext, titleClass, us
  * traps focus, returns it on close, closes on Escape and on a swipe. Changes from shadcn:
  * - The content scrolls when it is longer than the drawer.
  * - No snap points and no stacked look for nested drawers; both need design values we don't have.
- * - It slides over 200ms, not 450ms (DESIGN.md, Drawer).
+ * - It slides over 200ms, not 450ms (OPEN-QUESTIONS P4-4).
  * - In development, a drawer without a title logs an error (spec 6.3).
  */
 

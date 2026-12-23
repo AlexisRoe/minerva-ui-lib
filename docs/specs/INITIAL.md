@@ -16,7 +16,7 @@ The shared UI library for every Minerva frontend. This file is written for the c
 
 1. **Order of authority.** Security rules (section 8) win over everything. Then this spec, then `DESIGN.md`, then shadcn defaults. This follows MISSION.md, where "Secure by design" ranks first.
 2. **Work phase by phase** (section 14). Do not start a phase until the gate of the previous one passes. Commit at least once per phase.
-3. **Never invent a design value.** If `DESIGN.md` and section 5 are both silent, use the closest token, add a line to `docs/design/OPEN-QUESTIONS.md`, and continue.
+3. **Never invent a design value.** If the tokens, `DESIGN.md` and section 5 are all silent, use the closest token, add a line to `docs/design/OPEN-QUESTIONS.md`, and continue.
 4. **Never weaken a check to make it pass.** No `unsafe-inline`, no `unsafe-eval`, no `biome-ignore` on a security rule, no skipped test. If a check cannot pass, stop and report.
 5. **Ask before adding a runtime dependency** that section 3 does not list.
 6. **Do not publish, deploy, push tags, or create npm or Cloudflare credentials.** A person does that.
@@ -53,7 +53,7 @@ One `pnpm add minerva-ui-lib`, followed by one explicit `init` command, gives a 
 
 1. In an empty folder, the four commands in section 11 produce an app that type-checks, lints, tests, builds, and runs under the production CSP with zero violations.
 2. An app importing only `Button` ships no code from Dialog, Select, i18n, router or query.
-3. No component test reports a serious or critical axe violation, apart from the colour pairs listed in section 5.2.
+3. No component test reports a serious or critical axe violation, contrast included (section 5.2).
 4. The published package has no install scripts.
 
 ---
@@ -193,7 +193,7 @@ There is no root `.` export. Subpaths keep Node code out of browser bundles and 
 
 ## 5. Design tokens and CSS
 
-`DESIGN.md` is the source of every value. Its Tailwind block **cannot be pasted in as it is**: four parts of it break shadcn components. Apply these adaptations.
+`packages/ui/src/lib/tokens.ts` is the source of every value, and `DESIGN.md` says when to use which token ([ADR 0033](../adr/0033-one-home-for-each-design-fact.md)). The supplied Tailwind theme **could not be pasted in as it was**: four parts of it break shadcn components. These adaptations apply.
 
 ### 5.1 Tailwind adaptations [verified]
 
@@ -210,34 +210,18 @@ Also:
 - Write font sizes and line heights in `rem` at a 16px base, so browser text-size settings work. 64px is `4rem`. Letter spacing stays in `px`.
 - Keep the token data in one TypeScript file. Generate `theme.css` and `variables.css` from it, and fail CI if the generated files are stale.
 
-### 5.2 Known contrast exceptions (provisional)
+### 5.2 Contrast
 
-**Owner's decision, 22 December 2026: keep the `DESIGN.md` colours unchanged for now.** They may change after testing. Implement the original values.
+**Every listed colour pair passes WCAG 2.2 AA:** 4.5:1 for text, 3:1 for controls and focus rings. The provisional exceptions C1 to C8 are resolved: C2 to C4 on 23 December 2026, the others on 24 December 2026 ([ADR 0032](../adr/0032-colours-that-pass-aa.md)).
 
-These pairs are below WCAG 2.2 AA, which asks for 4.5:1 for text and 3:1 for controls and focus rings. The last column is a tested candidate for later, **not** something to implement now.
-
-| ID | Use | Current value | Ratio | Candidate | Ratio |
-| --- | --- | --- | --- | --- | --- |
-| C1 | Muted text on Paper (3.50 on Card) | `#898989` | 3.18 | `#6E6E6E` | 4.64 |
-| C5 | White label at the violet end stop | `#875FE0` | 4.43 | `#845CDE` | 4.60 |
-| C6 | Toggle track edge on Card | `#E0E0E0` | 1.32 | 1px inset ring in `#898989` | 3.50 |
-| C7 | Night focus ring on Midnight | `#2C2B5A` | 1.46 | outer ring in `#C292FF` | 8.05 |
-| C8 | Field outline on Card (on Night Card: `#352F4B`, 1.42). Added by the owner, 23 December 2026 | `rgba(20, 20, 20, 0.15)` | 1.37 | `#898989` (on Night Card: Night Ink Dim, 3.81) | 3.50 |
-
-C2, Info text on Info Wash, was resolved by the owner on 23 December 2026: `#006FBF` (4.79) replaces `#0099FF` (2.75). So were C3, `#6B7280` for every weekday label (4.83), and C4, a white numeral on Ink (15.52).
-
-How to handle them:
-
-1. **Make each one a single-token change.** Components use semantic tokens only, never a hex value. Give C5 to C7 their own tokens (for example `--focus-ring-night`), so a later fix doesn't touch a component.
-2. **List them in `contrast-exceptions.json`** with ID, foreground, background, ratio and status `provisional`. The contrast script and the axe tests ignore exactly these pairs. **Any other failing pair fails the build.** In Storybook, turn off `color-contrast` in the a11y addon only because your own check replaces it: an `afterEach` in `preview.tsx` runs axe's `color-contrast` rule, compares each result's `fgColor` and `bgColor` with the JSON file, and throws on anything else. A listed pair passed and an unlisted one failed in the prototype **[verified]**. axe can't judge text on gradients (C5), so the contrast script covers those.
-3. **Never add an entry without the owner's approval.** An entry whose pair now passes must be removed, and the script fails until it is.
-4. **Say so in the docs.** Generate `docs/accessibility-status.md` from the JSON file. Open it with: "These colours are provisional and may change after testing. Use the tokens, not the hex values." Link it from the tokens page and from every affected component page.
-5. **Do not claim WCAG AA conformance** in the README, docs or Storybook while the list has entries.
-6. **Test them.** At the Phase 2 and Phase 8 stops, show the affected components with current and candidate values side by side. C7 comes first: a focus ring that can't be seen stops people from using the control.
+1. **Components use semantic tokens only**, never a hex value, so a colour changes in one place.
+2. **`contrastPairs` in `tokens.ts` lists the pairs.** Add one for every new combination. `pnpm check:contrast` fails on a pair below its minimum. In Storybook, `color-contrast` is off in the a11y addon because our own check replaces it: an `afterEach` in `preview.tsx` runs axe's rule and throws on every failing pair that is not in `contrast-exceptions.json`. axe can't judge text on gradients, so the script covers those.
+3. **`contrast-exceptions.json` is empty.** Never add an entry without the owner's approval. An entry whose pair passes must be removed, and the script fails until it is.
+4. **Do not claim WCAG AA conformance** because of this check alone. It says nothing about keyboard use, screen readers or pairs that are not listed.
 
 A later colour change is a minor release before 1.0, with a changelog entry and refreshed screenshots.
 
-`--color-night-ink-dim` (3.81 on Night Card) is for decoration only, never for text.
+`--color-night-ink-dim` is for the edges of controls, never for text.
 
 ### 5.3 Gaps filled by this spec
 
@@ -276,7 +260,7 @@ A later colour change is a minor release before 1.0, with a changelog entry and 
 
 The owner adds these to `packages/ui/assets/`: fonts, `fonts.css`, icons, SVGs and other CSS files such as `variables.css` and `theme.css`. In Phase 0, list what is there and what is missing.
 
-- **CSS:** treat the files as input, not as finished output. Move their values into the token source. Do not import `theme.css` directly, because it carries the problems in 5.1. If a value differs from `DESIGN.md`, report it and use `DESIGN.md` until the owner decides.
+- **CSS:** treat the files as input, not as finished output. Move their values into the token source. Do not import `theme.css` directly, because it carries the problems in 5.1. If a value differs from `tokens.ts`, report it and use `tokens.ts` until the owner decides.
 - **SVGs and icons:** clean each file at build time. Remove scripts, event handlers, `foreignObject`, external references, embedded raster data and editor metadata. Fail the build if any remain.
 - **Never edit the originals.** Write processed files elsewhere, with a script that can be run again.
 - **Origin:** record the source and licence of every font and icon in `THIRD-PARTY-NOTICES.md`, and ship it in the package.
@@ -336,7 +320,7 @@ Details that matter:
 
 ### 6.4 Minerva components
 
-Take measurements from `DESIGN.md`. Never use the class names in its appendix.
+Measurements live in each component's code and are tested by its stories. Its rules are on its page in `packages/ui/docs/components/`.
 
 | Component | Path | Must hold |
 | --- | --- | --- |
@@ -648,9 +632,8 @@ Storybook (`apps/docs`) is the workshop, the visual reference, the test bench an
 | **Patterns** | Form with validation, confirm and undo, loading, empty state, error state, table with row actions, navigation and page frame |
 | **Views** | The composed examples below |
 | **Security** | `UntrustedText`, `UntrustedUrl`, `UntrustedEmailAddress` and `SafeLink` with hostile sample input |
-| **Accessibility status** | The provisional colours from 5.2, current and candidate side by side, in the real component |
 
-**Foundations are generated from the token source, never typed by hand.** Each entry shows a live sample, token name, CSS variable, Tailwind class, value and role. Colour entries add the contrast against each allowed surface and a "provisional" label where 5.2 applies. Typography shows every role in its real font, weight and line height. The icon page is searchable. A token without an entry fails CI.
+**Foundations are generated from the token source, never typed by hand.** Each entry shows a live sample, token name, CSS variable, Tailwind class, value and role. Colour entries add the contrast against each surface they are used on. Typography shows every role in its real font, weight and line height. The icon page is searchable. A token without an entry fails CI.
 
 **Views** show how the parts fit together:
 
@@ -897,7 +880,7 @@ Staged publishing works only for a package that already exists. The owner publis
 | **3. Security module** | `/security` with hostile-input tests | All cases pass |
 | **4. Base components** | Section 6.3, in the order Forms, Overlays, Navigation, Data, Feedback, Layout | Every component meets 6.1 |
 | **5. App foundation** | Section 7, `/vitest` preset | Consumer app uses every factory. `resetClientState` test passes. |
-| **6. Minerva components and views** | Section 6.4, icons, logo slot, and the patterns and views from 10.1 | Stories match `DESIGN.md` measurements. Every view passes axe at 320px and 1280px. |
+| **6. Minerva components and views** | Section 6.4, icons, logo slot, and the patterns and views from 10.1 | Stories test the measurements. Every view passes axe at 320px and 1280px. |
 | **7. CLI and docs** | `check`, `init`, `doctor`, `icons`, Markdown docs, skill, remaining Storybook pages | Section 11 works in an empty folder. The icon tests from 6.6 pass on Linux, macOS and Windows. At least 13 of 15 agent runs from 10.3 pass, and one new developer completes the tasks. Every example type-checks. |
 | **8. Release readiness** | Release workflow, SBOM, changelog, `0.1.0` tarball | Every gate in section 12 passes. A person has the publish checklist. |
 
@@ -909,7 +892,7 @@ At each stop, report: what was built, gate results with real numbers, anything t
 
 ## 15. Decisions and open questions
 
-**Decided by the owner on 22 December 2026:** package name `minerva-ui-lib`, licence MIT, `DESIGN.md` colours unchanged for now (section 5.2), fonts, icons, SVGs and CSS supplied by the owner (section 5.6), Storybook public at `minerva-ui.mnrv.cc` on Cloudflare Workers, deployed from the Cloudflare dashboard (section 10.2).
+**Decided by the owner on 22 December 2026:** package name `minerva-ui-lib`, licence MIT, the original colours unchanged for now (replaced on 24 December 2026, section 5.2), fonts, icons, SVGs and CSS supplied by the owner (section 5.6), Storybook public at `minerva-ui.mnrv.cc` on Cloudflare Workers, deployed from the Cloudflare dashboard (section 10.2).
 
 Also decided: Node.js 26 or newer.
 
@@ -922,7 +905,7 @@ Continue with the default on these unless the owner says otherwise.
 | Q3 | Logo | Decided 23 December 2026: final, in `packages/ui/assets/logo/` (section 6.5, ADR 0014) |
 | Q4 | Code host | GitHub |
 | Q5 | Copyright name in `LICENSE` | Decided 23 December 2026: the owner's name, as `LICENSE` states |
-| Q6 | Final values for the seven colours in 5.2 | Decide after testing, before 1.0 |
+| Q6 | Final values for the seven colours in 5.2 | Decided 24 December 2026: [ADR 0032](../adr/0032-colours-that-pass-aa.md) |
 
 ---
 

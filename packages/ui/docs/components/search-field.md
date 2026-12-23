@@ -36,8 +36,6 @@ In a toolbar without a visible label: `<SearchField aria-label="Search the quara
 
 Every other prop of `Input` goes to the input. The clear button appears once there is text, unless the field is disabled or read-only.
 
-The field's edge is under the 3:1 WCAG asks for, a provisional exception (C8).
-
 ## How do I adapt it?
 
 1. Set the width with `className`: `className="max-w-xs"`.

@@ -2,7 +2,7 @@ import { useRender } from '@base-ui/react/use-render'
 import type { ReactElement } from 'react'
 import { cn } from '../lib/cn.ts'
 
-/* DESIGN.md, Section Eyebrow Pill. A shadow and no ring; the two styles differ in fill and padding. */
+/* A shadow and no ring; the two styles differ in fill and padding. */
 
 export type EyebrowPillVariant = 'default' | 'sunken'
 

@@ -46,7 +46,7 @@ Every other `<span>` prop is passed on, except `children`, `dangerouslySetInnerH
 
 - It takes a string, not children. A component for untrusted content stays closed on purpose (spec 6.2): children would let markup back in.
 - Don't remove the markers or the `<bdi>`. They are the protection against disguised file names and look-alike text (threat model TM1).
-- Put Minerva's own buttons outside the card that holds the email (DESIGN.md, Email Summary Card).
+- Put Minerva's own buttons outside the card that holds the email, as `EmailSummaryCard` does.
 
 ## Keyboard and screen reader
 

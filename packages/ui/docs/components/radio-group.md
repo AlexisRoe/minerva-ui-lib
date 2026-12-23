@@ -49,7 +49,7 @@ import { RadioGroup, RadioGroupItem } from 'minerva-ui-lib/components/radio-grou
 
 States as data attributes on each item: `data-checked`, `data-unchecked`, `data-disabled`, and `data-invalid` inside a `Field`.
 
-The selected option is Ink on Paper and white on Midnight, never violet. The edge of the others is under the 3:1 WCAG asks for, a provisional exception (C8).
+The selected option is Ink on Paper and white on Midnight, never violet.
 
 ## How do I adapt it?
 

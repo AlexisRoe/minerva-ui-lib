@@ -4,7 +4,7 @@ import { cn } from '../lib/cn.ts'
 import { descriptionClass } from '../lib/overlay.tsx'
 
 /*
- * DESIGN.md, Feature Card: 32px between the copy and the product view, and a heading that differs
+ * 32px between the copy and the product view, and a heading that differs
  * from its paragraph by ink and not by weight. For a card with actions, use Card.
  */
 

@@ -12,7 +12,7 @@
   --color-ink-soft: #292929;
   --color-ink-title: #101010;
   --color-link-ink: #111111;
-  --color-ink-muted: #898989;
+  --color-ink-muted: #6E6E6E;
   --color-black: #000000;
   --color-white: #FFFFFF;
   --color-link-default: #0000EE;
@@ -22,7 +22,8 @@
   --color-line-strong: #D3D3D3;
   --color-line-faint: #EEEEEE;
   --color-slot: #E5E7EB;
-  --color-track: #E0E0E0;
+  --color-track: #898989;
+  --color-control-edge: #898989;
   --color-selected: #374151;
   --color-label-muted: #9CA3AF;
   --color-label-dim: #6B7280;
@@ -45,7 +46,7 @@
   --color-night-chip-alt: #2C2D42;
   --color-night-border: #352F4B;
   --color-violet: #6349EA;
-  --color-violet-light: #875FE0;
+  --color-violet-light: #845CDE;
   --color-night-error: #F97066;
   --color-night-marker: #FCD58A;
   --color-night-marker-wash: #3A2E12;
@@ -104,7 +105,7 @@
   --shadow-inset-light: rgb(255, 255, 255) 0px 2px 0px 0px inset;
   --shadow-track: rgba(0, 0, 0, 0.16) 0px 1px 1.9px 0px inset;
   --shadow-tile: rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.06) 0px 0px 2px 0px;
-  --shadow-focus-night: rgb(43, 37, 75) 0px 0px 0px 3px, rgb(44, 43, 90) 0px 0px 0px 4px, rgb(12, 6, 30) 0px 0px 0px 1px;
+  --shadow-focus-night: rgb(43, 37, 75) 0px 0px 0px 3px, rgb(194, 146, 255) 0px 0px 0px 4px, rgb(12, 6, 30) 0px 0px 0px 1px;
   --spacing-2: 2px;
   --spacing-4: 4px;
   --spacing-8: 8px;
@@ -123,8 +124,8 @@
   --gradient-secondary: linear-gradient(#FCFCFC, #FFFFFF);
   --gradient-tertiary: linear-gradient(#F7F7F8, #EAEAEB);
   --gradient-panel: linear-gradient(#FFFFFF, #EEEEEE);
-  --gradient-violet: linear-gradient(#6349EA, #875FE0);
-  --gradient-violet-deep: linear-gradient(#352F4B, #875FE0);
+  --gradient-violet: linear-gradient(#6349EA, #845CDE);
+  --gradient-violet-deep: linear-gradient(#352F4B, #845CDE);
   --gradient-violet-text: linear-gradient(#6349EA, #C292FF);
 }
 
@@ -143,11 +144,11 @@
   --secondary: #FFFFFF;
   --secondary-foreground: #242424;
   --muted: #F3F4F6;
-  --muted-foreground: #898989;
+  --muted-foreground: #6E6E6E;
   --accent: #FCFCFC;
   --accent-foreground: #242424;
   --border: rgba(20, 20, 20, 0.15);
-  --input: rgba(20, 20, 20, 0.15);
+  --input: #898989;
   --ring: #242424;
   --overlay: rgba(36, 36, 36, 0.2);
   --destructive: #C62828;
@@ -171,8 +172,8 @@
   --day-selected: #242424;
   --weekday-ink: #6B7280;
   --day-selected-ink: #FFFFFF;
-  --toggle-track: #E0E0E0;
-  --focus-ring-night: rgb(43, 37, 75) 0px 0px 0px 3px, rgb(44, 43, 90) 0px 0px 0px 4px, rgb(12, 6, 30) 0px 0px 0px 1px;
+  --toggle-track: #898989;
+  --focus-ring-night: rgb(43, 37, 75) 0px 0px 0px 3px, rgb(194, 146, 255) 0px 0px 0px 4px, rgb(12, 6, 30) 0px 0px 0px 1px;
   --primary-fill: linear-gradient(#292929, #242424);
   --primary-inset: rgba(255, 255, 255, 0.15) 0px 2px 0px 0px inset;
 }
@@ -194,7 +195,7 @@
   --accent: #1D1C3C;
   --accent-foreground: #FFFFFF;
   --border: #352F4B;
-  --input: #352F4B;
+  --input: rgba(255, 255, 255, 0.4);
   --ring: #C292FF;
   --overlay: rgba(0, 0, 0, 0.6);
   --destructive: #F97066;
@@ -218,8 +219,8 @@
   --day-selected: #242424;
   --weekday-ink: #6B7280;
   --day-selected-ink: #FFFFFF;
-  --toggle-track: #E0E0E0;
-  --focus-ring-night: rgb(43, 37, 75) 0px 0px 0px 3px, rgb(44, 43, 90) 0px 0px 0px 4px, rgb(12, 6, 30) 0px 0px 0px 1px;
-  --primary-fill: linear-gradient(#6349EA, #875FE0);
+  --toggle-track: #898989;
+  --focus-ring-night: rgb(43, 37, 75) 0px 0px 0px 3px, rgb(194, 146, 255) 0px 0px 0px 4px, rgb(12, 6, 30) 0px 0px 0px 1px;
+  --primary-fill: linear-gradient(#6349EA, #845CDE);
   --primary-inset: none;
 }

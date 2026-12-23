@@ -53,8 +53,6 @@ import {
 
 States as data attributes: `data-popup-open` on the input, `data-highlighted`, `data-selected` and `data-disabled` on options, and the field's states on the input.
 
-The field's edge is under the 3:1 WCAG asks for, a provisional exception (C8).
-
 ## How do I adapt it?
 
 1. Set the width with `className` on `ComboboxInput`: `className="max-w-xs"`. The list follows it.

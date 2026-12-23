@@ -3,7 +3,7 @@ import type { ReactElement } from 'react'
 import { cn } from '../lib/cn.ts'
 
 /*
- * shadcn has no Stack; it uses flex classes. This one only knows the gaps of DESIGN.md's spacing
+ * shadcn has no Stack; it uses flex classes. This one only knows the gaps of the spacing
  * scale, under their names there. Everything else about the layout is `className`.
  */
 

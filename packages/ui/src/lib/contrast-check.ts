@@ -3,7 +3,7 @@
  * contrast script and its unit test.
  */
 import { measurePair } from './contrast.ts'
-import { contrastPairs } from './tokens.ts'
+import { type ContrastPair, contrastPairs } from './tokens.ts'
 
 export interface ContrastException {
   readonly id: string
@@ -23,14 +23,15 @@ export interface ContrastReport {
 
 const key = (fg: string, bg: string): string => `${fg.toUpperCase()} on ${bg.toUpperCase()}`
 
-export function checkContrast(exceptions: readonly ContrastException[]): ContrastReport {
+/** `pairs` is for the unit test, which needs a failing pair. Everything else checks the token pairs. */
+export function checkContrast(exceptions: readonly ContrastException[], pairs: readonly ContrastPair[] = contrastPairs): ContrastReport {
   const listed = new Map(exceptions.map((e) => [key(e.foreground, e.background), e]))
   const used = new Set<string>()
   const allowed = new Set<string>()
   const problems: string[] = []
   let checked = 0
 
-  for (const pair of contrastPairs) {
+  for (const pair of pairs) {
     for (const result of measurePair(pair)) {
       checked++
       const k = key(result.foreground, result.background)

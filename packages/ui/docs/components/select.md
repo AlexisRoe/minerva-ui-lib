@@ -52,8 +52,6 @@ const teams = [
 
 States as data attributes: `data-popup-open` and `data-placeholder` on the trigger, `data-highlighted`, `data-selected` and `data-disabled` on options, and the field's states on the trigger.
 
-The trigger's edge is under the 3:1 WCAG asks for, a provisional exception (C8).
-
 ## How do I adapt it?
 
 1. Set the width with `className` on the trigger. The list follows it.

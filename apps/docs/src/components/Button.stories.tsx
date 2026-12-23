@@ -34,7 +34,7 @@ export const OnPaper = meta.story({
   play: async ({ canvasElement }) => {
     const buttons = within(canvasElement).getAllByRole('button')
     await expect(buttons).toHaveLength(6)
-    // Secondary is white with an Ink border, on the ground and on a card (DESIGN.md).
+    // Secondary is white with an Ink border, on the ground and on a card.
     for (const button of within(canvasElement).getAllByRole('button', { name: 'View findings' })) {
       await expect(getComputedStyle(button).backgroundColor).toBe('rgb(255, 255, 255)')
       await expect(getComputedStyle(button).boxShadow).toContain('rgb(36, 36, 36) 0px 0px 0px 1px inset')
@@ -59,7 +59,7 @@ export const Hover = meta.story({
   },
 })
 
-/** On Midnight, primary is the violet CTA and secondary has a white border (DESIGN.md). */
+/** On Midnight, primary is the violet CTA and secondary has a white border. */
 export const OnMidnight = meta.story({
   name: 'Variants on Midnight',
   globals: { ground: 'night' },
@@ -79,7 +79,7 @@ export const OnMidnight = meta.story({
     for (const button of within(canvasElement).getAllByRole('button')) {
       await userEvent.tab()
       await expect(button).toHaveFocus()
-      await expect(getComputedStyle(button).boxShadow).toContain('rgb(44, 43, 90) 0px 0px 0px 4px')
+      await expect(getComputedStyle(button).boxShadow).toContain('rgb(194, 146, 255) 0px 0px 0px 4px')
     }
   },
 })

@@ -11,7 +11,7 @@ import { Button } from './button.tsx'
  * announces toasts, pauses their timers on hover and focus, and moves focus to them on F6. Changes
  * from shadcn:
  * - A toast with an action stays until it is dismissed (spec 6.3), whatever `timeout` says.
- * - The stack moves over 200ms, not 500ms (DESIGN.md, Toast).
+ * - The stack moves over 200ms, not 500ms (OPEN-QUESTIONS P4-6).
  * - No icons or colours by type: the words carry the state.
  * - The close button is never hidden from screen readers.
  */

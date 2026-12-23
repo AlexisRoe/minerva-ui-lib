@@ -47,8 +47,6 @@ import {
 
 States as data attributes: the field's `data-invalid`, `data-disabled`, `data-touched`, `data-dirty`, `data-filled` and `data-focused`.
 
-The field's edge is under the 3:1 WCAG asks for, a provisional exception (C8).
-
 ## How do I adapt it?
 
 1. Set the width with `className` on `NumberField`: `className="max-w-40"`.

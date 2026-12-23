@@ -55,7 +55,7 @@ We agree on a publication date with you, normally when the fix is out and at the
 - results from automated scanners without a realistic attack
 - denial of service, spam, social engineering, and testing on systems you do not own
 
-The seven low-contrast colours in `docs/accessibility-status.md` are known and are not a security problem.
+A colour with too little contrast is an accessibility problem. Please report it as a normal issue.
 
 ## Good-faith research
 

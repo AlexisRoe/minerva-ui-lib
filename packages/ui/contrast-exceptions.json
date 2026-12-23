@@ -1,12 +1,4 @@
 {
-  "$comment": "Spec section 5.2. The only colour pairs allowed below WCAG 2.2 AA. Never add an entry without the owner's approval. Remove an entry when its pair passes: the contrast script fails until you do. C1 has two pairs, on Paper and on Card; C8 has two, on Card and on Night Card.",
-  "exceptions": [
-    { "id": "C1", "use": "Muted text on Paper", "foreground": "#898989", "background": "#F4F4F4", "ratio": 3.18, "status": "provisional" },
-    { "id": "C1", "use": "Muted text on Card", "foreground": "#898989", "background": "#FFFFFF", "ratio": 3.5, "status": "provisional" },
-    { "id": "C5", "use": "White label at the violet end stop", "foreground": "#FFFFFF", "background": "#875FE0", "ratio": 4.43, "status": "provisional" },
-    { "id": "C6", "use": "Toggle track edge on Card", "foreground": "#E0E0E0", "background": "#FFFFFF", "ratio": 1.32, "status": "provisional" },
-    { "id": "C7", "use": "Night focus ring on Midnight", "foreground": "#2C2B5A", "background": "#0D0C27", "ratio": 1.46, "status": "provisional" },
-    { "id": "C8", "use": "Field outline on Card", "foreground": "#DCDCDC", "background": "#FFFFFF", "ratio": 1.37, "status": "provisional" },
-    { "id": "C8", "use": "Field outline on Night Card", "foreground": "#352F4B", "background": "#15142E", "ratio": 1.42, "status": "provisional" }
-  ]
+  "$comment": "Spec section 5.2. The only colour pairs allowed below WCAG 2.2 AA. Empty since ADR 0032: every checked pair passes. Never add an entry without the owner's approval. Remove an entry when its pair passes: the contrast script fails until you do.",
+  "exceptions": []
 }

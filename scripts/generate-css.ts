@@ -138,7 +138,7 @@ function stylesCss(): string {
     outline-offset: 2px;
   }
 
-  /* Focus on Midnight: the ring stack from DESIGN.md. The transparent outline stays for forced colours. */
+  /* Focus on Midnight: a stack of rings. The transparent outline stays for forced colours. */
   [data-ground='night'] :focus-visible {
     outline-color: transparent;
     box-shadow: var(--focus-ring-night);

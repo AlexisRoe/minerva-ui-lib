@@ -103,7 +103,7 @@ export type DialogContentProps = ComponentProps<typeof DialogPrimitive.Popup> & 
 
 /**
  * The dialog panel, with its portal and backdrop. Needs a DialogTitle. A white card on Paper and
- * Night Card on Midnight, 16px radius, the card shadow and 24px padding (DESIGN.md).
+ * Night Card on Midnight, 16px radius, the card shadow and 24px padding.
  */
 export function DialogContent({ className, children, showCloseButton, ref, ...props }: DialogContentProps): ReactElement {
   const alert = use(VariantContext) === 'alert'

@@ -7,7 +7,7 @@ import { UntrustedText } from '../security/untrusted-text.tsx'
 import { UntrustedUrl } from '../security/untrusted-url.tsx'
 
 /*
- * DESIGN.md, Email Summary Card, and threat model TM1. Everything inside the ringed card came from an
+ * Threat model TM1. Everything inside the ringed card came from an
  * attacker: it takes strings only, and each one goes through /security. Minerva's own buttons stand
  * below the ring and never in it, so an email cannot pass as Minerva's interface. For the same reason
  * the addresses have no copy button here.

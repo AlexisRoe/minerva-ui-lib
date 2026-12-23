@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react'
 import preview from '../../.storybook/preview.tsx'
-import { Cell, colors, contrastPairs, exceptionsFile, expectRows, gradients, measurePair, Page, Swatch, semantic, Table } from './parts.tsx'
+import { Cell, colors, contrastPairs, exceptions, expectRows, gradients, measurePair, Page, Swatch, semantic, Table } from './parts.tsx'
 
-const provisional = new Set(exceptionsFile.exceptions.map((e) => `${e.foreground} on ${e.background}`))
+const provisional = new Set(exceptions.map((e) => `${e.foreground} on ${e.background}`))
 
 function contrastFor(name: string): string[] {
   return contrastPairs
@@ -16,10 +16,7 @@ function contrastFor(name: string): string[] {
 
 function Colors() {
   return (
-    <Page
-      title="Colours"
-      intro="Every colour token. Use the token or the class, never the value. Pairs marked provisional are below WCAG AA; see Accessibility status."
-    >
+    <Page title="Colours" intro="Every colour token. Use the token or the class, never the value. The contrast of each pair in use stands beside it.">
       <Table label="Colour tokens" head={['Sample', 'Name', 'CSS variable', 'Tailwind', 'Value', 'Role', 'Contrast']}>
         {colors.map((c) => (
           <tr key={c.name}>

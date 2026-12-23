@@ -5,7 +5,7 @@ import { type StatefulClassName, withClassName } from '../lib/cn.ts'
 /*
  * Adapted from shadcn's base-nova Textarea (shadcn 4.24.1). It renders through Base UI's
  * Field.Control rather than a plain <textarea>, so inside a Field the label, description and error
- * are linked to it, as with Input. The look is Input's (DESIGN.md, Text Field). It grows with its
+ * are linked to it, as with Input. The look is Input's. It grows with its
  * text where the browser supports field-sizing.
  */
 const textareaClasses = [

@@ -2,7 +2,7 @@ import type { ComponentProps, ReactElement } from 'react'
 import { cn } from '../lib/cn.ts'
 import { SafeLink, type SafeLinkProps } from '../security/safe-link.tsx'
 
-/* DESIGN.md, Training Topic Tile. The whole tile is the link, checked as in Link (spec 8.2). */
+/* The whole tile is the link, checked as in Link (spec 8.2). */
 
 export type TopicTileProps = SafeLinkProps
 
@@ -35,7 +35,7 @@ export function TopicTileTitle({ className, ...props }: TopicTileTitleProps): Re
   return (
     <span
       data-slot="topic-tile-title"
-      // 14px with 18.2px lines and normal spacing: the caption has its own voice (DESIGN.md, --font-ui).
+      // 14px with 18.2px lines and normal spacing: the caption has its own voice.
       className={cn('max-w-full font-ui text-label leading-[1.3] font-semibold tracking-normal wrap-break-word', className)}
       {...props}
     />

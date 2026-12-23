@@ -2,7 +2,7 @@ import type { ComponentProps, ReactElement } from 'react'
 import { cn } from '../lib/cn.ts'
 
 /*
- * shadcn has no Section. The three heights are DESIGN.md's section paddings.
+ * shadcn has no Section. The three heights are the section spacing tokens.
  */
 
 export type SectionSize = 'sm' | 'md' | 'lg'

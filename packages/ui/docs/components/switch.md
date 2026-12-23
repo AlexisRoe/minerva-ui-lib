@@ -37,7 +37,7 @@ Write the state beside it. Hide those words from screen readers, which already a
 
 States as data attributes: `data-checked`, `data-unchecked`, `data-disabled`, and `data-invalid` inside a `Field`.
 
-On Paper the track is grey when off and Ink when on, with a white knob. On Midnight it is white when on, with a dark knob. The grey track is under the 3:1 WCAG asks for on a card, a provisional exception (C6).
+On Paper the track is grey when off and Ink when on, with a white knob. On Midnight it is white when on, with a dark knob.
 
 ## How do I adapt it?
 

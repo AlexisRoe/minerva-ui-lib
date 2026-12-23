@@ -99,7 +99,7 @@ export const OnMidnight = meta.story({
     await userEvent.tab()
     await expectMeasures(group, {
       fill: '#15142E',
-      shadow: 'rgb(43, 37, 75) 0px 0px 0px 3px, rgb(44, 43, 90) 0px 0px 0px 4px, rgb(12, 6, 30) 0px 0px 0px 1px',
+      shadow: 'rgb(43, 37, 75) 0px 0px 0px 3px, rgb(194, 146, 255) 0px 0px 0px 4px, rgb(12, 6, 30) 0px 0px 0px 1px',
     })
   },
 })
