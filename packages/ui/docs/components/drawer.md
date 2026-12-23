@@ -65,7 +65,7 @@ import {
 | `left` | Left | Three quarters of the screen, at most 24rem |
 | `right` | Right | As `left` |
 
-States: `data-open`, `data-closed`, `data-swiping`, and `data-starting-style`, `data-ending-style` during the 120ms slide (off under reduced motion).
+States: `data-open`, `data-closed`, `data-swiping`, and `data-starting-style`, `data-ending-style` during the 200ms slide (off under reduced motion).
 
 ## How do I adapt it?
 
