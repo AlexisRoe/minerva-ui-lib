@@ -48,16 +48,17 @@ const places = [
 /** The main places at the bottom, in reach of a thumb. */
 function BottomNavigation({ current }: { current: string }): ReactElement {
   return (
-    <nav aria-label="Main" className="sticky bottom-4 mt-auto rounded-full bg-card p-1 shadow-card ring-1 ring-border">
+    <nav aria-label="Main" className="sticky bottom-2 -mx-2 mt-auto rounded-xl bg-card p-2 shadow-card ring-1 ring-border">
       <ul className="flex list-none">
         {places.map(({ label, href, icon }) => (
           <li key={href} className="min-w-0 flex-1">
             <Link
               href={href}
               aria-current={href === current ? 'page' : undefined}
-              className="flex min-h-11 flex-col items-center gap-0.5 rounded-full py-1.5 font-interface text-caption no-underline aria-[current]:bg-(--secondary-on-card) aria-[current]:font-medium"
+              className="group/place flex min-h-11 flex-col items-center gap-1 rounded-lg py-1 font-interface text-caption no-underline aria-[current]:font-medium"
             >
-              {icon}
+              {/* The fill is behind the icon only, so a long label never touches its edge. */}
+              <span className="flex h-7 w-12 items-center justify-center rounded-full group-aria-[current]/place:bg-(--secondary-on-card)">{icon}</span>
               {label}
             </Link>
           </li>
