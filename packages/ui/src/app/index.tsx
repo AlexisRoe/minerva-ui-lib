@@ -2,13 +2,20 @@ import { CSPProvider } from '@base-ui/react/csp-provider'
 import { type QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import type { i18n } from 'i18next'
 import { type ErrorInfo, type ReactElement, type ReactNode, Suspense } from 'react'
-import { I18nextProvider } from 'react-i18next'
+import { I18nextProvider, useTranslation } from 'react-i18next'
 import { Toaster, type ToasterProps } from '../components/toast.tsx'
 import { TooltipProvider } from '../components/tooltip.tsx'
+import { CloseLabelContext } from '../lib/close-button.tsx'
 import { AppErrorBoundary } from './error-boundary.tsx'
 
 export { AppErrorBoundary, type AppErrorBoundaryProps } from './error-boundary.tsx'
 export { type Ground, useGround } from './ground.ts'
+
+/** Names the X of Dialog and Drawer, which don't load the i18n library themselves. */
+function CloseLabel({ children }: { children: ReactNode }): ReactElement {
+  const { t } = useTranslation('ui')
+  return <CloseLabelContext value={t('overlay.close')}>{children}</CloseLabelContext>
+}
 
 export interface MinervaProvidersProps {
   children?: ReactNode
@@ -48,7 +55,9 @@ export function MinervaProviders({
     // Suspense waits for a language that is loaded on demand (createI18n, `resources`).
     tree = (
       <I18nextProvider i18n={i18n}>
-        <Suspense fallback={null}>{tree}</Suspense>
+        <Suspense fallback={null}>
+          <CloseLabel>{tree}</CloseLabel>
+        </Suspense>
       </I18nextProvider>
     )
   }

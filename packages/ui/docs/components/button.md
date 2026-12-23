@@ -35,8 +35,8 @@ Other props go to the `<button>` element. Data attributes: `data-variant`, `data
 
 | Ground | `primary` | `secondary` |
 | --- | --- | --- |
-| Paper | Ink gradient, white label, top light | Panel gradient (darker chip gradient on a card or dialog), Ink label |
-| Midnight | Violet gradient, white label | White at 10%, white label |
+| Paper | Ink gradient, white label, top light | White, Ink border and label |
+| Midnight | Violet gradient, white label | Night Card, white border and label |
 
 Hover and press follow shadcn (ADR 0023). On hover, `primary` shows its flat colour at 80%, `secondary` mixes in 5% of the foreground, and `ghost` gets the `muted` fill, over 120ms. While pressed, the button moves down 1px; with reduced motion it stays still. The pointer shows the hand cursor. A disabled button is dimmed and ignores the pointer.
 
@@ -51,7 +51,7 @@ Hover and press follow shadcn (ADR 0023). On hover, `primary` shows its flat col
 
 - Name the action: "Report email", not "Submit" or "OK". People decide by the label.
 - One `primary` per view, so the next step is obvious.
-- `destructive` is red and only for an action that cannot be undone, inside an `AlertDialog` that names the consequence (ADR 0024). Never use it on its own, or for an email verdict.
+- `destructive` is red and only for an action that cannot be undone, inside a `Dialog` with `variant="alert"` that names the consequence (ADR 0024). Never use it on its own, or for an email verdict.
 - Don't override the focus ring.
 - Don't use violet on Paper. The library switches the fill by ground; don't force it.
 

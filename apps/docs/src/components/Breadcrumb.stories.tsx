@@ -1,6 +1,7 @@
 import {
   Breadcrumb,
   BreadcrumbEllipsis,
+  BreadcrumbHome,
   BreadcrumbItem,
   BreadcrumbLink,
   BreadcrumbList,
@@ -22,6 +23,10 @@ function Levels() {
     <Breadcrumb>
       <BreadcrumbList>
         <BreadcrumbItem>
+          <BreadcrumbHome href="/" />
+        </BreadcrumbItem>
+        <BreadcrumbSeparator />
+        <BreadcrumbItem>
           <BreadcrumbLink href="/reports">Reports</BreadcrumbLink>
         </BreadcrumbItem>
         <BreadcrumbSeparator />
@@ -39,12 +44,13 @@ function Levels() {
 
 async function check(canvasElement: HTMLElement): Promise<void> {
   const nav = within(within(canvasElement).getByRole('navigation', { name: 'Breadcrumb' }))
-  // Three levels: the separators are not list items for screen readers.
-  await expect(nav.getAllByRole('listitem')).toHaveLength(3)
+  // Four levels: the separators are not list items for screen readers.
+  await expect(nav.getAllByRole('listitem')).toHaveLength(4)
   await expect(nav.getByText('Your parcel is waiting')).toHaveAttribute('aria-current', 'page')
   // Tab goes through the links and skips the current page.
   const links = nav.getAllByRole('link')
-  await expect(links.map((l) => l.textContent)).toEqual(['Reports', 'March'])
+  await expect(links.map((link) => link.getAttribute('aria-label') ?? link.textContent)).toEqual(['Start page', 'Reports', 'March'])
+  await expect(getComputedStyle(links[1] as Element).color).toBe(getComputedStyle(nav.getByText('Your parcel is waiting')).color)
   for (const link of links) {
     await userEvent.tab()
     await expect(link).toHaveFocus()
@@ -75,6 +81,10 @@ export const Collapsed = meta.story({
     <Breadcrumb>
       <BreadcrumbList>
         <BreadcrumbItem>
+          <BreadcrumbHome href="/" />
+        </BreadcrumbItem>
+        <BreadcrumbSeparator />
+        <BreadcrumbItem>
           <BreadcrumbLink href="/reports">Reports</BreadcrumbLink>
         </BreadcrumbItem>
         <BreadcrumbSeparator />
@@ -98,6 +108,7 @@ export const Collapsed = meta.story({
   ),
   play: async ({ canvasElement }) => {
     const trigger = within(canvasElement).getByRole('button', { name: 'More levels' })
+    await userEvent.tab()
     await userEvent.tab()
     await userEvent.tab()
     await expect(trigger).toHaveFocus()

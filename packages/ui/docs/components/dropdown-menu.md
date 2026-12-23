@@ -62,7 +62,7 @@ States: `data-highlighted`, `data-disabled`, `data-checked` on items, `data-popu
 ## What must stay as it is, and why?
 
 - Items are verbs: "Copy link", not "Link".
-- `destructive` is only for an action that cannot be undone, and that action still asks in an `AlertDialog`.
+- `destructive` is only for an action that cannot be undone, and that action still asks in a `Dialog` with `variant="alert"`.
 - A shortcut is only shown here. The app handles the key.
 - Avoid submenus where you can. They are hard to use on touch screens.
 

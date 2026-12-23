@@ -49,7 +49,7 @@ try {
       await visit(browser, docsPath('components-button'), (page) => page.getByRole('heading', { name: 'Button', level: 1 }).waitFor())
       await visit(browser, storyPath('components-dialog', 'open-on-paper'), (page) => page.getByRole('dialog', { name: 'Release this email?' }).waitFor())
       await visit(browser, storyPath('components-dialog', 'open-on-midnight'), (page) => page.getByRole('dialog', { name: 'Release this email?' }).waitFor())
-      await visit(browser, storyPath('components-alertdialog', 'open-on-paper'), (page) => page.getByRole('alertdialog').waitFor())
+      await visit(browser, storyPath('components-dialog', 'alert-on-paper'), (page) => page.getByRole('alertdialog').waitFor())
       await visit(browser, storyPath('components-drawer', 'right'), (page) => page.getByRole('dialog', { name: 'Findings' }).waitFor())
       await visit(browser, storyPath('components-popover', 'open-on-paper'), (page) => page.locator('[data-slot="popover-content"]').waitFor())
       await visit(browser, storyPath('components-tooltip', 'open-on-paper'), (page) => page.locator('[data-slot="tooltip-content"]').waitFor())

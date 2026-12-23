@@ -27,10 +27,15 @@ export type TabsListProps = ComponentProps<typeof TabsPrimitive.List> & {
    * @default 'default'
    */
   variant?: TabsVariant | undefined
+  /**
+   * Takes the whole width, and gives every tab the same share. For a few short labels.
+   * @default false
+   */
+  fullWidth?: boolean | undefined
 }
 
 /** The row of tabs. Give it an `aria-label` that says what they switch. */
-export function TabsList({ className, variant = 'default', ...props }: TabsListProps): ReactElement {
+export function TabsList({ className, variant = 'default', fullWidth = false, ...props }: TabsListProps): ReactElement {
   return (
     <VariantContext value={variant}>
       <TabsPrimitive.List
@@ -39,6 +44,7 @@ export function TabsList({ className, variant = 'default', ...props }: TabsListP
         className={withClassName(
           cn(
             'flex w-fit max-w-full flex-wrap items-center data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch',
+            fullWidth && 'w-full *:data-[slot=tabs-trigger]:flex-1',
             variant === 'default' ? 'rounded-lg bg-(--secondary-on-card) p-1' : 'gap-1',
           ),
           className,
@@ -59,7 +65,7 @@ const tab = cn(
 const variants: Record<TabsVariant, string> = {
   // White on the track; on Midnight a second 10% of white. The focus ring there is a shadow too.
   default:
-    'data-active:bg-card data-active:shadow-card in-data-[ground=night]:data-active:bg-secondary in-data-[ground=night]:focus-visible:shadow-focus-ring-night',
+    'data-active:bg-card data-active:shadow-card in-data-[ground=night]:data-active:bg-(--secondary-on-card) in-data-[ground=night]:focus-visible:shadow-focus-ring-night',
   line: cn(
     "hover:bg-muted after:absolute after:bg-foreground after:opacity-0 after:transition-opacity after:duration-120 after:content-[''] data-active:after:opacity-100",
     'data-[orientation=horizontal]:after:inset-x-0 data-[orientation=horizontal]:after:-bottom-1 data-[orientation=horizontal]:after:h-0.5',

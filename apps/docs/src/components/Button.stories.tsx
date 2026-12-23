@@ -19,14 +19,14 @@ function Variants() {
   )
 }
 
-/** Each variant on Paper, on the ground and on a white card (the secondary fill changes there). */
+/** Each variant on Paper, on the ground and on a white card (all three look the same there). */
 export const OnPaper = meta.story({
   name: 'Variants on Paper',
   globals: { ground: 'paper' },
   render: () => (
     <div className="flex flex-col gap-6">
       <Variants />
-      <div className="rounded-xl bg-card shadow-card [--secondary:var(--secondary-on-card)] [--secondary-fill:var(--secondary-fill-on-card)]">
+      <div className="rounded-xl bg-card shadow-card">
         <Variants />
       </div>
     </div>
@@ -34,10 +34,12 @@ export const OnPaper = meta.story({
   play: async ({ canvasElement }) => {
     const buttons = within(canvasElement).getAllByRole('button')
     await expect(buttons).toHaveLength(6)
-    // Secondary on the ground uses the Panel gradient, on a card the darker chip gradient (DESIGN.md).
-    const [onGround, onCard] = within(canvasElement).getAllByRole('button', { name: 'View findings' })
-    await expect(getComputedStyle(onGround as Element).backgroundImage).toContain('rgb(252, 252, 252)')
-    await expect(getComputedStyle(onCard as Element).backgroundImage).toContain('rgb(247, 247, 248)')
+    // Secondary is white with an Ink border, on the ground and on a card (DESIGN.md).
+    for (const button of within(canvasElement).getAllByRole('button', { name: 'View findings' })) {
+      await expect(getComputedStyle(button).backgroundColor).toBe('rgb(255, 255, 255)')
+      await expect(getComputedStyle(button).boxShadow).toContain('rgb(36, 36, 36) 0px 0px 0px 1px inset')
+      await expect(button.getBoundingClientRect().height).toBe(buttons[0]?.getBoundingClientRect().height)
+    }
   },
 })
 
@@ -57,7 +59,7 @@ export const Hover = meta.story({
   },
 })
 
-/** On Midnight, primary is the violet CTA and secondary its ghost sibling (DESIGN.md, Violet CTA). */
+/** On Midnight, primary is the violet CTA and secondary has a white border (DESIGN.md). */
 export const OnMidnight = meta.story({
   name: 'Variants on Midnight',
   globals: { ground: 'night' },
@@ -70,6 +72,9 @@ export const OnMidnight = meta.story({
     const primary = within(canvasElement).getByRole('button', { name: 'Report email' })
     await expect(getComputedStyle(primary).backgroundImage).toContain('rgb(99, 73, 234)')
     await expect(getComputedStyle(primary).boxShadow).toBe('none')
+    const secondary = within(canvasElement).getByRole('button', { name: 'View findings' })
+    await expect(getComputedStyle(secondary).backgroundColor).toBe('rgb(21, 20, 46)')
+    await expect(getComputedStyle(secondary).boxShadow).toContain('rgb(255, 255, 255) 0px 0px 0px 1px inset')
     // Every variant shows the night focus ring (spec 6.1, rule 5).
     for (const button of within(canvasElement).getAllByRole('button')) {
       await userEvent.tab()

@@ -15,6 +15,7 @@ Shows where a page sits, and the way back up: Reports, then March, then one emai
 ```tsx
 import {
   Breadcrumb,
+  BreadcrumbHome,
   BreadcrumbItem,
   BreadcrumbLink,
   BreadcrumbList,
@@ -28,6 +29,10 @@ import {
 ```tsx
 <Breadcrumb>
   <BreadcrumbList>
+    <BreadcrumbItem>
+      <BreadcrumbHome href="/" />
+    </BreadcrumbItem>
+    <BreadcrumbSeparator />
     <BreadcrumbItem>
       <BreadcrumbLink href="/reports">Reports</BreadcrumbLink>
     </BreadcrumbItem>
@@ -46,8 +51,9 @@ import {
 | `Breadcrumb` | `<nav>` | Named "Breadcrumb" for screen readers, from the `ui` strings. |
 | `BreadcrumbList` | `<ol>` | Wraps on narrow screens. |
 | `BreadcrumbItem` | `<li>` | One level. |
+| `BreadcrumbHome` | `<a>` | The first level, as a house. Read as "Start page", from the `ui` strings. Takes the props of `BreadcrumbLink`. |
 | `BreadcrumbLink` | `<a>` | `href` and `render`, checked as in `Link`. |
-| `BreadcrumbPage` | `<span>` | The current page, with `aria-current="page"`. |
+| `BreadcrumbPage` | `<span>` | The current page, on a chip, with `aria-current="page"`. |
 | `BreadcrumbSeparator` | `<li>` | A chevron. Pass your own mark as children. |
 | `BreadcrumbEllipsis` | `<span>` | Three dots, read as "More levels". |
 

@@ -5,8 +5,7 @@ import { descriptionClass, titleClass } from '../lib/overlay.tsx'
 
 /*
  * Adapted from shadcn's base-nova Empty (shadcn 4.24.1), under the spec's name. Changes from shadcn:
- * the title can be a real heading through `render`, and the icon tile takes the darker chip fill,
- * because `muted` cannot be seen on Paper.
+ * the title can be a real heading through `render`, and the icon is large and stands without a tile.
  */
 
 export type EmptyStateProps = ComponentProps<'div'>
@@ -31,13 +30,16 @@ export function EmptyStateHeader({ className, ...props }: EmptyStateHeaderProps)
 
 export type EmptyStateMediaProps = ComponentProps<'div'>
 
-/** A tile for one icon, as decoration. */
+/** One icon, 48px, as decoration. Its lines stay 1.5px. */
 export function EmptyStateMedia({ className, ...props }: EmptyStateMediaProps): ReactElement {
   return (
     <div
       data-slot="empty-state-media"
       aria-hidden="true"
-      className={cn('mb-2 flex size-10 shrink-0 items-center justify-center rounded-md bg-(--secondary-on-card) [&_svg:not([class*=size-])]:size-5', className)}
+      className={cn(
+        'mb-2 flex shrink-0 items-center justify-center [&_svg]:size-12 [&_svg_*]:[stroke-width:1.5px] [&_svg_*]:[vector-effect:non-scaling-stroke]',
+        className,
+      )}
       {...props}
     />
   )

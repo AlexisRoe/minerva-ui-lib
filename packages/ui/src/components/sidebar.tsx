@@ -1,11 +1,11 @@
-import { ChevronDown, Menu, PanelLeft, X } from 'lucide-react'
+import { ChevronDown, Menu, PanelLeft } from 'lucide-react'
 import { type ComponentProps, createContext, type MouseEvent, type ReactElement, type ReactNode, use, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { cn } from '../lib/cn.ts'
 import { useMediaQuery } from '../lib/use-media-query.ts'
 import { SafeLink, type SafeLinkProps } from '../security/safe-link.tsx'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from './collapsible.tsx'
-import { Drawer, DrawerClose, DrawerContent, DrawerTitle } from './drawer.tsx'
+import { Drawer, DrawerContent, DrawerTitle } from './drawer.tsx'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from './dropdown-menu.tsx'
 import { IconButton } from './icon-button.tsx'
 import { Separator, type SeparatorProps } from './separator.tsx'
@@ -116,12 +116,7 @@ export function Sidebar({ className, children, ...props }: SidebarProps): ReactE
           // After a link, focus belongs to the new page and not to the menu button.
           finalFocus={() => !followed.current}
         >
-          <div className="flex items-center justify-between gap-4">
-            <DrawerTitle>{t('sidebar.menu')}</DrawerTitle>
-            <DrawerClose render={<IconButton aria-label={t('sidebar.close')} />}>
-              <X aria-hidden="true" strokeWidth={1.5} absoluteStrokeWidth />
-            </DrawerClose>
-          </div>
+          <DrawerTitle>{t('sidebar.menu')}</DrawerTitle>
           {children}
         </DrawerContent>
       </Drawer>
@@ -296,7 +291,7 @@ export function SidebarMenuGroup({ icon, label, active = false, children }: Side
   }
 
   return (
-    <Collapsible open={open ?? active} onOpenChange={setOpen}>
+    <Collapsible variant="plain" open={open ?? active} onOpenChange={setOpen}>
       <CollapsibleTrigger data-slot="sidebar-menu-group" className={cn(row, 'group/level', active && 'font-medium')}>
         {icon}
         <span className="min-w-0 flex-1 truncate">{label}</span>
@@ -351,12 +346,7 @@ export function SidebarInset({ className, id = 'main', ...props }: SidebarInsetP
         data-slot="sidebar-inset"
         id={id}
         tabIndex={-1}
-        className={cn(
-          'min-w-0 flex-1 overflow-y-auto rounded-xl bg-card text-card-foreground shadow-card outline-none',
-          // Secondary buttons on a white card take the darker fill (DESIGN.md, Secondary Button).
-          '[--secondary:var(--secondary-on-card)] [--secondary-fill:var(--secondary-fill-on-card)]',
-          className,
-        )}
+        className={cn('min-w-0 flex-1 overflow-y-auto rounded-xl bg-card text-card-foreground shadow-card outline-none', className)}
         {...props}
       />
     </div>

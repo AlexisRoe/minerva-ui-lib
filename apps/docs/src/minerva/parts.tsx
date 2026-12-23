@@ -7,7 +7,6 @@ import { NavigationMenu, NavigationMenuItem, NavigationMenuLink, NavigationMenuL
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from 'minerva-ui-lib/components/select'
 import { AppFooter, AppFooterAside, AppFooterColumn, AppFooterLink, AppFooterList, AppFooterNav, AppFooterTitle } from 'minerva-ui-lib/minerva/app-footer'
 import { AppNav, AppNavActions, AppNavBrand, AppNavLinks, AppNavMenu } from 'minerva-ui-lib/minerva/app-nav'
-import { ConnectorChip } from 'minerva-ui-lib/minerva/connector-chip'
 import type { ReactElement } from 'react'
 
 export const sections = ['Report', 'Inspect', 'Respond', 'Understand', 'Educate', 'Docs'] as const
@@ -101,10 +100,6 @@ export function Footer(): ReactElement {
             ))}
           </SelectContent>
         </Select>
-        <div className="flex flex-wrap gap-2.5">
-          <ConnectorChip href="/connectors/outlook">Outlook add-on</ConnectorChip>
-          <ConnectorChip href="/connectors/exchange">Microsoft Exchange</ConnectorChip>
-        </div>
       </AppFooterAside>
       <AppFooterNav>
         {columns.map(({ title, links }) => (

@@ -1,4 +1,4 @@
-import { CalendarIcon, ChartColumnIcon, MicIcon, NotebookPenIcon, SettingsIcon, SparklesIcon, SunriseIcon, UsersIcon } from 'minerva-ui-lib/icons'
+import { CalendarIcon, ChartColumnIcon, MicIcon, NotebookPenIcon, SettingsIcon, SparklesIcon, SunriseIcon, TicketIcon, UsersIcon } from 'minerva-ui-lib/icons'
 import type { ReactNode } from 'react'
 
 export interface NavPage {
@@ -15,6 +15,7 @@ export interface NavEntry extends NavPage {
 export const groups: readonly (readonly NavEntry[])[] = [
   [
     { label: 'Calendar', href: '/calendar', icon: <CalendarIcon size={20} /> },
+    { label: 'Bookings', href: '/bookings', icon: <TicketIcon size={20} /> },
     { label: 'Today', href: '/today', icon: <SunriseIcon size={20} /> },
     { label: 'Notes', href: '/notes', icon: <NotebookPenIcon size={20} /> },
     { label: 'Dictation', href: '/dictation', icon: <MicIcon size={20} /> },

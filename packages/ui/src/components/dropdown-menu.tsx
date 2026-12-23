@@ -91,7 +91,7 @@ export function DropdownMenuLabel({ className, inset, ...props }: DropdownMenuLa
 export type DropdownMenuItemProps = ComponentProps<typeof MenuPrimitive.Item> &
   Inset & {
     /**
-     * `destructive` is red, for an action that cannot be undone. Let it open an AlertDialog.
+     * `destructive` is red, for an action that cannot be undone. Let it open a Dialog with `variant="alert"`.
      * @default 'default'
      */
     variant?: 'default' | 'destructive' | undefined

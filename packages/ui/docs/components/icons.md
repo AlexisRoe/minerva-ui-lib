@@ -53,6 +53,7 @@ Other `<svg>` props are passed on. The colour is that of the text.
 | `ExternalLinkIcon` | Leaves Minerva |
 | `FlagIcon` | Reports something |
 | `GlobeIcon` | The topic safe browsing, and languages |
+| `HouseIcon` | The start page |
 | `InboxIcon` | An inbox, or an empty list |
 | `InfoIcon` | A note |
 | `KeyRoundIcon` | The topic passwords |
@@ -77,6 +78,7 @@ Other `<svg>` props are passed on. The colour is that of the text.
 | `SunriseIcon` | Today |
 | `TicketIcon` | An event |
 | `TrashIcon` | Deletes something |
+| `TriangleAlertIcon` | Something to be careful about |
 | `UndoIcon` | Takes an action back |
 | `UsbIcon` | The topic USB sticks |
 | `UserIcon` | One person |

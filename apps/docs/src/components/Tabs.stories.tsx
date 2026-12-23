@@ -8,10 +8,10 @@ const meta = preview.meta({
   parameters: { layout: 'centered', grounds: ['paper', 'night'] },
 })
 
-function Email({ variant, orientation }: { variant?: TabsVariant; orientation?: 'horizontal' | 'vertical' }) {
+function Email({ variant, orientation, fullWidth }: { variant?: TabsVariant; orientation?: 'horizontal' | 'vertical'; fullWidth?: boolean }) {
   return (
-    <Tabs defaultValue="message" orientation={orientation} className="w-72 text-foreground">
-      <TabsList aria-label="Email details" variant={variant}>
+    <Tabs defaultValue="message" orientation={orientation} className={fullWidth ? 'w-72 text-foreground sm:w-lg' : 'w-72 text-foreground'}>
+      <TabsList aria-label="Email details" variant={variant} fullWidth={fullWidth}>
         <TabsTrigger value="message">Message</TabsTrigger>
         <TabsTrigger value="headers">Headers</TabsTrigger>
         <TabsTrigger value="links">Links</TabsTrigger>
@@ -48,6 +48,21 @@ export const OnPaper = meta.story({ name: 'Track on Paper', globals: { ground: '
 export const OnMidnight = meta.story({ name: 'Track on Midnight', globals: { ground: 'night' }, render: () => <Email /> })
 export const LineOnPaper = meta.story({ name: 'Line on Paper', globals: { ground: 'paper' }, render: () => <Email variant="line" /> })
 export const LineOnMidnight = meta.story({ name: 'Line on Midnight', globals: { ground: 'night' }, render: () => <Email variant="line" /> })
+
+/** Every tab has the same width, and together they fill the row. */
+async function even({ canvasElement }: { canvasElement: HTMLElement }): Promise<void> {
+  const canvas = within(canvasElement)
+  const widths = canvas.getAllByRole('tab').map((tab) => Math.round(tab.getBoundingClientRect().width))
+  await expect(new Set(widths).size).toBe(1)
+  await expect(canvas.getByRole('tablist').getBoundingClientRect().width).toBe(canvas.getByRole('tabpanel').getBoundingClientRect().width)
+}
+export const FullWidth = meta.story({ name: 'Full width, track', globals: { ground: 'paper' }, render: () => <Email fullWidth />, play: even })
+export const FullWidthLine = meta.story({
+  name: 'Full width, line',
+  globals: { ground: 'night' },
+  render: () => <Email fullWidth variant="line" />,
+  play: even,
+})
 
 /** Up and Down move between the tabs. */
 export const Vertical = meta.story({

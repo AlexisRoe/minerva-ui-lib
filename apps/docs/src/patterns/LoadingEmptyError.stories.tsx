@@ -51,7 +51,7 @@ function Failed() {
   const [tries, setTries] = useState(0)
   return (
     <Frame>
-      <Alert variant="destructive">
+      <Alert variant="error">
         <CircleAlertIcon />
         <AlertTitle>Your reports could not be loaded</AlertTitle>
         <AlertDescription>They are safe on the server. Try again in a minute.</AlertDescription>

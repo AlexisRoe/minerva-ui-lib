@@ -1,7 +1,8 @@
 import { Drawer as DrawerPrimitive } from '@base-ui/react/drawer'
 import { type ComponentProps, createContext, type ReactElement, use, useRef } from 'react'
+import { CloseButton } from '../lib/close-button.tsx'
 import { cn, withClassName } from '../lib/cn.ts'
-import { descriptionClass, TitleCheck, TitleContext, titleClass, useMarkTitle } from '../lib/overlay.tsx'
+import { beforeClose, descriptionClass, TitleCheck, TitleContext, titleClass, useMarkTitle } from '../lib/overlay.tsx'
 
 /*
  * Adapted from shadcn's base-nova Drawer (shadcn 4.24.1) on Base UI's Drawer (ADR 0003). Base UI
@@ -20,7 +21,7 @@ export type DrawerProps = Omit<
   ComponentProps<typeof DrawerPrimitive.Root>,
   'modal' | 'snapPoints' | 'snapPoint' | 'defaultSnapPoint' | 'onSnapPointChange' | 'snapToSequentialPoints'
 > & {
-  /** Shows a small grip on the edge that people drag. It is decoration: always add a DrawerClose. */
+  /** Shows a small grip on the edge that people drag. It is decoration: people also need the close button or a DrawerClose. */
   showSwipeHandle?: boolean | undefined
 }
 
@@ -77,10 +78,16 @@ const sides: Record<SwipeDirection, string> = {
   right: 'inset-y-0 right-0 w-3/4 max-w-sm flex-row rounded-l-xl data-starting-style:translate-x-full data-ending-style:translate-x-full',
 }
 
-export type DrawerContentProps = ComponentProps<typeof DrawerPrimitive.Popup>
+export type DrawerContentProps = ComponentProps<typeof DrawerPrimitive.Popup> & {
+  /**
+   * The X in the top right corner. Without it, add a DrawerClose.
+   * @default true
+   */
+  showCloseButton?: boolean | undefined
+}
 
 /** The panel, with its portal and backdrop. Needs a DrawerTitle. Scrolls when its content is long. */
-export function DrawerContent({ className, children, ...props }: DrawerContentProps): ReactElement {
+export function DrawerContent({ className, children, showCloseButton = true, ...props }: DrawerContentProps): ReactElement {
   const { swipeDirection, showSwipeHandle } = use(DrawerContext)
   const title = useRef(false)
   const vertical = swipeDirection === 'down' || swipeDirection === 'up'
@@ -90,6 +97,7 @@ export function DrawerContent({ className, children, ...props }: DrawerContentPr
       <DrawerPrimitive.Viewport data-slot="drawer-viewport" className="fixed inset-0 z-50 overflow-hidden">
         <DrawerPrimitive.Popup
           data-slot="drawer-content"
+          data-close-button={showCloseButton ? '' : undefined}
           className={withClassName(
             cn(
               // Focus starts on the panel itself, so long content isn't scrolled to its first button.
@@ -97,8 +105,6 @@ export function DrawerContent({ className, children, ...props }: DrawerContentPr
               'absolute flex bg-popover text-popover-foreground shadow-card outline-none',
               // Follows the finger; the slide in and out sets `translate`, so the two don't clash.
               'transform-[translate3d(var(--drawer-swipe-movement-x,0px),var(--drawer-swipe-movement-y,0px),0)] transition-[translate,transform] duration-200 data-swiping:duration-0',
-              // Secondary buttons on a white card take the darker fill (DESIGN.md, Secondary Button).
-              '[--secondary:var(--secondary-on-card)] [--secondary-fill:var(--secondary-fill-on-card)]',
               sides[swipeDirection],
             ),
             className,
@@ -116,6 +122,13 @@ export function DrawerContent({ className, children, ...props }: DrawerContentPr
           ) : null}
           <DrawerPrimitive.Content data-slot="drawer-body" className="flex min-h-0 min-w-0 flex-1 flex-col gap-4 overflow-y-auto overscroll-contain p-6">
             <TitleContext value={title}>{children}</TitleContext>
+            {showCloseButton && (
+              // Last in the order of focus, first on the screen. It sticks to the corner while the content
+              // scrolls, and inside it gives the keyboard a way to scroll content without any control.
+              <div className="sticky -top-2 z-10 order-first -mt-2 -mr-2 -mb-4 flex h-0 shrink-0 self-end">
+                <DrawerPrimitive.Close data-slot="drawer-close-button" render={<CloseButton />} className="bg-popover" />
+              </div>
+            )}
           </DrawerPrimitive.Content>
           <TitleCheck title={title} name="Drawer" doc="drawer" />
         </DrawerPrimitive.Popup>
@@ -143,7 +156,7 @@ export type DrawerTitleProps = ComponentProps<typeof DrawerPrimitive.Title>
 /** The drawer's name, announced when it opens. */
 export function DrawerTitle({ className, ...props }: DrawerTitleProps): ReactElement {
   useMarkTitle()
-  return <DrawerPrimitive.Title data-slot="drawer-title" className={withClassName(titleClass, className)} {...props} />
+  return <DrawerPrimitive.Title data-slot="drawer-title" className={withClassName(cn(titleClass, beforeClose), className)} {...props} />
 }
 
 export type DrawerDescriptionProps = ComponentProps<typeof DrawerPrimitive.Description>

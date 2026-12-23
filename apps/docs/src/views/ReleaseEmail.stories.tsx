@@ -1,10 +1,10 @@
 import { useGround } from 'minerva-ui-lib/app'
+import { Button } from 'minerva-ui-lib/components/button'
 import { Card } from 'minerva-ui-lib/components/card'
 import { DescriptionDetails, DescriptionItem, DescriptionList, DescriptionTerm } from 'minerva-ui-lib/components/description-list'
 import { Heading } from 'minerva-ui-lib/components/heading'
 import { Text } from 'minerva-ui-lib/components/text'
 import { EmailSummaryCard } from 'minerva-ui-lib/minerva/email-summary-card'
-import { AlternativeAction, SuggestedAction } from 'minerva-ui-lib/night/suggested-action'
 import { useState } from 'react'
 import { expect, screen, userEvent, within } from 'storybook/test'
 import preview from '../../.storybook/preview.tsx'
@@ -48,9 +48,10 @@ function Decision() {
             ))}
           </DescriptionList>
           <div className="flex flex-wrap gap-2.5">
-            <SuggestedAction onClick={release} alternative={<AlternativeAction onClick={() => setReleased(false)}>Keep in quarantine</AlternativeAction>}>
-              Release email
-            </SuggestedAction>
+            <Button onClick={release}>Release email</Button>
+            <Button variant="secondary" onClick={() => setReleased(false)}>
+              Keep in quarantine
+            </Button>
           </div>
           <Text role="status" size="label">
             {released ? 'Released.' : 'In quarantine.'}

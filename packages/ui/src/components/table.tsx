@@ -1,4 +1,4 @@
-import { type ComponentProps, type ReactElement, useEffect, useRef, useState } from 'react'
+import { type ComponentProps, createContext, type ReactElement, use, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { cn } from '../lib/cn.ts'
 
@@ -7,13 +7,26 @@ import { cn } from '../lib/cn.ts'
  * and selection belong to the app. Changes from shadcn:
  * - A table wider than its place can be scrolled with the keyboard.
  * - Cells wrap, because an email subject can be long. Headings stay on one line.
+ * - `layout="fixed"` keeps the widths you give, cuts headings with "…", and shows their `short` form
+ *   where the table is narrow.
  * - `scope="col"` is set, and a selected row is marked with `data-selected`.
  */
 
-export type TableProps = ComponentProps<'table'>
+export type TableLayout = 'auto' | 'fixed'
+
+const LayoutContext = createContext<TableLayout>('auto')
+
+export type TableProps = ComponentProps<'table'> & {
+  /**
+   * `auto` lets the content decide the widths. `fixed` keeps the width set on each `TableHead`, such
+   * as `className="w-20"`, and columns without one share the rest.
+   * @default 'auto'
+   */
+  layout?: TableLayout | undefined
+}
 
 /** The table, in a box that scrolls sideways when there is no room. Name it with TableCaption or `aria-label`. */
-export function Table({ className, ...props }: TableProps): ReactElement {
+export function Table({ className, layout = 'auto', ...props }: TableProps): ReactElement {
   const { t } = useTranslation('ui')
   const box = useRef<HTMLDivElement>(null)
   const [scrolls, setScrolls] = useState(false)
@@ -31,9 +44,25 @@ export function Table({ className, ...props }: TableProps): ReactElement {
   // Only a box that scrolls takes focus. Otherwise it would be a stop with nothing to do.
   const focusable = scrolls ? { role: 'group', tabIndex: 0, 'aria-label': t('table.scrolls') } : {}
   return (
-    <div ref={box} data-slot="table-container" className="relative w-full overflow-x-auto rounded-md" {...focusable}>
-      <table data-slot="table" className={cn('w-full caption-bottom border-collapse font-body text-label font-light text-foreground', className)} {...props} />
-    </div>
+    <LayoutContext value={layout}>
+      {/* A fixed table fills its place, so the box can be measured by a container query. */}
+      <div
+        ref={box}
+        data-slot="table-container"
+        className={cn('relative w-full overflow-x-auto rounded-md', layout === 'fixed' && '@container')}
+        {...focusable}
+      >
+        <table
+          data-slot="table"
+          className={cn(
+            'w-full caption-bottom border-collapse font-body text-label font-light text-foreground',
+            layout === 'fixed' && 'table-fixed wrap-break-word',
+            className,
+          )}
+          {...props}
+        />
+      </div>
+    </LayoutContext>
   )
 }
 
@@ -73,17 +102,39 @@ export function TableRow({ className, 'data-selected': selected, ...props }: Tab
   )
 }
 
-export type TableHeadProps = ComponentProps<'th'>
+export type TableHeadProps = ComponentProps<'th'> & {
+  /**
+   * A shorter heading, such as "Sched.", for a fixed table narrower than 28rem. Screen readers always
+   * read the full one.
+   */
+  short?: string | undefined
+}
 
 /** The heading of a column. For the heading of a row, set `scope="row"`. */
-export function TableHead({ className, scope = 'col', ...props }: TableHeadProps): ReactElement {
+export function TableHead({ className, scope = 'col', short, children, ...props }: TableHeadProps): ReactElement {
+  const fixed = use(LayoutContext) === 'fixed'
+  // Only words are cut. A button in a heading keeps its focus ring.
+  const words = fixed && typeof children === 'string'
   return (
     <th
       data-slot="table-head"
       scope={scope}
       className={cn('h-10 px-2 text-start align-middle font-medium whitespace-nowrap has-[[role=checkbox]]:w-px', className)}
       {...props}
-    />
+    >
+      {words ? (
+        <span title={children} className={cn('block truncate', short !== undefined && '@max-md:sr-only')}>
+          {children}
+        </span>
+      ) : (
+        children
+      )}
+      {words && short !== undefined && (
+        <span aria-hidden="true" title={children} className="hidden truncate @max-md:block">
+          {short}
+        </span>
+      )}
+    </th>
   )
 }
 

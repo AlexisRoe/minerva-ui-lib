@@ -27,7 +27,7 @@ const UNDESCRIBED = 'Not described in DESIGN.md.'
 export const colors: readonly ColorToken[] = [
   // Light system
   { label: 'Paper', name: 'paper', value: '#F4F4F4', ground: 'paper', role: 'The light ground, painted on body. Never a card fill.' },
-  { label: 'Panel', name: 'panel', value: '#FCFCFC', ground: 'paper', role: "Table rows and bands; the secondary button's top stop." },
+  { label: 'Panel', name: 'panel', value: '#FCFCFC', ground: 'paper', role: 'Table rows and bands.' },
   { label: 'Card', name: 'card', value: '#FFFFFF', ground: 'paper', role: 'Card fill and every eyebrow pill. The only true white.' },
   { label: 'Sunken Card', name: 'card-sunken', value: '#F5F5F5', ground: 'paper', role: 'Reporter feedback, going down from white.' },
   { label: 'card-alt', name: 'card-alt', value: '#F7F7F7', ground: 'paper', role: UNDESCRIBED },
@@ -67,9 +67,15 @@ export const colors: readonly ColorToken[] = [
     name: 'info',
     value: '#006FBF',
     ground: 'paper',
-    role: 'Small editorial notes only, and only on Info Wash (ADR 0022). Never a CTA, never a verdict.',
+    role: 'Info flags and info alerts, only on Info Wash (ADRs 0022, 0031). Never a CTA, never a verdict.',
   },
-  { label: 'Info Wash', name: 'info-wash', value: '#EFF6FE', ground: 'paper', role: 'The 4px chip behind the info flag.' },
+  {
+    label: 'Info Wash',
+    name: 'info-wash',
+    value: '#EFF6FE',
+    ground: 'paper',
+    role: 'The fill behind the info flag and the info alert; the ink of the info alert on midnight.',
+  },
   {
     label: 'Error',
     name: 'error',
@@ -84,10 +90,11 @@ export const colors: readonly ColorToken[] = [
     ground: 'paper',
     role: 'The code point in a hidden-character marker, on Marker Wash (ADR 0025). Never a verdict.',
   },
+  { label: 'Error Wash', name: 'error-wash', value: 'rgba(198, 40, 40, 0.08)', ground: 'paper', role: 'The fill of an error alert: Error at 8% (ADR 0031).' },
   { label: 'Marker Wash', name: 'marker-wash', value: '#FFF4D6', ground: 'paper', role: 'The chip behind a hidden-character marker (ADR 0025).' },
-  { label: 'chip-start', name: 'chip-start', value: '#F7F7F8', ground: 'paper', role: "The darker secondary button's top stop, used on a white card." },
-  { label: 'chip-end', name: 'chip-end', value: '#EAEAEB', ground: 'paper', role: "The darker secondary button's bottom stop." },
-  { label: 'chip-ghost', name: 'chip-ghost', value: 'rgba(255, 255, 255, 0.8)', ground: 'paper', role: 'The footer connector chip on paper.' },
+  { label: 'chip-start', name: 'chip-start', value: '#F7F7F8', ground: 'paper', role: UNDESCRIBED },
+  { label: 'chip-end', name: 'chip-end', value: '#EAEAEB', ground: 'paper', role: 'The quiet fill of chips, tracks and the current entry of a menu.' },
+  { label: 'chip-ghost', name: 'chip-ghost', value: 'rgba(255, 255, 255, 0.8)', ground: 'paper', role: UNDESCRIBED },
   { label: 'veil', name: 'veil', value: 'rgba(36, 36, 36, 0.2)', ground: 'paper', role: 'Overlay backdrop on Paper (spec 5.3).' },
   { label: 'step-ink', name: 'step-ink', value: 'rgba(20, 20, 20, 0.6)', ground: 'paper', role: 'Roboto Mono step numerals.' },
   // Dark system
@@ -98,11 +105,11 @@ export const colors: readonly ColorToken[] = [
     name: 'night-bubble',
     value: '#1D1C3C',
     ground: 'night',
-    role: 'Finding bubbles and night chips. A luminance step, not a tint change.',
+    role: 'Quiet panels and chips on midnight. A luminance step, not a tint change.',
   },
   { label: 'night-raised', name: 'night-raised', value: '#2A2947', ground: 'night', role: UNDESCRIBED },
   { label: 'Night chip', name: 'night-chip', value: '#262543', ground: 'night', role: 'Pills and chips on midnight.' },
-  { label: 'night-chip-alt', name: 'night-chip-alt', value: '#2C2D42', ground: 'night', role: 'The footer connector chip in the Inspect view.' },
+  { label: 'night-chip-alt', name: 'night-chip-alt', value: '#2C2D42', ground: 'night', role: UNDESCRIBED },
   { label: 'night-border', name: 'night-border', value: '#352F4B', ground: 'night', role: UNDESCRIBED },
   { label: 'Violet', name: 'violet', value: '#6349EA', ground: 'night', role: 'The only saturated accent; the start of every violet gradient.' },
   { label: 'Violet Light', name: 'violet-light', value: '#875FE0', ground: 'night', role: "The CTA gradient's end stop. Never a flat fill alone." },
@@ -127,6 +134,20 @@ export const colors: readonly ColorToken[] = [
     ground: 'night',
     role: 'The chip behind a hidden-character marker on midnight (ADR 0025).',
   },
+  {
+    label: 'Night Error Wash',
+    name: 'night-error-wash',
+    value: 'rgba(249, 112, 102, 0.12)',
+    ground: 'night',
+    role: 'The fill of an error alert on midnight: Night Error at 12% (ADR 0031).',
+  },
+  {
+    label: 'Night Info Wash',
+    name: 'night-info-wash',
+    value: 'rgba(0, 111, 191, 0.3)',
+    ground: 'night',
+    role: 'The fill of an info alert on midnight: Info Blue at 30% (ADR 0031).',
+  },
   { label: 'violet-pale', name: 'violet-pale', value: '#C292FF', ground: 'night', role: 'The end stop of the violet text gradient.' },
   { label: 'Night Ink', name: 'night-ink', value: 'rgba(255, 255, 255, 0.7)', ground: 'night', role: 'Body copy on midnight.' },
   { label: 'night-ink-soft', name: 'night-ink-soft', value: 'rgba(255, 255, 255, 0.6)', ground: 'night', role: UNDESCRIBED },
@@ -136,7 +157,7 @@ export const colors: readonly ColorToken[] = [
     name: 'night-fill',
     value: 'rgba(255, 255, 255, 0.1)',
     ground: 'night',
-    role: 'The ghost sibling of the violet CTA, such as "Mark as safe".',
+    role: 'The quiet fill of chips, tracks and the current entry of a menu on midnight.',
   },
 ]
 
@@ -149,8 +170,8 @@ export interface GradientToken {
 
 export const gradients: readonly GradientToken[] = [
   { name: 'primary', stops: ['ink-soft', 'ink'], role: 'The primary button.' },
-  { name: 'secondary', stops: ['panel', 'card'], role: 'The secondary button on paper.' },
-  { name: 'tertiary', stops: ['chip-start', 'chip-end'], role: 'The secondary button on a white card.' },
+  { name: 'secondary', stops: ['panel', 'card'], role: UNDESCRIBED },
+  { name: 'tertiary', stops: ['chip-start', 'chip-end'], role: UNDESCRIBED },
   { name: 'panel', stops: ['card', 'line-faint'], role: UNDESCRIBED },
   { name: 'violet', stops: ['violet', 'violet-light'], role: 'The violet CTA: the suggested next step on midnight.' },
   { name: 'violet-deep', stops: ['night-border', 'violet-light'], role: UNDESCRIBED },
@@ -237,9 +258,9 @@ export const radius: readonly ScalarToken[] = [
   { name: 'xs', value: '2px', role: 'Chip strip, micro-bar.' },
   { name: 'sm', value: '4px', role: 'Activity day cell.' },
   { name: 'tool', value: '6px', role: 'Toolbar tile.' },
-  { name: 'chip', value: '7px', role: 'Footer connector chip.' },
+  { name: 'chip', value: '7px', role: UNDESCRIBED },
   { name: 'md', value: '8px', role: 'Icon tile, inline badge.' },
-  { name: 'lg', value: '12px', role: 'Button, finding bubble, sunken card.' },
+  { name: 'lg', value: '12px', role: 'Button, alert, sunken card.' },
   { name: 'xl', value: '16px', role: 'Card, panel, dark card.' },
   { name: 'track', value: '29px', role: 'Toggle track: a hard-coded half-height.' },
   { name: 'pill', value: '100px', role: 'Avatar dot, night chip.' },
@@ -260,7 +281,7 @@ export const shadows: readonly ScalarToken[] = [
   },
   { name: 'pill', value: 'rgba(34, 42, 53, 0.05) 0px 4px 8px 0px', role: 'Eyebrow pill.' },
   { name: 'inset-dark', value: 'rgba(255, 255, 255, 0.15) 0px 2px 0px 0px inset', role: 'Top light on dark buttons.' },
-  { name: 'inset-light', value: 'rgb(255, 255, 255) 0px 2px 0px 0px inset', role: 'Top light on light buttons.' },
+  { name: 'inset-light', value: 'rgb(255, 255, 255) 0px 2px 0px 0px inset', role: UNDESCRIBED },
   { name: 'track', value: 'rgba(0, 0, 0, 0.16) 0px 1px 1.9px 0px inset', role: 'Toggle track.' },
   { name: 'tile', value: 'rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.06) 0px 0px 2px 0px', role: UNDESCRIBED },
   {
@@ -299,7 +320,7 @@ export const semantic: readonly SemanticToken[] = [
   { name: 'popover-foreground', paper: 'ink', night: 'white', role: 'Ink in an overlay.' },
   { name: 'primary', paper: 'ink', night: 'violet', role: 'The one call to action per view.' },
   { name: 'primary-foreground', paper: 'white', night: 'white', role: 'Label on the primary action.' },
-  { name: 'secondary', paper: 'panel', night: 'night-fill', role: 'The alternative action.' },
+  { name: 'secondary', paper: 'card', night: 'night-card', role: 'The alternative action, inside a border in the foreground colour.' },
   { name: 'secondary-foreground', paper: 'ink', night: 'white', role: 'Label on the alternative action.' },
   { name: 'muted', paper: 'wash', night: 'night-bubble', role: 'A quiet surface (spec 5.1).' },
   { name: 'muted-foreground', paper: 'ink-muted', night: 'night-ink', role: 'Supporting sentences.' },
@@ -313,11 +334,17 @@ export const semantic: readonly SemanticToken[] = [
   { name: 'destructive-foreground', paper: 'white', night: 'night-card', role: 'Label on the destructive button (ADR 0024).' },
   { name: 'marker', paper: 'marker-wash', night: 'night-marker-wash', role: 'The chip that makes a hidden character visible in untrusted text (ADR 0025).' },
   { name: 'marker-foreground', paper: 'marker', night: 'night-marker', role: 'The code point on the marker chip.' },
-  { name: 'secondary-on-card', paper: 'chip-end', night: 'night-fill', role: 'The secondary button on a card, under its gradient; its hover mixes from here.' },
+  // Alerts (ADR 0031): a fill, and the ink of the icon and the title on it.
+  { name: 'alert-info', paper: 'info-wash', night: 'night-info-wash', role: 'The fill of an info alert.' },
+  { name: 'alert-info-foreground', paper: 'info', night: 'info-wash', role: 'The icon and title of an info alert.' },
+  { name: 'alert-warning', paper: 'marker-wash', night: 'night-marker-wash', role: 'The fill of a warning.' },
+  { name: 'alert-warning-foreground', paper: 'marker', night: 'night-marker', role: 'The icon and title of a warning.' },
+  { name: 'alert-error', paper: 'error-wash', night: 'night-error-wash', role: 'The fill of an error alert.' },
+  { name: 'alert-error-foreground', paper: 'error', night: 'night-error', role: 'The icon and title of an error alert.' },
+  { name: 'secondary-on-card', paper: 'chip-end', night: 'night-fill', role: 'The quiet fill of chips, tracks and the current entry of a menu.' },
   // The Minerva components (DESIGN.md, Components).
   { name: 'pill-foreground', paper: 'black', night: 'white', role: 'The label of the eyebrow pill.' },
   { name: 'sunken', paper: 'card-sunken', night: 'night-bubble', role: 'The reporter feedback card, and the quieter eyebrow pill.' },
-  { name: 'connector-chip', paper: 'chip-ghost', night: 'night-chip-alt', role: 'The footer connector chip.' },
   { name: 'anchor', paper: 'link-ink', night: 'white', role: 'Links in the footer.' },
   { name: 'step-numeral', paper: 'step-ink', night: 'night-ink', role: 'Step numerals.' },
   { name: 'info-flag', paper: 'info-wash', night: 'info-wash', role: 'The chip of the info flag, on Paper only.' },
@@ -327,23 +354,12 @@ export const semantic: readonly SemanticToken[] = [
   // Single-token homes for the provisional pairs (spec 5.2, rule 1).
   { name: 'weekday-ink', paper: 'label-dim', night: 'label-dim', role: 'The weekday labels in the activity calendar, on Paper only.' },
   { name: 'day-selected-ink', paper: 'white', night: 'white', role: 'The numeral on the selected day.' },
-  { name: 'violet-cta-ink', paper: 'white', night: 'white', role: 'C5: the label on the violet CTA.' },
   { name: 'toggle-track', paper: 'track', night: 'track', role: 'C6: the toggle track when off.' },
   { name: 'focus-ring-night', paper: 'shadow:focus-night', night: 'shadow:focus-night', role: 'C7: the focus ring stack on midnight.' },
-  // Button fills (DESIGN.md Components). Paper: the Ink and light gradients with their top light.
-  // Midnight: the violet CTA gradient, and its ghost sibling as a flat colour (`none` here, so the
-  // `secondary` colour shows). Hover and press follow shadcn and mix from `primary` and `secondary`.
+  // Button fills (DESIGN.md Components). Paper: the Ink gradient with its top light. Midnight:
+  // the violet CTA gradient. Hover and press follow shadcn and mix from `primary` and `secondary`.
   { name: 'primary-fill', kind: 'fill', paper: 'gradient:primary', night: 'gradient:violet', role: 'Primary button, as a background image.' },
   { name: 'primary-inset', paper: 'shadow:inset-dark', night: 'none', role: 'Top light on the primary button.' },
-  { name: 'secondary-fill', kind: 'fill', paper: 'gradient:secondary', night: 'none', role: 'Secondary button on the ground, as a background image.' },
-  {
-    name: 'secondary-fill-on-card',
-    kind: 'fill',
-    paper: 'gradient:tertiary',
-    night: 'none',
-    role: 'Secondary button on a card or dialog, as a background image.',
-  },
-  { name: 'secondary-inset', paper: 'shadow:inset-light', night: 'none', role: 'Top light on the secondary button.' },
 ]
 
 /*
@@ -371,12 +387,11 @@ export const contrastPairs: readonly ContrastPair[] = [
   { fg: 'ink-muted', bg: 'card', min: 4.5, use: 'Muted text on Card' },
   { fg: 'black', bg: 'card', min: 4.5, use: 'Eyebrow pill label' },
   { fg: 'white', bg: 'gradient:primary', min: 4.5, use: 'Primary button label' },
-  { fg: 'ink', bg: 'gradient:secondary', min: 4.5, use: 'Secondary button label on paper' },
+  { fg: 'ink', bg: 'card', min: 4.5, use: 'Secondary button label and border on paper' },
   { fg: 'ink', bg: 'gradient:tertiary', min: 4.5, use: 'Secondary button label on a card' },
   { fg: 'step-ink', bg: 'card', min: 4.5, use: 'Step numerals on a topic tile' },
   { fg: 'step-ink', bg: 'paper', min: 4.5, use: 'Step numerals on Paper' },
   { fg: 'black', bg: 'card-sunken', min: 4.5, use: 'Label of the quieter eyebrow pill' },
-  { fg: 'link-ink', bg: 'chip-ghost', min: 4.5, use: 'Connector chip label on Paper' },
   { fg: 'label-dim', bg: 'card', min: 4.5, use: 'Weekday label on Card' },
   { fg: 'ink', bg: 'slot', min: 4.5, use: 'Numeral on a day with reports' },
   { fg: 'white', bg: 'ink', min: 4.5, use: 'Numeral on the selected day' },
@@ -385,6 +400,10 @@ export const contrastPairs: readonly ContrastPair[] = [
   { fg: 'error', bg: 'paper', min: 4.5, use: 'Error message on Paper' },
   { fg: 'white', bg: 'error', min: 4.5, use: 'Destructive button label on Paper' },
   { fg: 'marker', bg: 'marker-wash', min: 4.5, use: 'Hidden-character marker' },
+  { fg: 'error', bg: 'error-wash', min: 4.5, use: 'Title of an error alert on Paper' },
+  { fg: 'ink', bg: 'error-wash', min: 4.5, use: 'Text of an error alert on Paper' },
+  { fg: 'ink', bg: 'info-wash', min: 4.5, use: 'Text of an info alert on Paper' },
+  { fg: 'ink', bg: 'marker-wash', min: 4.5, use: 'Text of a warning on Paper' },
   // Paper: controls and focus
   { fg: 'ink', bg: 'paper', min: 3, use: 'Focus ring on Paper' },
   { fg: 'ink', bg: 'card', min: 3, use: 'Focus ring and toggle on-state on Card' },
@@ -393,12 +412,11 @@ export const contrastPairs: readonly ContrastPair[] = [
   // Night: text
   { fg: 'white', bg: 'night', min: 4.5, use: 'Headings on Midnight' },
   { fg: 'white', bg: 'night-card', min: 4.5, use: 'Headings on Night Card' },
-  { fg: 'white', bg: 'night-bubble', min: 4.5, use: 'Finding labels on Night Bubble' },
+  { fg: 'white', bg: 'night-bubble', min: 4.5, use: 'Headings on Night Bubble' },
   { fg: 'night-ink', bg: 'night', min: 4.5, use: 'Body copy on Midnight' },
   { fg: 'night-ink', bg: 'night-card', min: 4.5, use: 'Body copy on Night Card' },
-  { fg: 'night-ink', bg: 'night-bubble', min: 4.5, use: 'Finding messages on Night Bubble' },
+  { fg: 'night-ink', bg: 'night-bubble', min: 4.5, use: 'Body copy on Night Bubble' },
   { fg: 'white', bg: 'night-chip', min: 4.5, use: 'Chip labels on midnight' },
-  { fg: 'white', bg: 'night-chip-alt', min: 4.5, use: 'Connector chip label in the Inspect view' },
   { fg: 'white', bg: 'gradient:violet', min: 4.5, use: 'White label on the violet CTA' },
   { fg: 'white', bg: 'night-fill', min: 4.5, use: 'Label on the ghost action ("Mark as safe")' },
   { fg: 'violet-pale', bg: 'night', min: 4.5, use: 'Violet text gradient end on Midnight' },
@@ -406,6 +424,11 @@ export const contrastPairs: readonly ContrastPair[] = [
   { fg: 'night-error', bg: 'night', min: 4.5, use: 'Error message on Midnight' },
   { fg: 'night-card', bg: 'night-error', min: 4.5, use: 'Destructive button label on Midnight' },
   { fg: 'night-marker', bg: 'night-marker-wash', min: 4.5, use: 'Hidden-character marker on midnight' },
+  { fg: 'night-error', bg: 'night-error-wash', min: 4.5, use: 'Title of an error alert on Midnight' },
+  { fg: 'white', bg: 'night-error-wash', min: 4.5, use: 'Text of an error alert on Midnight' },
+  { fg: 'info-wash', bg: 'night-info-wash', min: 4.5, use: 'Title of an info alert on Midnight' },
+  { fg: 'white', bg: 'night-info-wash', min: 4.5, use: 'Text of an info alert on Midnight' },
+  { fg: 'white', bg: 'night-marker-wash', min: 4.5, use: 'Text of a warning on Midnight' },
   // Night: focus
   { fg: 'shadow:focus-night', bg: 'night', min: 3, use: 'Night focus ring on Midnight' },
   { fg: 'night-border', bg: 'night-card', min: 3, use: 'Field outline on Night Card' },
@@ -414,7 +437,9 @@ export const contrastPairs: readonly ContrastPair[] = [
 /** The surface a translucent colour sits on, for compositing. */
 export const translucentBase: Readonly<Record<string, string>> = {
   'night-fill': 'night-card',
-  'chip-ghost': 'paper',
+  'error-wash': 'paper',
+  'night-error-wash': 'night-card',
+  'night-info-wash': 'night-card',
 }
 
 export interface Surface {
@@ -433,6 +458,6 @@ export const surfaces: readonly Surface[] = [
   { level: '3', color: 'slot', ground: 'paper', purpose: 'Interactive-looking cells inside product views.' },
   { level: '0', color: 'night', ground: 'night', purpose: 'Body ground of the Inspect view.' },
   { level: '1', color: 'night-card', ground: 'night', purpose: 'The card plane on midnight.' },
-  { level: '2', color: 'night-bubble', ground: 'night', purpose: 'Finding bubbles and night panels.' },
+  { level: '2', color: 'night-bubble', ground: 'night', purpose: 'Quiet panels on midnight.' },
   { level: '3', color: 'night-chip', ground: 'night', purpose: 'Pills and chips on midnight.' },
 ]

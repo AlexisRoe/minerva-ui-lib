@@ -27,7 +27,7 @@ export function Question({ children }: { children: ReactNode }): ReactElement {
 /** What the assistant looked at, closed until somebody asks. */
 export function Lookup({ title, children }: { title: string; children: ReactNode }): ReactElement {
   return (
-    <Collapsible className="flex flex-col gap-1">
+    <Collapsible variant="plain" className="flex flex-col gap-1">
       <CollapsibleTrigger className="group/lookup flex min-h-6 w-fit cursor-pointer items-center gap-2 font-body text-label font-light pointer-coarse:min-h-11">
         <CircleCheckIcon />
         {title}
@@ -42,14 +42,21 @@ export function Lookup({ title, children }: { title: string; children: ReactNode
   )
 }
 
-export function Figures({ label, columns, rows }: { label: string; columns: readonly string[]; rows: readonly (readonly string[])[] }): ReactElement {
+export interface Column {
+  label: string
+  /** For a phone. */
+  short?: string
+}
+
+/** The first column names the row, the others are numbers. */
+export function Figures({ label, columns, rows }: { label: string; columns: readonly Column[]; rows: readonly (readonly string[])[] }): ReactElement {
   return (
-    <Table aria-label={label} className="w-auto">
+    <Table layout="fixed" aria-label={label}>
       <TableHeader>
         <TableRow>
-          {columns.map((column) => (
-            <TableHead key={column} className="pr-6 pl-0">
-              {column}
+          {columns.map(({ label: name, short }, index) => (
+            <TableHead key={name} short={short} className={index === 0 ? 'w-20 pl-0' : 'text-end last:pr-0'}>
+              {name}
             </TableHead>
           ))}
         </TableRow>
@@ -58,7 +65,7 @@ export function Figures({ label, columns, rows }: { label: string; columns: read
         {rows.map((row) => (
           <TableRow key={row[0]}>
             {row.map((cell, index) => (
-              <TableCell key={columns[index]} className="pr-6 pl-0">
+              <TableCell key={columns[index]?.label} className={index === 0 ? 'pl-0 whitespace-nowrap' : 'text-end tabular-nums last:pr-0'}>
                 {cell}
               </TableCell>
             ))}

@@ -51,7 +51,7 @@ All other parts, props and states are those of `DropdownMenu`, with the prefix `
 
 - Every action is also reachable another way. Many people never right-click.
 - Something inside the area, or the area itself, must take keyboard focus. Otherwise the menu key does nothing there.
-- `destructive` is only for an action that cannot be undone, and that action still asks in an `AlertDialog`.
+- `destructive` is only for an action that cannot be undone, and that action still asks in a `Dialog` with `variant="alert"`.
 
 ## Keyboard and screen reader
 

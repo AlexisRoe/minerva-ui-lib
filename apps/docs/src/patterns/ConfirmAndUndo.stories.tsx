@@ -1,15 +1,5 @@
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-  AlertDialogTrigger,
-} from 'minerva-ui-lib/components/alert-dialog'
 import { Button } from 'minerva-ui-lib/components/button'
+import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from 'minerva-ui-lib/components/dialog'
 import { Text } from 'minerva-ui-lib/components/text'
 import { useState } from 'react'
 import { expect, screen, userEvent, waitFor, within } from 'storybook/test'
@@ -37,26 +27,27 @@ function Actions() {
       <Text role="status">{state}</Text>
       <div className="flex flex-wrap gap-2.5">
         <Button onClick={release}>Release email</Button>
-        <AlertDialog open={open} onOpenChange={setOpen}>
-          <AlertDialogTrigger render={<Button variant="ghost" />}>Delete email</AlertDialogTrigger>
-          <AlertDialogContent>
-            <AlertDialogHeader>
-              <AlertDialogTitle>Delete this email?</AlertDialogTitle>
-              <AlertDialogDescription>It is removed from 12 inboxes. This cannot be undone.</AlertDialogDescription>
-            </AlertDialogHeader>
-            <AlertDialogFooter>
-              <AlertDialogCancel>Keep email</AlertDialogCancel>
-              <AlertDialogAction
+        <Dialog variant="alert" open={open} onOpenChange={setOpen}>
+          <DialogTrigger render={<Button variant="ghost" />}>Delete email</DialogTrigger>
+          <DialogContent>
+            <DialogHeader>
+              <DialogTitle>Delete this email?</DialogTitle>
+              <DialogDescription>It is removed from 12 inboxes. This cannot be undone.</DialogDescription>
+            </DialogHeader>
+            <DialogFooter>
+              <DialogClose render={<Button variant="secondary" />}>Keep email</DialogClose>
+              <Button
+                variant="destructive"
                 onClick={() => {
                   setState('Deleted.')
                   setOpen(false)
                 }}
               >
                 Delete email
-              </AlertDialogAction>
-            </AlertDialogFooter>
-          </AlertDialogContent>
-        </AlertDialog>
+              </Button>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
       </div>
     </div>
   )

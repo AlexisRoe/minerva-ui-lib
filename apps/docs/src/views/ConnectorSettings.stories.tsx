@@ -3,9 +3,9 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from 'miner
 import { Field, FieldDescription, FieldError, FieldLabel } from 'minerva-ui-lib/components/field'
 import { Heading } from 'minerva-ui-lib/components/heading'
 import { Input } from 'minerva-ui-lib/components/input'
+import { Link } from 'minerva-ui-lib/components/link'
 import { Switch } from 'minerva-ui-lib/components/switch'
 import { Text } from 'minerva-ui-lib/components/text'
-import { ConnectorChip } from 'minerva-ui-lib/minerva/connector-chip'
 import { type FormEvent, useRef, useState } from 'react'
 import { expect, userEvent, within } from 'storybook/test'
 import preview from '../../.storybook/preview.tsx'
@@ -82,8 +82,8 @@ function Settings() {
           Other connectors
         </Heading>
         <div className="flex flex-wrap gap-2.5">
-          <ConnectorChip href="/connectors/google">Google</ConnectorChip>
-          <ConnectorChip href="/connectors/aws">AWS</ConnectorChip>
+          <Link href="/connectors/google">Google</Link>
+          <Link href="/connectors/aws">AWS</Link>
         </div>
       </section>
     </PageFrame>

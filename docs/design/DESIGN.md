@@ -14,7 +14,7 @@ Two systems live here, and the seam is a single link in the nav. Reporting, resp
 | Capability | For whom | Ground | Lead components |
 |------------|----------|--------|-----------------|
 | Report | Employees | Paper | Primary Button, Feature Card |
-| Inspect | IT administrators | Midnight | Finding Bubble, Violet CTA |
+| Inspect | IT administrators | Midnight | Violet CTA |
 | Respond | IT administrators, employees | Midnight for the decision, Paper for quarantine and feedback | Violet CTA, Email Summary Card, Reporter Feedback Card |
 | Understand | Management, IT administrators | Paper | Activity Day Cell, Feature Card |
 | Educate | Employees | Paper | Training Topic Tile, step numerals |
@@ -50,7 +50,7 @@ Medusa's head, the symbol of deterrence, is left out on purpose: Minerva support
 | Name | Value | Token | Role |
 |------|-------|-------|------|
 | Paper | `#F4F4F4` | `--color-paper` | The light ground, painted on `body`. Never a card fill. |
-| Panel | `#FCFCFC` | `--color-panel` | Table rows and bands, such as the quarantine list; the secondary button's top stop. |
+| Panel | `#FCFCFC` | `--color-panel` | Table rows and bands, such as the quarantine list. |
 | Card | `#FFFFFF` | `--color-card` | Card fill and every eyebrow pill. Keep it the only true white. |
 | Ink | `#242424` | `--color-ink` | Heading and display ink; the dark end of the primary button. Not pure black. |
 | Ink Soft | `#292929` | `--color-ink-soft` | Nav labels, table rows, the light end of the button gradient. |
@@ -59,20 +59,23 @@ Medusa's head, the symbol of deterrence, is left out on purpose: Minerva support
 | Hairline | `rgba(20, 20, 20, 0.15)` | `--color-rule` | Section rules and in-card dividers, painted as a fill on 1px divs. |
 | Slot Grey | `#E5E7EB` | `--color-slot` | The fill for a day with reports in the activity calendar. Never a surface. |
 | Selected Slate | `#374151` | `--color-selected` | No role since the activity calendar selects in Ink. Kept for a later use. |
-| Info Blue | `#006FBF` | `--color-info` | Small editorial notes only, such as a "New lesson" flag, and only on Info Wash. A help address is an ordinary Ink link. Never a CTA, never a verdict. |
-| Info Wash | `#EFF6FE` | `--color-info-wash` | The 4px chip behind that flag. |
-| Marker | `#7A4B00` | `--color-marker` | The code point in a hidden-character marker, on Marker Wash (ADR 0025). Never a verdict. |
-| Marker Wash | `#FFF4D6` | `--color-marker-wash` | The chip behind a hidden-character marker. |
+| Info Blue | `#006FBF` | `--color-info` | Small editorial notes, such as a "New lesson" flag, and info alerts, only on Info Wash. A help address is an ordinary Ink link. Never a CTA, never a verdict. |
+| Info Wash | `#EFF6FE` | `--color-info-wash` | The 4px chip behind that flag, and the fill of an info alert. Its icon and title on midnight. |
+| Marker | `#7A4B00` | `--color-marker` | The code point in a hidden-character marker, on Marker Wash (ADR 0025), and the icon and title of a warning (ADR 0031). Never a verdict. |
+| Marker Wash | `#FFF4D6` | `--color-marker-wash` | The chip behind a hidden-character marker, and the fill of a warning. |
 | Midnight | `#0D0C27` | `--color-night` | The Inspect view's `body` fill. |
 | Night Card | `#15142E` | `--color-night-card` | The card plane on midnight: 16px radius and the white card's shadow. |
-| Night Bubble | `#1D1C3C` | `--color-night-bubble` | Finding bubbles and night chips. A luminance step, not a tint change. |
+| Night Bubble | `#1D1C3C` | `--color-night-bubble` | Quiet panels and chips on midnight. A luminance step, not a tint change. |
 | Violet | `#6349EA` | `--color-violet` | The only saturated accent; the start of every violet gradient. Marks the suggested next step. |
 | Violet Light | `#875FE0` | `--color-violet-light` | The CTA gradient's end stop. Never a flat fill alone. |
 | Night Ink | `rgba(255, 255, 255, 0.7)` | `--color-night-ink` | Body copy on midnight — white at 70%, so the indigo reads through. |
-| Night Marker | `#FCD58A` | `--color-night-marker` | The code point in a hidden-character marker on midnight, on Night Marker Wash (ADR 0025). |
-| Night Marker Wash | `#3A2E12` | `--color-night-marker-wash` | The chip behind a hidden-character marker on midnight. |
+| Night Marker | `#FCD58A` | `--color-night-marker` | The code point in a hidden-character marker on midnight, on Night Marker Wash (ADR 0025), and the icon and title of a warning. |
+| Night Marker Wash | `#3A2E12` | `--color-night-marker-wash` | The chip behind a hidden-character marker, and the fill of a warning, on midnight. |
+| Error Wash | `rgba(198, 40, 40, 0.08)` | `--color-error-wash` | The fill of an error alert (ADR 0031). |
+| Night Error Wash | `rgba(249, 112, 102, 0.12)` | `--color-night-error-wash` | The fill of an error alert on midnight. |
+| Night Info Wash | `rgba(0, 111, 191, 0.3)` | `--color-night-info-wash` | The fill of an info alert on midnight. |
 
-The palette has no green. Red marks only form errors, actions that cannot be undone, and an alert that something failed (ADRs 0023, 0024, 0029); amber marks only hidden characters in untrusted text (ADR 0025). State a verdict in words, such as "Suspicious" or "Safe to release", with the reason beside it. Neither violet nor blue stands for a verdict.
+The palette has no green. Red marks only form errors, actions that cannot be undone, and an alert that something failed (ADRs 0023, 0024, 0031); amber marks hidden characters in untrusted text (ADR 0025) and warnings; blue marks small notes and info alerts. State a verdict in words, such as "Suspicious" or "Safe to release", with the reason beside it. Neither violet nor blue stands for a verdict.
 
 ### Provisional colours
 
@@ -184,9 +187,8 @@ Inter fills four roles that differ by weight: 600 for display, 300 for reading, 
 | Chip strip, micro-bar | 2px |
 | Activity day cell | 4px |
 | Toolbar tile | 6px |
-| Footer connector chip | 7px |
 | Icon tile, inline badge | 8px |
-| Button, finding bubble, sunken card | 12px |
+| Button, alert, sunken card | 12px |
 | Card, panel, dark card | 16px |
 | Toggle track | 29px |
 | Avatar dot, night chip | 100px |
@@ -209,7 +211,7 @@ Two full-round values coexist — 100px on dots and night chips, 9999px on the e
 ### Layout
 - **Page max-width:** 1280px, with 16px at the sides and 24px from 640px. The content column is centred between two full-height hairline rails, bands running edge to edge behind it.
 - **Section gap:** 96px standard, on every page; 80px the shorter alternate; 48px only in the Inspect view.
-- **Card padding:** 24px standard; 16px on the sunken feedback card; 28px top / 8px side on the topic tile; 12px on the finding bubble.
+- **Card padding:** 24px standard; 16px on the sunken feedback card; 28px top / 8px side on the topic tile.
 - **Element gap:** 10px default, 4px and 8px inside controls, 12px and 16px inside cards, 24px between grid tiles, 48px between stacked blocks.
 
 ## Components
@@ -220,7 +222,7 @@ An anchor or button. Fill: a vertical gradient `#292929` → `#242424`; padding 
 
 ### Secondary Button
 **Role:** The paired alternative — view findings, release an email, undo.
-Two light variants. One fills `#FCFCFC` → `#FFFFFF`; the other fills darker, `#F7F7F8` → `#EAEAEB`. Both take padding 8px 12px, radius 12px, border none, and the harder inset `rgb(255, 255, 255) 0px 2px 0px 0px` at full opacity. Use `#FCFCFC` on paper, `#F7F7F8` on a white card.
+White (`#FFFFFF`) with a 1px Ink border, label in Ink. On midnight Night Card (`#15142E`) with a white border and label. Padding 8px 12px, radius 12px, no shadow. The same on the ground, on a card and in a dialog. On hover the fill takes 5% of the ink.
 
 ### Section Eyebrow Pill
 **Role:** The capsule that names a section — Report, Respond, Understand, Educate.
@@ -258,16 +260,8 @@ A checked box, a selected option and the chosen part of a slider fill with `--fo
 **Role:** The list a Select or Combobox opens, and later menus and popovers.
 A `--popover` surface: 12px radius, 8px for each option, the card shadow plus a 1px hairline ring in `--border`, drawn as a shadow. On midnight the ring is what separates it from the card behind it.
 
-### Footer Connector Chip
-**Role:** Links at the foot of every page — the Outlook add-on and the Microsoft Exchange, Google and AWS connectors, as each becomes available.
-An anchor filled `rgba(255, 255, 255, 0.8)`, padding 0 / 10px, radius 7px, border none, shadow none — paper grey shows through. In the Inspect view it becomes an opaque `#2C2D42` at identical padding and radius. Set the label ink explicitly, or the browser's default `#0000EE` shows through. 36px high, as a button.
-
-### Finding Bubble
-**Role:** One finding in the inspector's plain-language explanation of an email.
-Fill `#1D1C3C`, padding 12px, radius 12px, border none, shadow none — separation is luminance alone, one step up from the `#15142E` card and two from the `#0D0C27` ground. The label names what was checked ("Sender", "Links", "Attachment") in Inter 14px / 600 / 16.8px, `#FFFFFF` — the heaviest Inter weight in the system. Message ink not specified; `--color-night-ink` is the body default on midnight. Example: "The display name says your bank, but the address belongs to another domain." The technical detail below it is set as Code: Roboto Mono 14px / 600.
-
 ### Destructive Button
-**Role:** Confirms an action that cannot be undone, such as deleting an email, inside an Alert Dialog that names the consequence.
+**Role:** Confirms an action that cannot be undone, such as deleting an email, inside an alert Dialog that names the consequence.
 The Primary Button's shape with a flat Error fill: `#C62828` with a white label on paper; on midnight `#F97066` with a `#15142E` label, because white on that red fails contrast. Never on its own outside a dialog, never for an email verdict (ADR 0024).
 
 ### Text Field
@@ -276,11 +270,11 @@ The button's measurements: padding 8px / 12px, radius 12px. Fill `--card` (white
 
 ### Dialog
 **Role:** A short decision that needs full attention — release an email, confirm a change.
-A `--popover` card: 16px radius, the card shadow, 24px padding, at most 32rem wide (the screen minus 2rem on phones), over `--overlay`. Opens and closes with a 120ms fade and a zoom from 95%, as in shadcn; still under reduced motion.
+A `--popover` card: 16px radius, the card shadow, 24px padding, at most 32rem wide (the screen minus 2rem on phones), over `--overlay`. Opens and closes with a 120ms fade and a zoom from 95%, as in shadcn; still under reduced motion. A 36px close button with an X stands 16px from the top right corner; it can be left out. The alert variant asks before something that cannot be undone: no X, a click outside does not close it, and focus starts on the harmless answer.
 
 ### Drawer
 **Role:** Detail beside the page, from any side — the findings for one email.
-The Dialog's surface, padding and shadow over `--overlay`, with the 16px radius on the inner corners only. From the left or right it is three quarters of the screen, at most 24rem; from the top or bottom it leaves 6rem free. Slides over 200ms, because it travels further than a Dialog; still under reduced motion.
+The Dialog's surface, padding and shadow over `--overlay`, with the 16px radius on the inner corners only. From the left or right it is three quarters of the screen, at most 24rem; from the top or bottom it leaves 6rem free. Slides over 200ms, because it travels further than a Dialog; still under reduced motion. The same close button as in the Dialog; it stays in the corner while the content scrolls.
 
 ### Tooltip
 **Role:** The name of an icon button.
@@ -292,7 +286,7 @@ A List Popup surface: 12px radius, 16px padding, the card shadow and hairline ri
 
 ### Tabs
 **Role:** Views of the same thing, one at a time — an email's message, headers and links.
-Two styles. The track: `--secondary-on-card` fill (`#EAEAEB` on paper, white at 10% on midnight), 12px radius, 4px padding, tabs with 8px radius; the active tab is a white card with the card shadow, on midnight a second 10% of white. The line: no fill, a 2px line in `--foreground` at the active tab. Labels 14px / 300 in full ink. The track suits a card, the line a whole page.
+Two styles. The track: `--secondary-on-card` fill (`#EAEAEB` on paper, white at 10% on midnight), 12px radius, 4px padding, tabs with 8px radius; the active tab is a white card with the card shadow, on midnight a second 10% of white. The line: no fill, a 2px line in `--foreground` at the active tab. Labels 14px / 300 in full ink. The track suits a card, the line a whole page. At full width every tab has the same share of the row.
 
 ### AppNav
 **Role:** The bar at the top of every page: logo, sections, sign-in and one action.
@@ -332,7 +326,7 @@ Like the outline Toggle: a hairline edge, the ground reversed when selected. A f
 
 ### Bubble
 **Role:** One thing that somebody said.
-16px radius, padding 8px / 16px, 16px / 300, at most 80% wide. The fills are the ground reversed, `--secondary-on-card`, `--muted`, a hairline, or none for a long answer. A failed message has the error colour at 10% and words in full ink. Never violet. For what Minerva found in an email, use Finding Bubble.
+16px radius, padding 8px / 16px, 16px / 300, at most 80% wide. The fills are the ground reversed, `--secondary-on-card`, `--muted`, a hairline, or none for a long answer. A failed message has the error colour at 10% and words in full ink. Never violet.
 
 ### Input Group
 **Role:** A text field with buttons or an icon inside its edge.
@@ -346,13 +340,17 @@ Hidden until it has focus, then a List Popup surface at the top left, 16px from 
 **Role:** A short label — a category, a count, a state in words.
 8px radius, padding 2px / 8px, Inter 12px / 500. Three neutral styles: the ground reversed, the `--secondary-on-card` fill, or a hairline. Never violet, never a colour for a verdict.
 
+### Breadcrumb
+**Role:** Where a page sits, and the way back up.
+14px / 300, every level in full ink, underlined under the pointer, with 14px chevrons between them. The first level is a 16px house. The current page has weight 500 on the `--secondary-on-card` fill, 8px radius, padding 2px / 8px.
+
 ### Avatar
 **Role:** A colleague or a team, next to the name.
-A circle (100px radius) of 24, 32 or 40px with a hairline edge. Without a picture, initials in Inter 500, full ink on the `--secondary-on-card` fill. In a group they overlap by 4px, so every initial can be read. No status dot, and never a picture from an email.
+A circle (100px radius) of 24, 32 or 40px with a hairline edge. A photo fills the circle. Without one, initials in Inter 500, or the outline of a person, in full ink on the `--secondary-on-card` fill. In a group they overlap by 4px, so every initial can be read. No status dot, and never a picture from an email.
 
 ### Table
 **Role:** Things with the same details, to go through or compare — the quarantine list.
-Text 14px / 300 / −0.2px in `--foreground`, headings at 500 and 40px high, 8px cell padding, so a one-line row is 36px. Hairlines between rows. The row under the pointer takes `--accent`; a selected one `--muted` and a checked checkbox. Long text wraps.
+Text 14px / 300 / −0.2px in `--foreground`, headings at 500 and 40px high, 8px cell padding, so a one-line row is 36px. With fixed widths a heading that does not fit ends in "…", or shows a short form where the table is narrower than 28rem. Numbers stand at the end of their column. Hairlines between rows. The row under the pointer takes `--accent`; a selected one `--muted` and a checked checkbox. Long text wraps.
 
 ### DescriptionList
 **Role:** The details of one thing, as names and values.
@@ -360,15 +358,15 @@ Table's type and hairlines: names at 500, values at 300, 10px above and below ea
 
 ### EmptyState
 **Role:** Stands where content would be — "No emails match this filter".
-Centred, at most 24rem wide, 24px padding, no surface of its own. An optional 40px icon tile with 8px radius in the `--secondary-on-card` fill, a Card Title, one sentence in `--muted-foreground`, and one button. Say what is true: "No reported emails", never "All safe".
+Centred, at most 24rem wide, 24px padding, no surface of its own. An optional 48px icon in full ink with 1.5px lines and no tile, a Card Title, one sentence in `--muted-foreground`, and one button. Say what is true: "No reported emails", never "All safe".
 
 ### Error and Not-Found Pages
 **Role:** Replace the whole page when it cannot be shown, or does not exist.
-An EmptyState centred on the ground, with its 40px icon tile, a Card Title as the page's only `h1`, one sentence, and one primary button. The icon is in ink, never red: a circle with an exclamation mark for an error, a page with a question mark for not found. Say what happened and what to do next, never the technical details.
+An EmptyState centred on the ground, with its 48px icon, a Card Title as the page's only `h1`, one sentence, and one primary button. The icon is in ink, never red: a circle with an exclamation mark for an error, a page with a question mark for not found. Say what happened and what to do next, never the technical details.
 
 ### Alert
 **Role:** A message that stays in the page — "Reports could not be loaded".
-A `--card` surface: 12px radius, 16px padding, the card shadow and a hairline ring. Text 14px / 300, the title at 500. When something failed, the icon and the title take `--destructive` and the description keeps its ink. Never red for a warning or an email verdict (ADR 0029).
+12px radius, 16px padding, no shadow and a hairline ring in its own colour. Text 14px / 300, the title at 500. Four variants (ADR 0031): default, a `--card` surface with a bell; info, Info Blue on Info Wash with an i; warning, Marker on Marker Wash with a triangle; error, Error on Error Wash with an exclamation mark. The 20px icon and the title take the colour, the description keeps its ink. Never for a verdict on an email.
 
 ### Progress
 **Role:** How far something has come.
@@ -380,7 +378,11 @@ The spinner is an open circle in the colour of the text, 16px, one turn a second
 
 ### Accordion
 **Role:** Parts under each other that open one at a time — common questions.
-No surface of its own. Headings 14px / 500, content 14px / 300, hairlines between the parts. A part opens over 200ms while the arrow turns; at once under reduced motion. A Collapsible has no look of its own.
+No surface of its own. Headings 14px / 500, content 14px / 300, hairlines between the parts. A part opens over 200ms while the arrow turns; at once under reduced motion.
+
+### Collapsible
+**Role:** One part that opens and closes — technical details.
+A `--card` surface with 12px radius and a hairline ring, no shadow. The title 14px / 500, padding 12px / 16px, with a 16px arrow in front that turns by 90° over 200ms; `--muted` under the pointer. The content 14px / 300, in line with the title. The plain variant has no look, for menus and other parts that bring their own.
 
 ### Scrollbar
 **Role:** Shows and moves the position in a scrolling box.
@@ -404,7 +406,7 @@ An inline chip: `--marker` fill (`#FFF4D6` on paper, `#3A2E12` on midnight), `--
 
 ### Violet CTA
 **Role:** The suggested next step in the Inspect view, such as "Quarantine email".
-Padding 12px / 16px, radius 12px, border none, shadow none, fill a `#6349EA` → `#875FE0` gradient. Its ghost sibling fills `rgba(255, 255, 255, 0.1)` and carries the alternative, such as "Mark as safe". Both stay available, because the administrator decides. A headline may borrow the accent: a span runs `#6349EA` → `#C292FF` across a few words, as in "Every finding, in plain language".
+Padding 12px / 16px, radius 12px, border none, shadow none, fill a `#6349EA` → `#875FE0` gradient. The Secondary Button beside it carries the alternative, such as "Mark as safe". Both stay available, because the administrator decides. A headline may borrow the accent: a span runs `#6349EA` → `#C292FF` across a few words, as in "Every finding, in plain language".
 
 ## Do's and Don'ts
 
@@ -413,7 +415,7 @@ Padding 12px / 16px, radius 12px, border none, shadow none, fill a `#6349EA` →
 - Reach for 12px radius first, 16px for card-sized things.
 - Let size carry hierarchy and leave tracking at normal. The 64px hero ("Report easily. Respond confidently. Learn continuously.") and a 48px section heading ("See the risk, not the person") both use normal letter-spacing.
 - Build elevation from `--shadow-card`, and add the 1px spread ring only where a white card sits on white, as the Email Summary Card does.
-- Give every dark button the 2px white top-inset: 15% on the `#242424` gradient, full opacity on the near-white secondary.
+- Give every dark button the 2px white top-inset: 15% on the `#242424` gradient.
 - Draw the section grid with `rgba(20, 20, 20, 0.15)` as a 1px fill, full-bleed, crossing at the corners.
 - Keep the info blue and its wash as a pair: `#006FBF` on the "New lesson" text, `#EFF6FE` behind it.
 - Write for someone without security expertise: finding, reason, suggested next step. Explain a technical term where it first appears.
@@ -441,7 +443,7 @@ Padding 12px / 16px, radius 12px, border none, shadow none, fill a `#6349EA` →
 | 3 | Slot | `#E5E7EB` | Interactive-looking cells inside product views. |
 | 0 | Midnight (dark canvas) | `#0D0C27` | Body ground of the Inspect view. |
 | 1 | Night card | `#15142E` | The card plane on midnight. |
-| 2 | Night bubble | `#1D1C3C` | Finding bubbles and night panels. |
+| 2 | Night bubble | `#1D1C3C` | Quiet panels on midnight. |
 | 3 | Night chip | `#262543` | Pills and chips on midnight. |
 
 ## Elevation
@@ -488,7 +490,7 @@ The words match the type: short sentences, no alarm, no blame. Write "Thanks for
 2. **Feature Card**: Card introducing one Minerva capability, filled `#FFFFFF`, 24px padding, radius 16px, no border, `box-shadow: rgba(36,36,36,0.7) 0px 1px 5px -4px, rgba(36,36,36,0.05) 0px 4px 8px 0px`. A 32px gap between copy and product view; heading Inter 18px/300/23.4px, −0.2px, `#242424`; paragraph same face 16px/300/24px, `#898989`.
 3. **Section Header Block**: Centre an eyebrow pill reading "Educate" (`#FFFFFF` fill, `#000000` ink, padding 4px 8px, radius 9999px, `box-shadow: rgba(34,42,53,0.05) 0px 4px 8px 0px`) above an h2 in Inter 48px/600/52.8px, tracking normal, `#242424`, then a deck in Inter 16px/300/24px, `#898989`. Wrap in 96px vertical section padding on `#F4F4F4`.
 4. **Team Reporting Calendar**: 7-column grid of day cells, padding 4px, radius 4px, no border, no shadow. No reports unfilled; reports received `#E5E7EB`; selected `#242424`. Numerals Inter 14px/500/16px, `#242424`, white on the selected day. Weekday labels 14px in `#6B7280`. Team totals only, no employee names.
-5. **Inspect View**: Ground `#0D0C27`. Card filled `#15142E`, 24px padding, radius 16px, `box-shadow: rgba(36,36,36,0.7) 0px 1px 5px -4px, rgba(36,36,36,0.05) 0px 4px 8px 0px`. Inside, finding bubbles filled `#1D1C3C`, padding 12px, radius 12px, no shadow; labels ("Sender", "Links", "Attachment") Inter 14px/600/16.8px `#FFFFFF`; body copy `rgba(255,255,255,0.7)`. The "Quarantine email" CTA is a `#6349EA` → `#875FE0` gradient, padding 12px 16px, radius 12px; "Mark as safe" sits beside it in `rgba(255,255,255,0.1)`.
+5. **Inspect View**: Ground `#0D0C27`. Card filled `#15142E`, 24px padding, radius 16px, `box-shadow: rgba(36,36,36,0.7) 0px 1px 5px -4px, rgba(36,36,36,0.05) 0px 4px 8px 0px`. Inside, the findings as a DescriptionList: the name says what was checked ("Sender", "Links", "Attachment"), then one sentence, and the technical detail as Code. The "Quarantine email" CTA is a `#6349EA` → `#875FE0` gradient, padding 12px 16px, radius 12px; "Mark as safe" sits beside it as a Secondary Button.
 
 ## Similar Brands
 - **Cal.com** — the source of this system's tokens, type scale and component measurements.
@@ -743,8 +745,6 @@ The component measurements were taken from Cal.com's site. This table keeps the 
 | Reporter Feedback Card | Wall-of-Love Card | `.framer-11t5dr2` |
 | Activity Day Cell | Calendar Day Cell | `.framer-156kf12` |
 | Setting Toggle | Availability Toggle | `.framer-pg57i8`, `.framer-m5vs0a`, `.framer-zwha37`, `.framer-uu2px0` |
-| Footer Connector Chip | Footer Download Chip | `.framer-pIVX9.framer-lBsZX.framer-6bp1fe.framer-v-6bp1fe`; dark `.framer-pIVX9.framer-lBsZX.framer-6bp1fe.framer-v-6ymt42` |
-| Finding Bubble | Cal.ai Chat Bubble | `.framer-exmb67` |
 | Violet CTA | Cal.ai Violet CTA | `.framer-6xax6l` |
 | Info flag chip | "Save 25%" flag | `.framer-mwmt7d` |
 | Other violet carriers | AI page accents | `.framer-11yqvm8`, `.framer-1jzsd5m` |

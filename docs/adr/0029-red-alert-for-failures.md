@@ -1,6 +1,6 @@
 # 0029. A red alert when something failed
 
-- **Status:** Accepted
+- **Status:** Accepted, changed in part by [0031](0031-coloured-alerts-and-the-design-review.md)
 - **Date:** 2026-12-23
 - **Decided by:** Owner, 23 December 2026
 - **Related:** spec section 5.3, [0023](0023-error-colour-and-shadcn-interaction.md), [0024](0024-phase-2-review-decisions.md), `docs/design/OPEN-QUESTIONS.md` P4-15

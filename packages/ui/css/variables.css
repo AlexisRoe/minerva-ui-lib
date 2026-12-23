@@ -30,6 +30,7 @@
   --color-info-wash: #EFF6FE;
   --color-error: #C62828;
   --color-marker: #7A4B00;
+  --color-error-wash: rgba(198, 40, 40, 0.08);
   --color-marker-wash: #FFF4D6;
   --color-chip-start: #F7F7F8;
   --color-chip-end: #EAEAEB;
@@ -48,6 +49,8 @@
   --color-night-error: #F97066;
   --color-night-marker: #FCD58A;
   --color-night-marker-wash: #3A2E12;
+  --color-night-error-wash: rgba(249, 112, 102, 0.12);
+  --color-night-info-wash: rgba(0, 111, 191, 0.3);
   --color-violet-pale: #C292FF;
   --color-night-ink: rgba(255, 255, 255, 0.7);
   --color-night-ink-soft: rgba(255, 255, 255, 0.6);
@@ -137,7 +140,7 @@
   --popover-foreground: #242424;
   --primary: #242424;
   --primary-foreground: #FFFFFF;
-  --secondary: #FCFCFC;
+  --secondary: #FFFFFF;
   --secondary-foreground: #242424;
   --muted: #F3F4F6;
   --muted-foreground: #898989;
@@ -151,10 +154,15 @@
   --destructive-foreground: #FFFFFF;
   --marker: #FFF4D6;
   --marker-foreground: #7A4B00;
+  --alert-info: #EFF6FE;
+  --alert-info-foreground: #006FBF;
+  --alert-warning: #FFF4D6;
+  --alert-warning-foreground: #7A4B00;
+  --alert-error: rgba(198, 40, 40, 0.08);
+  --alert-error-foreground: #C62828;
   --secondary-on-card: #EAEAEB;
   --pill-foreground: #000000;
   --sunken: #F5F5F5;
-  --connector-chip: rgba(255, 255, 255, 0.8);
   --anchor: #111111;
   --step-numeral: rgba(20, 20, 20, 0.6);
   --info-flag: #EFF6FE;
@@ -163,14 +171,10 @@
   --day-selected: #242424;
   --weekday-ink: #6B7280;
   --day-selected-ink: #FFFFFF;
-  --violet-cta-ink: #FFFFFF;
   --toggle-track: #E0E0E0;
   --focus-ring-night: rgb(43, 37, 75) 0px 0px 0px 3px, rgb(44, 43, 90) 0px 0px 0px 4px, rgb(12, 6, 30) 0px 0px 0px 1px;
   --primary-fill: linear-gradient(#292929, #242424);
   --primary-inset: rgba(255, 255, 255, 0.15) 0px 2px 0px 0px inset;
-  --secondary-fill: linear-gradient(#FCFCFC, #FFFFFF);
-  --secondary-fill-on-card: linear-gradient(#F7F7F8, #EAEAEB);
-  --secondary-inset: rgb(255, 255, 255) 0px 2px 0px 0px inset;
 }
 
 [data-ground='night'] {
@@ -183,7 +187,7 @@
   --popover-foreground: #FFFFFF;
   --primary: #6349EA;
   --primary-foreground: #FFFFFF;
-  --secondary: rgba(255, 255, 255, 0.1);
+  --secondary: #15142E;
   --secondary-foreground: #FFFFFF;
   --muted: #1D1C3C;
   --muted-foreground: rgba(255, 255, 255, 0.7);
@@ -197,10 +201,15 @@
   --destructive-foreground: #15142E;
   --marker: #3A2E12;
   --marker-foreground: #FCD58A;
+  --alert-info: rgba(0, 111, 191, 0.3);
+  --alert-info-foreground: #EFF6FE;
+  --alert-warning: #3A2E12;
+  --alert-warning-foreground: #FCD58A;
+  --alert-error: rgba(249, 112, 102, 0.12);
+  --alert-error-foreground: #F97066;
   --secondary-on-card: rgba(255, 255, 255, 0.1);
   --pill-foreground: #FFFFFF;
   --sunken: #1D1C3C;
-  --connector-chip: #2C2D42;
   --anchor: #FFFFFF;
   --step-numeral: rgba(255, 255, 255, 0.7);
   --info-flag: #EFF6FE;
@@ -209,12 +218,8 @@
   --day-selected: #242424;
   --weekday-ink: #6B7280;
   --day-selected-ink: #FFFFFF;
-  --violet-cta-ink: #FFFFFF;
   --toggle-track: #E0E0E0;
   --focus-ring-night: rgb(43, 37, 75) 0px 0px 0px 3px, rgb(44, 43, 90) 0px 0px 0px 4px, rgb(12, 6, 30) 0px 0px 0px 1px;
   --primary-fill: linear-gradient(#6349EA, #875FE0);
   --primary-inset: none;
-  --secondary-fill: none;
-  --secondary-fill-on-card: none;
-  --secondary-inset: none;
 }

@@ -1,5 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import { AppErrorBoundary, MinervaProviders, useGround } from 'minerva-ui-lib/app'
+import { Dialog, DialogContent, DialogTitle } from 'minerva-ui-lib/components/dialog'
 import { toast, useToastManager } from 'minerva-ui-lib/components/toast'
 import { createI18n } from 'minerva-ui-lib/i18n'
 import { createQueryClient } from 'minerva-ui-lib/query'
@@ -77,6 +78,23 @@ describe('MinervaProviders', () => {
     )
     await expect.element(page.getByText('Only this')).toBeVisible()
     expect(document.querySelector('[data-slot="toast-viewport"]')).toBeNull()
+  })
+
+  it('names the close button of a dialog in the language of the app', async () => {
+    const i18n = createI18n({ languages: ['en', 'de'], fallback: 'en', language: 'de' })
+    i18n.addResourceBundle('de', 'ui', { overlay: { close: 'Schließen' } })
+    render(
+      <MinervaProviders i18n={i18n}>
+        <Dialog defaultOpen>
+          <DialogContent>
+            <DialogTitle>Bericht</DialogTitle>
+          </DialogContent>
+        </Dialog>
+      </MinervaProviders>,
+    )
+    await expect.element(page.getByRole('button', { name: 'Schließen' })).toBeVisible()
+    await i18n.changeLanguage('en')
+    await expect.element(page.getByRole('button', { name: 'Close' })).toBeVisible()
   })
 
   it('waits for a language that is loaded on demand', async () => {

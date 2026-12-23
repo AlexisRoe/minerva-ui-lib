@@ -1,12 +1,11 @@
 import { useQuery } from '@tanstack/react-query'
 import { useGround } from 'minerva-ui-lib/app'
 import { Logo } from 'minerva-ui-lib/brand'
+import { Alert, AlertDescription, AlertTitle } from 'minerva-ui-lib/components/alert'
 import { Button } from 'minerva-ui-lib/components/button'
 import { toast } from 'minerva-ui-lib/components/toast'
 import { InboxIcon } from 'minerva-ui-lib/icons'
 import { EmailSummaryCard } from 'minerva-ui-lib/minerva/email-summary-card'
-import { FindingBubble } from 'minerva-ui-lib/night/finding-bubble'
-import { AlternativeAction, SuggestedAction } from 'minerva-ui-lib/night/suggested-action'
 import { resetClientState } from 'minerva-ui-lib/store'
 import { type ReactElement, useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -57,14 +56,15 @@ export function Reports(): ReactElement {
         <p role="status">{t('reports.loading')}</p>
       )}
       <EmailSummaryCard {...email} />
-      <FindingBubble label="Sender" finding="Nobody here has had an email from this address before." detail={email.address} />
+      <Alert variant="warning" role="note">
+        <AlertTitle>New sender</AlertTitle>
+        <AlertDescription>Nobody here has had an email from this address before.</AlertDescription>
+      </Alert>
       <div className="flex flex-wrap gap-2.5">
-        <SuggestedAction
-          onClick={() => setQuarantined(true)}
-          alternative={<AlternativeAction onClick={() => setQuarantined(false)}>Mark as safe</AlternativeAction>}
-        >
-          Quarantine email
-        </SuggestedAction>
+        <Button onClick={() => setQuarantined(true)}>Quarantine email</Button>
+        <Button variant="secondary" onClick={() => setQuarantined(false)}>
+          Mark as safe
+        </Button>
       </div>
       <p className="flex items-center gap-2">
         <InboxIcon />

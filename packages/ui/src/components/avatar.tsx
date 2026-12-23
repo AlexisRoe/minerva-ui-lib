@@ -1,11 +1,13 @@
 import { Avatar as AvatarPrimitive } from '@base-ui/react/avatar'
+import { User } from 'lucide-react'
 import type { ComponentProps, ReactElement } from 'react'
 import { cn, withClassName } from '../lib/cn.ts'
 
 /*
  * Adapted from shadcn's base-nova Avatar (shadcn 4.24.1). Base UI shows the fallback until the image
  * has loaded, and keeps it if loading fails. Changes from shadcn: initials keep the full ink on a
- * darker fill, a group overlaps less, and there is no status dot, because a dot tells its state by colour alone.
+ * darker fill, a group overlaps less, a fallback without
+ * initials shows a person, and there is no status dot, because a dot tells its state by colour alone.
  */
 
 export type AvatarProps = ComponentProps<typeof AvatarPrimitive.Root> & {
@@ -46,14 +48,16 @@ const initials = 'flex items-center justify-center rounded-pill bg-(--secondary-
 
 export type AvatarFallbackProps = ComponentProps<typeof AvatarPrimitive.Fallback>
 
-/** One or two initials, shown while there is no picture. */
-export function AvatarFallback({ className, ...props }: AvatarFallbackProps): ReactElement {
+/** Shown while there is no picture: one or two initials, or a person if you give none. */
+export function AvatarFallback({ className, children, ...props }: AvatarFallbackProps): ReactElement {
   return (
     <AvatarPrimitive.Fallback
       data-slot="avatar-fallback"
       className={withClassName(cn(initials, 'size-full group-data-[size=lg]/avatar:text-label group-data-[size=lg]/avatar:font-medium'), className)}
       {...props}
-    />
+    >
+      {children ?? <User aria-hidden="true" strokeWidth={1.5} absoluteStrokeWidth className="size-3/5" />}
+    </AvatarPrimitive.Fallback>
   )
 }
 

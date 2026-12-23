@@ -24,7 +24,6 @@ export function InputGroup({ className, ...props }: InputGroupProps): ReactEleme
       data-slot="input-group"
       className={cn(
         'group/input-group relative flex w-full min-w-0 items-center rounded-lg border border-input bg-card font-body text-body font-light text-card-foreground',
-        '[--secondary:var(--secondary-on-card)] [--secondary-fill:var(--secondary-fill-on-card)]',
         'has-[>[data-align=block-end]]:flex-col has-[>[data-align=block-start]]:flex-col has-[>textarea]:items-end',
         // The rings of the base layer, drawn around the group while its control has them.
         'has-[[data-slot=input-group-control]:focus-visible]:outline-2 has-[[data-slot=input-group-control]:focus-visible]:outline-offset-2 has-[[data-slot=input-group-control]:focus-visible]:outline-ring',

@@ -6,7 +6,7 @@ A surface that groups things that belong together: a report with its actions, a 
 
 ## When should I use something else?
 
-- Asking for a decision before going on: `Dialog` or `AlertDialog`.
+- Asking for a decision before going on: `Dialog`.
 - Many similar things to compare: `Table`.
 - Space between parts of a page: no card at all. A page made only of cards has no focus.
 

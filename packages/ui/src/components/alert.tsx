@@ -1,43 +1,58 @@
-import type { ComponentProps, ReactElement } from 'react'
+import { Bell, CircleAlert, Info, type LucideIcon, TriangleAlert } from 'lucide-react'
+import type { ComponentProps, ReactElement, ReactNode } from 'react'
 import { cn } from '../lib/cn.ts'
 
 /*
- * Adapted from shadcn's base-nova Alert (shadcn 4.24.1). Changes from shadcn:
- * - In the `destructive` variant only the icon and the title are red (ADR 0029). The description
- *   keeps the full ink, because it is there to be read.
+ * Adapted from shadcn's base-nova Alert (shadcn 4.24.1). Changes from shadcn (ADR 0031):
+ * - Four variants, each with its own icon and colour. The icon and the title take the colour, on a
+ *   quiet fill. The description keeps the full ink, because it is there to be read.
  * - The action stands beside the text, or below it on narrow screens, and never over it.
  */
 
-export type AlertVariant = 'default' | 'destructive'
+export type AlertVariant = 'default' | 'info' | 'warning' | 'error'
+
+const icons: Record<AlertVariant, LucideIcon> = { default: Bell, info: Info, warning: TriangleAlert, error: CircleAlert }
+
+const looks: Record<AlertVariant, string> = {
+  default: 'bg-card ring-border',
+  info: 'bg-(--alert-info) ring-(--alert-info-foreground)/25 [--tone:var(--alert-info-foreground)]',
+  warning: 'bg-(--alert-warning) ring-(--alert-warning-foreground)/25 [--tone:var(--alert-warning-foreground)]',
+  error: 'bg-(--alert-error) ring-(--alert-error-foreground)/25 [--tone:var(--alert-error-foreground)]',
+}
 
 export type AlertProps = ComponentProps<'div'> & {
   /**
-   * `destructive` is red, for something that failed. Never for the verdict on an email.
+   * `info` is good to know, `warning` needs care, `error` is something that failed. Never for the
+   * verdict on an email.
    * @default 'default'
    */
   variant?: AlertVariant | undefined
+  /** Another icon in place of the variant's own, or `null` for none. */
+  icon?: ReactNode
 }
 
 /**
  * A message in the page. Screen readers read it at once when it appears. For something less urgent
  * set `role="status"`, and for text that is there from the start `role="note"`.
  */
-export function Alert({ className, variant = 'default', role = 'alert', ...props }: AlertProps): ReactElement {
+export function Alert({ className, variant = 'default', role = 'alert', icon, children, ...props }: AlertProps): ReactElement {
+  const Drawing = icons[variant]
   return (
     <div
       data-slot="alert"
       data-variant={variant}
       role={role}
       className={cn(
-        'grid w-full grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-y-1 rounded-lg bg-card p-4 font-body text-label font-light text-card-foreground shadow-card ring-1 ring-border',
-        // Secondary buttons on a white card take the darker fill (DESIGN.md, Secondary Button).
-        '[--secondary:var(--secondary-on-card)] [--secondary-fill:var(--secondary-fill-on-card)]',
-        '[&>svg]:col-start-1 [&>svg]:row-span-3 [&>svg]:mt-0.5 [&>svg]:mr-2.5 [&>svg]:size-4',
-        'data-[variant=destructive]:[&>svg]:text-destructive data-[variant=destructive]:*:data-[slot=alert-title]:text-destructive',
+        'grid w-full grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-y-1 rounded-lg p-4 font-body text-label font-light text-card-foreground ring-1 [--tone:var(--card-foreground)]',
+        '[&>svg]:col-start-1 [&>svg]:row-span-3 [&>svg]:mr-2.5 [&>svg]:size-5 [&>svg]:text-(--tone) *:data-[slot=alert-title]:text-(--tone)',
+        looks[variant],
         className,
       )}
       {...props}
-    />
+    >
+      {icon === undefined ? <Drawing aria-hidden="true" strokeWidth={1.5} absoluteStrokeWidth /> : icon}
+      {children}
+    </div>
   )
 }
 
