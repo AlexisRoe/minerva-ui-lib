@@ -710,7 +710,7 @@ The repository's side of the contract:
 ```
 
 - `style-src 'unsafe-inline'` and `frame-ancestors 'self'` are exceptions **for this site only**, because Storybook injects styles and frames its own preview. They must never reach `minerva-ui-lib/headers`.
-- `/assets/*` contains hashed file names, so give it a long, immutable `Cache-Control`. Reset the default first with `! Cache-Control`, because Cloudflare joins duplicate values.
+- Leave `Cache-Control` at Cloudflare's default (`max-age=0, must-revalidate`), also for the hashed files in `/assets/*`. A rule in `_headers` applies to a 404 as well. With a long, immutable lifetime, Chrome keeps a file that was missing during a deploy as missing, even after a reload. (Changed 23 December 2026: it happened on the live site.)
 - A header line may have at most 2,000 characters. The script fails if the policy gets longer.
 - The strict production policy is still proven in `apps/consumer`, not here.
 
