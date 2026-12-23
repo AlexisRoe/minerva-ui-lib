@@ -2,12 +2,11 @@
 
 ## What is it for?
 
-A small round picture of a colleague or a team, with initials when there is no picture.
+A small round picture of a colleague or a team, with initials or the outline of a person when there is none.
 
 ## When should I use something else?
 
 - The sender of a reported email: their name and address, with `UntrustedText`. A picture makes a stranger look trustworthy.
-- A company or provider logo: `ConnectorChip` (Phase 5).
 
 ## How do I import it?
 
@@ -30,15 +29,15 @@ import { Avatar, AvatarFallback, AvatarGroup, AvatarGroupCount, AvatarImage } fr
 | Part | Renders | Notes |
 | --- | --- | --- |
 | `Avatar` | `<span>` | `size`: `sm` (24px), `default` (32px) or `lg` (40px). |
-| `AvatarImage` | `<img>` | Shown once it has loaded. |
-| `AvatarFallback` | `<span>` | Shown until then, and when loading fails. |
+| `AvatarImage` | `<img>` | A photo, cropped to the circle. Shown once it has loaded. |
+| `AvatarFallback` | `<span>` | Shown until then, and when loading fails. Without children it shows a person. |
 | `AvatarGroup` | `<div>` | Avatars that overlap. |
 | `AvatarGroupCount` | `<div>` | "+3" after the last one. |
 
 ## How do I adapt it?
 
 1. In a group on another surface than the page or a `Card`, set the edge colour: `className="[--behind:var(--popover)]"`.
-2. For a person without initials, put an icon in `AvatarFallback`.
+2. For someone without initials, leave it empty: `<AvatarFallback />`.
 
 ## What must stay as it is, and why?
 

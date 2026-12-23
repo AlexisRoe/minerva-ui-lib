@@ -19,14 +19,14 @@ export const uiEn = {
   appNav: {
     /** The button that opens the sections on a narrow screen, and the title of what it opens. */
     menu: 'Menu',
-    /** The button that closes it. */
-    close: 'Close menu',
   },
   bottomNav: {
     /** What screen readers call the navigation, unless the app names it. */
     label: 'Main',
   },
   breadcrumb: {
+    /** The house that stands for the start page. */
+    home: 'Start page',
     /** What screen readers call the navigation. */
     label: 'Breadcrumb',
     /** The three dots that stand for levels left out. */
@@ -72,6 +72,10 @@ export const uiEn = {
     increase: 'Increase',
     /** What screen readers call the input, instead of "edit text". */
     role: 'Number field',
+  },
+  overlay: {
+    /** The X in the corner of a dialog or a drawer. */
+    close: 'Close',
   },
   pagination: {
     /** What screen readers call the navigation. */
@@ -139,8 +143,6 @@ export const uiEn = {
     label: 'Main',
     /** The button that opens the drawer on a narrow screen, and the title of the drawer. */
     menu: 'Menu',
-    /** The button that closes the drawer. */
-    close: 'Close menu',
     /** The button that switches between the open sidebar and the rail of icons. */
     collapse: 'Collapse the sidebar',
     expand: 'Open the sidebar',

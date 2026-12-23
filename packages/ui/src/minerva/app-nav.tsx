@@ -1,7 +1,7 @@
-import { Menu, X } from 'lucide-react'
+import { Menu } from 'lucide-react'
 import { type ComponentProps, type MouseEvent, type ReactElement, type ReactNode, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Drawer, DrawerClose, DrawerContent, DrawerTitle, DrawerTrigger } from '../components/drawer.tsx'
+import { Drawer, DrawerContent, DrawerTitle, DrawerTrigger } from '../components/drawer.tsx'
 import { IconButton } from '../components/icon-button.tsx'
 import { cn } from '../lib/cn.ts'
 
@@ -82,12 +82,7 @@ export function AppNavMenu({ children }: AppNavMenuProps): ReactElement {
       </DrawerTrigger>
       {/* After a link, focus belongs to the new page and not to the menu button. */}
       <DrawerContent data-slot="app-nav-menu" onClick={follow} finalFocus={() => !followed.current}>
-        <div className="flex items-center justify-between gap-4">
-          <DrawerTitle>{t('appNav.menu')}</DrawerTitle>
-          <DrawerClose render={<IconButton aria-label={t('appNav.close')} />}>
-            <X aria-hidden="true" strokeWidth={1.5} absoluteStrokeWidth />
-          </DrawerClose>
-        </div>
+        <DrawerTitle>{t('appNav.menu')}</DrawerTitle>
         {children}
       </DrawerContent>
     </Drawer>

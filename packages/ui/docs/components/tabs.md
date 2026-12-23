@@ -34,7 +34,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from 'minerva-ui-lib/compone
 | Part | Renders | Notes |
 | --- | --- | --- |
 | `Tabs` | `<div>` | `defaultValue`, or `value` with `onValueChange`. `orientation`: `horizontal` (default) or `vertical`. |
-| `TabsList` | `<div>` | `variant`: `default` (a track with a raised tab) or `line` (an underline). `activateOnFocus` switches as the arrow keys move. |
+| `TabsList` | `<div>` | `variant`: `default` (a track with a raised tab) or `line` (an underline). `fullWidth` fills the row with tabs of the same width. `activateOnFocus` switches as the arrow keys move. |
 | `TabsTrigger` | `<button>` | `value`, `disabled`. |
 | `TabsContent` | `<div>` | `value`, `keepMounted`. |
 
@@ -43,8 +43,9 @@ States: `data-active` on the active tab, `data-disabled`, `data-orientation`.
 ## How do I adapt it?
 
 1. Use `variant="line"` for the views of a whole page, and the default inside a card.
-2. To keep what someone typed in a hidden view, set `keepMounted` on its `TabsContent`.
-3. To keep the view in the address, control `value` from your router.
+2. Use `fullWidth` for two to four short labels, best on a phone or in a narrow card.
+3. To keep what someone typed in a hidden view, set `keepMounted` on its `TabsContent`.
+4. To keep the view in the address, control `value` from your router.
 
 ## What must stay as it is, and why?
 

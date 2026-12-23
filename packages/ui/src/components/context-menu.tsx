@@ -90,7 +90,7 @@ export function ContextMenuLabel({ className, inset, ...props }: ContextMenuLabe
 export type ContextMenuItemProps = ComponentProps<typeof ContextMenuPrimitive.Item> &
   Inset & {
     /**
-     * `destructive` is red, for an action that cannot be undone. Let it open an AlertDialog.
+     * `destructive` is red, for an action that cannot be undone. Let it open a Dialog with `variant="alert"`.
      * @default 'default'
      */
     variant?: 'default' | 'destructive' | undefined

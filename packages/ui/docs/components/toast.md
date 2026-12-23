@@ -7,7 +7,7 @@ A short confirmation after an action, best with a way back: "Email released. Und
 ## When should I use something else?
 
 - An error: show it where it happened. A toast may repeat it, but is never the only place.
-- A question: `Dialog`, or `AlertDialog` when the action cannot be undone.
+- A question: `Dialog`, with `variant="alert"` when the action cannot be undone.
 - Something people must read: put it on the page.
 
 ## How do I import it?

@@ -1,11 +1,11 @@
-import { ChevronDown, Menu, PanelLeft, X } from 'lucide-react'
+import { ChevronDown, Menu, PanelLeft } from 'lucide-react'
 import { type ComponentProps, createContext, type MouseEvent, type ReactElement, type ReactNode, use, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { cn } from '../lib/cn.ts'
 import { useMediaQuery } from '../lib/use-media-query.ts'
 import { SafeLink, type SafeLinkProps } from '../security/safe-link.tsx'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from './collapsible.tsx'
-import { Drawer, DrawerClose, DrawerContent, DrawerTitle } from './drawer.tsx'
+import { Drawer, DrawerContent, DrawerTitle } from './drawer.tsx'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from './dropdown-menu.tsx'
 import { IconButton } from './icon-button.tsx'
 import { Separator, type SeparatorProps } from './separator.tsx'
@@ -116,12 +116,7 @@ export function Sidebar({ className, children, ...props }: SidebarProps): ReactE
           // After a link, focus belongs to the new page and not to the menu button.
           finalFocus={() => !followed.current}
         >
-          <div className="flex items-center justify-between gap-4">
-            <DrawerTitle>{t('sidebar.menu')}</DrawerTitle>
-            <DrawerClose render={<IconButton aria-label={t('sidebar.close')} />}>
-              <X aria-hidden="true" strokeWidth={1.5} absoluteStrokeWidth />
-            </DrawerClose>
-          </div>
+          <DrawerTitle>{t('sidebar.menu')}</DrawerTitle>
           {children}
         </DrawerContent>
       </Drawer>

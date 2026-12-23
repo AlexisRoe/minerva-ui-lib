@@ -20,11 +20,11 @@ const meta = preview.meta({
   parameters: { layout: 'centered', grounds: ['paper', 'night'], a11y: { context: 'body' } },
 })
 
-function Findings({ findings = 3, ...props }: DrawerProps & { findings?: number }) {
+function Findings({ findings = 3, showCloseButton, ...props }: DrawerProps & { findings?: number; showCloseButton?: boolean }) {
   return (
     <Drawer {...props}>
       <DrawerTrigger render={<Button variant="secondary" />}>View findings</DrawerTrigger>
-      <DrawerContent>
+      <DrawerContent showCloseButton={showCloseButton}>
         <DrawerHeader>
           <DrawerTitle>Findings</DrawerTitle>
           <DrawerDescription>These things stand out in this email.</DrawerDescription>
@@ -34,9 +34,11 @@ function Findings({ findings = 3, ...props }: DrawerProps & { findings?: number 
             <li key={`finding-${i + 1}`}>Finding {i + 1}: the address belongs to another domain.</li>
           ))}
         </ul>
-        <DrawerFooter>
-          <DrawerClose render={<Button variant="secondary" />}>Close findings</DrawerClose>
-        </DrawerFooter>
+        {showCloseButton === false && (
+          <DrawerFooter>
+            <DrawerClose render={<Button variant="secondary" />}>Close findings</DrawerClose>
+          </DrawerFooter>
+        )}
       </DrawerContent>
     </Drawer>
   )
@@ -65,7 +67,7 @@ export const Keyboard = meta.story({
     await waitFor(() => expect(drawer).toHaveFocus())
     await expect(getComputedStyle(drawer).outlineStyle).toBe('none')
     await userEvent.tab()
-    await expect(within(drawer).getByRole('button', { name: 'Close findings' })).toHaveFocus()
+    await expect(within(drawer).getByRole('button', { name: 'Close' })).toHaveFocus()
     await userEvent.tab()
     await userEvent.tab()
     await expect(drawer.contains(document.activeElement)).toBe(true)
@@ -83,6 +85,17 @@ export const Right = meta.story({
   play: async ({ canvasElement }) => {
     const drawer = await openWithKeyboard(canvasElement)
     await waitFor(() => expect(box(drawer).slice(1)).toEqual([0, window.innerWidth, window.innerHeight]))
+  },
+})
+
+/** Without the X the drawer brings its own way out. */
+export const WithoutCloseButton = meta.story({
+  name: 'Without the X',
+  render: () => <Findings swipeDirection="right" showCloseButton={false} />,
+  play: async ({ canvasElement }) => {
+    const drawer = await openWithKeyboard(canvasElement)
+    await userEvent.click(within(drawer).getByRole('button', { name: 'Close findings' }))
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
   },
 })
 
@@ -118,6 +131,14 @@ export const Bottom = meta.story({
     await waitFor(() => expect(box(drawer)).toEqual([0, 96, window.innerWidth, window.innerHeight]))
     const body = drawer.querySelector('[data-slot="drawer-body"]') as HTMLElement
     await expect(body.scrollHeight).toBeGreaterThan(body.clientHeight)
+    // The X keeps its place while the content scrolls, so the way out is always in sight.
+    const close = within(drawer).getByRole('button', { name: 'Close' })
+    const before = Math.round(close.getBoundingClientRect().top)
+    // 16px below the 24px grip.
+    await expect(before - Math.round(drawer.getBoundingClientRect().top)).toBe(40)
+    body.scrollTop = 400
+    await waitFor(() => expect(Math.round(close.getBoundingClientRect().top)).toBe(before))
+    body.scrollTop = 0
   },
 })
 
@@ -130,7 +151,7 @@ export const MissingTitle = meta.story({
     <Drawer>
       <DrawerTrigger render={<Button variant="secondary" />}>Open</DrawerTrigger>
       <DrawerContent aria-label="Untitled">
-        <DrawerClose render={<Button variant="secondary" />}>Close</DrawerClose>
+        <p>No title.</p>
       </DrawerContent>
     </Drawer>
   ),

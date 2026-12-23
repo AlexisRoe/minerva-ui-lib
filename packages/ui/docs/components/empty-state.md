@@ -39,7 +39,7 @@ import {
 | --- | --- | --- |
 | `EmptyState` | `<div>` | Fills its place. Has no surface: put it in a `Card`, or on the page. |
 | `EmptyStateHeader` | `<div>` | |
-| `EmptyStateMedia` | `<div>` | A 40px tile for a 20px icon. Hidden from screen readers. |
+| `EmptyStateMedia` | `<div>` | One icon from `/icons`, shown at 48px. Hidden from screen readers. |
 | `EmptyStateTitle` | `<div>` | `render` makes it a heading. |
 | `EmptyStateDescription` | `<p>` | |
 | `EmptyStateContent` | `<div>` | A button or a link. |

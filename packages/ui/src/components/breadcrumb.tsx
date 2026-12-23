@@ -1,4 +1,4 @@
-import { ChevronRight, Ellipsis } from 'lucide-react'
+import { ChevronRight, Ellipsis, House } from 'lucide-react'
 import type { ComponentProps, ReactElement } from 'react'
 import { useTranslation } from 'react-i18next'
 import { cn } from '../lib/cn.ts'
@@ -8,6 +8,7 @@ import { SafeLink, type SafeLinkProps } from '../security/safe-link.tsx'
  * Adapted from shadcn's base-nova Breadcrumb (shadcn 4.24.1). Changes from shadcn:
  * - Links go through SafeLink's check (spec 8.2).
  * - The current page is plain text with aria-current, not a disabled link.
+ * - All levels keep the full ink. The current page stands on a chip, and BreadcrumbHome is a house.
  * - The ellipsis has a name screen readers can read, so it can label a menu button.
  */
 
@@ -26,7 +27,7 @@ export function BreadcrumbList({ className, ...props }: BreadcrumbListProps): Re
   return (
     <ol
       data-slot="breadcrumb-list"
-      className={cn('flex flex-wrap items-center gap-1.5 font-body text-body font-light wrap-break-word text-muted-foreground', className)}
+      className={cn('flex flex-wrap items-center gap-1.5 font-body text-body font-light wrap-break-word text-foreground', className)}
       {...props}
     />
   )
@@ -46,10 +47,7 @@ export function BreadcrumbLink({ className, ...props }: BreadcrumbLinkProps): Re
   return (
     <SafeLink
       data-slot="breadcrumb-link"
-      className={cn(
-        'inline-flex min-h-6 items-center text-muted-foreground no-underline transition-colors duration-120 hover:text-foreground pointer-coarse:min-h-11',
-        className,
-      )}
+      className={cn('inline-flex min-h-6 items-center text-foreground no-underline underline-offset-4 hover:underline pointer-coarse:min-h-11', className)}
       {...props}
     />
   )
@@ -57,9 +55,28 @@ export function BreadcrumbLink({ className, ...props }: BreadcrumbLinkProps): Re
 
 export type BreadcrumbPageProps = ComponentProps<'span'>
 
-/** The current page, the last level. Not a link. */
+export type BreadcrumbHomeProps = Omit<BreadcrumbLinkProps, 'children'>
+
+/** The first level: a house that leads to the start page. Screen readers hear "Start page", unless you set `aria-label`. */
+export function BreadcrumbHome({ className, ...props }: BreadcrumbHomeProps): ReactElement {
+  const { t } = useTranslation('ui')
+  return (
+    <BreadcrumbLink data-slot="breadcrumb-home" aria-label={t('breadcrumb.home')} className={cn('min-w-6 justify-center rounded-md', className)} {...props}>
+      <House aria-hidden="true" strokeWidth={1.5} absoluteStrokeWidth className="size-4" />
+    </BreadcrumbLink>
+  )
+}
+
+/** The current page, the last level, on a chip. Not a link. */
 export function BreadcrumbPage({ className, ...props }: BreadcrumbPageProps): ReactElement {
-  return <span data-slot="breadcrumb-page" aria-current="page" className={cn('min-w-0 text-foreground', className)} {...props} />
+  return (
+    <span
+      data-slot="breadcrumb-page"
+      aria-current="page"
+      className={cn('min-w-0 rounded-md bg-(--secondary-on-card) px-2 py-0.5 font-medium', className)}
+      {...props}
+    />
+  )
 }
 
 export type BreadcrumbSeparatorProps = ComponentProps<'li'>

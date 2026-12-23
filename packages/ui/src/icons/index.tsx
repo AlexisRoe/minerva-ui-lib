@@ -20,6 +20,7 @@ import {
   ExternalLink,
   Flag,
   Globe,
+  House,
   Inbox,
   Info,
   KeyRound,
@@ -44,6 +45,7 @@ import {
   Sunrise,
   Ticket,
   Trash2,
+  TriangleAlert,
   Undo2,
   Usb,
   User,
@@ -321,4 +323,14 @@ export function VideoIcon(props: IconProps): ReactElement {
 /** What starts a workflow. */
 export function ZapIcon(props: IconProps): ReactElement {
   return <Icon drawing={Zap} {...props} />
+}
+
+/** The start page. */
+export function HouseIcon(props: IconProps): ReactElement {
+  return <Icon drawing={House} {...props} />
+}
+
+/** Something to be careful about. */
+export function TriangleAlertIcon(props: IconProps): ReactElement {
+  return <Icon drawing={TriangleAlert} {...props} />
 }

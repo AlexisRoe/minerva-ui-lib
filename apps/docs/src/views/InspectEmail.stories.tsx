@@ -1,10 +1,12 @@
 import { useGround } from 'minerva-ui-lib/app'
+import { Button } from 'minerva-ui-lib/components/button'
 import { Card } from 'minerva-ui-lib/components/card'
+import { Code } from 'minerva-ui-lib/components/code'
+import { DescriptionDetails, DescriptionItem, DescriptionList, DescriptionTerm } from 'minerva-ui-lib/components/description-list'
 import { Heading } from 'minerva-ui-lib/components/heading'
 import { Text } from 'minerva-ui-lib/components/text'
 import { EmailSummaryCard } from 'minerva-ui-lib/minerva/email-summary-card'
-import { FindingBubble } from 'minerva-ui-lib/night/finding-bubble'
-import { AlternativeAction, SuggestedAction } from 'minerva-ui-lib/night/suggested-action'
+import { UntrustedText } from 'minerva-ui-lib/security'
 import { useState } from 'react'
 import { expect, screen, userEvent, waitFor, within } from 'storybook/test'
 import preview from '../../.storybook/preview.tsx'
@@ -62,21 +64,30 @@ function Decision({ email, findings }: { email: Email; findings: Finding[] }) {
           <Heading level={2} size="title">
             What Minerva found
           </Heading>
-          <ul className="flex list-none flex-col gap-3">
-            {findings.map((finding) => (
-              <li key={finding.label}>
-                <FindingBubble {...finding} />
-              </li>
+          <DescriptionList>
+            {findings.map(({ label, finding, detail }) => (
+              <DescriptionItem key={label}>
+                <DescriptionTerm>{label}</DescriptionTerm>
+                <DescriptionDetails className="flex flex-col gap-1">
+                  {finding}
+                  {/* It quotes the email, so it is hostile until proven otherwise. */}
+                  {detail !== undefined && (
+                    <span>
+                      <Code>
+                        <UntrustedText text={detail} className="wrap-anywhere" />
+                      </Code>
+                    </span>
+                  )}
+                </DescriptionDetails>
+              </DescriptionItem>
             ))}
-          </ul>
+          </DescriptionList>
           <Text>Suspicious. We suggest quarantine, because the sender is not who the email says.</Text>
           <div className="flex flex-wrap gap-2.5">
-            <SuggestedAction
-              onClick={() => decide('quarantined', 'Email quarantined')}
-              alternative={<AlternativeAction onClick={() => decide('safe', 'Email marked as safe')}>Mark as safe</AlternativeAction>}
-            >
-              Quarantine email
-            </SuggestedAction>
+            <Button onClick={() => decide('quarantined', 'Email quarantined')}>Quarantine email</Button>
+            <Button variant="secondary" onClick={() => decide('safe', 'Email marked as safe')}>
+              Mark as safe
+            </Button>
           </div>
           <Text role="status" size="label">
             {states[state]}

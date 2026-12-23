@@ -20,7 +20,7 @@ export function AppFooter({ className, ...props }: AppFooterProps): ReactElement
 
 export type AppFooterAsideProps = ComponentProps<'div'>
 
-/** The left side: logo, licence and version badges, language select, status, ConnectorChips. */
+/** The left side: logo, licence and version badges, language select, status. */
 export function AppFooterAside({ className, ...props }: AppFooterAsideProps): ReactElement {
   return <div data-slot="app-footer-aside" className={cn('flex min-w-0 flex-col items-start gap-4', className)} {...props} />
 }

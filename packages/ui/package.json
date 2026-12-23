@@ -26,10 +26,6 @@
       "types": "./dist/components/alert.d.mts",
       "default": "./dist/components/alert.mjs"
     },
-    "./components/alert-dialog": {
-      "types": "./dist/components/alert-dialog.d.mts",
-      "default": "./dist/components/alert-dialog.mjs"
-    },
     "./components/avatar": {
       "types": "./dist/components/avatar.d.mts",
       "default": "./dist/components/avatar.mjs"
@@ -258,10 +254,6 @@
       "types": "./dist/minerva/bottom-nav.d.mts",
       "default": "./dist/minerva/bottom-nav.mjs"
     },
-    "./minerva/connector-chip": {
-      "types": "./dist/minerva/connector-chip.d.mts",
-      "default": "./dist/minerva/connector-chip.mjs"
-    },
     "./minerva/email-summary-card": {
       "types": "./dist/minerva/email-summary-card.d.mts",
       "default": "./dist/minerva/email-summary-card.mjs"
@@ -309,14 +301,6 @@
     "./minerva/workflow-steps": {
       "types": "./dist/minerva/workflow-steps.d.mts",
       "default": "./dist/minerva/workflow-steps.mjs"
-    },
-    "./night/finding-bubble": {
-      "types": "./dist/night/finding-bubble.d.mts",
-      "default": "./dist/night/finding-bubble.mjs"
-    },
-    "./night/suggested-action": {
-      "types": "./dist/night/suggested-action.d.mts",
-      "default": "./dist/night/suggested-action.mjs"
     },
     "./icons": {
       "types": "./dist/icons/index.d.mts",

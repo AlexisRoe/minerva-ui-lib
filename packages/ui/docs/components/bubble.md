@@ -7,7 +7,6 @@ The words that one person, or an assistant, said in a conversation.
 ## When should I use something else?
 
 - Who said it and when, around the bubble: `Message`.
-- A finding about an email, in the Inspect view: `FindingBubble`.
 - A notice in the page: `Alert`.
 
 ## How do I import it?

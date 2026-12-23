@@ -47,7 +47,7 @@ import {
 | Part | Renders | Notes |
 | --- | --- | --- |
 | `AppFooter` | `<footer>` | |
-| `AppFooterAside` | `<div>` | Logo, badges, language select, status, `ConnectorChip`s. |
+| `AppFooterAside` | `<div>` | Logo, badges, language select, status. |
 | `AppFooterNav` | `<nav>` | Up to five columns. Named "Footer" unless you set `aria-label`. |
 | `AppFooterColumn` | `<div>` | |
 | `AppFooterTitle` | `<h2>` | Names the list below it. |

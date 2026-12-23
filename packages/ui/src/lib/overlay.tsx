@@ -32,6 +32,10 @@ export const headerClass = 'flex flex-col gap-2'
 export const footerClass = 'flex flex-col-reverse gap-2.5 sm:flex-row sm:justify-end'
 /** Card Title: Inter 20px at 600. */
 export const titleClass = 'font-display text-title font-semibold'
+/** Around a title, so a long one ends before the close button in the corner. */
+export const beforeClose = 'in-data-[close-button]:pr-10'
+/** The close button, in the top right corner. It comes last, so focus starts on the content. */
+export const closeClass = 'absolute top-4 right-4 z-10'
 export const descriptionClass = 'font-body text-body font-light text-muted-foreground'
 
 /** Set by the title part, read after the content has rendered. */

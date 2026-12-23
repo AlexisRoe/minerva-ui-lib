@@ -1,6 +1,8 @@
 import { Avatar, AvatarFallback, AvatarGroup, AvatarGroupCount, AvatarImage } from 'minerva-ui-lib/components/avatar'
 import { expect, waitFor, within } from 'storybook/test'
 import preview from '../../.storybook/preview.tsx'
+// Drawn: Storybook is public, so no photo of a real person.
+import picture from './portrait.svg'
 
 const meta = preview.meta({
   title: 'Components/Avatar',
@@ -8,16 +10,12 @@ const meta = preview.meta({
   parameters: { layout: 'centered', grounds: ['paper', 'night'] },
 })
 
-const svg =
-  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8 8"><path fill="#898989" d="M0 0h8v8H0z"/><path fill="#fff" d="M2 5h4v3H2zM3 2h2v2H3z"/></svg>'
-const picture = `data:image/svg+xml,${encodeURIComponent(svg)}`
-
 const sizes = ['sm', 'default', 'lg'] as const
 
 function People() {
   return (
     <div className="flex flex-col gap-6 font-body text-label text-foreground">
-      <div className="flex items-center gap-2.5">
+      <div className="flex flex-wrap items-center gap-2.5">
         {sizes.map((size) => (
           <Avatar key={size} size={size}>
             <AvatarImage src={picture} alt="Ada Moreno" />
@@ -27,6 +25,11 @@ function People() {
         {sizes.map((size) => (
           <Avatar key={size} size={size}>
             <AvatarFallback>JK</AvatarFallback>
+          </Avatar>
+        ))}
+        {sizes.map((size) => (
+          <Avatar key={size} size={size}>
+            <AvatarFallback />
           </Avatar>
         ))}
       </div>

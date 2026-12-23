@@ -6,7 +6,6 @@ A decision that needs full attention before the page continues, such as "Release
 
 ## When should I use something else?
 
-- A destructive or irreversible action: `AlertDialog`. It puts focus on the least harmful action.
 - Extra detail beside the page: `Drawer`.
 - A confirmation after the fact: a `Toast` with Undo.
 - A hint: `Popover` or `Tooltip`.
@@ -48,19 +47,39 @@ import {
 
 | Part | Renders | Notes |
 | --- | --- | --- |
-| `Dialog` | nothing | `open`, `onOpenChange`, `defaultOpen`. Controlled or not. |
+| `Dialog` | nothing | `variant`: `default` or `alert`. `open`, `onOpenChange`, `defaultOpen`. Controlled or not. |
 | `DialogTrigger` | `<button>` | Use `render={<Button />}`. |
-| `DialogContent` | portal, backdrop and panel | Needs a `DialogTitle`. |
+| `DialogContent` | portal, backdrop and panel | Needs a `DialogTitle`. `showCloseButton` puts an X in the top right corner: `true` by default, `false` in an alert. |
 | `DialogHeader` | `<div>` | Title and description. |
 | `DialogTitle` | `<h2>` | Announced when the dialog opens. |
 | `DialogDescription` | `<p>` | The consequence of the main action. |
 | `DialogFooter` | `<div>` | Actions. Stacked below 640px, the main action on top. |
-| `DialogClose` | `<button>` | Closes the dialog. Label it with a verb. |
+| `DialogClose` | `<button>` | Closes the dialog. Label it with a verb. In an alert it is the harmless answer, and has focus first. |
 | `DialogOverlay`, `DialogPortal` | | For custom layouts. `DialogContent` already includes both. |
 
 States: `data-open`, `data-closed` and `data-starting-style`, `data-ending-style` during the 120ms fade and zoom from 95% (off under reduced motion).
 
-There is no close icon in the corner, so the library carries no English text here. Escape closes the dialog, and the footer holds a labelled `DialogClose`.
+The X is read as "Close", from the `ui` strings. `MinervaProviders` with `i18n` passes it on; without them, development logs an error. A dialog that only informs needs no button in the footer.
+
+### Before something that cannot be undone
+
+```tsx
+<Dialog variant="alert" open={open} onOpenChange={setOpen}>
+  <DialogTrigger render={<Button variant="secondary" />}>Delete email</DialogTrigger>
+  <DialogContent>
+    <DialogHeader>
+      <DialogTitle>Delete this email?</DialogTitle>
+      <DialogDescription>It is removed from 12 inboxes. This cannot be undone.</DialogDescription>
+    </DialogHeader>
+    <DialogFooter>
+      <DialogClose render={<Button variant="secondary" />}>Keep email</DialogClose>
+      <Button variant="destructive" onClick={() => deleteEmail().then(() => setOpen(false))}>Delete email</Button>
+    </DialogFooter>
+  </DialogContent>
+</Dialog>
+```
+
+It has the role `alertdialog`. A click outside does not close it, so nobody dismisses the question by accident. Focus starts on the first `DialogClose`, so pressing Enter again changes nothing.
 
 ## How do I adapt it?
 
@@ -71,7 +90,9 @@ There is no close icon in the corner, so the library carries no English text her
 
 ## What must stay as it is, and why?
 
-- Every dialog needs a `DialogTitle`. Without it, a screen reader announces only "dialog". In development, a dialog without one logs an error.
+- Every dialog needs a `DialogTitle`. Without it, a screen reader announces only "dialog". In development, a dialog without one logs an error, and so does an alert without a `DialogClose`.
+- `variant="alert"` is only for what cannot be undone. Everything else happens at once and offers Undo in a `Toast`.
+- Don't put an X in an alert. The two answers say what happens; an X does not.
 - Buttons are verbs that name the result, not "OK" and "Cancel".
 - Don't put a reported email's content or links inside Minerva's own buttons.
 

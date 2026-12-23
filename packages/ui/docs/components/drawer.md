@@ -6,7 +6,7 @@ Detail or a short task beside the page, such as the findings for one email in a 
 
 ## When should I use something else?
 
-- A decision: `Dialog`. One that cannot be undone: `AlertDialog`.
+- A decision: `Dialog`. One that cannot be undone: `Dialog` with `variant="alert"`.
 - A few lines about one element: `Popover`.
 - Something people need to link to or keep open while they work: a page.
 
@@ -15,10 +15,8 @@ Detail or a short task beside the page, such as the findings for one email in a 
 ```tsx
 import {
   Drawer,
-  DrawerClose,
   DrawerContent,
   DrawerDescription,
-  DrawerFooter,
   DrawerHeader,
   DrawerTitle,
   DrawerTrigger,
@@ -35,9 +33,7 @@ import {
       <DrawerTitle>Findings</DrawerTitle>
       <DrawerDescription>Three things stand out in this email.</DrawerDescription>
     </DrawerHeader>
-    <DrawerFooter>
-      <DrawerClose render={<Button variant="secondary" />}>Close findings</DrawerClose>
-    </DrawerFooter>
+    <p>The address belongs to another domain.</p>
   </DrawerContent>
 </Drawer>
 ```
@@ -48,7 +44,7 @@ import {
 | --- | --- | --- |
 | `Drawer` | nothing | `open`, `onOpenChange`, `defaultOpen`, `swipeDirection`, `showSwipeHandle`. |
 | `DrawerTrigger` | `<button>` | Use `render={<Button />}`. |
-| `DrawerContent` | portal, backdrop and panel | Needs a `DrawerTitle`. Scrolls when its content is long. |
+| `DrawerContent` | portal, backdrop and panel | Needs a `DrawerTitle`. `showCloseButton` (default `true`) puts an X in the top right corner, which stays there while the content scrolls. Scrolls when its content is long. |
 | `DrawerHeader` | `<div>` | Title and description. |
 | `DrawerTitle` | `<h2>` | Announced when the drawer opens. |
 | `DrawerDescription` | `<p>` | |
@@ -76,7 +72,7 @@ States: `data-open`, `data-closed`, `data-swiping`, and `data-starting-style`, `
 ## What must stay as it is, and why?
 
 - Every drawer needs a `DrawerTitle`. In development, a drawer without one logs an error.
-- Always include a `DrawerClose`. Not everybody can swipe, and nobody has to find that out.
+- Keep the X, or add a `DrawerClose` in its place. Not everybody can swipe, and nobody has to find that out.
 - Don't put the only copy of important information in a drawer. It is easy to dismiss.
 
 ## Keyboard and screen reader

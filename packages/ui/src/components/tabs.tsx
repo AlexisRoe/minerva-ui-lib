@@ -27,10 +27,15 @@ export type TabsListProps = ComponentProps<typeof TabsPrimitive.List> & {
    * @default 'default'
    */
   variant?: TabsVariant | undefined
+  /**
+   * Takes the whole width, and gives every tab the same share. For a few short labels.
+   * @default false
+   */
+  fullWidth?: boolean | undefined
 }
 
 /** The row of tabs. Give it an `aria-label` that says what they switch. */
-export function TabsList({ className, variant = 'default', ...props }: TabsListProps): ReactElement {
+export function TabsList({ className, variant = 'default', fullWidth = false, ...props }: TabsListProps): ReactElement {
   return (
     <VariantContext value={variant}>
       <TabsPrimitive.List
@@ -39,6 +44,7 @@ export function TabsList({ className, variant = 'default', ...props }: TabsListP
         className={withClassName(
           cn(
             'flex w-fit max-w-full flex-wrap items-center data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch',
+            fullWidth && 'w-full *:data-[slot=tabs-trigger]:flex-1',
             variant === 'default' ? 'rounded-lg bg-(--secondary-on-card) p-1' : 'gap-1',
           ),
           className,

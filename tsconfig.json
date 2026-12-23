@@ -10,7 +10,6 @@
     "paths": {
       "minerva-ui-lib/components/*": ["./packages/ui/src/components/*.tsx"],
       "minerva-ui-lib/minerva/*": ["./packages/ui/src/minerva/*.tsx"],
-      "minerva-ui-lib/night/*": ["./packages/ui/src/night/*.tsx"],
       "minerva-ui-lib/brand": ["./packages/ui/src/brand/index.tsx"],
       "minerva-ui-lib/icons": ["./packages/ui/src/icons/index.tsx"],
       "minerva-ui-lib/app": ["./packages/ui/src/app/index.tsx"],

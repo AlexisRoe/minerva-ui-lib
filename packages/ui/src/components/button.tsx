@@ -53,7 +53,7 @@ export type ButtonProps = ComponentProps<typeof ButtonPrimitive> & {
   /**
    * `primary` is the one call to action in a view. `secondary` is the paired alternative.
    * `ghost` is a quiet action without a fill. `destructive` confirms an action that cannot be
-   * undone, only inside an AlertDialog.
+   * undone, only inside a Dialog with `variant="alert"`.
    * @default 'primary'
    */
   variant?: ButtonVariant | undefined
