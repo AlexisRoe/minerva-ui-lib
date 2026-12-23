@@ -54,6 +54,10 @@
       "types": "./dist/components/select.d.mts",
       "default": "./dist/components/select.mjs"
     },
+    "./components/slider": {
+      "types": "./dist/components/slider.d.mts",
+      "default": "./dist/components/slider.mjs"
+    },
     "./components/switch": {
       "types": "./dist/components/switch.d.mts",
       "default": "./dist/components/switch.mjs"
