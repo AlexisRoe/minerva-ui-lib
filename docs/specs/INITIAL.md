@@ -209,7 +209,7 @@ There is no root `.` export. Subpaths keep Node code out of browser bundles and 
 Also:
 
 - Start the theme with `--color-*: initial`, then define only Minerva's colours plus `white` and `black`.
-- Write font sizes in `rem` at a 16px base, so browser text-size settings work. 64px is `4rem`.
+- Write font sizes and line heights in `rem` at a 16px base, so browser text-size settings work. 64px is `4rem`. Letter spacing stays in `px`.
 - Keep the token data in one TypeScript file. Generate `theme.css` and `variables.css` from it, and fail CI if the generated files are stale.
 
 ### 5.2 Known contrast exceptions (provisional)
@@ -260,7 +260,7 @@ A later colour change is a minor release before 1.0, with a changelog entry and 
 ### 5.4 Two grounds
 
 - The ground is an attribute on `<html>`: `data-ground="paper"` (default) or `data-ground="night"`. Overlays render in portals on `body`, so they inherit it correctly.
-- shadcn's semantic variables (`--background`, `--card`, `--primary` and so on) switch by ground. Components use semantic variables only.
+- shadcn's semantic variables (`--background`, `--card`, `--primary` and so on) switch by ground. Components use semantic variables only. `bg-card` follows the ground; literal white is `bg-white` (ADR 0021).
 - `useGround('night')` sets the attribute for the lifetime of a view and restores the previous value on unmount.
 - Never offer a ground on a section or card. `DESIGN.md` forbids mixing the two in one view.
 - Violet components live only in `/night`. In development they log an error when the ground is Paper.
@@ -678,7 +678,7 @@ Rules for views:
 - `core.disableTelemetry: true`. No cloud service: screenshots stay in the repo or CI.
 - Every story is a test. Interactions go in `play` functions. The a11y addon runs with `test: 'error'`.
 - In MDX, leave a blank line after the imports, or Storybook cannot index the file **[verified]**.
-- CI builds Storybook on each pull request and attaches it as a download. The owner's Cloudflare build publishes the main branch (section 10.2).
+- CI builds Storybook on each pull request, but attaches nothing until the owner asks (owner's decision, 23 December 2026). The owner's Cloudflare build publishes the main branch (section 10.2).
 
 ### 10.2 Hosting on Cloudflare Workers
 

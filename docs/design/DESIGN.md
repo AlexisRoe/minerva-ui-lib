@@ -59,7 +59,7 @@ Medusa's head, the symbol of deterrence, is left out on purpose: Minerva support
 | Hairline | `rgba(20, 20, 20, 0.15)` | `--color-rule` | Section rules and in-card dividers, painted as a fill on 1px divs. |
 | Slot Grey | `#E5E7EB` | `--color-slot` | The fill for a day with reports in the activity calendar. Never a surface. |
 | Selected Slate | `#374151` | `--color-selected` | The selected day's fill and the weekday rail's ink. Selection wins by luminance. |
-| Info Blue | `#0099FF` | `--color-info` | Small editorial notes only — a "New lesson" flag, the help address. Never a CTA, never a verdict. |
+| Info Blue | `#0099FF` | `--color-info` | Small editorial notes only, such as a "New lesson" flag, and only on Info Wash. A help address is an ordinary Ink link. Never a CTA, never a verdict. |
 | Info Wash | `#EFF6FE` | `--color-info-wash` | The 4px chip behind that flag. |
 | Midnight | `#0D0C27` | `--color-night` | The Inspect view's `body` fill. |
 | Night Card | `#15142E` | `--color-night-card` | The card plane on midnight: 16px radius and the white card's shadow. |
