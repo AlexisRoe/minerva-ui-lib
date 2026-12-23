@@ -8,7 +8,7 @@ Exactly one choice from a few options that should all be visible, such as how of
 
 - More than about five options: `Select` or `Combobox` (Phase 4).
 - Several choices at once: `Checkbox`.
-- On or off: `Switch` (Phase 4).
+- On or off: `Switch`.
 
 ## How do I import it?
 

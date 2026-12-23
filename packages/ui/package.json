@@ -46,6 +46,10 @@
       "types": "./dist/components/radio-group.d.mts",
       "default": "./dist/components/radio-group.mjs"
     },
+    "./components/switch": {
+      "types": "./dist/components/switch.d.mts",
+      "default": "./dist/components/switch.mjs"
+    },
     "./components/textarea": {
       "types": "./dist/components/textarea.d.mts",
       "default": "./dist/components/textarea.mjs"
