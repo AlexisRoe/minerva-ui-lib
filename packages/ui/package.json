@@ -22,6 +22,10 @@
       "types": "./dist/components/button.d.mts",
       "default": "./dist/components/button.mjs"
     },
+    "./components/checkbox": {
+      "types": "./dist/components/checkbox.d.mts",
+      "default": "./dist/components/checkbox.mjs"
+    },
     "./components/dialog": {
       "types": "./dist/components/dialog.d.mts",
       "default": "./dist/components/dialog.mjs"
