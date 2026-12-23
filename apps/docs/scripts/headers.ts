@@ -65,10 +65,9 @@ export function headersFile(policy: string): string {
     '  Cross-Origin-Opener-Policy: same-origin',
     '  Strict-Transport-Security: max-age=63072000',
     '  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()',
-    // Hashed file names never change content. Reset first: Cloudflare joins duplicate values.
-    '/assets/*',
-    '  ! Cache-Control',
-    '  Cache-Control: public, max-age=31536000, immutable',
+    // No long Cache-Control for /assets/*: Cloudflare would send it with a 404 too, and Chrome then
+    // keeps a file that was missing during a deploy as missing for a year (spec 10.2). Cloudflare's
+    // default asks again each time and downloads only what changed.
   ]
   const long = lines.find((l) => l.length > MAX_LINE)
   if (long) throw new Error(`A _headers line has ${long.length} characters; Cloudflare allows ${MAX_LINE}. Too many inline scripts?`)

@@ -14,6 +14,8 @@ const out = fileURLToPath(new URL('../apps/docs/storybook-static/', import.meta.
 const rules = parseHeadersFile(readFileSync(`${out}_headers`, 'utf8'))
 const server = await serveStatic(out, (path) => headersFor(rules, path))
 const failures: string[] = []
+// Cloudflare sends these headers with a 404 too, and Chrome would keep a missing file as missing (spec 10.2).
+if (headersFor(rules, '/assets/missing.js')['Cache-Control'] !== undefined) failures.push('_headers sets a Cache-Control for /assets/*')
 /** A story or docs page in the preview iframe, by Storybook id: the title, then the export name. */
 const storyPath = (title: string, story: string): string => `/iframe.html?viewMode=story&id=${title}--${story}`
 const docsPath = (title: string): string => `/iframe.html?viewMode=docs&id=${title}--docs`
