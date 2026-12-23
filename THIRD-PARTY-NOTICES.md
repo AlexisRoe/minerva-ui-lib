@@ -24,10 +24,11 @@ Interface icons come from Lucide, through the `lucide-react` dependency, which s
 | Icon | Used in |
 | --- | --- |
 | `CircleAlert` | `FieldError` |
+| `Check`, `ChevronDown`, `X` | `Combobox` |
 
 ## Component source
 
-Button, Dialog and Input started from shadcn/ui's `base-nova` source (shadcn CLI 4.24.1) and were adapted to Minerva's tokens (spec 6.1). Field is built on Base UI's Field instead.
+Components whose source file says "Adapted from shadcn" started from shadcn/ui's `base-nova` source (shadcn CLI 4.24.1) and were adapted to Minerva's tokens (spec 6.1). The others are built on Base UI directly.
 
 ```
 MIT License

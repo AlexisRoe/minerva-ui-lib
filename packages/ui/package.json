@@ -22,6 +22,10 @@
       "types": "./dist/components/button.d.mts",
       "default": "./dist/components/button.mjs"
     },
+    "./components/combobox": {
+      "types": "./dist/components/combobox.d.mts",
+      "default": "./dist/components/combobox.mjs"
+    },
     "./components/dialog": {
       "types": "./dist/components/dialog.d.mts",
       "default": "./dist/components/dialog.mjs"

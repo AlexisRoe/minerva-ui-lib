@@ -8,7 +8,7 @@ A single line of text: an email address, a name, a search term.
 
 - Several lines: `Textarea` (Phase 4).
 - A number with steps: `NumberField` (Phase 4).
-- A choice from a list: `Select` or `Combobox` (Phase 4).
+- A choice from a list: `Combobox`, or `Select` (Phase 4).
 
 ## How do I import it?
 
