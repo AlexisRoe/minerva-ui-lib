@@ -130,6 +130,10 @@
       "types": "./dist/components/radio-group.d.mts",
       "default": "./dist/components/radio-group.mjs"
     },
+    "./components/scroll-area": {
+      "types": "./dist/components/scroll-area.d.mts",
+      "default": "./dist/components/scroll-area.mjs"
+    },
     "./components/search-field": {
       "types": "./dist/components/search-field.d.mts",
       "default": "./dist/components/search-field.mjs"
