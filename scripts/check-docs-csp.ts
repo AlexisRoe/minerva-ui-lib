@@ -56,6 +56,7 @@ try {
       await visit(browser, storyPath('components-dropdownmenu', 'open-on-paper'), (page) => page.locator('[data-slot="dropdown-menu-content"]').waitFor())
       await visit(browser, storyPath('components-contextmenu', 'open-on-paper'), (page) => page.locator('[data-slot="context-menu-content"]').waitFor())
       await visit(browser, storyPath('components-toast', 'on-paper'), (page) => page.locator('[data-slot="toast"]').first().waitFor())
+      await visit(browser, storyPath('components-link', 'on-paper'), (page) => page.locator('a[href="/reports"]').waitFor())
       await visit(browser, storyPath('components-field', 'invalid'), (page) => page.getByText('Check this:').waitFor())
       await visit(browser, storyPath('components-select', 'open-on-paper'), (page) => page.getByRole('listbox').waitFor())
       await visit(browser, storyPath('components-combobox', 'open-on-paper'), (page) => page.getByRole('listbox').waitFor())

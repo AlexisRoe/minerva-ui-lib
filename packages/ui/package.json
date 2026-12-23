@@ -66,6 +66,10 @@
       "types": "./dist/components/label.d.mts",
       "default": "./dist/components/label.mjs"
     },
+    "./components/link": {
+      "types": "./dist/components/link.d.mts",
+      "default": "./dist/components/link.mjs"
+    },
     "./components/number-field": {
       "types": "./dist/components/number-field.d.mts",
       "default": "./dist/components/number-field.mjs"

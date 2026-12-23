@@ -6,7 +6,7 @@ Starting an action: report an email, release it, undo. `primary` is the one call
 
 ## When should I use something else?
 
-- Going to another page: use `Link` (Phase 4), not a button.
+- Going to another page: use `Link`, not a button.
 - An icon without words: use `IconButton`, which requires a label (Phase 4).
 - An on/off setting: use `Switch` or `Toggle`, with the state written beside it.
 

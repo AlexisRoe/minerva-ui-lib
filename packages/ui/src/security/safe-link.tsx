@@ -6,11 +6,13 @@ import { checkLinkTarget } from './paths.ts'
 export type SafeLinkProps = Omit<ComponentProps<'a'>, 'href'> & {
   /** A same-origin path (`/reports`), a `mailto:` address, or an `https:` URL. */
   href: string
+  /** Set by the components built on SafeLink, such as Link. */
+  'data-slot'?: string | undefined
   /**
    * Renders another element, such as the router's link, with the checked `href`. An element
    * that sets its own `href` is refused, because Base UI would let it replace the checked one.
    */
-  render?: useRender.RenderProp | undefined
+  render?: ReactElement | ((props: ComponentProps<'a'>) => ReactElement) | undefined
 }
 
 function currentOrigin(): string | undefined {
@@ -47,8 +49,8 @@ export function SafeLink({ href, rel, className, render, children, ref, ...props
     ref,
     enabled: target !== undefined,
     props: {
-      ...props,
       'data-slot': 'safe-link',
+      ...props,
       className: linkClassName,
       children,
       href: target?.href,
