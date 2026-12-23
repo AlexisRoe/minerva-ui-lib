@@ -58,6 +58,7 @@ try {
       await visit(browser, storyPath('components-toast', 'on-paper'), (page) => page.locator('[data-slot="toast"]').first().waitFor())
       await visit(browser, storyPath('components-link', 'on-paper'), (page) => page.locator('a[href="/reports"]').waitFor())
       await visit(browser, storyPath('components-breadcrumb', 'on-paper'), (page) => page.getByRole('navigation', { name: 'Breadcrumb' }).waitFor())
+      await visit(browser, storyPath('components-tabs', 'on-paper'), (page) => page.getByRole('tablist').waitFor())
       await visit(browser, storyPath('components-field', 'invalid'), (page) => page.getByText('Check this:').waitFor())
       await visit(browser, storyPath('components-select', 'open-on-paper'), (page) => page.getByRole('listbox').waitFor())
       await visit(browser, storyPath('components-combobox', 'open-on-paper'), (page) => page.getByRole('listbox').waitFor())
