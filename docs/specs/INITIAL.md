@@ -188,7 +188,7 @@ There is no root `.` export. Subpaths keep Node code out of browser bundles and 
 - `"homepage": "https://minerva-ui.mnrv.cc"`
 - `"license": "MIT"`, with `LICENSE` and `THIRD-PARTY-NOTICES.md` copied into the tarball.
 - `"sideEffects": ["**/*.css"]`. No module may run code on import.
-- `files` lists exactly: `dist`, `css`, `fonts`, `configs`, `templates`, `docs`, `skills`, `manifest.json`, `tested-versions.json`, `THIRD-PARTY-NOTICES.md`. npm adds `LICENSE` and the README by itself.
+- `files` lists exactly: `bin`, `dist`, `css`, `fonts`, `configs`, `templates`, `docs`, `skills`, `manifest.json`, `tested-versions.json`, `THIRD-PARTY-NOTICES.md`. npm adds `LICENSE` and the README by itself.
 
 ---
 

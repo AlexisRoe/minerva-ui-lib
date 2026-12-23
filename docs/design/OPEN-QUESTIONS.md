@@ -46,7 +46,6 @@ The spec fills these gaps in DESIGN.md. They are in use unless you change them (
 
 | # | Question | Default until decided |
 | --- | --- | --- |
-| OQ7 | Spec section 4 says `files` lists "exactly" ten entries, without `bin`. Section 11.1 puts the prerequisite script and the CLI entry in `packages/ui/bin/`. | Add `bin` to `files` in Phase 7, when the `bin` entry is wired. |
 | OQ8 | `pnpm install` lists tsdown's bundled agent skill as "awaiting approval". Approving it links tsdown's skill into `.claude/skills`. | Not approved. A person decides. |
 | OQ9 | This machine runs pnpm 12.16.1. The repository pins 12.30.1 (`packageManager` and the lockfile). Installs work, because `devEngines` asks for 12.0.0 or newer, but local and CI versions differ. | Run `pnpm self-update 12.30.1` when convenient. |
 | OQ10 | The supplied `logo/favicon.svg` switches to white in dark mode with a `<style>` media query. The icon generator (spec 6.6) writes its own `favicon.svg` from the small mark, without that switch. Keep your favicon, or use the generated one? | Decide in Phase 7. Until then, the supplied file is the reference. |
@@ -62,3 +61,4 @@ The spec fills these gaps in DESIGN.md. They are in use unless you change them (
 | OQ4 | The spec is `docs/specs/INITIAL.md`, but DESIGN.md called it `SPEC.md` | Keep `INITIAL.md`. DESIGN.md now points to `docs/specs/INITIAL.md`. `NEXT-STEPS.md` is untracked and left as it is. | 2026-12-23 | No ADR: a reference fix, easy to reverse |
 | OQ5 | `.npmrc` held npm settings that pnpm 12 ignores, including `package-lock=true` | Deleted. `pnpm config get` shows the same values with and without it. `saveExact` comes from `pnpm-workspace.yaml`. | 2026-12-23 | No ADR: tooling cleanup, easy to reverse |
 | OQ6 | `.nvmrc` duplicated `.node-version` | Deleted. `.node-version` is the one source, read by CI (`pnpm/setup`), Cloudflare, fnm and mise. nvm users run `nvm use 26`. | 2026-12-23 | No ADR: tooling cleanup, easy to reverse |
+| OQ7 | Spec section 4 left `bin` out of `files`, but section 11.1 puts the CLI entry and the prerequisite script there | `bin` added to `files` in spec section 4 and in `packages/ui/package.json`. `pnpm pack --dry-run` lists `bin/check-prerequisites.cjs`, and the root `LICENSE` is added automatically. | 2026-12-23 | No ADR: corrects an omission in the spec |
