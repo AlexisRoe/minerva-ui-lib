@@ -1,0 +1,24 @@
+# Default owner
+*                                         @AlexisRoe
+
+# Security-critical paths (spec section 8.6). Listed separately so a second
+# reviewer can be added here without changing the default.
+/.github/                                 @AlexisRoe
+/scripts/                                 @AlexisRoe
+/pnpm-workspace.yaml                      @AlexisRoe
+/pnpm-lock.yaml                           @AlexisRoe
+/package.json                             @AlexisRoe
+/packages/ui/package.json                 @AlexisRoe
+/packages/ui/bin/                         @AlexisRoe
+/packages/ui/src/security/                @AlexisRoe
+/packages/ui/src/cli/                     @AlexisRoe
+/packages/ui/src/vite/                    @AlexisRoe
+/packages/ui/templates/                   @AlexisRoe
+/biome.json                               @AlexisRoe
+/SECURITY.md                              @AlexisRoe
+/docs/security/                           @AlexisRoe
+
+# Instructions that agents act on (spec section 10.3). Changes need the owner's review.
+/AGENTS.md                                @AlexisRoe
+/packages/ui/docs/agents.md               @AlexisRoe
+/packages/ui/skills/                      @AlexisRoe

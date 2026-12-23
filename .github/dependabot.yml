@@ -1,0 +1,60 @@
+# Security updates come as soon as an advisory is published. They ignore the cooldown.
+# Version updates wait, because most malicious releases are found within days.
+version: 2
+updates:
+  # "npm" is also the value for pnpm.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: '05:00'
+      timezone: Etc/UTC
+    # Keep this longer than minimumReleaseAge in pnpm-workspace.yaml.
+    cooldown:
+      default-days: 7
+      semver-major-days: 21
+    # Exact versions are always raised. Peer ranges stay as wide as they are.
+    versioning-strategy: increase-if-necessary
+    open-pull-requests-limit: 8
+    labels: [dependencies]
+    commit-message:
+      prefix: chore
+      include: scope
+    groups:
+      # A dependency goes into the first group that matches.
+      react:
+        patterns: [react, react-dom, '@types/react', '@types/react-dom']
+      base-ui:
+        patterns: ['@base-ui/*']
+      storybook:
+        patterns: [storybook, '@storybook/*']
+      test-tools:
+        patterns: [vitest, '@vitest/*', playwright, axe-core, '@testing-library/*']
+      build-tools:
+        patterns: [vite, '@vitejs/*', tsdown, tailwindcss, '@tailwindcss/*', typescript, '@biomejs/*']
+        update-types: [minor, patch]
+      other-minor-and-patch:
+        patterns: ['*']
+        update-types: [minor, patch]
+      security:
+        applies-to: security-updates
+        patterns: ['*']
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: '05:30'
+      timezone: Etc/UTC
+    cooldown:
+      default-days: 7
+    labels: [dependencies, github-actions]
+    commit-message:
+      prefix: ci
+    groups:
+      actions:
+        patterns: ['*']
+        update-types: [minor, patch]

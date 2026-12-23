@@ -1,0 +1,49 @@
+# Build, lint and test on every push and pull request.
+#
+# Rules for this file (spec sections 8.6 and 8.7):
+# - Only actions already approved in security.yml, each pinned to a full commit SHA.
+# - No secrets, no pull_request_target, no dependency cache.
+# - Installs from the committed lockfile only.
+name: CI
+
+on:
+  push:
+    branches-ignore: ['dependabot/**']
+  pull_request:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: ci-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  verify:
+    name: Verify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
+        with:
+          node-version-file: .node-version
+          require-lockfile: true
+      - name: Test browser
+        run: pnpm exec playwright install --with-deps chromium
+      - name: Prerequisites
+        run: node packages/ui/bin/check-prerequisites.cjs --profile repo
+      - name: Everything is pinned
+        run: pnpm check:pinned
+      - name: Types
+        run: pnpm typecheck
+      - name: Lint and format
+        run: pnpm lint
+      - name: Unit tests
+        run: pnpm test
+      - name: Build the package
+        run: pnpm build

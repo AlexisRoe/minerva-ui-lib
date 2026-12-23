@@ -1,0 +1,10 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "types": ["node"]
+  },
+  "include": ["scripts/**/*.ts", "tests/**/*.ts", "vitest.config.ts"],
+  // generate-icons.ts imports sharp, which arrives with the CLI in Phase 7 (spec section 6.6).
+  // It moves to packages/ui/src/cli/icons.ts then and is type-checked from there.
+  "exclude": ["scripts/generate-icons.ts"]
+}

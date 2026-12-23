@@ -1,0 +1,23 @@
+/* Minerva — self-hosted fonts, all under the SIL Open Font License 1.1.
+   Put the two files in a "fonts" folder next to this stylesheet, renamed as in
+   the src lines, and load this file before variables.css or theme.css.
+   Keep each font's OFL.txt with it when you distribute Minerva. */
+
+/* Headlines, body, captions and product data: var(--font-display), var(--font-body),
+   var(--font-ui), var(--font-interface). Headlines use weight 600; optical sizing stays auto. */
+@font-face {
+  font-family: 'Inter';
+  src: url('./fonts/Inter-Variable.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Step numerals: var(--font-mono) */
+@font-face {
+  font-family: 'Roboto Mono';
+  src: url('./fonts/RobotoMono-Variable.ttf') format('truetype');
+  font-weight: 100 700;
+  font-style: normal;
+  font-display: swap;
+}

@@ -1,0 +1,21 @@
+# Workspace and supply-chain settings (spec section 8.5).
+packages:
+  - packages/ui
+  - apps/*
+
+saveExact: true                # pnpm add writes 1.2.3, not ^1.2.3
+minimumReleaseAge: 4320        # 3 days, the pnpm default is 1 day
+blockExoticSubdeps: true
+strictDepBuilds: true
+trustPolicy: no-downgrade
+
+# One exact version per tool, shared by every package in the workspace (spec section 8.7).
+catalog:
+  '@arethetypeswrong/core': 0.18.5
+  '@biomejs/biome': 2.6.11
+  '@types/node': 26.6.12
+  playwright: 1.66.1
+  publint: 0.3.25
+  tsdown: 0.23.11
+  typescript: 7.1.2
+  vitest: 5.1.2
