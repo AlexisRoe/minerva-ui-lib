@@ -31,19 +31,20 @@ function packAndInstall(): void {
   if (!existsSync(`${root}packages/ui/dist/components/button.mjs`)) throw new Error('packages/ui/dist is missing. Run: pnpm build')
   run('pnpm', ['--dir', 'packages/ui', 'pack', '--out', '../../apps/consumer/.pack/minerva-ui-lib.tgz'], root)
   const committed = readFileSync(lockfile, 'utf8')
-  try {
-    run('pnpm', ['install', '--update-checksums', '--prefer-offline'], app)
-    const changed = diffLines(committed, readFileSync(lockfile, 'utf8')).filter(
-      (line) => !/^\s+resolution: \{integrity: sha512-[^,]+, tarball: file:\.pack\/minerva-ui-lib\.tgz\}$/.test(line),
+  // The committed lockfile comes back when the check ends, however it ends. Not earlier: the
+  // consumer's scripts below compare node_modules with the lockfile and would try to reinstall.
+  process.on('exit', () => writeFileSync(lockfile, committed))
+  // CI makes installs frozen by default, which refuses --update-checksums. The diff below
+  // stands in for the frozen check: any change besides the tarball's checksum fails.
+  run('pnpm', ['install', '--no-frozen-lockfile', '--update-checksums', '--prefer-offline'], app)
+  const changed = diffLines(committed, readFileSync(lockfile, 'utf8')).filter(
+    (line) => !/^\s+resolution: \{integrity: sha512-[^,]+, tarball: file:\.pack\/minerva-ui-lib\.tgz\}$/.test(line),
+  )
+  if (changed.length > 0) {
+    throw new Error(
+      `apps/consumer/pnpm-lock.yaml changed beyond the tarball's integrity:\n${changed.join('\n')}\n` +
+        'The package probably gained or lost a dependency. Run `pnpm --dir apps/consumer install` and commit the lockfile.',
     )
-    if (changed.length > 0) {
-      throw new Error(
-        `apps/consumer/pnpm-lock.yaml changed beyond the tarball's integrity:\n${changed.join('\n')}\n` +
-          'The package probably gained or lost a dependency. Run `pnpm --dir apps/consumer install` and commit the lockfile.',
-      )
-    }
-  } finally {
-    writeFileSync(lockfile, committed)
   }
 }
 

@@ -14,10 +14,13 @@ import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
 const OUT = new URL('../storybook-static/', import.meta.url)
 const MAX_LINE = 2000
 
-/** Inline scripts: <script> elements without src. Their text is what the browser hashes. */
+/**
+ * Inline scripts: <script> elements without src. Their text is what the browser hashes. Like the
+ * HTML parser, any `</script` ends the element, whatever follows it up to `>`.
+ */
 export function inlineScripts(html: string): string[] {
   const scripts: string[] = []
-  for (const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)) {
+  for (const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\b[^>]*>/gi)) {
     const attributes = match[1] ?? ''
     if (/\bsrc\s*=/i.test(attributes)) continue
     // Data blocks never run, so CSP ignores them. An import map does run through CSP and is hashed.

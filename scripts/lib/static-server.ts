@@ -2,7 +2,7 @@
  * A small static file server for the CSP tests (spec section 12). It sends the headers a deploy
  * would send, so the browser enforces the real policy. Local only, bound to 127.0.0.1.
  */
-import { readFile, stat } from 'node:fs/promises'
+import { type FileHandle, open } from 'node:fs/promises'
 import { createServer } from 'node:http'
 import type { AddressInfo } from 'node:net'
 import { extname, join, normalize, sep } from 'node:path'
@@ -68,6 +68,15 @@ export interface StaticServer {
   close: () => Promise<void>
 }
 
+/** Opens a regular file for reading, or returns undefined. */
+async function openFile(file: string): Promise<FileHandle | undefined> {
+  const handle = await open(file, 'r').catch(() => undefined)
+  if (handle === undefined) return undefined
+  if ((await handle.stat()).isFile()) return handle
+  await handle.close()
+  return undefined
+}
+
 export async function serveStatic(root: string, headers: (path: string) => Record<string, string>, spaFallback = false): Promise<StaticServer> {
   const base = normalize(root + sep)
   const server = createServer(async (req, res) => {
@@ -77,16 +86,17 @@ export async function serveStatic(root: string, headers: (path: string) => Recor
       res.writeHead(403).end()
       return
     }
-    try {
-      if (!(await stat(file)).isFile()) throw new Error('not a file')
-    } catch {
-      if (!spaFallback) {
-        res.writeHead(404).end()
-        return
-      }
+    // Check and read through one handle, so the file cannot change between the two.
+    let handle = await openFile(file)
+    if (handle === undefined && spaFallback) {
       file = join(base, 'index.html')
+      handle = await openFile(file)
     }
-    const body = await readFile(file)
+    if (handle === undefined) {
+      res.writeHead(404).end()
+      return
+    }
+    const body = await handle.readFile().finally(() => handle.close())
     res.writeHead(200, { 'Content-Type': TYPES[extname(file)] ?? 'application/octet-stream', ...headers(path) })
     res.end(body)
   })
