@@ -33,6 +33,9 @@ const buttonVariants = cva(
         // shadcn: secondary mixed with 5% of the ink on hover.
         secondary:
           'bg-secondary [background-image:var(--secondary-fill)] text-secondary-foreground shadow-secondary-inset hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)] hover:bg-none',
+        // A flat red with a label that reads on each ground (ADR 0024). Hover mixes in the ink, not
+        // transparency: at 80% the label would lose contrast.
+        destructive: 'bg-destructive text-destructive-foreground hover:bg-[color-mix(in_oklab,var(--destructive),var(--foreground)_10%)]',
         // shadcn: hover:bg-muted.
         ghost: 'bg-transparent text-foreground hover:bg-muted hover:text-foreground',
       },
@@ -41,12 +44,13 @@ const buttonVariants = cva(
   },
 )
 
-export type ButtonVariant = 'primary' | 'secondary' | 'ghost'
+export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'destructive'
 
 export type ButtonProps = ComponentProps<typeof ButtonPrimitive> & {
   /**
    * `primary` is the one call to action in a view. `secondary` is the paired alternative.
-   * `ghost` is a quiet action without a fill.
+   * `ghost` is a quiet action without a fill. `destructive` confirms an action that cannot be
+   * undone, only inside an AlertDialog.
    * @default 'primary'
    */
   variant?: ButtonVariant | undefined

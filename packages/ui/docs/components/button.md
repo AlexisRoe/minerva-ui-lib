@@ -26,7 +26,7 @@ import { Button } from 'minerva-ui-lib/components/button'
 
 | Prop | Type | Default | Notes |
 | --- | --- | --- | --- |
-| `variant` | `'primary' \| 'secondary' \| 'ghost'` | `'primary'` | |
+| `variant` | `'primary' \| 'secondary' \| 'ghost' \| 'destructive'` | `'primary'` | |
 | `disabled` | `boolean` | `false` | Write the reason beside it. |
 | `render` | element or function | | Renders another element, such as a link, with the button's styles and behaviour. |
 | `className` | string or function of state | | Layout only, such as `mt-6 w-full`. |
@@ -50,7 +50,7 @@ Hover and press follow shadcn (ADR 0023). On hover, `primary` shows its flat col
 
 - Name the action: "Report email", not "Submit" or "OK". People decide by the label.
 - One `primary` per view, so the next step is obvious.
-- No colours for meaning. A destructive action is a normal primary button inside an `AlertDialog` that names the consequence (spec 5.3).
+- `destructive` is red and only for an action that cannot be undone, inside an `AlertDialog` that names the consequence (ADR 0024). Never use it on its own, or for an email verdict.
 - Don't override the focus ring.
 - Don't use violet on Paper. The library switches the fill by ground; don't force it.
 
