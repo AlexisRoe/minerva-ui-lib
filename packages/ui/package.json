@@ -38,6 +38,10 @@
       "types": "./dist/components/field.d.mts",
       "default": "./dist/components/field.mjs"
     },
+    "./components/file-input": {
+      "types": "./dist/components/file-input.d.mts",
+      "default": "./dist/components/file-input.mjs"
+    },
     "./components/input": {
       "types": "./dist/components/input.d.mts",
       "default": "./dist/components/input.mjs"
