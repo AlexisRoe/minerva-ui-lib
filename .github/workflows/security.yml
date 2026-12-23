@@ -69,6 +69,10 @@ jobs:
       - name: Known vulnerabilities in development tools
         if: ${{ !cancelled() }}
         run: pnpm audit --dev --audit-level high
+      - name: Known vulnerabilities in the font tool
+        if: ${{ !cancelled() }}
+        # tools/fonts is a separate pnpm project with its own lockfile (pnpm fonts).
+        run: pnpm --dir tools/fonts audit --dev --audit-level high
 
   new-dependencies:
     name: New dependencies

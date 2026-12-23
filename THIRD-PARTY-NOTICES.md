@@ -4,12 +4,14 @@ minerva-ui-lib is released under the MIT licence (see `LICENSE`). It includes th
 
 ## Fonts
 
-Both fonts are licensed under the SIL Open Font License, Version 1.1. The full licence text ships beside each font.
+Both fonts are licensed under the SIL Open Font License, Version 1.1. The full licence text ships beside each font in the package's `fonts/` folder.
 
-| Font | Copyright | Source | Licence file |
+The package ships modified versions: subset to Latin and Latin Extended, converted to woff2, Inter limited to weights 300 to 700 and Roboto Mono to weight 600 ([ADR 0020](docs/adr/0020-font-subsetting-in-a-separate-project.md)). Neither licence names a Reserved Font Name, so the family names are kept.
+
+| Font | Copyright | Source | Licence file in the package |
 | --- | --- | --- | --- |
-| Inter | Copyright 2020 The Inter Project Authors | https://github.com/rsms/inter | `fonts/Inter/OFL.txt` |
-| Roboto Mono | Copyright 2015 The Roboto Mono Project Authors | https://github.com/googlefonts/RobotoMono | `fonts/Roboto_Mono/OFL.txt` |
+| Inter | Copyright 2020 The Inter Project Authors | https://github.com/rsms/inter | `fonts/inter-OFL.txt` |
+| Roboto Mono | Copyright 2015 The Roboto Mono Project Authors | https://github.com/googlefonts/RobotoMono | `fonts/roboto-mono-OFL.txt` |
 
 ## Logo and icons
 

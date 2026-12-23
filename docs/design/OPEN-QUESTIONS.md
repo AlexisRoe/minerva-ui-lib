@@ -43,6 +43,8 @@ The spec fills these gaps in DESIGN.md. They are provisional: in use now, decide
 
 ## Smaller points
 
+None open (23 December 2026).
+
 | # | Question | Default until decided |
 | --- | --- | --- |
 
@@ -63,5 +65,18 @@ The spec fills these gaps in DESIGN.md. They are provisional: in use now, decide
 | OQ11 | `LICENSE` named the owner, spec Q5 defaulted to "Minerva contributors" | Keep the owner's name in `LICENSE`. Spec Q5 updated. | 2026-12-23 | No ADR: confirms the existing `LICENSE` |
 | OQ12 | The root `.npmignore` had no effect (private root, `files` allow-list in the package) and named `wrangler.jsonc` | Deleted. `pnpm pack --dry-run` lists the same files before and after. | 2026-12-23 | No ADR: tooling cleanup, easy to reverse |
 | — | Remove the unused Cal Sans files? | Deleted `packages/ui/assets/fonts/Cal_Sans/`. Still in git history. | 2026-12-23 | [ADR 0019](../adr/0019-remove-cal-sans-files.md) |
+| P1-1 | 13 tokens in DESIGN.md's CSS blocks have no role (`card-alt`, `ink-title`, `rule-soft`, `line`, `line-strong`, `line-faint`, `label-dim`, `night-raised`, `night-border`, `night-ink-soft`, gradients `panel` and `violet-deep`, shadow `tile`) | Keep them in the CSS and Foundations, marked "Not described in DESIGN.md". No component uses one until the owner gives it a role. `night-border` is already the Midnight value of `--border` and `--input` (P1-2). | 2026-12-23 | No ADR: nothing removed, easy to change |
+| P1-2 | How shadcn's semantic variables map on each ground | Keep the mapping in `semantic` in `packages/ui/src/lib/tokens.ts`. Midnight: `primary` Violet, `secondary` Night Fill, `muted` and `accent` Night Bubble, `muted-foreground` Night Ink, `border` and `input` Night Border, `ring` Violet Pale, `foreground` white. Paper: `primary` Ink, `secondary` and `accent` Panel, `muted` Wash, `border` Hairline. | 2026-12-23 | No ADR: each value is one line in the token source |
+| P1-3 | DESIGN.md's Card (`#FFFFFF`) and shadcn's `card` share the class `bg-card` | `bg-card` follows the ground: white on Paper, Night Card on Midnight. Literal white is `bg-white`. Spec 5.4 updated. | 2026-12-23 | [ADR 0021](../adr/0021-bg-card-follows-the-ground.md) |
+| P1-4 | C1 fails on Paper (3.18) and on Card (3.50) | One entry per surface: `contrast-exceptions.json` has 8 entries for the 7 IDs. Muted text on any other surface still fails. | 2026-12-23 | No ADR: follows spec 5.2, which names both |
+| P1-5 | Where may Info Blue text appear? The help address had no surface, and on white it is 2.98 | Only on Info Wash, covered by C2. A help address is an ordinary Ink link. DESIGN.md's Info Blue row updated. Hairlines count as decoration, not control borders; Night Ink Dim is decoration only (spec 5.2). | 2026-12-23 | [ADR 0022](../adr/0022-info-blue-only-on-info-wash.md) |
+| P1-6 | Which parts of the fonts ship | Roman only (no italics in DESIGN.md). Inter weights 300 to 700 with the whole optical-size axis; Roboto Mono pinned to 600. The budget counts the Latin subset: 109.9 KB of 200 KB; with Latin Extended, 246.5 KB in total. | 2026-12-23 | No ADR: settings in `tools/fonts/settings.ts`, covered by ADR 0020 |
+| P1-7 | Line heights in rem as well as font sizes? | Yes, so lines grow with the browser's text size. Letter spacing stays in px. Spec 5.1 updated. | 2026-12-23 | No ADR: no visual change at 16px |
+| P1-8 | Remove Tailwind's default radii and shadows, as spec 5.1 does for colours? | Keep them (`rounded-2xl` to `4xl`, `shadow-2xs` to `2xl`): spec 5.1 resets colours only. Minerva's names replace `xs` to `xl`. Non-Minerva radii and shadows in components are caught in review (spec 6.1). | 2026-12-23 | No ADR: as the spec says, easy to reverse |
+| P1-9 | Browser-drawn parts (scrollbars, pickers) on Midnight | `color-scheme: light` on Paper, `dark` on Midnight. | 2026-12-23 | No ADR: easy to reverse |
+| P1-10 | Focus on Midnight | The DESIGN.md ring stack as `box-shadow`, plus a transparent outline that the system paints in forced-colours mode. | 2026-12-23 | No ADR: accessibility fallback, easy to reverse |
+| P1-11 | Spec 10.1: attach the Storybook build to each pull request (needs `actions/upload-artifact`) | No artifacts until the owner asks. CI keeps building Storybook, because the Phase 2 CSP test needs the output and it protects the Cloudflare deploy of `main`. No new action added. Spec 10.1 updated. | 2026-12-23 | No ADR: no change to CI, easy to reverse |
+| P1-D1 | Spec 5.5 needs a font subsetter; section 3 lists none | `subset-font` 2.10.0, in a separate pnpm project in `tools/fonts/`, installed only by `pnpm fonts`. Generated files committed; CI checks hashes. | 2026-12-23 | [ADR 0020](../adr/0020-font-subsetting-in-a-separate-project.md) |
+| P1-D2 | Storybook brings esbuild, whose install script pnpm blocks (`strictDepBuilds`) | Denied in `allowBuilds`. The script only checks the platform binary, which pnpm already installs; Storybook builds and runs without it. | 2026-12-23 | No ADR: denying is the safe default, easy to reverse |
 | TM-Q1 | Threat model question 1: is Punycode enough for look-alike domains? | No. `UntrustedUrl` must also flag mixed-script host labels in plain language. Spec 8.2 and threat model updated. | 2026-12-23 | [ADR 0018](../adr/0018-flag-mixed-script-hosts.md) |
 | TM-Q2 | Threat model question 2: should `doctor` fail on a missing CSS import? | Yes. Every reported problem exits non-zero, as the spec says. Only the agent-pointer note never fails. | 2026-12-23 | No ADR: confirms spec section 11 |

@@ -1,0 +1,7 @@
+# A separate pnpm project, outside the root workspace, so a normal install skips the font tool.
+# Same supply-chain settings as the root pnpm-workspace.yaml (spec section 8.5).
+saveExact: true                # pnpm add writes 1.2.3, not ^1.2.3
+minimumReleaseAge: 4320        # 3 days, the pnpm default is 1 day
+blockExoticSubdeps: true
+strictDepBuilds: true
+trustPolicy: no-downgrade

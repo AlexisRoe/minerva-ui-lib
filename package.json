@@ -23,12 +23,17 @@
   "scripts": {
     "check": "node packages/ui/bin/check-prerequisites.cjs --profile repo",
     "check:pinned": "node scripts/check-pinned.mjs",
+    "check:generated": "node scripts/generate-css.ts --check && node scripts/check-fonts.ts",
+    "check:contrast": "node scripts/check-contrast.ts",
+    "generate": "node scripts/generate-css.ts",
+    "fonts": "pnpm --dir tools/fonts install --frozen-lockfile && node tools/fonts/subset.ts",
     "typecheck": "tsc --noEmit -p tsconfig.json && pnpm -r --if-present typecheck",
     "lint": "biome ci .",
     "format": "biome check --write .",
     "test": "vitest run",
     "build": "pnpm --filter minerva-ui-lib build",
-    "verify": "pnpm check:pinned && pnpm typecheck && pnpm lint && pnpm test && pnpm build"
+    "build:storybook": "pnpm --filter @minerva/docs build",
+    "verify": "pnpm check:pinned && pnpm check:generated && pnpm check:contrast && pnpm typecheck && pnpm lint && pnpm test && pnpm build && pnpm build:storybook"
   },
   "devDependencies": {
     "@biomejs/biome": "catalog:",

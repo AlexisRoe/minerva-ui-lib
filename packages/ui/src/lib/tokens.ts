@@ -1,0 +1,352 @@
+/*
+ * The token source (spec section 5.1). Every value comes from docs/design/DESIGN.md.
+ *
+ * scripts/generate-css.ts writes css/theme.css and css/variables.css from this file, and CI fails
+ * when they are stale. Storybook's Foundations pages, the contrast script and cn() read it too.
+ * Change a value here, never in the generated CSS.
+ *
+ * "Not described in DESIGN.md" marks a token that appears only in DESIGN.md's CSS blocks, without a
+ * role. Those are listed in docs/design/OPEN-QUESTIONS.md. Do not use them in components until the
+ * owner gives them a role.
+ */
+
+export type Ground = 'paper' | 'night'
+
+export interface ColorToken {
+  /** Name in DESIGN.md, or the token name when DESIGN.md gives none. */
+  readonly label: string
+  /** Tailwind and CSS name without the prefix: `ink` is `--color-ink` and `text-ink`. */
+  readonly name: string
+  readonly value: string
+  readonly role: string
+  readonly ground: Ground | 'both'
+}
+
+const UNDESCRIBED = 'Not described in DESIGN.md.'
+
+export const colors: readonly ColorToken[] = [
+  // Light system
+  { label: 'Paper', name: 'paper', value: '#F4F4F4', ground: 'paper', role: 'The light ground, painted on body. Never a card fill.' },
+  { label: 'Panel', name: 'panel', value: '#FCFCFC', ground: 'paper', role: "Table rows and bands; the secondary button's top stop." },
+  { label: 'Card', name: 'card', value: '#FFFFFF', ground: 'paper', role: 'Card fill and every eyebrow pill. The only true white.' },
+  { label: 'Sunken Card', name: 'card-sunken', value: '#F5F5F5', ground: 'paper', role: 'Reporter feedback, going down from white.' },
+  { label: 'card-alt', name: 'card-alt', value: '#F7F7F7', ground: 'paper', role: UNDESCRIBED },
+  { label: 'wash', name: 'wash', value: '#F3F4F6', ground: 'paper', role: "Surface behind muted content. shadcn's muted maps here (spec 5.1)." },
+  { label: 'Ink', name: 'ink', value: '#242424', ground: 'paper', role: 'Heading and display ink; the dark end of the primary button. Not pure black.' },
+  { label: 'Ink Soft', name: 'ink-soft', value: '#292929', ground: 'paper', role: 'Nav labels, table rows, the light end of the button gradient.' },
+  { label: 'ink-title', name: 'ink-title', value: '#101010', ground: 'paper', role: UNDESCRIBED },
+  { label: 'Link Ink', name: 'link-ink', value: '#111111', ground: 'paper', role: 'Footer and nav anchors only.' },
+  {
+    label: 'Muted',
+    name: 'ink-muted',
+    value: '#898989',
+    ground: 'paper',
+    role: 'Supporting sentences and the avatar dot. The one grey allowed to carry running text. Renamed from --color-muted (spec 5.1).',
+  },
+  { label: 'black', name: 'black', value: '#000000', ground: 'both', role: "The eyebrow pill's label and the inherited default ink." },
+  { label: 'white', name: 'white', value: '#FFFFFF', ground: 'both', role: 'Labels on dark fills and headings on midnight (spec 5.1 keeps white and black).' },
+  { label: 'link-default', name: 'link-default', value: '#0000EE', ground: 'paper', role: "The browser's default anchor ink. Not a brand blue." },
+  {
+    label: 'Hairline',
+    name: 'rule',
+    value: 'rgba(20, 20, 20, 0.15)',
+    ground: 'paper',
+    role: 'Section rules and in-card dividers, painted as a fill on 1px divs.',
+  },
+  { label: 'rule-soft', name: 'rule-soft', value: 'rgba(20, 20, 20, 0.07)', ground: 'paper', role: UNDESCRIBED },
+  { label: 'line', name: 'line', value: '#E1E2E3', ground: 'paper', role: UNDESCRIBED },
+  { label: 'line-strong', name: 'line-strong', value: '#D3D3D3', ground: 'paper', role: UNDESCRIBED },
+  { label: 'line-faint', name: 'line-faint', value: '#EEEEEE', ground: 'paper', role: UNDESCRIBED },
+  { label: 'Slot Grey', name: 'slot', value: '#E5E7EB', ground: 'paper', role: 'The fill for a day with reports in the activity calendar. Never a surface.' },
+  { label: 'track', name: 'track', value: '#E0E0E0', ground: 'paper', role: 'The setting toggle track.' },
+  { label: 'Selected Slate', name: 'selected', value: '#374151', ground: 'paper', role: "The selected day's fill and the weekday rail's ink." },
+  { label: 'label-muted', name: 'label-muted', value: '#9CA3AF', ground: 'paper', role: 'The lighter weekday label in the activity calendar.' },
+  { label: 'label-dim', name: 'label-dim', value: '#6B7280', ground: 'paper', role: UNDESCRIBED },
+  {
+    label: 'Info Blue',
+    name: 'info',
+    value: '#0099FF',
+    ground: 'paper',
+    role: 'Small editorial notes only, and only on Info Wash (ADR 0022). Never a CTA, never a verdict.',
+  },
+  { label: 'Info Wash', name: 'info-wash', value: '#EFF6FE', ground: 'paper', role: 'The 4px chip behind the info flag.' },
+  { label: 'chip-start', name: 'chip-start', value: '#F7F7F8', ground: 'paper', role: "The darker secondary button's top stop, used on a white card." },
+  { label: 'chip-end', name: 'chip-end', value: '#EAEAEB', ground: 'paper', role: "The darker secondary button's bottom stop." },
+  { label: 'chip-ghost', name: 'chip-ghost', value: 'rgba(255, 255, 255, 0.8)', ground: 'paper', role: 'The footer connector chip on paper.' },
+  { label: 'veil', name: 'veil', value: 'rgba(36, 36, 36, 0.2)', ground: 'paper', role: 'Overlay backdrop on Paper (spec 5.3).' },
+  { label: 'step-ink', name: 'step-ink', value: 'rgba(20, 20, 20, 0.6)', ground: 'paper', role: 'Roboto Mono step numerals.' },
+  // Dark system
+  { label: 'Midnight', name: 'night', value: '#0D0C27', ground: 'night', role: "The Inspect view's body fill." },
+  { label: 'Night Card', name: 'night-card', value: '#15142E', ground: 'night', role: 'The card plane on midnight.' },
+  {
+    label: 'Night Bubble',
+    name: 'night-bubble',
+    value: '#1D1C3C',
+    ground: 'night',
+    role: 'Finding bubbles and night chips. A luminance step, not a tint change.',
+  },
+  { label: 'night-raised', name: 'night-raised', value: '#2A2947', ground: 'night', role: UNDESCRIBED },
+  { label: 'Night chip', name: 'night-chip', value: '#262543', ground: 'night', role: 'Pills and chips on midnight.' },
+  { label: 'night-chip-alt', name: 'night-chip-alt', value: '#2C2D42', ground: 'night', role: 'The footer connector chip in the Inspect view.' },
+  { label: 'night-border', name: 'night-border', value: '#352F4B', ground: 'night', role: UNDESCRIBED },
+  { label: 'Violet', name: 'violet', value: '#6349EA', ground: 'night', role: 'The only saturated accent; the start of every violet gradient.' },
+  { label: 'Violet Light', name: 'violet-light', value: '#875FE0', ground: 'night', role: "The CTA gradient's end stop. Never a flat fill alone." },
+  { label: 'violet-pale', name: 'violet-pale', value: '#C292FF', ground: 'night', role: 'The end stop of the violet text gradient.' },
+  { label: 'Night Ink', name: 'night-ink', value: 'rgba(255, 255, 255, 0.7)', ground: 'night', role: 'Body copy on midnight.' },
+  { label: 'night-ink-soft', name: 'night-ink-soft', value: 'rgba(255, 255, 255, 0.6)', ground: 'night', role: UNDESCRIBED },
+  { label: 'night-ink-dim', name: 'night-ink-dim', value: 'rgba(255, 255, 255, 0.4)', ground: 'night', role: 'Decoration only, never text (spec 5.2).' },
+  {
+    label: 'night-fill',
+    name: 'night-fill',
+    value: 'rgba(255, 255, 255, 0.1)',
+    ground: 'night',
+    role: 'The ghost sibling of the violet CTA, such as "Mark as safe".',
+  },
+]
+
+export interface GradientToken {
+  readonly name: string
+  /** Colour token names, top to bottom. */
+  readonly stops: readonly string[]
+  readonly role: string
+}
+
+export const gradients: readonly GradientToken[] = [
+  { name: 'primary', stops: ['ink-soft', 'ink'], role: 'The primary button.' },
+  { name: 'secondary', stops: ['panel', 'card'], role: 'The secondary button on paper.' },
+  { name: 'tertiary', stops: ['chip-start', 'chip-end'], role: 'The secondary button on a white card.' },
+  { name: 'panel', stops: ['card', 'line-faint'], role: UNDESCRIBED },
+  { name: 'violet', stops: ['violet', 'violet-light'], role: 'The violet CTA: the suggested next step on midnight.' },
+  { name: 'violet-deep', stops: ['night-border', 'violet-light'], role: UNDESCRIBED },
+  { name: 'violet-text', stops: ['violet', 'violet-pale'], role: 'Violet text on midnight.' },
+]
+
+export interface FontToken {
+  readonly name: string
+  readonly family: string
+  readonly weights: readonly number[]
+  readonly role: string
+}
+
+const INTER = "'Inter', ui-sans-serif, system-ui, sans-serif"
+
+export const fonts: readonly FontToken[] = [
+  { name: 'display', family: INTER, weights: [400, 600, 700], role: 'Every headline, section title and lesson name, at weight 600.' },
+  { name: 'body', family: INTER, weights: [300], role: 'The body voice at 300: findings, recommendations, lesson text, labels.' },
+  { name: 'ui', family: INTER, weights: [400, 500, 600], role: 'Product-UI voice in mockups and topic-tile captions.' },
+  { name: 'interface', family: INTER, weights: [400, 500, 600], role: 'Data inside product screens: duration chips, calendar numerals, finding labels.' },
+  { name: 'mono', family: "'Roboto Mono', ui-monospace, SFMono-Regular, monospace", weights: [600], role: 'Step numerals in numbered card sequences.' },
+]
+
+export interface TextToken {
+  readonly label: string
+  readonly name: string
+  /** Pixels at a 16px root. Written to CSS in rem. */
+  readonly size: number
+  readonly lineHeight: number
+  /** Pixels, or undefined for normal. */
+  readonly letterSpacing?: number
+  readonly font: string
+  readonly weight: number
+}
+
+export const text: readonly TextToken[] = [
+  { label: 'Display', name: 'display', size: 64, lineHeight: 70.4, font: 'display', weight: 600 },
+  { label: 'Display Alt', name: 'display-alt', size: 57, lineHeight: 62.7, font: 'display', weight: 600 },
+  { label: 'Section Heading', name: 'h2', size: 48, lineHeight: 52.8, font: 'display', weight: 600 },
+  { label: 'Subsection', name: 'h3', size: 32, lineHeight: 38.4, font: 'display', weight: 600 },
+  { label: 'Pull Quote', name: 'quote', size: 24, lineHeight: 31.2, font: 'display', weight: 600 },
+  { label: 'Card Title', name: 'title', size: 20, lineHeight: 30, font: 'display', weight: 600 },
+  { label: 'Card Heading', name: 'lead', size: 18, lineHeight: 23.4, letterSpacing: -0.2, font: 'body', weight: 300 },
+  { label: 'Body', name: 'body', size: 16, lineHeight: 24, font: 'body', weight: 300 },
+  { label: 'Label', name: 'label', size: 14, lineHeight: 20, letterSpacing: -0.2, font: 'body', weight: 300 },
+  { label: 'Caption', name: 'caption', size: 12, lineHeight: 16.8, font: 'body', weight: 300 },
+  { label: 'Step Numeral', name: 'mono', size: 14, lineHeight: 14, font: 'mono', weight: 600 },
+]
+
+export interface ScalarToken {
+  readonly name: string
+  readonly value: string
+  readonly role: string
+}
+
+export const tracking: readonly ScalarToken[] = [
+  { name: 'tight', value: '-0.2px', role: 'Labels, card headings and table rows.' },
+  { name: 'normal', value: 'normal', role: 'Running prose and every heading.' },
+  { name: 'wide', value: '0.2px', role: 'The one 20px/400 label.' },
+]
+
+/*
+ * Spacing stays out of Tailwind's @theme (spec 5.1): --spacing-4 there would make p-4 4px.
+ * These are plain :root variables. In classes use Tailwind's 4px scale: 10px is 2.5, 24px is 6.
+ */
+export const spacing: readonly ScalarToken[] = [
+  { name: 'spacing-2', value: '2px', role: '2xs' },
+  { name: 'spacing-4', value: '4px', role: 'xs' },
+  { name: 'spacing-8', value: '8px', role: 'sm' },
+  { name: 'spacing-10', value: '10px', role: 'The default flex gap.' },
+  { name: 'spacing-12', value: '12px', role: 'md' },
+  { name: 'spacing-16', value: '16px', role: 'lg' },
+  { name: 'spacing-20', value: '20px', role: 'xl' },
+  { name: 'spacing-24', value: '24px', role: '2xl' },
+  { name: 'spacing-32', value: '32px', role: '3xl' },
+  { name: 'spacing-48', value: '48px', role: '4xl' },
+  { name: 'section-sm', value: '48px', role: 'Section gap, only in the Inspect view.' },
+  { name: 'section-md', value: '80px', role: 'The shorter alternate section gap.' },
+  { name: 'section-lg', value: '96px', role: 'The standard section gap.' },
+  { name: 'card-padding', value: '24px', role: 'Standard card padding.' },
+]
+
+export const radius: readonly ScalarToken[] = [
+  { name: 'xs', value: '2px', role: 'Chip strip, micro-bar.' },
+  { name: 'sm', value: '4px', role: 'Activity day cell.' },
+  { name: 'tool', value: '6px', role: 'Toolbar tile.' },
+  { name: 'chip', value: '7px', role: 'Footer connector chip.' },
+  { name: 'md', value: '8px', role: 'Icon tile, inline badge.' },
+  { name: 'lg', value: '12px', role: 'Button, finding bubble, sunken card.' },
+  { name: 'xl', value: '16px', role: 'Card, panel, dark card.' },
+  { name: 'track', value: '29px', role: 'Toggle track: a hard-coded half-height.' },
+  { name: 'pill', value: '100px', role: 'Avatar dot, night chip.' },
+  { name: 'full', value: '9999px', role: 'Eyebrow pill.' },
+]
+
+export const shadows: readonly ScalarToken[] = [
+  { name: 'card', value: 'rgba(36, 36, 36, 0.7) 0px 1px 5px -4px, rgba(36, 36, 36, 0.05) 0px 4px 8px 0px', role: 'Card.' },
+  {
+    name: 'card-ring',
+    value: 'rgba(19, 19, 22, 0.7) 0px 1px 5px -4px, rgba(34, 42, 53, 0.08) 0px 0px 0px 1px, rgba(34, 42, 53, 0.05) 0px 4px 8px 0px',
+    role: 'Card with a ring, where a card sits on true white.',
+  },
+  {
+    name: 'card-ring-strong',
+    value: 'rgba(19, 19, 22, 0.7) 0px 1px 5px -4px, rgba(34, 42, 53, 0.1) 0px 0px 0px 1px, rgba(34, 42, 53, 0.05) 0px 4px 8px 0px',
+    role: 'Card with the stronger ring: the sunken feedback card.',
+  },
+  { name: 'pill', value: 'rgba(34, 42, 53, 0.05) 0px 4px 8px 0px', role: 'Eyebrow pill.' },
+  { name: 'inset-dark', value: 'rgba(255, 255, 255, 0.15) 0px 2px 0px 0px inset', role: 'Top light on dark buttons.' },
+  { name: 'inset-light', value: 'rgb(255, 255, 255) 0px 2px 0px 0px inset', role: 'Top light on light buttons.' },
+  { name: 'track', value: 'rgba(0, 0, 0, 0.16) 0px 1px 1.9px 0px inset', role: 'Toggle track.' },
+  { name: 'tile', value: 'rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.06) 0px 0px 2px 0px', role: UNDESCRIBED },
+  {
+    name: 'focus-night',
+    value: 'rgb(43, 37, 75) 0px 0px 0px 3px, rgb(44, 43, 90) 0px 0px 0px 4px, rgb(12, 6, 30) 0px 0px 0px 1px',
+    role: 'Focus ring on midnight.',
+  },
+]
+
+/*
+ * Semantic variables (spec 5.4). They switch with data-ground on <html>, and components use only
+ * these, never a colour token directly. Values name a colour token, or a raw CSS value where
+ * DESIGN.md or spec 5.3 gives one. Each mapping is listed in OPEN-QUESTIONS.md for review.
+ */
+export interface SemanticToken {
+  readonly name: string
+  readonly paper: string
+  readonly night: string
+  readonly role: string
+}
+
+export const semantic: readonly SemanticToken[] = [
+  { name: 'background', paper: 'paper', night: 'night', role: 'The ground on body.' },
+  { name: 'foreground', paper: 'ink', night: 'white', role: 'Default ink on the ground.' },
+  { name: 'card', paper: 'card', night: 'night-card', role: 'Card plane.' },
+  { name: 'card-foreground', paper: 'ink', night: 'white', role: 'Ink on a card.' },
+  { name: 'popover', paper: 'card', night: 'night-card', role: 'Menus, popovers and dialogs.' },
+  { name: 'popover-foreground', paper: 'ink', night: 'white', role: 'Ink in an overlay.' },
+  { name: 'primary', paper: 'ink', night: 'violet', role: 'The one call to action per view.' },
+  { name: 'primary-foreground', paper: 'white', night: 'white', role: 'Label on the primary action.' },
+  { name: 'secondary', paper: 'panel', night: 'night-fill', role: 'The alternative action.' },
+  { name: 'secondary-foreground', paper: 'ink', night: 'white', role: 'Label on the alternative action.' },
+  { name: 'muted', paper: 'wash', night: 'night-bubble', role: 'A quiet surface (spec 5.1).' },
+  { name: 'muted-foreground', paper: 'ink-muted', night: 'night-ink', role: 'Supporting sentences.' },
+  { name: 'accent', paper: 'panel', night: 'night-bubble', role: 'Hover and highlighted rows: one surface step up (spec 5.3).' },
+  { name: 'accent-foreground', paper: 'ink', night: 'white', role: 'Ink on the accent surface.' },
+  { name: 'border', paper: 'rule', night: 'night-border', role: 'Hairline rules and dividers.' },
+  { name: 'input', paper: 'rule', night: 'night-border', role: 'Field outlines.' },
+  { name: 'ring', paper: 'ink', night: 'violet-pale', role: 'Focus outline colour (spec 5.3: 2px Ink on Paper).' },
+  { name: 'overlay', paper: 'veil', night: 'rgba(0, 0, 0, 0.6)', role: 'Overlay backdrop (spec 5.3).' },
+  // Single-token homes for the provisional pairs (spec 5.2, rule 1).
+  { name: 'weekday-ink', paper: 'label-muted', night: 'label-muted', role: 'C3: the lighter weekday label.' },
+  { name: 'day-selected-ink', paper: 'ink', night: 'ink', role: 'C4: the numeral on the selected day.' },
+  { name: 'violet-cta-ink', paper: 'white', night: 'white', role: 'C5: the label on the violet CTA.' },
+  { name: 'toggle-track', paper: 'track', night: 'track', role: 'C6: the toggle track when off.' },
+  { name: 'focus-ring-night', paper: 'shadow:focus-night', night: 'shadow:focus-night', role: 'C7: the focus ring stack on midnight.' },
+]
+
+/*
+ * Pairs the contrast script checks (spec section 12). Each one is a use that DESIGN.md describes.
+ * `min` is 4.5 for text and 3 for controls and focus rings (WCAG 2.2 AA). A background may name a
+ * gradient: then every stop is checked. Only pairs in contrast-exceptions.json may fail.
+ */
+export interface ContrastPair {
+  readonly fg: string
+  readonly bg: string
+  readonly min: 4.5 | 3
+  readonly use: string
+}
+
+export const contrastPairs: readonly ContrastPair[] = [
+  // Paper: text
+  { fg: 'ink', bg: 'paper', min: 4.5, use: 'Headings and body on Paper' },
+  { fg: 'ink', bg: 'card', min: 4.5, use: 'Headings and body on Card' },
+  { fg: 'ink', bg: 'card-sunken', min: 4.5, use: 'Ink on the sunken feedback card' },
+  { fg: 'ink-soft', bg: 'panel', min: 4.5, use: 'Table rows on Panel' },
+  { fg: 'ink-soft', bg: 'card', min: 4.5, use: 'Nav labels on the white nav pill' },
+  { fg: 'link-ink', bg: 'paper', min: 4.5, use: 'Footer anchors on Paper' },
+  { fg: 'link-ink', bg: 'card', min: 4.5, use: 'Nav anchors on the white nav pill' },
+  { fg: 'ink-muted', bg: 'paper', min: 4.5, use: 'Muted text on Paper' },
+  { fg: 'ink-muted', bg: 'card', min: 4.5, use: 'Muted text on Card' },
+  { fg: 'black', bg: 'card', min: 4.5, use: 'Eyebrow pill label' },
+  { fg: 'white', bg: 'gradient:primary', min: 4.5, use: 'Primary button label' },
+  { fg: 'ink', bg: 'gradient:secondary', min: 4.5, use: 'Secondary button label on paper' },
+  { fg: 'ink', bg: 'gradient:tertiary', min: 4.5, use: 'Secondary button label on a card' },
+  { fg: 'step-ink', bg: 'card', min: 4.5, use: 'Step numerals on a topic tile' },
+  { fg: 'label-muted', bg: 'card', min: 4.5, use: 'Weekday label on Card' },
+  { fg: 'selected', bg: 'card', min: 4.5, use: 'Weekday rail ink on Card' },
+  { fg: 'ink', bg: 'slot', min: 4.5, use: 'Numeral on a day with reports' },
+  { fg: 'ink', bg: 'selected', min: 4.5, use: 'Numeral on the selected day' },
+  { fg: 'info', bg: 'info-wash', min: 4.5, use: 'Info text on Info Wash' },
+  // Paper: controls and focus
+  { fg: 'ink', bg: 'paper', min: 3, use: 'Focus ring on Paper' },
+  { fg: 'ink', bg: 'card', min: 3, use: 'Focus ring and toggle on-state on Card' },
+  { fg: 'track', bg: 'card', min: 3, use: 'Toggle track on Card' },
+  // Night: text
+  { fg: 'white', bg: 'night', min: 4.5, use: 'Headings on Midnight' },
+  { fg: 'white', bg: 'night-card', min: 4.5, use: 'Headings on Night Card' },
+  { fg: 'white', bg: 'night-bubble', min: 4.5, use: 'Finding labels on Night Bubble' },
+  { fg: 'night-ink', bg: 'night', min: 4.5, use: 'Body copy on Midnight' },
+  { fg: 'night-ink', bg: 'night-card', min: 4.5, use: 'Body copy on Night Card' },
+  { fg: 'night-ink', bg: 'night-bubble', min: 4.5, use: 'Finding messages on Night Bubble' },
+  { fg: 'white', bg: 'night-chip', min: 4.5, use: 'Chip labels on midnight' },
+  { fg: 'white', bg: 'night-chip-alt', min: 4.5, use: 'Connector chip label in the Inspect view' },
+  { fg: 'white', bg: 'gradient:violet', min: 4.5, use: 'White label on the violet CTA' },
+  { fg: 'white', bg: 'night-fill', min: 4.5, use: 'Label on the ghost action ("Mark as safe")' },
+  { fg: 'violet-pale', bg: 'night', min: 4.5, use: 'Violet text gradient end on Midnight' },
+  // Night: focus
+  { fg: 'shadow:focus-night', bg: 'night', min: 3, use: 'Night focus ring on Midnight' },
+]
+
+/** The surface a translucent colour sits on, for compositing. */
+export const translucentBase: Readonly<Record<string, string>> = {
+  'night-fill': 'night-card',
+}
+
+export interface Surface {
+  readonly level: string
+  readonly color: string
+  readonly ground: Ground
+  readonly purpose: string
+}
+
+/* DESIGN.md "Surfaces": the elevation order on each ground. */
+export const surfaces: readonly Surface[] = [
+  { level: '0', color: 'paper', ground: 'paper', purpose: 'Body ground for Report, Respond, Understand and Educate.' },
+  { level: '1', color: 'panel', ground: 'paper', purpose: 'Bands and table rows, such as the quarantine list.' },
+  { level: '2', color: 'card', ground: 'paper', purpose: 'Every card, tile and pill.' },
+  { level: '2b', color: 'card-sunken', ground: 'paper', purpose: 'Reporter feedback, going down from white.' },
+  { level: '3', color: 'slot', ground: 'paper', purpose: 'Interactive-looking cells inside product views.' },
+  { level: '0', color: 'night', ground: 'night', purpose: 'Body ground of the Inspect view.' },
+  { level: '1', color: 'night-card', ground: 'night', purpose: 'The card plane on midnight.' },
+  { level: '2', color: 'night-bubble', ground: 'night', purpose: 'Finding bubbles and night panels.' },
+  { level: '3', color: 'night-chip', ground: 'night', purpose: 'Pills and chips on midnight.' },
+]
