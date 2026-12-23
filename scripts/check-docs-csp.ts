@@ -75,6 +75,7 @@ try {
       await visit(browser, storyPath('components-spinner', 'on-paper'), (page) => page.getByRole('status').first().waitFor())
       await visit(browser, storyPath('components-skeleton', 'on-paper'), (page) => page.getByRole('status').waitFor())
       await visit(browser, storyPath('components-separator', 'on-paper'), (page) => page.getByRole('separator').first().waitFor())
+      await visit(browser, storyPath('components-collapsible', 'on-paper'), (page) => page.getByRole('link', { name: 'About allowed servers' }).waitFor())
       await visit(browser, storyPath('components-field', 'invalid'), (page) => page.getByText('Check this:').waitFor())
       await visit(browser, storyPath('components-select', 'open-on-paper'), (page) => page.getByRole('listbox').waitFor())
       await visit(browser, storyPath('components-combobox', 'open-on-paper'), (page) => page.getByRole('listbox').waitFor())
