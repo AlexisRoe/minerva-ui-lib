@@ -47,6 +47,7 @@ None open (23 December 2026). All moved to "Decided".
 | P4-10 | DESIGN.md gives an inline badge only its 8px radius | Inter 500 at 12px, padding 2px / 8px. Three variants: the ground reversed (`default`), the darker chip fill (`secondary`), a hairline (`outline`). shadcn's `default` is the primary fill, which is violet on Midnight and marks the next step. |
 | P4-11 | DESIGN.md has only an "avatar dot" (100px radius, `#898989`) | shadcn's sizes, 24, 32 and 40px, 100px radius, a hairline edge. Initials in Inter 500 on the darker chip fill, in full ink, because `#898989` there would fail contrast. A group overlaps by 4px, not 8px, so the initials can be read. No status dot. |
 | P4-12 | DESIGN.md gives table rows only Ink Soft, −0.2px and the Panel band | Label size (14px, 300), headings at 500, 40px high, 8px cell padding, hairlines between rows. The row under the pointer takes `--accent` (Panel), a selected one `--muted`. Text in `--foreground`, not `#292929`, so that it follows the ground. |
+| P4-13 | DESIGN.md has no description list | Table's type and hairlines: label size (14px, 300), names at 500, 10px above and below each pair, 16px between name and value. One third to two thirds from 24rem of its own width, stacked below that. |
 
 ## Decided
 
