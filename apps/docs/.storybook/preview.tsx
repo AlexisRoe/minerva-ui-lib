@@ -23,8 +23,20 @@ let consoleError: MockInstance<typeof console.error> | undefined
 
 type Ground = 'paper' | 'night'
 
-/** A story lists the grounds it allows (spec 10.1). The toolbar switch respects that. */
-function GroundFrame({ ground, children }: { ground: Ground; children: ReactNode }): ReactNode {
+/**
+ * A story lists the grounds it allows (spec 10.1). The toolbar switch respects that. A story on
+ * its own sets the ground on <html>, as an app does, so overlays in portals inherit it. A docs
+ * page shows several stories at once, so each gets its ground on its own frame instead;
+ * otherwise the last story to render would switch the whole page.
+ */
+function GroundFrame({ ground, docs, children }: { ground: Ground; docs: boolean; children: ReactNode }): ReactNode {
+  if (docs) {
+    return (
+      <div data-ground={ground} className="bg-background text-foreground">
+        {children}
+      </div>
+    )
+  }
   document.documentElement.dataset.ground = ground
   return children
 }
@@ -66,12 +78,12 @@ export default definePreview({
     },
   },
   decorators: [
-    (Story, { globals, parameters }) => {
+    (Story, { globals, parameters, viewMode }) => {
       const allowedGrounds = (parameters.grounds ?? ['paper']) as Ground[]
       const wanted = globals.ground as Ground
       const ground = allowedGrounds.includes(wanted) ? wanted : (allowedGrounds[0] ?? 'paper')
       return (
-        <GroundFrame ground={ground}>
+        <GroundFrame ground={ground} docs={viewMode === 'docs'}>
           <MinervaProviders i18n={i18n}>
             <Story />
           </MinervaProviders>
@@ -83,7 +95,9 @@ export default definePreview({
     consoleError = spyOn(console, 'error')
     return () => consoleError?.mockRestore()
   },
-  async afterEach({ canvasElement }) {
+  async afterEach({ canvasElement, viewMode }) {
+    // The checks belong to the story view and the tests. A docs page renders many stories at once.
+    if (viewMode === 'docs') return
     const calls = consoleError?.mock.calls ?? []
     if (calls.length > 0) throw new Error(`console.error was called:\n${calls.map((c) => c.map(String).join(' ')).join('\n')}`)
     // Overlays render in a portal on body, so check the whole document while one is open.

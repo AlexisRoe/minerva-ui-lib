@@ -38,7 +38,7 @@ Other props go to the `<button>` element. Data attributes: `data-variant`, `data
 | Paper | Ink gradient, white label, top light | Panel gradient (darker chip gradient on a card or dialog), Ink label |
 | Midnight | Violet gradient, white label | White at 10%, white label |
 
-Hover and active move one surface step up in 120ms, without movement. On Midnight there is no step above violet yet (OPEN-QUESTIONS, P2-1).
+Hover and active move one surface step up, without movement. `primary` and `secondary` swap their fill at once, because a gradient cannot fade into a flat colour without passing through transparent; `ghost` fades over 120ms. On Midnight there is no step above violet yet (OPEN-QUESTIONS, P2-1). The pointer shows the hand cursor; a disabled button shows "not allowed".
 
 ## How do I adapt it?
 

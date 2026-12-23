@@ -13,8 +13,8 @@ const buttonVariants = cva(
   [
     'inline-flex shrink-0 items-center justify-center gap-2 rounded-lg px-3 py-2 whitespace-nowrap select-none',
     'font-body text-label font-light',
-    // Hover and active: one surface step up, 120ms, no movement (spec 5.3).
-    'transition-[background-color,color,box-shadow] duration-120',
+    // Tailwind v4 leaves buttons with the default arrow; Minerva shows the pointer.
+    'cursor-pointer data-disabled:cursor-not-allowed',
     // 24px is the minimum target; main touch actions get 44px on a coarse pointer (spec 6.1, rule 5).
     'min-h-6 pointer-coarse:min-h-11',
     'data-disabled:opacity-50',
@@ -23,6 +23,9 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
+        // Hover and active: one surface step up, no movement (spec 5.3). The fills swap between a
+        // gradient and a flat colour, which cannot be animated: a transition would fade through
+        // transparent and the label would flicker. So the swap is instant; ghost fades over 120ms.
         primary: [
           'text-primary-foreground shadow-primary-inset',
           '[background:var(--primary-fill)] hover:[background:var(--primary-fill-hover)] active:[background:var(--primary-fill-hover)]',
@@ -33,7 +36,8 @@ const buttonVariants = cva(
           '[background:var(--secondary-fill)] hover:[background:var(--secondary-fill-hover)] active:[background:var(--secondary-fill-hover)]',
           'data-disabled:hover:[background:var(--secondary-fill)]',
         ],
-        ghost: 'bg-transparent text-foreground hover:bg-accent hover:text-accent-foreground active:bg-accent data-disabled:hover:bg-transparent',
+        ghost:
+          'bg-transparent text-foreground transition-colors duration-120 hover:bg-accent hover:text-accent-foreground active:bg-accent data-disabled:hover:bg-transparent',
       },
     },
     defaultVariants: { variant: 'primary' },

@@ -41,6 +41,19 @@ export const OnPaper = meta.story({
   },
 })
 
+/** Hover swaps the fill at once: no fade through transparent, so the label never flickers. */
+export const Hover = meta.story({
+  args: { children: 'Report email' },
+  play: async ({ args, canvasElement }) => {
+    const button = within(canvasElement).getByRole('button', { name: 'Report email' })
+    await expect(getComputedStyle(button).cursor).toBe('pointer')
+    // The fill changes from a gradient to a flat colour. Animating that fades through transparent.
+    await expect(getComputedStyle(button).transitionDuration).toBe('0s')
+    await userEvent.click(button)
+    await expect(args.onClick).toHaveBeenCalledTimes(1)
+  },
+})
+
 /** On Midnight, primary is the violet CTA and secondary its ghost sibling (DESIGN.md, Violet CTA). */
 export const OnMidnight = meta.story({
   name: 'Variants on Midnight',
