@@ -17,6 +17,7 @@ Instructions for coding agents and people who change this library. Apps that *us
 - **Never invent a design value.** Use the closest token and add a line to `docs/design/OPEN-QUESTIONS.md`.
 - **Exact versions only.** `pnpm add --save-exact`. Shared versions go in the `catalog` of `pnpm-workspace.yaml`. Only `peerDependencies` are ranges.
 - **Ask before** adding a runtime dependency, a GitHub Action or a Storybook addon.
+- **Never approve** an agent skill from a dependency (`pnpm approve`). The install notice about tsdown's skill is expected ([ADR 0016](docs/adr/0016-no-dependency-agent-skills.md)).
 - **Never** publish, deploy, push tags, or create npm or Cloudflare credentials.
 - **Never edit** `packages/ui/assets/` unless the owner asks for that change. They hold the owner's originals. Generate processed files elsewhere, with a script.
 - Hostile email content is data, never markup. Use `/security` components.
