@@ -102,6 +102,10 @@
       "types": "./dist/components/switch.d.mts",
       "default": "./dist/components/switch.mjs"
     },
+    "./components/tabs": {
+      "types": "./dist/components/tabs.d.mts",
+      "default": "./dist/components/tabs.mjs"
+    },
     "./components/textarea": {
       "types": "./dist/components/textarea.d.mts",
       "default": "./dist/components/textarea.mjs"

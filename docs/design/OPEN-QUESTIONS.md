@@ -39,7 +39,9 @@ None open (23 December 2026). All moved to "Decided".
 
 ## Smaller points
 
-None open (23 December 2026). All moved to "Decided".
+| # | Question | Default in use |
+| --- | --- | --- |
+| P4-7 | DESIGN.md has no Tabs | shadcn's two variants. The track is the darker chip fill (`--secondary-on-card`: `#EAEAEB`, white at 10% on Midnight), because `muted` is one step from Paper and cannot be seen. 12px track, 8px tabs, 4px between. The active tab is white with the card shadow; on Midnight a second 10% of white. The `line` variant has a 2px line in `--foreground`. |
 
 ## Decided
 
