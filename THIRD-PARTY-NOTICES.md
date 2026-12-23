@@ -29,7 +29,7 @@ Interface icons come from Lucide, through the `lucide-react` dependency, which s
 | `X` | `Toast` |
 | `Minus`, `Plus` | `NumberField` |
 | `ChevronRight`, `Ellipsis` | `Breadcrumb` |
-| `ChevronDown` | `NavigationMenu` |
+| `ChevronDown` | `NavigationMenu`, `Accordion` |
 | `ChevronLeft`, `ChevronRight`, `Ellipsis` | `Pagination` |
 | `Check`, `ChevronDown`, `X` | `Combobox` |
 | `Check`, `ChevronRight` | `DropdownMenu`, `ContextMenu` |
