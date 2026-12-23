@@ -6,7 +6,6 @@ Questions for the owner. Each has a default, which the build uses until the owne
 
 | # | Question | Found | Default until decided |
 | --- | --- | --- | --- |
-| OQ2 | **The logo has arrived, but the spec says it has not** (spec 6.5). `packages/icons/` holds the mark (ink, white, `currentColor`), a small mark, lockups, a wordmark, an app tile, favicons and PNGs from 16 to 2048px. It sits outside `packages/ui/assets/`, where spec 5.6 and 6.5 expect it (`assets/logo/`). Are these final, and may they move to `packages/ui/assets/logo/`? | Phase 0 inventory | Leave them untouched. In Phase 6, build `Logo` from the `currentColor` SVGs instead of the text placeholder, if you confirm they are final. |
 | OQ3 | Where do the logo and icon files come from, and under which licence? `THIRD-PARTY-NOTICES.md` must record it (spec 5.6). | Phase 0 inventory | Recorded as "the owner's own work, MIT, like the code" until you say otherwise. |
 
 ## Assets inventory (spec section 5.6)
@@ -22,8 +21,7 @@ Questions for the owner. Each has a default, which the build uses until the owne
 | `css/variables.css` | `:root` tokens | Identical to the DESIGN.md "CSS Custom Properties" block. |
 | `css/theme.css` | Tailwind `@theme` | Identical to the DESIGN.md "Tailwind v4" block, so it carries the four problems in spec 5.1. Not imported directly. |
 | `tokens/tokens.json` | A subset: 18 colours, fonts, radius, spacing, layout notes | All 18 colours match DESIGN.md. Not used as the token source. DESIGN.md is. |
-
-**Present elsewhere:** `packages/icons/`, see OQ2.
+| `logo/` | Mark, small mark, lockup and wordmark SVGs (ink, white, `currentColor`), app tile, `favicon.svg`, `favicon.ico`, PNGs from 16 to 2048px, two Open Graph images | Final ([ADR 0014](../adr/0014-final-logo-in-assets.md)). Moved here from `packages/icons/` on 23 December 2026. |
 
 **Missing:**
 
@@ -31,7 +29,6 @@ Questions for the owner. Each has a default, which the build uses until the owne
 | --- | --- |
 | `assets/icons/`, the owner's interface icons | Every interface icon comes from Lucide (spec 6.5). The added icons are listed when they are used. |
 | `assets/svg/`, other SVGs | None needed so far. |
-| `assets/logo/` | See OQ2. |
 
 No value in the supplied CSS differs from DESIGN.md.
 
@@ -61,9 +58,11 @@ The spec fills these gaps in DESIGN.md. They are in use unless you change them (
 | OQ7 | Spec section 4 says `files` lists "exactly" ten entries, without `bin`. Section 11.1 puts the prerequisite script and the CLI entry in `packages/ui/bin/`. | Add `bin` to `files` in Phase 7, when the `bin` entry is wired. |
 | OQ8 | `pnpm install` lists tsdown's bundled agent skill as "awaiting approval". Approving it links tsdown's skill into `.claude/skills`. | Not approved. A person decides. |
 | OQ9 | This machine runs pnpm 12.16.1. The repository pins 12.30.1 (`packageManager` and the lockfile). Installs work, because `devEngines` asks for 12.0.0 or newer, but local and CI versions differ. | Run `pnpm self-update 12.30.1` when convenient. |
+| OQ10 | The supplied `logo/favicon.svg` switches to white in dark mode with a `<style>` media query. The icon generator (spec 6.6) writes its own `favicon.svg` from the small mark, without that switch. Keep your favicon, or use the generated one? | Decide in Phase 7. Until then, the supplied file is the reference. |
 
 ## Decided
 
 | # | Question | Decision | Date | Record |
 | --- | --- | --- | --- | --- |
 | OQ1 | The supplied Cal Sans is static, with no GEOM or weight axis. How to set display type? | Use Inter at weight 600 for `font-display`. CSS, tokens, DESIGN.md and the spec updated. | 2026-12-23 | [ADR 0013](../adr/0013-inter-replaces-cal-sans-for-display.md) |
+| OQ2 | The logo files had arrived in `packages/icons/`. Final, and where do they live? | Final. Moved to `packages/ui/assets/logo/`. `Logo` is built from the `currentColor` SVGs, and the icon generator uses the ink mark as master. | 2026-12-23 | [ADR 0014](../adr/0014-final-logo-in-assets.md) |

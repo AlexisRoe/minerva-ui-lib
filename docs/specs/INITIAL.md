@@ -354,8 +354,8 @@ Take measurements from `DESIGN.md`. Never use the class names in its appendix.
 ### 6.5 Icons and logo
 
 - Icons: the owner's icons come first. Build one component per SVG and export it by name from `/icons`. Fill gaps from Lucide, 1.5px stroke, 16 or 20px, so both sets look alike, and list the ones you added. Decorative by default (`aria-hidden`), labelled when `label` is passed. Never import the whole icon set.
-- **The logo is not finished.** Ship `Logo` in `/brand` with its final API now: `variant: 'full' | 'mark'`, `title`, `size`. Until the file arrives it renders the word "Minerva" in the display style (Inter 600), and `mark` renders "M". Do not draw a placeholder owl, shield or helmet.
-- When the logo arrives: save the masters in `packages/ui/assets/logo/`, turn the SVG into the `Logo` component, using `currentColor` where the design allows, and run the icon generator (6.6). Release a minor version. No consumer should need a code change.
+- **The logo is final** (owner's decision, 23 December 2026, ADR 0014). The masters are in `packages/ui/assets/logo/`: the mark (`minerva-mark-*`), a simplified small mark for 32px and below (`minerva-mark-small-*`), the lockup (`minerva-lockup-*`), the wordmark, an app tile, favicons and PNG sizes. Each SVG comes in ink, white and, where useful, `currentColor`.
+- Ship `Logo` in `/brand` with the API `variant: 'full' | 'mark'`, `title`, `size`. `full` is the lockup, `mark` the mark alone. Build both from the `currentColor` SVGs, cleaned at build time (section 5.6), so the logo takes the text colour on both grounds. Below 32px, `mark` uses the small mark. Do not draw an owl, shield or helmet.
 
 ### 6.6 Icon asset generator
 
@@ -363,9 +363,9 @@ One command turns a master file into every icon an app needs. A tested implement
 
 ```bash
 pnpm add -D --save-exact sharp
-pnpm exec minerva-ui-lib icons --master logo.svg
-pnpm exec minerva-ui-lib icons --master logo.svg --small logo-small.svg --profile outlook-addin
-pnpm exec minerva-ui-lib icons --master logo.svg --check
+pnpm exec minerva-ui-lib icons --master mark.svg
+pnpm exec minerva-ui-lib icons --master mark.svg --small mark-small.svg --profile outlook-addin
+pnpm exec minerva-ui-lib icons --master mark.svg --check
 ```
 
 | Option | Meaning | Default |
@@ -395,7 +395,7 @@ Rules:
 - **The master is checked, not repaired.** Scripts, event handlers, external references, embedded images, `<text>` and DOCTYPEs stop the run with a clear message, because `favicon.svg` is published as it is. Use the same `assertSafeSvg` function for the icons in 6.5.
 - **`icons.lock.json`** in the project root stores hashes of the input and output. `--check` compares hashes and does not draw again, because pixels can differ slightly between operating systems. Commit the lock file and run `--check` in CI.
 - No network request. No writing outside the project, links included.
-- **This library uses it too.** `pnpm icons` builds the default Minerva icons into `templates/public`, and `init` copies them, so a new app has icons without `sharp`. Apps run the command only when they need their own icon. Until the logo exists, use a plain "M", drawn as outlines from Inter 600.
+- **This library uses it too.** `pnpm icons` builds the default Minerva icons into `templates/public`, and `init` copies them, so a new app has icons without `sharp`. Apps run the command only when they need their own icon. The masters are `assets/logo/minerva-mark-ink.svg`, with `assets/logo/minerva-mark-small-ink.svg` as `--small`.
 - `init` adds the matching `<link>` tags to `index.html`. `doctor` reports missing icon files or tags.
 - The Storybook icons page shows every generated file at real size on light and dark, with the maskable circle drawn over it.
 
@@ -915,7 +915,7 @@ Continue with the default on these unless the owner says otherwise.
 | --- | --- | --- |
 | Q1 | Are the gap values in 5.3 accepted? | Yes |
 | Q2 | Languages at launch | English, with the structure ready for more |
-| Q3 | Logo | Text placeholder, section 6.5 |
+| Q3 | Logo | Decided 23 December 2026: final, in `packages/ui/assets/logo/` (section 6.5, ADR 0014) |
 | Q4 | Code host | GitHub |
 | Q5 | Copyright name in `LICENSE` | "Minerva contributors" |
 | Q6 | Final values for the seven colours in 5.2 | Decide after testing, before 1.0 |

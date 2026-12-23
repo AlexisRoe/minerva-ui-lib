@@ -6,7 +6,7 @@
     "useIgnoreFile": true
   },
   "files": {
-    "includes": ["**", "!**/node_modules", "!**/dist", "!**/storybook-static", "!**/coverage", "!packages/ui/assets", "!packages/icons", "!pnpm-lock.yaml"]
+    "includes": ["**", "!**/node_modules", "!**/dist", "!**/storybook-static", "!**/coverage", "!packages/ui/assets", "!pnpm-lock.yaml"]
   },
   "formatter": {
     "enabled": true,
