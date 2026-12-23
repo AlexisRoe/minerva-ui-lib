@@ -18,6 +18,10 @@
     "**/*.css"
   ],
   "exports": {
+    "./components/alert": {
+      "types": "./dist/components/alert.d.mts",
+      "default": "./dist/components/alert.mjs"
+    },
     "./components/alert-dialog": {
       "types": "./dist/components/alert-dialog.d.mts",
       "default": "./dist/components/alert-dialog.mjs"
