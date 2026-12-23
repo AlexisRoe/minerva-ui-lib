@@ -3,6 +3,12 @@
  * language adds a file with the same keys; the type below makes a missing key a type error.
  */
 export const uiEn = {
+  breadcrumb: {
+    /** What screen readers call the navigation. */
+    label: 'Breadcrumb',
+    /** The three dots that stand for levels left out. */
+    more: 'More levels',
+  },
   combobox: {
     /** The button that empties the field. */
     clear: 'Clear',
