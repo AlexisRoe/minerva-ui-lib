@@ -91,7 +91,7 @@ Status: **Planned** means the control is specified and has a phase. **In place**
 ## 7. Open questions for the owner
 
 1. **Resolved 23 December 2026 by [ADR 0018](../adr/0018-flag-mixed-script-hosts.md):** `UntrustedUrl` shows Punycode for non-ASCII hosts and must also flag host labels that mix scripts, with a plain-language marker. A Phase 3 must, with tests.
-2. Should `doctor` exit non-zero on a missing CSS import, or only warn? (Default: as the spec says, non-zero on every reported problem.)
+2. **Resolved 23 December 2026:** `doctor` exits non-zero on every reported problem, a missing CSS import included, as spec section 11 says. Only the "no agent pointer found" note never fails (spec 10.3).
 3. **Resolved 23 December 2026 by [ADR 0017](../adr/0017-favicon-dark-mode-switch.md):** SVGs may contain a plain `<style>` element without `@import` or `url()`, as `assertSafeSvg` already allows. The generated `favicon.svg` uses one for its dark-mode rule, so the build-time cleaner (spec 5.6) keeps such `<style>` elements and still removes everything else it lists.
 
 ## 8. Review triggers
