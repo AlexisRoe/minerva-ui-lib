@@ -8,7 +8,7 @@ const meta = preview.meta({
   parameters: { layout: 'centered', grounds: ['paper', 'night'] },
 })
 
-/** Four sizes, all light. */
+/** The four sizes for running text, all light. */
 async function check(canvasElement: HTMLElement): Promise<void> {
   const canvas = within(canvasElement)
   const texts = [/^Your team/, /^Three of/, /^Last report/, /^Times are/].map((text) => canvas.getByText(text))
@@ -45,6 +45,21 @@ export const Caption = meta.story({
 export const Muted = meta.story({
   name: 'Less important',
   render: () => <Text className="text-muted-foreground">You can change this later in the settings.</Text>,
+})
+
+/** One sentence that people should remember. It heads nothing, so it is no `Heading`. */
+export const Quote = meta.story({
+  name: 'A highlighted sentence',
+  render: () => (
+    <Text size="quote" className="max-w-prose">
+      A mistake leads to a lesson, not to blame.
+    </Text>
+  ),
+  play: async ({ canvas }) => {
+    const { fontSize, fontWeight } = getComputedStyle(canvas.getByText(/^A mistake/))
+    await expect([fontSize, fontWeight]).toEqual(['24px', '600'])
+    await expect(canvas.queryByRole('heading')).toBeNull()
+  },
 })
 
 /** Every size in a Midnight view. The last one is a `<span>`, for text inside another element. */

@@ -62,6 +62,10 @@
       "types": "./dist/components/code.d.mts",
       "default": "./dist/components/code.mjs"
     },
+    "./components/code-block": {
+      "types": "./dist/components/code-block.d.mts",
+      "default": "./dist/components/code-block.mjs"
+    },
     "./components/collapsible": {
       "types": "./dist/components/collapsible.d.mts",
       "default": "./dist/components/collapsible.mjs"

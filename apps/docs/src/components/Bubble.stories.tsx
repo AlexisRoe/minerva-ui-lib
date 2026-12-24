@@ -37,7 +37,7 @@ export const Default = meta.story({
   ),
 })
 
-/** A stronger grey than `muted`, where that one is hard to see. */
+/** Only where `muted` cannot be seen on the surface behind it. Otherwise use `muted`. */
 export const Secondary = meta.story({
   name: 'Secondary',
   render: () => (

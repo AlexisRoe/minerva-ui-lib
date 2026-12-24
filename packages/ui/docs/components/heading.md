@@ -8,6 +8,7 @@ The heading of a page or of a part of it.
 
 - The title of a `Card`, `Dialog` or `Alert`: `CardTitle`, `DialogTitle`, `AlertTitle`.
 - Bold words that head nothing: `Text`.
+- A highlighted sentence that heads nothing: `Text` with `size="quote"`.
 
 ## How do I import it?
 
@@ -37,7 +38,7 @@ import { Heading } from 'minerva-ui-lib/components/heading'
 | `display`, `display-alt` | 64px, 57px, weight 600 | |
 | `h2` | 48px, weight 600 | level 1 |
 | `h3` | 32px, weight 600 | level 2 |
-| `quote` | 24px, weight 600 | |
+| `quote` | 24px, weight 600, for a highlighted sentence | |
 | `title` | 20px, weight 600 | level 3 |
 | `lead` | 18px, weight 300 | levels 4 to 6 |
 

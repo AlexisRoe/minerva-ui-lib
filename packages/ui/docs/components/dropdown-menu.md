@@ -102,8 +102,8 @@ Props of `DropdownMenuRadioGroup`:
 
 | Prop | Type | What it does |
 | --- | --- | --- |
-| `value` | `unknown` | The `value` of the chosen item, when your app decides. Needs `onValueChange`. |
-| `onValueChange` | `(value: unknown, eventDetails: ChangeEventDetails) => void` | Called with the new value when someone chooses another item. |
+| `value` | `Value` | The `value` of the chosen item, when your app decides. Needs `onValueChange`. |
+| `onValueChange` | `(value: Value, eventDetails: ChangeEventDetails) => void` | Called with the new value when someone chooses another item. |
 
 Props of `DropdownMenuRadioItem`:
 

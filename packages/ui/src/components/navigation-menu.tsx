@@ -15,7 +15,7 @@ import { SafeLink, type SafeLinkProps } from '../security/safe-link.tsx'
  */
 
 /** Every prop of `<nav>`, and these. */
-export type NavigationMenuProps = ComponentProps<typeof NavigationMenuPrimitive.Root> & {
+export type NavigationMenuProps<Value = unknown> = NavigationMenuPrimitive.Root.Props<Value> & {
   /**
    * The name screen readers announce.
    * @default "Main", from the `ui` strings
@@ -34,16 +34,16 @@ export type NavigationMenuProps = ComponentProps<typeof NavigationMenuPrimitive.
    */
   closeDelay?: number | undefined
   /** The `value` of the item whose panel is open, when your app decides. `null` closes it. Needs `onValueChange`. */
-  value?: unknown
+  value?: Value | null | undefined
   /** Called when another panel wants to open, or with `null` when it closes. */
-  onValueChange?: ComponentProps<typeof NavigationMenuPrimitive.Root>['onValueChange']
+  onValueChange?: NavigationMenuPrimitive.Root.Props<Value>['onValueChange']
 }
 
 /**
  * The navigation of an app or a site, with the panels its items open.
  * @renders `<nav>` and the popup
  */
-export function NavigationMenu({ align = 'start', className, children, ...props }: NavigationMenuProps): ReactElement {
+export function NavigationMenu<Value>({ align = 'start', className, children, ...props }: NavigationMenuProps<Value>): ReactElement {
   const { t } = useTranslation('ui')
   return (
     <NavigationMenuPrimitive.Root

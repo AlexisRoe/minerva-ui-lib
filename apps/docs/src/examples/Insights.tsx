@@ -65,7 +65,7 @@ export function Insights({ tab, onTabChange }: { tab: string; onTabChange: (tab:
       <Heading level={1} size="h3">
         Insights
       </Heading>
-      <Tabs value={tab} onValueChange={(next) => onTabChange(String(next))}>
+      <Tabs value={tab} onValueChange={onTabChange}>
         <TabsList variant="line" aria-label="Insights" className="w-full border-b border-border pb-1">
           <TabsTrigger value="usage">Your usage</TabsTrigger>
           <TabsTrigger value="meetings">Meetings</TabsTrigger>

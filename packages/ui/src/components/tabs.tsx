@@ -15,14 +15,22 @@ export type TabsVariant = 'default' | 'line'
 
 const VariantContext: Context<TabsVariant> = createContext<TabsVariant>('default')
 
+/*
+ * Base UI types the value of its tabs as `any`. Here it is the app's own type, as in RadioGroup.
+ */
+type ChangeEventDetails = TabsPrimitive.Root.ChangeEventDetails
+
 /** Every prop of `<div>`, and these. */
-export type TabsProps = ComponentProps<typeof TabsPrimitive.Root> & {
+export type TabsProps<Value = unknown> = Omit<ComponentProps<typeof TabsPrimitive.Root>, 'defaultValue' | 'value' | 'onValueChange'> & {
   /** The `value` of the tab that is open at first, when the tabs keep track themselves. */
-  defaultValue?: ComponentProps<typeof TabsPrimitive.Root>['defaultValue']
-  /** The `value` of the open tab, when your app decides. Needs `onValueChange`. */
-  value?: ComponentProps<typeof TabsPrimitive.Root>['value']
-  /** Called with the new value when someone opens another tab. */
-  onValueChange?: ComponentProps<typeof TabsPrimitive.Root>['onValueChange']
+  defaultValue?: Value | null | undefined
+  /** The `value` of the open tab, when your app decides. `null` opens none. Needs `onValueChange`. */
+  value?: Value | null | undefined
+  /**
+   * Called with the new value when someone opens another tab. Without `value`, it can also be `null`:
+   * when the open tab is disabled or removed and no other is left.
+   */
+  onValueChange?: ((value: Value, eventDetails: ChangeEventDetails) => void) | undefined
   /**
    * `vertical` puts the tabs under each other, beside the view.
    * @default 'horizontal'
@@ -34,7 +42,7 @@ export type TabsProps = ComponentProps<typeof TabsPrimitive.Root> & {
  * Holds the tabs and their views, and which one is open. Set `defaultValue`, or `value` with `onValueChange`.
  * @renders `<div>`
  */
-export function Tabs({ className, ...props }: TabsProps): ReactElement {
+export function Tabs<Value>({ className, ...props }: TabsProps<Value>): ReactElement {
   return <TabsPrimitive.Root data-slot="tabs" className={withClassName('flex flex-col gap-4 data-[orientation=vertical]:flex-row', className)} {...props} />
 }
 

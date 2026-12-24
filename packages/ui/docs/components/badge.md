@@ -37,7 +37,7 @@ Other props go to the `<span>`. Data attribute: `data-variant`.
 
 ## How do I adapt it?
 
-1. Use `secondary` for most badges, and `default` for the one that should be seen first.
+1. Use `secondary` for most badges, `default` for the one that should be seen first, and `outline` for a category or a plain fact, such as a version.
 2. An icon inside is 12px. Give it `aria-hidden="true"`; the words carry the meaning.
 
 ## What must stay as it is, and why?

@@ -197,18 +197,18 @@ export function DropdownMenuCheckboxItem({ className, children, inset, ...props 
 }
 
 /** Every prop of `<div>`, and these. */
-export type DropdownMenuRadioGroupProps = ComponentProps<typeof MenuPrimitive.RadioGroup> & {
+export type DropdownMenuRadioGroupProps<Value = unknown> = MenuPrimitive.RadioGroup.Props<Value> & {
   /** The `value` of the chosen item, when your app decides. Needs `onValueChange`. */
-  value?: unknown
+  value?: Value | undefined
   /** Called with the new value when someone chooses another item. */
-  onValueChange?: ComponentProps<typeof MenuPrimitive.RadioGroup>['onValueChange']
+  onValueChange?: MenuPrimitive.RadioGroup.Props<Value>['onValueChange']
 }
 
 /**
  * Options of which one is chosen. The menu stays open.
  * @renders `<div>`
  */
-export function DropdownMenuRadioGroup(props: DropdownMenuRadioGroupProps): ReactElement {
+export function DropdownMenuRadioGroup<Value>(props: DropdownMenuRadioGroupProps<Value>): ReactElement {
   return <MenuPrimitive.RadioGroup data-slot="dropdown-menu-radio-group" {...props} />
 }
 
