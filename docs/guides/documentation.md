@@ -37,6 +37,10 @@ Each component has one page, `packages/ui/docs/components/<name>.md`. Storybook 
 
 Only props the library declares itself are listed. If a prop from HTML or Base UI matters to people, declare it again in our type with a comment, as `Button` does with `render`. Rules and data attributes that belong to no single prop stay as text below the table.
 
+### Examples
+
+`pnpm check:examples` type-checks every `tsx` and `ts` block. An example may leave out imports, and use names in lower case such as `email` for the reader's own data. A name with a capital letter must exist in the library, or be declared or imported in the example.
+
 ## Stories
 
 A story answers "when do I use this?" for one variant.

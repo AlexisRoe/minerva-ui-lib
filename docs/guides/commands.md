@@ -8,14 +8,15 @@ Run them from the root of the repository. `pnpm verify` runs all checks in the o
 | `pnpm dev` | Starts Storybook at http://localhost:6099, with the components loaded from source |
 | `pnpm verify` | Everything CI runs: pins, generated files, contrast, types, lint, tests, builds, both CSP checks |
 | `pnpm check:pinned` | Fails on any version that is not exact |
-| `pnpm check:generated` | Fails if the generated CSS, token names, logo, props tables, app templates, default icons or fonts are stale |
+| `pnpm check:generated` | Fails if the generated CSS, token names, logo, props tables, manifest, app templates, default icons or fonts are stale |
+| `pnpm check:examples` | Type-checks every TypeScript example in the docs that ship with the package, and fails on a link to a file that does not exist |
 | `pnpm check:contrast` | Checks every token colour pair. `contrast-exceptions.json` is empty; only the owner may add an exception |
 | `pnpm check:consumer` | Packs the package, installs it in `apps/consumer`, checks types, lint, tests, size budgets, and runs it under the full CSP in Chromium, Firefox and WebKit (run `pnpm build` first) |
 | `pnpm check:init` | Runs the documented commands in an empty folder, for both profiles, and checks the new app: types, lint, tests, build, `doctor`, and its CSP in Chromium (run `pnpm build` first) |
 | `pnpm check:docs-csp` | Serves the built Storybook with its `_headers` and fails on any CSP violation in Chromium, Firefox or WebKit (run `pnpm build:docs` first). Locally, `CSP_ENGINES=chromium,webkit` leaves out Firefox if Playwright's build won't start; CI refuses it |
 | `pnpm check:release` | Fails if the version of the package has no complete release notes. With a tag, `pnpm check:release v1.2.3`, also if the two differ |
 | `pnpm check:pr` | Checks a pull request's title and description, from `PR_TITLE` and `PR_BODY` |
-| `pnpm generate` | Writes the CSS and the token names for `cn` from `packages/ui/src/lib/tokens.ts`, the logo from the SVGs in `packages/ui/assets/logo/`, the props tables from the comments in `packages/ui/src`, and the versions and the pin check that `init` gives an app |
+| `pnpm generate` | Writes the CSS and the token names for `cn` from `packages/ui/src/lib/tokens.ts`, the logo from the SVGs in `packages/ui/assets/logo/`, the props tables from the comments in `packages/ui/src`, `manifest.json` from all of these, and the versions and the pin check that `init` gives an app |
 | `pnpm icons` | Draws the default app icons in `packages/ui/templates/public/` from the logo, with the same command apps use |
 | `pnpm fonts` | Installs the font tool and regenerates the woff2 files (ADR 0020) |
 | `pnpm typecheck` | `tsc --noEmit` on every package |
@@ -26,5 +27,6 @@ Run them from the root of the repository. `pnpm verify` runs all checks in the o
 | `pnpm build:docs` | Builds Storybook (`apps/docs`) and writes its `_headers`. Cloudflare runs this; don't rename it (spec 10.2) |
 | `pnpm format` | Formats the code and applies safe lint fixes |
 | `pnpm screenshots` | Renews the pictures in `docs/screenshots/` for the README (run `pnpm build:docs` first) |
+| `pnpm evals` | Prepares and grades the tasks that show whether agents can use the library ([how](../../apps/consumer/evals/README.md)) |
 
 Run one test file: `pnpm test --project unit tests/logo.test.ts`. The projects are `unit`, `browser` and `storybook`.
