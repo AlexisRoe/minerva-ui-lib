@@ -37,7 +37,11 @@ Two rulesets, because somebody on the bypass list probably bypasses every rule i
 
 ## The first version, by hand
 
-npm can stage only a package that exists. So the workflow skips npm for the first version and says so.
+**Done for 0.1.0, on 24 December 2026.** Kept for the record.
+
+The workflow signs in as a trusted publisher, which is set up in the settings of the package. So the package has to exist first, and the workflow skips npm for the first version and says so.
+
+**`0.0.0-stage` on npm is harmless.** npm creates this empty placeholder when somebody [stages a package that does not exist yet](https://docs.npmjs.com/staged-publishing). `latest` points to the real version, so nobody installs it by accident.
 
 1. The tag is pushed and the GitHub release exists, with three files.
 2. Publish exactly that tarball. **Work outside the repository:** inside it, npm stops because the project uses pnpm.

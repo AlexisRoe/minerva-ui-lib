@@ -966,7 +966,7 @@ packages:
 
   minerva-ui-lib@file:.pack/minerva-ui-lib.tgz:
     resolution: {integrity: sha512-fk4uVz3D7jBF6P35S+yvRjav7jQGh5iy3isEL19uPlle7vE9JseBH/XmQuMAfU+GT/dAozqeDfjzsQYEGBwx+Q==, tarball: file:.pack/minerva-ui-lib.tgz}
-    version: 0.1.0
+    version: 0.1.1
     engines: {node: '>=26.0.0'}
     hasBin: true
     peerDependencies:

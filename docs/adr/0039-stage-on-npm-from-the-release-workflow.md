@@ -7,7 +7,7 @@
 
 ## Context
 
-A tag publishes the release notes on GitHub, and nothing else. Phase 8 adds npm. Every Minerva app installs this package, so a poisoned release reaches all of them. npm can stage only a package that exists.
+A tag publishes the release notes on GitHub, and nothing else. Phase 8 adds npm. Every Minerva app installs this package, so a poisoned release reaches all of them. The workflow signs in as a trusted publisher, which is set up in the settings of a package that exists.
 
 ## Options
 
@@ -33,6 +33,7 @@ We will build and test in a job that can write nothing, and publish in two small
 
 - `npm stage publish --dry-run` accepted the tarball, with npm 11.21.3 on 24 December 2026.
 - **Not verified:** staging through OIDC. It runs for the first time with the second version.
+- **Corrected on 24 December 2026:** this record said that npm can stage only a package that exists. npm can stage a new one too, and then publishes an empty `0.0.0-stage`, as it did for this package. The decision stays: without the package there are no settings for a trusted publisher.
 - `e-ink-ui-lib` stages with the same npm version and an environment of its own.
 
 ## Review

@@ -28,6 +28,8 @@ dist/cli/index.d.mts
 dist/cli/index.mjs
 dist/cli/init.d.mts
 dist/cli/init.mjs
+dist/cli/pnpm-rules.d.mts
+dist/cli/pnpm-rules.mjs
 dist/cli/prerequisites.d.mts
 dist/cli/prerequisites.mjs
 dist/cli/project.d.mts

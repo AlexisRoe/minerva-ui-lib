@@ -107,6 +107,24 @@ describe('an existing project', () => {
     ).toEqual(before)
   })
 
+  it('gets the safety rules that its pnpm settings lack, and is told so', async () => {
+    write('pnpm-workspace.yaml', 'minimumReleaseAgeExclude:\n  - minerva-ui-lib@0.1.0\n')
+    write('pnpm-lock.yaml', '')
+    await init('--dry-run')
+    expect(read('pnpm-workspace.yaml')).not.toContain('trustPolicy')
+    await init()
+    expect(read('pnpm-workspace.yaml')).toMatch(/- minerva-ui-lib\n[\s\S]*\ntrustPolicy: no-downgrade\n/)
+    expect(output.join('\n')).toMatch(/extend {4}pnpm-workspace\.yaml: saveExact, minimumReleaseAge,/)
+    expect(output.join('\n')).toContain('pnpm clean --lockfile')
+  })
+
+  it('is told what to add to pnpm settings that cannot be extended', async () => {
+    write('pnpm-workspace.yaml', '{ saveExact: true }\n')
+    await init()
+    expect(read('pnpm-workspace.yaml')).toBe('{ saveExact: true }\n')
+    expect(output.join('\n')).toMatch(/by hand\n[\s\S]*trustPolicy: no-downgrade/)
+  })
+
   it('gets no pnpm settings of its own inside a workspace', async () => {
     writeFileSync(join(folder, 'pnpm-workspace.yaml'), 'packages: [app]\n')
     await init()

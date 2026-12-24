@@ -7,6 +7,7 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parseArgs } from 'node:util'
 import type { Profile } from './icons.ts'
+import { completeRules } from './pnpm-rules.ts'
 import { prerequisites } from './prerequisites.ts'
 import { findUp, insideProject, isPinned, type Manifest, readManifest, UsageError, writeInside } from './project.ts'
 
@@ -47,6 +48,9 @@ const RENAMED: Readonly<Record<string, string>> = {
   '_tsconfig.json': 'tsconfig.json',
   '_tsconfig.node.json': 'tsconfig.node.json',
 }
+
+/** The pnpm-workspace.yaml of a new app, with pnpm's safety rules. */
+export const pnpmTemplate = (): string => readFileSync(join(PACKAGE, 'templates/app/_pnpm-workspace.yaml'), 'utf8')
 
 /** The versions this release was tested with. */
 export function testedVersions(): TestedVersions {
@@ -172,11 +176,24 @@ export function init(args: readonly string[], root: string): number {
 
   const written: string[] = []
   const kept: string[] = []
+  const byHand: string[] = []
   const write: [string, Buffer | string][] = []
   for (const [name, data] of [...files].sort(([a], [b]) => (a < b ? -1 : 1))) {
     // Also for files that stay: a link that leads outside is a reason to stop and look.
     const path = insideProject(root, name)
     const exists = existsSync(path)
+    // `pnpm add` creates this file itself when the library is only hours old. Kept as it is, the app
+    // would go without the safety rules.
+    if (exists && !force && name === 'pnpm-workspace.yaml') {
+      const own = readFileSync(path, 'utf8')
+      const completed = completeRules(own, data.toString())
+      if (!completed) byHand.push(...pnpmTemplate().trimEnd().split('\n'))
+      if (completed && completed.text !== own) {
+        write.push([name, completed.text])
+        written.push(`extend    ${name}${completed.added.length > 0 ? `: ${completed.added.join(', ')}` : ''}`)
+        continue
+      }
+    }
     if (exists && (!force || readFileSync(path).equals(data))) kept.push(name)
     else {
       write.push([name, data])
@@ -201,6 +218,7 @@ export function init(args: readonly string[], root: string): number {
   section(dryRun ? 'Would add to package.json' : 'Added to package.json', added)
   section(force ? 'Unchanged, because they are the same' : 'Kept, because they exist (--force replaces them)', kept)
   section('Pin these versions yourself', advice)
+  section('Could not extend pnpm-workspace.yaml. Add what is missing by hand', byHand)
   if (workspace) section('Left out', [`pnpm-workspace.yaml: this app belongs to the workspace in ${workspace}`])
   if (instructions.length > 0) section(`Not changed: ${instructions.join(', ')} belongs to your project. Add this line by hand`, [AGENT_POINTER])
   if (profile === 'outlook-addin') {
@@ -209,7 +227,8 @@ export function init(args: readonly string[], root: string): number {
   // `pnpm add` wrote the lockfile under pnpm's own, looser rules, and pnpm refuses it if a package in
   // it is younger than three days. In a new app nothing is lost by writing it again.
   const created = (name: string): boolean => written.includes(`create   ${name}`)
-  const renew = created('pnpm-workspace.yaml') && created('src/main.tsx') && existsSync(join(root, 'pnpm-lock.yaml'))
+  const rules = created('pnpm-workspace.yaml') || written.some((line) => line.startsWith('extend '))
+  const renew = rules && created('src/main.tsx') && existsSync(join(root, 'pnpm-lock.yaml'))
   if (!dryRun)
     section('Next', [
       ...(renew ? ['pnpm clean --lockfile   (the lockfile is older than the new safety settings)'] : []),

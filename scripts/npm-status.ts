@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /*
- * Decides whether release.yml may stage a version on npm. Staging works only for a package that
- * exists, so the owner publishes the first version by hand (docs/releases/PUBLISHING.md).
+ * Decides whether release.yml may stage a version on npm. The workflow signs in as a trusted publisher,
+ * which is set up in the package's settings. So the package must exist, and the owner publishes the
+ * first version by hand (docs/releases/PUBLISHING.md).
  *
  *   node scripts/npm-status.ts
  *

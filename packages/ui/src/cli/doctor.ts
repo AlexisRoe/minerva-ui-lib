@@ -8,7 +8,8 @@ import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { parseArgs } from 'node:util'
 import type { UserConfig } from 'vite'
-import { AGENT_POINTER, findAgentInstructions } from './init.ts'
+import { AGENT_POINTER, findAgentInstructions, pnpmTemplate } from './init.ts'
+import { weakRules } from './pnpm-rules.ts'
 import { prerequisites } from './prerequisites.ts'
 import { findUp, isPinned, type Manifest, readManifest } from './project.ts'
 
@@ -107,6 +108,20 @@ function checkPins(root: string, app: Manifest): Finding[] {
     found.push(problem('package.json lists "minerva-ui". That is a package of somebody else.', 'pnpm remove minerva-ui. This library is called minerva-ui-lib'))
   }
   return orOk(found, 'Every version is exact, and there is a lockfile')
+}
+
+/** pnpm's safety rules, from the app's own file or the one of its workspace. */
+function checkInstallRules(root: string): Finding[] {
+  const file = 'pnpm-workspace.yaml'
+  const folder = findUp(root, file)
+  const missing = weakRules(folder ? readFileSync(join(folder, file), 'utf8') : '', pnpmTemplate())
+  if (missing.length === 0) return [ok("pnpm's safety rules are on")]
+  return [
+    problem(
+      `${folder ? join(folder, file) : file} lacks or weakens ${missing.map((line) => line.split(':')[0]).join(', ')}. A hostile package could get in more easily.`,
+      `Write each on a line of its own: ${missing.join('; ')}`,
+    ),
+  ]
 }
 
 /** Files the app wrote, by their path in the project. */
@@ -270,7 +285,7 @@ export async function diagnose(root: string): Promise<Finding[]> {
   }
   if (report.ready) found.push(ok('Node.js, pnpm and git are ready'))
 
-  found.push(...checkPins(root, app))
+  found.push(...checkPins(root, app), ...checkInstallRules(root))
   const libraryFolder = packageFolder(root, 'minerva-ui-lib')
   const library = libraryFolder && readManifest(libraryFolder)
   if (allDependencies(app)['minerva-ui-lib'] === undefined || !library) {
