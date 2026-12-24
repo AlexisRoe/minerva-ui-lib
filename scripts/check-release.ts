@@ -39,6 +39,7 @@ export function checkRelease({ version, tag, notes, template }: Release): string
   const title = withoutComments(notes).trimStart().split(/\r?\n/, 1)[0] ?? ''
   if (title !== `# v${version}` && !title.startsWith(`# v${version}: `))
     problems.push(`${file} must start with "# v${version}" or "# v${version}: a short title".`)
+  else if (/<[^>]*>/.test(title)) problems.push(`${file} still has the placeholder in its title. Write one, or end after the version.`)
   problems.push(...unfilledSections(notes, template, RELEASE_SECTIONS).map((problem) => `${file}: ${problem}`))
   return problems
 }
