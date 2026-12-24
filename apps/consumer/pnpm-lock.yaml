@@ -965,8 +965,8 @@ packages:
     resolution: {integrity: sha512-moag5MKy0yEu7j9XCuhob2sKCCnflNEAS3hIDi1Pra8zmU+V+A2rLXYzIvibdYWyAXW6ZPhYBMcgGsweR+uEWA==}
 
   minerva-ui-lib@file:.pack/minerva-ui-lib.tgz:
-    resolution: {integrity: sha512-fk4uVz3D7jBF6P35S+yvRjav7jQGh5iy3isEL19uPlle7vE9JseBH/XmQuMAfU+GT/dAozqeDfjzsQYEGBwx+Q==, tarball: file:.pack/minerva-ui-lib.tgz}
-    version: 0.2.0
+    resolution: {integrity: sha512-4QiJJhaHGsDa2pq6DPd3EVE0rZk/384HpM9imQThBWR0b3NVE0ifQIJ1Zz9h64yhP/37TDuoi6bIFggWt4S54A==, tarball: file:.pack/minerva-ui-lib.tgz}
+    version: 0.3.0
     engines: {node: '>=26.0.0'}
     hasBin: true
     peerDependencies:
