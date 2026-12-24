@@ -195,3 +195,26 @@ export const OwnWords = meta.story({
 
 /** The same pages in a Midnight view. */
 export const OnMidnight = OnPaper.extend({ name: 'On Midnight', globals: { ground: 'night' } })
+
+/** The words of the library in German, which are longer, on the smallest phone. */
+export const InGerman = OnPaper.extend({
+  name: 'In German at 320px',
+  tags: ['test-only'],
+  globals: { language: 'de', viewport: { value: 'w320', isRotated: false } },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('navigation', { name: 'Seitennavigation' })).toBeVisible()
+    await expect(canvas.getByRole('link', { name: 'Zur nächsten Seite' })).toBeVisible()
+    await expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(320)
+  },
+})
+
+/** The same in Spanish. */
+export const InSpanish = InGerman.extend({
+  name: 'In Spanish at 320px',
+  globals: { language: 'es' },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('navigation', { name: 'Paginación' })).toBeVisible()
+    await expect(canvas.getByRole('link', { name: 'Ir a la página siguiente' })).toBeVisible()
+    await expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(320)
+  },
+})

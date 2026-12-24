@@ -379,7 +379,7 @@
               "name": "href",
               "type": "string",
               "required": true,
-              "description": "Where the link leads: a path of your app such as `/reports`, a `mailto:` address, or an `https:` URL. Anything else is shown as text."
+              "description": "Where the link leads: a path of your app such as `/reports`, a part of the same page such as `#findings`, a `mailto:` address, or an `https:` URL. Anything else is shown as text."
             },
             {
               "name": "rel",
@@ -452,7 +452,7 @@
               "name": "href",
               "type": "string",
               "required": true,
-              "description": "Where the link leads: a path of your app such as `/reports`, a `mailto:` address, or an `https:` URL. Anything else is shown as text."
+              "description": "Where the link leads: a path of your app such as `/reports`, a part of the same page such as `#findings`, a `mailto:` address, or an `https:` URL. Anything else is shown as text."
             },
             {
               "name": "rel",
@@ -475,7 +475,7 @@
               "name": "href",
               "type": "string",
               "required": true,
-              "description": "Where the link leads: a path of your app such as `/reports`, a `mailto:` address, or an `https:` URL. Anything else is shown as text."
+              "description": "Where the link leads: a path of your app such as `/reports`, a part of the same page such as `#findings`, a `mailto:` address, or an `https:` URL. Anything else is shown as text."
             },
             {
               "name": "rel",
@@ -2783,8 +2783,8 @@
     {
       "name": "Link",
       "import": "minerva-ui-lib/components/link",
-      "purpose": "Going to another page: a page in the app, a help address, a privacy notice.",
-      "useWhen": "Going to another page: a page in the app, a help address, a privacy notice. It works in a sentence and on its own.",
+      "purpose": "Going to another page, or to a part of this one: a page in the app, `#findings`, a help address, a privacy notice.",
+      "useWhen": "Going to another page, or to a part of this one: a page in the app, `#findings`, a help address, a privacy notice. It works in a sentence and on its own.",
       "useInstead": [
         "Starting an action: `Button`.",
         "An address from a reported email: `UntrustedUrl`, which never renders a link.",
@@ -2804,7 +2804,7 @@
               "name": "href",
               "type": "string",
               "required": true,
-              "description": "Where the link leads: a path of your app such as `/reports`, a `mailto:` address, or an `https:` URL. Anything else is shown as text."
+              "description": "Where the link leads: a path of your app such as `/reports`, a part of the same page such as `#findings`, a `mailto:` address, or an `https:` URL. Anything else is shown as text."
             },
             {
               "name": "rel",
@@ -2933,6 +2933,97 @@
       "storybook": "https://minerva-ui.mnrv.cc/?path=/docs/components-message--docs"
     },
     {
+      "name": "Meter",
+      "import": "minerva-ui-lib/components/meter",
+      "purpose": "Shows a measured value on a fixed scale: how strongly a browser protects, how much of a mailbox is full, a rating of 3 out of 5.",
+      "useWhen": "Shows a measured value on a fixed scale: how strongly a browser protects, how much of a mailbox is full, a rating of 3 out of 5.",
+      "useInstead": [
+        "A task that is running: `Progress`.",
+        "A number people set: `Slider`.",
+        "One number that matters on its own: `StatCard`.",
+        "Safe or suspicious: never. A verdict is written in words.",
+        "A score for a person: don't. Minerva counts for teams, never for one person."
+      ],
+      "grounds": [
+        "paper",
+        "night"
+      ],
+      "parts": [
+        {
+          "name": "Meter",
+          "renders": "<div role=\"meter\"> and the track",
+          "purpose": "Shows a measured value on a fixed scale, such as how strongly something protects.",
+          "props": [
+            {
+              "name": "value",
+              "type": "number",
+              "required": true,
+              "description": "What was measured, from `min` to `max`. A value outside is drawn and read as the nearest end."
+            },
+            {
+              "name": "min",
+              "type": "number",
+              "default": "0",
+              "description": "The lowest value there is."
+            },
+            {
+              "name": "max",
+              "type": "number",
+              "default": "100",
+              "description": "The highest value there is, such as the best rating."
+            },
+            {
+              "name": "segments",
+              "type": "number",
+              "description": "Draws this many equal steps instead of one bar, for a rating such as 3 of 5. Usually the same number as `max`."
+            },
+            {
+              "name": "format",
+              "type": "Intl.NumberFormatOptions",
+              "description": "How the number reads. The options of `Intl.NumberFormat`. Left out, it is a percentage."
+            },
+            {
+              "name": "locale",
+              "type": "Intl.LocalesArgument",
+              "default": "the app's language",
+              "description": "The language the number is written in."
+            },
+            {
+              "name": "getAriaValueText",
+              "type": "(formattedValue: string, value: number) => string",
+              "description": "Puts the value into words for screen readers, such as \"3 of 5\"."
+            },
+            {
+              "name": "render",
+              "type": "element or function",
+              "description": "Renders another element. Use `<span />` inside a button or a paragraph, where a `<div>` is not allowed."
+            }
+          ]
+        },
+        {
+          "name": "MeterLabel",
+          "renders": "<span>",
+          "purpose": "Names the meter. Without it, set `aria-label` on `Meter`.",
+          "props": []
+        },
+        {
+          "name": "MeterValue",
+          "renders": "<span>",
+          "purpose": "The number, formatted with the `format` of `Meter`.",
+          "props": [
+            {
+              "name": "children",
+              "type": "(formattedValue: string, value: number) => React.ReactNode",
+              "description": "A function that writes the number yourself, such as \"3 of 5\". Left out, it follows `format`."
+            }
+          ]
+        }
+      ],
+      "dataAttributes": [],
+      "docs": "docs/components/meter.md",
+      "storybook": "https://minerva-ui.mnrv.cc/?path=/docs/components-meter--docs"
+    },
+    {
       "name": "NavigationMenu",
       "import": "minerva-ui-lib/components/navigation-menu",
       "purpose": "The main sections of an app or a site, in a row.",
@@ -3022,7 +3113,7 @@
               "name": "href",
               "type": "string",
               "required": true,
-              "description": "Where the link leads: a path of your app such as `/reports`, a `mailto:` address, or an `https:` URL. Anything else is shown as text."
+              "description": "Where the link leads: a path of your app such as `/reports`, a part of the same page such as `#findings`, a `mailto:` address, or an `https:` URL. Anything else is shown as text."
             },
             {
               "name": "rel",
@@ -3224,7 +3315,7 @@
               "name": "href",
               "type": "string",
               "required": true,
-              "description": "Where the link leads: a path of your app such as `/reports`, a `mailto:` address, or an `https:` URL. Anything else is shown as text."
+              "description": "Where the link leads: a path of your app such as `/reports`, a part of the same page such as `#findings`, a `mailto:` address, or an `https:` URL. Anything else is shown as text."
             },
             {
               "name": "rel",
@@ -3253,7 +3344,7 @@
               "name": "href",
               "type": "string",
               "required": true,
-              "description": "Where the link leads: a path of your app such as `/reports`, a `mailto:` address, or an `https:` URL. Anything else is shown as text."
+              "description": "Where the link leads: a path of your app such as `/reports`, a part of the same page such as `#findings`, a `mailto:` address, or an `https:` URL. Anything else is shown as text."
             },
             {
               "name": "rel",
@@ -3282,7 +3373,7 @@
               "name": "href",
               "type": "string",
               "required": true,
-              "description": "Where the link leads: a path of your app such as `/reports`, a `mailto:` address, or an `https:` URL. Anything else is shown as text."
+              "description": "Where the link leads: a path of your app such as `/reports`, a part of the same page such as `#findings`, a `mailto:` address, or an `https:` URL. Anything else is shown as text."
             },
             {
               "name": "rel",
@@ -3435,6 +3526,7 @@
       "useInstead": [
         "A short wait without a known end: `Spinner`.",
         "Content that is about to appear: `Skeleton`.",
+        "A value that was measured and does not move, or a rating: `Meter`.",
         "A number people set: `Slider`.",
         "A score for a person: don't. Minerva counts for teams, never for one person."
       ],
@@ -3658,7 +3750,7 @@
       "name": "SafeLink and safeRedirectPath",
       "import": "minerva-ui-lib/security",
       "purpose": "`SafeLink` is a link to one of Minerva's own destinations: a page in the app, a help address, a privacy notice.",
-      "useWhen": "`SafeLink` is a link to one of Minerva's own destinations: a page in the app, a help address, a privacy notice. It allows only same-origin paths, `mailto:` and `https:`. Anything else, such as a `javascript:` URL from a bad API response, renders as plain text.",
+      "useWhen": "`SafeLink` is a link to one of Minerva's own destinations: a page in the app, a help address, a privacy notice. It allows only same-origin paths, parts of the same page such as `#findings`, `mailto:` and `https:`. Anything else, such as a `javascript:` URL from a bad API response, renders as plain text.",
       "useInstead": [
         "An address from a reported email: `UntrustedUrl`, which never renders a link.",
         "An everyday link in the app: `Link`, which is this component under a shorter path.",
@@ -3678,7 +3770,7 @@
               "name": "href",
               "type": "string",
               "required": true,
-              "description": "Where the link leads: a path of your app such as `/reports`, a `mailto:` address, or an `https:` URL. Anything else is shown as text."
+              "description": "Where the link leads: a path of your app such as `/reports`, a part of the same page such as `#findings`, a `mailto:` address, or an `https:` URL. Anything else is shown as text."
             },
             {
               "name": "rel",
@@ -4222,7 +4314,7 @@
               "name": "href",
               "type": "string",
               "required": true,
-              "description": "Where the link leads: a path of your app such as `/reports`, a `mailto:` address, or an `https:` URL. Anything else is shown as text."
+              "description": "Where the link leads: a path of your app such as `/reports`, a part of the same page such as `#findings`, a `mailto:` address, or an `https:` URL. Anything else is shown as text."
             },
             {
               "name": "rel",
@@ -4288,7 +4380,7 @@
               "name": "href",
               "type": "string",
               "required": true,
-              "description": "Where the link leads: a path of your app such as `/reports`, a `mailto:` address, or an `https:` URL. Anything else is shown as text."
+              "description": "Where the link leads: a path of your app such as `/reports`, a part of the same page such as `#findings`, a `mailto:` address, or an `https:` URL. Anything else is shown as text."
             },
             {
               "name": "rel",
@@ -4378,7 +4470,7 @@
               "name": "href",
               "type": "string",
               "required": true,
-              "description": "Where the link leads: a path of your app such as `/reports`, a `mailto:` address, or an `https:` URL. Anything else is shown as text."
+              "description": "Where the link leads: a path of your app such as `/reports`, a part of the same page such as `#findings`, a `mailto:` address, or an `https:` URL. Anything else is shown as text."
             },
             {
               "name": "rel",
@@ -5669,7 +5761,7 @@
               "name": "href",
               "type": "string",
               "required": true,
-              "description": "Where the link leads: a path of your app such as `/reports`, a `mailto:` address, or an `https:` URL. Anything else is shown as text."
+              "description": "Where the link leads: a path of your app such as `/reports`, a part of the same page such as `#findings`, a `mailto:` address, or an `https:` URL. Anything else is shown as text."
             },
             {
               "name": "rel",
@@ -6473,7 +6565,7 @@
         "paper": "track",
         "night": "track"
       },
-      "role": "The track of a switch that is off, and of a slider and a progress bar."
+      "role": "The track of a switch that is off, and of a slider, a progress bar and a meter."
     },
     {
       "name": "focus-ring-night",

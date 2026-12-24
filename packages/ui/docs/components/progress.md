@@ -8,6 +8,7 @@ Shows how far something has come that takes more than a few seconds: a file bein
 
 - A short wait without a known end: `Spinner`.
 - Content that is about to appear: `Skeleton`.
+- A value that was measured and does not move, or a rating: `Meter`.
 - A number people set: `Slider`.
 - A score for a person: don't. Minerva counts for teams, never for one person.
 

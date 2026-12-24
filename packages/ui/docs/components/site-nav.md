@@ -64,6 +64,7 @@ Props of `SiteNavMenu`:
 2. Phones have room for the logo, one action and the menu button. Use the mark alone there, and move the rest, such as sign-in, into `SiteNavMenu` (`max-lg:hidden` in the bar).
 3. In the menu, set the sections in a column: `<NavigationMenuList className="flex-col items-stretch">`.
 4. Put it inside a `Container`, so it lines up with the page.
+5. A site with one page links to its parts: `<NavigationMenuLink href="#findings">`, and `id="findings"` on the `Section`.
 
 ## What must stay as it is, and why?
 
