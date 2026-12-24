@@ -63,6 +63,8 @@ A version published by hand has no provenance. Later versions get it from the wo
 
 ## Once, right before the second version
 
+**Done for 0.1.1, on 24 December 2026.** Needed again only if the trusted publisher is deleted, or `release.yml`, the environment or the repository gets another name.
+
 **Set up the trusted publisher just before you push the tag.** npm lets it expire after 2 days without a successful publish, and it can't be edited, only deleted and created again.
 
 On npmjs.com: the package → **Settings → Trusted publishing → GitHub Actions**. Upper and lower case count:
@@ -75,7 +77,7 @@ On npmjs.com: the package → **Settings → Trusted publishing → GitHub Actio
 | Environment name | `npm-release` |
 | Allowed actions | Staging only: leave `npm publish` and `npm dist-tag` off |
 
-npm does not say whether staging alone counts as a successful publish. So approve the version within the 2 days too.
+npm does not check these values when you save them: a mistake shows only when the workflow stages. It also does not say whether staging alone counts as a successful publish. So approve the version within the 2 days too.
 
 ## Every version after the first
 
@@ -83,12 +85,18 @@ npm does not say whether staging alone counts as a successful publish. So approv
 2. **On npmjs.com,** open **Staged Packages**. Download the tarball, and compare it with the `.sha256` file of the GitHub release.
 3. **Approve** with 2FA. Only now can people install it. Or **Reject** it.
 
-In a terminal, outside the repository:
+In a terminal, outside the repository. **`npm stage` needs npm 11.15.0 or newer.** Older versions stop with an error; npm 11.12.1 did. The npm that comes with the Node.js of this project is new enough:
 
 ```bash
+nvm use 26.15.1                       # the version in .node-version
+npm --version                         # 11.15.0 or newer
+npm login
 npm stage list minerva-ui-lib
 npm stage download <stage-id>
+shasum -a 256 <file>.tgz              # the same as in the .sha256 file
 npm stage approve <stage-id>
 ```
 
-The GitHub release is public before that. If you reject a version, say so in its GitHub release and release the next patch version.
+**Wait 5 minutes before you install it.** npm caches the list of versions that long, so `pnpm add` can still pick the version before.
+
+The GitHub release is public before you approve. If you reject a version, say so in its GitHub release and release the next patch version.

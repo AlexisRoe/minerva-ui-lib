@@ -136,7 +136,7 @@ minerva-ui-lib/
 │   │   ├── minerva/             components named in DESIGN.md
 │   │   ├── security/            untrusted content and safe URL helpers
 │   │   ├── app/                 providers, i18n, router, query, store
-│   │   ├── icons/               the owner's icons, plus Lucide for gaps
+│   │   ├── icons/               Lucide, and the owner's own icons if some come
 │   │   ├── brand/               logo slot
 │   │   ├── vite/  vitest/       Node-side configuration
 │   │   ├── cli/                 check, init, doctor and icons
@@ -341,7 +341,7 @@ Measurements live in each component's code and are tested by its stories. Its ru
 
 ### 6.5 Icons and logo
 
-- Icons: the owner's icons come first. Build one component per SVG and export it by name from `/icons`. Fill gaps from Lucide, 1.5px stroke, 16 or 20px, so both sets look alike, and list the ones you added. Decorative by default (`aria-hidden`), labelled when `label` is passed. Never import the whole icon set.
+- Icons: Lucide stays for good, and the owner's own icons may join it (owner's decision, 24 December 2026). 1.5px stroke, 16 or 20px, so both sets look alike. One component per icon, exported by name from `/icons`. List the ones you added in `THIRD-PARTY-NOTICES.md`. Decorative by default (`aria-hidden`), labelled when `label` is passed. Never import the whole icon set.
 - **The logo is final** (owner's decision, 23 December 2026, ADR 0014). The masters are in `packages/ui/assets/logo/`: the mark (`minerva-mark-*`), a simplified small mark for 32px and below (`minerva-mark-small-*`), the lockup (`minerva-lockup-*`), the wordmark, an app tile, favicons and PNG sizes. Each SVG comes in ink, white and, where useful, `currentColor`.
 - Ship `Logo` in `/brand` with the API `variant: 'full' | 'mark'`, `title`, `size`. `full` is the lockup, `mark` the mark alone. Build both from the `currentColor` SVGs, cleaned at build time (section 5.6), so the logo takes the text colour on both grounds. At 32px and below, `mark` uses the small mark (DESIGN.md, Logo). Do not draw an owl, shield or helmet.
 
@@ -862,7 +862,7 @@ If a budget proves wrong after an honest attempt, report the measured number and
 
 1. A pull request raises the version and adds `docs/releases/vX.Y.Z.md`. The owner merges it.
 2. The tag `vX.Y.Z` on that commit starts `release.yml` **[built]**. It runs every gate and packs one tarball in a job **without** publish rights. A second job publishes the notes as the GitHub release, with the tarball, its checksum and the SBOM ([ADR 0039](../adr/0039-stage-on-npm-from-the-release-workflow.md)).
-3. A third job, in the protected `npm-release` environment, downloads that exact tarball and runs `npm stage publish` with `id-token: write` **[built, unverified]**. It is skipped for the first version.
+3. A third job, in the protected `npm-release` environment, downloads that exact tarball and runs `npm stage publish` with `id-token: write` **[verified with 0.1.1]**. It is skipped for the first version.
 4. A maintainer inspects the staged package and approves it with 2FA. Only then does it go live.
 
 **Requirements:**
