@@ -55,7 +55,9 @@ export function findWeakeningOverrides(overrides: UserConfig | undefined): strin
     }
   }
   if (overrides.html?.cspNonce !== undefined) found.push('html.cspNonce (a fixed nonce is no protection)')
-  if (overrides.server?.host !== undefined) found.push('server.host (the dev server is reachable from other machines)')
+  // The library's own value. Only this machine can reach it.
+  if (![undefined, 'localhost'].includes(overrides.server?.host as string | undefined))
+    found.push('server.host (the dev server is reachable from other machines)')
   return found
 }
 
