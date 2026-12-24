@@ -379,7 +379,7 @@
               "name": "href",
               "type": "string",
               "required": true,
-              "description": "Where the link leads: a path of your app such as `/reports`, a `mailto:` address, or an `https:` URL. Anything else is shown as text."
+              "description": "Where the link leads: a path of your app such as `/reports`, a part of the same page such as `#findings`, a `mailto:` address, or an `https:` URL. Anything else is shown as text."
             },
             {
               "name": "rel",
@@ -452,7 +452,7 @@
               "name": "href",
               "type": "string",
               "required": true,
-              "description": "Where the link leads: a path of your app such as `/reports`, a `mailto:` address, or an `https:` URL. Anything else is shown as text."
+              "description": "Where the link leads: a path of your app such as `/reports`, a part of the same page such as `#findings`, a `mailto:` address, or an `https:` URL. Anything else is shown as text."
             },
             {
               "name": "rel",
@@ -475,7 +475,7 @@
               "name": "href",
               "type": "string",
               "required": true,
-              "description": "Where the link leads: a path of your app such as `/reports`, a `mailto:` address, or an `https:` URL. Anything else is shown as text."
+              "description": "Where the link leads: a path of your app such as `/reports`, a part of the same page such as `#findings`, a `mailto:` address, or an `https:` URL. Anything else is shown as text."
             },
             {
               "name": "rel",
@@ -2777,8 +2777,8 @@
     {
       "name": "Link",
       "import": "minerva-ui-lib/components/link",
-      "purpose": "Going to another page: a page in the app, a help address, a privacy notice.",
-      "useWhen": "Going to another page: a page in the app, a help address, a privacy notice. It works in a sentence and on its own.",
+      "purpose": "Going to another page, or to a part of this one: a page in the app, `#findings`, a help address, a privacy notice.",
+      "useWhen": "Going to another page, or to a part of this one: a page in the app, `#findings`, a help address, a privacy notice. It works in a sentence and on its own.",
       "useInstead": [
         "Starting an action: `Button`.",
         "An address from a reported email: `UntrustedUrl`, which never renders a link.",
@@ -2798,7 +2798,7 @@
               "name": "href",
               "type": "string",
               "required": true,
-              "description": "Where the link leads: a path of your app such as `/reports`, a `mailto:` address, or an `https:` URL. Anything else is shown as text."
+              "description": "Where the link leads: a path of your app such as `/reports`, a part of the same page such as `#findings`, a `mailto:` address, or an `https:` URL. Anything else is shown as text."
             },
             {
               "name": "rel",
@@ -3016,7 +3016,7 @@
               "name": "href",
               "type": "string",
               "required": true,
-              "description": "Where the link leads: a path of your app such as `/reports`, a `mailto:` address, or an `https:` URL. Anything else is shown as text."
+              "description": "Where the link leads: a path of your app such as `/reports`, a part of the same page such as `#findings`, a `mailto:` address, or an `https:` URL. Anything else is shown as text."
             },
             {
               "name": "rel",
@@ -3218,7 +3218,7 @@
               "name": "href",
               "type": "string",
               "required": true,
-              "description": "Where the link leads: a path of your app such as `/reports`, a `mailto:` address, or an `https:` URL. Anything else is shown as text."
+              "description": "Where the link leads: a path of your app such as `/reports`, a part of the same page such as `#findings`, a `mailto:` address, or an `https:` URL. Anything else is shown as text."
             },
             {
               "name": "rel",
@@ -3247,7 +3247,7 @@
               "name": "href",
               "type": "string",
               "required": true,
-              "description": "Where the link leads: a path of your app such as `/reports`, a `mailto:` address, or an `https:` URL. Anything else is shown as text."
+              "description": "Where the link leads: a path of your app such as `/reports`, a part of the same page such as `#findings`, a `mailto:` address, or an `https:` URL. Anything else is shown as text."
             },
             {
               "name": "rel",
@@ -3276,7 +3276,7 @@
               "name": "href",
               "type": "string",
               "required": true,
-              "description": "Where the link leads: a path of your app such as `/reports`, a `mailto:` address, or an `https:` URL. Anything else is shown as text."
+              "description": "Where the link leads: a path of your app such as `/reports`, a part of the same page such as `#findings`, a `mailto:` address, or an `https:` URL. Anything else is shown as text."
             },
             {
               "name": "rel",
@@ -3652,7 +3652,7 @@
       "name": "SafeLink and safeRedirectPath",
       "import": "minerva-ui-lib/security",
       "purpose": "`SafeLink` is a link to one of Minerva's own destinations: a page in the app, a help address, a privacy notice.",
-      "useWhen": "`SafeLink` is a link to one of Minerva's own destinations: a page in the app, a help address, a privacy notice. It allows only same-origin paths, `mailto:` and `https:`. Anything else, such as a `javascript:` URL from a bad API response, renders as plain text.",
+      "useWhen": "`SafeLink` is a link to one of Minerva's own destinations: a page in the app, a help address, a privacy notice. It allows only same-origin paths, parts of the same page such as `#findings`, `mailto:` and `https:`. Anything else, such as a `javascript:` URL from a bad API response, renders as plain text.",
       "useInstead": [
         "An address from a reported email: `UntrustedUrl`, which never renders a link.",
         "An everyday link in the app: `Link`, which is this component under a shorter path.",
@@ -3672,7 +3672,7 @@
               "name": "href",
               "type": "string",
               "required": true,
-              "description": "Where the link leads: a path of your app such as `/reports`, a `mailto:` address, or an `https:` URL. Anything else is shown as text."
+              "description": "Where the link leads: a path of your app such as `/reports`, a part of the same page such as `#findings`, a `mailto:` address, or an `https:` URL. Anything else is shown as text."
             },
             {
               "name": "rel",
@@ -4154,7 +4154,7 @@
               "name": "href",
               "type": "string",
               "required": true,
-              "description": "Where the link leads: a path of your app such as `/reports`, a `mailto:` address, or an `https:` URL. Anything else is shown as text."
+              "description": "Where the link leads: a path of your app such as `/reports`, a part of the same page such as `#findings`, a `mailto:` address, or an `https:` URL. Anything else is shown as text."
             },
             {
               "name": "rel",
@@ -4220,7 +4220,7 @@
               "name": "href",
               "type": "string",
               "required": true,
-              "description": "Where the link leads: a path of your app such as `/reports`, a `mailto:` address, or an `https:` URL. Anything else is shown as text."
+              "description": "Where the link leads: a path of your app such as `/reports`, a part of the same page such as `#findings`, a `mailto:` address, or an `https:` URL. Anything else is shown as text."
             },
             {
               "name": "rel",
@@ -4310,7 +4310,7 @@
               "name": "href",
               "type": "string",
               "required": true,
-              "description": "Where the link leads: a path of your app such as `/reports`, a `mailto:` address, or an `https:` URL. Anything else is shown as text."
+              "description": "Where the link leads: a path of your app such as `/reports`, a part of the same page such as `#findings`, a `mailto:` address, or an `https:` URL. Anything else is shown as text."
             },
             {
               "name": "rel",
@@ -5601,7 +5601,7 @@
               "name": "href",
               "type": "string",
               "required": true,
-              "description": "Where the link leads: a path of your app such as `/reports`, a `mailto:` address, or an `https:` URL. Anything else is shown as text."
+              "description": "Where the link leads: a path of your app such as `/reports`, a part of the same page such as `#findings`, a `mailto:` address, or an `https:` URL. Anything else is shown as text."
             },
             {
               "name": "rel",

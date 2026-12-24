@@ -2,7 +2,7 @@
 
 ## What is it for?
 
-Going to another page: a page in the app, a help address, a privacy notice. It works in a sentence and on its own.
+Going to another page, or to a part of this one: a page in the app, `#findings`, a help address, a privacy notice. It works in a sentence and on its own.
 
 It is `SafeLink` under its everyday name. The target is checked, so a bad value from an API or a translation renders as text and not as a working link.
 
@@ -30,7 +30,7 @@ import { Link } from 'minerva-ui-lib/components/link'
 
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
-| `href` | `string` | required | Where the link leads: a path of your app such as `/reports`, a `mailto:` address, or an `https:` URL. Anything else is shown as text. |
+| `href` | `string` | required | Where the link leads: a path of your app such as `/reports`, a part of the same page such as `#findings`, a `mailto:` address, or an `https:` URL. Anything else is shown as text. |
 | `rel` | `string` | | Your own value is kept. Links to other origins also get `noopener noreferrer`. |
 | `render` | `ReactElement \| ((props: ComponentProps<'a'>) => ReactElement)` | | Renders another element with the checked `href`, such as your router's link. Never set `href` on that element. |
 
