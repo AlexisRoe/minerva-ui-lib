@@ -27,8 +27,8 @@ We will use **B**. The files in `docs/releases/` are the only changelog. The ver
 
 - **Better:** one dependency less, one text for each release, and no second pull request.
 - **Worse:** nothing notices when a change to the package forgets its version. Reviews have to.
-- **Security and privacy:** a pushed tag starts a workflow that can write releases (`contents: write`). It runs only code that is already on `main`, installs nothing and cannot reach npm. When npm staging joins in Phase 8, a tag will also stage a package, but it goes live only after a person approves it with 2FA.
-- **Follow-up work:** npm staging and the SBOM in Phase 8. The owner can add a rule on GitHub that protects `v*` tags from being moved or deleted.
+- **Security and privacy:** a pushed tag starts a workflow that can write releases (`contents: write`). It installs nothing and cannot reach npm. Its check that the tag is on `main` stops mistakes, **not attackers**: GitHub takes the workflow from the tagged commit, so somebody with push access can tag a commit that lacks the check. Only a rule on GitHub about who may create `v*` tags stops that. When npm staging joins in Phase 8, a tag will also stage a package. That job needs the protected `npm-release` environment, which such a commit cannot change, and the package goes live only after a person approves it with 2FA.
+- **Follow-up work:** npm staging and the SBOM in Phase 8. The owner can add a rule on GitHub for `v*` tags: who may create them, and that nobody moves or deletes them. It must be in place before Phase 8.
 
 ## Evidence
 

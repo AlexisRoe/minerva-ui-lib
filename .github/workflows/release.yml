@@ -3,7 +3,8 @@
 # Rules for this file:
 # - Only actions already approved in security.yml, each pinned to a full commit SHA.
 # - No secrets besides the job's own token, no dependency install, no cache.
-# - The tag must be on main, so it only runs code that was reviewed and tested there.
+# - The tag must be on main. This stops mistakes, not attackers: GitHub takes this file from the tagged
+#   commit. Who may create v* tags is decided by a rule on GitHub.
 # npm staging joins here in Phase 8 (spec sections 13 and 14).
 name: Release
 

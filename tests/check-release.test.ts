@@ -34,6 +34,11 @@ describe('checkRelease', () => {
     expect(checkRelease({ version: '1.2.3', notes: template, template })).toHaveLength(1 + RELEASE_SECTIONS.length)
   })
 
+  it('refuses the placeholder of the template in the title', () => {
+    const notes = notesFor('1.2.3').replace('First release', '<short title>')
+    expect(checkRelease({ version: '1.2.3', notes, template })).toEqual([expect.stringContaining('placeholder')])
+  })
+
   it('refuses notes that carry the title of another version', () => {
     expect(checkRelease({ version: '1.2.3', notes: notesFor('1.2.30'), template })).toHaveLength(1)
   })
