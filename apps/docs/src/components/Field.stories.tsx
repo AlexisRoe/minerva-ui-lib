@@ -1,5 +1,12 @@
+import { Button } from 'minerva-ui-lib/components/button'
+import { Combobox, ComboboxInput } from 'minerva-ui-lib/components/combobox'
 import { Field, FieldDescription, FieldError, FieldLabel } from 'minerva-ui-lib/components/field'
+import { FileInput } from 'minerva-ui-lib/components/file-input'
 import { Input } from 'minerva-ui-lib/components/input'
+import { InputGroup, InputGroupInput } from 'minerva-ui-lib/components/input-group'
+import { NumberField, NumberFieldDecrement, NumberFieldGroup, NumberFieldIncrement, NumberFieldInput } from 'minerva-ui-lib/components/number-field'
+import { SearchField } from 'minerva-ui-lib/components/search-field'
+import { Select, SelectTrigger, SelectValue } from 'minerva-ui-lib/components/select'
 import { expect, userEvent, waitFor, within } from 'storybook/test'
 import preview from '../../.storybook/preview.tsx'
 
@@ -111,5 +118,42 @@ export const Disabled = meta.story({
     const input = within(canvasElement).getByRole('textbox', { name: 'Help address' })
     await expect(input).toBeDisabled()
     await expect(input).toHaveAccessibleDescription(/Ask an administrator/)
+  },
+})
+
+/** With a mouse, every field on one line is as high as a button, so they line up in a row. */
+export const Heights = meta.story({
+  name: 'As high as a button',
+  globals: { ground: 'paper' },
+  render: () => (
+    <div className="flex w-160 max-w-full flex-wrap items-start gap-2.5 rounded-xl bg-card p-6 shadow-card *:w-44">
+      <Button>Save address</Button>
+      <Input aria-label="Address" defaultValue="help@example.com" />
+      <SearchField aria-label="Search" />
+      <Select items={[{ value: 'week', label: 'Week' }]} defaultValue="week">
+        <SelectTrigger aria-label="Show">
+          <SelectValue />
+        </SelectTrigger>
+      </Select>
+      <Combobox items={['example.com']}>
+        <ComboboxInput aria-label="Domain" />
+      </Combobox>
+      <NumberField defaultValue={30}>
+        <NumberFieldGroup>
+          <NumberFieldDecrement />
+          <NumberFieldInput aria-label="Days" />
+          <NumberFieldIncrement />
+        </NumberFieldGroup>
+      </NumberField>
+      <InputGroup>
+        <InputGroupInput aria-label="Company" />
+      </InputGroup>
+      <FileInput aria-label="Email file" />
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const row = canvasElement.querySelector('[data-slot=button]')?.parentElement as HTMLElement
+    // Base UI adds hidden inputs for the form. They have no data-slot.
+    await expect([...row.querySelectorAll(':scope > [data-slot]')].map((child) => child.getBoundingClientRect().height)).toEqual(Array(8).fill(36))
   },
 })

@@ -30,7 +30,7 @@ export function SelectTrigger({ className, children, ...props }: SelectTriggerPr
       data-slot="select-trigger"
       className={withClassName(
         cn(
-          'flex w-full min-w-0 cursor-pointer items-center justify-between gap-2 rounded-lg border border-input bg-card px-3 py-2 text-left',
+          'flex w-full min-w-0 cursor-pointer items-center justify-between gap-2 rounded-lg border border-input bg-card px-3 py-1.25 text-left',
           'font-body text-body font-light text-card-foreground data-placeholder:text-muted-foreground',
           'min-h-6 pointer-coarse:min-h-11',
           'data-disabled:cursor-default data-disabled:opacity-50',

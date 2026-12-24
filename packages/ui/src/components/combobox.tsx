@@ -44,7 +44,7 @@ export function ComboboxInput({ className, showClear = false, ...props }: Combob
       <ComboboxPrimitive.Input
         data-slot="combobox-input"
         className={cn(
-          'w-full min-w-0 rounded-lg border border-input bg-card py-2 pl-3',
+          'w-full min-w-0 rounded-lg border border-input bg-card py-1.25 pl-3',
           showClear ? 'pr-18 pointer-coarse:pr-24' : 'pr-10 pointer-coarse:pr-12',
           'font-body text-body font-light text-card-foreground placeholder:text-muted-foreground',
           'min-h-6 pointer-coarse:min-h-11 data-disabled:opacity-50',

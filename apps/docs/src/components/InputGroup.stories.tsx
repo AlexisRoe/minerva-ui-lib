@@ -67,7 +67,7 @@ export const OnPaper = meta.story({
     await expect(domain).toHaveAccessibleDescription('The part before the dot.')
     await expectMeasures(group, { radius: '12px', fill: '#FFFFFF' })
     // As high as a plain Input.
-    await expect(group?.getBoundingClientRect().height).toBe(42)
+    await expect(group?.getBoundingClientRect().height).toBe(36)
     // One ring, around the group.
     await userEvent.tab()
     await expect(domain).toHaveFocus()
