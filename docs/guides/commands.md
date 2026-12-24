@@ -1,0 +1,27 @@
+# Commands
+
+Run them from the root of the repository. `pnpm verify` runs all checks in the order CI does.
+
+| Command | What it does |
+| --- | --- |
+| `pnpm check` | Prerequisites for working on this repository |
+| `pnpm dev` | Starts Storybook at http://localhost:6099, with the components loaded from source |
+| `pnpm verify` | Everything CI runs: pins, generated files, contrast, types, lint, tests, builds, both CSP checks |
+| `pnpm check:pinned` | Fails on any version that is not exact |
+| `pnpm check:generated` | Fails if the generated CSS, token names, logo or fonts are stale |
+| `pnpm check:contrast` | Checks every token colour pair. `contrast-exceptions.json` is empty; only the owner may add an exception |
+| `pnpm check:consumer` | Packs the package, installs it in `apps/consumer`, checks types, lint, tests, size budgets, and runs it under the full CSP in Chromium, Firefox and WebKit (run `pnpm build` first) |
+| `pnpm check:docs-csp` | Serves the built Storybook with its `_headers` and fails on any CSP violation in Chromium, Firefox or WebKit (run `pnpm build:docs` first). Locally, `CSP_ENGINES=chromium,webkit` leaves out Firefox if Playwright's build won't start; CI refuses it |
+| `pnpm check:pr` | Checks a pull request's title and description, from `PR_TITLE` and `PR_BODY` |
+| `pnpm generate` | Writes the CSS and the token names for `cn` from `packages/ui/src/lib/tokens.ts`, and the logo from the SVGs in `packages/ui/assets/logo/` |
+| `pnpm fonts` | Installs the font tool and regenerates the woff2 files (ADR 0020) |
+| `pnpm typecheck` | `tsc --noEmit` on every package |
+| `pnpm lint` | `biome ci .` |
+| `pnpm test` | Vitest: unit tests in Node, the app foundation in Chromium, and every story in Chromium with axe |
+| `pnpm test:coverage` | Unit and browser tests with line coverage; fails below 90% in `security/` or the app foundation (spec 12) |
+| `pnpm build` | Builds `packages/ui` with tsdown, publint and attw |
+| `pnpm build:docs` | Builds Storybook (`apps/docs`) and writes its `_headers`. Cloudflare runs this; don't rename it (spec 10.2) |
+| `pnpm format` | Formats the code and applies safe lint fixes |
+| `pnpm screenshots` | Renews the pictures in `docs/screenshots/` for the README (run `pnpm build:docs` first) |
+
+Run one test file: `pnpm test --project unit tests/logo.test.ts`. The projects are `unit`, `browser` and `storybook`.

@@ -153,10 +153,11 @@ minerva-ui-lib/
 ├── docs/design/                 the three source documents
 ├── docs/security/               threat model
 ├── docs/specs/                  feature specs, with TEMPLATE.md
+├── docs/guides/                 how to work here: tasks, tests, documentation
 ├── docs/adr/                    architecture decisions, with 0000-template.md
 ├── scripts/                     check-pinned.mjs and other repository scripts
 ├── .changeset/  .github/  .node-version
-├── SECURITY.md  CONTRIBUTING.md  LICENSE  THIRD-PARTY-NOTICES.md  AGENTS.md
+├── SECURITY.md  README.md  LICENSE  THIRD-PARTY-NOTICES.md  AGENTS.md
 └── pnpm-workspace.yaml
 ```
 
@@ -716,7 +717,7 @@ One source feeds both. People read it in Storybook, agents read the same Markdow
 | --- | --- | --- |
 | Person using the library | Storybook, "Start" | Component page, pattern or view |
 | Agent in an app | `AGENTS.md`, written by `init` | `manifest.json`, then `docs/components/<name>.md` |
-| Person or agent changing the library | `CONTRIBUTING.md` and the root `AGENTS.md` | Component source, its story and test, ADRs |
+| Person or agent changing the library | The root `AGENTS.md`, then the guide in `docs/guides/` that fits the task | Component source, its story and test, ADRs |
 
 - **`AGENTS.md` in the app** is a short pointer to `node_modules/minerva-ui-lib/docs/agents.md`. That file has at most 40 lines: where the docs are, the hard rules, and the commands to check work. It works with any agent, even when nobody approved the skill. `init` creates it only in a project that has no agent instructions yet (rules below).
 - **`manifest.json`**, exported as `minerva-ui-lib/manifest.json`, is generated from the source. For each component: name, import path, one-line purpose, "use when", "use instead", allowed grounds, parts, props with types and defaults, data attributes, docs path and Storybook link. For each token: name, class, value, role. CI fails if it is stale.
@@ -745,7 +746,7 @@ One source feeds both. People read it in Storybook, agents read the same Markdow
 
 Not allowed at any step, each with its reason in the guide: hex values or arbitrary colours, copying files out of `node_modules`, imports from paths that are not exported, overriding focus styles, and opening up the components from section 8.2.
 
-**Changing the library** is covered by recipes in `CONTRIBUTING.md`: add a variant, add a component, change a token, add an icon, add a language, update a component from shadcn. Each lists the files to touch, the commands to run and the proof the pull request needs. Comments in the source explain why, not what, above all where security or accessibility requires unusual code.
+**Changing the library** is covered by recipes in `docs/guides/`: add a variant, add a component, change a token, add an icon, add a language, update a component from shadcn. Each lists the files to touch, the commands to run and the proof the pull request needs. Comments in the source explain why, not what, above all where security or accessibility requires unusual code.
 
 **Error messages teach.** Development errors and `doctor` say what is wrong, why it matters and what to do, with the docs path.
 
