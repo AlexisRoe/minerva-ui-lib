@@ -225,8 +225,10 @@ function checkRules(root: string, files: ReadonlyMap<string, string>): Finding[]
 function checkIcons(root: string): Finding[] {
   const page = join(root, 'index.html')
   if (!existsSync(page)) return [problem('There is no index.html, so the app has no page and no icons.', 'pnpm exec minerva-ui-lib init')]
-  const html = readFileSync(page, 'utf8').replace(/<!--[\s\S]*?-->/g, '')
-  const links = [...html.matchAll(/<link\b[^>]*>/gi)].map(([tag]) => ({
+  const html = readFileSync(page, 'utf8')
+  // Comments are matched too, so that a tag inside one is not. An open comment hides the rest, as in a browser.
+  const tags = [...html.matchAll(/<!--[\s\S]*?(?:-->|$)|<link\b[^>]*>/gi)].map(([text]) => text).filter((text) => !text.startsWith('<!--'))
+  const links = tags.map((tag) => ({
     rel: /\srel\s*=\s*["']?([^"'>]+)/i.exec(tag)?.[1]?.toLowerCase().trim().split(/\s+/) ?? [],
     href: /\shref\s*=\s*["']?([^"'\s>]+)/i.exec(tag)?.[1] ?? '',
   }))

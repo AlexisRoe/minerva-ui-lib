@@ -152,6 +152,11 @@ describe('the page', () => {
     expect(await problems()).toEqual([expect.stringContaining('public/icon.x is missing'), expect.stringContaining('rel="apple-touch-icon"')])
   })
 
+  it.each(['-->', ''])('does not count a tag inside a comment that ends with "%s"', async (end) => {
+    write('index.html', `<link rel="icon" href="/icon.x"><link rel="manifest" href="/manifest.x"><!-- <link rel="apple-touch-icon" href="/x"> ${end}`)
+    expect(await problems()).toEqual([expect.stringContaining('rel="apple-touch-icon"')])
+  })
+
   it('only notes that agents are not pointed to the documentation', async () => {
     rmSync(join(root, 'AGENTS.md'))
     expect(await problems()).toEqual([])
