@@ -862,7 +862,7 @@ If a budget proves wrong after an honest attempt, report the measured number and
 
 1. A pull request raises the version and adds `docs/releases/vX.Y.Z.md`. The owner merges it.
 2. The tag `vX.Y.Z` on that commit starts `release.yml` **[built]**. It runs every gate and packs one tarball in a job **without** publish rights. A second job publishes the notes as the GitHub release, with the tarball, its checksum and the SBOM ([ADR 0039](../adr/0039-stage-on-npm-from-the-release-workflow.md)).
-3. A third job, in the protected `npm-release` environment, downloads that exact tarball and runs `npm stage publish` with `id-token: write` **[built, unverified]**. It is skipped for the first version.
+3. A third job, in the protected `npm-release` environment, downloads that exact tarball and runs `npm stage publish` with `id-token: write` **[verified with 0.1.1]**. It is skipped for the first version.
 4. A maintainer inspects the staged package and approves it with 2FA. Only then does it go live.
 
 **Requirements:**

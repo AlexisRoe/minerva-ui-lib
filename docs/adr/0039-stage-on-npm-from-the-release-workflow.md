@@ -32,10 +32,10 @@ We will build and test in a job that can write nothing, and publish in two small
 ## Evidence
 
 - `npm stage publish --dry-run` accepted the tarball, with npm 11.21.3 on 24 December 2026.
-- **Not verified:** staging through OIDC. It runs for the first time with the second version.
+- **Staging through OIDC works,** seen with 0.1.1 on 24 December 2026: the job staged the version, the owner approved it, and the file on npm is the tested one (SHA-256 `11c1b9f3…c5209550`). Its provenance names `release.yml`, the tag `v0.1.1` and the commit `e960c94`.
 - **Corrected on 24 December 2026:** this record said that npm can stage only a package that exists. npm can stage a new one too, and then publishes an empty `0.0.0-stage`, as it did for this package. The decision stays: without the package there are no settings for a trusted publisher.
 - `e-ink-ui-lib` stages with the same npm version and an environment of its own.
 
 ## Review
 
-After the second version, the first one that is really staged.
+Done with 0.1.1, the first staged version: no change. Next, if npm or GitHub changes how staging works.
