@@ -1,0 +1,23 @@
+{
+  "generator": 2,
+  "out": "templates/public",
+  "input": "8491c8dbfbfe8d5499365775d2c31ecd1142065cdf3810a8acca7125315297e7",
+  "files": {
+    "favicon.svg": "79c03d6b972774c9330822f07ceeb7cf878e5155562afd5abc88fb4a374040da",
+    "favicon.ico": "e2a8e33aab37e2d50607b9fa5df6040bdbf4f5f4f4e6a3364bfddeac8c2b197b",
+    "apple-touch-icon.png": "efb5e239f8284a150689d7365797e6269f96c1cc878c783e5ce72a30944f6582",
+    "icons/icon-192.png": "b1706ba5326ecab3ebe785e969619cce18d5c06459b4d5d4c47ce5e93f3541d1",
+    "icons/icon-512.png": "aeb6b240651e3d3b7220d104cc361a04635a13fd7a72c8a34e7eee6269c259b1",
+    "icons/maskable-512.png": "1bd23f3e671f4a0cc54277548a06f7df81171eea0218f0c1a49e83eb50a3d997",
+    "site.webmanifest": "bf429bd17618aae7026fddbf6ecfcc4d511856771d18a7ac6e77d131c899e060",
+    "icons/outlook-16.png": "ccce96e2e657e7410691ff363714ff4849d2dccbedb7c21c5aadcec63298dd3c",
+    "icons/outlook-20.png": "18897a8a100d3723ffe93435a345f100b32e9439715b6c8d15507c9ff1889e77",
+    "icons/outlook-24.png": "96c097f7e67f6dbb78e7573d956f2448e0da83fac794ad200d959c3e7e7a7a25",
+    "icons/outlook-32.png": "0e0b59a883a277040b929d25edeede201d18b5b5d9bdcb0d7d21c7eb0f37892f",
+    "icons/outlook-40.png": "57e5875635f048cf615d44da34e16052c2bd710d615841e399861dbc06019d6e",
+    "icons/outlook-48.png": "91d5e519180866e94ca108851ae7163c423a19754db16d240abbdb1a783794b3",
+    "icons/outlook-64.png": "772cd0b144461fb6f55639c28479f00aad3c2b40cd4cadeedd9face02dd067fe",
+    "icons/outlook-80.png": "8919be2fbc033851443b00d40ffd8b6cebaadcdbd92aba5c08d55e46ea5e10da",
+    "icons/outlook-128.png": "57c8985c3f26b8e7de8cc9e512085822caf84e42b6224bf1177c8a84b9209f63"
+  }
+}

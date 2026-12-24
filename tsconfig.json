@@ -27,9 +27,6 @@
     "packages/ui/tests/**/*.ts",
     "packages/ui/tests/**/*.tsx",
     "tools/fonts/settings.ts"
-  ],
-  // generate-icons.ts imports sharp, which arrives with the CLI in Phase 7 (spec section 6.6).
-  // It moves to packages/ui/src/cli/icons.ts then and is type-checked from there.
-  // tools/fonts/subset.ts imports subset-font, which only `pnpm fonts` installs.
-  "exclude": ["scripts/generate-icons.ts"]
+    // Not tools/fonts/subset.ts: it imports subset-font, which only `pnpm fonts` installs.
+  ]
 }
