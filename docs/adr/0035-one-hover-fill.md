@@ -21,7 +21,7 @@ Quiet controls used `muted` on hover, rows and tiles used `accent`. On Paper nei
 
 We will use **A**. `accent` is the fill of everything hovered or highlighted, and `chip-end` on Paper: 1.09:1 on Paper, 1.20:1 on white. Midnight keeps its value. `muted` stays a surface.
 
-Muted text would have 4.24:1 on this fill, below AA. So in table rows and in options, it turns to full ink while they are highlighted.
+Muted text would have 4.24:1 on this fill, below AA. So in table rows, options and menu entries, it turns to full ink while they are highlighted.
 
 ## Consequences
 
