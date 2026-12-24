@@ -13,6 +13,7 @@ Nothing beyond this file is required up front. Don't read whole folders.
 | Any change | [Tasks and pull requests](docs/guides/tasks-and-pull-requests.md), [commits](docs/guides/commits.md) |
 | Feature or fix | [Testing](docs/guides/testing.md): list the cases before you build |
 | Component or layout | Its page in `packages/ui/docs/components/`, [DESIGN.md](docs/design/DESIGN.md) |
+| Reviewing a pull request | [Reviewing](docs/guides/reviewing-pull-requests.md). Change nothing |
 | Comments, stories, Markdown | [Documentation](docs/guides/documentation.md) |
 | Untrusted content, links, headers, storage, dependencies, CI | [Security checklist](docs/guides/security-checklist.md) |
 | A release, or any package change from 1.0.0 on | [Releases](docs/releases/README.md) |

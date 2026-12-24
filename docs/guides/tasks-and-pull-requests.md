@@ -18,6 +18,8 @@ How a task becomes a merged change. For people and agents.
 9. **The owner merges.** Don't merge yourself, unless the owner said so for this pull request.
 10. **Push the tag** after the merge, if the pull request prepared a release.
 
+An agent that did not write the change can review it first: [Reviewing pull requests](reviewing-pull-requests.md).
+
 ## The description
 
 Use every section of the [template](../../.github/pull_request_template.md). CI fails if "Original task", "Work done", "Proof" or "Risk" is empty.
