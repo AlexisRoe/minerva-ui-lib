@@ -28,6 +28,8 @@
     "check:contrast": "node scripts/check-contrast.ts",
     "check:consumer": "node scripts/check-consumer.ts",
     "check:docs-csp": "node scripts/check-docs-csp.ts",
+    "check:pr": "node scripts/check-pr.ts",
+    "screenshots": "node scripts/screenshots.ts",
     "generate": "node scripts/generate-css.ts && node scripts/generate-logo.ts",
     "fonts": "pnpm --dir tools/fonts install --frozen-lockfile && node tools/fonts/subset.ts",
     "typecheck": "tsc --noEmit -p tsconfig.json && pnpm -r --if-present typecheck",

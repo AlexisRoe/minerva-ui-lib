@@ -1,0 +1,40 @@
+# The title and description of a pull request (docs/guides/tasks-and-pull-requests.md).
+#
+# Rules for this file:
+# - Only actions already approved in security.yml, each pinned to a full commit SHA.
+# - No secrets, no pull_request_target, no dependency install.
+# - Title and description are untrusted. They reach the script through `env`, never through `run`.
+name: Pull request
+
+on:
+  pull_request:
+    # `edited` runs it again after the title or description is corrected.
+    types: [opened, edited, synchronize, reopened]
+
+permissions: {}
+
+concurrency:
+  group: pr-checks-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  description:
+    name: Title and description
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
+        with:
+          install: false
+          node-version-file: .node-version
+      - name: Check
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+        run: node scripts/check-pr.ts
