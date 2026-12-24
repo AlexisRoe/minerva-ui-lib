@@ -27,8 +27,9 @@ const entries: Record<string, { code: string; budget: number; mustNotContain: st
   },
   providers: {
     code: "export { MinervaProviders } from 'minerva-ui-lib/app'\nexport { createI18n } from 'minerva-ui-lib/i18n'\nexport { createQueryClient } from 'minerva-ui-lib/query'\n",
-    // Raised from 45 KB by the owner, 23 December 2026 (ADR 0030).
-    budget: 62 * KB,
+    // Raised from 45 KB by the owner, 23 December 2026 (ADR 0030), and from 62 KB on 24 December 2026,
+    // for the library's words in German and Spanish.
+    budget: 64 * KB,
     mustNotContain: ['dialog-content', 'RouterProvider', 'ScrollRestoration'],
   },
 }

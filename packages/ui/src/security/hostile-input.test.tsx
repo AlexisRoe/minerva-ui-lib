@@ -115,6 +115,9 @@ describe('SafeLink', () => {
     ['same-origin path', '/reports'],
     ['mailto address', 'mailto:help@example.com'],
     ['mailto with a subject', 'mailto:help@example.com?subject=Report'],
+    ['part of the same page', '#signals'],
+    ['part of the same page with an encoded name', `#${encodeURIComponent('übersicht')}`],
+    ['part of the same page that looks like a script', '#javascript:alert(1)'],
   ])('links a %s without adding rel', (_name, href) => {
     const html = render(<SafeLink href={href}>Help</SafeLink>)
     expect(html).toMatch(/^<a /)
@@ -179,6 +182,13 @@ describe('SafeLink', () => {
     ['encoded double slash', '/%2F%2Fevil.example'],
     ['relative path', 'reports'],
     ['empty string', ''],
+    ['fragment without a name', '#'],
+    ['fragment with a space', '#my signals'],
+    ['fragment with a leading space', ' #signals'],
+    ['fragment with an encoded line feed', '#a%0Ab'],
+    ['fragment with a double-encoded null character', '#a%2500'],
+    ['fragment with malformed encoding', '#%E0%A4%A'],
+    ['fragment with a tab', '#a\tb'],
   ])('renders text, never a link, for a %s', (_name, href) => {
     const html = render(<SafeLink href={href}>Open</SafeLink>)
     expect(html).toBe('<span data-slot="safe-link" data-blocked="" class="text-foreground">Open</span>')

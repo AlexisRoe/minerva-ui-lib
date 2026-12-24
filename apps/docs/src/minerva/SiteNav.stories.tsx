@@ -177,6 +177,56 @@ export const Follow = meta.story({
   },
 })
 
+/** On a site with one page, a link in the menu closes it and the page moves to the section, under the bar and not behind it. */
+export const FollowOnSamePage = meta.story({
+  name: 'A link in the menu to a part of the page',
+  tags: ['test-only'],
+  globals: { ground: 'paper', viewport: phone },
+  render: () => (
+    <div className="p-4">
+      <SiteNav>
+        <SiteNavBrand>
+          <Link href="/" aria-label="Minerva, start page">
+            <Logo size={24} />
+          </Link>
+        </SiteNavBrand>
+        <SiteNavActions>
+          <SiteNavMenu>
+            <NavigationMenu className="max-w-none flex-none">
+              <NavigationMenuList className="flex-col items-stretch">
+                <NavigationMenuItem>
+                  <NavigationMenuLink href="#findings">Findings</NavigationMenuLink>
+                </NavigationMenuItem>
+              </NavigationMenuList>
+            </NavigationMenu>
+          </SiteNavMenu>
+        </SiteNavActions>
+      </SiteNav>
+      <div className="h-[200vh]" />
+      <section id="findings" aria-label="Findings" className="h-[200vh] scroll-mt-24">
+        The address of the sender is new.
+      </section>
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Menu' }))
+    const menu = await screen.findByRole('dialog', { name: 'Menu' })
+    // Vitest's page has a <base>, and with one, "#findings" leads to another address.
+    const base = document.querySelector('base')
+    const next = base?.nextSibling ?? null
+    const parent = base?.parentNode
+    base?.remove()
+    try {
+      await userEvent.click(within(menu).getByRole('link', { name: 'Findings' }))
+      await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+    } finally {
+      if (base) parent?.insertBefore(base, next)
+    }
+    await waitFor(() => expect(Math.round(canvas.getByRole('region', { name: 'Findings' }).getBoundingClientRect().top)).toBe(96))
+    window.history.replaceState(null, '', window.location.pathname + window.location.search)
+  },
+})
+
 /** For a small site with few sections and nothing to start: only the logo and the sections. */
 export const WithoutAction = meta.story({
   name: 'Without an action',

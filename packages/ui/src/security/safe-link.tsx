@@ -5,7 +5,7 @@ import { checkLinkTarget } from './paths.ts'
 
 /** Every prop of `<a>`, and these. */
 export type SafeLinkProps = Omit<ComponentProps<'a'>, 'href'> & {
-  /** Where the link leads: a path of your app such as `/reports`, a `mailto:` address, or an `https:` URL. Anything else is shown as text. */
+  /** Where the link leads: a path of your app such as `/reports`, a part of the same page such as `#findings`, a `mailto:` address, or an `https:` URL. Anything else is shown as text. */
   href: string
   /** Your own value is kept. Links to other origins also get `noopener noreferrer`. */
   rel?: string | undefined
@@ -60,7 +60,7 @@ export function SafeLink({ href, rel, className, render, children, ref, ...props
     console.warn(
       ownHref
         ? "SafeLink: the element in `render` sets its own href, which would bypass the check, so it renders as text. Pass the target as SafeLink's href."
-        : `SafeLink: "${String(href)}" is not a same-origin path, mailto: or https: address, so it renders as text (docs/components/safe-link.md).`,
+        : `SafeLink: "${String(href)}" is not a same-origin path, #part of the page, mailto: or https: address, so it renders as text (docs/components/safe-link.md).`,
     )
   }
   return (

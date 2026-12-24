@@ -78,6 +78,22 @@ export const WithRouter = meta.story({
   },
 })
 
+/** For a part of the same page, such as the sections of a website with one page. */
+export const SamePage = meta.story({
+  name: 'A part of the same page',
+  render: () => (
+    <div className="flex w-80 flex-col gap-3 font-body text-body text-foreground">
+      <SafeLink href="#findings">Findings</SafeLink>
+      <p id="findings">The address of the sender is new.</p>
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    const link = canvas.getByRole('link', { name: 'Findings' })
+    await expect(link).toHaveAttribute('href', '#findings')
+    await expect(link).not.toHaveAttribute('rel')
+  },
+})
+
 /** The same links on Midnight. */
 export const OnMidnight = OnPaper.extend({ name: 'Allowed and refused targets on Midnight', globals: { ground: 'night' } })
 
