@@ -12,7 +12,7 @@ Pull requests are squashed, so **the title becomes the commit on `main`**. CI ch
 
 ## Types
 
-| Type | For | Version after 1.0.0 |
+| Type | For | [Version](../releases/README.md) from 1.0.0 on |
 | --- | --- | --- |
 | `feat` | Something new for people who use the library | minor |
 | `fix` | Something that was wrong | patch |

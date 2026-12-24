@@ -1,0 +1,61 @@
+# Releases
+
+One file for each version, `vX.Y.Z.md`. When its tag arrives on GitHub, the [release workflow](../../.github/workflows/release.yml) publishes the file as the GitHub release. These files are the changelog; there is no second one ([ADR 0036](../adr/0036-release-notes-and-tags.md)).
+
+## When
+
+- **Before 1.0.0:** when the owner asks for a release.
+- **From 1.0.0 on:** every change to the npm package is a release. A merge that changes only docs for this repository, CI, Storybook or tests is none.
+
+"The package" is everything that `packages/ui` ships, its `docs/` and `README.md` included.
+
+## Which version
+
+| Change | From 1.0.0 on | Before 1.0.0 |
+| --- | --- | --- |
+| Apps must change something: a removed export, a renamed token, a stricter header, a raised peer range | major | minor |
+| Something new, and nothing breaks | minor | minor |
+| A fix, a faster or safer version, corrected docs | patch | patch |
+
+The highest one counts. The [commit types](../guides/commits.md) say the same.
+
+## Prepare, in the pull request of the task
+
+1. Raise `version` in `packages/ui/package.json`.
+2. Copy [`TEMPLATE.md`](TEMPLATE.md) to `docs/releases/vX.Y.Z.md` and fill in every section.
+3. Run `pnpm check:release`. CI does the same.
+
+If another pull request took the number first, take the next one.
+
+## Release, after the merge
+
+Agents do this when the owner asks for it or the task includes a release. The tag belongs on the commit on `main`, never on the branch.
+
+```bash
+git fetch origin main
+git switch --detach origin/main
+pnpm check:release vX.Y.Z
+git tag -a vX.Y.Z -m "vX.Y.Z"
+git push origin vX.Y.Z
+```
+
+Then watch the workflow, and look at the result:
+
+```bash
+gh run watch "$(gh run list --workflow release.yml --limit 1 --json databaseId --jq '.[0].databaseId')"
+gh release view vX.Y.Z
+```
+
+A version with a suffix, such as `1.0.0-beta.1`, becomes a pre-release.
+
+**npm is not part of this yet.** The workflow will stage the package on npm from Phase 8 of the [specification](../specs/INITIAL.md) on. Until then, only the owner publishes.
+
+## Something is wrong
+
+| Problem | Do |
+| --- | --- |
+| The workflow failed before the GitHub release existed | Fix the cause. If the tagged commit is fine, run the workflow again. Otherwise release the next patch version |
+| The text has a mistake | Correct the file in a pull request, then `gh release edit vX.Y.Z --notes-file docs/releases/vX.Y.Z.md` |
+| The version is broken | Release the next patch version, and say so in both texts |
+
+**Never move, delete or push a tag again.** People and tools may already rely on it.

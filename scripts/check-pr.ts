@@ -10,6 +10,7 @@
  */
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
+import { unfilledSections } from './lib/markdown-sections.ts'
 
 /** The commit types this repository uses. */
 export const COMMIT_TYPES = ['feat', 'fix', 'docs', 'refactor', 'perf', 'test', 'build', 'ci', 'chore', 'style', 'revert'] as const
@@ -30,46 +31,9 @@ export function checkTitle(title: string): string[] {
   return problems
 }
 
-/** The text without HTML comments. A comment that never closes hides the rest, as on GitHub. */
-function withoutComments(text: string): string {
-  return text
-    .split('<!--')
-    .map((part, index) => {
-      if (index === 0) return part
-      const end = part.indexOf('-->')
-      return end === -1 ? '' : part.slice(end + 3)
-    })
-    .join('')
-}
-
-/** The lines of each section, by heading. Only the template's own headings start a section. */
-function sections(text: string, headings: readonly string[]): Map<string, string[]> {
-  const found = new Map<string, string[]>()
-  let current: string[] | undefined
-  for (const raw of withoutComments(text).split(/\r?\n/)) {
-    const line = raw.trim()
-    const heading = line.startsWith('## ') ? line.slice(3).trim() : undefined
-    if (heading !== undefined && headings.includes(heading)) {
-      current = found.get(heading) ?? []
-      found.set(heading, current)
-    } else if (line !== '') current?.push(line)
-  }
-  return found
-}
-
 /** Problems with a description: a required section that is missing, or as empty as in the template. */
 export function checkBody(body: string, template: string): string[] {
-  const headings = [...withoutComments(template).matchAll(/^## (.+)$/gm)].map((match) => (match[1] ?? '').trim())
-  const empty = sections(template, headings)
-  const written = sections(body, headings)
-  const problems: string[] = []
-  for (const name of REQUIRED_SECTIONS) {
-    const lines = written.get(name)
-    if (!lines) problems.push(`The section "## ${name}" is missing.`)
-    else if (lines.every((line) => empty.get(name)?.includes(line)))
-      problems.push(`The section "## ${name}" is not filled in. Write "None" if nothing applies.`)
-  }
-  return problems
+  return unfilledSections(body, template, REQUIRED_SECTIONS)
 }
 
 if (import.meta.main) {

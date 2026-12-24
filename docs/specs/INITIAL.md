@@ -19,7 +19,7 @@ The shared UI library for every Minerva frontend. This file is written for the c
 3. **Never invent a design value.** If the tokens, `DESIGN.md` and section 5 are all silent, use the closest token, add a line to `docs/design/OPEN-QUESTIONS.md`, and continue. Once decided, the line goes: the result belongs in the document or code it concerns, with an ADR if it is hard to reverse.
 4. **Never weaken a check to make it pass.** No `unsafe-inline`, no `unsafe-eval`, no `biome-ignore` on a security rule, no skipped test. If a check cannot pass, stop and report.
 5. **Ask before adding a runtime dependency** that section 3 does not list.
-6. **Do not publish, deploy, push tags, or create npm or Cloudflare credentials.** A person does that.
+6. **Do not publish to npm, deploy, or create npm or Cloudflare credentials.** A person does that. Release tags are allowed when the owner asks or the task includes a release ([ADR 0036](../adr/0036-release-notes-and-tags.md)).
 7. **Look up current docs** for any API you are unsure of. Several of these versions are weeks old.
 8. **Keep the trail.** Fill in every section of `.github/pull_request_template.md`, also when you create the pull request from the command line. Quote the original task word for word. Give each requirement checkable proof with real output, and write "Not verified" where you have none. Never tick a box you did not check.
 9. Items marked **[verified]** were tested in a prototype on 22 December 2026. Items marked **[unverified]** must be tested before you rely on them.
@@ -109,7 +109,7 @@ One `pnpm add minerva-ui-lib`, followed by one explicit `init` command, gives a 
 | `sharp` | 0.35.6 | `^0.35.0` | optional peer, icon generator only |
 | `publint`, `@arethetypeswrong/core` | 0.3.25, 0.18.x | same major | dev |
 | `playwright`, `axe-core`, `@testing-library/react` | 1.66, 4.14, 16.3 | same major | dev |
-| `size-limit`, `knip`, `@changesets/cli` | 14.3, 6.57, 3.2 | same major | dev |
+| `size-limit`, `knip` | 14.3, 6.57 | same major | dev |
 
 - **Runtime:** Node.js 26 or newer, the active LTS line since October 2026. The prototype type-checked, built, tested and ran Storybook on 26.15.1 **[verified]**. Use Node 26 in CI, `"engines": { "node": ">=26.0.0" }` in the package, and `@types/node` 26.
 - **Package manager:** pnpm 12, pinned in `packageManager`. Node 26 no longer includes Corepack, so never rely on it, in docs or in CI.
@@ -156,7 +156,8 @@ minerva-ui-lib/
 ├── docs/guides/                 how to work here: tasks, tests, documentation
 ├── docs/adr/                    architecture decisions, with 0000-template.md
 ├── scripts/                     check-pinned.mjs and other repository scripts
-├── .changeset/  .github/  .node-version
+├── docs/releases/               release notes, one file for each version
+├── .github/  .node-version
 ├── SECURITY.md  README.md  LICENSE  THIRD-PARTY-NOTICES.md  AGENTS.md
 └── pnpm-workspace.yaml
 ```
@@ -220,7 +221,7 @@ Also:
 3. **`contrast-exceptions.json` is empty.** Never add an entry without the owner's approval. An entry whose pair passes must be removed, and the script fails until it is.
 4. **Do not claim WCAG AA conformance** because of this check alone. It says nothing about keyboard use, screen readers or pairs that are not listed.
 
-A later colour change is a minor release before 1.0, with a changelog entry and refreshed screenshots.
+A later colour change is a minor release before 1.0, with release notes and refreshed screenshots.
 
 `--color-night-ink-dim` is for the edges of controls, never for text.
 
@@ -610,7 +611,7 @@ Everything needed to use the library works offline, in the version that is insta
 | `docs/adapting.md`: how to adapt components, step by step | People and agents |
 | `manifest.json`: every component and token, generated | Agents and tools |
 | `skills/minerva-ui-lib/SKILL.md` | Coding agents |
-| `CHANGELOG.md` with migration notes | Both |
+| Release notes with migration steps: not in the package, on GitHub from `docs/releases/` | Both |
 
 - pnpm 12.11 and newer finds `skills/<name>/SKILL.md` in direct dependencies and links it into `.claude/skills` **after** the user runs `pnpm approve minerva-ui-lib`. pnpm lists the skill as awaiting approval on install **[verified]**.
 - Keep `SKILL.md` under 200 lines: hard rules, an import map, and pointers to `docs/`.
@@ -848,13 +849,13 @@ If a budget proves wrong after an honest attempt, report the measured number and
 
 ## 13. Versioning and release
 
-- Semantic versioning through Changesets. Below 1.0, breaking changes go in a minor version with a migration note.
+- Semantic versioning, with one file of release notes for each version in `docs/releases/` ([ADR 0036](../adr/0036-release-notes-and-tags.md)). Below 1.0, breaking changes go in a minor version with a migration note. From 1.0.0 on, every change to the package is a release.
 - Breaking changes include: a removed export, a renamed token, a stricter header, a raised peer range.
 
 **Release flow (GitHub Actions):**
 
-1. A pull request merges with a changeset. Changesets opens a "Version packages" pull request.
-2. A maintainer merges it. The workflow runs every gate and packs one tarball in a job **without** publish rights.
+1. A pull request raises the version and adds `docs/releases/vX.Y.Z.md`. The owner merges it.
+2. The tag `vX.Y.Z` on that commit starts `release.yml`, which publishes the file as the GitHub release **[built]**. The rest comes in Phase 8: the workflow runs every gate and packs one tarball in a job **without** publish rights.
 3. A second job, in a protected `npm-release` environment, downloads that exact tarball and runs `npm stage publish` with `id-token: write`.
 4. A maintainer inspects the staged package and approves it with 2FA. Only then does it go live.
 
@@ -883,7 +884,7 @@ Staged publishing works only for a package that already exists. The owner publis
 | **5. App foundation** | Section 7, `/vitest` preset | Consumer app uses every factory. `resetClientState` test passes. |
 | **6. Minerva components and views** | Section 6.4, icons, logo slot, and the patterns and views from 10.1 | Stories test the measurements. Every view passes axe at 320px and 1280px. |
 | **7. CLI and docs** | `check`, `init`, `doctor`, `icons`, Markdown docs, skill, remaining Storybook pages, the toolbar switches for language and reduced motion (10.1) | Section 11 works in an empty folder. The icon tests from 6.6 pass on Linux, macOS and Windows. At least 13 of 15 agent runs from 10.3 pass, and one new developer completes the tasks. Every example type-checks. |
-| **8. Release readiness** | Release workflow, SBOM, changelog, `0.1.0` tarball | Every gate in section 12 passes. A person has the publish checklist. |
+| **8. Release readiness** | npm staging in `release.yml`, with the flow and requirements of section 13 (`e-ink-ui-lib` has a working example), SBOM, release notes, `0.1.0` tarball | Every gate in section 12 passes. A person has the publish checklist: publish the first version by hand, set up the trusted publisher that may only stage, create the protected `npm-release` environment. |
 
 **Stop for the owner's review after Phases 0, 2 and 8.** Phase 2 matters most: it proves the packaging, CSS, CSP and build together while changes are still cheap.
 

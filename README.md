@@ -152,6 +152,7 @@ More in [Architecture](docs/architecture.md).
 | Change the library | [`AGENTS.md`](AGENTS.md), for people too, and the [guides](docs/guides) |
 | Understand how it is built | [Architecture](docs/architecture.md) and the [specification](docs/specs/INITIAL.md) |
 | Know why something was decided | [Decision records](docs/adr) |
+| See what changed | [Releases](docs/releases) |
 | Keep it running | [Maintenance](docs/maintenance.md) |
 | Hear how it started | [Start with a name](docs/HOW-TO-STARTERGUIDE.md) |
 
