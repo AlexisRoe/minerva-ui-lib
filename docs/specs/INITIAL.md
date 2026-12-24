@@ -628,6 +628,7 @@ Storybook (`apps/docs`) is the workshop, the visual reference, the test bench an
 | Section | Contents |
 | --- | --- |
 | **Start** | What Minerva UI is, installing, the two grounds, writing style |
+| **Guides** | The other guides that ship with the package: adapting, forms, tokens, routing, data, stores, languages, testing, security, deployment headers |
 | **Foundations** | Colours, typography, spacing, radius, shadows, surfaces and elevation, hairline grid, focus rings, motion, icons, logo |
 | **Components** | Section 6.3, one page each: variants, states, props, keyboard use, do and don't |
 | **Minerva** | Section 6.4, including the Midnight components |

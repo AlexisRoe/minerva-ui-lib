@@ -6,13 +6,14 @@
  * its build, because its policy lets only Outlook frame it.
  */
 import { execFile } from 'node:child_process'
-import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { copyFileSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { basename, join } from 'node:path'
+import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { promisify } from 'node:util'
 import { chromium } from 'playwright'
 import { watchViolations } from './lib/csp-probe.ts'
+import { APP_CHECKS, createApp, packLibrary, run, together } from './lib/new-app.ts'
 import { serveStatic } from './lib/static-server.ts'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
@@ -20,17 +21,6 @@ const work = mkdtempSync(join(tmpdir(), 'minerva-init-'))
 process.on('exit', () => rmSync(work, { recursive: true, force: true }))
 
 const execute = promisify(execFile)
-
-/** Runs pnpm and prints its output in one piece, because several commands run at the same time. */
-async function run(cwd: string, ...args: string[]): Promise<void> {
-  const started = Date.now()
-  const { ok, output } = await execute('pnpm', args, { cwd, maxBuffer: 64 * 1024 * 1024 }).then(
-    ({ stdout, stderr }) => ({ ok: true, output: stdout + stderr }),
-    (error: { stdout: string; stderr: string }) => ({ ok: false, output: error.stdout + error.stderr }),
-  )
-  console.log(`\n${basename(cwd)} $ pnpm ${args.join(' ')}   (${((Date.now() - started) / 1000).toFixed(1)}s)\n${output.trimEnd()}`)
-  if (!ok) throw new Error(`"pnpm ${args.join(' ')}" failed in the new ${basename(cwd)}. Its output is above.`)
-}
 
 /** Runs a command that must fail, and returns what it printed. */
 async function refused(cwd: string, ...args: string[]): Promise<string> {
@@ -42,23 +32,10 @@ async function refused(cwd: string, ...args: string[]): Promise<string> {
   return output
 }
 
-/** Waits for all of them, so no command still runs in a folder that is about to be deleted. */
-async function together(tasks: readonly Promise<unknown>[]): Promise<void> {
-  const failed = (await Promise.allSettled(tasks)).filter((result) => result.status === 'rejected')
-  if (failed.length > 0) throw new Error(failed.map(({ reason }) => (reason as Error).message).join('\n'))
-}
-
-async function createApp(profile: 'app' | 'outlook-addin'): Promise<string> {
+async function checkedApp(profile: 'app' | 'outlook-addin'): Promise<string> {
   const app = join(work, profile)
-  mkdirSync(join(app, '.pack'), { recursive: true })
-  copyFileSync(join(work, 'minerva-ui-lib.tgz'), join(app, '.pack/minerva-ui-lib.tgz'))
-  await run(app, 'init')
-  await run(app, 'add', '--save-exact', './.pack/minerva-ui-lib.tgz')
-  await run(app, 'exec', 'minerva-ui-lib', 'init', '--profile', profile)
-  await run(app, 'clean', '--lockfile')
-  // CI freezes the lockfile by default, and init has just added packages.
-  await run(app, 'install', '--no-frozen-lockfile')
-  await together(['typecheck', 'lint', 'test', 'build', 'check:pinned', 'check:minerva'].map((script) => run(app, script)))
+  await createApp(app, profile)
+  await together(APP_CHECKS.map((script) => run(app, script)))
   return app
 }
 
@@ -111,12 +88,11 @@ async function breakIt(app: string): Promise<void> {
   await run(app, 'check:minerva')
 }
 
-if (!existsSync(join(root, 'packages/ui/dist/cli/index.mjs'))) throw new Error('packages/ui/dist is missing. Run: pnpm build')
-await run(root, '--dir', 'packages/ui', 'pack', '--out', join(work, 'minerva-ui-lib.tgz'))
+await packLibrary(work)
 async function checkApp(): Promise<void> {
-  const app = await createApp('app')
+  const app = await checkedApp('app')
   await openInBrowser(app)
   await breakIt(app)
 }
-await together([checkApp(), createApp('outlook-addin')])
+await together([checkApp(), checkedApp('outlook-addin')])
 console.log('\nThe documented commands turn an empty folder into a working app, for both profiles.')
