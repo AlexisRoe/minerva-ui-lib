@@ -100,6 +100,8 @@ dist/components/link.d.mts
 dist/components/link.mjs
 dist/components/message.d.mts
 dist/components/message.mjs
+dist/components/meter.d.mts
+dist/components/meter.mjs
 dist/components/navigation-menu.d.mts
 dist/components/navigation-menu.mjs
 dist/components/number-field.d.mts
@@ -301,6 +303,7 @@ docs/components/label.md
 docs/components/link.md
 docs/components/logo.md
 docs/components/message.md
+docs/components/meter.md
 docs/components/navigation-menu.md
 docs/components/number-field.md
 docs/components/pagination.md
