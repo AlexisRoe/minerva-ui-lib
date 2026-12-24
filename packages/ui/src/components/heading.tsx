@@ -22,6 +22,13 @@ const sizes: Record<HeadingSize, string> = {
   lead: 'font-body text-lead font-light',
 }
 
+/* The breakpoints are the ones the website layout changes at. Nothing goes below `h3`: the smaller sizes fit a phone as they are. */
+const stepsDown: Partial<Record<HeadingSize, string>> = {
+  display: 'max-md:text-h2 max-sm:text-h3',
+  'display-alt': 'max-md:text-h2 max-sm:text-h3',
+  h2: 'max-sm:text-h3',
+}
+
 const sizeOfLevel: Record<HeadingLevel, HeadingSize> = { 1: 'h2', 2: 'h3', 3: 'title', 4: 'lead', 5: 'lead', 6: 'lead' }
 
 /** Every prop of a heading element, and these. */
@@ -34,6 +41,12 @@ export type HeadingProps = ComponentProps<'h2'> & {
    * @default follows the level
    */
   size?: HeadingSize | undefined
+  /**
+   * Makes `display`, `display-alt` and `h2` smaller where the screen is narrow, down to `h3` on a phone. For the headlines of a
+   * website. The other sizes stay as they are.
+   * @default false
+   */
+  stepDown?: boolean | undefined
 }
 
 /**
@@ -41,7 +54,14 @@ export type HeadingProps = ComponentProps<'h2'> & {
  * look.
  * @renders `<h1>` to `<h6>`
  */
-export function Heading({ className, level, size = sizeOfLevel[level], ...props }: HeadingProps): ReactElement {
+export function Heading({ className, level, size = sizeOfLevel[level], stepDown = false, ...props }: HeadingProps): ReactElement {
   const Level = `h${level}` as const
-  return <Level data-slot="heading" data-size={size} className={cn('wrap-break-word text-foreground', sizes[size], className)} {...props} />
+  return (
+    <Level
+      data-slot="heading"
+      data-size={size}
+      className={cn('wrap-break-word text-foreground', sizes[size], stepDown && stepsDown[size], className)}
+      {...props}
+    />
+  )
 }
