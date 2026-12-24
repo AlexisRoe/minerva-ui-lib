@@ -230,6 +230,8 @@ dist/minerva/workflow-steps.d.mts
 dist/minerva/workflow-steps.mjs
 dist/query/index.d.mts
 dist/query/index.mjs
+dist/query/provider.d.mts
+dist/query/provider.mjs
 dist/router/index.d.mts
 dist/router/index.mjs
 dist/router/root.d.mts

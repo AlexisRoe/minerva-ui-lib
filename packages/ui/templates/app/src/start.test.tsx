@@ -1,4 +1,5 @@
 import { MinervaProviders } from 'minerva-ui-lib/app'
+import { QueryProvider } from 'minerva-ui-lib/query'
 import { createRoot } from 'react-dom/client'
 import { RouterProvider } from 'react-router/dom'
 import { expect, it } from 'vitest'
@@ -13,8 +14,10 @@ it('thanks the person who reports an email', async () => {
   document.body.append(container)
   const root = createRoot(container)
   root.render(
-    <MinervaProviders i18n={i18n} queryClient={queryClient}>
-      <RouterProvider router={createAppRouter()} />
+    <MinervaProviders i18n={i18n}>
+      <QueryProvider client={queryClient}>
+        <RouterProvider router={createAppRouter()} />
+      </QueryProvider>
     </MinervaProviders>,
   )
   await page.getByRole('button', { name: 'Report email' }).click()
