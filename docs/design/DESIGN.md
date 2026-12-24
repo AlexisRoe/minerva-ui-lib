@@ -178,7 +178,7 @@ Inter for everything, Roboto Mono for technical values and step numerals. The sy
 
 **Space.** Steps of 4px, plus 10px as the default gap between small things. Less space inside a group than around it. Use `Stack` for gaps.
 
-**Radius.** The larger the thing, the larger the radius. A shape inside another one has the smaller radius.
+**Radius.** The larger the thing, the larger the radius. A shape inside another one has the smaller radius: the outer radius minus the gap, so the corners run parallel.
 
 | Token | For |
 | --- | --- |

@@ -56,7 +56,7 @@ const View = () => (
       <ul className="grid list-none grid-cols-2 gap-2 rounded-xl bg-muted p-2 sm:grid-cols-3">
         {topics.map(({ name, href, Icon }) => (
           <li key={name} className="grid">
-            <TopicTile href={href}>
+            <TopicTile href={href} className="rounded-md">
               <TopicTileIcon>
                 <Icon size={20} />
               </TopicTileIcon>

@@ -45,7 +45,7 @@ export function StatCardContent({ className, ...props }: StatCardContentProps): 
   return (
     <div
       data-slot="stat-card-content"
-      className={cn('flex min-w-0 flex-1 flex-col gap-4 rounded-xl bg-card [--behind:var(--card)] p-5 text-card-foreground ring-1 ring-border', className)}
+      className={cn('flex min-w-0 flex-1 flex-col gap-4 rounded-lg bg-card [--behind:var(--card)] p-5 text-card-foreground ring-1 ring-border', className)}
       {...props}
     />
   )

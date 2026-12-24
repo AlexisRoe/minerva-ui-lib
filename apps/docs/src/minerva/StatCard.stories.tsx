@@ -32,7 +32,7 @@ export const OnPaper = meta.story({
     await expectMeasures(slot(canvasElement, 'stat-card'), { padding: '4px', radius: '16px' })
     // Light, so the figure is what people see first.
     await expectMeasures(slot(canvasElement, 'stat-card-title'), { type: '18px / 300 / 23.4px / -0.2px' })
-    await expectMeasures(slot(canvasElement, 'stat-card-content'), { padding: '20px', radius: '16px', gap: '16px', fill: '#FFFFFF' })
+    await expectMeasures(slot(canvasElement, 'stat-card-content'), { padding: '20px', radius: '12px', gap: '16px', fill: '#FFFFFF' })
   },
 })
 
