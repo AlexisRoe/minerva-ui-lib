@@ -136,7 +136,7 @@ minerva-ui-lib/
 │   │   ├── minerva/             components named in DESIGN.md
 │   │   ├── security/            untrusted content and safe URL helpers
 │   │   ├── app/                 providers, i18n, router, query, store
-│   │   ├── icons/               the owner's icons, plus Lucide for gaps
+│   │   ├── icons/               Lucide, and the owner's own icons if some come
 │   │   ├── brand/               logo slot
 │   │   ├── vite/  vitest/       Node-side configuration
 │   │   ├── cli/                 check, init, doctor and icons
@@ -341,7 +341,7 @@ Measurements live in each component's code and are tested by its stories. Its ru
 
 ### 6.5 Icons and logo
 
-- Icons: the owner's icons come first. Build one component per SVG and export it by name from `/icons`. Fill gaps from Lucide, 1.5px stroke, 16 or 20px, so both sets look alike, and list the ones you added. Decorative by default (`aria-hidden`), labelled when `label` is passed. Never import the whole icon set.
+- Icons: Lucide stays for good, and the owner's own icons may join it (owner's decision, 24 December 2026). 1.5px stroke, 16 or 20px, so both sets look alike. One component per icon, exported by name from `/icons`. List the ones you added in `THIRD-PARTY-NOTICES.md`. Decorative by default (`aria-hidden`), labelled when `label` is passed. Never import the whole icon set.
 - **The logo is final** (owner's decision, 23 December 2026, ADR 0014). The masters are in `packages/ui/assets/logo/`: the mark (`minerva-mark-*`), a simplified small mark for 32px and below (`minerva-mark-small-*`), the lockup (`minerva-lockup-*`), the wordmark, an app tile, favicons and PNG sizes. Each SVG comes in ink, white and, where useful, `currentColor`.
 - Ship `Logo` in `/brand` with the API `variant: 'full' | 'mark'`, `title`, `size`. `full` is the lockup, `mark` the mark alone. Build both from the `currentColor` SVGs, cleaned at build time (section 5.6), so the logo takes the text colour on both grounds. At 32px and below, `mark` uses the small mark (DESIGN.md, Logo). Do not draw an owl, shield or helmet.
 

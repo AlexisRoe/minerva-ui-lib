@@ -60,9 +60,8 @@ import { Icon, type IconProps } from './icon.tsx'
 export type { IconProps }
 
 /*
- * minerva-ui-lib/icons (spec 6.5). The owner's icons come first; none have arrived yet, so every icon
- * here is from Lucide. Each one is a named export, so an app ships only the icons it imports. To add
- * one, add it here and to THIRD-PARTY-NOTICES.md. No padlock, shield or owl (DESIGN.md, Pictures).
+ * minerva-ui-lib/icons (spec 6.5). Every icon here is from Lucide; the owner's own may join
+ * them. Each one is a named export, so an app ships only the icons it imports. To add one, add it here and to THIRD-PARTY-NOTICES.md. No padlock, shield or owl (DESIGN.md, Pictures).
  */
 
 /** Back to the page before. */
