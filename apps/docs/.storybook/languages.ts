@@ -1,9 +1,11 @@
 import { createI18n, type I18n } from '../../../packages/ui/src/i18n/index.ts'
 import { uiEn } from '../../../packages/ui/src/i18n/ui.en.ts'
 
-/** What the language switch in the toolbar offers. The library ships only English so far. */
+/** What the language switch in the toolbar offers. */
 export const LANGUAGES = [
   { value: 'en', title: 'English' },
+  { value: 'de', title: 'Deutsch' },
+  { value: 'es', title: 'Español' },
   { value: 'en-XA', title: 'Longer words (test)' },
 ] as const
 
