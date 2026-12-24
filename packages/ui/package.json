@@ -242,14 +242,6 @@
       "types": "./dist/minerva/activity-calendar.d.mts",
       "default": "./dist/minerva/activity-calendar.mjs"
     },
-    "./minerva/app-footer": {
-      "types": "./dist/minerva/app-footer.d.mts",
-      "default": "./dist/minerva/app-footer.mjs"
-    },
-    "./minerva/app-nav": {
-      "types": "./dist/minerva/app-nav.d.mts",
-      "default": "./dist/minerva/app-nav.mjs"
-    },
     "./minerva/bottom-nav": {
       "types": "./dist/minerva/bottom-nav.d.mts",
       "default": "./dist/minerva/bottom-nav.mjs"
@@ -277,6 +269,14 @@
     "./minerva/reporter-feedback-card": {
       "types": "./dist/minerva/reporter-feedback-card.d.mts",
       "default": "./dist/minerva/reporter-feedback-card.mjs"
+    },
+    "./minerva/site-footer": {
+      "types": "./dist/minerva/site-footer.d.mts",
+      "default": "./dist/minerva/site-footer.mjs"
+    },
+    "./minerva/site-nav": {
+      "types": "./dist/minerva/site-nav.d.mts",
+      "default": "./dist/minerva/site-nav.mjs"
     },
     "./minerva/stat-card": {
       "types": "./dist/minerva/stat-card.d.mts",

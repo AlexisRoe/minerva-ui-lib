@@ -187,8 +187,8 @@ function DocumentationPage(): ReactElement {
 
 const website = (width: 320 | 1280) => async (): Promise<void> => {
   // A website has the bar and the footer, and no sidebar.
-  await expect(document.querySelector('[data-slot=app-nav]')).toBeVisible()
-  await expect(document.querySelector('[data-slot=app-footer]')).not.toBeNull()
+  await expect(document.querySelector('[data-slot=site-nav]')).toBeVisible()
+  await expect(document.querySelector('[data-slot=site-footer]')).not.toBeNull()
   await expect(document.querySelector('[data-slot=sidebar-provider]')).toBeNull()
   await expectView(width)
 }

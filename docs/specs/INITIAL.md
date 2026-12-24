@@ -328,7 +328,7 @@ Measurements live in each component's code and are tested by its stories. Its ru
 | EmailSummaryCard | `/minerva` | Sender, subject and links accept plain strings and render through `/security`. Actions sit in a separate slot outside the quoted email. |
 | ReporterFeedbackCard | `/minerva` | Thanks, outcome, one recommendation, as three separate props |
 | ActivityCalendar, ActivityDayCell | `/minerva` | Props accept team totals only. No prop takes an employee name. |
-| AppNav, AppFooter | `/minerva` | Slots for links, language select and sign-in. No hard-coded routes. Below 1024px the sections are behind a menu button. |
+| SiteNav, SiteFooter | `/minerva` | Slots for links, language select and sign-in. No hard-coded routes. Below 1024px the sections are behind a menu button. |
 | WeekCalendar | `/minerva` | The hour grid only; the app brings the toolbar. One day at a time where it is narrow. |
 | TimeSlots | `/minerva` | Exactly one time. A full slot says so in more than colour. |
 | StatCard | `/minerva` | Totals of teams. No employee name. |

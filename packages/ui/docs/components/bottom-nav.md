@@ -7,7 +7,7 @@ The three to five main places of an app made only for phones, at the bottom, in 
 ## When should I use something else?
 
 - An app for desktop and phone, more places, or a second level: `Sidebar`. It becomes a drawer on phones.
-- A website: `AppNav`.
+- A website: `SiteNav`.
 - Views of the same thing: `Tabs`.
 
 ## How do I import it?

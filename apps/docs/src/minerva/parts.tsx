@@ -5,8 +5,16 @@ import { buttonVariants } from 'minerva-ui-lib/components/button'
 import { Link } from 'minerva-ui-lib/components/link'
 import { NavigationMenu, NavigationMenuItem, NavigationMenuLink, NavigationMenuList } from 'minerva-ui-lib/components/navigation-menu'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from 'minerva-ui-lib/components/select'
-import { AppFooter, AppFooterAside, AppFooterColumn, AppFooterLink, AppFooterList, AppFooterNav, AppFooterTitle } from 'minerva-ui-lib/minerva/app-footer'
-import { AppNav, AppNavActions, AppNavBrand, AppNavLinks, AppNavMenu } from 'minerva-ui-lib/minerva/app-nav'
+import {
+  SiteFooter,
+  SiteFooterAside,
+  SiteFooterColumn,
+  SiteFooterLink,
+  SiteFooterList,
+  SiteFooterNav,
+  SiteFooterTitle,
+} from 'minerva-ui-lib/minerva/site-footer'
+import { SiteNav, SiteNavActions, SiteNavBrand, SiteNavLinks, SiteNavMenu } from 'minerva-ui-lib/minerva/site-nav'
 import type { ReactElement } from 'react'
 
 export const sections = ['Report', 'Inspect', 'Respond', 'Understand', 'Educate', 'Docs'] as const
@@ -37,18 +45,18 @@ function Sections({ current, column = false }: { current: SectionName | undefine
 /** On Midnight the one primary button belongs to the suggested action, so `report` leaves this one out. */
 export function Navigation({ current, report = true }: { current?: SectionName; report?: boolean }): ReactElement {
   return (
-    <AppNav>
-      <AppNavBrand>
+    <SiteNav>
+      <SiteNavBrand>
         <Link href="/" aria-label="Minerva, start page" className="flex min-h-9 items-center">
           {/* On a phone the mark alone leaves room for the action. */}
           <Logo size={24} className="max-sm:hidden" />
           <Logo size={24} variant="mark" className="sm:hidden" />
         </Link>
-      </AppNavBrand>
-      <AppNavLinks>
+      </SiteNavBrand>
+      <SiteNavLinks>
         <Sections current={current} />
-      </AppNavLinks>
-      <AppNavActions>
+      </SiteNavLinks>
+      <SiteNavActions>
         <Link href="/sign-in" className={buttonVariants({ variant: 'ghost' }).concat(' no-underline max-lg:hidden')}>
           Sign in
         </Link>
@@ -57,14 +65,14 @@ export function Navigation({ current, report = true }: { current?: SectionName; 
             Report email
           </Link>
         )}
-        <AppNavMenu>
+        <SiteNavMenu>
           <Sections current={current} column />
           <Link href="/sign-in" className={buttonVariants({ variant: 'secondary' }).concat(' no-underline')}>
             Sign in
           </Link>
-        </AppNavMenu>
-      </AppNavActions>
-    </AppNav>
+        </SiteNavMenu>
+      </SiteNavActions>
+    </SiteNav>
   )
 }
 
@@ -80,8 +88,8 @@ const path = (text: string): string => `/${text.toLowerCase().replaceAll(' ', '-
 
 export function Footer(): ReactElement {
   return (
-    <AppFooter>
-      <AppFooterAside>
+    <SiteFooter>
+      <SiteFooterAside>
         <Logo title="Minerva" />
         <div className="flex flex-wrap gap-2">
           <Badge variant="outline">MIT licence</Badge>
@@ -100,21 +108,21 @@ export function Footer(): ReactElement {
             ))}
           </SelectContent>
         </Select>
-      </AppFooterAside>
-      <AppFooterNav>
+      </SiteFooterAside>
+      <SiteFooterNav>
         {columns.map(({ title, links }) => (
-          <AppFooterColumn key={title}>
-            <AppFooterTitle>{title}</AppFooterTitle>
-            <AppFooterList>
+          <SiteFooterColumn key={title}>
+            <SiteFooterTitle>{title}</SiteFooterTitle>
+            <SiteFooterList>
               {links.map((link) => (
                 <li key={link}>
-                  <AppFooterLink href={path(link)}>{link}</AppFooterLink>
+                  <SiteFooterLink href={path(link)}>{link}</SiteFooterLink>
                 </li>
               ))}
-            </AppFooterList>
-          </AppFooterColumn>
+            </SiteFooterList>
+          </SiteFooterColumn>
         ))}
-      </AppFooterNav>
-    </AppFooter>
+      </SiteFooterNav>
+    </SiteFooter>
   )
 }

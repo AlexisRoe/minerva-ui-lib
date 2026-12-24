@@ -46,11 +46,11 @@ There are two layouts. Decide this first, because it settles navigation, density
 | | Application (default) | Website |
 | --- | --- | --- |
 | For | Every Minerva tool | Documentation, product and advertising pages |
-| Navigation | `Sidebar` at the left, on the ground | `AppNav`, a floating bar at the top |
+| Navigation | `Sidebar` at the left, on the ground | `SiteNav`, a floating bar at the top |
 | On a phone | Logo and menu button at the top, navigation in a drawer | The same bar, sections in a drawer |
-| Content | One card that fills the window and scrolls by itself | Bands over the full width, then `AppFooter` |
+| Content | One card that fills the window and scrolls by itself | Bands over the full width, then `SiteFooter` |
 | Density | Compact: lists, tables, hairlines | Spacious: one idea for each band |
-| Leave out | Hero, `EyebrowPill`, `GridRails`, `AppFooter` | `Sidebar`, `BottomNav` |
+| Leave out | Hero, `EyebrowPill`, `GridRails`, `SiteFooter` | `Sidebar`, `BottomNav` |
 | See in Storybook | **Examples / Desktop app**, **Desktop app on a phone**, every page under **Views** | **Examples / Website** |
 
 Don't mix the two in one product area. A website may link into an application; the frame changes there.

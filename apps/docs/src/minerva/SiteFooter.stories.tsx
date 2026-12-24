@@ -1,12 +1,12 @@
-import { AppFooter } from 'minerva-ui-lib/minerva/app-footer'
+import { SiteFooter } from 'minerva-ui-lib/minerva/site-footer'
 import { expect, within } from 'storybook/test'
 import preview from '../../.storybook/preview.tsx'
 import { expectMeasures, slot } from '../measure.ts'
 import { Footer } from './parts.tsx'
 
 const meta = preview.meta({
-  title: 'Minerva/AppFooter',
-  component: AppFooter,
+  title: 'Minerva/SiteFooter',
+  component: SiteFooter,
   parameters: { grounds: ['paper', 'night'] },
 })
 
@@ -32,7 +32,7 @@ export const OnPaper = meta.story({
   render: () => <Page />,
   play: async (context) => {
     await named(context)
-    await expectMeasures(slot(context.canvasElement, 'app-footer-link'), { ink: '#111111' })
+    await expectMeasures(slot(context.canvasElement, 'site-footer-link'), { ink: '#111111' })
   },
 })
 export const OnMidnight = meta.story({ name: 'On Midnight', globals: { ground: 'night', viewport: wide }, render: () => <Page />, play: named })

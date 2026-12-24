@@ -6,7 +6,7 @@ The frame of every Minerva application, on desktop and phone: the navigation lef
 
 ## When should I use something else?
 
-- A website, such as documentation or a product page: `AppNav`.
+- A website, such as documentation or a product page: `SiteNav`.
 - An app only for phones, with three to five places: `BottomNav`.
 - Views of the same thing: `Tabs`.
 
