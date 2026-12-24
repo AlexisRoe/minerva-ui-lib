@@ -43,7 +43,7 @@ function packAndInstall(): void {
   if (changed.length > 0) {
     throw new Error(
       `apps/consumer/pnpm-lock.yaml changed beyond the tarball's integrity:\n${changed.join('\n')}\n` +
-        'The package probably gained or lost a dependency. Run `pnpm --dir apps/consumer install` and commit the lockfile.',
+        'The package has a new version, or it gained or lost a dependency. Run `pnpm --dir apps/consumer install` and commit the lockfile.',
     )
   }
 }

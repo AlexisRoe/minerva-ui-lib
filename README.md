@@ -10,7 +10,7 @@ Minerva helps companies deal with suspicious emails. Its interfaces show content
 
 **See every component live: [minerva-ui.mnrv.cc](https://minerva-ui.mnrv.cc)**
 
-> **Status:** in development, before `0.1.0`. The package is not on npm yet.
+> **Status:** `0.1.0` is the first version. Until `1.0.0`, a new minor version may need changes in your app. Its [release notes](docs/releases/README.md) say which.
 
 ## Contents
 
@@ -70,7 +70,7 @@ import { Button } from 'minerva-ui-lib/components/button'
 <Button onClick={report}>Report email</Button>
 ```
 
-[`apps/consumer`](apps/consumer) is a complete small app with providers, routes and translations. **To try the library before the first release**, build a tarball and install that:
+[`apps/consumer`](apps/consumer) is a complete small app with providers, routes and translations. **To try a change before its release**, build a tarball and install that:
 
 ```bash
 pnpm build

@@ -2,8 +2,6 @@
 
 You need Node.js 26 and pnpm 12 or newer.
 
-> The package is not on npm yet. Until the first release, build it from the repository and install the file.
-
 ## A new app
 
 In an empty folder:
