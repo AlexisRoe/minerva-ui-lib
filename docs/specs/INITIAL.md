@@ -109,7 +109,7 @@ One `pnpm add minerva-ui-lib`, followed by one explicit `init` command, gives a 
 | `sharp` | 0.35.6 | `^0.35.0` | optional peer, icon generator only |
 | `publint`, `@arethetypeswrong/core` | 0.3.25, 0.18.x | same major | dev |
 | `playwright`, `axe-core`, `@testing-library/react` | 1.66, 4.14, 16.3 | same major | dev |
-| `size-limit`, `knip` | 14.3, 6.57 | same major | dev |
+| `knip` | 6.57 | same major | dev |
 
 - **Runtime:** Node.js 26 or newer, the active LTS line since October 2026. The prototype type-checked, built, tested and ran Storybook on 26.15.1 **[verified]**. Use Node 26 in CI, `"engines": { "node": ">=26.0.0" }` in the package, and `@types/node` 26.
 - **Package manager:** pnpm 12, pinned in `packageManager`. Node 26 no longer includes Corepack, so never rely on it, in docs or in CI.
@@ -830,13 +830,14 @@ Port these tests, which pass with the supplied script on Linux **[verified]**: N
 | Types | `tsc --noEmit` on every package |
 | Lint and format | `biome ci .` |
 | Unit | Tokens, `cn`, security helpers, factories, CLI. At least 90% line coverage in `security/`, `app/` and `cli/`. |
-| Browser | Every story runs as a test: render, keyboard, axe. Chromium on each PR, Firefox and WebKit nightly. |
+| Browser | Every story runs as a test: render, keyboard, axe. Chromium on each PR, Firefox and WebKit nightly (`stories.yml`). |
 | CSP | The consumer app opens every overlay under the production policy. Any violation fails. |
-| Visual | Playwright screenshots of every story on its allowed grounds, views also at 320px and 1280px |
+| Visual | Postponed by the owner until an app uses the library, at the latest before 1.0.0 ([ADR 0038](../adr/0038-no-screenshot-gate-before-1-0.md)): Playwright screenshots of every story on its allowed grounds, views also at 320px and 1280px |
 | Storybook | Builds without errors and runs with zero CSP violations. The test serves the output folder with a small local server that applies the generated `_headers`. Every public component has a story, every token a Foundations entry. |
 | Contrast | A script checks every text and surface token pair. Only the pairs in `contrast-exceptions.json` may fail. |
-| Package | `publint`, `attw`, `knip`, and a snapshot of the tarball's file list |
-| Tree shaking | `size-limit`, see below |
+| Package | `publint`, `attw`, `knip`, and a snapshot of the tarball's file list (`packages/ui/package-files.txt`) |
+| Secrets | No key or token in the built Storybook or the built package |
+| Tree shaking | `apps/consumer/scripts/size.ts`, see below. It replaces `size-limit` (ADR 0038). |
 | Consumer | Pack, install in an empty folder, run section 11, then type-check, lint, test and build |
 
 **Size budgets (gzip, excluding React, which measured 68 KB):**

@@ -20,7 +20,7 @@ Fixes in the package's own dependencies reach apps only through a new version of
 The version and CI's container image must match ([ADR 0027](adr/0027-playwright-image-in-ci.md)). `pnpm check:pinned` fails if they don't.
 
 1. Change `playwright` in `pnpm-workspace.yaml` and in `apps/consumer/package.json`. Update both lockfiles.
-2. Change the tag **and** the `sha256` digest in `.github/workflows/ci.yml`.
+2. Change the tag **and** the `sha256` digest in `.github/workflows/ci.yml` and `stories.yml`.
 3. `pnpm exec playwright install chromium firefox webkit`
 
 If Playwright's Firefox does not start on your macOS, leave it out locally: `CSP_ENGINES=chromium,webkit pnpm verify`. CI always runs all three.
@@ -57,4 +57,5 @@ Tags are never moved or deleted. Release the next patch version, as described in
 | --- | --- | --- |
 | Dependencies | A new advisory | Update the package. If there is no fix, the owner decides, with an ADR and an end date |
 | Workflows | A newer rule in zizmor's data | Fix the workflow. Don't silence the rule |
+| Stories in Firefox and WebKit | A change since last night that only Chromium was tested with | `gh run list --workflow stories.yml` shows the first red night. Fix the component, not the test |
 | CSP or browser tests | A new browser version | Run it locally with the same Playwright version |

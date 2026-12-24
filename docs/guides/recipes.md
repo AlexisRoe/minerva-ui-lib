@@ -28,7 +28,7 @@ First ask whether existing parts can do it ([Adapting components](../../packages
 5. `apps/docs/src/components/<Name>.stories.tsx` and `<Name>.mdx`: every variant and state, keyboard use in a `play` function, and `grounds` if it is for one ground only.
 6. New Lucide icons: the table in `THIRD-PARTY-NOTICES.md`.
 
-**Run:** `pnpm generate`, `pnpm check:examples`, `pnpm test`, `pnpm build && pnpm check:consumer`.
+**Run:** `pnpm generate`, `pnpm check:examples`, `pnpm test`, `pnpm build && pnpm check:package --write && pnpm check:consumer`. Read the diff of `package-files.txt`: only the new component's files.
 **Proof:** the tests, keyboard use, pictures at 320px and 1280px on each ground it allows.
 
 It shows text from an email? Read the [security checklist](security-checklist.md) first, and use the parts from `src/security/`.

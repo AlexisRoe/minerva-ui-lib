@@ -9,6 +9,7 @@
 /pnpm-lock.yaml                           @AlexisRoe
 /package.json                             @AlexisRoe
 /packages/ui/package.json                 @AlexisRoe
+/packages/ui/package-files.txt            @AlexisRoe
 /packages/ui/bin/                         @AlexisRoe
 /packages/ui/src/security/                @AlexisRoe
 /packages/ui/src/cli/                     @AlexisRoe

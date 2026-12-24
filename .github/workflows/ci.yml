@@ -59,12 +59,16 @@ jobs:
         run: pnpm typecheck
       - name: Lint and format
         run: pnpm lint
+      - name: No unused files, exports or dependencies
+        run: pnpm check:unused
       - name: Unit, browser and Storybook tests
         run: pnpm test
       - name: Coverage (90% of lines in security/ and the app foundation)
         run: pnpm test:coverage
       - name: Build the package
         run: pnpm build
+      - name: The package holds only the files it should
+        run: pnpm check:package
       - name: Consumer app installs the tarball and runs under the full CSP
         # apps/consumer has its own lockfile; only the tarball's integrity line may differ.
         run: pnpm check:consumer
@@ -72,5 +76,7 @@ jobs:
         run: pnpm check:init
       - name: Build Storybook with its headers
         run: pnpm build:docs
+      - name: No secrets in Storybook or the package
+        run: pnpm check:secrets
       - name: Storybook runs under its CSP
         run: pnpm check:docs-csp
