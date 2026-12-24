@@ -2456,6 +2456,12 @@
               "type": "'display' | 'display-alt' | 'h2' | 'h3' | 'quote' | 'title' | 'lead'",
               "default": "follows the level",
               "description": "How big it looks. Set it when the level fits the outline but not the look, such as `h3` for the title of an application page."
+            },
+            {
+              "name": "stepDown",
+              "type": "boolean",
+              "default": "false",
+              "description": "Makes `display`, `display-alt` and `h2` smaller where the screen is narrow, down to `h3` on a phone. For the headlines of a website. The other sizes stay as they are."
             }
           ]
         }

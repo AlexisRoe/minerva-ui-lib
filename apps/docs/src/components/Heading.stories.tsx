@@ -103,6 +103,54 @@ export const Lead = meta.story({
   play: async ({ canvas }) => expectLook(canvas.getByRole('heading'), ['H3', '18px', '300']),
 })
 
+const Steps = () => (
+  <div className="flex flex-col gap-6">
+    <Heading level={1} size="display" stepDown>
+      Report easily
+    </Heading>
+    <Heading level={2} size="display-alt" stepDown>
+      Examined with care
+    </Heading>
+    <Heading level={2} size="h2" stepDown>
+      See the risk
+    </Heading>
+    <Heading level={3} size="title" stepDown>
+      Last week
+    </Heading>
+  </div>
+)
+
+const expectSizes = async (canvasElement: HTMLElement, sizes: string[]): Promise<void> => {
+  const headings = within(canvasElement).getAllByRole('heading')
+  await expect(headings.map((heading) => getComputedStyle(heading).fontSize)).toEqual(sizes)
+}
+
+/** For the headlines of a website, which would be too large on a phone. */
+export const StepDown = meta.story({
+  name: 'Smaller on phones',
+  globals: { viewport: { value: 'w320', isRotated: false } },
+  render: () => <Steps />,
+  play: async ({ canvasElement }) => {
+    await expectSizes(canvasElement, ['32px', '32px', '32px', '20px'])
+    await expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(320)
+  },
+})
+
+export const StepDownTablet = StepDown.extend({
+  name: 'Smaller between a phone and a desktop',
+  tags: ['test-only'],
+  parameters: { viewport: { options: { w700: { name: '700', styles: { width: '700px', height: '900px' } } } } },
+  globals: { viewport: { value: 'w700', isRotated: false } },
+  play: async ({ canvasElement }) => expectSizes(canvasElement, ['48px', '48px', '48px', '20px']),
+})
+
+export const StepDownWide = StepDown.extend({
+  name: 'Full size on a desktop',
+  tags: ['test-only'],
+  globals: { viewport: { value: 'w1280', isRotated: false } },
+  play: async ({ canvasElement }) => expectSizes(canvasElement, ['64px', '57px', '48px', '20px']),
+})
+
 /** Each level in its own size, and the largest size, in a Midnight view. */
 export const OnMidnight = meta.story({
   name: 'On Midnight',

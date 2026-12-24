@@ -74,7 +74,7 @@ function ProductPage(): ReactElement {
       <Section aria-labelledby="hero">
         <Container className="flex flex-col items-center gap-12">
           <div className="flex flex-col items-center gap-6 text-center">
-            <Heading level={1} size="display" id="hero" className="max-w-4xl max-md:text-h2 max-sm:text-h3">
+            <Heading level={1} size="display" id="hero" stepDown className="max-w-4xl">
               Your employees see it first
             </Heading>
             <Text className="max-w-xl text-muted-foreground">
@@ -158,7 +158,7 @@ function DocumentationPage(): ReactElement {
           </ul>
         </nav>
         <article className="flex min-w-0 max-w-2xl flex-col gap-6">
-          <Heading level={1} className="max-sm:text-h3">
+          <Heading level={1} stepDown>
             Connect a mailbox
           </Heading>
           <Text size="lead">Minerva needs one mailbox that receives the reports of your employees.</Text>

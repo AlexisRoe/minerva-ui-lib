@@ -30,6 +30,7 @@ import { Heading } from 'minerva-ui-lib/components/heading'
 | --- | --- | --- | --- |
 | `level` | `1 \| 2 \| 3 \| 4 \| 5 \| 6` | required | Where it stands in the outline of the page: `1` is `<h1>`, `6` is `<h6>`. Never skip a level. |
 | `size` | `'display' \| 'display-alt' \| 'h2' \| 'h3' \| 'quote' \| 'title' \| 'lead'` | follows the level | How big it looks. Set it when the level fits the outline but not the look, such as `h3` for the title of an application page. |
+| `stepDown` | `boolean` | `false` | Makes `display`, `display-alt` and `h2` smaller where the screen is narrow, down to `h3` on a phone. For the headlines of a website. The other sizes stay as they are. |
 
 <!-- /props -->
 
@@ -47,7 +48,7 @@ Other props go to the heading. Data attribute: `data-size`.
 ## How do I adapt it?
 
 1. A smaller first heading, as in most apps: `<Heading level={1} size="h3">`.
-2. A smaller size on phones: `className="max-sm:text-h3"`.
+2. A headline that is smaller on phones: `<Heading level={1} size="display" stepDown>`.
 
 ## What must stay as it is, and why?
 
