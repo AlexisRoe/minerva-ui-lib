@@ -5,7 +5,8 @@ import { withClassName } from '../lib/cn.ts'
 /*
  * Adapted from shadcn's base-nova Switch (shadcn 4.24.1), with its own look:
  * a grey track (ADR 0032), its inset shadow and 29px radius. On, the track is Ink and the knob white
- * (spec 5.3); on Midnight they swap to white and Night Card (OPEN-QUESTIONS P4-2). One size only.
+ * (spec 5.3); on Midnight they swap to white and Night Card, where
+ * an Ink track could not be seen. One size only.
  * The ::after box enlarges the target to 44px on a coarse pointer (spec 6.1, rule 5).
  */
 const switchClasses = [

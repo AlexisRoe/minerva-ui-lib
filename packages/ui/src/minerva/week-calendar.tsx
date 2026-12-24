@@ -7,8 +7,7 @@ import { UntrustedText } from '../security/untrusted-text.tsx'
 import { isNow, isoDay, type Placed, parseDay, parseLocal, placeDay, visibleHours } from './week-layout.ts'
 
 /*
- * The hour grid of a week. shadcn has no such component
- * (docs/design/OPEN-QUESTIONS.md, P6-15). The toolbar belongs to the app.
+ * The hour grid of a week. shadcn has no such component. The toolbar belongs to the app.
  *
  * Anyone can send an invitation, so a title is hostile until proven otherwise: it goes through
  * UntrustedText, and an address through Link. Closed on purpose (spec 6.2): no children.

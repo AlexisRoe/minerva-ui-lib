@@ -5,7 +5,7 @@ import { cn, withClassName } from '../lib/cn.ts'
 /*
  * Adapted from shadcn's base-nova Slider (shadcn 4.24.1). Changes from shadcn:
  * - Label, value and control are parts, so the number can always be read beside the slider.
- * - The filled part is `foreground`, not `primary`, which is violet on Midnight (OPEN-QUESTIONS P4-1).
+ * - The filled part is `foreground`, not `primary`, which is violet on Midnight.
  * - Horizontal only.
  * The ::after box enlarges the thumb's target to 32px, and 44px on a coarse pointer (spec 6.1, rule 5).
  */

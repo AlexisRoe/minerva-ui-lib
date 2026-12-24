@@ -77,7 +77,7 @@ describe('safeRedirectPath', () => {
     expect(safeRedirectPath(input, '/home')).toBe('/home')
   })
 
-  // Beyond the spec's list, so accepted by the owner's decision (OPEN-QUESTIONS P3-6). Each still
+  // Beyond the spec's list, so accepted by the owner's decision (threat model R7). Each still
   // resolves to this origin. Threat model R7 covers the dot segments.
   it.each([
     ['a backslash in the path', '/a\\..\\..\\evil.example'],
@@ -133,7 +133,7 @@ describe('SafeLink', () => {
     expect(html).toContain('rel="external noopener noreferrer"')
   })
 
-  // Beyond the spec's list, so linked by the owner's decision (OPEN-QUESTIONS P3-6).
+  // Beyond the spec's list, so linked by the owner's decision (threat model R7).
   it.each([
     ['a name before the host', 'https://example.com@evil.example/'],
     ['a name and password', 'https://user:pw@example.com/'],

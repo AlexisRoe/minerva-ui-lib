@@ -5,7 +5,8 @@ import { cn } from '../lib/cn.ts'
 /*
  * shadcn has no SkipLink. It is a plain link to an id on the same page, so it works before the
  * app's scripts have loaded. After that it moves focus itself: with a <base> address or a router
- * that keeps the page in the hash, following "#main" would leave the page. It looks like a List Popup row while it has focus (OPEN-QUESTIONS P4-9).
+ * that keeps the page in the hash, following "#main" would leave the page.
+ * It looks like a menu while it has focus.
  */
 
 export type SkipLinkProps = Omit<ComponentProps<'a'>, 'href'> & {

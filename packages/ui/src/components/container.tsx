@@ -3,7 +3,7 @@ import type { ReactElement } from 'react'
 import { cn } from '../lib/cn.ts'
 
 /*
- * shadcn has no Container. The column is at most 1280px wide. The sides are 16px, and 24px from 640px.
+ * shadcn has no Container. The column is at most 1280px wide, so that wide tables fit. The sides are 16px, and 24px from 640px.
  */
 
 export type ContainerProps = useRender.ComponentProps<'div'>

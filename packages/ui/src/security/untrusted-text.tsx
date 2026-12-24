@@ -4,7 +4,7 @@ import { cn } from '../lib/cn.ts'
 import { shorten } from './characters.ts'
 import { MarkedText } from './marked-text.tsx'
 
-/** Characters kept before the text is cut. A behaviour default, not a design value (OPEN-QUESTIONS P3-2). */
+/** Characters kept before the text is cut. A behaviour default, not a design value. */
 export const UNTRUSTED_TEXT_MAX_LENGTH = 300
 
 export type UntrustedTextProps = Omit<ComponentProps<'span'>, 'children' | 'dangerouslySetInnerHTML' | 'dir'> & {

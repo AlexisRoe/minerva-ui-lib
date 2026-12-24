@@ -282,7 +282,7 @@ export const shadows: readonly ScalarToken[] = [
 /*
  * Semantic variables (spec 5.4). They switch with data-ground on <html>, and components use only
  * these, never a colour token directly. Values name a colour token, or a raw CSS value where
- * spec 5.3 gives one. Each mapping is listed in OPEN-QUESTIONS.md for review.
+ * spec 5.3 gives one.
  */
 export interface SemanticToken {
   readonly name: string

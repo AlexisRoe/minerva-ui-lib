@@ -9,7 +9,8 @@ How to design Minerva applications, websites and components. This document says 
 | Which token or component, when and why | This document |
 | The exact value of a token | [`tokens.ts`](../../packages/ui/src/lib/tokens.ts), shown in Storybook under **Foundations** |
 | How one component is used, its rules and states | [`packages/ui/docs/components/`](../../packages/ui/docs/components/), shown on its page in Storybook |
-| Why something was decided | [`docs/adr/`](../adr/) and [`OPEN-QUESTIONS.md`](OPEN-QUESTIONS.md) |
+| Why something was decided | [`docs/adr/`](../adr/), or a comment in the code for small things |
+| What is still undecided | [`OPEN-QUESTIONS.md`](OPEN-QUESTIONS.md) |
 | What Minerva is for, and where its name comes from | [`MISSION.md`](MISSION.md) and [`MYTHOLOGY.md`](MYTHOLOGY.md) |
 
 If two of them disagree, report it. Don't pick one silently.

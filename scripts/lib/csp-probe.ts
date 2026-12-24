@@ -6,7 +6,7 @@
 import { type BrowserType, chromium, firefox, type Page, webkit } from 'playwright'
 
 /**
- * The engines the CSP checks run in (OPEN-QUESTIONS P2-14): Chrome and Edge, Firefox, Safari.
+ * The engines the CSP checks run in: Chrome and Edge, Firefox, Safari.
  * CSP_ENGINES can leave one out locally, where Playwright's Firefox may not start on a new macOS.
  * CI always runs all three: the variable is refused there.
  */

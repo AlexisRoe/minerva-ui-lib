@@ -19,7 +19,7 @@ The package ships modified versions: subset to Latin and Latin Extended, convert
 | --- | --- | --- |
 | Minerva logo, mark and app icons (`packages/ui/assets/logo/`) | The owner's own work, designed with AI assistance (Claude, reviewed in Gemini). Copyright as in `LICENSE`. | MIT, the same licence as the code ([ADR 0015](docs/adr/0015-logo-under-mit.md)) |
 
-Interface icons come from Lucide, through the `lucide-react` dependency, which ships its own licence (ISC, Copyright (c) 2026 Lucide Icons and Contributors). The owner's icon set has not arrived yet (OPEN-QUESTIONS, assets inventory), so these Lucide icons are in use:
+Interface icons come from Lucide, through the `lucide-react` dependency, which ships its own licence (ISC, Copyright (c) 2026 Lucide Icons and Contributors). The owner's icon set has not arrived yet (`docs/design/OPEN-QUESTIONS.md`), so these Lucide icons are in use:
 
 | Icon | Used in |
 | --- | --- |
