@@ -4,7 +4,7 @@ import { cn } from './cn.ts'
 /* Shared by the components that open above the page. */
 
 const fade = 'transition-opacity duration-120 data-starting-style:opacity-0 data-ending-style:opacity-0'
-/* The panel also zooms from 95%, as in shadcn (OPEN-QUESTIONS P2-9). Reduced motion turns it off. */
+/* The panel also zooms from 95%, as in shadcn. Reduced motion turns it off. */
 const fadeAndZoom =
   'transition-[opacity,scale] duration-120 data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0'
 

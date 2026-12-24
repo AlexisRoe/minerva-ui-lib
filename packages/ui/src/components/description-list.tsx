@@ -2,8 +2,8 @@ import type { ComponentProps, ReactElement } from 'react'
 import { cn } from '../lib/cn.ts'
 
 /*
- * shadcn has no DescriptionList. This one is a plain <dl> in Table's type and hairlines
- * (OPEN-QUESTIONS P4-13). HTML allows a <div> around each pair, so a pair stays together.
+ * shadcn has no DescriptionList. This one is a plain <dl> in Table's type and hairlines.
+ * HTML allows a <div> around each pair, so a pair stays together.
  */
 
 export type DescriptionListProps = ComponentProps<'dl'>

@@ -6,7 +6,7 @@ import { cn, withClassName } from '../lib/cn.ts'
 /*
  * Adapted from shadcn's base-nova Avatar (shadcn 4.24.1). Base UI shows the fallback until the image
  * has loaded, and keeps it if loading fails. Changes from shadcn: initials keep the full ink on a
- * darker fill, a group overlaps less, a fallback without
+ * darker fill, a group overlaps less, so the initials can be read, a fallback without
  * initials shows a person, and there is no status dot, because a dot tells its state by colour alone.
  */
 

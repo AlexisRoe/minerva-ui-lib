@@ -1,53 +1,60 @@
 # Working on minerva-ui-lib
 
-Instructions for coding agents and people who change this library. Apps that *use* the library read `node_modules/minerva-ui-lib/docs/agents.md` instead.
+The shared React library of all Minerva frontends: components, tokens, fonts, secure headers and presets. It shows content written by attackers to people who are not security specialists.
 
-## Read first
+For agents and people who **change** this library. Apps that **use** it read `node_modules/minerva-ui-lib/docs/`.
 
-1. `docs/specs/INITIAL.md`: the build specification. Section 0 has the rules, section 14 the phases.
-2. `docs/design/DESIGN.md`: the design guideline, which layout, token and component to use when. Values are in `packages/ui/src/lib/tokens.ts`, component rules in `packages/ui/docs/components/`. `docs/design/MISSION.md`: the principles, in order.
-3. `docs/security/threat-model.md`: update it when a change adds a threat.
-4. `docs/adr/`: decisions already made. Don't reopen them without a new ADR.
-5. `docs/design/OPEN-QUESTIONS.md`: undecided points and the defaults in use.
+## Read only what the task needs
+
+Nothing beyond this file is required up front. Don't read whole folders.
+
+| Task | Read |
+| --- | --- |
+| Any change | [Tasks and pull requests](docs/guides/tasks-and-pull-requests.md), [commits](docs/guides/commits.md) |
+| Feature or fix | [Testing](docs/guides/testing.md): list the cases before you build |
+| Component or layout | Its page in `packages/ui/docs/components/`, [DESIGN.md](docs/design/DESIGN.md) |
+| Comments, stories, Markdown | [Documentation](docs/guides/documentation.md) |
+| Untrusted content, links, headers, storage, dependencies, CI | [Security checklist](docs/guides/security-checklist.md) |
+| How parts fit together | [Architecture](docs/architecture.md) |
+| Updates, deploy, failing checks | [Maintenance](docs/maintenance.md) |
+| A phase of the build plan | Only that section of the [spec](docs/specs/INITIAL.md) |
+| Changing an earlier decision | Search `docs/adr/` by file name, then write a new ADR |
 
 ## Hard rules
 
-- **Security wins.** Spec section 8 beats the spec, which beats `DESIGN.md`, which beats shadcn defaults.
+- **Security wins.** Spec section 8 beats the spec, which beats `DESIGN.md`, which beats shadcn.
 - **Never weaken a check to make it pass.** No `unsafe-inline`, no `unsafe-eval`, no `biome-ignore` on a security rule, no skipped test. If a check cannot pass, stop and report.
-- **Never invent a design value.** Use the closest token and add a line to `docs/design/OPEN-QUESTIONS.md`.
-- **Write each design fact once** ([ADR 0033](docs/adr/0033-one-home-for-each-design-fact.md)). No values or component measurements in `DESIGN.md`.
-- **Applications use the `Sidebar` layout, websites the `SiteNav` layout** ([ADR 0034](docs/adr/0034-application-and-website-layouts.md)).
-- **Tokens live in `packages/ui/src/lib/tokens.ts`.** Never edit the generated CSS, `src/lib/merge-names.ts` or `src/brand/artwork.ts`; run `pnpm generate`.
-- **Components use semantic tokens only** (`bg-card`, `text-muted-foreground`, `[background:var(--primary-fill)]`), never a palette colour, so they follow the ground.
-- **Exact versions only.** `pnpm add --save-exact`. Shared versions go in the `catalog` of `pnpm-workspace.yaml`. Only `peerDependencies` are ranges.
+- **Hostile content is data, never markup.** Use `/security` components. The frontend renders, the backend judges.
+- **Stay close to shadcn.** Where `DESIGN.md` is silent, use shadcn's names and behaviour. Name every deviation and its reason.
+- **Never invent a design value.** Use the closest token and add a row to [OPEN-QUESTIONS.md](docs/design/OPEN-QUESTIONS.md). Delete the row once it is decided.
+- **Components use semantic tokens only** (`bg-card`, `[background:var(--primary-fill)]`), never a palette colour, so they follow the ground.
+- **Applications use the `Sidebar` layout, websites `SiteNav`** ([ADR 0034](docs/adr/0034-application-and-website-layouts.md)).
+- **Each design fact has one home** ([ADR 0033](docs/adr/0033-one-home-for-each-design-fact.md)). No values or measurements in `DESIGN.md`.
+- **Never edit generated files:** `packages/ui/css/`, `src/lib/merge-names.ts`, `src/brand/artwork.ts`. Change `src/lib/tokens.ts` and run `pnpm generate`.
+- **Never edit `packages/ui/assets/`** unless the owner asks. They are the owner's originals.
+- **No hard-coded English in components.** Use the `ui` i18n namespace.
+- **Exact versions only:** `pnpm add --save-exact`, shared ones in the `catalog` of `pnpm-workspace.yaml`. Only `peerDependencies` are ranges.
 - **Ask before** adding a runtime dependency, a GitHub Action or a Storybook addon.
-- **Never approve** an agent skill from a dependency (`pnpm approve`). The install notice about tsdown's skill is expected ([ADR 0016](docs/adr/0016-no-dependency-agent-skills.md)).
+- **Never approve** a dependency's agent skill (`pnpm approve`). The notice about tsdown is expected ([ADR 0016](docs/adr/0016-no-dependency-agent-skills.md)).
 - **Never** publish, deploy, push tags, or create npm or Cloudflare credentials.
-- **Never edit** `packages/ui/assets/` unless the owner asks for that change. They hold the owner's originals. Generate processed files elsewhere, with a script.
-- Hostile email content is data, never markup. Use `/security` components.
-- No hard-coded English in components. Use the `ui` i18n namespace.
+
+## Workflow
+
+1. Branch `type/short-topic` from `main`. Never commit to `main`.
+2. List happy path, errors and edge cases. Write the tests, then build. Commit often.
+3. `pnpm verify` passes.
+4. Open a pull request with a Conventional Commit title. **Always assign the owner:** `gh pr create --assignee @me`.
+5. Fill in every section of the template. Quote the task word for word, give real output as proof, write "Not verified" where you have none, and tick only what you checked.
+6. Watch the checks until green. **The owner merges**, unless they said otherwise.
 
 ## Commands
 
 | Command | What it does |
 | --- | --- |
-| `pnpm check` | Prerequisites for working on this repository |
-| `pnpm dev` | Starts Storybook at http://localhost:6099, with the components loaded from source |
-| `pnpm verify` | Everything CI runs: pins, generated files, contrast, types, lint, tests, builds, both CSP checks |
-| `pnpm check:pinned` | Fails on any version that is not exact |
-| `pnpm check:generated` | Fails if the generated CSS, token names, logo or fonts are stale |
-| `pnpm check:contrast` | Checks every token colour pair. `contrast-exceptions.json` is empty; only the owner may add an exception |
-| `pnpm check:consumer` | Packs the package, installs it in `apps/consumer`, checks types, lint, tests, size budgets, and runs it under the full CSP in Chromium, Firefox and WebKit (run `pnpm build` first) |
-| `pnpm check:docs-csp` | Serves the built Storybook with its `_headers` and fails on any CSP violation in Chromium, Firefox or WebKit (run `pnpm build:docs` first). Locally, `CSP_ENGINES=chromium,webkit` leaves out Firefox if Playwright's build won't start; CI refuses it |
-| `pnpm generate` | Writes the CSS and the token names for `cn` from `packages/ui/src/lib/tokens.ts`, and the logo from the SVGs in `packages/ui/assets/logo/` |
-| `pnpm fonts` | Installs the font tool and regenerates the woff2 files (ADR 0020) |
-| `pnpm typecheck` | `tsc --noEmit` on every package |
-| `pnpm lint` | `biome ci .` |
-| `pnpm test` | Vitest: unit tests in Node, the app foundation in Chromium, and every story in Chromium with axe |
-| `pnpm test:coverage` | Unit and browser tests with line coverage; fails below 90% in `security/` or the app foundation (spec 12) |
-| `pnpm build` | Builds `packages/ui` with tsdown, publint and attw |
-| `pnpm build:docs` | Builds Storybook (`apps/docs`) and writes its `_headers`. Cloudflare runs this; don't rename it (spec 10.2) |
+| `pnpm dev` | Storybook at http://localhost:6099 |
+| `pnpm verify` | Everything CI runs |
+| `pnpm test`, `pnpm typecheck`, `pnpm lint` | One check. One file: `pnpm test --project unit <file>` |
+| `pnpm format` | Formats, and applies safe fixes |
+| `pnpm generate` | CSS, token names and logo from their sources |
 
-## Pull requests
-
-Fill in every section of `.github/pull_request_template.md`. Quote the task word for word. Give each requirement checkable proof with real command output, and write "Not verified" where you have none. Never tick a box you did not check.
+All others: [commands](docs/guides/commands.md).

@@ -35,7 +35,7 @@ function externalRel(rel: string | undefined): string {
  *
  * For an address from an email, use `UntrustedUrl`, which never renders a link.
  *
- * Styled as shadcn's link, always underlined so it does not rely on colour (OPEN-QUESTIONS P3-3).
+ * Styled as shadcn's link, always underlined so it does not rely on colour.
  */
 export function SafeLink({ href, rel, className, render, children, ref, ...props }: SafeLinkProps): ReactElement {
   // Base UI merges an element's own props over the component's, so its href would win.

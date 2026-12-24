@@ -62,7 +62,7 @@ export const OnPaper = meta.story({
   },
 })
 
-/** On Midnight the checked box is white, never violet (P4-1). */
+/** On Midnight the checked box is white, never violet: that marks the suggested next step. */
 export const OnMidnight = meta.story({
   name: 'Checkbox on Midnight',
   globals: { ground: 'night' },

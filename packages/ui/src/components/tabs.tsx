@@ -5,7 +5,7 @@ import { cn, withClassName } from '../lib/cn.ts'
 /*
  * Adapted from shadcn's base-nova Tabs (shadcn 4.24.1). Base UI handles the keyboard and links each
  * tab to its panel. Changes from shadcn:
- * - The track is the darker chip fill, because `muted` cannot be seen on Paper (OPEN-QUESTIONS P4-7).
+ * - The track is the darker chip fill, because `muted` cannot be seen on Paper.
  * - All labels keep the full ink; the raised fill or the line marks the active tab.
  * - Tabs wrap on narrow screens, and the panel keeps its focus ring.
  */

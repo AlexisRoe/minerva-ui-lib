@@ -2,7 +2,7 @@ import { useRender } from '@base-ui/react/use-render'
 import type { ComponentProps, ReactElement, ReactNode } from 'react'
 import { cn } from '../lib/cn.ts'
 
-/* After the owner's screenshot (OPEN-QUESTIONS P6-15). The line between two steps is decoration: the list says the order. */
+/* The line between two steps is decoration: the list says the order. */
 
 export type WorkflowStepsProps = ComponentProps<'ol'>
 

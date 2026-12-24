@@ -6,7 +6,7 @@ import { cn, withClassName } from '../lib/cn.ts'
 /*
  * Adapted from shadcn's base-nova Select (shadcn 4.24.1). Changes from shadcn:
  * - The trigger looks like Input and fills its container, so fields in a form line up. One size.
- * - The popup's edge is a hairline shadow ring (OPEN-QUESTIONS P4-3).
+ * - The popup's edge is a hairline shadow ring, so it stands out from a card of the same colour.
  * - The highlighted option keeps the focus ring, inside its edge: the highlight fill alone is too
  *   faint to show where the keyboard is (spec 6.1, rule 5).
  */

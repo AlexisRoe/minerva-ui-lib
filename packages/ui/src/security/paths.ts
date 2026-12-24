@@ -1,6 +1,6 @@
 /*
  * Same-origin paths and Minerva's own link targets (spec 8.2, threat model TM3). The rules are the
- * spec's list and no more (OPEN-QUESTIONS P3-6). They read the input the way a browser or a server
+ * spec's list and no more (threat model R7). They read the input the way a browser or a server
  * that decodes it might: every percent-decoded layer must pass too.
  */
 

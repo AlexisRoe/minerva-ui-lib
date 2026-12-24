@@ -3,7 +3,7 @@ import type { ComponentProps, ReactElement } from 'react'
 import { cn } from '../lib/cn.ts'
 
 /*
- * After the owner's screenshot (OPEN-QUESTIONS P6-15): a quiet frame says what is counted, and the
+ * A quiet frame says what is counted, and the
  * white panel in it holds the number.
  */
 

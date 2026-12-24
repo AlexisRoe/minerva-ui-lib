@@ -16,7 +16,7 @@ The shared UI library for every Minerva frontend. This file is written for the c
 
 1. **Order of authority.** Security rules (section 8) win over everything. Then this spec, then `DESIGN.md`, then shadcn defaults. This follows MISSION.md, where "Secure by design" ranks first.
 2. **Work phase by phase** (section 14). Do not start a phase until the gate of the previous one passes. Commit at least once per phase.
-3. **Never invent a design value.** If the tokens, `DESIGN.md` and section 5 are all silent, use the closest token, add a line to `docs/design/OPEN-QUESTIONS.md`, and continue.
+3. **Never invent a design value.** If the tokens, `DESIGN.md` and section 5 are all silent, use the closest token, add a line to `docs/design/OPEN-QUESTIONS.md`, and continue. Once decided, the line goes: the result belongs in the document or code it concerns, with an ADR if it is hard to reverse.
 4. **Never weaken a check to make it pass.** No `unsafe-inline`, no `unsafe-eval`, no `biome-ignore` on a security rule, no skipped test. If a check cannot pass, stop and report.
 5. **Ask before adding a runtime dependency** that section 3 does not list.
 6. **Do not publish, deploy, push tags, or create npm or Cloudflare credentials.** A person does that.
@@ -153,10 +153,11 @@ minerva-ui-lib/
 ├── docs/design/                 the three source documents
 ├── docs/security/               threat model
 ├── docs/specs/                  feature specs, with TEMPLATE.md
+├── docs/guides/                 how to work here: tasks, tests, documentation
 ├── docs/adr/                    architecture decisions, with 0000-template.md
 ├── scripts/                     check-pinned.mjs and other repository scripts
 ├── .changeset/  .github/  .node-version
-├── SECURITY.md  CONTRIBUTING.md  LICENSE  THIRD-PARTY-NOTICES.md  AGENTS.md
+├── SECURITY.md  README.md  LICENSE  THIRD-PARTY-NOTICES.md  AGENTS.md
 └── pnpm-workspace.yaml
 ```
 
@@ -206,7 +207,7 @@ There is no root `.` export. Subpaths keep Node code out of browser bundles and 
 
 Also:
 
-- Start the theme with `--color-*: initial`, then define only Minerva's colours plus `white` and `black`.
+- Start the theme with `--color-*: initial`, then define only Minerva's colours plus `white` and `black`. Tailwind's default radii and shadows stay, but components use only Minerva's; review catches the rest (6.1).
 - Write font sizes and line heights in `rem` at a 16px base, so browser text-size settings work. 64px is `4rem`. Letter spacing stays in `px`.
 - Keep the token data in one TypeScript file. Generate `theme.css` and `variables.css` from it, and fail CI if the generated files are stale.
 
@@ -588,7 +589,7 @@ Two projects: `unit` in Node for `*.test.ts`, and `browser` in Chromium through 
 
 ### Biome
 
-Extending `minerva-ui-lib/biome` works **[verified]**. Turn on the recommended set, then set these to `error`: `noDangerouslySetInnerHtml`, `noBlankTarget`, `noGlobalEval`, `noScriptUrl`, `noSecrets`, all accessibility rules, `noExplicitAny`, `noFloatingPromises`, `useImportType`. Also:
+Extending `minerva-ui-lib/biome` works **[verified]**. The file is `configs/biome-preset.json`, because Biome takes any `biome.json` in the repository for a second root configuration. Turn on the recommended set, then set these to `error`: `noDangerouslySetInnerHtml`, `noBlankTarget`, `noGlobalEval`, `noScriptUrl`, `noSecrets`, all accessibility rules, `noExplicitAny`, `noFloatingPromises`, `useImportType`. Also:
 
 - `noRestrictedImports`: block `lucide-react`, `@base-ui/react` and `sonner` in apps, pointing to the library's export. `@base-ui/react` is allowed in `src/components/custom/` (section 10.3), where the app declares it as its own dependency
 - `noRestrictedGlobals`: block `localStorage` and `sessionStorage`, pointing to `createAppStore`
@@ -716,7 +717,7 @@ One source feeds both. People read it in Storybook, agents read the same Markdow
 | --- | --- | --- |
 | Person using the library | Storybook, "Start" | Component page, pattern or view |
 | Agent in an app | `AGENTS.md`, written by `init` | `manifest.json`, then `docs/components/<name>.md` |
-| Person or agent changing the library | `CONTRIBUTING.md` and the root `AGENTS.md` | Component source, its story and test, ADRs |
+| Person or agent changing the library | The root `AGENTS.md`, then the guide in `docs/guides/` that fits the task | Component source, its story and test, ADRs |
 
 - **`AGENTS.md` in the app** is a short pointer to `node_modules/minerva-ui-lib/docs/agents.md`. That file has at most 40 lines: where the docs are, the hard rules, and the commands to check work. It works with any agent, even when nobody approved the skill. `init` creates it only in a project that has no agent instructions yet (rules below).
 - **`manifest.json`**, exported as `minerva-ui-lib/manifest.json`, is generated from the source. For each component: name, import path, one-line purpose, "use when", "use instead", allowed grounds, parts, props with types and defaults, data attributes, docs path and Storybook link. For each token: name, class, value, role. CI fails if it is stale.
@@ -745,7 +746,7 @@ One source feeds both. People read it in Storybook, agents read the same Markdow
 
 Not allowed at any step, each with its reason in the guide: hex values or arbitrary colours, copying files out of `node_modules`, imports from paths that are not exported, overriding focus styles, and opening up the components from section 8.2.
 
-**Changing the library** is covered by recipes in `CONTRIBUTING.md`: add a variant, add a component, change a token, add an icon, add a language, update a component from shadcn. Each lists the files to touch, the commands to run and the proof the pull request needs. Comments in the source explain why, not what, above all where security or accessibility requires unusual code.
+**Changing the library** is covered by recipes in `docs/guides/`: add a variant, add a component, change a token, add an icon, add a language, update a component from shadcn. Each lists the files to touch, the commands to run and the proof the pull request needs. Comments in the source explain why, not what, above all where security or accessibility requires unusual code.
 
 **Error messages teach.** Development errors and `doctor` say what is wrong, why it matters and what to do, with the docs path.
 
@@ -881,7 +882,7 @@ Staged publishing works only for a package that already exists. The owner publis
 | **4. Base components** | Section 6.3, in the order Forms, Overlays, Navigation, Data, Feedback, Layout | Every component meets 6.1 |
 | **5. App foundation** | Section 7, `/vitest` preset | Consumer app uses every factory. `resetClientState` test passes. |
 | **6. Minerva components and views** | Section 6.4, icons, logo slot, and the patterns and views from 10.1 | Stories test the measurements. Every view passes axe at 320px and 1280px. |
-| **7. CLI and docs** | `check`, `init`, `doctor`, `icons`, Markdown docs, skill, remaining Storybook pages | Section 11 works in an empty folder. The icon tests from 6.6 pass on Linux, macOS and Windows. At least 13 of 15 agent runs from 10.3 pass, and one new developer completes the tasks. Every example type-checks. |
+| **7. CLI and docs** | `check`, `init`, `doctor`, `icons`, Markdown docs, skill, remaining Storybook pages, the toolbar switches for language and reduced motion (10.1) | Section 11 works in an empty folder. The icon tests from 6.6 pass on Linux, macOS and Windows. At least 13 of 15 agent runs from 10.3 pass, and one new developer completes the tasks. Every example type-checks. |
 | **8. Release readiness** | Release workflow, SBOM, changelog, `0.1.0` tarball | Every gate in section 12 passes. A person has the publish checklist. |
 
 **Stop for the owner's review after Phases 0, 2 and 8.** Phase 2 matters most: it proves the packaging, CSS, CSP and build together while changes are still cheap.

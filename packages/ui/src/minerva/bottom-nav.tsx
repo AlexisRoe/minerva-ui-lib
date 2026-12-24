@@ -4,7 +4,7 @@ import { cn } from '../lib/cn.ts'
 import { SafeLink, type SafeLinkProps } from '../security/safe-link.tsx'
 
 /*
- * After the owner's screenshot (OPEN-QUESTIONS P6-15). The fill is behind the icon only, so a long
+ * The fill is behind the icon only, so a long
  * label never touches its edge.
  */
 
