@@ -3899,6 +3899,68 @@
       "storybook": "https://minerva-ui.mnrv.cc/?path=/docs/components-searchfield--docs"
     },
     {
+      "name": "SectionHeader",
+      "import": "minerva-ui-lib/minerva/section-header",
+      "purpose": "Opens a section of a website: a word that names it, a headline, and one supporting sentence.",
+      "useWhen": "Opens a section of a website: a word that names it, a headline, and one supporting sentence.",
+      "useInstead": [
+        "The first headline of a website: `Heading` with `size=\"display\"`.",
+        "The title of a page in an application: `Heading`.",
+        "The title of a card: `CardTitle` or `FeatureCardTitle`."
+      ],
+      "grounds": [
+        "paper",
+        "night"
+      ],
+      "parts": [
+        {
+          "name": "SectionHeader",
+          "renders": "<div> with a heading",
+          "purpose": "Opens a section of a website: a name, a headline and one sentence. Put it first in a `Section`.",
+          "props": [
+            {
+              "name": "title",
+              "type": "ReactNode",
+              "required": true,
+              "description": "The headline: what the section says, in a few words."
+            },
+            {
+              "name": "titleId",
+              "type": "string",
+              "description": "The id of the headline. Give the `Section` the same one as `aria-labelledby`, so screen readers can name it."
+            },
+            {
+              "name": "level",
+              "type": "2 | 3",
+              "default": "2",
+              "description": "The place of the headline in the outline of the page. `3` is for a part of a section, and smaller."
+            },
+            {
+              "name": "eyebrow",
+              "type": "ReactNode",
+              "description": "One or two words above the headline that name the section, such as \"Report\". Shown as an `EyebrowPill`."
+            },
+            {
+              "name": "align",
+              "type": "'center' | 'start'",
+              "default": "'center'",
+              "description": "`center` for a band of a website. `start` where the content below starts at the left edge too, such as a list."
+            },
+            {
+              "name": "children",
+              "type": "ReactNode",
+              "description": "One supporting sentence below the headline."
+            }
+          ]
+        }
+      ],
+      "dataAttributes": [
+        "data-align"
+      ],
+      "docs": "docs/components/section-header.md",
+      "storybook": "https://minerva-ui.mnrv.cc/?path=/docs/minerva-sectionheader--docs"
+    },
+    {
       "name": "Section",
       "import": "minerva-ui-lib/components/section",
       "purpose": "A band of a page, from edge to edge, with the design's space above and below.",

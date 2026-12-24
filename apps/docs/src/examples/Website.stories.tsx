@@ -8,9 +8,9 @@ import { Section } from 'minerva-ui-lib/components/section'
 import { SkipLink } from 'minerva-ui-lib/components/skip-link'
 import { Text } from 'minerva-ui-lib/components/text'
 import { EmailSummaryCard } from 'minerva-ui-lib/minerva/email-summary-card'
-import { EyebrowPill } from 'minerva-ui-lib/minerva/eyebrow-pill'
 import { FeatureCard, FeatureCardDescription, FeatureCardHeader, FeatureCardTitle } from 'minerva-ui-lib/minerva/feature-card'
 import { GridRails, SectionRule } from 'minerva-ui-lib/minerva/grid-rails'
+import { SectionHeader } from 'minerva-ui-lib/minerva/section-header'
 import { StepNumeral } from 'minerva-ui-lib/minerva/step-numeral'
 import type { ReactElement, ReactNode } from 'react'
 import { expect } from 'storybook/test'
@@ -40,19 +40,6 @@ function Site({ current, children }: { current?: SectionName; children: ReactNod
         </Container>
       </div>
     </>
-  )
-}
-
-/** Names a band, then says something about it. */
-function Opening({ id, name, title, children }: { id: string; name: string; title: string; children: ReactNode }): ReactElement {
-  return (
-    <div className="flex flex-col items-center gap-4 text-center">
-      <EyebrowPill>{name}</EyebrowPill>
-      <Heading level={2} id={id} className="max-sm:text-h3">
-        {title}
-      </Heading>
-      <Text className="max-w-xl text-muted-foreground">{children}</Text>
-    </div>
   )
 }
 
@@ -91,9 +78,9 @@ function ProductPage(): ReactElement {
       <SectionRule />
       <Section aria-labelledby="features">
         <Container className="flex flex-col gap-12">
-          <Opening id="features" name="Report" title="See the risk, not the person">
+          <SectionHeader eyebrow="Report" title="See the risk, not the person" titleId="features">
             Every report helps, also the harmless ones.
-          </Opening>
+          </SectionHeader>
           <div className="grid gap-6 lg:grid-cols-3">
             {features.map(({ title, text }) => (
               <FeatureCard key={title}>
@@ -109,9 +96,9 @@ function ProductPage(): ReactElement {
       <SectionRule />
       <Section aria-labelledby="steps">
         <Container className="flex flex-col gap-12">
-          <Opening id="steps" name="Respond" title="From report to answer">
+          <SectionHeader eyebrow="Respond" title="From report to answer" titleId="steps">
             Three steps, and nobody has to be a security specialist.
-          </Opening>
+          </SectionHeader>
           <ol className="grid list-none gap-6 lg:grid-cols-3">
             {steps.map(({ title, text }, index) => (
               <li key={title} className="grid">
