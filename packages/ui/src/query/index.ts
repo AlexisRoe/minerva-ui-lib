@@ -3,10 +3,13 @@ import { onClientReset } from '../lib/client-state.ts'
 
 /** Where an error came from. The keys may hold ids, so treat them as you treat the data. */
 export interface QueryErrorSource {
+  /** What failed: reading data, or changing it. */
   kind: 'query' | 'mutation'
+  /** The key of the query or mutation, if it has one. */
   key: readonly unknown[] | undefined
 }
 
+/** What an app may change about its query client. */
 export interface CreateQueryClientOptions {
   /**
    * Receives every error of a query, after its retries, and of a mutation. Send it to the app's
@@ -41,11 +44,12 @@ function logInDevelopment(error: unknown, source: QueryErrorSource): void {
 }
 
 /**
- * A new React Query client with Minerva's defaults (spec section 7): data is fresh for 30 seconds,
+ * A new React Query client with Minerva's defaults: data is fresh for 30 seconds,
  * a query retries twice on network errors and 5xx and never on 4xx, a mutation never retries.
  * Nothing goes to browser storage. `resetClientState` clears it.
  *
  * Throw errors with a numeric `status`, so that a 4xx is not retried.
+ * @param options - where errors go, and other defaults
  */
 export function createQueryClient(options: CreateQueryClientOptions = {}): QueryClient {
   const { onError = logInDevelopment, defaultOptions } = options

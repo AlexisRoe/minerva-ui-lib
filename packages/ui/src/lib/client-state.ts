@@ -4,7 +4,10 @@
  */
 const resets = new Set<() => void>()
 
-/** Adds something to clear at sign-out. */
+/**
+ * Adds something to clear at sign-out.
+ * @param reset - clears it
+ */
 export function onClientReset(reset: () => void): void {
   resets.add(reset)
 }

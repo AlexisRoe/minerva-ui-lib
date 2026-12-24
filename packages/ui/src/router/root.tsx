@@ -8,7 +8,9 @@ import { StatusPage } from '../lib/status-page.tsx'
 
 /** What a title function gets: the route's parameters and what its loader returned. */
 export interface PageMatch {
+  /** The parts of the path, such as `id` in `/reports/:id`. */
   params: Readonly<Record<string, string | undefined>>
+  /** What the route's `loader` returned. */
   loaderData: unknown
 }
 
@@ -83,7 +85,12 @@ function usePageTitle(): string | undefined {
 }
 
 /** Around every page: title, focus and scroll position. */
-export function RootLayout({ appName }: { appName: string }): ReactElement {
+export function RootLayout({
+  appName,
+}: {
+  /** Ends every document title. */
+  appName: string
+}): ReactElement {
   useDocumentTitle(fullTitle(usePageTitle(), appName))
   useFocusOnNavigation()
   return (
@@ -94,7 +101,13 @@ export function RootLayout({ appName }: { appName: string }): ReactElement {
   )
 }
 
-export function NotFoundPage({ headingRef }: { headingRef?: RefObject<HTMLHeadingElement | null> | undefined }): ReactElement {
+/** Says that the page does not exist, with a way to the start page. */
+export function NotFoundPage({
+  headingRef,
+}: {
+  /** The heading, for moving focus to it. */
+  headingRef?: RefObject<HTMLHeadingElement | null> | undefined
+}): ReactElement {
   const { t } = useTranslation('ui')
   return (
     <StatusPage icon={FileQuestionMark} title={t('notFoundPage.title')} description={t('notFoundPage.description')} headingRef={headingRef}>
@@ -106,7 +119,12 @@ export function NotFoundPage({ headingRef }: { headingRef?: RefObject<HTMLHeadin
 }
 
 /** Shown for an error that no route below handles. A 404 from a loader is the not-found page. */
-export function RootError({ appName }: { appName: string }): ReactElement {
+export function RootError({
+  appName,
+}: {
+  /** Ends the document title. */
+  appName: string
+}): ReactElement {
   const { t } = useTranslation('ui')
   const error = useRouteError()
   const notFound = isRouteErrorResponse(error) && error.status === 404

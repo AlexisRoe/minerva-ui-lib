@@ -8,31 +8,33 @@ const fade = 'transition-opacity duration-120 data-starting-style:opacity-0 data
 const fadeAndZoom =
   'transition-[opacity,scale] duration-120 data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0'
 
-/** The backdrop: Veil on Paper, 60% black on Midnight (spec 5.3). */
+/** Dims the page behind a panel. */
 export const backdropClass: string = cn('fixed inset-0 z-50 bg-overlay', fade)
 
-/** The centred panel: a white card on Paper, Night Card on Midnight. */
+/** A panel in the middle of the window. */
 export const panelClass: string = cn(
   'fixed top-1/2 left-1/2 z-50 grid w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 gap-4',
   'rounded-xl bg-popover [--behind:var(--popover)] p-6 text-popover-foreground shadow-card',
   fadeAndZoom,
 )
 
-/** A small panel placed next to its trigger: card shadow and hairline ring. */
+/** A small panel next to what opened it. */
 export const popupClass: string = cn(
   'origin-(--transform-origin) rounded-lg bg-popover [--behind:var(--popover)] text-popover-foreground shadow-card ring-1 ring-border',
   fadeAndZoom,
 )
 
+/** Title and description of a panel. */
 export const headerClass = 'flex flex-col gap-2'
-/** Stacked on narrow screens, the last action on top; in a row from 640px. */
+/** The actions of a panel. The last one is the main one. */
 export const footerClass = 'flex flex-col-reverse gap-2.5 sm:flex-row sm:justify-end'
-/** Card Title: Inter 20px at 600. */
+/** The title of a panel. */
 export const titleClass = 'font-display text-title font-semibold'
 /** Around a title, so a long one ends before the close button in the corner. */
 export const beforeClose = 'in-data-[close-button]:pr-10'
 /** The close button, in the top right corner. It comes last, so focus starts on the content. */
 export const closeClass = 'absolute top-4 right-4 z-10'
+/** The sentence below the title. */
 export const descriptionClass = 'font-body text-body font-light text-muted-foreground'
 
 /** Set by the title part, read after the content has rendered. */
@@ -46,8 +48,19 @@ export function useMarkTitle(): void {
   }, [title])
 }
 
-/** Logs an error in development when the content has no title (spec 6.3). Render it after the children. */
-export function TitleCheck({ title, name, doc }: { title: RefObject<boolean>; name: string; doc: string }): ReactElement | null {
+/** Tells developers when a panel has no title, which screen readers need. Render it after the children. */
+export function TitleCheck({
+  title,
+  name,
+  doc,
+}: {
+  /** Set to true by the title. */
+  title: RefObject<boolean>
+  /** The component in the message, such as `Dialog`. */
+  name: string
+  /** Its page in the docs, without `.md`. */
+  doc: string
+}): ReactElement | null {
   useEffect(() => {
     if (process.env.NODE_ENV !== 'production' && !title.current) {
       console.error(
