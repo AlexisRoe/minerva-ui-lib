@@ -31,10 +31,20 @@ Report findings only. Change nothing. If you find nothing, say so.
 2. **Read the diff.** `gh pr diff <number>`. In a large one, start with the files where a mistake costs most: `security/`, `headers/`, `vite/`, workflows, scripts, dependencies. Then components, then stories and docs. For generated files, check the source and `pnpm check:generated`.
 3. **Read around it.** Open the whole file where the diff alone does not explain a line.
 4. **Go through the questions** below.
-5. **Test the proof.** Rerun two of the listed commands, the ones that carry the most important claims. Use a separate checkout of the branch in a temporary folder, so you disturb nobody's work. Compare the output with the description.
-6. **Try to refute each finding** before you report it. Is there a line, test or decision that already deals with it? Drop what does not survive.
+5. **Look at CI:** `gh pr checks <number>`. Name what is red or still running. Don't wait for it.
+6. **Test the proof.** Rerun two of the listed commands, the ones that carry the most important claims, and compare the output with the description. If it lists no commands, work them out yourself and report that they are missing. Use your own checkout, so you disturb nobody's work, and delete it afterwards:
+
+   ```bash
+   gh repo clone AlexisRoe/minerva-ui-lib /tmp/review-<number> && cd /tmp/review-<number>
+   gh pr checkout <number>
+   pnpm install --frozen-lockfile   # needs the Node version in .node-version
+   ```
+
+7. **Try to refute each finding** before you report it. Is there a line, test or decision that already deals with it? Drop what does not survive.
 
 ## Questions
+
+Skip the groups the change does not touch.
 
 **Task**
 
@@ -70,7 +80,7 @@ Report findings only. Change nothing. If you find nothing, say so.
 | Level | Meaning |
 | --- | --- |
 | **Blocking** | Must not be merged: wrong result, security hole, broken app, missing part of the task, false proof |
-| **Should fix** | A real fault with small effect, or one that will cost time later |
+| **Should fix** | A real fault with small effect, one that will cost time later, or a description that is wrong or out of date |
 | **Question** | You suspect something and cannot prove it. Say what would settle it |
 
 Each finding needs four things: **where** (`file:line`, with the line quoted), **what goes wrong** with a concrete input or step, **why it matters**, and **how to fix it** in one sentence.
@@ -87,6 +97,8 @@ Each finding needs four things: **where** (`file:line`, with the line quoted), *
 A short list of real findings is worth more than a long one. **"No findings" is a good result.** Never invent one to look thorough.
 
 ## The report
+
+"Fix first" if anything is Blocking or Should fix. The owner may still decide to merge.
 
 ```markdown
 **Result:** Ready to merge | Fix first | Cannot judge, because …
