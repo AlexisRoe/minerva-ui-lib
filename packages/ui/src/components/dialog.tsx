@@ -28,10 +28,12 @@ import {
  * - In development, a dialog without a title logs an error (spec 6.3).
  */
 
+/** `alert` is a question that needs an answer. */
 export type DialogVariant = 'default' | 'alert'
 
 const VariantContext = createContext<DialogVariant>('default')
 
+/** Every prop of Base UI's `Dialog.Root`, and these. */
 export type DialogProps = ComponentProps<typeof DialogPrimitive.Root> & {
   /**
    * `alert` asks before something that cannot be undone. It needs an answer: a click outside does
@@ -39,9 +41,21 @@ export type DialogProps = ComponentProps<typeof DialogPrimitive.Root> & {
    * @default 'default'
    */
   variant?: DialogVariant | undefined
+  /** Whether it is open, when your app decides. Needs `onOpenChange`. */
+  open?: boolean | undefined
+  /** Called when the dialog wants to open or close. */
+  onOpenChange?: ComponentProps<typeof DialogPrimitive.Root>['onOpenChange']
+  /**
+   * Whether it is open at first, when the dialog keeps track itself.
+   * @default false
+   */
+  defaultOpen?: boolean | undefined
 }
 
-/** Holds the dialog's open state. Controlled with `open` and `onOpenChange`, or uncontrolled. */
+/**
+ * Holds the parts, and whether the dialog is open. Controlled with `open` and `onOpenChange`, or not.
+ * @renders nothing
+ */
 export function Dialog({ variant = 'default', modal, disablePointerDismissal, ...props }: DialogProps): ReactElement {
   return (
     <VariantContext value={variant}>
@@ -55,30 +69,46 @@ export function Dialog({ variant = 'default', modal, disablePointerDismissal, ..
   )
 }
 
+/** Every prop of `<button>`, and `render`. */
 export type DialogTriggerProps = ComponentProps<typeof DialogPrimitive.Trigger>
 
-/** Opens the dialog. Use `render={<Button />}` to make it a Minerva button. */
+/**
+ * Opens the dialog. Use `render={<Button />}` to make it a Minerva button.
+ * @renders `<button>`
+ */
 export function DialogTrigger(props: DialogTriggerProps): ReactElement {
   return <DialogPrimitive.Trigger data-slot="dialog-trigger" {...props} />
 }
 
+/** Every prop of `<button>`, and `render`. */
 export type DialogCloseProps = ComponentProps<typeof DialogPrimitive.Close>
 
-/** Closes the dialog. Use `render={<Button variant="secondary" />}` and a verb as the label. In an alert it is the way out: "Keep email". */
+/**
+ * Closes the dialog. Label it with a verb, and use `render={<Button variant="secondary" />}`. In an
+ * alert it is the harmless answer ("Keep email"), and has focus first.
+ * @renders `<button>`
+ */
 export function DialogClose(props: DialogCloseProps): ReactElement {
   return <DialogPrimitive.Close data-slot="dialog-close" {...props} />
 }
 
+/** The props of Base UI's `Dialog.Portal`. */
 export type DialogPortalProps = ComponentProps<typeof DialogPrimitive.Portal>
 
-/** Renders the overlay into document.body, where it inherits the ground from <html>. */
+/**
+ * Puts its content above the page. Only for custom layouts: `DialogContent` already includes one.
+ */
 export function DialogPortal(props: DialogPortalProps): ReactElement {
   return <DialogPrimitive.Portal data-slot="dialog-portal" {...props} />
 }
 
+/** Every prop of `<div>`. */
 export type DialogOverlayProps = ComponentProps<typeof DialogPrimitive.Backdrop>
 
-/** The backdrop: Veil on Paper, 60% black on Midnight (spec 5.3). DialogContent includes one. */
+/**
+ * Dims the page behind the dialog. Only for custom layouts: `DialogContent` already includes one.
+ * @renders `<div>`
+ */
 export function DialogOverlay({ className, ...props }: DialogOverlayProps): ReactElement {
   return <DialogPrimitive.Backdrop data-slot="dialog-overlay" className={withClassName(backdropClass, className)} {...props} />
 }
@@ -96,14 +126,18 @@ function WayOutCheck({ popup }: { popup: RefObject<HTMLElement | null> }): null 
   return null
 }
 
+/** Every prop of `<div>`, and these. */
 export type DialogContentProps = ComponentProps<typeof DialogPrimitive.Popup> & {
-  /** The X in the top right corner. By default it is there, except with `variant="alert"`. */
+  /**
+   * Puts an X in the top right corner.
+   * @default `true`, and `false` in an alert
+   */
   showCloseButton?: boolean | undefined
 }
 
 /**
- * The dialog panel, with its portal and backdrop. Needs a DialogTitle. A white card on Paper and
- * Night Card on Midnight, 16px radius, the card shadow and 24px padding.
+ * The panel with everything the dialog says. Needs a `DialogTitle`.
+ * @renders portal, backdrop and panel
  */
 export function DialogContent({ className, children, showCloseButton, ref, ...props }: DialogContentProps): ReactElement {
   const alert = use(VariantContext) === 'alert'
@@ -138,31 +172,47 @@ export function DialogContent({ className, children, showCloseButton, ref, ...pr
   )
 }
 
+/** Every prop of `<div>`. */
 export type DialogHeaderProps = ComponentProps<'div'>
 
-/** Groups the title and description. */
+/**
+ * Groups the title and the description.
+ * @renders `<div>`
+ */
 export function DialogHeader({ className, ...props }: DialogHeaderProps): ReactElement {
   return <div data-slot="dialog-header" className={cn(headerClass, className)} {...props} />
 }
 
+/** Every prop of `<div>`. */
 export type DialogFooterProps = ComponentProps<'div'>
 
-/** Holds the actions. Stacked on narrow screens, the main action on top; in a row from 640px. */
+/**
+ * Holds the actions. Stacked below 640px, with the main action on top.
+ * @renders `<div>`
+ */
 export function DialogFooter({ className, ...props }: DialogFooterProps): ReactElement {
   return <div data-slot="dialog-footer" className={cn(footerClass, className)} {...props} />
 }
 
+/** Every prop of `<h2>`, and `render`. */
 export type DialogTitleProps = ComponentProps<typeof DialogPrimitive.Title>
 
-/** The dialog's name, announced when it opens. Card Title: Inter 20px at 600. */
+/**
+ * The dialog's name, announced when it opens.
+ * @renders `<h2>`
+ */
 export function DialogTitle({ className, ...props }: DialogTitleProps): ReactElement {
   useMarkTitle()
   return <DialogPrimitive.Title data-slot="dialog-title" className={withClassName(cn(titleClass, beforeClose), className)} {...props} />
 }
 
+/** Every prop of `<p>`, and `render`. */
 export type DialogDescriptionProps = ComponentProps<typeof DialogPrimitive.Description>
 
-/** What the dialog is about, or the consequence of its main action. */
+/**
+ * What the dialog is about, or the consequence of its main action.
+ * @renders `<p>`
+ */
 export function DialogDescription({ className, ...props }: DialogDescriptionProps): ReactElement {
   return <DialogPrimitive.Description data-slot="dialog-description" className={withClassName(descriptionClass, className)} {...props} />
 }

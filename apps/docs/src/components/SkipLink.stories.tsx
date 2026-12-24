@@ -68,7 +68,7 @@ export const OnMidnight = meta.story({
 /** Without a target the link leads nowhere, which is an error in development. */
 export const MissingTarget = meta.story({
   name: 'Development error',
-  tags: ['!dev', '!autodocs'],
+  tags: ['!dev', 'test-only'],
   render: () => <SkipLink targetId="nowhere" />,
   play: async () => {
     await userEvent.tab()

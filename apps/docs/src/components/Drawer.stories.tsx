@@ -146,7 +146,7 @@ export const Bottom = meta.story({
 export const MissingTitle = meta.story({
   name: 'Development error: no title',
   // For the tests only: the built Storybook is a production build, which logs nothing.
-  tags: ['!dev', '!autodocs'],
+  tags: ['!dev', 'test-only'],
   render: () => (
     <Drawer>
       <DrawerTrigger render={<Button variant="secondary" />}>Open</DrawerTrigger>

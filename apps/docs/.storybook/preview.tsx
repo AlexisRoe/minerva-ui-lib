@@ -7,6 +7,7 @@ import { createI18n } from 'minerva-ui-lib/i18n'
 import type { ReactNode } from 'react'
 import { type MockInstance, spyOn } from 'storybook/test'
 import { assertContrast } from './contrast-guard.ts'
+import { storyCode } from './story-code.ts'
 
 /** A missing translation fails the story (spec section 7). */
 const i18n = createI18n({
@@ -70,6 +71,11 @@ export default definePreview({
   },
   parameters: {
     layout: 'fullscreen',
+    docs: {
+      // A story with this tag only tests something. It still runs, and stays off the docs page.
+      stories: { filter: (story: { tags?: string[] }) => !story.tags?.includes('test-only') },
+      source: { transform: storyCode },
+    },
     grounds: ['paper', 'night'] satisfies Ground[],
     viewport: {
       options: {

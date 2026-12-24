@@ -62,7 +62,7 @@ export const Keyboard = meta.story({
 export const Hover = meta.story({
   name: 'Hover',
   // For the tests only: they move a real pointer. The one Storybook simulates has no position.
-  tags: ['!dev', '!autodocs'],
+  tags: ['!dev', 'test-only'],
   render: () => <Toolbar />,
   play: async ({ canvasElement }) => {
     await userEvent.hover(within(canvasElement).getByRole('button', { name: 'Copy address' }))

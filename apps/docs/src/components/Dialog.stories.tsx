@@ -11,11 +11,22 @@ const meta = preview.meta({
   parameters: { layout: 'centered', grounds: ['paper', 'night'], a11y: { context: 'body' } },
 })
 
-function ReleaseDialog({ showCloseButton }: { showCloseButton?: boolean }) {
-  return (
+async function openWithKeyboard(canvasElement: HTMLElement): Promise<HTMLElement> {
+  const trigger = within(canvasElement).getByRole('button', { name: 'Release email' })
+  await userEvent.tab()
+  await expect(trigger).toHaveFocus()
+  await userEvent.keyboard('{Enter}')
+  return screen.findByRole('dialog', { name: 'Release this email?' })
+}
+
+/** Asks before a step with consequences. The title is the question, and each button says what it does. */
+export const OnPaper = meta.story({
+  name: 'Confirm on Paper',
+  globals: { ground: 'paper' },
+  render: () => (
     <Dialog>
       <DialogTrigger render={<Button variant="secondary" />}>Release email</DialogTrigger>
-      <DialogContent showCloseButton={showCloseButton}>
+      <DialogContent>
         <DialogHeader>
           <DialogTitle>Release this email?</DialogTitle>
           <DialogDescription>It goes back to the inboxes of 12 people. You can undo this for 30 seconds.</DialogDescription>
@@ -26,22 +37,7 @@ function ReleaseDialog({ showCloseButton }: { showCloseButton?: boolean }) {
         </DialogFooter>
       </DialogContent>
     </Dialog>
-  )
-}
-
-async function openWithKeyboard(canvasElement: HTMLElement): Promise<HTMLElement> {
-  const trigger = within(canvasElement).getByRole('button', { name: 'Release email' })
-  await userEvent.tab()
-  await expect(trigger).toHaveFocus()
-  await userEvent.keyboard('{Enter}')
-  return screen.findByRole('dialog', { name: 'Release this email?' })
-}
-
-/** Opens with the keyboard, traps focus, closes on Escape and returns focus (spec 6.3). */
-export const OnPaper = meta.story({
-  name: 'Confirm on Paper',
-  globals: { ground: 'paper' },
-  render: () => <ReleaseDialog />,
+  ),
   play: async ({ canvasElement }) => {
     const dialog = await openWithKeyboard(canvasElement)
     await expect(dialog).toHaveAccessibleDescription(/12 people/)
@@ -61,11 +57,10 @@ export const OnPaper = meta.story({
   },
 })
 
-/** On Midnight the panel is Night Card and the backdrop 60% black (spec 5.3). */
-export const OnMidnight = meta.story({
+/** The same dialog, opened from a Midnight view. It follows the ground by itself. */
+export const OnMidnight = OnPaper.extend({
   name: 'Confirm on Midnight',
   globals: { ground: 'night' },
-  render: () => <ReleaseDialog />,
   play: async ({ canvasElement }) => {
     const dialog = await openWithKeyboard(canvasElement)
     await expect(getComputedStyle(dialog).backgroundColor).toBe('rgb(21, 20, 46)')
@@ -78,28 +73,28 @@ export const OnMidnight = meta.story({
 })
 
 /** Left open, so axe and the contrast check run on the panel and backdrop (they run after play). */
-export const OpenOnPaper = meta.story({
+export const OpenOnPaper = OnPaper.extend({
+  tags: ['test-only'],
   name: 'Open on Paper',
   globals: { ground: 'paper' },
-  render: () => <ReleaseDialog />,
   play: async ({ canvasElement }) => {
     await openWithKeyboard(canvasElement)
   },
 })
 
-export const OpenOnMidnight = meta.story({
+export const OpenOnMidnight = OnPaper.extend({
+  tags: ['test-only'],
   name: 'Open on Midnight',
   globals: { ground: 'night' },
-  render: () => <ReleaseDialog />,
   play: async ({ canvasElement }) => {
     await openWithKeyboard(canvasElement)
   },
 })
 
-/** The X closes it, so a dialog that only informs needs no button in the footer. */
-export const CloseButton = meta.story({
+/** The X closes it, too. */
+export const CloseButton = OnPaper.extend({
+  tags: ['test-only'],
   name: 'Closed with the X',
-  render: () => <ReleaseDialog />,
   play: async ({ canvasElement }) => {
     const dialog = await openWithKeyboard(canvasElement)
     const close = within(dialog).getByRole('button', { name: 'Close' })
@@ -115,9 +110,24 @@ export const CloseButton = meta.story({
   },
 })
 
+/** When people have to pick one of the answers, but nothing is lost: take the X away. */
 export const WithoutCloseButton = meta.story({
   name: 'Without the X',
-  render: () => <ReleaseDialog showCloseButton={false} />,
+  render: () => (
+    <Dialog>
+      <DialogTrigger render={<Button variant="secondary" />}>Release email</DialogTrigger>
+      <DialogContent showCloseButton={false}>
+        <DialogHeader>
+          <DialogTitle>Release this email?</DialogTitle>
+          <DialogDescription>It goes back to the inboxes of 12 people. You can undo this for 30 seconds.</DialogDescription>
+        </DialogHeader>
+        <DialogFooter>
+          <DialogClose render={<Button variant="secondary" />}>Keep in quarantine</DialogClose>
+          <DialogClose render={<Button />}>Release email</DialogClose>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  ),
   play: async ({ canvasElement }) => {
     const dialog = await openWithKeyboard(canvasElement)
     await expect(within(dialog).getAllByRole('button')).toHaveLength(2)
@@ -165,13 +175,33 @@ async function openAlert(canvasElement: HTMLElement): Promise<HTMLElement> {
   return screen.findByRole('alertdialog', { name: 'Delete this email?' })
 }
 
-/** Focus starts on the least harmful action, although a link comes first (spec 6.3). */
+/** Before something that cannot be undone. A click outside does not close it, and focus starts on the harmless answer. */
 export const Alert = meta.story({
-  name: 'Alert, keyboard',
+  name: 'Alert',
   globals: { ground: 'paper' },
-  render: () => <DeleteDialog />,
+  render: function DeleteEmail() {
+    const [open, setOpen] = useState(false)
+    return (
+      <Dialog variant="alert" open={open} onOpenChange={setOpen}>
+        <DialogTrigger render={<Button variant="secondary" />}>Delete email</DialogTrigger>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Delete this email?</DialogTitle>
+            <DialogDescription>
+              It is removed from 12 inboxes. This cannot be undone. <a href="#policy">Read the policy</a>
+            </DialogDescription>
+          </DialogHeader>
+          <DialogFooter>
+            <DialogClose render={<Button variant="secondary" />}>Keep email</DialogClose>
+            <Button variant="destructive" onClick={() => setOpen(false)}>
+              Delete email
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+    )
+  },
   play: async ({ canvasElement }) => {
-    onDelete.mockClear()
     const dialog = await openAlert(canvasElement)
     await expect(dialog).toHaveAccessibleDescription(/cannot be undone/)
     await expect(within(dialog).queryByRole('button', { name: 'Close' })).toBeNull()
@@ -187,12 +217,26 @@ export const Alert = meta.story({
     await userEvent.keyboard('{Escape}')
     await waitFor(() => expect(screen.queryByRole('alertdialog')).toBeNull())
     await expect(within(canvasElement).getByRole('button', { name: 'Delete email' })).toHaveFocus()
+  },
+})
+
+/** Escape answers no, so nothing is deleted. */
+export const AlertCancelled = meta.story({
+  name: 'Alert, cancelled',
+  tags: ['test-only'],
+  render: () => <DeleteDialog />,
+  play: async ({ canvasElement }) => {
+    onDelete.mockClear()
+    await openAlert(canvasElement)
+    await userEvent.keyboard('{Escape}')
+    await waitFor(() => expect(screen.queryByRole('alertdialog')).toBeNull())
     await expect(onDelete).not.toHaveBeenCalled()
   },
 })
 
 /** The action runs once, and the app closes the dialog. */
 export const AlertConfirmed = meta.story({
+  tags: ['test-only'],
   name: 'Alert, confirmed',
   render: () => <DeleteDialog />,
   play: async ({ canvasElement }) => {
@@ -206,6 +250,7 @@ export const AlertConfirmed = meta.story({
 
 /** Left open, so axe and the contrast check run on it. Error red with a white label (ADR 0024). */
 export const AlertOnPaper = meta.story({
+  tags: ['test-only'],
   name: 'Alert on Paper',
   globals: { ground: 'paper' },
   render: () => <DeleteDialog />,
@@ -218,6 +263,7 @@ export const AlertOnPaper = meta.story({
 
 /** Night Error with a Night Card label, and the night focus ring on both buttons. */
 export const AlertOnMidnight = meta.story({
+  tags: ['test-only'],
   name: 'Alert on Midnight',
   globals: { ground: 'night' },
   render: () => <DeleteDialog />,
@@ -238,7 +284,7 @@ export const AlertOnMidnight = meta.story({
 export const MissingTitle = meta.story({
   name: 'Development error: no title',
   // For the tests only: the built Storybook is a production build, which logs nothing.
-  tags: ['!dev', '!autodocs'],
+  tags: ['!dev', 'test-only'],
   render: () => (
     <Dialog>
       <DialogTrigger render={<Button variant="secondary" />}>Open</DialogTrigger>
@@ -261,7 +307,7 @@ export const MissingTitle = meta.story({
 /** An alert without a way out logs an error too. */
 export const MissingWayOut = meta.story({
   name: 'Development error: alert without DialogClose',
-  tags: ['!dev', '!autodocs'],
+  tags: ['!dev', 'test-only'],
   render: () => (
     <Dialog variant="alert">
       <DialogTrigger render={<Button variant="secondary" />}>Open</DialogTrigger>
