@@ -20,7 +20,7 @@ Fixes in the package's own dependencies reach apps only through a new version of
 The version and CI's container image must match ([ADR 0027](adr/0027-playwright-image-in-ci.md)). `pnpm check:pinned` fails if they don't.
 
 1. Change `playwright` in `pnpm-workspace.yaml` and in `apps/consumer/package.json`. Update both lockfiles.
-2. Change the tag **and** the `sha256` digest in `.github/workflows/ci.yml` and `stories.yml`.
+2. Change the tag **and** the `sha256` digest in `ci.yml`, `stories.yml` and `release.yml` in `.github/workflows/`.
 3. `pnpm exec playwright install chromium firefox webkit`
 
 If Playwright's Firefox does not start on your macOS, leave it out locally: `CSP_ENGINES=chromium,webkit pnpm verify`. CI always runs all three.
@@ -28,6 +28,7 @@ If Playwright's Firefox does not start on your macOS, leave it out locally: `CSP
 ## Update Node.js or pnpm
 
 - **Node.js:** `.node-version`. CI and Cloudflare read it. If the minimum rises, also change `engines` and `devEngines` in both `package.json` files and the numbers in `packages/ui/bin/check-prerequisites.cjs`.
+- **npm, for staging only:** `NPM_VERSION` and `NPM_SHA512` in `release.yml`. `npm view npm@<version> dist.integrity` shows the checksum in base64. Older than three days, 11.15.0 or newer.
 - **pnpm:** `packageManager` in the root, `apps/consumer` and `tools/fonts`.
 
 ## Change a token, the logo or the fonts

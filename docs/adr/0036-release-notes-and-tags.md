@@ -3,6 +3,7 @@
 - **Status:** Accepted
 - **Date:** 2026-12-24
 - **Decided by:** Owner, 24 December 2026
+- **Continued by:** [ADR 0039](0039-stage-on-npm-from-the-release-workflow.md), for npm and the SBOM
 - **Related:** spec sections 0, 13 and 14, [`docs/releases/README.md`](../releases/README.md), threat model TM6
 
 ## Context

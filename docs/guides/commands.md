@@ -18,6 +18,7 @@ Run them from the root of the repository. `pnpm verify` runs all checks in the o
 | `pnpm check:init` | Runs the documented commands in an empty folder, for both profiles, and checks the new app: types, lint, tests, build, `doctor`, and its CSP in Chromium (run `pnpm build` first) |
 | `pnpm check:docs-csp` | Serves the built Storybook with its `_headers` and fails on any CSP violation in Chromium, Firefox or WebKit (run `pnpm build:docs` first). Locally, `CSP_ENGINES=chromium,webkit` leaves out Firefox if Playwright's build won't start; CI refuses it |
 | `pnpm check:release` | Fails if the version of the package has no complete release notes. With a tag, `pnpm check:release v1.2.3`, also if the two differ |
+| `pnpm prepare:release <folder>` | Collects the tested tarball, its checksum and the SBOM (run `pnpm verify` first). The release workflow uses it |
 | `pnpm check:pr` | Checks a pull request's title and description, from `PR_TITLE` and `PR_BODY` |
 | `pnpm generate` | Writes the CSS and the token names for `cn` from `packages/ui/src/lib/tokens.ts`, the logo from the SVGs in `packages/ui/assets/logo/`, the props tables from the comments in `packages/ui/src`, `manifest.json` from all of these, and the versions and the pin check that `init` gives an app |
 | `pnpm icons` | Draws the default app icons in `packages/ui/templates/public/` from the logo, with the same command apps use |

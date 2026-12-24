@@ -1,6 +1,6 @@
 # Releases
 
-One file for each version, `vX.Y.Z.md`. When its tag arrives on GitHub, the [release workflow](../../.github/workflows/release.yml) publishes the file as the GitHub release. These files are the changelog; there is no second one ([ADR 0036](../adr/0036-release-notes-and-tags.md)).
+One file for each version, `vX.Y.Z.md`. When its tag arrives on GitHub, the [release workflow](../../.github/workflows/release.yml) runs every check, publishes the file as the GitHub release with the tarball, its checksum and the SBOM, and stages the tarball on npm. These files are the changelog; there is no second one ([ADR 0036](../adr/0036-release-notes-and-tags.md)).
 
 ## When
 
@@ -49,7 +49,9 @@ gh release view vX.Y.Z
 
 A version with a suffix, such as `1.0.0-beta.1`, becomes a pre-release.
 
-**npm is not part of this yet.** The workflow will stage the package on npm from Phase 8 of the [specification](../specs/INITIAL.md) on. Until then, only the owner publishes.
+**npm:** the workflow only stages the version. The owner approves it, and publishes the very first version by hand: [Publishing on npm](PUBLISHING.md).
+
+**Rehearsal:** `gh workflow run release.yml --ref main` checks and packs what is on `main`, and publishes nothing. The files are in the run, as the artifact `release`.
 
 ## Something is wrong
 
