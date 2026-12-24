@@ -1,0 +1,48 @@
+# Every story in Firefox and WebKit, once a night: render, keyboard use and axe (spec section 12).
+# Pull requests run the stories in Chromium only (ci.yml), and both CSP checks in all three.
+#
+# A pull request that changes this file or how the stories run also starts it.
+#
+# Rules for this file: the same as in ci.yml. The container must be the one in ci.yml.
+name: Stories in Firefox and WebKit
+
+on:
+  schedule:
+    - cron: '17 3 * * *'
+  pull_request:
+    paths: [.github/workflows/stories.yml, apps/docs/vitest.config.ts]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: stories-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  stories:
+    name: Stories (${{ matrix.browser }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
+      # Not root: Firefox refuses to start as root in a folder it doesn't own.
+      options: --user 1001
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [firefox, webkit]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
+        with:
+          node-version-file: .node-version
+          require-lockfile: true
+      - name: Stories
+        env:
+          STORY_BROWSER: ${{ matrix.browser }}
+        run: pnpm test --project storybook
