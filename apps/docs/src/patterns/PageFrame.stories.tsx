@@ -33,7 +33,7 @@ const Page = ({ report }: { report: boolean }) => (
         <Section>
           <Container className="flex flex-col items-center gap-4 text-center">
             <EyebrowPill>Report</EyebrowPill>
-            <Heading level={1} className="max-sm:text-h3">
+            <Heading level={1} stepDown>
               See the risk, not the person
             </Heading>
             <Text className="text-muted-foreground">Report easily. Respond confidently. Learn continuously.</Text>

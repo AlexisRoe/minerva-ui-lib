@@ -18,6 +18,28 @@ function isSafeLayer(layer: string): boolean {
   return !CONTROL_CHAR.test(layer)
 }
 
+/** One layer: `#` and a name, without spaces or control characters, which no id has. */
+function isFragmentLayer(layer: string): boolean {
+  return layer.startsWith('#') && layer.length > 1 && !CONTROL_CHAR.test(layer) && !/\s/u.test(layer)
+}
+
+/** Whether the input and every percent-decoded layer below it pass. False if one is malformed or too deep. */
+function everyLayer(input: string, passes: (layer: string) => boolean): boolean {
+  let layer = input
+  for (let depth = 0; depth <= MAX_DECODE_DEPTH; depth++) {
+    if (!passes(layer)) return false
+    let decoded: string
+    try {
+      decoded = decodeURIComponent(layer)
+    } catch {
+      return false
+    }
+    if (decoded === layer) return true
+    layer = decoded
+  }
+  return false
+}
+
 /** Whether the browser resolves the input to this origin. */
 function staysOnOrigin(input: string): boolean {
   try {
@@ -33,19 +55,7 @@ function staysOnOrigin(input: string): boolean {
  */
 export function isSafePath(input: unknown): input is string {
   if (typeof input !== 'string' || input.length === 0) return false
-  let layer = input
-  for (let depth = 0; depth <= MAX_DECODE_DEPTH; depth++) {
-    if (!isSafeLayer(layer)) return false
-    let decoded: string
-    try {
-      decoded = decodeURIComponent(layer)
-    } catch {
-      return false
-    }
-    if (decoded === layer) return staysOnOrigin(input)
-    layer = decoded
-  }
-  return false
+  return everyLayer(input, isSafeLayer) && staysOnOrigin(input)
 }
 
 /**
@@ -70,11 +80,11 @@ export function safeRedirectPath(input: unknown, fallback: string): string {
 /** A target that passed the check, and what the link needs to know about it. */
 export type LinkTarget =
   | {
-      /** A path on this origin, or an email address. */
-      kind: 'path' | 'mailto'
+      /** A path on this origin, a part of the same page, or an email address. */
+      kind: 'path' | 'fragment' | 'mailto'
       /** The target, unchanged. */
       href: string
-      /** Never: neither opens another site. */
+      /** Never: none of them opens another site. */
       external: false
     }
   | {
@@ -87,8 +97,8 @@ export type LinkTarget =
     }
 
 /**
- * Decides whether a target may become a link: a same-origin path, a `mailto:` address, or an
- * `https:` URL. Undefined for anything else.
+ * Decides whether a target may become a link: a same-origin path, a part of the same page such as
+ * `#signals`, a `mailto:` address, or an `https:` URL. Undefined for anything else.
  * @param href - the target, which may come from a bad API response
  * @param origin - the app's own, to tell external links apart. Without one, every `https:` link
  * counts as external
@@ -96,6 +106,7 @@ export type LinkTarget =
 export function checkLinkTarget(href: unknown, origin: string | undefined): LinkTarget | undefined {
   if (typeof href !== 'string' || href.length === 0) return undefined
   if (href.startsWith('/')) return isSafePath(href) ? { kind: 'path', href, external: false } : undefined
+  if (href.startsWith('#')) return everyLayer(href, isFragmentLayer) ? { kind: 'fragment', href, external: false } : undefined
   // The parser reads the scheme as a browser would, so `JAVASCRIPT:` and `java\tscript:` are refused too.
   let url: URL
   try {

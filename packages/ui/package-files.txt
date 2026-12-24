@@ -100,6 +100,8 @@ dist/components/link.d.mts
 dist/components/link.mjs
 dist/components/message.d.mts
 dist/components/message.mjs
+dist/components/meter.d.mts
+dist/components/meter.mjs
 dist/components/navigation-menu.d.mts
 dist/components/navigation-menu.mjs
 dist/components/number-field.d.mts
@@ -156,8 +158,12 @@ dist/headers/index.d.mts
 dist/headers/index.mjs
 dist/i18n/index.d.mts
 dist/i18n/index.mjs
+dist/i18n/ui.de.d.mts
+dist/i18n/ui.de.mjs
 dist/i18n/ui.en.d.mts
 dist/i18n/ui.en.mjs
+dist/i18n/ui.es.d.mts
+dist/i18n/ui.es.mjs
 dist/icons/icon.d.mts
 dist/icons/icon.mjs
 dist/icons/index.d.mts
@@ -202,6 +208,8 @@ dist/minerva/info-flag.d.mts
 dist/minerva/info-flag.mjs
 dist/minerva/reporter-feedback-card.d.mts
 dist/minerva/reporter-feedback-card.mjs
+dist/minerva/section-header.d.mts
+dist/minerva/section-header.mjs
 dist/minerva/site-footer.d.mts
 dist/minerva/site-footer.mjs
 dist/minerva/site-nav.d.mts
@@ -299,6 +307,7 @@ docs/components/label.md
 docs/components/link.md
 docs/components/logo.md
 docs/components/message.md
+docs/components/meter.md
 docs/components/navigation-menu.md
 docs/components/number-field.md
 docs/components/pagination.md
@@ -309,6 +318,7 @@ docs/components/reporter-feedback-card.md
 docs/components/safe-link.md
 docs/components/scroll-area.md
 docs/components/search-field.md
+docs/components/section-header.md
 docs/components/section.md
 docs/components/select.md
 docs/components/separator.md

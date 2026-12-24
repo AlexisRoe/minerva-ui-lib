@@ -1,6 +1,6 @@
 {
   "name": "minerva-ui-lib",
-  "version": "0.2.0",
+  "version": "0.7.0",
   "description": "The shared UI library for every Minerva frontend: components, tokens, fonts, secure headers and tool configuration.",
   "type": "module",
   "license": "MIT",
@@ -141,6 +141,10 @@
       "types": "./dist/components/message.d.mts",
       "default": "./dist/components/message.mjs"
     },
+    "./components/meter": {
+      "types": "./dist/components/meter.d.mts",
+      "default": "./dist/components/meter.mjs"
+    },
     "./components/navigation-menu": {
       "types": "./dist/components/navigation-menu.d.mts",
       "default": "./dist/components/navigation-menu.mjs"
@@ -276,6 +280,10 @@
     "./minerva/reporter-feedback-card": {
       "types": "./dist/minerva/reporter-feedback-card.d.mts",
       "default": "./dist/minerva/reporter-feedback-card.mjs"
+    },
+    "./minerva/section-header": {
+      "types": "./dist/minerva/section-header.d.mts",
+      "default": "./dist/minerva/section-header.mjs"
     },
     "./minerva/site-footer": {
       "types": "./dist/minerva/site-footer.d.mts",
