@@ -42,9 +42,9 @@ Props of `Accordion`:
 
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
-| `defaultValue` | `AccordionValue<unknown>` | | The parts that are open at first, as a list of their values, when the accordion keeps track itself. |
-| `value` | `AccordionValue<unknown>` | | The open parts, as a list of their values, when your app decides. Needs `onValueChange`. |
-| `onValueChange` | `(value: AccordionValue<unknown>, eventDetails: AccordionRootChangeEventDetails) => void` | | Called with the new list when a part wants to open or close. |
+| `defaultValue` | `AccordionValue<Value>` | | The parts that are open at first, as a list of their values, when the accordion keeps track itself. |
+| `value` | `AccordionValue<Value>` | | The open parts, as a list of their values, when your app decides. Needs `onValueChange`. |
+| `onValueChange` | `(value: AccordionValue<Value>, eventDetails: AccordionRootChangeEventDetails) => void` | | Called with the new list when a part wants to open or close. |
 | `multiple` | `boolean` | `false` | Lets several parts be open. Otherwise opening one closes the other. |
 | `hiddenUntilFound` | `boolean` | `false` | Lets the browser's search find and open a closed part. |
 

@@ -159,6 +159,7 @@ Inter for everything, Roboto Mono for technical values and step numerals. The sy
 | --- | --- |
 | `display`, `display-alt`, `h2` | Websites only |
 | `h3` | The title of an application page, a key figure |
+| `quote` | One highlighted sentence. A `Heading` only if it heads the part below it, otherwise a `Text` |
 | `title` | The title of a compact page, a dialog or a card |
 | `lead` | A small heading inside a card, always light |
 | `body` | Anything longer than two lines |

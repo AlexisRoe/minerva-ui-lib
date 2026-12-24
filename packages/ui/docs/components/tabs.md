@@ -44,9 +44,9 @@ Props of `Tabs`:
 
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
-| `defaultValue` | `any` | | The `value` of the tab that is open at first, when the tabs keep track themselves. |
-| `value` | `any` | | The `value` of the open tab, when your app decides. Needs `onValueChange`. |
-| `onValueChange` | `(value: Value, eventDetails: ChangeEventDetails) => void` | | Called with the new value when someone opens another tab. |
+| `defaultValue` | `Value \| null` | | The `value` of the tab that is open at first, when the tabs keep track themselves. |
+| `value` | `Value \| null` | | The `value` of the open tab, when your app decides. `null` opens none. Needs `onValueChange`. |
+| `onValueChange` | `(value: Value, eventDetails: ChangeEventDetails) => void` | | Called with the new value when someone opens another tab. Without `value`, it can also be `null`: when the open tab is disabled or removed and no other is left. |
 | `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | `vertical` puts the tabs under each other, beside the view. |
 
 Props of `TabsList`:

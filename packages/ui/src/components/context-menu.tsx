@@ -199,18 +199,18 @@ export function ContextMenuCheckboxItem({ className, children, inset, ...props }
 }
 
 /** Every prop of `<div>`, and these. */
-export type ContextMenuRadioGroupProps = ComponentProps<typeof ContextMenuPrimitive.RadioGroup> & {
+export type ContextMenuRadioGroupProps<Value = unknown> = ContextMenuPrimitive.RadioGroup.Props<Value> & {
   /** The `value` of the chosen item, when your app decides. Needs `onValueChange`. */
-  value?: unknown
+  value?: Value | undefined
   /** Called with the new value when someone chooses another item. */
-  onValueChange?: ComponentProps<typeof ContextMenuPrimitive.RadioGroup>['onValueChange']
+  onValueChange?: ContextMenuPrimitive.RadioGroup.Props<Value>['onValueChange']
 }
 
 /**
  * Options of which one is chosen. The menu stays open.
  * @renders `<div>`
  */
-export function ContextMenuRadioGroup(props: ContextMenuRadioGroupProps): ReactElement {
+export function ContextMenuRadioGroup<Value>(props: ContextMenuRadioGroupProps<Value>): ReactElement {
   return <ContextMenuPrimitive.RadioGroup data-slot="context-menu-radio-group" {...props} />
 }
 

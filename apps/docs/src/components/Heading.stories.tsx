@@ -81,7 +81,7 @@ export const BandHeadline = meta.story({
   play: async ({ canvas }) => expectLook(canvas.getByRole('heading'), ['H2', '48px', '600']),
 })
 
-/** A short statement that heads a part of a page and should stand out, but less than its title. */
+/** A highlighted sentence that heads the part of a page below it. If it heads nothing, use `Text` with `size="quote"`. */
 export const Quote = meta.story({
   name: 'Size: quote',
   render: () => (

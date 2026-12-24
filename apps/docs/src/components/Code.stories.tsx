@@ -49,16 +49,6 @@ export const FromAnEmail = meta.story({
   ),
 })
 
-/** Several lines, such as the headers of an email. Long lines break, so nothing is hidden at the edge. */
-export const SeveralLines = meta.story({
-  name: 'Several lines',
-  render: () => (
-    <pre className="w-72 rounded-lg bg-card p-4 whitespace-pre-wrap shadow-card">
-      <Code className="bg-transparent">{'From: service@parcel.example.com\nReply-To: desk@example.com\nSubject: Your parcel is waiting'}</Code>
-    </pre>
-  ),
-})
-
 /** The same values in a Midnight view, where people examine an email. */
 export const OnMidnight = OnPaper.extend({
   name: 'On Midnight',

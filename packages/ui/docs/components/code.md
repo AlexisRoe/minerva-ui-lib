@@ -8,6 +8,7 @@ A short technical value inside a sentence, such as the name of an email header.
 
 - A value from an email, such as a subject or an address: put `UntrustedText` inside, which shows hidden characters.
 - A link from an email: never as text to copy without a check. Use `/security` components.
+- Several lines: `CodeBlock`.
 - A key to press: a `<kbd>` element.
 
 ## How do I import it?
@@ -38,7 +39,7 @@ It has no props of its own. Every prop goes to the `<code>` element.
 
 ## How do I adapt it?
 
-1. For several lines, put it in a `<pre>`: `<pre className="overflow-x-auto" tabIndex={0}><Code className="bg-transparent">…</Code></pre>`. The `tabIndex` lets people scroll it with the keyboard.
+1. A value from an email: `<Code><UntrustedText text={value} /></Code>`.
 
 ## What must stay as it is, and why?
 

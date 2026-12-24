@@ -26,7 +26,7 @@ export const Default = meta.story({
   render: () => <Badge>3 new</Badge>,
 })
 
-/** The quietest, for something that only helps to sort. */
+/** The quietest: a category that helps to sort, or a plain fact such as a licence or a version. */
 export const Outline = meta.story({
   render: () => <Badge variant="outline">Newsletter</Badge>,
 })

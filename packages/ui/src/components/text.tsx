@@ -3,14 +3,16 @@ import type { ReactElement } from 'react'
 import { cn } from '../lib/cn.ts'
 
 /*
- * shadcn has no Text; its typography page styles plain elements. All sizes are Inter at 300, because
- * running text never goes to 400 or 500 (DESIGN.md).
+ * shadcn has no Text; its typography page styles plain elements. Running text is Inter at 300 and
+ * never goes to 400 or 500 (DESIGN.md). `quote` is no running text but one sentence in the display
+ * style, for when it heads nothing and a Heading would be wrong.
  */
 
-/** How big running text is. */
-export type TextSize = 'lead' | 'body' | 'label' | 'caption'
+/** How big the text is, and `quote` for a highlighted sentence. */
+export type TextSize = 'quote' | 'lead' | 'body' | 'label' | 'caption'
 
 const sizes: Record<TextSize, string> = {
+  quote: 'font-display text-quote font-semibold',
   lead: 'text-lead',
   body: 'text-body',
   label: 'text-label',
@@ -20,7 +22,8 @@ const sizes: Record<TextSize, string> = {
 /** Every prop of `<p>`, and these. */
 export type TextProps = useRender.ComponentProps<'p'> & {
   /**
-   * `lead` 18px, `body` 16px, `label` 14px, `caption` 12px, always at weight 300.
+   * `lead` 18px, `body` 16px, `label` 14px and `caption` 12px, always at weight 300. `quote` 24px, at
+   * weight 600, for one highlighted sentence.
    * @default 'body'
    */
   size?: TextSize | undefined

@@ -64,8 +64,8 @@ Props of `NavigationMenu`:
 | `align` | `'start' \| 'center' \| 'end'` | `'start'` | Which edge of the open trigger the panel lines up with, or its middle. |
 | `delay` | `number` | `50` | How long the pointer rests on a trigger before its panel opens, in milliseconds. |
 | `closeDelay` | `number` | `50` | How long a panel stays open after the pointer has left, in milliseconds. |
-| `value` | `unknown` | | The `value` of the item whose panel is open, when your app decides. `null` closes it. Needs `onValueChange`. |
-| `onValueChange` | `(value: unknown, eventDetails: ChangeEventDetails) => void` | | Called when another panel wants to open, or with `null` when it closes. |
+| `value` | `Value \| null` | | The `value` of the item whose panel is open, when your app decides. `null` closes it. Needs `onValueChange`. |
+| `onValueChange` | `(value: Value \| null, eventDetails: ChangeEventDetails) => void` | | Called when another panel wants to open, or with `null` when it closes. |
 
 Props of `NavigationMenuLink`:
 

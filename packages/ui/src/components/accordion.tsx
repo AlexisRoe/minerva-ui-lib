@@ -11,13 +11,13 @@ import { cn, withClassName } from '../lib/cn.ts'
  */
 
 /** Every prop of `<div>`, and these. */
-export type AccordionProps = ComponentProps<typeof AccordionPrimitive.Root> & {
+export type AccordionProps<Value = unknown> = AccordionPrimitive.Root.Props<Value> & {
   /** The parts that are open at first, as a list of their values, when the accordion keeps track itself. */
-  defaultValue?: ComponentProps<typeof AccordionPrimitive.Root>['defaultValue']
+  defaultValue?: AccordionPrimitive.Root.Props<Value>['defaultValue']
   /** The open parts, as a list of their values, when your app decides. Needs `onValueChange`. */
-  value?: ComponentProps<typeof AccordionPrimitive.Root>['value']
+  value?: AccordionPrimitive.Root.Props<Value>['value']
   /** Called with the new list when a part wants to open or close. */
-  onValueChange?: ComponentProps<typeof AccordionPrimitive.Root>['onValueChange']
+  onValueChange?: AccordionPrimitive.Root.Props<Value>['onValueChange']
   /**
    * Lets several parts be open. Otherwise opening one closes the other.
    * @default false
@@ -34,7 +34,7 @@ export type AccordionProps = ComponentProps<typeof AccordionPrimitive.Root> & {
  * Holds the parts, and which of them are open.
  * @renders `<div>`
  */
-export function Accordion({ className, ...props }: AccordionProps): ReactElement {
+export function Accordion<Value>({ className, ...props }: AccordionProps<Value>): ReactElement {
   return <AccordionPrimitive.Root data-slot="accordion" className={withClassName('flex w-full flex-col', className)} {...props} />
 }
 

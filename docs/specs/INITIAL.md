@@ -309,7 +309,7 @@ Two points differ from the original, because the platform moved on: `ref` is a n
 | Feedback | Alert, Progress, Spinner, Skeleton |
 | Conversation | Message, Bubble |
 | Layout | Accordion, Collapsible, Separator, ScrollArea, Stack, Container, Section |
-| Type | Heading, Text, Code |
+| Type | Heading, Text, Code, CodeBlock |
 
 Details that matter:
 

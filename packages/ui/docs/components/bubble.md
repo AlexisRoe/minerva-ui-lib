@@ -51,7 +51,8 @@ Props of `BubbleContent`:
 | `variant` | For |
 | --- | --- |
 | `default` | The strongest: Ink on Paper, the reverse on Midnight. |
-| `secondary`, `muted` | Grey fills. |
+| `muted` | A quiet grey fill, for the side that says the most. |
+| `secondary` | A stronger grey, only where `muted` cannot be seen on the surface behind it. |
 | `outline` | A hairline edge, for a suggestion to press. |
 | `ghost` | No fill and the full width, for a long answer. |
 | `destructive` | A message that could not be sent. |
