@@ -14,15 +14,7 @@ A little more about one element, or a small set of controls, next to the button 
 ## How do I import it?
 
 ```tsx
-import {
-  Popover,
-  PopoverClose,
-  PopoverContent,
-  PopoverDescription,
-  PopoverHeader,
-  PopoverTitle,
-  PopoverTrigger,
-} from 'minerva-ui-lib/components/popover'
+import { Popover, PopoverClose, PopoverContent, PopoverDescription, PopoverHeader, PopoverTitle, PopoverTrigger } from 'minerva-ui-lib/components/popover'
 ```
 
 ## Smallest working example

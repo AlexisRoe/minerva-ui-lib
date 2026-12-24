@@ -21,7 +21,7 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from 'minerv
 ```tsx
 <Tooltip>
   <TooltipTrigger render={<Button variant="ghost" aria-label="Copy address" />}>
-    <Copy aria-hidden="true" />
+    <CopyIcon />
   </TooltipTrigger>
   <TooltipContent>Copy address</TooltipContent>
 </Tooltip>

@@ -106,7 +106,13 @@
       }
     },
     {
-      "includes": ["packages/ui/css/**", "packages/ui/src/lib/merge-names.ts", "packages/ui/src/brand/artwork.ts", "apps/docs/.storybook/tailwind.css"],
+      "includes": [
+        "packages/ui/css/**",
+        "packages/ui/src/lib/merge-names.ts",
+        "packages/ui/src/brand/artwork.ts",
+        "packages/ui/manifest.json",
+        "apps/docs/.storybook/tailwind.css"
+      ],
       "formatter": {
         "enabled": false
       },

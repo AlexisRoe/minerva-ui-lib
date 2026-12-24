@@ -13,14 +13,7 @@ A field with something inside it: an icon, a unit, a button, or a question field
 ## How do I import it?
 
 ```tsx
-import {
-  InputGroup,
-  InputGroupAddon,
-  InputGroupButton,
-  InputGroupInput,
-  InputGroupText,
-  InputGroupTextarea,
-} from 'minerva-ui-lib/components/input-group'
+import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput, InputGroupText, InputGroupTextarea } from 'minerva-ui-lib/components/input-group'
 ```
 
 ## Smallest working example

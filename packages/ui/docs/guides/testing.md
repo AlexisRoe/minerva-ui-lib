@@ -14,6 +14,8 @@ The app needs `vitest`, `@vitest/browser-playwright` and `playwright` as develop
 | `unit` | `*.test.ts` | Node |
 | `browser` | `*.test.tsx` | Chromium, through Playwright |
 
+`getByText('Enter a name.')` finds only an element with exactly this text. A `FieldError` starts with "Check this:", so look for a part of it: `getByText(/Enter a name/)`. Some components have a `status` of their own, such as the copy button of `UntrustedUrl`, so find yours by its words.
+
 In both, a test fails when
 
 - something calls `console.error`,

@@ -1,0 +1,39 @@
+# Documentation of minerva-ui-lib
+
+Everything you need to use the library, in the version you installed. It works offline.
+
+**Coding agents** start with [agents.md](agents.md).
+
+## Start
+
+| Page | Answers |
+| --- | --- |
+| [What Minerva UI is](guides/about.md) | What is in it, and which part do I need? |
+| [Installing](guides/installing.md) | How do I set up an app, and what do I do when something is wrong? |
+| [The two grounds](guides/grounds.md) | Paper or Midnight? |
+| [Adapting components](adapting.md) | A component does not quite fit. What now? |
+
+## Build an app
+
+| Page | Answers |
+| --- | --- |
+| [Forms](guides/forms.md) | How do I check input and show errors? |
+| [Colours, sizes and other tokens](guides/tokens.md) | Which class do I use? |
+| [Routing](guides/routing.md) | Pages, titles, focus and error pages |
+| [Data from the server](guides/server-state.md) | Loading, errors and retries |
+| [Stores and sign-out](guides/stores.md) | Where does state belong? |
+| [Texts and languages](guides/i18n.md) | How do I translate? |
+| [Writing style](guides/writing-style.md) | What do we say, and how? |
+| [Testing](guides/testing.md) | How do I test my app? |
+
+## Keep it safe
+
+| Page | Answers |
+| --- | --- |
+| [Security](guides/security.md) | What does the library protect, and what is up to me? |
+| [Deployment headers](guides/deployment-headers.md) | How does my web server send the security headers? |
+
+## Look something up
+
+- [`components/`](components/): one page for each component. All answer the same questions in the same order.
+- `manifest.json`, one folder up: every component, prop and token as data, for tools and agents.

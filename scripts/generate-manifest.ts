@@ -1,0 +1,199 @@
+#!/usr/bin/env node
+/*
+ * Writes packages/ui/manifest.json, the index of components and tokens for agents and tools (spec
+ * 10.3). Nothing in it is written by hand: the words come from the component pages, the props from
+ * the comments in the source, the grounds and addresses from the stories, the tokens from tokens.ts.
+ *
+ *   node scripts/generate-manifest.ts           write the file
+ *   node scripts/generate-manifest.ts --check   fail if it is stale (CI)
+ */
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
+import { API } from 'typescript/sync'
+import { colors, fonts, gradients, radius, semantic, semanticKind, shadows, spacing, text, tracking } from '../packages/ui/src/lib/tokens.ts'
+import { BLOCK, type Part, Source } from './generate-props.ts'
+
+const root = fileURLToPath(new URL('../', import.meta.url))
+const PAGES = `${root}packages/ui/docs/components/`
+const TARGET = `${root}packages/ui/manifest.json`
+const SITE = 'https://minerva-ui.mnrv.cc'
+
+/** One component page. */
+export interface ManifestComponent {
+  name: string
+  import: string
+  purpose: string
+  useWhen: string
+  useInstead: string[]
+  grounds: string[]
+  parts: { name: string; renders?: string; purpose: string; props: { name: string; type: string; default?: string; required?: true; description: string }[] }[]
+  dataAttributes: string[]
+  docs: string
+  storybook: string
+}
+
+/** One design token. Without a class, use the variable. */
+export interface ManifestToken {
+  name: string
+  kind: string
+  variable: string
+  class?: string
+  value: string | { paper: string; night: string }
+  role: string
+}
+
+/** The text of one section of a page, without its heading. */
+export function section(page: string, heading: string): string {
+  const start = page.indexOf(`\n## ${heading}\n`)
+  if (start === -1) throw new Error(`The page has no section "## ${heading}".`)
+  const from = start + heading.length + 5
+  const end = page.indexOf('\n## ', from)
+  return page.slice(from, end === -1 ? undefined : end).trim()
+}
+
+const oneLine = (words: string): string => words.replace(/\s+/g, ' ').trim()
+/** Decision numbers mean nothing outside this repository. */
+const plain = (words: string): string => oneLine(words.replace(/ \((?:spec|ADRs?) [^)]*\)/g, ''))
+/** Up to the first full stop that ends a sentence: not one in "example.com" or inside a quotation. */
+export const firstSentence = (words: string): string => /^(?:"[^"]*"|[^"])*?[.?!](?=\s|$)/.exec(oneLine(words))?.[0] ?? oneLine(words)
+
+function partOf({ name, renders, description, props }: Part): ManifestComponent['parts'][number] {
+  return {
+    name,
+    ...(renders === '' ? {} : { renders: renders.replaceAll('`', '') }),
+    purpose: plain(description),
+    props: props.map((prop) => ({
+      name: prop.name,
+      type: prop.type,
+      ...(prop.fallback === 'required' ? { required: true as const } : prop.fallback === '' ? {} : { default: prop.fallback.replace(/^`(.*)`$/, '$1') }),
+      description: plain(prop.description),
+    })),
+  }
+}
+
+/** What a story file says about its component: where it is in Storybook, and on which grounds. */
+export function readStory(source: string): { title: string; grounds: string[] } {
+  const title = /\btitle: '([^']+)'/.exec(source)?.[1]
+  if (!title) throw new Error('The story has no title.')
+  const grounds = /\bgrounds: \[([^\]]*)\]/.exec(source)?.[1] ?? "'paper', 'night'"
+  return { title, grounds: [...grounds.matchAll(/'(\w+)'/g)].map((match) => match[1] ?? '') }
+}
+
+function storyFor(file: string): { title: string; grounds: string[] } {
+  const wanted = `docs/components/${file}?raw`
+  for (const folder of ['components', 'minerva', 'security', 'foundations']) {
+    const path = `${root}apps/docs/src/${folder}/`
+    for (const name of readdirSync(path).filter((entry) => entry.endsWith('.mdx'))) {
+      if (!readFileSync(path + name, 'utf8').includes(wanted)) continue
+      return readStory(readFileSync(path + name.replace('.mdx', '.stories.tsx'), 'utf8'))
+    }
+  }
+  throw new Error(`No Storybook page shows ${file}.`)
+}
+
+function component(file: string, source: Source): ManifestComponent {
+  const page = readFileSync(PAGES + file, 'utf8')
+  const purpose = section(page, 'What is it for?')
+  const [paragraph = ''] = purpose.split('\n\n')
+  const parts = [...page.matchAll(BLOCK)].flatMap(([, module = '', names = '']) => source.parts(module, names.trim() === '' ? [] : names.trim().split(' ')))
+  const specifier = /from '(minerva-ui-lib\/[^']+)'/.exec(section(page, 'How do I import it?'))?.[1]
+  if (!specifier) throw new Error(`${file} imports nothing from minerva-ui-lib.`)
+  const { title, grounds } = storyFor(file)
+  const attributes = section(page, 'Parts, props and states').match(/\bdata-[a-z]+(?:-[a-z]+)*/g) ?? []
+  return {
+    name: /^# (.+)$/m.exec(page)?.[1] ?? file,
+    import: specifier,
+    purpose: firstSentence(paragraph),
+    useWhen: oneLine(paragraph),
+    useInstead: section(page, 'When should I use something else?')
+      .split(/\n(?=- )/)
+      .map((line) => oneLine(line.replace(/^- /, ''))),
+    grounds,
+    parts: parts.map(partOf),
+    dataAttributes: [...new Set(attributes)].filter((name) => name !== 'data-slot').sort(),
+    docs: `docs/components/${file}`,
+    storybook: `${SITE}/?path=/docs/${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}--docs`,
+  }
+}
+
+/** Every token, with the class to use. Semantic tokens come first: components and apps use those. */
+export function tokens(): ManifestToken[] {
+  const scalar = (
+    kind: string,
+    list: readonly { name: string; value: string; role: string }[],
+    prefix: string,
+    className?: (name: string) => string,
+  ): ManifestToken[] =>
+    list.map(({ name, value, role }) => ({
+      name,
+      kind,
+      variable: `--${prefix}${name}`,
+      ...(className ? { class: className(name) } : {}),
+      value,
+      role: plain(role),
+    }))
+  const usable = semantic.map((token): ManifestToken => {
+    const kind = semanticKind(token)
+    const names = {
+      color: `bg-${token.name}, text-${token.name}, border-${token.name}`,
+      shadow: `shadow-${token.name}`,
+      fill: `[background:var(--${token.name})]`,
+    }
+    return {
+      name: token.name,
+      kind: `semantic ${kind}`,
+      variable: `--${token.name}`,
+      class: names[kind],
+      value: { paper: token.paper, night: token.night },
+      role: plain(token.role),
+    }
+  })
+  return [
+    ...usable,
+    ...text.map((style) => ({
+      name: style.name,
+      kind: 'text',
+      variable: `--text-${style.name}`,
+      class: `text-${style.name}`,
+      value: `${style.size}px / ${style.lineHeight}px, weight ${style.weight}, ${style.font}`,
+      role: style.label,
+    })),
+    ...fonts.map(({ name, family, role }) => ({ name, kind: 'font', variable: `--font-${name}`, class: `font-${name}`, value: family, role: plain(role) })),
+    ...scalar('radius', radius, 'radius-', (name) => `rounded-${name}`),
+    ...scalar('shadow', shadows, 'shadow-', (name) => `shadow-${name}`),
+    ...scalar('letter spacing', tracking, 'tracking-', (name) => `tracking-${name}`),
+    ...scalar('spacing', spacing, ''),
+    ...gradients.map(({ name, stops, role }) => ({ name, kind: 'gradient', variable: `--gradient-${name}`, value: stops.join(', '), role: plain(role) })),
+    ...scalar('palette colour, only inside the library', colors, 'color-'),
+  ]
+}
+
+function main(): void {
+  const api = new API()
+  try {
+    const source = new Source(api)
+    const manifest = {
+      '//': 'Generated by scripts/generate-manifest.ts. Paths start at the folder of this package.',
+      components: readdirSync(PAGES)
+        .filter((file) => file.endsWith('.md'))
+        .sort()
+        .map((file) => component(file, source)),
+      tokens: tokens(),
+    }
+    const wanted = `${JSON.stringify(manifest, null, 2)}\n`
+    const current = existsSync(TARGET) ? readFileSync(TARGET, 'utf8') : ''
+    if (process.argv.includes('--check')) {
+      if (wanted !== current) {
+        console.error('packages/ui/manifest.json is stale. Run: pnpm generate')
+        process.exitCode = 1
+      } else console.log('The manifest is up to date.')
+    } else {
+      writeFileSync(TARGET, wanted)
+      console.log(`Wrote manifest.json: ${manifest.components.length} components, ${manifest.tokens.length} tokens, ${Math.round(wanted.length / 1024)} KB.`)
+    }
+  } finally {
+    api.close()
+  }
+}
+
+if (import.meta.main) main()

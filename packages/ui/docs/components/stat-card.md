@@ -13,15 +13,7 @@ One figure and what it means: a total for a team, a week or a product.
 ## How do I import it?
 
 ```tsx
-import {
-  StatCard,
-  StatCardContent,
-  StatCardDescription,
-  StatCardFacts,
-  StatCardHeader,
-  StatCardTitle,
-  StatCardValue,
-} from 'minerva-ui-lib/minerva/stat-card'
+import { StatCard, StatCardContent, StatCardDescription, StatCardFacts, StatCardHeader, StatCardTitle, StatCardValue } from 'minerva-ui-lib/minerva/stat-card'
 ```
 
 ## Smallest working example

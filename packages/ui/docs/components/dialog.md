@@ -13,16 +13,7 @@ A decision that needs full attention before the page continues, such as "Release
 ## How do I import it?
 
 ```tsx
-import {
-  Dialog,
-  DialogClose,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from 'minerva-ui-lib/components/dialog'
+import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from 'minerva-ui-lib/components/dialog'
 ```
 
 ## Smallest working example
@@ -84,6 +75,8 @@ The X is read as "Close", from the `ui` strings. `MinervaProviders` with `i18n` 
 ### Before something that cannot be undone
 
 ```tsx
+const [open, setOpen] = useState(false)
+
 <Dialog variant="alert" open={open} onOpenChange={setOpen}>
   <DialogTrigger render={<Button variant="secondary" />}>Delete email</DialogTrigger>
   <DialogContent>

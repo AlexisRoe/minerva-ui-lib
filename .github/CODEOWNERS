@@ -20,5 +20,6 @@
 
 # Instructions that agents act on (spec section 10.3). Changes need the owner's review.
 /AGENTS.md                                @AlexisRoe
-/packages/ui/docs/agents.md               @AlexisRoe
+/packages/ui/docs/                        @AlexisRoe
+/packages/ui/manifest.json                @AlexisRoe
 /packages/ui/skills/                      @AlexisRoe

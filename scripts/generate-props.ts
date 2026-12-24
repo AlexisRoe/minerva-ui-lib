@@ -21,7 +21,8 @@ import { API, type Checker, SignatureKind, type Symbol as TsSymbol, type Type, T
 const PACKAGE = fileURLToPath(new URL('../packages/ui/', import.meta.url))
 const PAGES = `${PACKAGE}docs/components/`
 
-const BLOCK = /<!-- props: ([\w/-]+)((?: \w+)*) -->\n[\s\S]*?<!-- \/props -->/g
+/** The place of a props table in a page: the module, then the names if only some are listed. */
+export const BLOCK: RegExp = /<!-- props: ([\w/-]+)((?: \w+)*) -->\n[\s\S]*?<!-- \/props -->/g
 
 export interface Prop {
   readonly name: string
@@ -107,7 +108,7 @@ export function readComment(comment: string): { text: string; tags: ReadonlyMap<
 }
 
 /** Reads parts and props from the package with the TypeScript compiler. */
-class Source {
+export class Source {
   private readonly checker: Checker
   readonly problems: string[] = []
 
@@ -116,6 +117,13 @@ class Source {
     const project = api.createSnapshot({ openProjects: [config] }).getProjects()[0]
     if (!project) throw new Error(`${config} did not open.`)
     this.checker = project.checker
+  }
+
+  /** Every name a module exports, types included. `security` is a folder with an index. */
+  exportsOf(module: string): string[] {
+    const path = ['.tsx', '.ts', '/index.tsx', '/index.ts'].map((ending) => `${PACKAGE}src/${module}${ending}`).find(existsSync)
+    const symbol = path && this.checker.getSymbolOfSourceFile(path)
+    return symbol ? this.checker.getExportsOfModule(symbol).map((entry) => entry.name) : []
   }
 
   parts(module: string, names: readonly string[]): Part[] {

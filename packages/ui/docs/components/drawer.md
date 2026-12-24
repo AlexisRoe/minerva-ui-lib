@@ -13,14 +13,7 @@ Detail or a short task beside the page, such as the findings for one email in a 
 ## How do I import it?
 
 ```tsx
-import {
-  Drawer,
-  DrawerContent,
-  DrawerDescription,
-  DrawerHeader,
-  DrawerTitle,
-  DrawerTrigger,
-} from 'minerva-ui-lib/components/drawer'
+import { Drawer, DrawerContent, DrawerDescription, DrawerHeader, DrawerTitle, DrawerTrigger } from 'minerva-ui-lib/components/drawer'
 ```
 
 ## Smallest working example

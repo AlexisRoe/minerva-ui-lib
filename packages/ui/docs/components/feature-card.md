@@ -13,13 +13,7 @@ A white card with a heading, a paragraph and a product view beneath: a capabilit
 ## How do I import it?
 
 ```tsx
-import {
-  FeatureCard,
-  FeatureCardDescription,
-  FeatureCardHeader,
-  FeatureCardTitle,
-  FeatureCardView,
-} from 'minerva-ui-lib/minerva/feature-card'
+import { FeatureCard, FeatureCardDescription, FeatureCardHeader, FeatureCardTitle, FeatureCardView } from 'minerva-ui-lib/minerva/feature-card'
 ```
 
 ## Smallest working example

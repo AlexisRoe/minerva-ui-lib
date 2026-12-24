@@ -12,13 +12,7 @@ A shortcut to the actions for one thing, such as a row in the quarantine list, o
 ## How do I import it?
 
 ```tsx
-import {
-  ContextMenu,
-  ContextMenuContent,
-  ContextMenuItem,
-  ContextMenuSeparator,
-  ContextMenuTrigger,
-} from 'minerva-ui-lib/components/context-menu'
+import { ContextMenu, ContextMenuContent, ContextMenuItem, ContextMenuSeparator, ContextMenuTrigger } from 'minerva-ui-lib/components/context-menu'
 ```
 
 ## Smallest working example

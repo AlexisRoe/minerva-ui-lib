@@ -13,15 +13,7 @@ A surface that groups things that belong together: a report with its actions, a 
 ## How do I import it?
 
 ```tsx
-import {
-  Card,
-  CardAction,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from 'minerva-ui-lib/components/card'
+import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from 'minerva-ui-lib/components/card'
 ```
 
 ## Smallest working example
