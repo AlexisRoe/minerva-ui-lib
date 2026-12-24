@@ -36,13 +36,23 @@ import { WorkflowStep, WorkflowStepContent, WorkflowStepHeader, WorkflowSteps, W
 
 ## Parts, props and states
 
-| Part | Renders | Notes |
+<!-- props: minerva/workflow-steps -->
+
+| Part | Renders | What it is for |
 | --- | --- | --- |
-| `WorkflowSteps` | `<ol>` | Set the width here. |
-| `WorkflowStep` | `<li>` with a card | A line joins it to the step before. |
-| `WorkflowStepHeader` | `<div>` | `icon`, 16px. A `Badge` goes after the title. |
-| `WorkflowStepTitle` | `<div>` | `render` makes it a heading. |
-| `WorkflowStepContent` | `<div>` | Optional. |
+| `WorkflowSteps` | `<ol>` | What happens, in order: a trigger, then what follows from it. Set the width here. |
+| `WorkflowStep` | `<li>` with a card | One step, on a card. A line joins it to the step before. `className` goes to the card. |
+| `WorkflowStepHeader` | `<div>` | The title of the step beside its icon. A `Badge` with the state goes after the title. |
+| `WorkflowStepTitle` | `<div>` | What happens. Make it a heading of the right level: `render={(props) => <h3 {...props} />}`. |
+| `WorkflowStepContent` | `<div>` | The details of the step, if there are any. |
+
+Props of `WorkflowStepHeader`:
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `icon` | `ReactNode` | required | What kind of step it is, as an icon of 16px: `<ZapIcon />`. It is decoration, so the title must say it too. |
+
+<!-- /props -->
 
 ## How do I adapt it?
 

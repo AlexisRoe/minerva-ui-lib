@@ -26,11 +26,15 @@ import { Stack } from 'minerva-ui-lib/components/stack'
 
 ## Parts, props and states
 
-| Prop | Type | Default | Notes |
+<!-- props: components/stack -->
+
+| Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
-| `direction` | `'column' \| 'row'` | `'column'` | A row is centred and wraps when there is no room. |
-| `gap` | see below | `'default'` | |
+| `direction` | `'column' \| 'row'` | `'column'` | `column` puts things under each other. `row` puts them side by side, centred, and wraps when there is no room. |
+| `gap` | `'xs' \| 'sm' \| 'default' \| 'md' \| 'lg' \| 'xl' \| '2xl' \| '3xl' \| '4xl'` | `'default'` | The space between them, from `xs` (4px) to `4xl` (48px). Less inside a group than around it. |
 | `render` | element or function | | Renders another element, such as `<ul>`. |
+
+<!-- /props -->
 
 | `gap` | Space | Use it |
 | --- | --- | --- |

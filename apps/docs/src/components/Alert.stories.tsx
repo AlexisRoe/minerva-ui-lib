@@ -10,41 +10,6 @@ const meta = preview.meta({
   parameters: { grounds: ['paper', 'night'] },
 })
 
-function NotLoaded() {
-  return (
-    <Alert variant="error">
-      <AlertTitle>Reports could not be loaded</AlertTitle>
-      <AlertDescription>The server did not answer. Nothing was lost.</AlertDescription>
-      <AlertAction>
-        <Button variant="secondary">Try again</Button>
-      </AlertAction>
-    </Alert>
-  )
-}
-
-function Alerts() {
-  return (
-    <div className="flex max-w-xl flex-col gap-4 p-4">
-      <Alert role="note">
-        <AlertTitle>New lessons arrive on Monday</AlertTitle>
-        <AlertDescription>They take about five minutes each.</AlertDescription>
-      </Alert>
-      <Alert variant="info" role="note">
-        <AlertTitle>The connector was changed today</AlertTitle>
-        <AlertDescription>New settings apply within an hour.</AlertDescription>
-      </Alert>
-      <Alert variant="warning" role="note">
-        <AlertTitle>The certificate runs out in seven days</AlertTitle>
-        <AlertDescription>After that, no new reports arrive. Renew it in the connector settings.</AlertDescription>
-      </Alert>
-      <NotLoaded />
-      <Alert icon={null} role="note">
-        <AlertDescription>Without a title and without an icon.</AlertDescription>
-      </Alert>
-    </div>
-  )
-}
-
 const variants = ['default', 'info', 'warning', 'error']
 
 async function check({ canvasElement }: { canvasElement: HTMLElement }): Promise<void> {
@@ -62,23 +27,80 @@ async function check({ canvasElement }: { canvasElement: HTMLElement }): Promise
   await expect(canvas.getByRole('button', { name: 'Try again' })).toHaveFocus()
 }
 
-export const OnPaper = meta.story({ name: 'On Paper', globals: { ground: 'paper' }, render: () => <Alerts />, play: check })
-export const OnMidnight = meta.story({ name: 'On Midnight', globals: { ground: 'night' }, render: () => <Alerts />, play: check })
+/** Something failed. Say what it means, and offer the way out. */
+export const ErrorVariant = meta.story({
+  name: 'Error',
+  render: () => (
+    <Alert variant="error">
+      <AlertTitle>Reports could not be loaded</AlertTitle>
+      <AlertDescription>The server did not answer. Nothing was lost.</AlertDescription>
+      <AlertAction>
+        <Button variant="secondary">Try again</Button>
+      </AlertAction>
+    </Alert>
+  ),
+})
 
-function Load() {
-  const [failed, setFailed] = useState(false)
-  return (
-    <div className="flex max-w-xl flex-col items-start gap-4 p-4">
-      <Button onClick={() => setFailed(true)}>Load reports</Button>
-      {failed && <NotLoaded />}
-    </div>
-  )
-}
+/** Something still works, but needs care soon. */
+export const Warning = meta.story({
+  name: 'Warning',
+  render: () => (
+    <Alert variant="warning" role="note">
+      <AlertTitle>The certificate runs out in seven days</AlertTitle>
+      <AlertDescription>After that, no new reports arrive. Renew it in the connector settings.</AlertDescription>
+    </Alert>
+  ),
+})
 
-/** It appears when something happens, and leaves focus where it is. */
+/** Good to know, with nothing to do. */
+export const Info = meta.story({
+  name: 'Info',
+  render: () => (
+    <Alert variant="info" role="note">
+      <AlertTitle>The connector was changed today</AlertTitle>
+      <AlertDescription>New settings apply within an hour.</AlertDescription>
+    </Alert>
+  ),
+})
+
+/** A message that needs no colour, such as an announcement. */
+export const Default = meta.story({
+  name: 'Default',
+  render: () => (
+    <Alert role="note">
+      <AlertTitle>New lessons arrive on Monday</AlertTitle>
+      <AlertDescription>They take about five minutes each.</AlertDescription>
+    </Alert>
+  ),
+})
+
+/** A single sentence that needs neither a title nor an icon. */
+export const WithoutIcon = meta.story({
+  name: 'Without an icon',
+  render: () => (
+    <Alert icon={null} role="note">
+      <AlertDescription>Reports from last year were moved to the archive.</AlertDescription>
+    </Alert>
+  ),
+})
+
+/** Add it to the page when the thing happens. Screen readers read it at once, and focus stays where it is. */
 export const Appears = meta.story({
   name: 'Appears after an action',
-  render: () => <Load />,
+  render: function LoadReports() {
+    const [failed, setFailed] = useState(false)
+    return (
+      <div className="flex max-w-xl flex-col items-start gap-4 p-4">
+        <Button onClick={() => setFailed(true)}>Load reports</Button>
+        {failed && (
+          <Alert variant="error">
+            <AlertTitle>Reports could not be loaded</AlertTitle>
+            <AlertDescription>The server did not answer. Nothing was lost.</AlertDescription>
+          </Alert>
+        )}
+      </div>
+    )
+  },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     await expect(canvas.queryByRole('alert')).toBeNull()
@@ -87,4 +109,44 @@ export const Appears = meta.story({
     await expect(await canvas.findByRole('alert')).toBeVisible()
     await expect(canvas.getByRole('button', { name: 'Load reports' })).toHaveFocus()
   },
+})
+
+/** Every variant in a Midnight view. */
+export const OnMidnight = meta.story({
+  name: 'Variants on Midnight',
+  globals: { ground: 'night' },
+  render: () => (
+    <div className="flex max-w-xl flex-col gap-4 p-4">
+      <Alert role="note">
+        <AlertTitle>New lessons arrive on Monday</AlertTitle>
+        <AlertDescription>They take about five minutes each.</AlertDescription>
+      </Alert>
+      <Alert variant="info" role="note">
+        <AlertTitle>The connector was changed today</AlertTitle>
+        <AlertDescription>New settings apply within an hour.</AlertDescription>
+      </Alert>
+      <Alert variant="warning" role="note">
+        <AlertTitle>The certificate runs out in seven days</AlertTitle>
+        <AlertDescription>After that, no new reports arrive. Renew it in the connector settings.</AlertDescription>
+      </Alert>
+      <Alert variant="error">
+        <AlertTitle>Reports could not be loaded</AlertTitle>
+        <AlertDescription>The server did not answer. Nothing was lost.</AlertDescription>
+        <AlertAction>
+          <Button variant="secondary">Try again</Button>
+        </AlertAction>
+      </Alert>
+      <Alert icon={null} role="note">
+        <AlertDescription>Without a title and without an icon.</AlertDescription>
+      </Alert>
+    </div>
+  ),
+  play: check,
+})
+
+export const OnPaper = OnMidnight.extend({
+  name: 'Variants on Paper',
+  tags: ['test-only'],
+  globals: { ground: 'paper' },
+  play: check,
 })

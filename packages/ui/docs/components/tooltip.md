@@ -29,19 +29,54 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from 'minerv
 
 ## Parts, props and states
 
-| Part | Renders | Notes |
+<!-- props: components/tooltip -->
+
+| Part | Renders | What it is for |
 | --- | --- | --- |
-| `Tooltip` | nothing | `open`, `onOpenChange`, `disabled`. |
-| `TooltipTrigger` | `<button>` | `delay` in milliseconds. Needs its own name. |
-| `TooltipContent` | portal and bubble | `side` (`top`), `sideOffset`, `align`, `alignOffset`. At most 20rem wide. |
-| `TooltipProvider` | nothing | Optional. Shares one `delay` (0 by default, as in shadcn) between the tooltips inside. Without it, a tooltip waits 600ms. |
+| `TooltipProvider` | nothing | Optional. Shares one delay between the tooltips inside, so moving along a toolbar shows each name at once. |
+| `Tooltip` | nothing | Holds one trigger and its tooltip, and whether it is open. |
+| `TooltipTrigger` | `<button>` | The control the tooltip belongs to. Needs its own name: visible text or an `aria-label`. |
+| `TooltipContent` | portal and bubble | The few words it shows. At most 20rem wide. |
+
+Props of `TooltipProvider`:
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `delay` | `number` | `0` | How long the pointer rests on a trigger before its tooltip opens, in milliseconds, for all tooltips inside. |
+
+Props of `Tooltip`:
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `open` | `boolean` | | Whether it is open, when your app decides. Needs `onOpenChange`. |
+| `onOpenChange` | `(open: boolean, eventDetails: ChangeEventDetails) => void` | | Called when the tooltip wants to open or close. |
+| `disabled` | `boolean` | `false` | Keeps the tooltip closed. |
+
+Props of `TooltipTrigger`:
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `delay` | `number` | 600, or the `delay` of the `TooltipProvider` around it | How long the pointer rests on the trigger before the tooltip opens, in milliseconds. |
+
+Props of `TooltipContent`:
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `side` | `'top' \| 'bottom' \| 'left' \| 'right' \| 'inline-start' \| 'inline-end'` | `'top'` | The side of the trigger it opens on. It flips by itself when there is no room. |
+| `sideOffset` | `number \| OffsetFunction` | `8` | The gap to the trigger, in pixels. |
+| `align` | `'start' \| 'center' \| 'end'` | `'center'` | Which edge of the trigger it lines up with, or its middle. |
+| `alignOffset` | `number \| OffsetFunction` | `0` | Moves it along that side, in pixels. |
+
+<!-- /props -->
+
+Without a delay inside a `TooltipProvider`, as in shadcn.
 
 States: `data-open`, `data-closed`, `data-instant`, `data-side`, and `data-starting-style`, `data-ending-style` during the 120ms fade and zoom (off under reduced motion).
 
 ## How do I adapt it?
 
 1. Put a `TooltipProvider` around a toolbar, so moving along it shows each name at once.
-2. Place it with `side` and `align`. It flips by itself when there is no room.
+2. Place it with `side` and `align`.
 
 ## What must stay as it is, and why?
 

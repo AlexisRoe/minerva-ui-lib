@@ -4,6 +4,7 @@ import { cn } from '../lib/cn.ts'
 
 /* A shadow and no ring; the two styles differ in fill and padding. */
 
+/** What the pill stands on: `default` on the ground of the page, `sunken` on a white card. */
 export type EyebrowPillVariant = 'default' | 'sunken'
 
 const variants: Record<EyebrowPillVariant, string> = {
@@ -11,15 +12,21 @@ const variants: Record<EyebrowPillVariant, string> = {
   sunken: 'gap-1 bg-sunken px-3 py-1',
 }
 
+/** Every prop of `<span>`, and these. */
 export type EyebrowPillProps = useRender.ComponentProps<'span'> & {
   /**
    * `default` is white. `sunken` is one step darker, for a pill on a white card.
    * @default 'default'
    */
   variant?: EyebrowPillVariant | undefined
+  /** Renders another element, such as a `Link`. */
+  render?: useRender.ComponentProps<'span'>['render']
 }
 
-/** Names a section, above its heading: Report, Respond, Understand. With `render` it is a link. */
+/**
+ * Names a section, above its heading: Report, Respond, Understand. With `render` it is a link.
+ * @renders `<span>`
+ */
 export function EyebrowPill({ className, variant = 'default', render, ref, ...props }: EyebrowPillProps): ReactElement | null {
   const pillProps = {
     'data-slot': 'eyebrow-pill',

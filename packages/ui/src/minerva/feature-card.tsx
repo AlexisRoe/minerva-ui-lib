@@ -8,9 +8,13 @@ import { descriptionClass } from '../lib/overlay.tsx'
  * from its paragraph by ink and not by weight. For a card with actions, use Card.
  */
 
+/** Every prop of `<div>`. */
 export type FeatureCardProps = ComponentProps<'div'>
 
-/** Introduces one thing: a capability, a team summary, a lesson. Copy first, a product view beneath. */
+/**
+ * Introduces one thing: a capability, a team summary, a lesson. Copy first, a product view beneath.
+ * @renders `<div>`
+ */
 export function FeatureCard({ className, ...props }: FeatureCardProps): ReactElement {
   return (
     <div
@@ -21,31 +25,47 @@ export function FeatureCard({ className, ...props }: FeatureCardProps): ReactEle
   )
 }
 
+/** Every prop of `<div>`. */
 export type FeatureCardHeaderProps = ComponentProps<'div'>
 
-/** The copy: title and description. */
+/**
+ * The copy: an `InfoFlag` if you need one, the title and the description.
+ * @renders `<div>`
+ */
 export function FeatureCardHeader({ className, ...props }: FeatureCardHeaderProps): ReactElement {
   return <div data-slot="feature-card-header" className={cn('flex flex-col items-start gap-2', className)} {...props} />
 }
 
+/** Every prop of `<div>`, and `render`. */
 export type FeatureCardTitleProps = useRender.ComponentProps<'div'>
 
-/** The title. Make it a heading of the right level: `render={(props) => <h3 {...props} />}`. */
+/**
+ * The name of the thing. Make it a heading of the right level: `render={(props) => <h3 {...props} />}`.
+ * @renders `<div>`
+ */
 export function FeatureCardTitle({ className, render, ref, ...props }: FeatureCardTitleProps): ReactElement | null {
   const titleProps = { 'data-slot': 'feature-card-title', ...props, className: cn('font-body text-lead font-light', className) }
   return useRender({ defaultTagName: 'div', render, ref, props: titleProps })
 }
 
+/** Every prop of `<p>`. */
 export type FeatureCardDescriptionProps = ComponentProps<'p'>
 
-/** One or two sentences. */
+/**
+ * What it does for people, in one or two sentences.
+ * @renders `<p>`
+ */
 export function FeatureCardDescription({ className, ...props }: FeatureCardDescriptionProps): ReactElement {
   return <p data-slot="feature-card-description" className={cn(descriptionClass, className)} {...props} />
 }
 
+/** Every prop of `<div>`. */
 export type FeatureCardViewProps = ComponentProps<'div'>
 
-/** The product view: a piece of the real interface, such as a calendar or a list. */
+/**
+ * The product view: a piece of the real interface, such as a calendar or a list.
+ * @renders `<div>`
+ */
 export function FeatureCardView({ className, ...props }: FeatureCardViewProps): ReactElement {
   return <div data-slot="feature-card-view" className={cn('min-w-0', className)} {...props} />
 }

@@ -1,6 +1,7 @@
 import { Avatar, AvatarFallback } from 'minerva-ui-lib/components/avatar'
 import { Link } from 'minerva-ui-lib/components/link'
 import { ReporterFeedbackCard } from 'minerva-ui-lib/minerva/reporter-feedback-card'
+import { UntrustedText } from 'minerva-ui-lib/security'
 import { expect } from 'storybook/test'
 import preview from '../../.storybook/preview.tsx'
 import { expectMeasures, slot } from '../measure.ts'
@@ -11,19 +12,18 @@ const meta = preview.meta({
   parameters: { layout: 'centered', grounds: ['paper'] },
 })
 
-const team = (
-  <Avatar aria-hidden="true">
-    <AvatarFallback>IT</AvatarFallback>
-  </Avatar>
-)
-
+/** When the email was an attack. It says what happened to it, and leads to a lesson. */
 export const Phishing = meta.story({
   name: 'A phishing email',
   render: () => (
     <ReporterFeedbackCard
       className="w-72 sm:w-96"
       sender="IT team"
-      avatar={team}
+      avatar={
+        <Avatar aria-hidden="true">
+          <AvatarFallback>IT</AvatarFallback>
+        </Avatar>
+      }
       thanks="Thanks for reporting this."
       outcome="It was a phishing email, and it is now in quarantine."
       recommendation={
@@ -51,16 +51,43 @@ export const Phishing = meta.story({
   },
 })
 
+/** When the email was real. Thank people all the same, so they report the next one too. */
 export const Harmless = meta.story({
   name: 'A harmless email',
   render: () => (
     <ReporterFeedbackCard
       className="w-72 sm:w-96"
       sender="IT team"
-      avatar={team}
+      avatar={
+        <Avatar aria-hidden="true">
+          <AvatarFallback>IT</AvatarFallback>
+        </Avatar>
+      }
       thanks="Thanks for reporting this."
       outcome="It was a real invoice, and it is back in your inbox."
       recommendation="Keep reporting whatever looks odd to you."
     />
   ),
+})
+
+/** When the answer quotes the email. The words of the email go through `UntrustedText`. Without an `avatar` the name stands alone. */
+export const Quoted = meta.story({
+  name: 'With a quote from the email',
+  render: () => (
+    <ReporterFeedbackCard
+      className="w-72 sm:w-96"
+      sender="IT team"
+      thanks="Thanks for reporting this."
+      outcome={
+        <>
+          The email “<UntrustedText text="Your parcel is waiting" />” was a phishing email. Nobody else opened it.
+        </>
+      }
+      recommendation="Check the sender address before you open a link."
+    />
+  ),
+  play: async ({ canvasElement }) => {
+    await expect(slot(canvasElement, 'untrusted-text')).toHaveTextContent('Your parcel is waiting')
+    await expect(slot(canvasElement, 'reporter-feedback-card-sender')?.previousElementSibling).toBeNull()
+  },
 })

@@ -2,7 +2,7 @@
 
 ## What is it for?
 
-Showing a string from a hostile source: the subject, sender name or attachment name of a reported email. It renders the string as text, never as markup. Characters a reader cannot see become labelled markers, so a file named `invoice‮fdp.exe` cannot pose as `invoiceexe.pdf`.
+Showing a string from a hostile source: the subject, sender name or attachment name of a reported email. It renders the string as text, never as markup. Characters a reader cannot see become labelled markers, so a file named `invoice[U+202E]fdp.exe` cannot pose as `invoiceexe.pdf`. The character in the middle turns the direction of the text after it.
 
 ## When should I use something else?
 
@@ -24,11 +24,15 @@ import { UntrustedText } from 'minerva-ui-lib/security'
 
 ## Parts, props and states
 
-| Prop | Type | Default | Notes |
+<!-- props: security/untrusted-text -->
+
+| Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
-| `text` | `string` | | The untrusted string. |
-| `maxLength` | `number` | `300` | Characters to show, counted as a reader would: an emoji or an accented letter is one. |
-| `className` | `string` | | Layout and type size. |
+| `text` | `string` | required | The untrusted string: a subject, a sender name, a file name. Shown as text, never as markup. |
+| `maxLength` | `number` | `300` | How many characters to show, counted as a reader would: an emoji or an accented letter is one. Longer text is cut and says so. |
+| `className` | `string` | | Layout and type size, such as `text-label`. |
+
+<!-- /props -->
 
 Every other `<span>` prop is passed on, except `children`, `dangerouslySetInnerHTML` and `dir`. Those are removed even if JavaScript passes them.
 

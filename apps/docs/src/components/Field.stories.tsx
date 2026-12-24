@@ -16,24 +16,20 @@ const meta = preview.meta({
   parameters: { layout: 'centered', grounds: ['paper', 'night'] },
 })
 
-function EmailField({ invalid = false }: { invalid?: boolean }) {
-  return (
+/** The usual field: a label, an input and a hint. The error waits until the field is invalid. */
+export const OnPaper = meta.story({
+  name: 'With a hint',
+  globals: { ground: 'paper' },
+  render: () => (
     <div className="w-80 rounded-xl bg-card p-6 shadow-card">
-      <Field invalid={invalid}>
+      <Field>
         <FieldLabel>Help address</FieldLabel>
-        <Input type="email" defaultValue={invalid ? 'help@' : ''} />
+        <Input type="email" />
         <FieldDescription>Reporters see this address in their feedback.</FieldDescription>
         <FieldError>Enter a full email address, such as help@example.com.</FieldError>
       </Field>
     </div>
-  )
-}
-
-/** Label, input and description, linked by the field without extra props. */
-export const OnPaper = meta.story({
-  name: 'Field on Paper',
-  globals: { ground: 'paper' },
-  render: () => <EmailField />,
+  ),
   play: async ({ canvasElement }) => {
     const input = within(canvasElement).getByRole('textbox', { name: 'Help address' })
     await expect(input).toHaveAccessibleDescription('Reporters see this address in their feedback.')
@@ -46,11 +42,20 @@ export const OnPaper = meta.story({
   },
 })
 
-/** Invalid: a 2px red ring, an icon, and a red message starting with "Check this:", read with the field (spec 5.3, ADR 0023). */
+/** When the server or your form library found a mistake: set `invalid`, and say what to change. */
 export const Invalid = meta.story({
-  name: 'Invalid on Paper',
+  name: 'Invalid',
   globals: { ground: 'paper' },
-  render: () => <EmailField invalid />,
+  render: () => (
+    <div className="w-80 rounded-xl bg-card p-6 shadow-card">
+      <Field invalid>
+        <FieldLabel>Help address</FieldLabel>
+        <Input type="email" defaultValue="help@" />
+        <FieldDescription>Reporters see this address in their feedback.</FieldDescription>
+        <FieldError>Enter a full email address, such as help@example.com.</FieldError>
+      </Field>
+    </div>
+  ),
   play: async ({ canvasElement }) => {
     const input = within(canvasElement).getByRole('textbox', { name: 'Help address' })
     await expect(input).toHaveAttribute('aria-invalid', 'true')
@@ -64,22 +69,7 @@ export const Invalid = meta.story({
   },
 })
 
-/** On Midnight the ring and message use Night Error, and the ring joins the night focus ring. */
-export const InvalidOnMidnight = meta.story({
-  name: 'Invalid on Midnight',
-  globals: { ground: 'night' },
-  render: () => <EmailField invalid />,
-  play: async ({ canvasElement }) => {
-    const input = within(canvasElement).getByRole('textbox', { name: 'Help address' })
-    await expect(getComputedStyle(input).boxShadow).toBe('rgb(249, 112, 102) 0px 0px 0px 2px inset')
-    await userEvent.tab()
-    await expect(input).toHaveFocus()
-    await expect(getComputedStyle(input).boxShadow).toContain('rgb(194, 146, 255) 0px 0px 0px 4px')
-    await expect(getComputedStyle(input).boxShadow).toContain('rgb(249, 112, 102) 0px 0px 0px 2px inset')
-  },
-})
-
-/** Validation runs on blur; the message appears and is announced with the field. */
+/** When the browser can check the value itself: `validate` runs when people leave the field, not while they type. */
 export const ValidateOnBlur = meta.story({
   name: 'Validation on blur',
   render: () => (
@@ -103,7 +93,34 @@ export const ValidateOnBlur = meta.story({
   },
 })
 
-/** Disabled: 50% opacity and a written reason (spec 5.3). */
+/** A message for each kind of mistake. `match` picks the one that fits, so people read only that. */
+export const Match = meta.story({
+  name: 'Several messages',
+  render: () => (
+    <div className="w-80 rounded-xl bg-card p-6 shadow-card">
+      <Field validationMode="onBlur">
+        <FieldLabel>Help address</FieldLabel>
+        <Input type="email" required />
+        <FieldError match="valueMissing">Enter an address.</FieldError>
+        <FieldError match="typeMismatch">Enter a full email address, such as help@example.com.</FieldError>
+      </Field>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const input = canvas.getByRole('textbox', { name: 'Help address' })
+    await userEvent.type(input, 'help')
+    await userEvent.tab()
+    await waitFor(() => expect(input).toHaveAccessibleDescription(/Enter a full email address/))
+    await expect(canvas.queryByText(/Enter an address/)).toBeNull()
+    await userEvent.clear(input)
+    await userEvent.tab()
+    await waitFor(() => expect(input).toHaveAccessibleDescription(/Enter an address/))
+    await expect(canvas.queryByText(/Enter a full email address/)).toBeNull()
+  },
+})
+
+/** When people cannot change the value. The description says why, and who can. */
 export const Disabled = meta.story({
   render: () => (
     <div className="w-80 rounded-xl bg-card p-6 shadow-card">
@@ -121,9 +138,24 @@ export const Disabled = meta.story({
   },
 })
 
+/** An invalid field in a Midnight view. */
+export const InvalidOnMidnight = Invalid.extend({
+  name: 'On Midnight',
+  globals: { ground: 'night' },
+  play: async ({ canvasElement }) => {
+    const input = within(canvasElement).getByRole('textbox', { name: 'Help address' })
+    await expect(getComputedStyle(input).boxShadow).toBe('rgb(249, 112, 102) 0px 0px 0px 2px inset')
+    await userEvent.tab()
+    await expect(input).toHaveFocus()
+    await expect(getComputedStyle(input).boxShadow).toContain('rgb(194, 146, 255) 0px 0px 0px 4px')
+    await expect(getComputedStyle(input).boxShadow).toContain('rgb(249, 112, 102) 0px 0px 0px 2px inset')
+  },
+})
+
 /** With a mouse, every field on one line is as high as a button, so they line up in a row. */
 export const Heights = meta.story({
   name: 'As high as a button',
+  tags: ['test-only'],
   globals: { ground: 'paper' },
   render: () => (
     <div className="flex w-160 max-w-full flex-wrap items-start gap-2.5 rounded-xl bg-card p-6 shadow-card *:w-44">

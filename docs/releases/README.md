@@ -42,7 +42,8 @@ git push origin vX.Y.Z
 Then watch the workflow, and look at the result:
 
 ```bash
-gh run watch "$(gh run list --workflow release.yml --limit 1 --json databaseId --jq '.[0].databaseId')"
+gh run list --workflow release.yml --branch vX.Y.Z   # repeat until the run for this tag appears
+gh run watch <id> --exit-status
 gh release view vX.Y.Z
 ```
 

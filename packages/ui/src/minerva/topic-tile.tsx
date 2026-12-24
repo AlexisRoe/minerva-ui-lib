@@ -4,9 +4,13 @@ import { SafeLink, type SafeLinkProps } from '../security/safe-link.tsx'
 
 /* The whole tile is the link, checked as in Link (spec 8.2). */
 
+/** The props of `SafeLink`. */
 export type TopicTileProps = SafeLinkProps
 
-/** A training topic to open: an icon over a short name. */
+/**
+ * Opens a training topic. The whole tile is the link, and the target is checked, as in `Link`.
+ * @renders `<a>`
+ */
 export function TopicTile({ className, ...props }: TopicTileProps): ReactElement {
   return (
     <SafeLink
@@ -21,16 +25,24 @@ export function TopicTile({ className, ...props }: TopicTileProps): ReactElement
   )
 }
 
+/** Every prop of `<span>`. */
 export type TopicTileIconProps = ComponentProps<'span'>
 
-/** Holds one icon of 20px, as decoration. */
+/**
+ * Holds one icon of 20px. It is decoration, so screen readers skip it.
+ * @renders `<span>`
+ */
 export function TopicTileIcon({ className, ...props }: TopicTileIconProps): ReactElement {
   return <span data-slot="topic-tile-icon" aria-hidden="true" className={cn('flex shrink-0 items-center justify-center', className)} {...props} />
 }
 
+/** Every prop of `<span>`. */
 export type TopicTileTitleProps = ComponentProps<'span'>
 
-/** The name of the topic, in one to three words. */
+/**
+ * The name of the topic, and of the link, in one to three words.
+ * @renders `<span>`
+ */
 export function TopicTileTitle({ className, ...props }: TopicTileTitleProps): ReactElement {
   return (
     <span

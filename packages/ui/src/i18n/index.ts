@@ -10,6 +10,7 @@ const uiStrings: Readonly<Record<string, UiStrings>> = { en: uiEn }
 /** Loads one language's strings when it is first needed: `() => import('./de.ts')`. */
 export type LanguageLoader = () => Promise<ResourceLanguage | { default: ResourceLanguage }>
 
+/** The app's languages and texts. */
 export interface CreateI18nOptions {
   /** The languages the app supports, such as `['en', 'de']`. */
   languages: readonly string[]
@@ -25,7 +26,7 @@ export interface CreateI18nOptions {
   language?: string | undefined
   /**
    * Called for every missing key. The default logs an error in development. Tests should throw,
-   * so a missing translation fails them (spec section 7).
+   * so a missing translation fails them.
    */
   onMissingKey?: ((language: string, namespace: string, key: string) => void) | undefined
 }
@@ -81,6 +82,7 @@ function lazyBackend(loaders: ReadonlyMap<string, LanguageLoader>): BackendModul
 /**
  * A new i18next instance with the library's `ui` strings and the app's `app` strings. Nothing is
  * shared between instances, and nothing is created at import time. Keeps `<html lang>` in step.
+ * @param options - the languages, the fallback and the app's texts
  */
 export function createI18n(options: CreateI18nOptions): i18n {
   const { languages, fallback, resources = {}, onMissingKey = reportMissing } = options

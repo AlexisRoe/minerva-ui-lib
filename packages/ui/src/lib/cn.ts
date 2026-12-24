@@ -16,7 +16,10 @@ const twMerge = extendTailwindMerge({
   },
 })
 
-/** Joins class names and resolves Tailwind conflicts, knowing Minerva's tokens. */
+/**
+ * Joins class names. Where two Tailwind classes disagree, the last one wins.
+ * @param inputs - class names, lists, or objects such as `{ 'bg-card': selected }`
+ */
 export function cn(...inputs: ClassValue[]): string {
   return twMerge(clsx(inputs))
 }
@@ -24,7 +27,11 @@ export function cn(...inputs: ClassValue[]): string {
 /** Base UI accepts `className` as a string or as a function of the component's state. */
 export type StatefulClassName<State> = string | ((state: State) => string | undefined) | undefined
 
-/** Puts the component's own classes first and the app's after them, for both forms of `className`. */
+/**
+ * Puts the component's own classes first and the app's after them, for both forms of `className`.
+ * @param base - the component's classes
+ * @param className - what the app passed
+ */
 export function withClassName<State>(base: string, className: StatefulClassName<State>): string | ((state: State) => string) {
   if (typeof className === 'function') return (state: State) => cn(base, className(state))
   return cn(base, className)

@@ -1,3 +1,4 @@
+import { buttonVariants } from 'minerva-ui-lib/components/button'
 import { Link } from 'minerva-ui-lib/components/link'
 import type { ComponentProps } from 'react'
 import { expect, fn, spyOn, userEvent, within } from 'storybook/test'
@@ -8,14 +9,6 @@ const meta = preview.meta({
   component: Link,
   parameters: { layout: 'centered', grounds: ['paper', 'night'] },
 })
-
-function Sentence() {
-  return (
-    <p className="max-w-sm font-body text-body text-foreground">
-      The email is back in your inbox. See <Link href="/reports">your reports</Link>, or write to <Link href="mailto:help@example.com">help@example.com</Link>.
-    </p>
-  )
-}
 
 const navigate = fn()
 
@@ -40,21 +33,48 @@ async function underlined(canvasElement: HTMLElement): Promise<void> {
   await expect(link).toHaveFocus()
 }
 
+/** In running text: a page of the app, or a help address. The words name the destination. */
 export const OnPaper = meta.story({
-  name: 'In a sentence on Paper',
+  name: 'In a sentence',
   globals: { ground: 'paper' },
-  render: () => <Sentence />,
+  render: () => (
+    <p className="max-w-sm font-body text-body text-foreground">
+      The email is back in your inbox. See <Link href="/reports">your reports</Link>, or write to <Link href="mailto:help@example.com">help@example.com</Link>.
+    </p>
+  ),
   play: async ({ canvasElement }) => underlined(canvasElement),
 })
 
-export const OnMidnight = meta.story({
-  name: 'In a sentence on Midnight',
-  globals: { ground: 'night' },
-  render: () => <Sentence />,
-  play: async ({ canvasElement }) => underlined(canvasElement),
+/** A page outside the app that opens in a new tab. The words say so, because people do not expect it. */
+export const NewTab = meta.story({
+  name: 'In a new tab',
+  render: () => (
+    <Link href="https://example.com/help" target="_blank">
+      Help pages (opens in a new tab)
+    </Link>
+  ),
+  play: async ({ canvasElement }) => {
+    const link = within(canvasElement).getByRole('link', { name: /opens in a new tab/ })
+    await expect(link).toHaveAttribute('rel', 'noopener noreferrer')
+  },
 })
 
-/** Tab reaches the link and Enter follows it, through the app's router. */
+/** When going to another page is the main next step. It looks like a button, and is still announced as a link. */
+export const ButtonLook = meta.story({
+  name: 'Looking like a button',
+  render: () => (
+    <Link href="/lessons" className={`${buttonVariants({ variant: 'primary' })} no-underline`}>
+      Start the lesson
+    </Link>
+  ),
+  play: async ({ canvasElement }) => {
+    const link = within(canvasElement).getByRole('link', { name: 'Start the lesson' })
+    await expect(within(canvasElement).queryByRole('button')).toBeNull()
+    await expect(getComputedStyle(link).textDecorationLine).toBe('none')
+  },
+})
+
+/** With React Router or another router: pass its link to `render`, so the page changes without loading again. */
 export const Router = meta.story({
   name: 'With a router',
   render: () => (
@@ -71,7 +91,7 @@ export const Router = meta.story({
   },
 })
 
-/** A target that fails the check is text: no link, no focus. */
+/** What people see when the target is not allowed, for example after a mistake in a translation: text, and no link. */
 export const Blocked = meta.story({
   name: 'Blocked target',
   render: () => <Link href="//evil.example/privacy">Privacy notice</Link>,
@@ -85,3 +105,6 @@ export const Blocked = meta.story({
     await expect(canvas.getByText('Privacy notice')).toHaveAttribute('data-blocked')
   },
 })
+
+/** The same sentence in a Midnight view. */
+export const OnMidnight = OnPaper.extend({ name: 'On Midnight', globals: { ground: 'night' } })

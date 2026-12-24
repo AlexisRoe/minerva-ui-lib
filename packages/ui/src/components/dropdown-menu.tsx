@@ -20,31 +20,65 @@ import {
  * - Rows match Select's options, 44px high on touch screens.
  */
 
-export type DropdownMenuProps = ComponentProps<typeof MenuPrimitive.Root>
+/** Every prop of Base UI's `Menu.Root`, and these. */
+export type DropdownMenuProps = ComponentProps<typeof MenuPrimitive.Root> & {
+  /** Whether it is open, when your app decides. Needs `onOpenChange`. */
+  open?: boolean | undefined
+  /** Called when the menu wants to open or close. */
+  onOpenChange?: ComponentProps<typeof MenuPrimitive.Root>['onOpenChange']
+  /**
+   * Whether it is open at first, when the menu keeps track itself.
+   * @default false
+   */
+  defaultOpen?: boolean | undefined
+}
 
-/** Holds the open state. Controlled with `open` and `onOpenChange`, or uncontrolled. */
+/**
+ * Holds the parts, and whether the menu is open. Controlled with `open` and `onOpenChange`, or not.
+ * @renders nothing
+ */
 export function DropdownMenu(props: DropdownMenuProps): ReactElement {
   return <MenuPrimitive.Root data-slot="dropdown-menu" {...props} />
 }
 
+/** Every prop of `<button>`, and `render`. */
 export type DropdownMenuTriggerProps = ComponentProps<typeof MenuPrimitive.Trigger>
 
-/** Opens the menu. Use `render={<Button variant="secondary" />}` to make it a Minerva button. */
+/**
+ * Opens the menu. Use `render={<Button />}` to make it a Minerva button.
+ * @renders `<button>`
+ */
 export function DropdownMenuTrigger(props: DropdownMenuTriggerProps): ReactElement {
   return <MenuPrimitive.Trigger data-slot="dropdown-menu-trigger" {...props} />
 }
 
+/** The props of Base UI's portal. */
 export type DropdownMenuPortalProps = ComponentProps<typeof MenuPrimitive.Portal>
 
-/** Renders the menu into document.body. DropdownMenuContent includes one. */
+/** Puts its content above the page. Only for custom layouts: `DropdownMenuContent` already includes one. */
 export function DropdownMenuPortal(props: DropdownMenuPortalProps): ReactElement {
   return <MenuPrimitive.Portal data-slot="dropdown-menu-portal" {...props} />
 }
 
-export type DropdownMenuContentProps = ComponentProps<typeof MenuPrimitive.Popup> &
-  Pick<ComponentProps<typeof MenuPrimitive.Positioner>, 'side' | 'sideOffset' | 'align' | 'alignOffset'>
+/** Every prop of `<div>`, and where the menu appears. */
+export type DropdownMenuContentProps = ComponentProps<typeof MenuPrimitive.Popup> & {
+  /** The side of the trigger it opens on. It flips by itself when there is no room. */
+  side?: 'top' | 'bottom' | 'left' | 'right' | 'inline-start' | 'inline-end' | undefined
+  /** The gap to the trigger, in pixels. */
+  sideOffset?: ComponentProps<typeof MenuPrimitive.Positioner>['sideOffset']
+  /**
+   * Which edge of the trigger it lines up with, or its middle.
+   * @default 'start'
+   */
+  align?: 'start' | 'center' | 'end' | undefined
+  /** Moves it along that side, in pixels. */
+  alignOffset?: ComponentProps<typeof MenuPrimitive.Positioner>['alignOffset']
+}
 
-/** The menu, with its portal. */
+/**
+ * The menu. As wide as its longest item.
+ * @renders portal and menu
+ */
 export function DropdownMenuContent({
   className,
   side = 'bottom',
@@ -62,21 +96,33 @@ export function DropdownMenuContent({
   )
 }
 
+/** Every prop of `<div>`, and `render`. */
 export type DropdownMenuGroupProps = ComponentProps<typeof MenuPrimitive.Group>
 
-/** Items that belong together, named by a DropdownMenuLabel inside it. */
+/**
+ * Items that belong together. Name them with a `DropdownMenuLabel`.
+ * @renders `<div>`
+ */
 export function DropdownMenuGroup(props: DropdownMenuGroupProps): ReactElement {
   return <MenuPrimitive.Group data-slot="dropdown-menu-group" {...props} />
 }
 
+/** What items and labels of a menu have in common. */
 interface Inset {
-  /** Lines the text up with items that start with an icon. */
+  /**
+   * Lines the text up with items that start with an icon.
+   * @default false
+   */
   inset?: boolean | undefined
 }
 
+/** Every prop of `<div>`, and `inset`. */
 export type DropdownMenuLabelProps = ComponentProps<typeof MenuPrimitive.GroupLabel> & Inset
 
-/** The name of a group. Only inside a DropdownMenuGroup or DropdownMenuRadioGroup. */
+/**
+ * The name of the group it stands in. Only inside a `DropdownMenuGroup` or `DropdownMenuRadioGroup`.
+ * @renders `<div>`
+ */
 export function DropdownMenuLabel({ className, inset, ...props }: DropdownMenuLabelProps): ReactElement {
   return (
     <MenuPrimitive.GroupLabel
@@ -88,8 +134,16 @@ export function DropdownMenuLabel({ className, inset, ...props }: DropdownMenuLa
   )
 }
 
+/** Every prop of `<div>`, and these. */
 export type DropdownMenuItemProps = ComponentProps<typeof MenuPrimitive.Item> &
   Inset & {
+    /** Runs the action, by pointer or keyboard. The menu closes by itself. */
+    onClick?: ComponentProps<typeof MenuPrimitive.Item>['onClick']
+    /**
+     * Dims the item, and it cannot be chosen.
+     * @default false
+     */
+    disabled?: boolean | undefined
     /**
      * `destructive` is red, for an action that cannot be undone. Let it open a Dialog with `variant="alert"`.
      * @default 'default'
@@ -97,7 +151,10 @@ export type DropdownMenuItemProps = ComponentProps<typeof MenuPrimitive.Item> &
     variant?: 'default' | 'destructive' | undefined
   }
 
-/** One action. Handle it with `onClick`; the menu closes by itself. */
+/**
+ * One action. Name it with a verb.
+ * @renders `<div>`
+ */
 export function DropdownMenuItem({ className, inset, variant = 'default', ...props }: DropdownMenuItemProps): ReactElement {
   return (
     <MenuPrimitive.Item
@@ -110,9 +167,19 @@ export function DropdownMenuItem({ className, inset, variant = 'default', ...pro
   )
 }
 
-export type DropdownMenuCheckboxItemProps = ComponentProps<typeof MenuPrimitive.CheckboxItem> & Inset
+/** Every prop of `<div>`, and these. */
+export type DropdownMenuCheckboxItemProps = ComponentProps<typeof MenuPrimitive.CheckboxItem> &
+  Inset & {
+    /** Whether it is on, when your app decides. Needs `onCheckedChange`. */
+    checked?: boolean | undefined
+    /** Called with the new state when someone turns it on or off. */
+    onCheckedChange?: ComponentProps<typeof MenuPrimitive.CheckboxItem>['onCheckedChange']
+  }
 
-/** An option that is on or off. The menu stays open, so several can be changed. */
+/**
+ * An option that is on or off. The menu stays open, so several can be changed.
+ * @renders `<div>`
+ */
 export function DropdownMenuCheckboxItem({ className, children, inset, ...props }: DropdownMenuCheckboxItemProps): ReactElement {
   return (
     <MenuPrimitive.CheckboxItem
@@ -129,16 +196,33 @@ export function DropdownMenuCheckboxItem({ className, children, inset, ...props 
   )
 }
 
-export type DropdownMenuRadioGroupProps = ComponentProps<typeof MenuPrimitive.RadioGroup>
+/** Every prop of `<div>`, and these. */
+export type DropdownMenuRadioGroupProps = ComponentProps<typeof MenuPrimitive.RadioGroup> & {
+  /** The `value` of the chosen item, when your app decides. Needs `onValueChange`. */
+  value?: unknown
+  /** Called with the new value when someone chooses another item. */
+  onValueChange?: ComponentProps<typeof MenuPrimitive.RadioGroup>['onValueChange']
+}
 
-/** Options of which exactly one is chosen: `value` and `onValueChange`. */
+/**
+ * Options of which one is chosen. The menu stays open.
+ * @renders `<div>`
+ */
 export function DropdownMenuRadioGroup(props: DropdownMenuRadioGroupProps): ReactElement {
   return <MenuPrimitive.RadioGroup data-slot="dropdown-menu-radio-group" {...props} />
 }
 
-export type DropdownMenuRadioItemProps = ComponentProps<typeof MenuPrimitive.RadioItem> & Inset
+/** Every prop of `<div>`, and these. */
+export type DropdownMenuRadioItemProps = ComponentProps<typeof MenuPrimitive.RadioItem> &
+  Inset & {
+    /** What the group gets when this option is chosen. */
+    value: ComponentProps<typeof MenuPrimitive.RadioItem>['value']
+  }
 
-/** One option of a DropdownMenuRadioGroup. */
+/**
+ * One option of a `DropdownMenuRadioGroup`.
+ * @renders `<div>`
+ */
 export function DropdownMenuRadioItem({ className, children, inset, ...props }: DropdownMenuRadioItemProps): ReactElement {
   return (
     <MenuPrimitive.RadioItem
@@ -155,30 +239,46 @@ export function DropdownMenuRadioItem({ className, children, inset, ...props }: 
   )
 }
 
+/** Every prop of `<div>`, and `render`. */
 export type DropdownMenuSeparatorProps = ComponentProps<typeof MenuPrimitive.Separator>
 
-/** A hairline between groups. */
+/**
+ * A hairline between groups.
+ * @renders `<div>`
+ */
 export function DropdownMenuSeparator({ className, ...props }: DropdownMenuSeparatorProps): ReactElement {
   return <MenuPrimitive.Separator data-slot="dropdown-menu-separator" className={withClassName(menuSeparatorClass, className)} {...props} />
 }
 
+/** Every prop of `<span>`. */
 export type DropdownMenuShortcutProps = ComponentProps<'span'>
 
-/** Shows a keyboard shortcut at the end of an item. The app has to handle the key itself. */
+/**
+ * Shows a key at the end of an item. The app has to handle the key itself.
+ * @renders `<span>`
+ */
 export function DropdownMenuShortcut({ className, ...props }: DropdownMenuShortcutProps): ReactElement {
   return <span data-slot="dropdown-menu-shortcut" className={cn(menuShortcutClass, className)} {...props} />
 }
 
+/** Every prop of Base UI's submenu. */
 export type DropdownMenuSubProps = ComponentProps<typeof MenuPrimitive.SubmenuRoot>
 
-/** Holds a submenu: a DropdownMenuSubTrigger and a DropdownMenuSubContent. */
+/**
+ * Holds a submenu: a `DropdownMenuSubTrigger` and a `DropdownMenuSubContent`.
+ * @renders nothing
+ */
 export function DropdownMenuSub(props: DropdownMenuSubProps): ReactElement {
   return <MenuPrimitive.SubmenuRoot data-slot="dropdown-menu-sub" {...props} />
 }
 
+/** Every prop of `<div>`, and `inset`. */
 export type DropdownMenuSubTriggerProps = ComponentProps<typeof MenuPrimitive.SubmenuTrigger> & Inset
 
-/** The item that opens a submenu, with an arrow at its end. */
+/**
+ * The item that opens a submenu.
+ * @renders `<div>`
+ */
 export function DropdownMenuSubTrigger({ className, children, inset, ...props }: DropdownMenuSubTriggerProps): ReactElement {
   return (
     <MenuPrimitive.SubmenuTrigger
@@ -193,9 +293,13 @@ export function DropdownMenuSubTrigger({ className, children, inset, ...props }:
   )
 }
 
+/** The same props as `DropdownMenuContent`. */
 export type DropdownMenuSubContentProps = DropdownMenuContentProps
 
-/** The submenu, beside its trigger. */
+/**
+ * The submenu, beside its trigger.
+ * @renders portal and menu
+ */
 export function DropdownMenuSubContent({ side = 'inline-end', sideOffset = 0, alignOffset = -4, ...props }: DropdownMenuSubContentProps): ReactElement {
   return <DropdownMenuContent data-slot="dropdown-menu-sub-content" side={side} sideOffset={sideOffset} alignOffset={alignOffset} {...props} />
 }

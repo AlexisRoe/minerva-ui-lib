@@ -5,25 +5,39 @@
 import { measurePair } from './contrast.ts'
 import { type ContrastPair, contrastPairs } from './tokens.ts'
 
+/** A colour pair that may stay below its minimum for now, as listed in `contrast-exceptions.json`. */
 export interface ContrastException {
+  /** The name of the exception, used in messages. */
   readonly id: string
+  /** Where people see the pair. */
   readonly use: string
+  /** The colour of the text or control, as hex. */
   readonly foreground: string
+  /** The colour behind it, as hex. */
   readonly background: string
+  /** The ratio that was accepted. Any other value is a problem. */
   readonly ratio: number
+  /** Every exception has to go again. */
   readonly status: 'provisional'
 }
 
+/** The result for all pairs. */
 export interface ContrastReport {
   /** Failing pairs with an exception, by ID. */
   readonly allowed: readonly string[]
+  /** What has to be fixed, in sentences. Empty when all is well. */
   readonly problems: readonly string[]
+  /** How many pairs were measured. Each stop of a gradient counts. */
   readonly checked: number
 }
 
 const key = (fg: string, bg: string): string => `${fg.toUpperCase()} on ${bg.toUpperCase()}`
 
-/** `pairs` is for the unit test, which needs a failing pair. Everything else checks the token pairs. */
+/**
+ * Checks that every colour pair is readable, or has an exception that still fits.
+ * @param exceptions - the entries of `contrast-exceptions.json`
+ * @param pairs - only for the unit test, which needs a failing pair
+ */
 export function checkContrast(exceptions: readonly ContrastException[], pairs: readonly ContrastPair[] = contrastPairs): ContrastReport {
   const listed = new Map(exceptions.map((e) => [key(e.foreground, e.background), e]))
   const used = new Set<string>()

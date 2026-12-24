@@ -29,13 +29,33 @@ import { Input } from 'minerva-ui-lib/components/input'
 
 ## Parts, props and states
 
-| Part | Renders | Notes |
+<!-- props: components/field -->
+
+| Part | Renders | What it is for |
 | --- | --- | --- |
-| `Field` | `<div>` | `invalid` for errors from a server or form library. `validate` and `validationMode` for checks in the field. `disabled`, `name`. |
-| `FieldLabel` | `<label>` | Required. |
+| `Field` | `<div>` | One form field: a label, a control such as `Input`, and an optional description and error. Links them, so screen readers read them together. |
 | `FieldItem` | `<div>` | One option of a group, such as a `RadioGroupItem` with its own `FieldLabel`. |
-| `FieldDescription` | `<p>` | A hint, linked with `aria-describedby`. |
-| `FieldError` | `<div>` | Shown while the field is invalid. Starts with an icon and "Check this:". `match` picks a validity state, such as `"valueMissing"`. |
+| `FieldLabel` | `<label>` | The field's visible name. Required. |
+| `FieldDescription` | `<p>` | A hint that helps people fill in the field. Linked to the control with `aria-describedby`. |
+| `FieldError` | `<div>` | Says what to change, such as "Enter an email address". Shown while the field is invalid. Starts with an icon and "Check this:". |
+
+Props of `Field`:
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `invalid` | `boolean` | | Marks the field as wrong, for errors from the server or a form library. Shows `FieldError`. |
+| `validate` | `(value: unknown, formValues: Form.Values) => string \| string[] \| null \| void \| Promise<string \| string[] \| null \| void>` | | Checks the value in the field. Return an error message, or `null` when the value is right. |
+| `validationMode` | `'onSubmit' \| 'onBlur' \| 'onChange'` | `'onSubmit'` | When `validate` runs: when the form is sent, when focus leaves the field, or on every change. |
+| `disabled` | `boolean` | `false` | Switches the control off. Write the reason in a `FieldDescription`. |
+| `name` | `string` | | Names the value when the form is sent. |
+
+Props of `FieldError`:
+
+| Prop | Type | What it does |
+| --- | --- | --- |
+| `match` | `boolean \| keyof ValidityState` | Shows the message only for one kind of error, named as in the browser's `ValidityState`, such as `"valueMissing"`. `true` always shows it. |
+
+<!-- /props -->
 
 States as data attributes on the field and the control: `data-invalid`, `data-valid`, `data-disabled`, `data-touched`, `data-dirty`, `data-filled`, `data-focused`. The control gets `aria-invalid="true"` while invalid.
 

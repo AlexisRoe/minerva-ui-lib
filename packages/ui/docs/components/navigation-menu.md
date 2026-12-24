@@ -45,14 +45,39 @@ import {
 
 ## Parts, props and states
 
-| Part | Renders | Notes |
+<!-- props: components/navigation-menu -->
+
+| Part | Renders | What it is for |
 | --- | --- | --- |
-| `NavigationMenu` | `<nav>` and the popup | Named "Main" from the `ui` strings; set `aria-label` to change it. `align`, `delay`, `closeDelay`, `value`, `onValueChange`. |
-| `NavigationMenuList` | `<ul>` | Wraps on narrow screens. |
-| `NavigationMenuItem` | `<li>` | |
-| `NavigationMenuTrigger` | `<button>` | Opens the panel on hover, click or Enter. |
-| `NavigationMenuContent` | `<div>` | The panel. Any layout fits inside. |
-| `NavigationMenuLink` | `<a>` | `href`, `render`, `active`, `closeOnClick` (`true`). Checked as in `Link`. |
+| `NavigationMenu` | `<nav>` and the popup | The navigation of an app or a site, with the panels its items open. |
+| `NavigationMenuList` | `<ul>` | The row of links and triggers. Wraps on narrow screens. |
+| `NavigationMenuItem` | `<li>` | One place in the row: a link, or a trigger with its content. |
+| `NavigationMenuTrigger` | `<button>` | Opens the panel of its item on hover, click or Enter. |
+| `NavigationMenuContent` | `<div>` | The panel of one item. Any layout fits inside. |
+| `NavigationMenuLink` | `<a>` | A link, in the row or in a panel. The target is checked, as in `Link`. |
+
+Props of `NavigationMenu`:
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `aria-label` | `string` | "Main", from the `ui` strings | The name screen readers announce. |
+| `align` | `'start' \| 'center' \| 'end'` | `'start'` | Which edge of the open trigger the panel lines up with, or its middle. |
+| `delay` | `number` | `50` | How long the pointer rests on a trigger before its panel opens, in milliseconds. |
+| `closeDelay` | `number` | `50` | How long a panel stays open after the pointer has left, in milliseconds. |
+| `value` | `unknown` | | The `value` of the item whose panel is open, when your app decides. `null` closes it. Needs `onValueChange`. |
+| `onValueChange` | `(value: unknown, eventDetails: ChangeEventDetails) => void` | | Called when another panel wants to open, or with `null` when it closes. |
+
+Props of `NavigationMenuLink`:
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `href` | `string` | required | Where the link leads: a path of your app such as `/reports`, a `mailto:` address, or an `https:` URL. Anything else is shown as text. |
+| `rel` | `string` | | Your own value is kept. Links to other origins also get `noopener noreferrer`. |
+| `render` | `ReactElement \| ((props: ComponentProps<'a'>) => ReactElement)` | | Renders another element with the checked `href`, such as your router's link. Never set `href` on that element. |
+| `active` | `boolean` | `false` | Marks the page people are on. |
+| `closeOnClick` | `boolean` | `true` | Closes the panel when the link is followed. For apps that change pages without a reload. |
+
+<!-- /props -->
 
 States: `data-popup-open` on an open trigger, `data-active` and `aria-current="page"` on the current page's link.
 

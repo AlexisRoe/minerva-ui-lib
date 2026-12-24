@@ -9,9 +9,13 @@ import { SafeLink, type SafeLinkProps } from '../security/safe-link.tsx'
  * the title of its column.
  */
 
+/** Every prop of `<footer>`. */
 export type SiteFooterProps = ComponentProps<'footer'>
 
-/** The end of every page. */
+/**
+ * The end of every page of a website.
+ * @renders `<footer>`
+ */
 export function SiteFooter({ className, ...props }: SiteFooterProps): ReactElement {
   return (
     <footer
@@ -22,16 +26,24 @@ export function SiteFooter({ className, ...props }: SiteFooterProps): ReactEleme
   )
 }
 
+/** Every prop of `<div>`. */
 export type SiteFooterAsideProps = ComponentProps<'div'>
 
-/** The left side: logo, licence and version badges, language select, status. */
+/**
+ * What belongs to the whole site: logo, licence and version badges, language select, status.
+ * @renders `<div>`
+ */
 export function SiteFooterAside({ className, ...props }: SiteFooterAsideProps): ReactElement {
   return <div data-slot="site-footer-aside" className={cn('flex min-w-0 flex-col items-start gap-4', className)} {...props} />
 }
 
+/** Every prop of `<nav>`. */
 export type SiteFooterNavProps = ComponentProps<'nav'>
 
-/** The columns of links. Named "Footer" unless you set `aria-label`. */
+/**
+ * Holds up to five columns of links. Named "Footer" unless you set `aria-label`.
+ * @renders `<nav>`
+ */
 export function SiteFooterNav({ className, ...props }: SiteFooterNavProps): ReactElement {
   const { t } = useTranslation('ui')
   return (
@@ -46,9 +58,13 @@ export function SiteFooterNav({ className, ...props }: SiteFooterNavProps): Reac
 
 const ColumnContext: Context<string | undefined> = createContext<string | undefined>(undefined)
 
+/** Every prop of `<div>`. */
 export type SiteFooterColumnProps = ComponentProps<'div'>
 
-/** One capability: a title and its links. */
+/**
+ * One capability: a title and its links.
+ * @renders `<div>`
+ */
 export function SiteFooterColumn({ className, ...props }: SiteFooterColumnProps): ReactElement {
   const id = useId()
   return (
@@ -58,24 +74,37 @@ export function SiteFooterColumn({ className, ...props }: SiteFooterColumnProps)
   )
 }
 
+/** Every prop of `<h2>`. */
 export type SiteFooterTitleProps = ComponentProps<'h2'>
 
+/**
+ * The capability of a column. It names the list below it.
+ * @renders `<h2>`
+ */
 export function SiteFooterTitle({ className, ...props }: SiteFooterTitleProps): ReactElement {
   return <h2 data-slot="site-footer-title" id={use(ColumnContext)} className={cn('font-medium', className)} {...props} />
 }
 
+/** Every prop of `<ul>`. */
 export type SiteFooterListProps = ComponentProps<'ul'>
 
-/** The links of a column. Each one stands in its own `<li>`. */
+/**
+ * The links of a column. Each one stands in its own `<li>`.
+ * @renders `<ul>`
+ */
 export function SiteFooterList({ className, ...props }: SiteFooterListProps): ReactElement {
   return (
     <ul data-slot="site-footer-list" aria-labelledby={use(ColumnContext)} className={cn('flex list-none flex-col items-start gap-1', className)} {...props} />
   )
 }
 
+/** The props of `SafeLink`. */
 export type SiteFooterLinkProps = SafeLinkProps
 
-/** One link, in Link Ink. The target is checked, as in Link. */
+/**
+ * One link. It takes the props of `Link`, and the target is checked in the same way.
+ * @renders `<a>`
+ */
 export function SiteFooterLink({ className, ...props }: SiteFooterLinkProps): ReactElement {
   return (
     <SafeLink

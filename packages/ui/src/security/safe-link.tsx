@@ -3,15 +3,15 @@ import { type ComponentProps, isValidElement, type ReactElement } from 'react'
 import { cn } from '../lib/cn.ts'
 import { checkLinkTarget } from './paths.ts'
 
+/** Every prop of `<a>`, and these. */
 export type SafeLinkProps = Omit<ComponentProps<'a'>, 'href'> & {
-  /** A same-origin path (`/reports`), a `mailto:` address, or an `https:` URL. */
+  /** Where the link leads: a path of your app such as `/reports`, a `mailto:` address, or an `https:` URL. Anything else is shown as text. */
   href: string
-  /** Set by the components built on SafeLink, such as Link. */
+  /** Your own value is kept. Links to other origins also get `noopener noreferrer`. */
+  rel?: string | undefined
+  /** Names the part for styles and tests. Components built on `SafeLink`, such as `Link`, set their own. */
   'data-slot'?: string | undefined
-  /**
-   * Renders another element, such as the router's link, with the checked `href`. An element
-   * that sets its own `href` is refused, because Base UI would let it replace the checked one.
-   */
+  /** Renders another element with the checked `href`, such as your router's link. Never set `href` on that element. */
   render?: ReactElement | ((props: ComponentProps<'a'>) => ReactElement) | undefined
 }
 
@@ -27,15 +27,12 @@ function externalRel(rel: string | undefined): string {
   return [...words].join(' ')
 }
 
+/* Spec 8.2. Styled as shadcn's link, always underlined so it does not rely on colour. */
+
 /**
- * A link for Minerva's own destinations (spec 8.2). Allows same-origin paths, `mailto:` and
- * `https:`. Anything else, a `javascript:` URL or `//evil.example` among them, renders as plain
- * text, so a bad value from an API or a translation cannot become a working link. Links to other
- * origins get `rel="noopener noreferrer"`.
- *
- * For an address from an email, use `UntrustedUrl`, which never renders a link.
- *
- * Styled as shadcn's link, always underlined so it does not rely on colour.
+ * A link to one of Minerva's own destinations. A bad value from an API or a translation, such as a
+ * `javascript:` URL, cannot become a working link. For an address from an email, use `UntrustedUrl`.
+ * @renders `<a>`, or `<span>` for a refused target
  */
 export function SafeLink({ href, rel, className, render, children, ref, ...props }: SafeLinkProps): ReactElement {
   // Base UI merges an element's own props over the component's, so its href would win.

@@ -10,15 +10,19 @@ import { cn, withClassName } from '../lib/cn.ts'
  * initials shows a person, and there is no status dot, because a dot tells its state by colour alone.
  */
 
+/** Every prop of `<span>`, and these. */
 export type AvatarProps = ComponentProps<typeof AvatarPrimitive.Root> & {
   /**
-   * 24, 32 or 40px.
+   * How big it is: `sm` 24px, `default` 32px or `lg` 40px.
    * @default 'default'
    */
   size?: 'sm' | 'default' | 'lg' | undefined
 }
 
-/** A round picture of a person or a team, with initials behind it. */
+/**
+ * A small round picture of a colleague or a team, with initials behind it.
+ * @renders `<span>`
+ */
 export function Avatar({ className, size = 'default', ...props }: AvatarProps): ReactElement {
   return (
     <AvatarPrimitive.Root
@@ -37,18 +41,28 @@ export function Avatar({ className, size = 'default', ...props }: AvatarProps): 
   )
 }
 
+/** Every prop of `<img>`, and those of Base UI's `Avatar.Image`. */
 export type AvatarImageProps = ComponentProps<typeof AvatarPrimitive.Image>
 
-/** The picture. Use `alt=""` when the name stands beside it. */
+/**
+ * A photo, cropped to the circle. Shown once it has loaded. Use `alt=""` when the name stands
+ * beside it.
+ * @renders `<img>`
+ */
 export function AvatarImage({ className, ...props }: AvatarImageProps): ReactElement {
   return <AvatarPrimitive.Image data-slot="avatar-image" className={withClassName('aspect-square size-full rounded-full object-cover', className)} {...props} />
 }
 
 const initials = 'flex items-center justify-center rounded-full bg-(--secondary-on-card) font-body text-caption font-medium text-foreground'
 
+/** Every prop of `<span>`, and those of Base UI's `Avatar.Fallback`. */
 export type AvatarFallbackProps = ComponentProps<typeof AvatarPrimitive.Fallback>
 
-/** Shown while there is no picture: one or two initials, or a person if you give none. */
+/**
+ * One or two initials, shown until there is a picture, and when loading fails. Without children it
+ * shows a person.
+ * @renders `<span>`
+ */
 export function AvatarFallback({ className, children, ...props }: AvatarFallbackProps): ReactElement {
   return (
     <AvatarPrimitive.Fallback
@@ -61,9 +75,13 @@ export function AvatarFallback({ className, children, ...props }: AvatarFallback
   )
 }
 
+/** Every prop of `<div>`. */
 export type AvatarGroupProps = ComponentProps<'div'>
 
-/** Several avatars that overlap, each with an edge in the colour behind the group. */
+/**
+ * Several avatars that overlap, for the people who belong to one thing.
+ * @renders `<div>`
+ */
 export function AvatarGroup({ className, ...props }: AvatarGroupProps): ReactElement {
   return (
     <div
@@ -79,9 +97,13 @@ export function AvatarGroup({ className, ...props }: AvatarGroupProps): ReactEle
   )
 }
 
+/** Every prop of `<div>`. */
 export type AvatarGroupCountProps = ComponentProps<'div'>
 
-/** How many more there are, after the last avatar. */
+/**
+ * How many more there are, such as "+3", after the last avatar.
+ * @renders `<div>`
+ */
 export function AvatarGroupCount({ className, ...props }: AvatarGroupCountProps): ReactElement {
   return (
     <div

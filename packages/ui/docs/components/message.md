@@ -30,14 +30,24 @@ import { Message, MessageAvatar, MessageContent, MessageFooter, MessageGroup, Me
 
 ## Parts, props and states
 
-| Part | Notes |
-| --- | --- |
-| `Message` | `align="end"` for the person who is reading, `start` for everybody else. |
-| `MessageAvatar` | Holds an `Avatar`, level with the last bubble. |
-| `MessageContent` | Bubbles, tables, and the header and footer. |
-| `MessageHeader` | Who wrote it. |
-| `MessageFooter` | When, whether it arrived, or a small action. |
-| `MessageGroup` | Messages close together, 8px apart. |
+<!-- props: components/message -->
+
+| Part | Renders | What it is for |
+| --- | --- | --- |
+| `Message` | `<div>` | One turn in a conversation: who, what and when. |
+| `MessageGroup` | `<div>` | Messages that follow each other closely, from the same person. 8px apart. |
+| `MessageAvatar` | `<div>` | Holds an `Avatar` beside the message, level with its last bubble. |
+| `MessageContent` | `<div>` | Everything that was said: bubbles, a table, a header and a footer. |
+| `MessageHeader` | `<div>` | Who wrote it, above the words. |
+| `MessageFooter` | `<div>` | When, whether it arrived, or a small action, below the words. |
+
+Props of `Message`:
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `align` | `'start' \| 'end'` | `'start'` | The side it stands on: `end` for the person who is reading, `start` for everybody else. |
+
+<!-- /props -->
 
 ## How do I adapt it?
 

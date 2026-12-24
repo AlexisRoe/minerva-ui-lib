@@ -28,10 +28,33 @@ import { ToggleGroup, ToggleGroupItem } from 'minerva-ui-lib/components/toggle-g
 
 ## Parts, props and states
 
-| Part | Element | Notes |
+<!-- props: components/toggle-group -->
+
+| Part | Renders | What it is for |
 | --- | --- | --- |
-| `ToggleGroup` | `<div role="group">` | `aria-label` names it. `defaultValue`, or `value` with `onValueChange`: always a list. `multiple` lets several be on. `orientation`. `variant` as in `Toggle`. |
-| `ToggleGroupItem` | `<button>` | `value` names it. `disabled`. |
+| `ToggleGroup` | `<div role="group">` | Holds toggles that belong together, such as "Day", "Week" and "Month" above a list. |
+| `ToggleGroupItem` | `<button>` | One toggle of the group. |
+
+Props of `ToggleGroup`:
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `aria-label` | `string` | | Names the group for screen readers, such as "Period". |
+| `value` | `readonly string[]` | | Which toggles are on, when your app decides: always a list. Needs `onValueChange`. |
+| `defaultValue` | `readonly string[]` | | Which toggles are on at first, when the group keeps track itself: always a list. |
+| `onValueChange` | `(groupValue: string[], eventDetails: ChangeEventDetails) => void` | | Called with the list of toggles that are on. The list is empty when none is. |
+| `multiple` | `boolean` | `false` | Lets several toggles be on at once. |
+| `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | Whether the toggles stand side by side or on top of each other. |
+| `variant` | `'default' \| 'outline'` | `'default'` | The look of every toggle in the group, as in `Toggle`. |
+
+Props of `ToggleGroupItem`:
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `value` | `string` | | Names the toggle in the `value` of the group. |
+| `disabled` | `boolean` | `false` | Switches off this one toggle. |
+
+<!-- /props -->
 
 Data attributes: `data-pressed` and `data-disabled` on the items, `data-variant` and `data-orientation` on the group.
 

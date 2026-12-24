@@ -19,32 +19,58 @@ const slotClasses = [
   'data-disabled:pointer-events-none data-disabled:line-through data-disabled:opacity-50',
 ].join(' ')
 
+/** One time to choose from. */
 export interface TimeSlot {
   /** What the form and `onValueChange` get, such as `2026-10-22T10:00`. */
   value: string
   /** The time as people read it, in their language: "10:00am". */
   label: string
-  /** Full, or no longer free. */
+  /**
+   * Marks a time that is full or no longer free. It cannot be chosen, and is read as "full".
+   * @default false
+   */
   disabled?: boolean | undefined
 }
 
+/** Every prop of `<div>`, except `children`, those of a group in a form, and these. A name is required. */
 export type TimeSlotsProps = Omit<RadioGroupPrimitive.Props<string>, 'children' | 'dangerouslySetInnerHTML' | 'aria-label' | 'aria-labelledby'> & {
-  /** In order. */
+  /** The times to choose from, in order. */
   slots: readonly TimeSlot[]
+  /** The chosen time, when your app keeps it. Needs `onValueChange`. */
+  value?: RadioGroupPrimitive.Props<string>['value']
+  /** The time chosen at first, when the component keeps track itself. */
+  defaultValue?: RadioGroupPrimitive.Props<string>['defaultValue']
+  /** Called with the `value` of the time someone chose. */
+  onValueChange?: RadioGroupPrimitive.Props<string>['onValueChange']
+  /** The name of the field in a form. */
+  name?: string | undefined
+  /**
+   * Whether a form needs a time before it can be sent.
+   * @default false
+   */
+  required?: boolean | undefined
+  /**
+   * Switches all times off. For a single one, set `disabled` in `slots`.
+   * @default false
+   */
+  disabled?: boolean | undefined
 } & (
     | {
-        /** What the times are for: "Thursday, October 22". */
+        /** What the times are for: "Thursday, October 22". Required, unless `aria-labelledby` is set. */
         'aria-label': string
         'aria-labelledby'?: undefined
       }
     | {
-        /** The id of the element that names the times, such as the day above them. */
+        /** The `id` of the element that names the times, such as the day above them. Required, unless `aria-label` is set. */
         'aria-labelledby': string
         'aria-label'?: undefined
       }
   )
 
-/** Picks exactly one time. The arrow keys move between the free ones. */
+/**
+ * Picks exactly one time out of a few, such as for a call.
+ * @renders `<div>` with radio buttons
+ */
 export function TimeSlots({ slots, className, ...props }: TimeSlotsProps): ReactElement {
   const { t } = useTranslation('ui')
   return (

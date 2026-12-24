@@ -2,6 +2,7 @@ import { create, type StateCreator, type StoreApi, type UseBoundStore } from 'zu
 import { devtools, type PersistOptions, persist } from 'zustand/middleware'
 import { onClientReset, runClientResets } from '../lib/client-state.ts'
 
+/** What a store keeps in the browser after the tab is closed. */
 export interface AppStorePersistence<T> {
   /**
    * The keys to keep in the browser, by name. Everything else stays in memory. Never list tokens,
@@ -12,11 +13,13 @@ export interface AppStorePersistence<T> {
   version?: number | undefined
 }
 
+/** What a store does beyond holding state in memory. */
 export interface AppStoreOptions<T> {
   /** Off unless you list the keys. */
   persist?: AppStorePersistence<T> | undefined
 }
 
+/** A store, used as a hook: `useFilters((state) => state.query)`. */
 export type AppStore<T> = UseBoundStore<StoreApi<T>>
 
 function pick<T extends object>(state: T, keys: readonly (keyof T & string)[]): Partial<T> {
@@ -31,6 +34,9 @@ function pick<T extends object>(state: T, keys: readonly (keyof T & string)[]): 
  *
  * `resetClientState` returns it to its first state. The name shows in Redux DevTools, in
  * development only, and is the storage key when `persist` is on, so give each store its own.
+ * @param name - a name no other store has
+ * @param initializer - the first state and its actions, as in Zustand's `create`
+ * @param options - what to keep in the browser
  */
 export function createAppStore<T extends object>(name: string, initializer: StateCreator<T>, options: AppStoreOptions<T> = {}): AppStore<T> {
   const { persist: persistence } = options

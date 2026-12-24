@@ -26,7 +26,15 @@ import { Code } from 'minerva-ui-lib/components/code'
 
 ## Parts, props and states
 
-It is one `<code>` element. Every prop is passed on.
+<!-- props: components/code -->
+
+| Part | Renders | What it is for |
+| --- | --- | --- |
+| `Code` | `<code>` | A short technical value inside a sentence, such as the name of an email header. |
+
+<!-- /props -->
+
+It has no props of its own. Every prop goes to the `<code>` element.
 
 ## How do I adapt it?
 

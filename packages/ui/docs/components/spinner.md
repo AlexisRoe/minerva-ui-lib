@@ -24,10 +24,14 @@ import { Spinner } from 'minerva-ui-lib/components/spinner'
 
 ## Parts, props and states
 
-| Prop | Type | Default | Notes |
+<!-- props: components/spinner -->
+
+| Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
-| `children` | text | "Loading" | Hidden text for screen readers, from the `ui` strings. |
-| `className` | string | | Size, such as `size-6`. 16px by default. |
+| `children` | `ReactNode` | "Loading", from the `ui` strings | Says what is loading, such as "Loading reports". Only screen readers read it. |
+| `className` | `string` | `size-4`, 16px | Size, such as `size-6`. |
+
+<!-- /props -->
 
 Every other `<span>` prop is passed on. The colour is that of the text around it.
 

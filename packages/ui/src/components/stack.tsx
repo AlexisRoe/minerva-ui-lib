@@ -7,6 +7,7 @@ import { cn } from '../lib/cn.ts'
  * scale, under their names there. Everything else about the layout is `className`.
  */
 
+/** The spaces of the design, from 4px to 48px. */
 export type StackGap = 'xs' | 'sm' | 'default' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | '4xl'
 
 const gaps: Record<StackGap, string> = {
@@ -21,20 +22,27 @@ const gaps: Record<StackGap, string> = {
   '4xl': 'gap-12',
 }
 
+/** Every prop of `<div>`, and these. */
 export type StackProps = useRender.ComponentProps<'div'> & {
   /**
-   * `column` puts things under each other. `row` puts them side by side, centred, and wraps.
+   * `column` puts things under each other. `row` puts them side by side, centred, and wraps when there
+   * is no room.
    * @default 'column'
    */
   direction?: 'column' | 'row' | undefined
   /**
-   * The space between them: xs 4px, sm 8px, default 10px, md 12px, lg 16px, xl 20px, 2xl 24px, 3xl 32px, 4xl 48px.
+   * The space between them, from `xs` (4px) to `4xl` (48px). Less inside a group than around it.
    * @default 'default'
    */
   gap?: StackGap | undefined
+  /** Renders another element, such as `<ul>`. */
+  render?: useRender.ComponentProps<'div'>['render']
 }
 
-/** Things under each other or side by side, with an even gap from the design. */
+/**
+ * Things under each other or side by side, with an even gap from the design.
+ * @renders `<div>`
+ */
 export function Stack({ className, direction = 'column', gap = 'default', render, ref, ...props }: StackProps): ReactElement | null {
   const stackProps = {
     'data-slot': 'stack',

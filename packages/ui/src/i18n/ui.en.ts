@@ -2,6 +2,7 @@
  * The library's own strings: the `ui` namespace (spec 6.1, rule 3). English ships first. A new
  * language adds a file with the same keys; the type below makes a missing key a type error.
  */
+/** Every word the library says itself, in English. */
 export const uiEn = {
   activityCalendar: {
     /** One day in words, for screen readers and below the calendar. */
@@ -178,6 +179,7 @@ export const uiEn = {
   },
 } as const
 
+/** The same keys, with any words. */
 type Strings<T> = { readonly [K in keyof T]: T[K] extends string ? string : Strings<T[K]> }
 
 /** The shape every language's `ui` strings must have. */

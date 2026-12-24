@@ -3,6 +3,7 @@ import { cva } from 'class-variance-authority'
 import type { ComponentProps, ReactElement } from 'react'
 import { withClassName } from '../lib/cn.ts'
 
+/** How much a button stands out, and what it is for. */
 export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'destructive'
 
 /*
@@ -11,8 +12,12 @@ export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'destructive'
  * the violet CTA on Midnight (DESIGN.md, Colour). Focus comes from the base layer in
  * styles.css; never set outline-none here.
  *
- * `buttonVariants` gives a link the button's look. Never render a link through Button itself: Base
- * UI would give it role="button".
+ */
+
+/**
+ * The button's classes, for a link that should look like a button. Never render a link through
+ * `Button` itself: it would be announced as a button.
+ * @param props - `variant`, as in `Button`
  */
 export const buttonVariants: (props?: { variant?: ButtonVariant | undefined }) => string = cva(
   [
@@ -51,6 +56,7 @@ export const buttonVariants: (props?: { variant?: ButtonVariant | undefined }) =
   },
 )
 
+/** Every prop of `<button>`, and these. */
 export type ButtonProps = ComponentProps<typeof ButtonPrimitive> & {
   /**
    * `primary` is the one call to action in a view. `secondary` is the paired alternative, white with a border.
@@ -59,9 +65,18 @@ export type ButtonProps = ComponentProps<typeof ButtonPrimitive> & {
    * @default 'primary'
    */
   variant?: ButtonVariant | undefined
+  /**
+   * Switches the button off. Write the reason beside it.
+   * @default false
+   */
+  disabled?: boolean | undefined
+  /** Renders another element with the button's styles and behaviour. Not for links: they would be announced as buttons. */
+  render?: ComponentProps<typeof ButtonPrimitive>['render']
+  /** Layout only, such as `mt-6 w-full`. */
+  className?: ComponentProps<typeof ButtonPrimitive>['className']
 }
 
-/** A button. Name the action in the label: "Report email", not "Submit". */
+/** Starts an action. Name it in the label: "Report email", not "Submit". */
 export function Button({ className, variant = 'primary', ...props }: ButtonProps): ReactElement {
   return <ButtonPrimitive data-slot="button" data-variant={variant} className={withClassName(buttonVariants({ variant }), className)} {...props} />
 }

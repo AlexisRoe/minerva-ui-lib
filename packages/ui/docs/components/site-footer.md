@@ -45,15 +45,27 @@ import {
 
 ## Parts, props and states
 
-| Part | Renders | Notes |
+<!-- props: minerva/site-footer -->
+
+| Part | Renders | What it is for |
 | --- | --- | --- |
-| `SiteFooter` | `<footer>` | |
-| `SiteFooterAside` | `<div>` | Logo, badges, language select, status. |
-| `SiteFooterNav` | `<nav>` | Up to five columns. Named "Footer" unless you set `aria-label`. |
-| `SiteFooterColumn` | `<div>` | |
-| `SiteFooterTitle` | `<h2>` | Names the list below it. |
-| `SiteFooterList` | `<ul>` | |
-| `SiteFooterLink` | `<a>` | Takes the props of `Link`. `href` is checked. |
+| `SiteFooter` | `<footer>` | The end of every page of a website. |
+| `SiteFooterAside` | `<div>` | What belongs to the whole site: logo, licence and version badges, language select, status. |
+| `SiteFooterNav` | `<nav>` | Holds up to five columns of links. Named "Footer" unless you set `aria-label`. |
+| `SiteFooterColumn` | `<div>` | One capability: a title and its links. |
+| `SiteFooterTitle` | `<h2>` | The capability of a column. It names the list below it. |
+| `SiteFooterList` | `<ul>` | The links of a column. Each one stands in its own `<li>`. |
+| `SiteFooterLink` | `<a>` | One link. It takes the props of `Link`, and the target is checked in the same way. |
+
+Props of `SiteFooterLink`:
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `href` | `string` | required | Where the link leads: a path of your app such as `/reports`, a `mailto:` address, or an `https:` URL. Anything else is shown as text. |
+| `rel` | `string` | | Your own value is kept. Links to other origins also get `noopener noreferrer`. |
+| `render` | `ReactElement \| ((props: ComponentProps<'a'>) => ReactElement)` | | Renders another element with the checked `href`, such as your router's link. Never set `href` on that element. |
+
+<!-- /props -->
 
 ## How do I adapt it?
 

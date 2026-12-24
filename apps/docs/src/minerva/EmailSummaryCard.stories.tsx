@@ -10,24 +10,6 @@ const meta = preview.meta({
   parameters: { grounds: ['paper', 'night'] },
 })
 
-const Ordinary = () => (
-  <EmailSummaryCard
-    className="mx-auto max-w-2xl p-4"
-    sender="Northwind Parcel"
-    address="service@parcel.example.com"
-    subject="Your parcel is waiting"
-    received="23 December 2026, 09:12"
-    links={['https://parcel.example.com/track/4711']}
-    attachments={['label.pdf']}
-    actions={
-      <>
-        <Button>Release email</Button>
-        <Button variant="secondary">Keep in quarantine</Button>
-      </>
-    }
-  />
-)
-
 /** Minerva's buttons stand outside the quoted email, and the email has no link or button. */
 async function outside(canvasElement: HTMLElement): Promise<void> {
   const email = within(canvasElement).getByRole('region', { name: 'Reported email' })
@@ -38,10 +20,27 @@ async function outside(canvasElement: HTMLElement): Promise<void> {
   await expect(within(canvasElement).getByRole('button', { name: 'Release email' })).toHaveFocus()
 }
 
+/** When an administrator decides what happens to an email that is in quarantine. */
 export const OnPaper = meta.story({
-  name: 'On Paper',
+  name: 'With actions on Paper',
   globals: { ground: 'paper' },
-  render: () => <Ordinary />,
+  render: () => (
+    <EmailSummaryCard
+      className="mx-auto max-w-2xl p-4"
+      sender="Northwind Parcel"
+      address="service@parcel.example.com"
+      subject="Your parcel is waiting"
+      received="23 December 2026, 09:12"
+      links={['https://parcel.example.com/track/4711']}
+      attachments={['label.pdf']}
+      actions={
+        <>
+          <Button>Release email</Button>
+          <Button variant="secondary">Keep in quarantine</Button>
+        </>
+      }
+    />
+  ),
   play: async ({ canvasElement }) => {
     await expectMeasures(slot(canvasElement, 'email-summary-card-email'), {
       fill: '#FFFFFF',
@@ -53,21 +52,11 @@ export const OnPaper = meta.story({
   },
 })
 
-export const OnMidnight = meta.story({
-  name: 'On Midnight',
-  globals: { ground: 'night' },
-  render: () => <Ordinary />,
-  play: async ({ canvasElement }) => {
-    await expectMeasures(slot(canvasElement, 'email-summary-card-email'), { fill: '#15142E', padding: '24px', radius: '16px' })
-    await outside(canvasElement)
-  },
-})
-
 /** RIGHT-TO-LEFT OVERRIDE. */
 const override = '\u202E'
 const markup = `<img src=x ${'onerror=alert(1)'}>`
 
-/** Every field is hostile: markup, a direction override, a look-alike host, a script address. */
+/** What an attack looks like in it: markup stays text, hidden characters are marked, and look-alike addresses show their real form. */
 export const Hostile = meta.story({
   name: 'Hostile email',
   render: () => (
@@ -92,9 +81,33 @@ export const Hostile = meta.story({
   },
 })
 
+/** Where people only read, such as a report of their own. Pass what you know: rows without a value are left out. */
+export const ReadOnly = meta.story({
+  name: 'Without actions',
+  render: () => (
+    <EmailSummaryCard className="mx-auto max-w-2xl p-4" sender="Northwind Parcel" address="service@parcel.example.com" subject="Your parcel is waiting" />
+  ),
+  play: async ({ canvas, canvasElement }) => {
+    await expect(canvas.queryAllByRole('button')).toHaveLength(0)
+    await expect(slot(canvasElement, 'email-summary-card-actions')).toBeNull()
+    await expect(canvas.getAllByRole('term')).toHaveLength(3)
+  },
+})
+
+/** The same email in the Inspect view, which is on Midnight. */
+export const OnMidnight = OnPaper.extend({
+  name: 'With actions on Midnight',
+  globals: { ground: 'night' },
+  play: async ({ canvasElement }) => {
+    await expectMeasures(slot(canvasElement, 'email-summary-card-email'), { fill: '#15142E', padding: '24px', radius: '16px' })
+    await outside(canvasElement)
+  },
+})
+
 /** Text without a space breaks, also in a grid, which would otherwise grow with it. */
 export const Long = meta.story({
   name: 'Long values at 320px',
+  tags: ['test-only'],
   globals: { ground: 'paper', viewport: { value: 'w320', isRotated: false } },
   render: () => {
     const word = 'long'.repeat(20)

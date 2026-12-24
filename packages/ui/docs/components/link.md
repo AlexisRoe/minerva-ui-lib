@@ -26,11 +26,15 @@ import { Link } from 'minerva-ui-lib/components/link'
 
 ## Parts, props and states
 
-| Prop | Type | Notes |
-| --- | --- | --- |
-| `href` | `string` | A path such as `/reports`, a `mailto:` address, or an `https:` URL. |
-| `render` | element or function | Renders another element with the checked `href`, such as your router's link. |
-| `rel` | `string` | Kept. External links also get `noopener noreferrer`. |
+<!-- props: components/link -->
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `href` | `string` | required | Where the link leads: a path of your app such as `/reports`, a `mailto:` address, or an `https:` URL. Anything else is shown as text. |
+| `rel` | `string` | | Your own value is kept. Links to other origins also get `noopener noreferrer`. |
+| `render` | `ReactElement \| ((props: ComponentProps<'a'>) => ReactElement)` | | Renders another element with the checked `href`, such as your router's link. Never set `href` on that element. |
+
+<!-- /props -->
 
 Every other `<a>` prop is passed on. Any other target, `javascript:` and `http:` included, renders as text with `data-blocked`, and logs a warning in development. `SafeLink` lists every rule.
 

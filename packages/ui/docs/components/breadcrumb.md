@@ -46,16 +46,36 @@ import {
 
 ## Parts, props and states
 
-| Part | Renders | Notes |
+<!-- props: components/breadcrumb -->
+
+| Part | Renders | What it is for |
 | --- | --- | --- |
-| `Breadcrumb` | `<nav>` | Named "Breadcrumb" for screen readers, from the `ui` strings. |
-| `BreadcrumbList` | `<ol>` | Wraps on narrow screens. |
+| `Breadcrumb` | `<nav>` | Shows where a page sits, and the way back up. Named "Breadcrumb" for screen readers, from the `ui` strings. |
+| `BreadcrumbList` | `<ol>` | The levels, from the top one to the current page. Wraps on narrow screens. |
 | `BreadcrumbItem` | `<li>` | One level. |
-| `BreadcrumbHome` | `<a>` | The first level, as a house. Read as "Start page", from the `ui` strings. Takes the props of `BreadcrumbLink`. |
-| `BreadcrumbLink` | `<a>` | `href` and `render`, checked as in `Link`. |
-| `BreadcrumbPage` | `<span>` | The current page, on a chip, with `aria-current="page"`. |
-| `BreadcrumbSeparator` | `<li>` | A chevron. Pass your own mark as children. |
-| `BreadcrumbEllipsis` | `<span>` | Three dots, read as "More levels". |
+| `BreadcrumbLink` | `<a>` | A link to a level above. The target is checked, as in `Link`. |
+| `BreadcrumbHome` | `<a>` | The first level, as a house that leads to the start page. Read as "Start page", from the `ui` strings, unless you set `aria-label`. |
+| `BreadcrumbPage` | `<span>` | The current page, on a chip, with `aria-current="page"`. It is the last level, and not a link. |
+| `BreadcrumbSeparator` | `<li>` | The mark between two levels: a chevron, or your own as children. Screen readers skip it. |
+| `BreadcrumbEllipsis` | `<span>` | Three dots that stand for the levels left out, read as "More levels". Put it in a `DropdownMenuTrigger`, so people can reach them. |
+
+Props of `BreadcrumbLink`:
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `href` | `string` | required | Where the link leads: a path of your app such as `/reports`, a `mailto:` address, or an `https:` URL. Anything else is shown as text. |
+| `rel` | `string` | | Your own value is kept. Links to other origins also get `noopener noreferrer`. |
+| `render` | `ReactElement \| ((props: ComponentProps<'a'>) => ReactElement)` | | Renders another element with the checked `href`, such as your router's link. Never set `href` on that element. |
+
+Props of `BreadcrumbHome`:
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `href` | `string` | required | Where the link leads: a path of your app such as `/reports`, a `mailto:` address, or an `https:` URL. Anything else is shown as text. |
+| `rel` | `string` | | Your own value is kept. Links to other origins also get `noopener noreferrer`. |
+| `render` | `ReactElement \| ((props: ComponentProps<'a'>) => ReactElement)` | | Renders another element with the checked `href`, such as your router's link. Never set `href` on that element. |
+
+<!-- /props -->
 
 ## How do I adapt it?
 

@@ -38,9 +38,105 @@ import {
 
 ## Parts, props and states
 
-`ContextMenuTrigger` is the area that opens the menu, a `<div>`. Use `render` for another element, such as a table row.
+<!-- props: components/context-menu -->
 
-All other parts, props and states are those of `DropdownMenu`, with the prefix `ContextMenu`: `Content`, `Item`, `Group`, `Label`, `CheckboxItem`, `RadioGroup`, `RadioItem`, `Sub`, `SubTrigger`, `SubContent`, `Separator`, `Shortcut` and `Portal`.
+| Part | Renders | What it is for |
+| --- | --- | --- |
+| `ContextMenu` | nothing | Holds the parts, and whether the menu is open. Controlled with `open` and `onOpenChange`, or not. |
+| `ContextMenuTrigger` | `<div>` | The area that opens the menu. Text inside it cannot be selected, so keep the area small. |
+| `ContextMenuPortal` | | Puts its content above the page. Only for custom layouts: `ContextMenuContent` already includes one. |
+| `ContextMenuContent` | portal and menu | The menu. As wide as its longest item. |
+| `ContextMenuGroup` | `<div>` | Items that belong together. Name them with a `ContextMenuLabel`. |
+| `ContextMenuLabel` | `<div>` | The name of the group it stands in. Only inside a `ContextMenuGroup` or `ContextMenuRadioGroup`. |
+| `ContextMenuItem` | `<div>` | One action. Name it with a verb. |
+| `ContextMenuCheckboxItem` | `<div>` | An option that is on or off. The menu stays open, so several can be changed. |
+| `ContextMenuRadioGroup` | `<div>` | Options of which one is chosen. The menu stays open. |
+| `ContextMenuRadioItem` | `<div>` | One option of a `ContextMenuRadioGroup`. |
+| `ContextMenuSeparator` | `<div>` | A hairline between groups. |
+| `ContextMenuShortcut` | `<span>` | Shows a key at the end of an item. The app has to handle the key itself. |
+| `ContextMenuSub` | nothing | Holds a submenu: a `ContextMenuSubTrigger` and a `ContextMenuSubContent`. |
+| `ContextMenuSubTrigger` | `<div>` | The item that opens a submenu. |
+| `ContextMenuSubContent` | portal and menu | The submenu, beside its trigger. |
+
+Props of `ContextMenu`:
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `open` | `boolean` | | Whether it is open, when your app decides. Needs `onOpenChange`. |
+| `onOpenChange` | `(open: boolean, eventDetails: ChangeEventDetails) => void` | | Called when the menu wants to open or close. |
+| `defaultOpen` | `boolean` | `false` | Whether it is open at first, when the menu keeps track itself. |
+
+Props of `ContextMenuTrigger`:
+
+| Prop | Type | What it does |
+| --- | --- | --- |
+| `render` | element or function | Makes another element the area, such as a table row. |
+
+Props of `ContextMenuContent`:
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `side` | `'top' \| 'bottom' \| 'left' \| 'right' \| 'inline-start' \| 'inline-end'` | `'inline-end'` | The side of the pointer, or of the focused element, it opens on. In a submenu: of its trigger. It flips by itself when there is no room. |
+| `sideOffset` | `number \| OffsetFunction` | `0` | The gap to that point or element, in pixels. |
+| `align` | `'start' \| 'center' \| 'end'` | `'start'` | Which edge of it the menu lines up with, or its middle. |
+| `alignOffset` | `number \| OffsetFunction` | `4` | Moves it along that side, in pixels. |
+
+Props of `ContextMenuLabel`:
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `inset` | `boolean` | `false` | Lines the text up with items that start with an icon. |
+
+Props of `ContextMenuItem`:
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `inset` | `boolean` | `false` | Lines the text up with items that start with an icon. |
+| `onClick` | `(event: BaseUIEvent<MouseEvent<HTMLDivElement, MouseEvent>>) => void` | | Runs the action, by pointer or keyboard. The menu closes by itself. |
+| `disabled` | `boolean` | `false` | Dims the item, and it cannot be chosen. |
+| `variant` | `'default' \| 'destructive'` | `'default'` | `destructive` is red, for an action that cannot be undone. Let it open a Dialog with `variant="alert"`. |
+
+Props of `ContextMenuCheckboxItem`:
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `inset` | `boolean` | `false` | Lines the text up with items that start with an icon. |
+| `checked` | `boolean` | | Whether it is on, when your app decides. Needs `onCheckedChange`. |
+| `onCheckedChange` | `(checked: boolean, eventDetails: ChangeEventDetails) => void` | | Called with the new state when someone turns it on or off. |
+
+Props of `ContextMenuRadioGroup`:
+
+| Prop | Type | What it does |
+| --- | --- | --- |
+| `value` | `unknown` | The `value` of the chosen item, when your app decides. Needs `onValueChange`. |
+| `onValueChange` | `(value: unknown, eventDetails: ChangeEventDetails) => void` | Called with the new value when someone chooses another item. |
+
+Props of `ContextMenuRadioItem`:
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `inset` | `boolean` | `false` | Lines the text up with items that start with an icon. |
+| `value` | `any` | required | What the group gets when this option is chosen. |
+
+Props of `ContextMenuSubTrigger`:
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `inset` | `boolean` | `false` | Lines the text up with items that start with an icon. |
+
+Props of `ContextMenuSubContent`:
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `side` | `'top' \| 'bottom' \| 'left' \| 'right' \| 'inline-start' \| 'inline-end'` | `'inline-end'` | The side of the pointer, or of the focused element, it opens on. In a submenu: of its trigger. It flips by itself when there is no room. |
+| `sideOffset` | `number \| OffsetFunction` | `0` | The gap to that point or element, in pixels. |
+| `align` | `'start' \| 'center' \| 'end'` | `'start'` | Which edge of it the menu lines up with, or its middle. |
+| `alignOffset` | `number \| OffsetFunction` | `-4` | Moves it along that side, in pixels. |
+
+<!-- /props -->
+
+The parts, props and states are those of `DropdownMenu`, with the prefix `ContextMenu`. Only the trigger is different.
+
 
 ## How do I adapt it?
 

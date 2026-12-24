@@ -86,7 +86,7 @@ try {
       await visit(browser, storyPath('components-heading', 'on-paper'), (page) => page.getByRole('heading').first().waitFor())
       await visit(browser, storyPath('components-text', 'on-paper'), (page) => page.getByText('Your team reported 12 emails.').waitFor())
       await visit(browser, storyPath('components-code', 'on-paper'), (page) => page.getByText('Reply-To').waitFor())
-      await visit(browser, storyPath('components-iconbutton', 'on-paper'), (page) => page.getByRole('button', { name: 'Print report' }).waitFor())
+      await visit(browser, storyPath('components-iconbutton', 'on-paper'), (page) => page.getByRole('button', { name: 'Copy report' }).waitFor())
       await visit(browser, storyPath('components-buttongroup', 'on-paper'), (page) => page.getByRole('group', { name: 'Email' }).waitFor())
       await visit(browser, storyPath('components-toggle', 'on-paper'), (page) => page.getByRole('button', { name: 'Unread only' }).waitFor())
       await visit(browser, storyPath('components-togglegroup', 'on-paper'), (page) => page.getByRole('group', { name: 'Period' }).waitFor())

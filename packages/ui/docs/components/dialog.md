@@ -45,17 +45,37 @@ import {
 
 ## Parts, props and states
 
-| Part | Renders | Notes |
+<!-- props: components/dialog -->
+
+| Part | Renders | What it is for |
 | --- | --- | --- |
-| `Dialog` | nothing | `variant`: `default` or `alert`. `open`, `onOpenChange`, `defaultOpen`. Controlled or not. |
-| `DialogTrigger` | `<button>` | Use `render={<Button />}`. |
-| `DialogContent` | portal, backdrop and panel | Needs a `DialogTitle`. `showCloseButton` puts an X in the top right corner: `true` by default, `false` in an alert. |
-| `DialogHeader` | `<div>` | Title and description. |
-| `DialogTitle` | `<h2>` | Announced when the dialog opens. |
-| `DialogDescription` | `<p>` | The consequence of the main action. |
-| `DialogFooter` | `<div>` | Actions. Stacked below 640px, the main action on top. |
-| `DialogClose` | `<button>` | Closes the dialog. Label it with a verb. In an alert it is the harmless answer, and has focus first. |
-| `DialogOverlay`, `DialogPortal` | | For custom layouts. `DialogContent` already includes both. |
+| `Dialog` | nothing | Holds the parts, and whether the dialog is open. Controlled with `open` and `onOpenChange`, or not. |
+| `DialogTrigger` | `<button>` | Opens the dialog. Use `render={<Button />}` to make it a Minerva button. |
+| `DialogClose` | `<button>` | Closes the dialog. Label it with a verb, and use `render={<Button variant="secondary" />}`. In an alert it is the harmless answer ("Keep email"), and has focus first. |
+| `DialogPortal` | | Puts its content above the page. Only for custom layouts: `DialogContent` already includes one. |
+| `DialogOverlay` | `<div>` | Dims the page behind the dialog. Only for custom layouts: `DialogContent` already includes one. |
+| `DialogContent` | portal, backdrop and panel | The panel with everything the dialog says. Needs a `DialogTitle`. |
+| `DialogHeader` | `<div>` | Groups the title and the description. |
+| `DialogFooter` | `<div>` | Holds the actions. Stacked below 640px, with the main action on top. |
+| `DialogTitle` | `<h2>` | The dialog's name, announced when it opens. |
+| `DialogDescription` | `<p>` | What the dialog is about, or the consequence of its main action. |
+
+Props of `Dialog`:
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `variant` | `'default' \| 'alert'` | `'default'` | `alert` asks before something that cannot be undone. It needs an answer: a click outside does not close it, and focus starts on the harmless way out. |
+| `open` | `boolean` | | Whether it is open, when your app decides. Needs `onOpenChange`. |
+| `onOpenChange` | `(open: boolean, eventDetails: ChangeEventDetails) => void` | | Called when the dialog wants to open or close. |
+| `defaultOpen` | `boolean` | `false` | Whether it is open at first, when the dialog keeps track itself. |
+
+Props of `DialogContent`:
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `showCloseButton` | `boolean` | `true`, and `false` in an alert | Puts an X in the top right corner. |
+
+<!-- /props -->
 
 States: `data-open`, `data-closed` and `data-starting-style`, `data-ending-style` during the 120ms fade and zoom from 95% (off under reduced motion).
 

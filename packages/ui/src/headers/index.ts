@@ -7,15 +7,23 @@
  * configuration throws on `*`, `unsafe-*` and plain `http:` outside localhost.
  */
 
+/** Where the app runs: `app` is a page of its own, `outlook-addin` a task pane inside Outlook. */
 export type HeaderProfile = 'app' | 'outlook-addin'
 
 /** `development` is Vite's dev server, `preview` its preview server, `production` the web server. */
 export type HeaderMode = 'development' | 'preview' | 'production'
 
+/** What the headers allow beyond the strict default. Every origin you add is checked. */
 export interface SecurityHeaderOptions {
-  /** `outlook-addin` lets Outlook frame the app and load Office.js (spec 8.4, unverified). */
+  /**
+   * `outlook-addin` lets Outlook frame the app and load Office.js. Not tested inside Outlook yet.
+   * @default 'app'
+   */
   profile?: HeaderProfile | undefined
-  /** @default 'production' */
+  /**
+   * Which server sends the headers.
+   * @default 'production'
+   */
   mode?: HeaderMode | undefined
   /** Extra origins the app may call, such as its API: `https://api.example.com`. */
   connectSrc?: readonly string[] | undefined
@@ -37,6 +45,8 @@ const LOCAL_HOSTS = new Set(['localhost', '127.0.0.1', '[::1]'])
  * Accepts an origin, optionally with a path, and nothing else. Rejects wildcards, keywords such as
  * 'unsafe-inline', bare schemes such as `https:`, plain http outside localhost, and characters that
  * could end a directive or a header line.
+ * @param source - the origin to check, such as `https://api.example.com`
+ * @param option - the option it came from, named in the error
  */
 export function assertSafeSource(source: string, option: string): void {
   const fail: (why: string) => never = (why) => {
@@ -58,7 +68,10 @@ function checked(list: readonly string[] | undefined, option: string): string[] 
   return [...(list ?? [])]
 }
 
-/** The Content-Security-Policy value for a profile and mode. */
+/**
+ * The Content-Security-Policy for a profile and mode.
+ * @param options - where the app runs, and which extra origins it needs
+ */
 export function contentSecurityPolicy(options: SecurityHeaderOptions = {}): string {
   const { profile = 'app', mode = 'production', nonce } = options
   const connect = checked(options.connectSrc, 'connectSrc')
@@ -88,7 +101,10 @@ export function contentSecurityPolicy(options: SecurityHeaderOptions = {}): stri
   return directives.map(([name, values]) => `${name} ${values.join(' ')}`).join('; ')
 }
 
-/** Every security header for a profile and mode, in a stable order. */
+/**
+ * Every security header for a profile and mode, in a stable order.
+ * @param options - where the app runs, and which extra origins it needs
+ */
 export function securityHeaders(options: SecurityHeaderOptions = {}): Record<string, string> {
   const { profile = 'app', mode = 'production' } = options
   const addin = profile === 'outlook-addin'
@@ -108,18 +124,27 @@ export function securityHeaders(options: SecurityHeaderOptions = {}): Record<str
   return headers
 }
 
-/** `security-headers.json`: the headers as one JSON object. */
+/**
+ * The headers as JSON, for a server you configure with a script: `security-headers.json`.
+ * @param headers - from `securityHeaders`
+ */
 export function toJson(headers: Readonly<Record<string, string>>): string {
   return `${JSON.stringify(headers, null, 2)}\n`
 }
 
-/** An nginx snippet: `include` it in a `server` or `location` block. */
+/**
+ * The headers for nginx: `include` the snippet in a `server` or `location` block.
+ * @param headers - from `securityHeaders`
+ */
 export function toNginx(headers: Readonly<Record<string, string>>): string {
   const lines = Object.entries(headers).map(([name, value]) => `add_header ${name} "${value}" always;`)
   return `# Security headers from minerva-ui-lib. Include this in a server or location block.\n${lines.join('\n')}\n`
 }
 
-/** A Caddyfile snippet: `import minerva_security_headers` inside a site block. */
+/**
+ * The headers for Caddy: `import minerva_security_headers` inside a site block.
+ * @param headers - from `securityHeaders`
+ */
 export function toCaddyfile(headers: Readonly<Record<string, string>>): string {
   const lines = Object.entries(headers).map(([name, value]) => `\t\t${name} "${value}"`)
   return `# Security headers from minerva-ui-lib. Use: import minerva_security_headers\n(minerva_security_headers) {\n\theader {\n${lines.join('\n')}\n\t}\n}\n`

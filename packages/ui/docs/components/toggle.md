@@ -25,11 +25,17 @@ import { Toggle } from 'minerva-ui-lib/components/toggle'
 
 ## Parts, props and states
 
-| Prop | Type | Default | Notes |
+<!-- props: components/toggle -->
+
+| Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
 | `variant` | `'default' \| 'outline'` | `'default'` | `outline` has a hairline edge. Use it for a toggle that stands alone. |
-| `pressed`, `defaultPressed` | `boolean` | `false` | With `onPressedChange`. |
-| `disabled` | `boolean` | `false` | Say nearby why. |
+| `pressed` | `boolean` | | Whether it is on, when your app decides. Needs `onPressedChange`. |
+| `defaultPressed` | `boolean` | `false` | Whether it is on at first, when the toggle keeps track itself. |
+| `onPressedChange` | `(pressed: boolean, eventDetails: ChangeEventDetails) => void` | | Called with the new state when people press it. |
+| `disabled` | `boolean` | `false` | Switches the button off, so nobody can press it. Say nearby why. |
+
+<!-- /props -->
 
 Data attributes: `data-pressed`, `data-disabled`, `data-variant`.
 

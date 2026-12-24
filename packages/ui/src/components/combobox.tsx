@@ -14,9 +14,41 @@ import { cn, withClassName } from '../lib/cn.ts'
  * - No chips for several choices yet.
  */
 
-export type ComboboxProps<Value, Multiple extends boolean | undefined = false, Item = Value> = ComboboxPrimitive.Root.Props<Value, Multiple, Item>
+/** Every prop of Base UI's `Combobox.Root`, and these. */
+export type ComboboxProps<Value, Multiple extends boolean | undefined = false, Item = Value> = ComboboxPrimitive.Root.Props<Value, Multiple, Item> & {
+  /**
+   * What people can choose from: strings, or objects with `value` and `label`. For groups, a list of objects
+   * with `items`.
+   */
+  items?: ComboboxPrimitive.Root.Props<Value, Multiple, Item>['items']
+  /** The chosen value, when your app decides. Needs `onValueChange`. With `multiple`, a list. */
+  value?: ComboboxPrimitive.Root.Props<Value, Multiple, Item>['value']
+  /** Called with the new value when someone chooses. */
+  onValueChange?: ComboboxPrimitive.Root.Props<Value, Multiple, Item>['onValueChange']
+  /** The value chosen at first, when the combobox keeps track itself. */
+  defaultValue?: ComboboxPrimitive.Root.Props<Value, Multiple, Item>['defaultValue']
+  /** Names the value when a form is sent. A `Field` with a `name` does this too. */
+  name?: string | undefined
+  /**
+   * A value must be chosen before the form can be sent.
+   * @default false
+   */
+  required?: boolean | undefined
+  /**
+   * Switches it off. Write the reason beside it.
+   * @default false
+   */
+  disabled?: boolean | undefined
+  /** Decides which items match what was typed. `null` switches filtering off. */
+  filter?: ComboboxPrimitive.Root.Props<Value, Multiple, Item>['filter']
+  /** The items that match, when your app or a server filters. */
+  filteredItems?: ComboboxPrimitive.Root.Props<Value, Multiple, Item>['filteredItems']
+}
 
-/** One choice from a long list, found by typing. The value is always one of `items`, never free text. */
+/**
+ * Holds the parts and the choice. The value is always one of `items`, never free text.
+ * @renders nothing
+ */
 export function Combobox<Value, Multiple extends boolean | undefined = false, Item = Value>(props: ComboboxProps<Value, Multiple, Item>): ReactElement {
   return <ComboboxPrimitive.Root {...props} />
 }
@@ -26,8 +58,9 @@ const iconButton = [
   'data-disabled:pointer-events-none data-disabled:opacity-50',
 ].join(' ')
 
+/** Every prop of `<input>`, and these. They go to the input, except `className`. */
 export type ComboboxInputProps = Omit<ComponentProps<typeof ComboboxPrimitive.Input>, 'className'> & {
-  /** Layout classes for the outer box, which holds the input and its buttons. */
+  /** Layout only, such as `max-w-xs`. Goes to the outer box, which holds the input and its buttons. */
   className?: string | undefined
   /**
    * Shows a button that empties the field while something is chosen.
@@ -36,7 +69,11 @@ export type ComboboxInputProps = Omit<ComponentProps<typeof ComboboxPrimitive.In
   showClear?: boolean | undefined
 }
 
-/** The text field, with the button that opens the list. Place it inside a Field with a FieldLabel. */
+/**
+ * The text field, with the button that opens the list. Place it in a `Field` with a `FieldLabel`. Props other
+ * than `className` go to the input.
+ * @renders `<div>` with an `<input>`
+ */
 export function ComboboxInput({ className, showClear = false, ...props }: ComboboxInputProps): ReactElement {
   const { t } = useTranslation('ui')
   return (
@@ -72,10 +109,22 @@ export function ComboboxInput({ className, showClear = false, ...props }: Combob
   )
 }
 
-export type ComboboxContentProps = ComponentProps<typeof ComboboxPrimitive.Popup> &
-  Pick<ComponentProps<typeof ComboboxPrimitive.Positioner>, 'side' | 'sideOffset' | 'align' | 'alignOffset'>
+/** Every prop of `<div>`, and where the popup appears. */
+export type ComboboxContentProps = ComponentProps<typeof ComboboxPrimitive.Popup> & {
+  /** The side of the field it opens on. It flips by itself when there is no room. */
+  side?: 'top' | 'bottom' | 'left' | 'right' | 'inline-start' | 'inline-end' | undefined
+  /** The gap to the field, in pixels. */
+  sideOffset?: ComponentProps<typeof ComboboxPrimitive.Positioner>['sideOffset']
+  /** Which edge of the field it lines up with, or its middle. */
+  align?: 'start' | 'center' | 'end' | undefined
+  /** Moves it along that side, in pixels. */
+  alignOffset?: ComponentProps<typeof ComboboxPrimitive.Positioner>['alignOffset']
+}
 
-/** The popup, with its portal. Holds a ComboboxEmpty and a ComboboxList. */
+/**
+ * The popup. Holds a `ComboboxEmpty` and a `ComboboxList`.
+ * @renders portal and popup
+ */
 export function ComboboxContent({
   className,
   side = 'bottom',
@@ -104,9 +153,13 @@ export function ComboboxContent({
   )
 }
 
+/** Every prop of `<div>`. `children` can be a function. */
 export type ComboboxListProps = ComponentProps<typeof ComboboxPrimitive.List>
 
-/** The options. Pass a function to render each match. */
+/**
+ * The options that match. Takes a function that renders one option or group.
+ * @renders `<div>`
+ */
 export function ComboboxList({ className, ...props }: ComboboxListProps): ReactElement {
   return (
     <ComboboxPrimitive.List
@@ -117,9 +170,21 @@ export function ComboboxList({ className, ...props }: ComboboxListProps): ReactE
   )
 }
 
-export type ComboboxItemProps = ComponentProps<typeof ComboboxPrimitive.Item>
+/** Every prop of `<div>`, and these. */
+export type ComboboxItemProps = ComponentProps<typeof ComboboxPrimitive.Item> & {
+  /** What the field gets when this option is chosen. */
+  value?: ComponentProps<typeof ComboboxPrimitive.Item>['value']
+  /**
+   * Dims the option, and it cannot be chosen.
+   * @default false
+   */
+  disabled?: boolean | undefined
+}
 
-/** One option. The chosen one carries a check mark. */
+/**
+ * One option.
+ * @renders `<div>`
+ */
 export function ComboboxItem({ className, children, ...props }: ComboboxItemProps): ReactElement {
   return (
     <ComboboxPrimitive.Item
@@ -142,9 +207,13 @@ export function ComboboxItem({ className, children, ...props }: ComboboxItemProp
   )
 }
 
+/** Every prop of `<div>`, and `render`. */
 export type ComboboxEmptyProps = ComponentProps<typeof ComboboxPrimitive.Empty>
 
-/** What to say when nothing matches. It stays in the page, so screen readers announce the change. */
+/**
+ * What to say when nothing matches.
+ * @renders `<div>`
+ */
 export function ComboboxEmpty({ className, ...props }: ComboboxEmptyProps): ReactElement {
   return (
     <ComboboxPrimitive.Empty
@@ -155,16 +224,27 @@ export function ComboboxEmpty({ className, ...props }: ComboboxEmptyProps): Reac
   )
 }
 
-export type ComboboxGroupProps = ComponentProps<typeof ComboboxPrimitive.Group>
+/** Every prop of `<div>`, and these. */
+export type ComboboxGroupProps = ComponentProps<typeof ComboboxPrimitive.Group> & {
+  /** The group's own items, for the `ComboboxCollection` inside. */
+  items?: ComponentProps<typeof ComboboxPrimitive.Group>['items']
+}
 
-/** Options that belong together. Name them with a ComboboxLabel. */
+/**
+ * Options that belong together. Name them with a `ComboboxLabel`.
+ * @renders `<div>`
+ */
 export function ComboboxGroup(props: ComboboxGroupProps): ReactElement {
   return <ComboboxPrimitive.Group data-slot="combobox-group" {...props} />
 }
 
+/** Every prop of `<div>`, and `render`. */
 export type ComboboxLabelProps = ComponentProps<typeof ComboboxPrimitive.GroupLabel>
 
-/** The name of a group of options. For the name of the whole field, use FieldLabel. */
+/**
+ * The name of a group of options. For the name of the whole field, use `FieldLabel`.
+ * @renders `<div>`
+ */
 export function ComboboxLabel({ className, ...props }: ComboboxLabelProps): ReactElement {
   return (
     <ComboboxPrimitive.GroupLabel
@@ -175,9 +255,13 @@ export function ComboboxLabel({ className, ...props }: ComboboxLabelProps): Reac
   )
 }
 
+/** A function as `children` that renders one option. */
 export type ComboboxCollectionProps = ComponentProps<typeof ComboboxPrimitive.Collection>
 
-/** The matches inside one ComboboxGroup. */
+/**
+ * The matches inside one `ComboboxGroup`. Takes a function that renders one option.
+ * @renders nothing
+ */
 export function ComboboxCollection(props: ComboboxCollectionProps): ReactElement {
   return <ComboboxPrimitive.Collection {...props} />
 }

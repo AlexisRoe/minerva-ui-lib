@@ -6,7 +6,28 @@ const meta = preview.meta({
   title: 'Components/Button',
   component: Button,
   parameters: { layout: 'centered', grounds: ['paper', 'night'] },
-  args: { onClick: fn() },
+})
+
+const onClick = fn()
+
+/** The one thing people should do next. Use it once in a view. */
+export const Primary = meta.story({
+  render: () => <Button>Report email</Button>,
+})
+
+/** The alternative beside the primary button, or any action that is useful but not the main one. */
+export const Secondary = meta.story({
+  render: () => <Button variant="secondary">View findings</Button>,
+})
+
+/** A small action that should not compete, such as "Undo" in a row of a list. */
+export const Ghost = meta.story({
+  render: () => <Button variant="ghost">Undo</Button>,
+})
+
+/** Confirms something that cannot be undone. Use it only in a `Dialog` with `variant="alert"`, beside a harmless answer. */
+export const Destructive = meta.story({
+  render: () => <Button variant="destructive">Delete email</Button>,
 })
 
 function Variants() {
@@ -22,6 +43,7 @@ function Variants() {
 /** Each variant on Paper, on the ground and on a white card (all three look the same there). */
 export const OnPaper = meta.story({
   name: 'Variants on Paper',
+  tags: ['test-only'],
   globals: { ground: 'paper' },
   render: () => (
     <div className="flex flex-col gap-6">
@@ -48,24 +70,28 @@ export const OnPaper = meta.story({
  * on its flat colour, so the hover colour fades in without passing through transparent.
  */
 export const Hover = meta.story({
-  args: { children: 'Report email' },
-  play: async ({ args, canvasElement }) => {
+  tags: ['test-only'],
+  args: { children: 'Report email', onClick },
+  play: async ({ canvasElement }) => {
+    onClick.mockClear()
     const button = within(canvasElement).getByRole('button', { name: 'Report email' })
     await expect(getComputedStyle(button).cursor).toBe('pointer')
     // Under the gradient: Ink, not transparent. A transparent base made the label flicker.
     await expect(getComputedStyle(button).backgroundColor).toBe('rgb(36, 36, 36)')
     await userEvent.click(button)
-    await expect(args.onClick).toHaveBeenCalledTimes(1)
+    await expect(onClick).toHaveBeenCalledTimes(1)
   },
 })
 
-/** On Midnight, primary is the violet CTA and secondary has a white border. */
+/** In a Midnight view the same variants are violet, white-edged and plain. You write no other code. */
 export const OnMidnight = meta.story({
   name: 'Variants on Midnight',
   globals: { ground: 'night' },
   render: () => (
-    <div className="rounded-xl bg-card">
-      <Variants />
+    <div className="flex flex-wrap items-center gap-2.5 rounded-xl bg-card p-6">
+      <Button>Report email</Button>
+      <Button variant="secondary">View findings</Button>
+      <Button variant="ghost">Undo</Button>
     </div>
   ),
   play: async ({ canvasElement }) => {
@@ -85,10 +111,12 @@ export const OnMidnight = meta.story({
   },
 })
 
-/** Works with Enter and Space, and shows the focus ring (spec 6.1, rule 5). */
+/** Works with Enter and Space, and shows the focus ring . */
 export const Keyboard = meta.story({
-  args: { children: 'Report email' },
-  play: async ({ args, canvasElement }) => {
+  tags: ['test-only'],
+  args: { children: 'Report email', onClick },
+  play: async ({ canvasElement }) => {
+    onClick.mockClear()
     const button = within(canvasElement).getByRole('button', { name: 'Report email' })
     await userEvent.tab()
     await expect(button).toHaveFocus()
@@ -96,15 +124,15 @@ export const Keyboard = meta.story({
     await expect(getComputedStyle(button).outlineWidth).toBe('2px')
     await userEvent.keyboard('{Enter}')
     await userEvent.keyboard(' ')
-    await expect(args.onClick).toHaveBeenCalledTimes(2)
+    await expect(onClick).toHaveBeenCalledTimes(2)
   },
 })
 
-/** Disabled: 50% opacity, with the reason written beside it (spec 5.3). Prefer an enabled button that explains. */
+/** When an action is not possible yet, with the reason beside it. An enabled button that explains itself is often better. */
 export const Disabled = meta.story({
-  render: (args) => (
+  render: () => (
     <div className="flex flex-col items-start gap-2 p-6">
-      <Button {...args} disabled aria-describedby="release-reason">
+      <Button disabled aria-describedby="release-reason">
         Release email
       </Button>
       <p id="release-reason" className="text-label text-foreground">
@@ -112,11 +140,21 @@ export const Disabled = meta.story({
       </p>
     </div>
   ),
-  play: async ({ args, canvasElement }) => {
+  play: async ({ canvasElement }) => {
     const button = within(canvasElement).getByRole('button', { name: 'Release email' })
     await expect(button).toBeDisabled()
     await expect(getComputedStyle(button).opacity).toBe('0.5')
-    await userEvent.click(button, { pointerEventsCheck: 0 })
-    await expect(args.onClick).not.toHaveBeenCalled()
+  },
+})
+
+/** A click on a disabled button does nothing. */
+export const DisabledClick = meta.story({
+  name: 'Disabled, clicked',
+  tags: ['test-only'],
+  args: { children: 'Release email', disabled: true, onClick },
+  play: async ({ canvasElement }) => {
+    onClick.mockClear()
+    await userEvent.click(within(canvasElement).getByRole('button', { name: 'Release email' }), { pointerEventsCheck: 0 })
+    await expect(onClick).not.toHaveBeenCalled()
   },
 })

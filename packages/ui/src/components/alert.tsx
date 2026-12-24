@@ -1,5 +1,5 @@
 import { Bell, CircleAlert, Info, type LucideIcon, TriangleAlert } from 'lucide-react'
-import type { ComponentProps, ReactElement, ReactNode } from 'react'
+import type { AriaRole, ComponentProps, ReactElement, ReactNode } from 'react'
 import { cn } from '../lib/cn.ts'
 
 /*
@@ -9,6 +9,7 @@ import { cn } from '../lib/cn.ts'
  * - The action stands beside the text, or below it on narrow screens, and never over it.
  */
 
+/** What kind of message it is. Each has its own icon and colour. */
 export type AlertVariant = 'default' | 'info' | 'warning' | 'error'
 
 const icons: Record<AlertVariant, LucideIcon> = { default: Bell, info: Info, warning: TriangleAlert, error: CircleAlert }
@@ -20,20 +21,26 @@ const looks: Record<AlertVariant, string> = {
   error: 'bg-(--alert-error) ring-(--alert-error-foreground)/25 [--tone:var(--alert-error-foreground)]',
 }
 
+/** Every prop of `<div>`, and these. */
 export type AlertProps = ComponentProps<'div'> & {
   /**
-   * `info` is good to know, `warning` needs care, `error` is something that failed. Never for the
-   * verdict on an email.
+   * What kind of message it is. Never for the verdict on an email.
    * @default 'default'
    */
   variant?: AlertVariant | undefined
   /** Another icon in place of the variant's own, or `null` for none. */
   icon?: ReactNode
+  /**
+   * How screen readers announce it. `alert` interrupts when it appears, `status` waits until the reader
+   * has finished, and `note` announces nothing, for text that is there from the start.
+   * @default 'alert'
+   */
+  role?: AriaRole | undefined
 }
 
 /**
- * A message in the page. Screen readers read it at once when it appears. For something less urgent
- * set `role="status"`, and for text that is there from the start `role="note"`.
+ * A message that stays in the page. Screen readers read it at once when it appears.
+ * @renders `<div role="alert">`
  */
 export function Alert({ className, variant = 'default', role = 'alert', icon, children, ...props }: AlertProps): ReactElement {
   const Drawing = icons[variant]
@@ -56,23 +63,35 @@ export function Alert({ className, variant = 'default', role = 'alert', icon, ch
   )
 }
 
+/** Every prop of `<div>`. */
 export type AlertTitleProps = ComponentProps<'div'>
 
-/** What happened, in a few words. */
+/**
+ * What happened, in a few words.
+ * @renders `<div>`
+ */
 export function AlertTitle({ className, ...props }: AlertTitleProps): ReactElement {
   return <div data-slot="alert-title" className={cn('col-start-2 font-medium', className)} {...props} />
 }
 
+/** Every prop of `<div>`. */
 export type AlertDescriptionProps = ComponentProps<'div'>
 
-/** What it means, and what to do. */
+/**
+ * What it means, and what to do.
+ * @renders `<div>`
+ */
 export function AlertDescription({ className, ...props }: AlertDescriptionProps): ReactElement {
   return <div data-slot="alert-description" className={cn('col-start-2 wrap-anywhere', className)} {...props} />
 }
 
+/** Every prop of `<div>`. */
 export type AlertActionProps = ComponentProps<'div'>
 
-/** One button or link that helps. */
+/**
+ * One button or link that helps. Below the text under 640px.
+ * @renders `<div>`
+ */
 export function AlertAction({ className, ...props }: AlertActionProps): ReactElement {
   return (
     <div

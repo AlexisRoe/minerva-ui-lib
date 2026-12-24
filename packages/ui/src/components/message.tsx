@@ -7,6 +7,7 @@ import { cn } from '../lib/cn.ts'
  * because Avatar brings one.
  */
 
+/** Every prop of `<div>`, and these. */
 export type MessageProps = ComponentProps<'div'> & {
   /**
    * The side it stands on: `end` for the person who is reading, `start` for everybody else.
@@ -15,7 +16,10 @@ export type MessageProps = ComponentProps<'div'> & {
   align?: 'start' | 'end' | undefined
 }
 
-/** One turn in a conversation: who, what and when. */
+/**
+ * One turn in a conversation: who, what and when.
+ * @renders `<div>`
+ */
 export function Message({ className, align = 'start', ...props }: MessageProps): ReactElement {
   return (
     <div
@@ -27,16 +31,24 @@ export function Message({ className, align = 'start', ...props }: MessageProps):
   )
 }
 
+/** Every prop of `<div>`. */
 export type MessageGroupProps = ComponentProps<'div'>
 
-/** Messages that follow each other closely, from the same person. */
+/**
+ * Messages that follow each other closely, from the same person. 8px apart.
+ * @renders `<div>`
+ */
 export function MessageGroup({ className, ...props }: MessageGroupProps): ReactElement {
   return <div data-slot="message-group" className={cn('flex min-w-0 flex-col gap-2', className)} {...props} />
 }
 
+/** Every prop of `<div>`. */
 export type MessageAvatarProps = ComponentProps<'div'>
 
-/** An Avatar beside the message, level with its last bubble. */
+/**
+ * Holds an `Avatar` beside the message, level with its last bubble.
+ * @renders `<div>`
+ */
 export function MessageAvatar({ className, ...props }: MessageAvatarProps): ReactElement {
   return (
     <div
@@ -52,9 +64,13 @@ export function MessageAvatar({ className, ...props }: MessageAvatarProps): Reac
   )
 }
 
+/** Every prop of `<div>`. */
 export type MessageContentProps = ComponentProps<'div'>
 
-/** Everything that was said: bubbles, a table, a header and a footer. */
+/**
+ * Everything that was said: bubbles, a table, a header and a footer.
+ * @renders `<div>`
+ */
 export function MessageContent({ className, ...props }: MessageContentProps): ReactElement {
   return (
     <div
@@ -67,16 +83,24 @@ export function MessageContent({ className, ...props }: MessageContentProps): Re
 
 const line = 'flex max-w-full min-w-0 items-center gap-2 px-4 font-body text-caption text-foreground group-has-data-[variant=ghost]/message:px-0'
 
+/** Every prop of `<div>`. */
 export type MessageHeaderProps = ComponentProps<'div'>
 
-/** Who wrote it, above the words. */
+/**
+ * Who wrote it, above the words.
+ * @renders `<div>`
+ */
 export function MessageHeader({ className, ...props }: MessageHeaderProps): ReactElement {
   return <div data-slot="message-header" className={cn(line, 'font-medium', className)} {...props} />
 }
 
+/** Every prop of `<div>`. */
 export type MessageFooterProps = ComponentProps<'div'>
 
-/** When, whether it arrived, or a small action, below the words. */
+/**
+ * When, whether it arrived, or a small action, below the words.
+ * @renders `<div>`
+ */
 export function MessageFooter({ className, ...props }: MessageFooterProps): ReactElement {
   return <div data-slot="message-footer" className={cn(line, 'font-light group-data-[align=end]/message:justify-end', className)} {...props} />
 }

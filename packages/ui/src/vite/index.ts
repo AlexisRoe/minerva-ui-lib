@@ -7,8 +7,12 @@ import { loadEnv, mergeConfig, type Plugin, type PluginOption, type UserConfig }
 import { type HeaderProfile, type SecurityHeaderOptions, securityHeaders, toCaddyfile, toJson, toNginx } from '../headers/index.ts'
 import { DEDUPE } from '../lib/dedupe.ts'
 
+/** What an app may change about the build and its security headers. */
 export interface MinervaConfigOptions {
-  /** @default 'app' */
+  /**
+   * Where the app runs: a page of its own, or a task pane inside Outlook.
+   * @default 'app'
+   */
   profile?: HeaderProfile | undefined
   /** Extra origins the app may call, such as its API. */
   connectSrc?: readonly string[] | undefined
@@ -24,12 +28,19 @@ const SECRET_WORDS = ['SECRET', 'TOKEN', 'PASSWORD', 'PRIVATE']
 const DEFAULT_PORT = 5173
 const DEPLOY_DIR = 'dist-headers'
 
-/** Variable names that would put a secret into the bundle: everything with the prefix ships. */
+/**
+ * Variable names that would put a secret into the bundle: everything with the prefix ships.
+ * @param names - the names of all environment variables
+ * @param prefixes - the prefixes Vite puts into the bundle
+ */
 export function findSecretEnvNames(names: Iterable<string>, prefixes: readonly string[] = ['VITE_']): string[] {
   return [...names].filter((name) => prefixes.some((p) => name.startsWith(p)) && SECRET_WORDS.some((w) => name.toUpperCase().includes(w))).sort()
 }
 
-/** Settings in `overrides` that weaken what defineMinervaConfig sets up. */
+/**
+ * Settings that weaken what `defineMinervaConfig` sets up.
+ * @param overrides - the app's own Vite settings
+ */
 export function findWeakeningOverrides(overrides: UserConfig | undefined): string[] {
   if (!overrides) return []
   const found: string[] = []
@@ -100,9 +111,10 @@ function securityPlugin(options: MinervaConfigOptions): Plugin {
 }
 
 /**
- * The Vite configuration for a Minerva app (spec section 9): React, Tailwind, the security headers
+ * The Vite configuration for a Minerva app: React, Tailwind, the security headers
  * for dev and preview, deploy header files on build, no inlined assets, hidden source maps, one
  * copy of each shared library, and a build that fails on secrets in `VITE_` variables.
+ * @param options - extra origins, and the app's own Vite settings
  */
 export function defineMinervaConfig(options: MinervaConfigOptions = {}): UserConfig {
   const plugins: PluginOption[] = [react(), tailwindcss(), securityPlugin(options)]

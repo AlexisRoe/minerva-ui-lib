@@ -10,23 +10,6 @@ const meta = preview.meta({
   parameters: { layout: 'centered', grounds: ['paper', 'night'], a11y: { context: 'body' } },
 })
 
-function Held({ onCard = false }: { onCard?: boolean }) {
-  return (
-    <div className={onCard ? 'rounded-xl bg-card p-6' : undefined}>
-      <Popover>
-        <PopoverTrigger render={<Button variant="secondary" />}>Why was this held?</PopoverTrigger>
-        <PopoverContent>
-          <PopoverHeader>
-            <PopoverTitle>Held for review</PopoverTitle>
-            <PopoverDescription>The sender's address was registered two days ago.</PopoverDescription>
-          </PopoverHeader>
-          <PopoverClose render={<Button variant="secondary" />}>Close</PopoverClose>
-        </PopoverContent>
-      </Popover>
-    </div>
-  )
-}
-
 async function openWithKeyboard(canvasElement: HTMLElement): Promise<HTMLElement> {
   await userEvent.tab()
   await expect(within(canvasElement).getByRole('button', { name: 'Why was this held?' })).toHaveFocus()
@@ -34,47 +17,28 @@ async function openWithKeyboard(canvasElement: HTMLElement): Promise<HTMLElement
   return screen.findByRole('dialog', { name: 'Held for review' })
 }
 
-/** Opens with the keyboard, moves focus in, closes on Escape and returns focus. */
-export const Keyboard = meta.story({
-  name: 'Keyboard',
-  render: () => <Held />,
-  play: async ({ canvasElement }) => {
-    const popover = await openWithKeyboard(canvasElement)
-    await expect(popover).toHaveAccessibleDescription(/two days ago/)
-    await waitFor(() => expect(within(popover).getByRole('button', { name: 'Close' })).toHaveFocus())
-    await userEvent.keyboard('{Escape}')
-    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
-    await expect(within(canvasElement).getByRole('button', { name: 'Why was this held?' })).toHaveFocus()
-    // The close button inside works too.
-    await userEvent.keyboard('{Enter}')
-    await userEvent.click(await screen.findByRole('button', { name: 'Close' }))
-    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
-  },
-})
-
-/** Left open, so axe and the contrast check run on it. */
+/** A short explanation next to the thing it is about, while the page stays usable. */
 export const OpenOnPaper = meta.story({
-  name: 'Open on Paper',
+  name: 'Explanation',
   globals: { ground: 'paper' },
-  render: () => <Held />,
+  render: () => (
+    <Popover>
+      <PopoverTrigger render={<Button variant="secondary" />}>Why was this held?</PopoverTrigger>
+      <PopoverContent>
+        <PopoverHeader>
+          <PopoverTitle>Held for review</PopoverTitle>
+          <PopoverDescription>The sender's address was registered two days ago.</PopoverDescription>
+        </PopoverHeader>
+        <PopoverClose render={<Button variant="secondary" />}>Close</PopoverClose>
+      </PopoverContent>
+    </Popover>
+  ),
   play: async ({ canvasElement }) => {
     await openWithKeyboard(canvasElement)
   },
 })
 
-/** Over a Night Card, the hairline ring is what separates the popover from the card. */
-export const OpenOnMidnight = meta.story({
-  name: 'Open on Midnight',
-  globals: { ground: 'night' },
-  render: () => <Held onCard={true} />,
-  play: async ({ canvasElement }) => {
-    const popover = await openWithKeyboard(canvasElement)
-    await expect(getComputedStyle(popover).backgroundColor).toBe('rgb(21, 20, 46)')
-    await expect(getComputedStyle(popover).boxShadow).toContain('rgb(53, 47, 75) 0px 0px 0px 1px')
-  },
-})
-
-/** With nothing to press inside, focus goes to the panel, which is no control and shows no ring. */
+/** When one sentence explains itself: no title, but an `aria-label`, so it still has a name. */
 export const TextOnly = meta.story({
   name: 'Text only, named by aria-label',
   render: () => (
@@ -97,11 +61,54 @@ export const TextOnly = meta.story({
   },
 })
 
+/** The same popover over a card in a Midnight view. It follows the ground by itself. */
+export const OpenOnMidnight = meta.story({
+  name: 'On a Midnight card',
+  globals: { ground: 'night' },
+  render: () => (
+    <div className="rounded-xl bg-card p-6">
+      <Popover>
+        <PopoverTrigger render={<Button variant="secondary" />}>Why was this held?</PopoverTrigger>
+        <PopoverContent>
+          <PopoverHeader>
+            <PopoverTitle>Held for review</PopoverTitle>
+            <PopoverDescription>The sender's address was registered two days ago.</PopoverDescription>
+          </PopoverHeader>
+          <PopoverClose render={<Button variant="secondary" />}>Close</PopoverClose>
+        </PopoverContent>
+      </Popover>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const popover = await openWithKeyboard(canvasElement)
+    await expect(getComputedStyle(popover).backgroundColor).toBe('rgb(21, 20, 46)')
+    await expect(getComputedStyle(popover).boxShadow).toContain('rgb(53, 47, 75) 0px 0px 0px 1px')
+  },
+})
+
+/** Opens with the keyboard, moves focus in, closes on Escape and returns focus. */
+export const Keyboard = OpenOnPaper.extend({
+  tags: ['test-only'],
+  name: 'Keyboard',
+  play: async ({ canvasElement }) => {
+    const popover = await openWithKeyboard(canvasElement)
+    await expect(popover).toHaveAccessibleDescription(/two days ago/)
+    await waitFor(() => expect(within(popover).getByRole('button', { name: 'Close' })).toHaveFocus())
+    await userEvent.keyboard('{Escape}')
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+    await expect(within(canvasElement).getByRole('button', { name: 'Why was this held?' })).toHaveFocus()
+    // The close button inside works too.
+    await userEvent.keyboard('{Enter}')
+    await userEvent.click(await screen.findByRole('button', { name: 'Close' }))
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+  },
+})
+
 /** In development, a popover without a name logs an error that says how to fix it. */
 export const MissingTitle = meta.story({
   name: 'Development error: no title',
   // For the tests only: the built Storybook is a production build, which logs nothing.
-  tags: ['!dev', '!autodocs'],
+  tags: ['!dev', 'test-only'],
   render: () => (
     <Popover>
       <PopoverTrigger render={<Button variant="secondary" />}>Open</PopoverTrigger>

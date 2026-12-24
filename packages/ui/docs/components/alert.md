@@ -28,12 +28,24 @@ import { Alert, AlertAction, AlertDescription, AlertTitle } from 'minerva-ui-lib
 
 ## Parts, props and states
 
-| Part | Renders | Notes |
+<!-- props: components/alert -->
+
+| Part | Renders | What it is for |
 | --- | --- | --- |
-| `Alert` | `<div role="alert">` | `variant`: `default`, `info`, `warning` or `error`. `icon`: another icon, or `null` for none. `role="status"` waits until the reader has finished, `role="note"` announces nothing. |
-| `AlertTitle` | `<div>` | |
-| `AlertDescription` | `<div>` | |
-| `AlertAction` | `<div>` | One button or link. Below the text under 640px. |
+| `Alert` | `<div role="alert">` | A message that stays in the page. Screen readers read it at once when it appears. |
+| `AlertTitle` | `<div>` | What happened, in a few words. |
+| `AlertDescription` | `<div>` | What it means, and what to do. |
+| `AlertAction` | `<div>` | One button or link that helps. Below the text under 640px. |
+
+Props of `Alert`:
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `variant` | `'default' \| 'info' \| 'warning' \| 'error'` | `'default'` | What kind of message it is. Never for the verdict on an email. |
+| `icon` | `ReactNode` | | Another icon in place of the variant's own, or `null` for none. |
+| `role` | `AriaRole` | `'alert'` | How screen readers announce it. `alert` interrupts when it appears, `status` waits until the reader has finished, and `note` announces nothing, for text that is there from the start. |
+
+<!-- /props -->
 
 | Variant | For | Icon |
 | --- | --- | --- |

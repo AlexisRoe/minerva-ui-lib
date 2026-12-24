@@ -14,9 +14,35 @@ import { SafeLink, type SafeLinkProps } from '../security/safe-link.tsx'
  * - No indicator part.
  */
 
-export type NavigationMenuProps = ComponentProps<typeof NavigationMenuPrimitive.Root> & Pick<ComponentProps<typeof NavigationMenuPrimitive.Positioner>, 'align'>
+/** Every prop of `<nav>`, and these. */
+export type NavigationMenuProps = ComponentProps<typeof NavigationMenuPrimitive.Root> & {
+  /**
+   * The name screen readers announce.
+   * @default "Main", from the `ui` strings
+   */
+  'aria-label'?: string | undefined
+  /** Which edge of the open trigger the panel lines up with, or its middle. */
+  align?: 'start' | 'center' | 'end' | undefined
+  /**
+   * How long the pointer rests on a trigger before its panel opens, in milliseconds.
+   * @default 50
+   */
+  delay?: number | undefined
+  /**
+   * How long a panel stays open after the pointer has left, in milliseconds.
+   * @default 50
+   */
+  closeDelay?: number | undefined
+  /** The `value` of the item whose panel is open, when your app decides. `null` closes it. Needs `onValueChange`. */
+  value?: unknown
+  /** Called when another panel wants to open, or with `null` when it closes. */
+  onValueChange?: ComponentProps<typeof NavigationMenuPrimitive.Root>['onValueChange']
+}
 
-/** The navigation landmark, with the popup its panels open in. Named "Main" unless you set `aria-label`. */
+/**
+ * The navigation of an app or a site, with the panels its items open.
+ * @renders `<nav>` and the popup
+ */
 export function NavigationMenu({ align = 'start', className, children, ...props }: NavigationMenuProps): ReactElement {
   const { t } = useTranslation('ui')
   return (
@@ -54,9 +80,13 @@ export function NavigationMenu({ align = 'start', className, children, ...props 
   )
 }
 
+/** Every prop of `<ul>`, and `render`. */
 export type NavigationMenuListProps = ComponentProps<typeof NavigationMenuPrimitive.List>
 
-/** The row of links and triggers. Wraps on narrow screens. */
+/**
+ * The row of links and triggers. Wraps on narrow screens.
+ * @renders `<ul>`
+ */
 export function NavigationMenuList({ className, ...props }: NavigationMenuListProps): ReactElement {
   return (
     <NavigationMenuPrimitive.List
@@ -67,9 +97,13 @@ export function NavigationMenuList({ className, ...props }: NavigationMenuListPr
   )
 }
 
+/** Every prop of `<li>`, `render`, and `value`, which names the item. */
 export type NavigationMenuItemProps = ComponentProps<typeof NavigationMenuPrimitive.Item>
 
-/** One place in the row: a link, or a trigger with its content. */
+/**
+ * One place in the row: a link, or a trigger with its content.
+ * @renders `<li>`
+ */
 export function NavigationMenuItem(props: NavigationMenuItemProps): ReactElement {
   return <NavigationMenuPrimitive.Item data-slot="navigation-menu-item" {...props} />
 }
@@ -81,9 +115,13 @@ const row = cn(
   '[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*=size-])]:size-4',
 )
 
+/** Every prop of `<button>`, and `render`. */
 export type NavigationMenuTriggerProps = ComponentProps<typeof NavigationMenuPrimitive.Trigger>
 
-/** Opens the panel of its item. The chevron turns while it is open. */
+/**
+ * Opens the panel of its item on hover, click or Enter.
+ * @renders `<button>`
+ */
 export function NavigationMenuTrigger({ className, children, ...props }: NavigationMenuTriggerProps): ReactElement {
   return (
     <NavigationMenuPrimitive.Trigger
@@ -97,9 +135,13 @@ export function NavigationMenuTrigger({ className, children, ...props }: Navigat
   )
 }
 
+/** Every prop of `<div>`, and `render`. */
 export type NavigationMenuContentProps = ComponentProps<typeof NavigationMenuPrimitive.Content>
 
-/** The panel of one item. Slides in from the side the last one was on. */
+/**
+ * The panel of one item. Any layout fits inside.
+ * @renders `<div>`
+ */
 export function NavigationMenuContent({ className, ...props }: NavigationMenuContentProps): ReactElement {
   return (
     <NavigationMenuPrimitive.Content
@@ -119,8 +161,12 @@ export function NavigationMenuContent({ className, ...props }: NavigationMenuCon
   )
 }
 
+/** The props of `SafeLink`, and these. */
 export type NavigationMenuLinkProps = SafeLinkProps & {
-  /** Marks the page people are on. */
+  /**
+   * Marks the page people are on.
+   * @default false
+   */
   active?: boolean | undefined
   /**
    * Closes the panel when the link is followed. For apps that change pages without a reload.
@@ -129,7 +175,10 @@ export type NavigationMenuLinkProps = SafeLinkProps & {
   closeOnClick?: boolean | undefined
 }
 
-/** A link, in the row or in a panel. The target is checked, as in Link. */
+/**
+ * A link, in the row or in a panel. The target is checked, as in `Link`.
+ * @renders `<a>`
+ */
 export function NavigationMenuLink({ className, href, render, active, closeOnClick = true, ...props }: NavigationMenuLinkProps): ReactElement {
   return (
     <NavigationMenuPrimitive.Link

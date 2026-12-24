@@ -1,4 +1,4 @@
-import { Bubble, BubbleContent, BubbleGroup, type BubbleVariant } from 'minerva-ui-lib/components/bubble'
+import { Bubble, BubbleContent, BubbleGroup } from 'minerva-ui-lib/components/bubble'
 import { UntrustedText } from 'minerva-ui-lib/security'
 import { expect, fn, userEvent } from 'storybook/test'
 import preview from '../../.storybook/preview.tsx'
@@ -10,58 +10,79 @@ const meta = preview.meta({
   parameters: { layout: 'centered', grounds: ['paper', 'night'] },
 })
 
-const words: Record<BubbleVariant, string> = {
-  default: 'How many emails were reported this week?',
-  secondary: 'There were 12 reports.',
-  muted: 'Four of them were phishing.',
-  outline: 'Show me the four',
-  ghost: 'All four pretended to come from a parcel service. They are in quarantine.',
-  destructive: 'This message could not be sent. Try again.',
-}
-
-const Variants = () => (
-  <div className="w-72 rounded-xl bg-card p-4 shadow-card">
+/** Several things from the same person, close together. `muted` is quiet, for the side that says the most. */
+export const Muted = meta.story({
+  name: 'Muted, in a group',
+  render: () => (
     <BubbleGroup>
-      {(Object.keys(words) as BubbleVariant[]).map((variant, index) => (
-        <Bubble key={variant} variant={variant} align={index === 0 ? 'end' : 'start'}>
-          <BubbleContent>{words[variant]}</BubbleContent>
-        </Bubble>
-      ))}
+      <Bubble variant="muted">
+        <BubbleContent>There were 12 reports.</BubbleContent>
+      </Bubble>
+      <Bubble variant="muted">
+        <BubbleContent>Four of them were phishing.</BubbleContent>
+      </Bubble>
     </BubbleGroup>
-  </div>
-)
-
-export const OnPaper = meta.story({
-  name: 'On Paper',
-  globals: { ground: 'paper' },
-  render: () => <Variants />,
-  play: async ({ canvas, canvasElement }) => {
-    const group = canvasElement.querySelector<HTMLElement>('[data-slot="bubble-group"]')
-    const first = slot(canvasElement, 'bubble')
-    await expectMeasures(group, { gap: '8px' })
-    await expectMeasures(canvas.getByText(words.default), { fill: '#242424', ink: '#F4F4F4', radius: '16px', padding: '8px 16px' })
-    await expectMeasures(canvas.getByText(words.muted), { ink: '#242424', type: '16px / 300 / 24px / normal' })
-    // At the end, and never wider than four fifths.
-    await expect(first?.getBoundingClientRect().right).toBe(group?.getBoundingClientRect().right)
-    await expect(first?.getBoundingClientRect().width).toBeLessThanOrEqual((group?.clientWidth ?? 0) * 0.8 + 1)
-  },
+  ),
 })
 
-export const OnMidnight = meta.story({
-  name: 'On Midnight',
-  globals: { ground: 'night' },
-  render: () => <Variants />,
-  play: async ({ canvas }) => {
-    // Reversed, never violet: that marks the suggested step.
-    await expectMeasures(canvas.getByText(words.default), { fill: '#FFFFFF', ink: '#0D0C27' })
-  },
+/** The strongest, for the side that should stand out. `align="end"` is for the person who is reading. */
+export const Default = meta.story({
+  name: 'Default, at the end',
+  render: () => (
+    <div className="flex w-72 flex-col">
+      <Bubble align="end">
+        <BubbleContent>How many emails were reported this week?</BubbleContent>
+      </Bubble>
+    </div>
+  ),
+})
+
+/** A stronger grey than `muted`, where that one is hard to see. */
+export const Secondary = meta.story({
+  name: 'Secondary',
+  render: () => (
+    <Bubble variant="secondary">
+      <BubbleContent>There were 12 reports.</BubbleContent>
+    </Bubble>
+  ),
+})
+
+/** A suggestion that people can press, such as the next question. */
+export const Outline = meta.story({
+  name: 'Outline, as a button',
+  render: () => (
+    <Bubble variant="outline">
+      <BubbleContent render={<button type="button" />}>Show me the four</BubbleContent>
+    </Bubble>
+  ),
+})
+
+/** A long answer that needs the full width. */
+export const Ghost = meta.story({
+  name: 'Ghost',
+  render: () => (
+    <Bubble variant="ghost">
+      <BubbleContent>All four pretended to come from a parcel service. They are in quarantine.</BubbleContent>
+    </Bubble>
+  ),
+})
+
+/** A message that could not be sent. Say so in words. */
+export const Destructive = meta.story({
+  name: 'Destructive',
+  render: () => (
+    <Bubble variant="destructive">
+      <BubbleContent>This message could not be sent. Try again.</BubbleContent>
+    </Bubble>
+  ),
 })
 
 const choose = fn()
 
-/** A bubble that people press, such as a suggested question. */
+/** Works with the keyboard, and shows the focus ring. */
 export const Choice = meta.story({
-  name: 'As a button',
+  name: 'As a button, pressed',
+  tags: ['test-only'],
   globals: { ground: 'paper' },
   render: () => (
     <Bubble variant="outline">
@@ -79,7 +100,7 @@ export const Choice = meta.story({
   },
 })
 
-/** Words from an email go through UntrustedText, and a long address stays inside the bubble. */
+/** Whenever a message quotes an email. `UntrustedText` shows hidden characters, and long words stay inside the bubble. */
 export const Untrusted = meta.story({
   name: 'Text from an email',
   globals: { ground: 'paper' },
@@ -97,5 +118,55 @@ export const Untrusted = meta.story({
     await expect(canvasElement.querySelector('b')).toBeNull()
     const content = slot(canvasElement, 'bubble-content')
     await expect(content?.scrollWidth).toBeLessThanOrEqual(content?.clientWidth ?? 0)
+  },
+})
+
+/** Every variant in a Midnight view. */
+export const OnMidnight = meta.story({
+  name: 'Variants on Midnight',
+  globals: { ground: 'night' },
+  render: () => (
+    <div className="w-72 rounded-xl bg-card p-4 shadow-card">
+      <BubbleGroup>
+        <Bubble variant="default" align="end">
+          <BubbleContent>How many emails were reported this week?</BubbleContent>
+        </Bubble>
+        <Bubble variant="secondary">
+          <BubbleContent>There were 12 reports.</BubbleContent>
+        </Bubble>
+        <Bubble variant="muted">
+          <BubbleContent>Four of them were phishing.</BubbleContent>
+        </Bubble>
+        <Bubble variant="outline">
+          <BubbleContent>Show me the four</BubbleContent>
+        </Bubble>
+        <Bubble variant="ghost">
+          <BubbleContent>All four pretended to come from a parcel service. They are in quarantine.</BubbleContent>
+        </Bubble>
+        <Bubble variant="destructive">
+          <BubbleContent>This message could not be sent. Try again.</BubbleContent>
+        </Bubble>
+      </BubbleGroup>
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    // Reversed, never violet: that marks the suggested step.
+    await expectMeasures(canvas.getByText('How many emails were reported this week?'), { fill: '#FFFFFF', ink: '#0D0C27' })
+  },
+})
+
+export const OnPaper = OnMidnight.extend({
+  name: 'Variants on Paper',
+  tags: ['test-only'],
+  globals: { ground: 'paper' },
+  play: async ({ canvas, canvasElement }) => {
+    const group = canvasElement.querySelector<HTMLElement>('[data-slot="bubble-group"]')
+    const first = slot(canvasElement, 'bubble')
+    await expectMeasures(group, { gap: '8px' })
+    await expectMeasures(canvas.getByText('How many emails were reported this week?'), { fill: '#242424', ink: '#F4F4F4', radius: '16px', padding: '8px 16px' })
+    await expectMeasures(canvas.getByText('Four of them were phishing.'), { ink: '#242424', type: '16px / 300 / 24px / normal' })
+    // At the end, and never wider than four fifths.
+    await expect(first?.getBoundingClientRect().right).toBe(group?.getBoundingClientRect().right)
+    await expect(first?.getBoundingClientRect().width).toBeLessThanOrEqual((group?.clientWidth ?? 0) * 0.8 + 1)
   },
 })

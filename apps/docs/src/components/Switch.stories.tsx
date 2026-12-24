@@ -11,10 +11,10 @@ const meta = preview.meta({
 })
 
 /** The written state sits beside the switch, so it never depends on colour or position alone. */
-function Setting({ label, initial, disabled = false, reason }: { label: string; initial: boolean; disabled?: boolean; reason?: string }) {
+function Setting({ label, initial }: { label: string; initial: boolean }) {
   const [on, setOn] = useState(initial)
   return (
-    <Field disabled={disabled}>
+    <Field>
       <div className="flex items-center justify-between gap-4">
         <FieldLabel>{label}</FieldLabel>
         <span className="flex items-center gap-2 font-body text-label font-light">
@@ -22,7 +22,6 @@ function Setting({ label, initial, disabled = false, reason }: { label: string; 
           <Switch checked={on} onCheckedChange={setOn} />
         </span>
       </div>
-      {reason ? <FieldDescription>{reason}</FieldDescription> : null}
     </Field>
   )
 }
@@ -36,9 +35,87 @@ function Settings() {
   )
 }
 
-/** Off and on. Space and Enter switch it, and so does a click on the label. */
+/** A setting that takes effect at once. The state is written beside it, and hidden from screen readers, which say it anyway. */
 export const OnPaper = meta.story({
-  name: 'Switch on Paper',
+  name: 'With its state',
+  globals: { ground: 'paper' },
+  render: function OutlookAddOn() {
+    const [on, setOn] = useState(false)
+    return (
+      <div className="w-72 rounded-xl bg-card p-6 shadow-card">
+        <Field className="flex-row items-center gap-2">
+          <FieldLabel className="mr-auto">Outlook add-on</FieldLabel>
+          <span aria-hidden="true" className="font-body text-label font-light">
+            {on ? 'On' : 'Off'}
+          </span>
+          <Switch checked={on} onCheckedChange={setOn} />
+        </Field>
+      </div>
+    )
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await userEvent.click(canvas.getByRole('switch', { name: 'Outlook add-on' }))
+    await expect(canvas.getByText('On')).toBeVisible()
+    await expect(canvas.getByRole('switch', { name: 'Outlook add-on' })).toHaveAttribute('aria-checked', 'true')
+  },
+})
+
+/** When the name alone does not say what will happen: add a `FieldDescription` with the consequence. */
+export const WithDescription = meta.story({
+  name: 'With its consequence',
+  render: function WeeklySummary() {
+    const [on, setOn] = useState(true)
+    return (
+      <div className="w-72 rounded-xl bg-card p-6 shadow-card">
+        <Field>
+          <div className="flex items-center gap-2">
+            <FieldLabel className="mr-auto">Weekly summary</FieldLabel>
+            <span aria-hidden="true" className="font-body text-label font-light">
+              {on ? 'On' : 'Off'}
+            </span>
+            <Switch checked={on} onCheckedChange={setOn} />
+          </div>
+          <FieldDescription>Every administrator gets one email on Monday.</FieldDescription>
+        </Field>
+      </div>
+    )
+  },
+  play: async ({ canvasElement }) => {
+    await expect(within(canvasElement).getByRole('switch', { name: 'Weekly summary' })).toHaveAccessibleDescription(/on Monday/)
+  },
+})
+
+/** When people cannot change the setting. The description says why. */
+export const Disabled = meta.story({
+  render: () => (
+    <div className="w-72 rounded-xl bg-card p-6 shadow-card">
+      <Field disabled>
+        <div className="flex items-center gap-2">
+          <FieldLabel className="mr-auto">Audit log</FieldLabel>
+          <span aria-hidden="true" className="font-body text-label font-light">
+            On
+          </span>
+          <Switch defaultChecked />
+        </div>
+        <FieldDescription>Required by your organisation.</FieldDescription>
+      </Field>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const audit = within(canvasElement).getByRole('switch', { name: 'Audit log' })
+    await expect(audit).toHaveAccessibleDescription('Required by your organisation.')
+    await userEvent.click(within(canvasElement).getByText('Audit log'))
+    await expect(audit).toHaveAttribute('aria-checked', 'true')
+  },
+})
+
+/** The same setting in a Midnight view. */
+export const OnMidnight = OnPaper.extend({ name: 'On Midnight', globals: { ground: 'night' } })
+
+/** Off and on. Space and Enter switch it, and so does a click on the label. */
+export const Keyboard = meta.story({
+  tags: ['test-only'],
   globals: { ground: 'paper' },
   render: () => <Settings />,
   play: async ({ canvasElement }) => {
@@ -67,8 +144,9 @@ export const OnPaper = meta.story({
 })
 
 /** On Midnight the track is white when on, and the knob Night Card (P4-2). */
-export const OnMidnight = meta.story({
-  name: 'Switch on Midnight',
+export const KeyboardOnMidnight = meta.story({
+  name: 'Keyboard on Midnight',
+  tags: ['test-only'],
   globals: { ground: 'night' },
   render: () => <Settings />,
   play: async ({ canvasElement }) => {
@@ -81,20 +159,5 @@ export const OnMidnight = meta.story({
     await userEvent.tab()
     await expect(summary).toHaveFocus()
     await expect(getComputedStyle(summary).boxShadow).toContain('rgb(194, 146, 255) 0px 0px 0px 4px')
-  },
-})
-
-/** Disabled: the switch dims, and the reason says why. */
-export const Disabled = meta.story({
-  render: () => (
-    <div className="w-72 rounded-xl bg-card p-6 shadow-card">
-      <Setting label="Audit log" initial disabled reason="Required by your organisation." />
-    </div>
-  ),
-  play: async ({ canvasElement }) => {
-    const audit = within(canvasElement).getByRole('switch', { name: 'Audit log' })
-    await expect(audit).toHaveAccessibleDescription('Required by your organisation.')
-    await userEvent.click(within(canvasElement).getByText('Audit log'))
-    await expect(audit).toHaveAttribute('aria-checked', 'true')
   },
 })

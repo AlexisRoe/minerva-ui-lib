@@ -23,18 +23,21 @@ const ROOM_FOR_TIME = 60
 /** A height in the grid. `--week-hour` is the height of one hour. */
 const height = (minutes: number): string => `calc(var(--week-hour) * ${minutes / 60})`
 
+/** One meeting. */
 export interface WeekMeeting {
-  /** Different for every meeting. */
+  /** Tells the meetings apart, so it is different for each one. */
   id: string
-  /** Shown as text, whatever it contains. */
+  /** What the meeting is called. Shown as text, whatever it contains. */
   title: string
-  /** The local time, without a zone: `2026-11-02T10:00`. */
+  /** When it starts, as a local time without a zone: `2026-11-02T10:00`. */
   start: string
+  /** When it ends, written like `start`. If it cannot be read or is not after the start, only the start is shown. */
   end: string
-  /** Makes the meeting a link, to a page of the app. */
+  /** Makes the meeting a link to a page of your app. Never an address from the invitation. */
   href?: string | undefined
 }
 
+/** Every prop of `<div>`, except `children`, and these. */
 export type WeekCalendarProps = Omit<ComponentProps<'div'>, 'children' | 'dangerouslySetInnerHTML'> & {
   /** The first day, as `2026-11-02`. */
   weekStart: string
@@ -43,9 +46,9 @@ export type WeekCalendarProps = Omit<ComponentProps<'div'>, 'children' | 'danger
    * @default 5
    */
   days?: number | undefined
-  /** In any order. Those outside the week are left out. */
+  /** The meetings to show, in any order. Those outside the week are left out. */
   meetings: readonly WeekMeeting[]
-  /** The local time now, as `2026-11-02T10:20`. Marks today and the current meeting. Update it every minute. */
+  /** The local time now, as `2026-11-02T10:20`. Marks today, the time and the current meeting. Update it every minute. */
   now?: string | undefined
   /**
    * The first hour. A meeting before it adds the hours it needs.
@@ -62,14 +65,21 @@ export type WeekCalendarProps = Omit<ComponentProps<'div'>, 'children' | 'danger
    * @default 'week'
    */
   view?: 'week' | 'day' | undefined
-  /** The day shown where there is room for one only, as `2026-11-03`. */
+  /** The day shown where there is room for one only, as `2026-11-03`, when your app keeps it. Needs `onDayChange`. */
   day?: string | undefined
-  /** The one at the start, while `day` is not set. Without it: today, or the first day. */
+  /**
+   * The day shown at first where there is room for one only, when the calendar keeps track itself.
+   * @default today, or the first day
+   */
   defaultDay?: string | undefined
+  /** Called with the day someone chose, as `2026-11-03`. */
   onDayChange?: ((day: string) => void) | undefined
 }
 
-/** Meetings of a week in columns of hours. On a narrow place one day, with buttons for the others. */
+/**
+ * Shows the meetings of a week in columns of hours. In a narrow place it shows one day, with buttons for the others.
+ * @renders `<div>`
+ */
 export function WeekCalendar({
   weekStart,
   days: count = 5,

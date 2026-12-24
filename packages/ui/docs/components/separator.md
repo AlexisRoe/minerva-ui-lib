@@ -24,9 +24,13 @@ import { Separator } from 'minerva-ui-lib/components/separator'
 
 ## Parts, props and states
 
-| Prop | Type | Default | Notes |
+<!-- props: components/separator -->
+
+| Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
-| `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | A vertical one is as high as the flex row it stands in. |
+| `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | `horizontal` separates what stands under each other, `vertical` what stands side by side. A vertical one is as high as the flex row it stands in. |
+
+<!-- /props -->
 
 Other props go to the `<div>`. Data attribute: `data-orientation`.
 

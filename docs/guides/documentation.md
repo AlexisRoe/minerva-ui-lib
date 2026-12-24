@@ -23,6 +23,7 @@ invalid?: boolean
 ```
 
 - Arguments of a function get `@param name - what for`. An argument that is an object is documented on its type.
+- A component says which element it renders with `@renders`, for example ``@renders `<nav>` ``.
 - These comments show up in the editor and in Storybook, so they mention nothing that only this repository knows, such as numbers of specs or ADRs.
 - A normal `/* … */` comment is for people who change the code. It says **why** something unusual is there.
 
@@ -30,15 +31,23 @@ invalid?: boolean
 
 Each component has one page, `packages/ui/docs/components/<name>.md`. Storybook shows it, and it ships with the package. Keep the eight questions and their order, as in [`button.md`](../../packages/ui/docs/components/button.md). Values belong in `tokens.ts` and general rules in `DESIGN.md` ([ADR 0033](../adr/0033-one-home-for-each-design-fact.md)).
 
+### Props tables
+
+`pnpm generate` writes them from the JSDoc, between `<!-- props: components/button -->` and `<!-- /props -->`. **Change the comment, never the table.** `pnpm check:generated` fails if a table is stale or a listed prop has no description.
+
+Only props the library declares itself are listed. If a prop from HTML or Base UI matters to people, declare it again in our type with a comment, as `Button` does with `render`. Rules and data attributes that belong to no single prop stay as text below the table.
+
 ## Stories
 
 A story answers "when do I use this?" for one variant.
 
 - Start with the use people need most. Then one story for each variant that has its own purpose.
 - One or two sentences above it: the likely use, not how it looks. "For an action that cannot be undone", not "A red button".
-- The code shown should be worth copying.
+- "Show code" shows what `render` returns, so write the JSX there and not in a helper such as `<Variants />`.
 - Real words from Minerva's world, invented people, `example.com`.
-- A story that only tests something stays out of the page, and still runs as a test.
+- A story that only tests something gets `tags: ['test-only']`. It stays off the page and still runs.
+- One Midnight example per page is enough, as the last of the variants. If it is the same example, use `OnPaper.extend({ globals: { ground: 'night' } })`.
+- Never rename the export of a story. It is part of its address, and tests use it.
 
 ## Markdown
 

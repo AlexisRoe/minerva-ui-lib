@@ -10,16 +10,26 @@ const SHORTEST = 30
 
 const LOCAL = /^(\d{4}-\d{2}-\d{2})T(\d{2}):(\d{2})(?::\d{2}(?:\.\d+)?)?$/
 
-/** `2026-11-02` as a time, or undefined if there is no such day. */
+/**
+ * Reads a day, so the calendar can count from it. Undefined if there is no such day.
+ * @param day - the day, as `2026-11-02`
+ */
 export function parseDay(day: string): number | undefined {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) return
   const time = Date.parse(`${day}T00:00:00Z`)
   return Number.isNaN(time) || isoDay(time) !== day ? undefined : time
 }
 
+/**
+ * Writes a time as its day, `2026-11-02`, the form in which days are compared.
+ * @param time - the time in milliseconds, read as UTC
+ */
 export const isoDay = (time: number): string => new Date(time).toISOString().slice(0, 10)
 
-/** `2026-11-02T10:30` as a time, or undefined if it cannot be read. A zone cannot be read either. */
+/**
+ * Reads a local time. Undefined if it cannot be read, and that includes a time with a zone.
+ * @param value - the local time, as `2026-11-02T10:30`
+ */
 export function parseLocal(value: string): number | undefined {
   const [, date = '', hour, minute] = LOCAL.exec(value) ?? []
   const day = parseDay(date)
@@ -27,25 +37,37 @@ export function parseLocal(value: string): number | undefined {
   return day + (Number(hour) * 60 + Number(minute)) * MINUTE
 }
 
+/** Anything with a start and an end, such as a meeting. */
 export interface Timed {
+  /** The local start, as `2026-11-02T10:00`. */
   start: string
+  /** The local end, as `2026-11-02T11:00`. */
   end: string
 }
 
+/** A meeting with its place on one day. */
 export interface Placed<Meeting> {
+  /** The meeting as the app passed it. */
   meeting: Meeting
-  /** The real times. `end` is undefined if it cannot be read or is not after the start. */
+  /** The real start, which may be on a day before. */
   start: number
+  /** The real end. Undefined if it cannot be read or is not after the start. */
   end: number | undefined
-  /** The room it takes on this day, in minutes from midnight. */
+  /** Where its room on this day begins, in minutes from midnight. */
   from: number
+  /** Where its room on this day ends. Never less than half an hour after `from`. */
   to: number
-  /** Meetings at the same time share the width: this one stands in `lane`, of `lanes`. */
+  /** Its place beside other meetings at the same time, from 0. */
   lane: number
+  /** How many places share the width. */
   lanes: number
 }
 
-/** The meetings of one day, in order. A meeting past midnight has a piece on each of its days. */
+/**
+ * Finds the place of each meeting on one day. A meeting past midnight has a piece on each of its days.
+ * @param meetings - all meetings, in any order. Those on other days are left out
+ * @param day - the day, as `parseDay` returns it
+ */
 export function placeDay<Meeting extends Timed>(meetings: readonly Meeting[], day: number): Placed<Meeting>[] {
   const placed: Placed<Meeting>[] = []
   for (const meeting of meetings) {
@@ -82,7 +104,12 @@ export function placeDay<Meeting extends Timed>(meetings: readonly Meeting[], da
 
 const hour = (value: number, otherwise: number): number => (Number.isFinite(value) ? Math.min(Math.max(Math.trunc(value), 0), 24) : otherwise)
 
-/** The hours to show: the wanted ones, and more if a meeting lies outside them. */
+/**
+ * The hours to show: the wanted ones, and more if a meeting lies outside them, so none is lost.
+ * @param placed - the meetings of all days in view
+ * @param startHour - the first hour the app asked for
+ * @param endHour - the hour at which the app wants the grid to end
+ */
 export function visibleHours(placed: readonly Pick<Placed<unknown>, 'from' | 'to'>[], startHour: number, endHour: number): { first: number; last: number } {
   const start = Math.min(hour(startHour, 0), 23)
   const end = Math.max(hour(endHour, 24), start + 1)
@@ -92,5 +119,10 @@ export function visibleHours(placed: readonly Pick<Placed<unknown>, 'from' | 'to
   }
 }
 
+/**
+ * Whether a meeting is going on, to mark it as the current one.
+ * @param meeting - its real start and end
+ * @param now - the time now. Without it, no meeting is the current one
+ */
 export const isNow = ({ start, end }: Pick<Placed<unknown>, 'start' | 'end'>, now: number | undefined): boolean =>
   now !== undefined && end !== undefined && start <= now && now < end

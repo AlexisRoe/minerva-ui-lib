@@ -7,9 +7,13 @@ import { cn } from '../lib/cn.ts'
  * readers and never catches the pointer. The column is Container's.
  */
 
+/** Every prop of `<div>`, except `children`. */
 export type GridRailsProps = Omit<ComponentProps<'div'>, 'children'>
 
-/** The two rails, over the full height of the nearest `relative` parent. Put it first in the page. */
+/**
+ * The two lines beside the content column. They fill the nearest `relative` parent.
+ * @renders `<div>`
+ */
 export function GridRails({ className, ...props }: GridRailsProps): ReactElement {
   return (
     <div data-slot="grid-rails" {...props} aria-hidden="true" className={cn('pointer-events-none absolute inset-0', className)}>
@@ -31,9 +35,14 @@ function Cross({ className }: { className: string }): ReactElement {
   )
 }
 
+/** Every prop of `<div>`, except `children`. */
 export type SectionRuleProps = Omit<ComponentProps<'div'>, 'children'>
 
-/** A hairline between two sections, edge to edge, with a plus where it crosses the rails. */
+/**
+ * Separates two sections, with a plus where it crosses the rails. It goes from edge to edge, so don't
+ * put it in a `Container`.
+ * @renders `<div>`
+ */
 export function SectionRule({ className, ...props }: SectionRuleProps): ReactElement {
   return (
     // Clipped sideways only: on a narrow screen half of each plus would make the page scroll.

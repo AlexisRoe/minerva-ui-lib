@@ -67,8 +67,59 @@ async function open(canvasElement: HTMLElement): Promise<HTMLElement> {
   return menu
 }
 
+/** A shortcut to the actions for one row, on right-click or a long press. The same actions are also behind a visible button. */
+export const OpenOnPaper = meta.story({
+  name: 'Actions for a row',
+  globals: { ground: 'paper' },
+  render: () => (
+    <ContextMenu>
+      <ContextMenuTrigger
+        tabIndex={0}
+        role="group"
+        aria-label="Invoice overdue, held"
+        className="rounded-lg bg-card p-6 font-body text-body text-card-foreground"
+      >
+        Invoice overdue. Right-click for actions.
+      </ContextMenuTrigger>
+      <ContextMenuContent>
+        <ContextMenuItem>
+          Copy link <ContextMenuShortcut>Ctrl C</ContextMenuShortcut>
+        </ContextMenuItem>
+        <ContextMenuCheckboxItem defaultChecked>Follow this email</ContextMenuCheckboxItem>
+        <ContextMenuSub>
+          <ContextMenuSubTrigger>Move to</ContextMenuSubTrigger>
+          <ContextMenuSubContent>
+            <ContextMenuItem>Quarantine</ContextMenuItem>
+            <ContextMenuItem>Archive</ContextMenuItem>
+          </ContextMenuSubContent>
+        </ContextMenuSub>
+        <ContextMenuSeparator />
+        <ContextMenuItem variant="destructive">Delete email</ContextMenuItem>
+      </ContextMenuContent>
+    </ContextMenu>
+  ),
+  play: async ({ canvasElement }) => {
+    await open(canvasElement)
+    await userEvent.keyboard('{End}')
+    await waitFor(() => expect(item('Delete email')).toHaveFocus())
+  },
+})
+
+/** The same menu in a Midnight view. */
+export const OpenOnMidnight = OpenOnPaper.extend({
+  name: 'Actions on Midnight',
+  globals: { ground: 'night' },
+  play: async ({ canvasElement }) => {
+    const menu = await open(canvasElement)
+    await expect(getComputedStyle(menu).boxShadow).toContain('rgb(53, 47, 75) 0px 0px 0px 1px')
+    await userEvent.keyboard('{End}')
+    await waitFor(() => expect(item('Delete email')).toHaveFocus())
+  },
+})
+
 /** Arrow keys, a submenu and Enter. Escape closes it. */
 export const Keyboard = meta.story({
+  tags: ['test-only'],
   name: 'Keyboard',
   render: () => <Row />,
   play: async ({ canvasElement }) => {
@@ -90,38 +141,15 @@ export const Keyboard = meta.story({
   },
 })
 
-export const Escape = meta.story({
+/** Escape closes the menu and returns focus to the row. */
+export const Escape = OpenOnPaper.extend({
+  tags: ['test-only'],
   name: 'Escape returns focus',
-  render: () => <Row />,
   play: async ({ canvasElement }) => {
     const menu = await open(canvasElement)
     await waitFor(() => expect(menu).toBeVisible())
     await userEvent.keyboard('{Escape}')
     await waitFor(() => expect(screen.queryByRole('menu')).toBeNull())
     await waitFor(() => expect(within(canvasElement).getByRole('group')).toHaveFocus())
-  },
-})
-
-/** Left open on the destructive item, so axe and the contrast check see its highlight. */
-export const OpenOnPaper = meta.story({
-  name: 'Open on Paper',
-  globals: { ground: 'paper' },
-  render: () => <Row />,
-  play: async ({ canvasElement }) => {
-    await open(canvasElement)
-    await userEvent.keyboard('{End}')
-    await waitFor(() => expect(item('Delete email')).toHaveFocus())
-  },
-})
-
-export const OpenOnMidnight = meta.story({
-  name: 'Open on Midnight',
-  globals: { ground: 'night' },
-  render: () => <Row />,
-  play: async ({ canvasElement }) => {
-    const menu = await open(canvasElement)
-    await expect(getComputedStyle(menu).boxShadow).toContain('rgb(53, 47, 75) 0px 0px 0px 1px')
-    await userEvent.keyboard('{End}')
-    await waitFor(() => expect(item('Delete email')).toHaveFocus())
   },
 })

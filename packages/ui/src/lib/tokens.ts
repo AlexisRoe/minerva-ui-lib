@@ -9,18 +9,24 @@
  * Every token has a role. Add one only when something uses it, and remove it with its last use.
  */
 
+/** The two grounds: `paper` is light, `night` is dark. */
 export type Ground = 'paper' | 'night'
 
+/** One colour of the palette. Components use semantic tokens, never these. */
 export interface ColorToken {
   /** Its name in words, or the token name when it has none. */
   readonly label: string
   /** Tailwind and CSS name without the prefix: `ink` is `--color-ink` and `text-ink`. */
   readonly name: string
+  /** Any CSS colour in hex or `rgba()`. */
   readonly value: string
+  /** What it is for, and what it is not for. */
   readonly role: string
+  /** The ground it belongs to. */
   readonly ground: Ground | 'both'
 }
 
+/** The palette. */
 export const colors: readonly ColorToken[] = [
   // Light system
   { label: 'Paper', name: 'paper', value: '#F4F4F4', ground: 'paper', role: 'The light ground, painted on body. Never a card fill.' },
@@ -158,28 +164,38 @@ export const colors: readonly ColorToken[] = [
   },
 ]
 
+/** A gradient from top to bottom. */
 export interface GradientToken {
+  /** CSS name without the prefix. */
   readonly name: string
   /** Colour token names, top to bottom. */
   readonly stops: readonly string[]
+  /** What it is for. */
   readonly role: string
 }
 
+/** Every gradient. */
 export const gradients: readonly GradientToken[] = [
   { name: 'primary', stops: ['ink-soft', 'ink'], role: 'The primary button.' },
   { name: 'violet', stops: ['violet', 'violet-light'], role: 'The violet CTA: the suggested next step on midnight.' },
   { name: 'violet-text', stops: ['violet', 'violet-pale'], role: 'Violet text on midnight.' },
 ]
 
+/** One voice of the typography. */
 export interface FontToken {
+  /** `display` is `--font-display` and `font-display`. */
   readonly name: string
+  /** The font and what replaces it while it loads. */
   readonly family: string
+  /** The weights that ship. */
   readonly weights: readonly number[]
+  /** What it is for. */
   readonly role: string
 }
 
 const INTER = "'Inter', ui-sans-serif, system-ui, sans-serif"
 
+/** Every font the library ships. */
 export const fonts: readonly FontToken[] = [
   { name: 'display', family: INTER, weights: [400, 600, 700], role: 'Every headline, section title and lesson name, at weight 600.' },
   { name: 'body', family: INTER, weights: [300], role: 'The body voice at 300: findings, recommendations, lesson text, labels.' },
@@ -188,18 +204,25 @@ export const fonts: readonly FontToken[] = [
   { name: 'mono', family: "'Roboto Mono', ui-monospace, SFMono-Regular, monospace", weights: [600], role: 'Step numerals in numbered card sequences.' },
 ]
 
+/** One text style: size, line height and weight belong together. */
 export interface TextToken {
+  /** Its name in words. */
   readonly label: string
+  /** `title` is `text-title`. */
   readonly name: string
   /** Pixels at a 16px root. Written to CSS in rem. */
   readonly size: number
+  /** Pixels at a 16px root. */
   readonly lineHeight: number
   /** Pixels, or undefined for normal. */
   readonly letterSpacing?: number
+  /** The name of a `FontToken`. */
   readonly font: string
+  /** One of the weights of that font. */
   readonly weight: number
 }
 
+/** Every text style, from large to small. */
 export const text: readonly TextToken[] = [
   { label: 'Display', name: 'display', size: 64, lineHeight: 70.4, font: 'display', weight: 600 },
   { label: 'Display Alt', name: 'display-alt', size: 57, lineHeight: 62.7, font: 'display', weight: 600 },
@@ -214,12 +237,17 @@ export const text: readonly TextToken[] = [
   { label: 'Step Numeral', name: 'mono', size: 14, lineHeight: 14, font: 'mono', weight: 600 },
 ]
 
+/** A token with one value, such as a radius. */
 export interface ScalarToken {
+  /** CSS name without the prefix. */
   readonly name: string
+  /** The CSS value. */
   readonly value: string
+  /** What it is for. */
   readonly role: string
 }
 
+/** Letter spacing. */
 export const tracking: readonly ScalarToken[] = [
   { name: 'tight', value: '-0.2px', role: 'Labels, card headings and table rows.' },
   { name: 'normal', value: 'normal', role: 'Running prose and every heading.' },
@@ -230,6 +258,7 @@ export const tracking: readonly ScalarToken[] = [
  * Spacing stays out of Tailwind's @theme (spec 5.1): --spacing-4 there would make p-4 4px.
  * These are plain :root variables. In classes use Tailwind's 4px scale: 10px is 2.5, 24px is 6.
  */
+/** Spaces, as plain CSS variables. */
 export const spacing: readonly ScalarToken[] = [
   { name: 'spacing-2', value: '2px', role: '2xs' },
   { name: 'spacing-4', value: '4px', role: 'xs' },
@@ -247,6 +276,7 @@ export const spacing: readonly ScalarToken[] = [
   { name: 'card-padding', value: '24px', role: 'Standard card padding.' },
 ]
 
+/** Corner radii. */
 export const radius: readonly ScalarToken[] = [
   { name: 'xs', value: '2px', role: 'Chip strip, micro-bar.' },
   { name: 'sm', value: '4px', role: 'Activity day cell.' },
@@ -257,6 +287,7 @@ export const radius: readonly ScalarToken[] = [
   { name: 'full', value: '9999px', role: 'Everything fully round: pills, avatars, switches, bars.' },
 ]
 
+/** Shadows and focus rings. */
 export const shadows: readonly ScalarToken[] = [
   { name: 'card', value: 'rgba(36, 36, 36, 0.7) 0px 1px 5px -4px, rgba(36, 36, 36, 0.05) 0px 4px 8px 0px', role: 'Card.' },
   {
@@ -284,21 +315,30 @@ export const shadows: readonly ScalarToken[] = [
  * these, never a colour token directly. Values name a colour token, or a raw CSS value where
  * spec 5.3 gives one.
  */
+/** A colour, shadow or fill named after its use. It follows the ground, so components use only these. */
 export interface SemanticToken {
+  /** `card` is `--card` and `bg-card`. */
   readonly name: string
+  /** Its value on Paper: a colour token, `gradient:` or `shadow:` with a name, or raw CSS. */
   readonly paper: string
+  /** Its value on Midnight, in the same forms. */
   readonly night: string
+  /** What it is for. */
   readonly role: string
   /** A fill is a colour or a gradient, used as `background`. Fills get no Tailwind colour class. */
   readonly kind?: 'fill'
 }
 
-/** What a semantic variable holds: a colour (a Tailwind colour class), a shadow or a fill. */
+/**
+ * What a semantic token holds: a colour (which gets a Tailwind class), a shadow or a fill.
+ * @param token - the token
+ */
 export function semanticKind(token: SemanticToken): 'color' | 'shadow' | 'fill' {
   if (token.kind === 'fill') return 'fill'
   return token.paper.startsWith('shadow:') ? 'shadow' : 'color'
 }
 
+/** Every semantic token. */
 export const semantic: readonly SemanticToken[] = [
   { name: 'background', paper: 'paper', night: 'night', role: 'The ground on body.' },
   {
@@ -366,13 +406,19 @@ export const semantic: readonly SemanticToken[] = [
  * `min` is 4.5 for text and 3 for controls and focus rings (WCAG 2.2 AA). A background may name a
  * gradient: then every stop is checked. Only pairs in contrast-exceptions.json may fail.
  */
+/** Two colours that meet in a component, and how much they must differ. */
 export interface ContrastPair {
+  /** The text or control: a colour token, or `shadow:` with the name of a focus ring. */
   readonly fg: string
+  /** What it lies on: a colour token, or `gradient:` with a name. */
   readonly bg: string
+  /** The lowest ratio: 4.5 for text, 3 for controls and focus rings. */
   readonly min: 4.5 | 3
+  /** Where people see it. */
   readonly use: string
 }
 
+/** Every pair the contrast check measures. Add one for each new use. */
 export const contrastPairs: readonly ContrastPair[] = [
   // Paper: text
   { fg: 'ink', bg: 'paper', min: 4.5, use: 'Headings and body on Paper' },
@@ -452,14 +498,19 @@ export const translucentBase: Readonly<Record<string, string>> = {
   'night-info-wash': 'night-card',
 }
 
+/** One step of the elevation order. */
 export interface Surface {
+  /** Higher lies on top of lower. */
   readonly level: string
+  /** The name of a colour token. */
   readonly color: string
+  /** The ground it belongs to. */
   readonly ground: Ground
+  /** What lies on this level. */
   readonly purpose: string
 }
 
-/* The elevation order on each ground. */
+/** The elevation order on each ground. */
 export const surfaces: readonly Surface[] = [
   { level: '0', color: 'paper', ground: 'paper', purpose: 'Body ground for Report, Respond, Understand and Educate.' },
   { level: '1', color: 'panel', ground: 'paper', purpose: 'Bands and table rows, such as the quarantine list.' },

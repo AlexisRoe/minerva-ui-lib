@@ -25,9 +25,13 @@ import { Container } from 'minerva-ui-lib/components/container'
 
 ## Parts, props and states
 
-| Prop | Type | Notes |
+<!-- props: components/container -->
+
+| Prop | Type | What it does |
 | --- | --- | --- |
 | `render` | element or function | Renders another element, such as `<main>`. |
+
+<!-- /props -->
 
 At most 1280px wide, with 16px at the sides, and 24px from 640px. Other props go to the element.
 

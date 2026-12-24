@@ -41,11 +41,35 @@ import { RadioGroup, RadioGroupItem } from 'minerva-ui-lib/components/radio-grou
 
 ## Parts, props and states
 
-| Part | Notes |
-| --- | --- |
-| `RadioGroup` | `value` and `onValueChange`, or `defaultValue`. `name`, `required`, `disabled`, `readOnly`. |
-| `RadioGroupItem` | `value` is required. `disabled` switches off one option. |
-| `FieldItem` | From `Field`. Wraps each option, so its label belongs to that option and not to the whole field. |
+<!-- props: components/radio-group -->
+
+| Part | Renders | What it is for |
+| --- | --- | --- |
+| `RadioGroup` | `<div role="radiogroup">` | Exactly one choice from a few options that should all be visible. Name it with `aria-labelledby`. |
+| `RadioGroupItem` | `<span role="radio">` | One option. Put it inside a `FieldLabel` with its text. |
+
+Props of `RadioGroup`:
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `value` | `Value` | | The `value` of the selected option, when your app decides. Needs `onValueChange`. |
+| `onValueChange` | `(value: Value, eventDetails: ChangeEventDetails) => void` | | Called with the `value` of the option people select. |
+| `defaultValue` | `Value` | | The `value` of the option selected at first, when the group keeps track itself. Leave it out when the choice matters. |
+| `name` | `string` | | Names the choice when the form is sent. Inside a `Field`, set it there. |
+| `required` | `boolean` | `false` | The form cannot be sent without a choice. |
+| `disabled` | `boolean` | `false` | Switches off every option. Write the reason beside the group. |
+| `readOnly` | `boolean` | `false` | People can read the choice, but not change it. |
+
+Props of `RadioGroupItem`:
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `value` | `unknown` | required | What the group reports when this option is selected. |
+| `disabled` | `boolean` | `false` | Switches off this one option. |
+
+<!-- /props -->
+
+`FieldItem` comes from `Field`. It wraps each option, so its label belongs to that option and not to the whole field.
 
 States as data attributes on each item: `data-checked`, `data-unchecked`, `data-disabled`, and `data-invalid` inside a `Field`.
 

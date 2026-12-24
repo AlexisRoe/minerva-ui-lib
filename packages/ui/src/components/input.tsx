@@ -14,9 +14,16 @@ const inputClasses = [
   'data-disabled:opacity-50',
 ].join(' ')
 
-export type InputProps = ComponentProps<typeof InputPrimitive>
+/** Every prop of `<input>`, and these. */
+export type InputProps = ComponentProps<typeof InputPrimitive> & {
+  /** Layout only, such as `max-w-xs`. A function gets the state of the field. */
+  className?: ComponentProps<typeof InputPrimitive>['className']
+}
 
-/** A single-line text input. Place it inside a Field, so it gets a label and error message. */
+/**
+ * A single line of text, such as an email address or a name. Place it inside a `Field`, so it gets a label and an error message.
+ * @renders `<input>`
+ */
 export function Input({ className, ...props }: InputProps): ReactElement {
   return <InputPrimitive data-slot="input" className={withClassName(inputClasses, className)} {...props} />
 }

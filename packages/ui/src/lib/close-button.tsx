@@ -3,11 +3,12 @@ import { type Context, createContext, type ReactElement, use } from 'react'
 import { IconButton, type IconButtonProps } from '../components/icon-button.tsx'
 
 /*
- * The name of the X in Dialog and Drawer. `MinervaProviders` fills it from the `ui` strings.
  * With `useTranslation` in Dialog itself, its bundle grew from 37 KB to 59 KB for one word.
  */
+/** The name of the X in Dialog and Drawer. `MinervaProviders` fills it from the `ui` strings. */
 export const CloseLabelContext: Context<string | null> = createContext<string | null>(null)
 
+/** Every prop of `IconButton`, except its name and its icon. */
 export type CloseButtonProps = Omit<IconButtonProps, 'aria-label' | 'aria-labelledby' | 'children'>
 
 /** The X. Pass it to `render` of a Close part. */

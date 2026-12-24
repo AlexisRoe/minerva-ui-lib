@@ -6,9 +6,13 @@ import { cn } from '../lib/cn.ts'
  * fill, because `muted` cannot be seen on Paper, and long values break instead of widening the page.
  */
 
+/** Every prop of `<code>`. */
 export type CodeProps = ComponentProps<'code'>
 
-/** A short piece of code, a header or an address, inside a sentence. */
+/**
+ * A short technical value inside a sentence, such as the name of an email header.
+ * @renders `<code>`
+ */
 export function Code({ className, ...props }: CodeProps): ReactElement {
   return (
     <code

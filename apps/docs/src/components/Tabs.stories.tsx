@@ -1,4 +1,4 @@
-import { Tabs, TabsContent, TabsList, TabsTrigger, type TabsVariant } from 'minerva-ui-lib/components/tabs'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from 'minerva-ui-lib/components/tabs'
 import { expect, userEvent, waitFor, within } from 'storybook/test'
 import preview from '../../.storybook/preview.tsx'
 
@@ -8,10 +8,21 @@ const meta = preview.meta({
   parameters: { layout: 'centered', grounds: ['paper', 'night'] },
 })
 
-function Email({ variant, orientation, fullWidth }: { variant?: TabsVariant; orientation?: 'horizontal' | 'vertical'; fullWidth?: boolean }) {
-  return (
-    <Tabs defaultValue="message" orientation={orientation} className={fullWidth ? 'w-72 text-foreground sm:w-lg' : 'w-72 text-foreground'}>
-      <TabsList aria-label="Email details" variant={variant} fullWidth={fullWidth}>
+/** Every tab has the same width, and together they fill the row. */
+async function even({ canvasElement }: { canvasElement: HTMLElement }): Promise<void> {
+  const canvas = within(canvasElement)
+  const widths = canvas.getAllByRole('tab').map((tab) => Math.round(tab.getBoundingClientRect().width))
+  await expect(new Set(widths).size).toBe(1)
+  await expect(canvas.getByRole('tablist').getBoundingClientRect().width).toBe(canvas.getByRole('tabpanel').getBoundingClientRect().width)
+}
+
+/** Views of the same thing, one at a time, inside a card or a part of the page. */
+export const OnPaper = meta.story({
+  name: 'Track',
+  globals: { ground: 'paper' },
+  render: () => (
+    <Tabs defaultValue="message" className="w-72 text-foreground">
+      <TabsList aria-label="Email details">
         <TabsTrigger value="message">Message</TabsTrigger>
         <TabsTrigger value="headers">Headers</TabsTrigger>
         <TabsTrigger value="links">Links</TabsTrigger>
@@ -20,13 +31,100 @@ function Email({ variant, orientation, fullWidth }: { variant?: TabsVariant; ori
       <TabsContent value="headers">Sent from a server in another country.</TabsContent>
       <TabsContent value="links">One link, to a new address.</TabsContent>
     </Tabs>
-  )
-}
+  ),
+})
+
+/** The views of a whole page, below its heading. */
+export const LineOnPaper = meta.story({
+  name: 'Line',
+  globals: { ground: 'paper' },
+  render: () => (
+    <Tabs defaultValue="message" className="w-72 text-foreground">
+      <TabsList aria-label="Email details" variant="line">
+        <TabsTrigger value="message">Message</TabsTrigger>
+        <TabsTrigger value="headers">Headers</TabsTrigger>
+        <TabsTrigger value="links">Links</TabsTrigger>
+      </TabsList>
+      <TabsContent value="message">Your parcel is waiting for you.</TabsContent>
+      <TabsContent value="headers">Sent from a server in another country.</TabsContent>
+      <TabsContent value="links">One link, to a new address.</TabsContent>
+    </Tabs>
+  ),
+})
+
+/** Two to four short labels on a phone or in a narrow card, where each tab should be easy to hit. */
+export const FullWidth = meta.story({
+  name: 'Full width',
+  globals: { ground: 'paper' },
+  render: () => (
+    <Tabs defaultValue="message" className="w-72 sm:w-lg text-foreground">
+      <TabsList aria-label="Email details" fullWidth>
+        <TabsTrigger value="message">Message</TabsTrigger>
+        <TabsTrigger value="headers">Headers</TabsTrigger>
+        <TabsTrigger value="links">Links</TabsTrigger>
+      </TabsList>
+      <TabsContent value="message">Your parcel is waiting for you.</TabsContent>
+      <TabsContent value="headers">Sent from a server in another country.</TabsContent>
+      <TabsContent value="links">One link, to a new address.</TabsContent>
+    </Tabs>
+  ),
+  play: even,
+})
+
+/** When there are many views, or their names are long, and there is room at the side. */
+export const Vertical = meta.story({
+  name: 'Vertical',
+  render: () => (
+    <Tabs defaultValue="message" orientation="vertical" className="w-72 text-foreground">
+      <TabsList aria-label="Email details" variant="line">
+        <TabsTrigger value="message">Message</TabsTrigger>
+        <TabsTrigger value="headers">Headers</TabsTrigger>
+        <TabsTrigger value="links">Links</TabsTrigger>
+      </TabsList>
+      <TabsContent value="message">Your parcel is waiting for you.</TabsContent>
+      <TabsContent value="headers">Sent from a server in another country.</TabsContent>
+      <TabsContent value="links">One link, to a new address.</TabsContent>
+    </Tabs>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await expect(canvas.getByRole('tablist')).toHaveAttribute('aria-orientation', 'vertical')
+    await userEvent.tab()
+    await userEvent.keyboard('{ArrowDown}')
+    await waitFor(() => expect(canvas.getByRole('tab', { name: 'Headers' })).toHaveFocus())
+  },
+})
+
+/** The same tabs in a Midnight view. */
+export const OnMidnight = OnPaper.extend({ name: 'Track on Midnight', globals: { ground: 'night' } })
+
+/** The line on Midnight, for the contrast check. */
+export const LineOnMidnight = LineOnPaper.extend({ tags: ['test-only'], name: 'Line on Midnight', globals: { ground: 'night' } })
+
+/** The line in full width, on Midnight. */
+export const FullWidthLine = meta.story({
+  tags: ['test-only'],
+  name: 'Full width, line',
+  globals: { ground: 'night' },
+  render: () => (
+    <Tabs defaultValue="message" className="w-72 sm:w-lg text-foreground">
+      <TabsList aria-label="Email details" fullWidth variant="line">
+        <TabsTrigger value="message">Message</TabsTrigger>
+        <TabsTrigger value="headers">Headers</TabsTrigger>
+        <TabsTrigger value="links">Links</TabsTrigger>
+      </TabsList>
+      <TabsContent value="message">Your parcel is waiting for you.</TabsContent>
+      <TabsContent value="headers">Sent from a server in another country.</TabsContent>
+      <TabsContent value="links">One link, to a new address.</TabsContent>
+    </Tabs>
+  ),
+  play: even,
+})
 
 /** Arrow keys move, Enter opens, and Tab goes on to the view, which shows its focus. */
-export const Keyboard = meta.story({
+export const Keyboard = OnPaper.extend({
+  tags: ['test-only'],
   name: 'Keyboard',
-  render: () => <Email />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     const headers = canvas.getByRole('tab', { name: 'Headers' })
@@ -41,38 +139,5 @@ export const Keyboard = meta.story({
     await userEvent.tab()
     await expect(canvas.getByRole('tabpanel')).toHaveFocus()
     await expect(getComputedStyle(canvas.getByRole('tabpanel')).outlineStyle).toBe('solid')
-  },
-})
-
-export const OnPaper = meta.story({ name: 'Track on Paper', globals: { ground: 'paper' }, render: () => <Email /> })
-export const OnMidnight = meta.story({ name: 'Track on Midnight', globals: { ground: 'night' }, render: () => <Email /> })
-export const LineOnPaper = meta.story({ name: 'Line on Paper', globals: { ground: 'paper' }, render: () => <Email variant="line" /> })
-export const LineOnMidnight = meta.story({ name: 'Line on Midnight', globals: { ground: 'night' }, render: () => <Email variant="line" /> })
-
-/** Every tab has the same width, and together they fill the row. */
-async function even({ canvasElement }: { canvasElement: HTMLElement }): Promise<void> {
-  const canvas = within(canvasElement)
-  const widths = canvas.getAllByRole('tab').map((tab) => Math.round(tab.getBoundingClientRect().width))
-  await expect(new Set(widths).size).toBe(1)
-  await expect(canvas.getByRole('tablist').getBoundingClientRect().width).toBe(canvas.getByRole('tabpanel').getBoundingClientRect().width)
-}
-export const FullWidth = meta.story({ name: 'Full width, track', globals: { ground: 'paper' }, render: () => <Email fullWidth />, play: even })
-export const FullWidthLine = meta.story({
-  name: 'Full width, line',
-  globals: { ground: 'night' },
-  render: () => <Email fullWidth variant="line" />,
-  play: even,
-})
-
-/** Up and Down move between the tabs. */
-export const Vertical = meta.story({
-  name: 'Vertical',
-  render: () => <Email orientation="vertical" variant="line" />,
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement)
-    await expect(canvas.getByRole('tablist')).toHaveAttribute('aria-orientation', 'vertical')
-    await userEvent.tab()
-    await userEvent.keyboard('{ArrowDown}')
-    await waitFor(() => expect(canvas.getByRole('tab', { name: 'Headers' })).toHaveFocus())
   },
 })

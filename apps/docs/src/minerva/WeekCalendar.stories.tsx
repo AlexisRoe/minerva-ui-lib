@@ -1,4 +1,6 @@
+import { Button } from 'minerva-ui-lib/components/button'
 import { WeekCalendar, type WeekCalendarProps } from 'minerva-ui-lib/minerva/week-calendar'
+import { useState } from 'react'
 import { expect, fn, userEvent, within } from 'storybook/test'
 import preview from '../../.storybook/preview.tsx'
 import { expectMeasures, slot } from '../measure.ts'
@@ -38,10 +40,17 @@ const meeting = (root: HTMLElement, title: string): HTMLElement => {
   return item
 }
 
+/** For someone who wants to see how full their week is. `now` marks today and the meeting that is going on. */
 export const OnPaper = meta.story({
-  name: 'On Paper',
+  name: 'A week on Paper',
   globals: { ground: 'paper', viewport: wide },
-  render: () => <Week />,
+  render: () => (
+    <div className="p-4">
+      <div className="rounded-xl bg-card py-4 text-card-foreground">
+        <WeekCalendar weekStart="2026-11-02" now="2026-11-02T10:20" startHour={9} endHour={17} meetings={meetings} />
+      </div>
+    </div>
+  ),
   play: async ({ canvas, canvasElement }) => {
     await expect(canvas.getAllByRole('region')).toHaveLength(5)
     await expect(within(canvas.getByRole('region', { name: 'Monday, November 2' })).getAllByRole('listitem')).toHaveLength(3)
@@ -66,25 +75,95 @@ export const OnPaper = meta.story({
   },
 })
 
-export const OnMidnight = meta.story({ name: 'On Midnight', globals: { ground: 'night', viewport: wide }, render: () => <Week /> })
-
-/** Two calls and a workshop at the same time, and one meeting after the hours that were asked for. */
-export const Overlap = meta.story({
-  name: 'At the same time',
+/** For a day view that people can choose, at every width. The buttons above it lead to the other days. */
+export const DayView = meta.story({
+  name: 'One day',
   globals: { ground: 'paper', viewport: wide },
   render: () => (
-    <Week
-      now="2026-11-03T14:00"
-      meetings={[
-        { id: 'a', title: 'Workshop', ...at(2, '10:00', '12:00') },
-        { id: 'b', title: 'First call', ...at(2, '10:30', '11:00') },
-        { id: 'c', title: 'Second call', ...at(2, '11:00', '11:30') },
-        { id: 'd', title: 'Alone', ...at(2, '13:00', '14:00') },
-        { id: 'e', title: 'Dinner', ...at(4, '19:00', '20:30') },
-        { id: 'f', title: 'No end', start: '2026-11-05T10:00', end: 'later' },
-        { id: 'g', title: 'Release', start: '2026-11-05T23:00', end: '2026-11-06T01:00' },
-      ]}
-    />
+    <div className="p-4">
+      <div className="rounded-xl bg-card py-4 text-card-foreground">
+        <WeekCalendar view="day" defaultDay="2026-11-04" weekStart="2026-11-02" startHour={9} endHour={17} meetings={meetings} />
+      </div>
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    await expect(canvas.getAllByRole('region').map((day) => day.dataset.date)).toEqual(['2026-11-04'])
+    await userEvent.click(canvas.getByRole('button', { name: 'Tue 3' }))
+    await expect(canvas.getByRole('region', { name: 'Tuesday, November 3' })).toBeVisible()
+  },
+})
+
+/** For teams that also work at the weekend. */
+export const SevenDays = meta.story({
+  name: 'Seven days',
+  globals: { ground: 'paper', viewport: wide },
+  render: () => (
+    <div className="p-4">
+      <div className="rounded-xl bg-card py-4 text-card-foreground">
+        <WeekCalendar days={7} weekStart="2026-11-02" startHour={9} endHour={17} meetings={meetings} />
+      </div>
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    await expect(canvas.getAllByRole('region')).toHaveLength(7)
+    await expect(canvas.getByRole('region', { name: 'Sunday, November 8' })).toBeVisible()
+  },
+})
+
+/** To go through the weeks. The buttons are yours, and they change `weekStart`. */
+export const WithToolbar = meta.story({
+  name: 'With a toolbar',
+  globals: { ground: 'paper', viewport: wide },
+  render: function Weeks() {
+    const weeks = ['2026-10-26', '2026-11-02', '2026-11-09']
+    const [index, setIndex] = useState(1)
+    return (
+      <div className="flex flex-col gap-4 p-4">
+        <div className="flex gap-2">
+          <Button variant="secondary" disabled={index === 0} onClick={() => setIndex(index - 1)}>
+            Previous week
+          </Button>
+          <Button variant="secondary" disabled={index === weeks.length - 1} onClick={() => setIndex(index + 1)}>
+            Next week
+          </Button>
+        </div>
+        <div className="rounded-xl bg-card py-4 text-card-foreground">
+          <WeekCalendar weekStart={weeks[index] ?? '2026-11-02'} startHour={9} endHour={17} meetings={meetings} />
+        </div>
+      </div>
+    )
+  },
+  play: async ({ canvas }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Next week' }))
+    await expect(canvas.getByRole('region', { name: 'Monday, November 9' })).toBeVisible()
+    await expect(canvas.getAllByText('No meetings')).toHaveLength(5)
+  },
+})
+
+/** What happens to unusual meetings: some at the same time, one after the last hour, one without an end, and one past midnight. */
+export const Overlap = meta.story({
+  name: 'Unusual meetings',
+  globals: { ground: 'paper', viewport: wide },
+  render: () => (
+    <div className="p-4">
+      <div className="rounded-xl bg-card py-4 text-card-foreground">
+        <WeekCalendar
+          weekStart="2026-11-02"
+          startHour={9}
+          endHour={17}
+          now="2026-11-03T14:00"
+          meetings={[
+            { id: 'a', title: 'Workshop', ...at(2, '10:00', '12:00') },
+            { id: 'b', title: 'First call', ...at(2, '10:30', '11:00') },
+            { id: 'c', title: 'Second call', ...at(2, '11:00', '11:30') },
+            { id: 'd', title: 'Alone', ...at(2, '13:00', '14:00') },
+            { id: 'e', title: 'Dinner', ...at(4, '19:00', '20:30') },
+            { id: 'f', title: 'No end', start: '2026-11-05T10:00', end: 'later' },
+            { id: 'g', title: 'Release', start: '2026-11-05T23:00', end: '2026-11-06T01:00' },
+          ]}
+        />
+      </div>
+    </div>
   ),
   play: async ({ canvasElement }) => {
     const box = (title: string): DOMRect => meeting(canvasElement, title).getBoundingClientRect()
@@ -102,19 +181,27 @@ export const Overlap = meta.story({
 
 const attack = '<img src=x onerror=alert(1)>'
 
-/** A title comes from whoever sent the invitation. An address that is not a page of the app is no link. */
+/** What an attack in an invitation looks like. The title stays text, and an address that is no page of the app makes no link. */
 export const Untrusted = meta.story({
   name: 'Hostile title',
   globals: { ground: 'paper', viewport: wide },
   render: () => (
-    <Week
-      meetings={[
-        { id: 'a', title: attack, ...at(2, '10:00', '11:00') },
-        { id: 'b', title: 'Pay\u202Etxt.exe', ...at(3, '10:00', '11:00') },
-        { id: 'c', title: 'Join now', href: 'data:text/html,x', ...at(4, '10:00', '11:00') },
-        { id: 'd', title: 'A'.repeat(400), ...at(5, '10:00', '11:00') },
-      ]}
-    />
+    <div className="p-4">
+      <div className="rounded-xl bg-card py-4 text-card-foreground">
+        <WeekCalendar
+          weekStart="2026-11-02"
+          now="2026-11-02T10:20"
+          startHour={9}
+          endHour={17}
+          meetings={[
+            { id: 'a', title: attack, ...at(2, '10:00', '11:00') },
+            { id: 'b', title: 'Pay\u202Etxt.exe', ...at(3, '10:00', '11:00') },
+            { id: 'c', title: 'Join now', href: 'data:text/html,x', ...at(4, '10:00', '11:00') },
+            { id: 'd', title: 'A'.repeat(400), ...at(5, '10:00', '11:00') },
+          ]}
+        />
+      </div>
+    </div>
   ),
   play: async ({ canvas, canvasElement }) => {
     await expect(canvas.getByText(attack)).toBeVisible()
@@ -126,10 +213,20 @@ export const Untrusted = meta.story({
   },
 })
 
+/** The same week on Midnight. */
+export const OnMidnight = OnPaper.extend({
+  name: 'A week on Midnight',
+  globals: { ground: 'night' },
+  play: async ({ canvas }) => {
+    await expect(canvas.getAllByRole('region')).toHaveLength(5)
+  },
+})
+
 const changed = fn()
 
 export const Narrow = meta.story({
   name: 'At 320px',
+  tags: ['test-only'],
   globals: { ground: 'paper', viewport: phone },
   render: () => <Week onDayChange={changed} days={7} />,
   play: async ({ canvas }) => {
@@ -152,7 +249,8 @@ export const Narrow = meta.story({
 
 /** Beside a panel the calendar is narrow while the window is wide. */
 export const OneDay = meta.story({
-  name: 'One day',
+  name: 'One day, asked for and in a narrow place',
+  tags: ['test-only'],
   globals: { ground: 'paper', viewport: wide },
   render: () => (
     <div className="flex flex-col">

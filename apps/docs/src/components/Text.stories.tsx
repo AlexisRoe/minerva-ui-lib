@@ -8,19 +8,6 @@ const meta = preview.meta({
   parameters: { layout: 'centered', grounds: ['paper', 'night'] },
 })
 
-function Example() {
-  return (
-    <div className="flex w-72 flex-col gap-4 sm:w-96">
-      <Text size="lead">Your team reported 12 emails.</Text>
-      <Text>Three of them were suspicious. Your security team has removed them from every inbox.</Text>
-      <Text size="label">Last report: Monday, 9:41</Text>
-      <Text size="caption" render={<span />}>
-        Times are in your time zone.
-      </Text>
-    </div>
-  )
-}
-
 /** Four sizes, all light. */
 async function check(canvasElement: HTMLElement): Promise<void> {
   const canvas = within(canvasElement)
@@ -30,16 +17,56 @@ async function check(canvasElement: HTMLElement): Promise<void> {
   await expect(texts.at(-1)?.tagName).toBe('SPAN')
 }
 
-export const OnPaper = meta.story({
-  name: 'On Paper',
-  globals: { ground: 'paper' },
-  render: () => <Example />,
+/** Anything people read, above all when it is longer than two lines. */
+export const Body = meta.story({
+  name: 'Body',
+  render: () => <Text className="max-w-prose">Three of them were suspicious. Your security team has removed them from every inbox.</Text>,
+})
+
+/** The one supporting sentence under a headline. */
+export const Lead = meta.story({
+  name: 'Lead',
+  render: () => <Text size="lead">Your team reported 12 emails.</Text>,
+})
+
+/** Short text beside controls, in lists and in tables. */
+export const Label = meta.story({
+  name: 'Label',
+  render: () => <Text size="label">Last report: Monday, 9:41</Text>,
+})
+
+/** A short addition that nobody needs in order to go on. */
+export const Caption = meta.story({
+  name: 'Caption',
+  render: () => <Text size="caption">Times are in your time zone.</Text>,
+})
+
+/** One or two explaining sentences beside something more important. Never for what people have to act on. */
+export const Muted = meta.story({
+  name: 'Less important',
+  render: () => <Text className="text-muted-foreground">You can change this later in the settings.</Text>,
+})
+
+/** Every size in a Midnight view. The last one is a `<span>`, for text inside another element. */
+export const OnMidnight = meta.story({
+  name: 'Sizes on Midnight',
+  globals: { ground: 'night' },
+  render: () => (
+    <div className="flex w-72 flex-col gap-4 sm:w-96">
+      <Text size="lead">Your team reported 12 emails.</Text>
+      <Text>Three of them were suspicious. Your security team has removed them from every inbox.</Text>
+      <Text size="label">Last report: Monday, 9:41</Text>
+      <Text size="caption" render={<span />}>
+        Times are in your time zone.
+      </Text>
+    </div>
+  ),
   play: async ({ canvasElement }) => check(canvasElement),
 })
 
-export const OnMidnight = meta.story({
-  name: 'On Midnight',
-  globals: { ground: 'night' },
-  render: () => <Example />,
+export const OnPaper = OnMidnight.extend({
+  name: 'Sizes on Paper',
+  tags: ['test-only'],
+  globals: { ground: 'paper' },
   play: async ({ canvasElement }) => check(canvasElement),
 })

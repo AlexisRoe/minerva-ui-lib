@@ -38,12 +38,35 @@ import {
 
 ## Parts, props and states
 
-| Part | Notes |
-| --- | --- |
-| `NumberField` | `value` and `onValueChange` (a number, or `null` when empty), or `defaultValue`. `min`, `max`, `step`, `largeStep`, `smallStep`, `format`, `locale`, `name`, `required`, `disabled`. |
-| `NumberFieldGroup` | Holds the input and the buttons. |
-| `NumberFieldInput` | The text input. |
-| `NumberFieldDecrement`, `NumberFieldIncrement` | The step buttons. Disabled at the limits. |
+<!-- props: components/number-field -->
+
+| Part | Renders | What it is for |
+| --- | --- | --- |
+| `NumberField` | `<div>` | An exact number that people type or step to, such as the days an email stays in quarantine. |
+| `NumberFieldGroup` | `<div>` | Holds the input and the buttons. |
+| `NumberFieldInput` | `<input>` | The text input. People can type a number as well as step to it. |
+| `NumberFieldDecrement` | `<button>` | One step down. Disabled at the lowest number. |
+| `NumberFieldIncrement` | `<button>` | One step up. Disabled at the highest number. |
+
+Props of `NumberField`:
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `value` | `number \| null` | | The number, when your app decides. `null` when the field is empty. Needs `onValueChange`. |
+| `onValueChange` | `(value: number \| null, eventDetails: ChangeEventDetails) => void` | | Called with the new number, or `null` when the field is empty. |
+| `defaultValue` | `number` | | The number at first, when the field keeps track itself. |
+| `min` | `number` | | The lowest number. A lower one is changed to it when focus leaves. |
+| `max` | `number` | | The highest number. A higher one is changed to it when focus leaves. |
+| `step` | `number \| 'any'` | `1` | How far the buttons and the arrow keys go. `any` turns off the check of the steps when the form is sent. |
+| `largeStep` | `number` | `10` | How far the arrow keys go with Shift. |
+| `smallStep` | `number` | `0.1` | How far the arrow keys go with Alt. |
+| `format` | `Intl.NumberFormatOptions` | | How the number reads, such as a unit or a percentage. The options of `Intl.NumberFormat`. |
+| `locale` | `Intl.LocalesArgument` | | The language the number is written in. Left out, it is the browser's. |
+| `name` | `string` | | Names the number when the form is sent. Inside a `Field`, set it there. |
+| `required` | `boolean` | `false` | The form cannot be sent without a number. |
+| `disabled` | `boolean` | `false` | Switches the field off. Write the reason beside it. |
+
+<!-- /props -->
 
 States as data attributes: the field's `data-invalid`, `data-disabled`, `data-touched`, `data-dirty`, `data-filled` and `data-focused`.
 

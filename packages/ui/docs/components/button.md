@@ -24,12 +24,16 @@ import { Button } from 'minerva-ui-lib/components/button'
 
 ## Parts, props and states
 
-| Prop | Type | Default | Notes |
+<!-- props: components/button -->
+
+| Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
-| `variant` | `'primary' \| 'secondary' \| 'ghost' \| 'destructive'` | `'primary'` | |
-| `disabled` | `boolean` | `false` | Write the reason beside it. |
+| `variant` | `'primary' \| 'secondary' \| 'ghost' \| 'destructive'` | `'primary'` | `primary` is the one call to action in a view. `secondary` is the paired alternative, white with a border. `ghost` is a quiet action without a fill. `destructive` confirms an action that cannot be undone, only inside a Dialog with `variant="alert"`. |
+| `disabled` | `boolean` | `false` | Switches the button off. Write the reason beside it. |
 | `render` | element or function | | Renders another element with the button's styles and behaviour. Not for links: they would be announced as buttons. |
 | `className` | string or function of state | | Layout only, such as `mt-6 w-full`. |
+
+<!-- /props -->
 
 Other props go to the `<button>` element. Data attributes: `data-variant`, `data-disabled`.
 

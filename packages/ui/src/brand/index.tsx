@@ -2,11 +2,12 @@ import type { ComponentProps, ReactElement } from 'react'
 import { cn } from '../lib/cn.ts'
 import { type Artwork, lockup, mark, markSmall } from './artwork.ts'
 
-/** Up to this height the mark is drawn in its simplified form (docs/components/logo.md). */
+/** Up to this height the mark is drawn in its simplified form. */
 const SMALL_MARK_UP_TO = 32
 /** The mark is at least 16px wide, the mark with the name at least 20px high. */
 const SMALLEST = { mark: 16, full: 20 } as const
 
+/** Every prop of `<svg>` except those that would change the drawing, and these. */
 export type LogoProps = Omit<ComponentProps<'svg'>, 'children' | 'dangerouslySetInnerHTML' | 'height' | 'width' | 'viewBox' | 'fill'> & {
   /**
    * `full` is the mark with the name, `mark` the mark alone.
@@ -19,15 +20,17 @@ export type LogoProps = Omit<ComponentProps<'svg'>, 'children' | 'dangerouslySet
    */
   title?: string | undefined
   /**
-   * The height in pixels. The width follows. At 32 and below, `mark` uses the simplified drawing.
+   * The height in pixels. The width follows. At least 20 for `full` and 16 for `mark`. At 32 and
+   * below, `mark` uses a simplified drawing.
    * @default 32
    */
   size?: number | undefined
 }
 
 /**
- * The Minerva logo, in the colour of the text around it: Ink on Paper, white on Midnight. It never
- * says whether an email is safe, and never stands inside a reported email (docs/components/logo.md).
+ * The Minerva logo, for the places where Minerva introduces itself. It never says whether an email is
+ * safe, and never stands inside a reported email.
+ * @renders `<svg>`
  */
 export function Logo({ variant = 'full', title, size = 32, className, ...props }: LogoProps): ReactElement {
   const drawing: Artwork = variant === 'full' ? lockup : size <= SMALL_MARK_UP_TO ? markSmall : mark

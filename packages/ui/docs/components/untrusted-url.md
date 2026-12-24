@@ -23,12 +23,16 @@ import { UntrustedUrl } from 'minerva-ui-lib/security'
 
 ## Parts, props and states
 
-| Prop | Type | Default | Notes |
+<!-- props: security/untrusted-url -->
+
+| Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
-| `url` | `string` | | The address exactly as it arrived. |
-| `maxLength` | `number` | `200` | Characters of path, query and fragment to show. The host is never cut. |
-| `copyable` | `boolean` | `true` | Shows the "Copy address" button. |
-| `className` | `string` | | Layout and type size. |
+| `url` | `string` | required | The address from the untrusted source, exactly as it arrived. |
+| `maxLength` | `number` | `200` | How many characters of path, query and fragment to show. The host is never cut. |
+| `copyable` | `boolean` | `true` | Shows the "Copy address" button, for people who pass the address on in a ticket or chat. |
+| `className` | `string` | | Layout and type size, such as `text-label`. |
+
+<!-- /props -->
 
 Every other `<span>` prop is passed on, except `children`, `dangerouslySetInnerHTML` and `dir`.
 
