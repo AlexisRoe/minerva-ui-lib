@@ -166,6 +166,9 @@ __screenshots__/
 .vitest-attachments/
 .vitest/
 
+# The files of a release (pnpm prepare:release release).
+/release/
+
 # Copied from the root by the package build (spec section 4, "Build").
 packages/ui/THIRD-PARTY-NOTICES.md
 packages/ui/.examples/
