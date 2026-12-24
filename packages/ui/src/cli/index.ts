@@ -15,7 +15,7 @@ const USAGE = `Usage: pnpm exec minerva-ui-lib <command>
            [--json]
   icons    Draw every app icon from one file
            --master <svg|png> [--small <file>] [--out <folder>] [--background <#hex>]
-           [--name <app name>] [--profile app|outlook-addin] [--check] [--force]`
+           [--tile <#hex>] [--name <app name>] [--profile app|outlook-addin] [--check] [--force]`
 
 /**
  * Runs one command.

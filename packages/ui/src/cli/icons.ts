@@ -18,6 +18,9 @@ const MIN_PNG_SIZE = 1024
 const MAX_FILE_BYTES = 5 * 1024 * 1024
 /** Generator version. Raise it when the output changes for the same input. */
 const GENERATOR = 2
+/** The proportions of the owner's app tile (assets/logo/minerva-app-tile.svg), as shares of its side. */
+const TILE_FILL = 0.62
+const TILE_RADIUS = 115 / 512
 
 /** Where the app runs. `outlook-addin` adds the sizes Outlook asks for. */
 export type Profile = 'app' | 'outlook-addin'
@@ -34,6 +37,11 @@ export interface IconOptions {
   out: string
   /** Fill behind the icons that must be opaque, as `#F4F4F4`. */
   background: string
+  /**
+   * Paints the artwork white on a tile in this colour, as `#242424`, for home screens and installed
+   * apps. Those icons are fixed pictures: unlike the favicon, they cannot react to a dark screen.
+   */
+  tile?: string | undefined
   /** The app's name in the web manifest. */
   name: string
   profile: Profile
@@ -107,15 +115,19 @@ async function load(path: string): Promise<Source> {
   return { bytes, isSvg, opaque, image, width, height }
 }
 
-/**
- * The favicon, with one rule that paints the artwork white on dark browser tabs (ADR 0017). Artwork
- * in several colours, with its own background or its own styles stays as it is: all white, it would
- * be a blot.
- */
-export function withDarkMode(svg: string, opaque = false): string {
+/** Artwork in several colours, with its own background or its own styles would be a blot in white. */
+function canBeWhite(svg: string, opaque: boolean): boolean {
   const paints = new Set([...svg.matchAll(/\b(?:fill|stroke|stop-color)\s*=\s*(["'])(.*?)\1/gi)].map((match) => (match[2] ?? '').trim().toLowerCase()))
   paints.delete('none')
-  if (opaque || paints.size > 1 || /<style\b|\sstyle\s*=/i.test(svg)) return svg
+  return !opaque && paints.size <= 1 && !/<style\b|\sstyle\s*=/i.test(svg)
+}
+
+/**
+ * The favicon, with one rule that paints the artwork white on dark browser tabs (ADR 0017). Artwork
+ * that cannot be white stays as it is.
+ */
+export function withDarkMode(svg: string, opaque = false): string {
+  if (!canBeWhite(svg, opaque)) return svg
   const rule = '<style>@media(prefers-color-scheme:dark){svg:not([fill]),[fill]:not([fill=none]){fill:#fff}[stroke]:not([stroke=none]){stroke:#fff}}</style>'
   return svg.replace(/<svg\b(?:[^>"']|"[^"]*"|'[^']*')*>/, (tag) => tag + rule)
 }
@@ -132,6 +144,26 @@ async function square(source: Source, size: number, fill: number, background?: s
   }).composite([{ input: artwork, left: Math.floor((size - width) / 2), top: Math.floor((size - height) / 2) }])
   const flat = background ? sharp(await canvas.png().toBuffer()).flatten({ background }) : canvas
   return flat.png({ compressionLevel: 9 }).toBuffer()
+}
+
+/** The same drawing in white. Its edges stay as smooth as they were. */
+async function inWhite(source: Source): Promise<Source> {
+  const sharp = await loadSharp()
+  const image = await sharp(source.image).ensureAlpha().linear([0, 0, 0, 1], [255, 255, 255, 0]).png().toBuffer()
+  return { ...source, image }
+}
+
+/** Cuts round corners. Phones do this themselves, a taskbar does not. */
+async function rounded(icon: Buffer, size: number): Promise<Buffer> {
+  const sharp = await loadSharp()
+  const shape = Buffer.from(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}"><rect width="${size}" height="${size}" rx="${size * TILE_RADIUS}"/></svg>`,
+  )
+  return sharp(icon)
+    .ensureAlpha()
+    .composite([{ input: shape, blend: 'dest-in' }])
+    .png({ compressionLevel: 9 })
+    .toBuffer()
 }
 
 /** Maskable icons keep the artwork inside a circle 80% as wide as the icon. */
@@ -162,6 +194,9 @@ export function toIco(images: { size: number; png: Buffer }[]): Buffer {
 export async function buildIcons(options: IconOptions): Promise<Map<string, Buffer>> {
   const master = await load(resolve(options.root, options.master))
   const small = options.small ? await load(resolve(options.root, options.small)) : master
+  if (options.tile && !(master.isSvg && canBeWhite(master.bytes.toString('utf8'), master.opaque))) {
+    throw new Error(`--tile needs an SVG in one colour, without a background or styles of its own. ${options.master} would become a white blot.`)
+  }
   const pick = (size: number): Source => (size <= 32 ? small : master)
   const files = new Map<string, Buffer>()
 
@@ -173,10 +208,17 @@ export async function buildIcons(options: IconOptions): Promise<Map<string, Buff
   for (const size of [16, 32, 48]) ico.push({ size, png: await square(pick(size), size, 1) })
   files.set('favicon.ico', toIco(ico))
 
-  files.set('apple-touch-icon.png', await square(master, 180, 0.76, options.background))
-  files.set('icons/icon-192.png', await square(master, 192, 0.92))
-  files.set('icons/icon-512.png', await square(master, 512, 0.92))
-  files.set('icons/maskable-512.png', await square(master, 512, maskableFill(master), options.background))
+  const { tile } = options
+  if (tile) {
+    const white = await inWhite(master)
+    files.set('apple-touch-icon.png', await square(white, 180, TILE_FILL, tile))
+    for (const size of [192, 512]) files.set(`icons/icon-${size}.png`, await rounded(await square(white, size, TILE_FILL, tile), size))
+    files.set('icons/maskable-512.png', await square(white, 512, maskableFill(master), tile))
+  } else {
+    files.set('apple-touch-icon.png', await square(master, 180, 0.76, options.background))
+    for (const size of [192, 512]) files.set(`icons/icon-${size}.png`, await square(master, size, 0.92))
+    files.set('icons/maskable-512.png', await square(master, 512, maskableFill(master), options.background))
+  }
 
   const icon = (src: string, sizes: string, purpose: string): object => ({ src, sizes, type: 'image/png', purpose })
   const manifest = {
@@ -202,9 +244,9 @@ export async function buildIcons(options: IconOptions): Promise<Map<string, Buff
 }
 
 async function inputHash(options: IconOptions): Promise<string> {
-  const { root, background, name, profile } = options
+  const { root, background, name, profile, tile } = options
   const parts = [sha256(await readFile(resolve(root, options.master))), options.small ? sha256(await readFile(resolve(root, options.small))) : '']
-  return sha256(JSON.stringify([GENERATOR, ...parts, background, name, profile]))
+  return sha256(JSON.stringify([GENERATOR, ...parts, background, name, profile, ...(tile ? [tile] : [])]))
 }
 
 async function readLock({ root, out }: IconOptions): Promise<Lock | undefined> {
@@ -259,21 +301,23 @@ export async function icons(args: readonly string[], root: string): Promise<numb
       small: { type: 'string' },
       out: { type: 'string', default: 'public' },
       background: { type: 'string', default: '#F4F4F4' },
+      tile: { type: 'string' },
       name: { type: 'string', default: 'Minerva' },
       profile: { type: 'string', default: 'app' },
       check: { type: 'boolean', default: false },
       force: { type: 'boolean', default: false },
     },
   })
-  const { master, small, background, name, profile, check, force } = values
+  const { master, small, background, tile, name, profile, check, force } = values
   if (!master) throw new UsageError('Pass the master file with --master.')
   if (!/^#[0-9a-f]{6}$/i.test(background)) throw new UsageError('--background must look like #F4F4F4.')
+  if (tile !== undefined && !/^#[0-9a-f]{6}$/i.test(tile)) throw new UsageError('--tile must look like #242424.')
   if (profile !== 'app' && profile !== 'outlook-addin') throw new UsageError('--profile must be app or outlook-addin.')
   insideProject(root, values.out)
   // One spelling in the lock file, whatever the operating system or a trailing slash.
   const out = values.out.replaceAll('\\', '/').replace(/(?<=.)\/+$/, '')
 
-  const options: IconOptions = { root, master, small, out, background, name, profile, force }
+  const options: IconOptions = { root, master, small, out, background, tile, name, profile, force }
   if (check) {
     const problems = await checkIcons(options)
     if (problems.length > 0) throw new Error(`Icons are out of date:\n- ${problems.join('\n- ')}\nRun the same command without --check.`)

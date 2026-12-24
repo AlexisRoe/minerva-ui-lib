@@ -107,6 +107,46 @@ describe('the favicon on dark browser tabs', () => {
   })
 })
 
+describe('--tile', () => {
+  const INK = [0x24, 0x24, 0x24, 255]
+  const WHITE = [255, 255, 255, 255]
+
+  it('paints the artwork white on the colour, for phones and installed apps', async () => {
+    expect(await icons('--master', 'mark.svg', '--tile', '#242424')).toBe(0)
+    for (const [name, size] of Object.entries({ 'apple-touch-icon': 180, 'icons/icon-192': 192, 'icons/icon-512': 512, 'icons/maskable-512': 512 })) {
+      expect(await pixel(`public/${name}.png`, size / 2, size / 2), name).toEqual(WHITE)
+      expect(await pixel(`public/${name}.png`, size / 2, 8), name).toEqual(INK)
+    }
+  })
+
+  it('rounds the corners only where the system does not cut the icon itself', async () => {
+    await icons('--master', 'mark.svg', '--tile', '#242424')
+    for (const name of ['icons/icon-192', 'icons/icon-512']) expect((await pixel(`public/${name}.png`, 0, 0))[3], name).toBe(0)
+    for (const name of ['apple-touch-icon', 'icons/maskable-512']) expect(await pixel(`public/${name}.png`, 0, 0), name).toEqual(INK)
+  })
+
+  it('leaves the favicon and the Outlook icons as they are', async () => {
+    const names = ['favicon.svg', 'favicon.ico', 'icons/outlook-80.png']
+    await icons('--master', 'mark.svg', '--profile', 'outlook-addin')
+    const before = names.map((name) => file(`public/${name}`))
+    expect(await icons('--master', 'mark.svg', '--profile', 'outlook-addin', '--tile', '#242424')).toBe(0)
+    expect(names.map((name) => file(`public/${name}`))).toEqual(before)
+  })
+
+  it('refuses artwork in several colours, which would become a white blot', async () => {
+    write('mark.svg', svg(pathWith({ fill: '#242424', d: 'M1 1H19V9H1Z' }) + pathWith({ fill: '#ff0000', d: 'M2 2H9V8H2Z' }), { viewBox: '0 0 20 10' }))
+    expect(await icons('--master', 'mark.svg', '--tile', '#242424')).toBe(1)
+    expect(errors.at(-1)).toContain('--tile needs an SVG in one colour')
+    expect(existsSync(join(root, 'public'))).toBe(false)
+  })
+
+  it('belongs to what --check compares', async () => {
+    await icons('--master', 'mark.svg', '--tile', '#242424')
+    expect(await icons('--master', 'mark.svg', '--tile', '#242424', '--check')).toBe(0)
+    expect(await icons('--master', 'mark.svg', '--check')).toBe(1)
+  })
+})
+
 describe('refusing', () => {
   it.each([...hostileSvgs, ['text', svg(element('text', {}, 'M'))]])('a master with %s, before anything is written', async (_name, source) => {
     write('mark.svg', source)
@@ -140,6 +180,7 @@ describe('refusing', () => {
   it.each([
     ['no master', []],
     ['a bad colour', ['--master', 'mark.svg', '--background', 'red']],
+    ['a bad tile', ['--master', 'mark.svg', '--tile', 'ink']],
     ['a bad profile', ['--master', 'mark.svg', '--profile', 'web']],
     ['an unknown option', ['--master', 'mark.svg', '--colour']],
   ])('%s, and shows how to call it', async (_name, args) => {
