@@ -23,7 +23,15 @@ import { Label } from 'minerva-ui-lib/components/label'
 
 ## Parts, props and states
 
-Every prop of `<label>`. It has no states of its own.
+<!-- props: components/label -->
+
+| Prop | Type | What it does |
+| --- | --- | --- |
+| `htmlFor` | `string` | The id of the control it names. Leave it out when the control is inside the label. |
+
+<!-- /props -->
+
+Every other prop of `<label>` works too. It has no states of its own.
 
 ## How do I adapt it?
 

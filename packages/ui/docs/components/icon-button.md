@@ -26,10 +26,18 @@ import { IconButton } from 'minerva-ui-lib/components/icon-button'
 
 ## Parts, props and states
 
-| Prop | Type | Default | Notes |
+<!-- props: components/icon-button -->
+
+| Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
-| `aria-label` | `string` | required | What it does. Or `aria-labelledby` with the id of an element. |
-| `variant` | as in `Button` | `'ghost'` | |
+| `aria-label` | `string` | | What the button does, in words: "Close", not "Cross". Required, unless `aria-labelledby` names the button. |
+| `aria-labelledby` | `string` | | The id of the element that names the button, instead of `aria-label`. |
+| `variant` | `'primary' \| 'secondary' \| 'ghost' \| 'destructive'` | `'ghost'` | How much the button stands out, as in `Button`. `destructive` only in a Dialog with `variant="alert"`. |
+| `disabled` | `boolean` | `false` | Switches the button off. Write the reason beside it. |
+| `render` | element or function | | Renders another element with the button's styles and behaviour. Not for links: they would be announced as buttons. |
+| `className` | string or function of state | | Layout only, such as `mt-6 w-full`. |
+
+<!-- /props -->
 
 Every other `Button` prop works too. It is 36px square, and 44px on touch screens.
 

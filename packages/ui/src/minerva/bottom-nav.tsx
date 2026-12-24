@@ -8,9 +8,14 @@ import { SafeLink, type SafeLinkProps } from '../security/safe-link.tsx'
  * label never touches its edge.
  */
 
+/** Every prop of `<nav>`. */
 export type BottomNavProps = ComponentProps<'nav'>
 
-/** Three to five main places at the bottom of an app made only for phones. Named "Main" unless you set `aria-label`. */
+/**
+ * The three to five main places of an app made only for phones. It stays 8px above the bottom edge
+ * while the page scrolls, and is named "Main" unless you set `aria-label`.
+ * @renders `<nav>` with a list
+ */
 export function BottomNav({ className, children, ...props }: BottomNavProps): ReactElement {
   const { t } = useTranslation('ui')
   return (
@@ -29,14 +34,18 @@ export function BottomNav({ className, children, ...props }: BottomNavProps): Re
   )
 }
 
+/** The props of `SafeLink`, and these. */
 export type BottomNavItemProps = SafeLinkProps & {
-  /** 20px. */
+  /** The picture of the place, as an icon of 20px: `<CalendarIcon size={20} />`. The label beside it gives the name. */
   icon: ReactNode
-  /** Marks the place people are in. */
+  /** Marks the place people are in. Set it from the current address, for one item only. */
   active?: boolean | undefined
 }
 
-/** One place: an icon and one short word. The target is checked, as in Link. */
+/**
+ * One place: an icon and one short word. The target is checked, as in `Link`.
+ * @renders `<li>` with `<a>`
+ */
 export function BottomNavItem({ icon, active = false, className, children, ...props }: BottomNavItemProps): ReactElement {
   return (
     <li className="min-w-0 flex-1">

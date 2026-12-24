@@ -11,23 +11,77 @@ import { cn, withClassName } from '../lib/cn.ts'
  * from the `ui` namespace.
  */
 
-export type NumberFieldProps = ComponentProps<typeof NumberFieldPrimitive.Root>
+/** Every prop of `<div>`, and these. */
+export type NumberFieldProps = ComponentProps<typeof NumberFieldPrimitive.Root> & {
+  /** The number, when your app decides. `null` when the field is empty. Needs `onValueChange`. */
+  value?: number | null | undefined
+  /** Called with the new number, or `null` when the field is empty. */
+  onValueChange?: ComponentProps<typeof NumberFieldPrimitive.Root>['onValueChange']
+  /** The number at first, when the field keeps track itself. */
+  defaultValue?: number | undefined
+  /** The lowest number. A lower one is changed to it when focus leaves. */
+  min?: number | undefined
+  /** The highest number. A higher one is changed to it when focus leaves. */
+  max?: number | undefined
+  /**
+   * How far the buttons and the arrow keys go. `any` turns off the check of the steps when the form is sent.
+   * @default 1
+   */
+  step?: number | 'any' | undefined
+  /**
+   * How far the arrow keys go with Shift.
+   * @default 10
+   */
+  largeStep?: number | undefined
+  /**
+   * How far the arrow keys go with Alt.
+   * @default 0.1
+   */
+  smallStep?: number | undefined
+  /** How the number reads, such as a unit or a percentage. The options of `Intl.NumberFormat`. */
+  format?: Intl.NumberFormatOptions | undefined
+  /** The language the number is written in. Left out, it is the browser's. */
+  locale?: Intl.LocalesArgument | undefined
+  /** Names the number when the form is sent. Inside a `Field`, set it there. */
+  name?: string | undefined
+  /**
+   * The form cannot be sent without a number.
+   * @default false
+   */
+  required?: boolean | undefined
+  /**
+   * Switches the field off. Write the reason beside it.
+   * @default false
+   */
+  disabled?: boolean | undefined
+}
 
-/** A number with steps. `min`, `max` and `step` set the limits, `format` how it reads. */
+/**
+ * An exact number that people type or step to, such as the days an email stays in quarantine.
+ * @renders `<div>`
+ */
 export function NumberField({ className, ...props }: NumberFieldProps): ReactElement {
   return <NumberFieldPrimitive.Root data-slot="number-field" className={withClassName('w-full', className)} {...props} />
 }
 
+/** Every prop of `<div>`, and `render`. */
 export type NumberFieldGroupProps = ComponentProps<typeof NumberFieldPrimitive.Group>
 
-/** Holds the input and its two buttons. */
+/**
+ * Holds the input and the buttons.
+ * @renders `<div>`
+ */
 export function NumberFieldGroup({ className, ...props }: NumberFieldGroupProps): ReactElement {
   return <NumberFieldPrimitive.Group data-slot="number-field-group" className={withClassName('relative w-full', className)} {...props} />
 }
 
+/** Every prop of `<input>`, and `render`. */
 export type NumberFieldInputProps = ComponentProps<typeof NumberFieldPrimitive.Input>
 
-/** The text input. People can type a number as well as step to it. */
+/**
+ * The text input. People can type a number as well as step to it.
+ * @renders `<input>`
+ */
 export function NumberFieldInput({ className, ...props }: NumberFieldInputProps): ReactElement {
   const { t } = useTranslation('ui')
   return (
@@ -52,9 +106,13 @@ const step = [
   'data-disabled:pointer-events-none data-disabled:opacity-50',
 ].join(' ')
 
+/** Every prop of `<button>`, and `render`. */
 export type NumberFieldDecrementProps = ComponentProps<typeof NumberFieldPrimitive.Decrement>
 
-/** One step down. */
+/**
+ * One step down. Disabled at the lowest number.
+ * @renders `<button>`
+ */
 export function NumberFieldDecrement({ className, ...props }: NumberFieldDecrementProps): ReactElement {
   const { t } = useTranslation('ui')
   return (
@@ -69,9 +127,13 @@ export function NumberFieldDecrement({ className, ...props }: NumberFieldDecreme
   )
 }
 
+/** Every prop of `<button>`, and `render`. */
 export type NumberFieldIncrementProps = ComponentProps<typeof NumberFieldPrimitive.Increment>
 
-/** One step up. */
+/**
+ * One step up. Disabled at the highest number.
+ * @renders `<button>`
+ */
 export function NumberFieldIncrement({ className, ...props }: NumberFieldIncrementProps): ReactElement {
   const { t } = useTranslation('ui')
   return (

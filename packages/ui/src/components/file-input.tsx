@@ -13,12 +13,36 @@ const fileClasses = [
   'file:font-body file:text-label file:font-light file:text-secondary-foreground pointer-coarse:file:min-h-9',
 ].join(' ')
 
+/** Every prop of `<input type="file">`, except `value`: browsers do not let a page set one. */
 export type FileInputProps = Omit<InputProps, 'type' | 'value' | 'defaultValue' | 'onValueChange'> & {
   /** Which files the picker offers, such as `.eml,.msg`. A hint only: check the file on the server. */
   accept?: string | undefined
+  /**
+   * Lets people pick several files.
+   * @default false
+   */
+  multiple?: boolean | undefined
+  /** Opens the camera on a phone: `user` for the front one, `environment` for the back one. */
+  capture?: boolean | 'user' | 'environment' | undefined
+  /** Names the file when the form is sent. Inside a `Field`, set it there. */
+  name?: string | undefined
+  /**
+   * The form cannot be sent without a file.
+   * @default false
+   */
+  required?: boolean | undefined
+  /**
+   * Switches the input off. Write the reason beside it.
+   * @default false
+   */
+  disabled?: boolean | undefined
 }
 
-/** Picks a file from the person's device. Read the files in `onChange`. */
+/**
+ * Picks a file from the person's device, such as a saved email. Read the files in `onChange`, from
+ * `event.target.files`.
+ * @renders `<input type="file">`
+ */
 export function FileInput({ className, ...props }: FileInputProps): ReactElement {
   return <Input {...props} data-slot="file-input" type="file" className={withClassName(fileClasses, className)} />
 }

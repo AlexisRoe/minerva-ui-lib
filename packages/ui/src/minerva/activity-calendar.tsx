@@ -16,17 +16,22 @@ const DAY = 86_400_000
 const parse = (date: string): Date => new Date(`${date}T00:00:00Z`)
 const iso = (date: Date): string => date.toISOString().slice(0, 10)
 
+/** Every prop of `<button>`, except `children`, and these. */
 export type ActivityDayCellProps = Omit<ComponentProps<'button'>, 'children' | 'dangerouslySetInnerHTML' | 'type' | 'onSelect'> & {
   /** The day, as `2026-12-23`. */
   date: string
   /** How many emails the whole team reported on that day. */
   reports: number
+  /** Marks the day as the chosen one. */
   selected?: boolean | undefined
-  /** Makes the day a button. */
+  /** Called with the day when someone chooses it, and makes the day a button. Leave it out for a day that only shows. */
   onSelect?: ((date: string) => void) | undefined
 }
 
-/** One day of the team's calendar. ActivityCalendar places them; use it alone only in a legend. */
+/**
+ * One day of the team's calendar. `ActivityCalendar` places them; use it alone only in a legend.
+ * @renders `<span>`, or `<button>` with `onSelect`
+ */
 export function ActivityDayCell({ date, reports, selected = false, onSelect, className, onClick, ref, ...rest }: ActivityDayCellProps): ReactElement | null {
   const { children: _children, dangerouslySetInnerHTML: _html, ...props } = rest as ComponentProps<'button'>
   const { t, i18n } = useTranslation('ui')
@@ -68,14 +73,15 @@ export function ActivityDayCell({ date, reports, selected = false, onSelect, cla
   })
 }
 
+/** Every prop of `<div>`, except `children`, and these. */
 export type ActivityCalendarProps = Omit<ComponentProps<'div'>, 'children' | 'dangerouslySetInnerHTML'> & {
   /** The month, as `2026-12`. */
   month: string
   /** Reports of the whole team per day: `{ '2026-12-03': 4 }`. Days left out have none. */
   totals: Readonly<Record<string, number>>
-  /** The selected day, as `2026-12-03`. */
+  /** The chosen day, as `2026-12-03`. Without it, the sentence below the calendar gives the total of the month. */
   selected?: string | undefined
-  /** Makes the days buttons. Leave it out for a calendar that only shows. */
+  /** Called with the day someone chose, and makes the days buttons. Leave it out for a calendar that only shows. */
   onSelectedChange?: ((date: string) => void) | undefined
   /**
    * The first column: 1 is Monday, 0 or 7 is Sunday.
@@ -96,8 +102,8 @@ function weeksOf(month: string, weekStartsOn: number): (string | undefined)[][] 
 const steps: Readonly<Record<string, number>> = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }
 
 /**
- * What a team reported in one month. Totals only: it never shows who reported. Arrow keys move
- * between the days, and Tab leaves the calendar.
+ * What a team reported in one month, day by day. Totals only: it never shows who reported.
+ * @renders `<div>` with a table
  */
 export function ActivityCalendar({ month, totals, selected, onSelectedChange, weekStartsOn = 1, className, ...rest }: ActivityCalendarProps): ReactElement {
   const { children: _children, dangerouslySetInnerHTML: _html, ...props } = rest as ComponentProps<'div'>

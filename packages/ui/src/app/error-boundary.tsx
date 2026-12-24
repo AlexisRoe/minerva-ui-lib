@@ -6,7 +6,9 @@ import { Button } from '../components/button.tsx'
 import { uiEn } from '../i18n/ui.en.ts'
 import { StatusPage } from '../lib/status-page.tsx'
 
+/** What `AppErrorBoundary` takes. */
 export interface AppErrorBoundaryProps {
+  /** The part of the app it guards. */
   children?: ReactNode
   /** Receives what was thrown. Send it to the app's error log; it is never shown. */
   onError?: ((error: unknown, info: ErrorInfo) => void) | undefined
@@ -16,9 +18,13 @@ export interface AppErrorBoundaryProps {
   i18n?: I18n | undefined
 }
 
+/** What the class behind `AppErrorBoundary` needs, with the default page filled in. */
 interface BoundaryProps {
+  /** The part of the app it guards. */
   children: ReactNode
+  /** Receives what was thrown. */
   onError: AppErrorBoundaryProps['onError']
+  /** What to show instead. `reset` tries again. */
   fallback: (reset: () => void) => ReactNode
 }
 
@@ -52,7 +58,7 @@ function ErrorPage({ i18n }: { i18n: I18n | undefined }): ReactElement {
 
 /**
  * Catches what a component throws while rendering, and shows a calm page with a way on. Details
- * go to `onError`, never to the screen (spec section 7). `MinervaProviders` includes one, and
+ * go to `onError`, never to the screen. `MinervaProviders` includes one, and
  * `createRouter` shows the same page for errors in routes and loaders.
  */
 export function AppErrorBoundary({ children, onError, fallback, i18n }: AppErrorBoundaryProps): ReactElement {

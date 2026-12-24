@@ -13,9 +13,13 @@ import { cn } from '../lib/cn.ts'
  * is one row at every width and stays in view while the page scrolls.
  */
 
+/** Every prop of `<header>`. */
 export type SiteNavProps = ComponentProps<'header'>
 
-/** The bar at the top of every page. Put a SkipLink before it. */
+/**
+ * The bar at the top of every page of a website. One row that stays in view while the page scrolls.
+ * @renders `<header>`
+ */
 export function SiteNav({ className, ...props }: SiteNavProps): ReactElement {
   return (
     <header
@@ -29,33 +33,49 @@ export function SiteNav({ className, ...props }: SiteNavProps): ReactElement {
   )
 }
 
+/** Every prop of `<div>`. */
 export type SiteNavBrandProps = ComponentProps<'div'>
 
-/** The logo, usually inside a link to the start page. */
+/**
+ * Holds the logo, in a link to the start page.
+ * @renders `<div>`
+ */
 export function SiteNavBrand({ className, ...props }: SiteNavBrandProps): ReactElement {
   return <div data-slot="site-nav-brand" className={cn('flex shrink-0 items-center', className)} {...props} />
 }
 
+/** Every prop of `<div>`. */
 export type SiteNavLinksProps = ComponentProps<'div'>
 
-/** The main sections: a NavigationMenu. Below 1024px it is hidden, and SiteNavMenu holds them. */
+/**
+ * The main sections: a `NavigationMenu`. Hidden below 1024px, where `SiteNavMenu` holds them.
+ * @renders `<div>`
+ */
 export function SiteNavLinks({ className, ...props }: SiteNavLinksProps): ReactElement {
   return <div data-slot="site-nav-links" className={cn('flex min-w-0 justify-center max-lg:hidden', className)} {...props} />
 }
 
+/** Every prop of `<div>`. */
 export type SiteNavActionsProps = ComponentProps<'div'>
 
-/** Language select, sign-in, the one primary action, and SiteNavMenu at the end. */
+/**
+ * Language select, sign-in, the one primary button, and `SiteNavMenu` last.
+ * @renders `<div>`
+ */
 export function SiteNavActions({ className, ...props }: SiteNavActionsProps): ReactElement {
   return <div data-slot="site-nav-actions" className={cn('flex shrink-0 items-center gap-2', className)} {...props} />
 }
 
+/** The content of the menu. */
 export type SiteNavMenuProps = {
-  /** The same sections as in SiteNavLinks, and whatever else has no room in the bar. */
+  /** The same sections as in `SiteNavLinks`, and whatever else has no room in the bar. */
   children: ReactNode
 }
 
-/** The menu button below 1024px, and the drawer it opens. Following a link closes the drawer. */
+/**
+ * The way to the sections below 1024px, and only there. A link in it closes the drawer.
+ * @renders a button and a `Drawer`
+ */
 export function SiteNavMenu({ children }: SiteNavMenuProps): ReactElement {
   const { t } = useTranslation('ui')
   const [open, setOpen] = useState(false)

@@ -27,12 +27,39 @@ import { Slider, SliderControl, SliderLabel, SliderValue } from 'minerva-ui-lib/
 
 ## Parts, props and states
 
-| Part | Notes |
-| --- | --- |
-| `Slider` | `value` and `onValueChange`, or `defaultValue`. `min`, `max`, `step`, `largeStep`, `format`, `name`, `disabled`. An array of two values makes a range. |
-| `SliderLabel` | The visible name. |
-| `SliderValue` | The current number, formatted with `format`. |
-| `SliderControl` | The track and the thumbs. `getAriaLabel(index)` names each thumb of a range, `getAriaValueText` words the value. |
+<!-- props: components/slider -->
+
+| Part | Renders | What it is for |
+| --- | --- | --- |
+| `Slider` | `<div>` | A number from a range, where the rough position matters more than the exact figure. An array of two values makes a range with two thumbs. |
+| `SliderLabel` | `<div>` | The slider's visible name. |
+| `SliderValue` | `<output>` | The current number, formatted with the slider's `format`. |
+| `SliderControl` | `<div>` | The track and its thumbs, which people drag. With two thumbs, name each one with `getAriaLabel`. |
+
+Props of `Slider`:
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `value` | `Value` | | The number, when your app decides. An array of two makes a range. Needs `onValueChange`. |
+| `onValueChange` | `(value: Value extends number ? number : Value, eventDetails: ChangeEventDetails) => void` | | Called with the new number, or the new range, at every step while dragging. |
+| `onValueCommitted` | `(value: Value extends number ? number : Value, eventDetails: CommitEventDetails) => void` | | Called once, when dragging ends. Save here. |
+| `defaultValue` | `Value` | | The number at first, when the slider keeps track itself. An array of two makes a range. |
+| `min` | `number` | `0` | The lowest number. |
+| `max` | `number` | `100` | The highest number. |
+| `step` | `number` | `1` | The distance between two numbers people can choose. |
+| `largeStep` | `number` | `10` | How far Page Up and Page Down go. |
+| `format` | `Intl.NumberFormatOptions` | | How the number reads, such as a unit. The options of `Intl.NumberFormat`. |
+| `name` | `string` | | Names the number when the form is sent. Inside a `Field`, set it there. |
+| `disabled` | `boolean` | `false` | Switches the slider off. Write the reason beside it. |
+
+Props of `SliderControl`:
+
+| Prop | Type | What it does |
+| --- | --- | --- |
+| `getAriaLabel` | `(index: number) => string` | Names each thumb of a range for screen readers. Gets the position of the thumb: 0 or 1. |
+| `getAriaValueText` | `(formattedValue: string, value: number, index: number) => string` | Puts the value of a thumb into words for screen readers, such as "30 days". |
+
+<!-- /props -->
 
 States as data attributes: `data-dragging`, `data-disabled`. Horizontal only.
 

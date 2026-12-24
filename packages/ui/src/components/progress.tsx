@@ -11,9 +11,35 @@ import { withClassName } from '../lib/cn.ts'
  *   pulses. Under reduced motion it stands still at half strength, so it never looks finished.
  */
 
-export type ProgressProps = ComponentProps<typeof ProgressPrimitive.Root>
+/** Every prop of `<div>`, and these. */
+export type ProgressProps = ComponentProps<typeof ProgressPrimitive.Root> & {
+  /** How far it has come, from `min` to `max`. `null` while nobody knows. */
+  value: number | null
+  /**
+   * Where the bar is empty.
+   * @default 0
+   */
+  min?: number | undefined
+  /**
+   * Where the bar is full, such as the number of steps.
+   * @default 100
+   */
+  max?: number | undefined
+  /** How the number reads. The options of `Intl.NumberFormat`. Left out, it is a percentage. */
+  format?: Intl.NumberFormatOptions | undefined
+  /**
+   * The language the number is written in.
+   * @default the app's language
+   */
+  locale?: Intl.LocalesArgument | undefined
+  /** Puts the value into words for screen readers, such as "3 of 5 lessons". */
+  getAriaValueText?: ComponentProps<typeof ProgressPrimitive.Root>['getAriaValueText']
+}
 
-/** How far something has come. `value` is `null` while nobody knows. The track comes after the children. */
+/**
+ * Shows how far something has come that takes more than a few seconds, such as a file being checked.
+ * @renders `<div role="progressbar">` and the track
+ */
 export function Progress({ className, children, getAriaValueText, locale, ...props }: ProgressProps): ReactElement {
   const { t, i18n } = useTranslation('ui')
   return (
@@ -35,16 +61,27 @@ export function Progress({ className, children, getAriaValueText, locale, ...pro
   )
 }
 
+/** Every prop of `<span>`, and `render`. */
 export type ProgressLabelProps = ComponentProps<typeof ProgressPrimitive.Label>
 
-/** The visible name. Without it, set `aria-label` on Progress. */
+/**
+ * Names the bar. Without it, set `aria-label` on `Progress`.
+ * @renders `<span>`
+ */
 export function ProgressLabel({ className, ...props }: ProgressLabelProps): ReactElement {
   return <ProgressPrimitive.Label data-slot="progress-label" className={withClassName('', className)} {...props} />
 }
 
-export type ProgressValueProps = ComponentProps<typeof ProgressPrimitive.Value>
+/** Every prop of `<span>`, and this one. */
+export type ProgressValueProps = ComponentProps<typeof ProgressPrimitive.Value> & {
+  /** A function that writes the number yourself, such as "3 of 5". Left out, it follows `format`. */
+  children?: ComponentProps<typeof ProgressPrimitive.Value>['children']
+}
 
-/** The number, formatted with Progress's `format`. Empty while the value is unknown. */
+/**
+ * The number, formatted with the `format` of `Progress`. Empty while nobody knows the value.
+ * @renders `<span>`
+ */
 export function ProgressValue({ className, children, ...props }: ProgressValueProps): ReactElement {
   return (
     <ProgressPrimitive.Value data-slot="progress-value" className={withClassName('ml-auto font-interface tabular-nums', className)} {...props}>

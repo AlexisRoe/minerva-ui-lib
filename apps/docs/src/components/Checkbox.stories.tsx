@@ -1,5 +1,7 @@
 import { Checkbox } from 'minerva-ui-lib/components/checkbox'
 import { Field, FieldDescription, FieldError, FieldLabel } from 'minerva-ui-lib/components/field'
+import { Label } from 'minerva-ui-lib/components/label'
+import { useState } from 'react'
 import { expect, userEvent, within } from 'storybook/test'
 import preview from '../../.storybook/preview.tsx'
 
@@ -35,9 +37,140 @@ function Choices() {
   )
 }
 
-/** Unchecked, checked and mixed. Space toggles, and so does a click on the label. */
+/** One yes-or-no choice, saved with the form. The label goes around the box, so the words can be clicked too. */
 export const OnPaper = meta.story({
-  name: 'Checkbox on Paper',
+  name: 'One choice',
+  globals: { ground: 'paper' },
+  render: () => (
+    <div className="w-72 rounded-xl bg-card p-6 shadow-card">
+      <Field name="notify">
+        <FieldLabel className="flex items-center gap-2">
+          <Checkbox />
+          Tell the reporter
+        </FieldLabel>
+        <FieldDescription>They get one short email.</FieldDescription>
+      </Field>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const box = within(canvasElement).getByRole('checkbox', { name: 'Tell the reporter' })
+    await userEvent.click(within(canvasElement).getByText('Tell the reporter'))
+    await expect(box).toHaveAttribute('aria-checked', 'true')
+  },
+})
+
+/** Several choices from a short list, in a `<fieldset>` whose `<legend>` asks the question. */
+export const Several = meta.story({
+  name: 'Several choices',
+  render: () => (
+    <fieldset className="flex w-72 flex-col gap-3 rounded-xl bg-card p-6 shadow-card">
+      <legend className="contents font-body text-label font-light">Who gets the summary?</legend>
+      <Field name="administrators">
+        <FieldLabel className="flex items-center gap-2">
+          <Checkbox defaultChecked />
+          Administrators
+        </FieldLabel>
+      </Field>
+      <Field name="leads">
+        <FieldLabel className="flex items-center gap-2">
+          <Checkbox />
+          Team leads
+        </FieldLabel>
+      </Field>
+    </fieldset>
+  ),
+  play: async ({ canvasElement }) => {
+    const group = within(within(canvasElement).getByRole('group', { name: 'Who gets the summary?' }))
+    await expect(group.getAllByRole('checkbox')).toHaveLength(2)
+  },
+})
+
+/** One box for a whole list. `indeterminate` says that only some of the choices below are checked. */
+export const Mixed = meta.story({
+  name: 'All, some or none',
+  render: function Teams() {
+    const [finance, setFinance] = useState(true)
+    const [legal, setLegal] = useState(false)
+    const setAll = (checked: boolean) => {
+      setFinance(checked)
+      setLegal(checked)
+    }
+    return (
+      <div className="flex w-72 flex-col gap-3 rounded-xl bg-card p-6 shadow-card">
+        <Label>
+          <Checkbox checked={finance && legal} indeterminate={finance !== legal} onCheckedChange={setAll} />
+          All teams
+        </Label>
+        <Label className="ml-6">
+          <Checkbox checked={finance} onCheckedChange={setFinance} />
+          Finance
+        </Label>
+        <Label className="ml-6">
+          <Checkbox checked={legal} onCheckedChange={setLegal} />
+          Legal
+        </Label>
+      </div>
+    )
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const all = canvas.getByRole('checkbox', { name: 'All teams' })
+    await expect(all).toHaveAttribute('aria-checked', 'mixed')
+    await userEvent.click(canvas.getByRole('checkbox', { name: 'Legal' }))
+    await expect(all).toHaveAttribute('aria-checked', 'true')
+    await userEvent.click(all)
+    await expect(canvas.getByRole('checkbox', { name: 'Finance' })).toHaveAttribute('aria-checked', 'false')
+  },
+})
+
+/** When the form cannot go on without a yes. The message says what to confirm. */
+export const Invalid = meta.story({
+  render: () => (
+    <div className="w-72 rounded-xl bg-card p-6 shadow-card">
+      <Field invalid name="agree">
+        <FieldLabel className="flex items-center gap-2">
+          <Checkbox required />I checked the sender
+        </FieldLabel>
+        <FieldError>Confirm that you checked the sender.</FieldError>
+      </Field>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const box = within(canvasElement).getByRole('checkbox', { name: 'I checked the sender' })
+    await expect(box).toHaveAttribute('aria-invalid', 'true')
+    await expect(box).toHaveAccessibleDescription(/Check this: Confirm/)
+    await expect(getComputedStyle(box).boxShadow).toBe('rgb(198, 40, 40) 0px 0px 0px 2px inset')
+  },
+})
+
+/** When people cannot change the choice. The words and the reason stay readable. */
+export const Disabled = meta.story({
+  render: () => (
+    <div className="w-72 rounded-xl bg-card p-6 shadow-card">
+      <Field disabled name="audit">
+        <FieldLabel className="flex items-center gap-2">
+          <Checkbox defaultChecked />
+          Log every release
+        </FieldLabel>
+        <FieldDescription>Required by your organisation.</FieldDescription>
+      </Field>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const box = within(canvasElement).getByRole('checkbox', { name: 'Log every release' })
+    await expect(box).toHaveAttribute('aria-disabled', 'true')
+    await userEvent.click(within(canvasElement).getByText('Log every release'))
+    await expect(box).toHaveAttribute('aria-checked', 'true')
+    await expect(getComputedStyle(within(canvasElement).getByText('Log every release')).opacity).toBe('1')
+  },
+})
+
+/** The same choice in a Midnight view. */
+export const OnMidnight = OnPaper.extend({ name: 'On Midnight', globals: { ground: 'night' } })
+
+/** Unchecked, checked and mixed. Space toggles, and so does a click on the label. */
+export const Keyboard = meta.story({
+  tags: ['test-only'],
   globals: { ground: 'paper' },
   render: () => <Choices />,
   play: async ({ canvasElement }) => {
@@ -63,53 +196,12 @@ export const OnPaper = meta.story({
 })
 
 /** On Midnight the checked box is white, never violet: that marks the suggested next step. */
-export const OnMidnight = meta.story({
-  name: 'Checkbox on Midnight',
+export const StatesOnMidnight = meta.story({
+  name: 'States on Midnight',
+  tags: ['test-only'],
   globals: { ground: 'night' },
   render: () => <Choices />,
   play: async ({ canvasElement }) => {
     await expect(getComputedStyle(within(canvasElement).getByRole('checkbox', { name: 'Keep a copy' })).backgroundColor).toBe('rgb(255, 255, 255)')
-  },
-})
-
-/** Invalid: the ring on the box, and the message read with it. */
-export const Invalid = meta.story({
-  render: () => (
-    <div className="w-72 rounded-xl bg-card p-6 shadow-card">
-      <Field invalid name="agree">
-        <FieldLabel className="flex items-center gap-2">
-          <Checkbox required />I checked the sender
-        </FieldLabel>
-        <FieldError>Confirm that you checked the sender.</FieldError>
-      </Field>
-    </div>
-  ),
-  play: async ({ canvasElement }) => {
-    const box = within(canvasElement).getByRole('checkbox', { name: 'I checked the sender' })
-    await expect(box).toHaveAttribute('aria-invalid', 'true')
-    await expect(box).toHaveAccessibleDescription(/Check this: Confirm/)
-    await expect(getComputedStyle(box).boxShadow).toBe('rgb(198, 40, 40) 0px 0px 0px 2px inset')
-  },
-})
-
-/** Disabled: the box dims, the label and the reason do not. */
-export const Disabled = meta.story({
-  render: () => (
-    <div className="w-72 rounded-xl bg-card p-6 shadow-card">
-      <Field disabled name="audit">
-        <FieldLabel className="flex items-center gap-2">
-          <Checkbox defaultChecked />
-          Log every release
-        </FieldLabel>
-        <FieldDescription>Required by your organisation.</FieldDescription>
-      </Field>
-    </div>
-  ),
-  play: async ({ canvasElement }) => {
-    const box = within(canvasElement).getByRole('checkbox', { name: 'Log every release' })
-    await expect(box).toHaveAttribute('aria-disabled', 'true')
-    await userEvent.click(within(canvasElement).getByText('Log every release'))
-    await expect(box).toHaveAttribute('aria-checked', 'true')
-    await expect(getComputedStyle(within(canvasElement).getByText('Log every release')).opacity).toBe('1')
   },
 })

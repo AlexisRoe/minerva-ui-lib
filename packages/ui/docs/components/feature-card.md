@@ -36,13 +36,19 @@ import {
 
 ## Parts, props and states
 
-| Part | Renders | Notes |
+<!-- props: minerva/feature-card -->
+
+| Part | Renders | What it is for |
 | --- | --- | --- |
-| `FeatureCard` | `<div>` | 24px padding, 32px between copy and view. |
-| `FeatureCardHeader` | `<div>` | The copy. |
-| `FeatureCardTitle` | `<div>` | `render` makes it a heading. |
-| `FeatureCardDescription` | `<p>` | |
-| `FeatureCardView` | `<div>` | A piece of the real interface. |
+| `FeatureCard` | `<div>` | Introduces one thing: a capability, a team summary, a lesson. Copy first, a product view beneath. |
+| `FeatureCardHeader` | `<div>` | The copy: an `InfoFlag` if you need one, the title and the description. |
+| `FeatureCardTitle` | `<div>` | The name of the thing. Make it a heading of the right level: `render={(props) => <h3 {...props} />}`. |
+| `FeatureCardDescription` | `<p>` | What it does for people, in one or two sentences. |
+| `FeatureCardView` | `<div>` | The product view: a piece of the real interface, such as a calendar or a list. |
+
+<!-- /props -->
+
+The card has 24px of padding, and 32px between the copy and the view.
 
 ## How do I adapt it?
 

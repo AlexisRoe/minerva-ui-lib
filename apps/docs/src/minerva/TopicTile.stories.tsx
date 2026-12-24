@@ -1,5 +1,6 @@
 import { BookOpenIcon, DoorOpenIcon, GlobeIcon, KeyRoundIcon, MailWarningIcon, UsbIcon } from 'minerva-ui-lib/icons'
 import { TopicTile, TopicTileIcon, TopicTileTitle } from 'minerva-ui-lib/minerva/topic-tile'
+import { MemoryRouter, Link as RouterLink } from 'react-router'
 import { expect, userEvent } from 'storybook/test'
 import preview from '../../.storybook/preview.tsx'
 import { expectMeasures, slot } from '../measure.ts'
@@ -10,6 +11,7 @@ const meta = preview.meta({
   parameters: { grounds: ['paper', 'night'] },
 })
 
+/** Where each topic leads, and its icon. */
 const topics = [
   { name: 'Phishing', href: '/topics/phishing', Icon: MailWarningIcon },
   { name: 'Passwords', href: '/topics/passwords', Icon: KeyRoundIcon },
@@ -19,8 +21,11 @@ const topics = [
   { name: 'Security terms', href: '/topics/security-terms', Icon: BookOpenIcon },
 ]
 
-function Topics() {
-  return (
+/** For the start page of the lessons, where people pick a topic. The tiles are a list, so a screen reader says how many there are. */
+export const OnPaper = meta.story({
+  name: 'A grid of topics on Paper',
+  globals: { ground: 'paper' },
+  render: () => (
     <ul className="grid list-none grid-cols-2 gap-6 p-6 sm:grid-cols-3 lg:grid-cols-6">
       {topics.map(({ name, href, Icon }) => (
         <li key={name}>
@@ -33,13 +38,7 @@ function Topics() {
         </li>
       ))}
     </ul>
-  )
-}
-
-export const OnPaper = meta.story({
-  name: 'On Paper',
-  globals: { ground: 'paper' },
-  render: () => <Topics />,
+  ),
   play: async ({ canvas, canvasElement }) => {
     await expectMeasures(slot(canvasElement, 'topic-tile'), {
       fill: '#FFFFFF',
@@ -58,4 +57,70 @@ export const OnPaper = meta.story({
   },
 })
 
-export const OnMidnight = meta.story({ name: 'On Midnight', globals: { ground: 'night' }, render: () => <Topics /> })
+/** To lead from another page to one topic, such as from an answer to a report. */
+export const OneTopic = meta.story({
+  name: 'One topic',
+  parameters: { layout: 'centered' },
+  render: () => (
+    <TopicTile href="/topics/passwords" className="w-36">
+      <TopicTileIcon>
+        <KeyRoundIcon size={20} />
+      </TopicTileIcon>
+      <TopicTileTitle>Passwords</TopicTileTitle>
+    </TopicTile>
+  ),
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('link', { name: 'Passwords' })).toHaveAttribute('href', '/topics/passwords')
+  },
+})
+
+/** For a topic that someone has finished. Say it in words, never with a colour or a score. */
+export const Done = meta.story({
+  name: 'A topic that is done',
+  parameters: { layout: 'centered' },
+  render: () => (
+    <TopicTile href="/topics/phishing" className="w-36">
+      <TopicTileIcon>
+        <MailWarningIcon size={20} />
+      </TopicTileIcon>
+      <TopicTileTitle>Phishing, done</TopicTileTitle>
+    </TopicTile>
+  ),
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('link', { name: 'Phishing, done' })).toBeVisible()
+  },
+})
+
+/** In an app with a router, so a topic opens without a reload. The target is still checked. */
+export const WithRouter = meta.story({
+  name: 'With React Router',
+  parameters: { layout: 'centered' },
+  render: () => (
+    <TopicTile href="/topics/usb-sticks" className="w-36" render={(props) => <RouterLink {...props} to={props.href ?? '/'} />}>
+      <TopicTileIcon>
+        <UsbIcon size={20} />
+      </TopicTileIcon>
+      <TopicTileTitle>USB sticks</TopicTileTitle>
+    </TopicTile>
+  ),
+  decorators: [
+    (Story) => (
+      <MemoryRouter>
+        <Story />
+      </MemoryRouter>
+    ),
+  ],
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('link', { name: 'USB sticks' })).toHaveAttribute('href', '/topics/usb-sticks')
+  },
+})
+
+/** The same grid on Midnight. */
+export const OnMidnight = OnPaper.extend({
+  name: 'A grid of topics on Midnight',
+  globals: { ground: 'night' },
+  play: async ({ canvas, canvasElement }) => {
+    await expectMeasures(slot(canvasElement, 'topic-tile'), { fill: '#15142E' })
+    await expect(canvas.getAllByRole('link')).toHaveLength(topics.length)
+  },
+})

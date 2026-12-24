@@ -9,6 +9,7 @@ const meta = preview.meta({
 })
 
 const senders = Array.from({ length: 20 }, (_, i) => `sender-${i + 1}@example.com`)
+const weeks = Array.from({ length: 12 }, (_, i) => `Week ${i + 1}`)
 
 function Example() {
   return (
@@ -22,8 +23,8 @@ function Example() {
       </ScrollArea>
       <ScrollArea aria-label="Weeks" className="rounded-lg bg-card shadow-card">
         <div className="flex w-max gap-4 p-3 pb-4">
-          {senders.slice(0, 12).map((sender, i) => (
-            <span key={sender}>Week {i + 1}</span>
+          {weeks.map((week) => (
+            <span key={week}>{week}</span>
           ))}
         </div>
         <ScrollBar orientation="horizontal" />
@@ -53,16 +54,48 @@ async function check(canvasElement: HTMLElement): Promise<void> {
   await expect(short).not.toHaveFocus()
 }
 
+/** A long list beside other things. The height cuts through a line, so people see that there is more. */
+export const Vertical = meta.story({
+  name: 'A long list',
+  render: () => (
+    <ScrollArea aria-label="Senders" className="h-40 w-72 rounded-lg bg-card font-body text-label font-light shadow-card">
+      <ul className="flex flex-col gap-2 p-3">
+        {senders.map((sender) => (
+          <li key={sender}>{sender}</li>
+        ))}
+      </ul>
+    </ScrollArea>
+  ),
+})
+
+/** For a row that has to stay one row, such as weeks in order. A table scrolls sideways by itself. */
+export const Horizontal = meta.story({
+  name: 'Sideways',
+  render: () => (
+    <ScrollArea aria-label="Weeks" className="w-72 rounded-lg bg-card font-body text-label font-light shadow-card">
+      <div className="flex w-max gap-4 p-3 pb-4">
+        {weeks.map((week) => (
+          <span key={week}>{week}</span>
+        ))}
+      </div>
+      <ScrollBar orientation="horizontal" />
+    </ScrollArea>
+  ),
+})
+
+/** A list, a row, and a box where everything fits. */
 export const OnPaper = meta.story({
+  tags: ['test-only'],
   name: 'On Paper',
   globals: { ground: 'paper' },
   render: () => <Example />,
   play: async ({ canvasElement }) => check(canvasElement),
 })
 
-export const OnMidnight = meta.story({
+/** The same three boxes on Midnight. */
+export const OnMidnight = OnPaper.extend({
+  tags: ['test-only'],
   name: 'On Midnight',
   globals: { ground: 'night' },
-  render: () => <Example />,
   play: async ({ canvasElement }) => check(canvasElement),
 })

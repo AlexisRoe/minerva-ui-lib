@@ -28,16 +28,39 @@ import { WeekCalendar } from 'minerva-ui-lib/minerva/week-calendar'
 
 ## Parts, props and states
 
-| Prop | Type | Default | Notes |
+<!-- props: minerva/week-calendar WeekCalendar WeekMeeting -->
+
+| Part | Renders | What it is for |
+| --- | --- | --- |
+| `WeekCalendar` | `<div>` | Shows the meetings of a week in columns of hours. In a narrow place it shows one day, with buttons for the others. |
+| `WeekMeeting` | | One meeting. |
+
+Props of `WeekCalendar`:
+
+| Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
-| `weekStart` | `string` | | The first day, `2026-11-02`. |
-| `days` | `number` | `5` | 1 to 7. |
-| `meetings` | `WeekMeeting[]` | | `id`, `title`, `start`, `end`, and `href` to make it a link. |
-| `now` | `string` | | `2026-11-02T10:20`. Marks today, the line and the current meeting. |
-| `startHour`, `endHour` | `number` | `8`, `18` | A meeting outside them adds the hours it needs. |
+| `weekStart` | `string` | required | The first day, as `2026-11-02`. |
+| `days` | `number` | `5` | How many days, from 1 to 7. |
+| `meetings` | `readonly WeekMeeting[]` | required | The meetings to show, in any order. Those outside the week are left out. |
+| `now` | `string` | | The local time now, as `2026-11-02T10:20`. Marks today, the time and the current meeting. Update it every minute. |
+| `startHour` | `number` | `8` | The first hour. A meeting before it adds the hours it needs. |
+| `endHour` | `number` | `18` | The hour at which the grid ends. A meeting after it adds the hours it needs. |
 | `view` | `'week' \| 'day'` | `'week'` | `day` shows one day at every width. |
-| `day`, `defaultDay` | `string` | today, or the first day | The day shown where there is room for one. |
-| `onDayChange` | `(day: string) => void` | | |
+| `day` | `string` | | The day shown where there is room for one only, as `2026-11-03`, when your app keeps it. Needs `onDayChange`. |
+| `defaultDay` | `string` | today, or the first day | The day shown at first where there is room for one only, when the calendar keeps track itself. |
+| `onDayChange` | `(day: string) => void` | | Called with the day someone chose, as `2026-11-03`. |
+
+Props of `WeekMeeting`:
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `id` | `string` | required | Tells the meetings apart, so it is different for each one. |
+| `title` | `string` | required | What the meeting is called. Shown as text, whatever it contains. |
+| `start` | `string` | required | When it starts, as a local time without a zone: `2026-11-02T10:00`. |
+| `end` | `string` | required | When it ends, written like `start`. If it cannot be read or is not after the start, only the start is shown. |
+| `href` | `string` | | Makes the meeting a link to a page of your app. Never an address from the invitation. |
+
+<!-- /props -->
 
 All times are local, without a zone: `2026-11-02T10:00`. Convert them to the reader's zone first.
 

@@ -24,14 +24,24 @@ import { InfoFlag } from 'minerva-ui-lib/minerva/info-flag'
 
 ## Parts, props and states
 
-It has no props of its own. All `<span>` props are passed on. Paper only.
+<!-- props: minerva/info-flag -->
+
+| Part | Renders | What it is for |
+| --- | --- | --- |
+| `InfoFlag` | `<span>` | A small editorial note, such as "New lesson". Never a verdict, never a call to action. Paper only. |
+
+<!-- /props -->
+
+It has no props of its own. All `<span>` props are passed on.
 
 ## How do I adapt it?
 
-1. Place it with `className`, such as above the title of a `FeatureCard`.
+1. Put it above the title of a `FeatureCard`, or beside a name in a list.
+2. Place it with `className`, such as `className="ml-2"`.
 
 ## What must stay as it is, and why?
 
+- Keep it to two or three words. It stays on one line, so a sentence would not fit.
 - Info Blue always stands on its own wash, here and in an info `Alert`. Never use it for a verdict or an action.
 
 ## Keyboard and screen reader

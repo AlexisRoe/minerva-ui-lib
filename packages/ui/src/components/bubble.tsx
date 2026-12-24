@@ -10,23 +10,28 @@ import { cn } from '../lib/cn.ts'
  * - No `tinted` variant: it mixes a colour that is no token. No BubbleReactions.
  */
 
+/** How much a bubble stands out. */
 export type BubbleVariant = 'default' | 'secondary' | 'muted' | 'outline' | 'ghost' | 'destructive'
 
+/** Every prop of `<div>`, and these. */
 export type BubbleProps = ComponentProps<'div'> & {
   /**
-   * How much it stands out. `ghost` has no fill and takes the full width, for a long answer.
-   * `destructive` is for a message that failed, never for the verdict on an email.
+   * How much it stands out. Never for the verdict on an email.
    * @default 'default'
    */
   variant?: BubbleVariant | undefined
   /**
-   * The side it stands on. Inside a Message it follows the message.
+   * The side it stands on. Inside a `Message` it follows the message.
    * @default 'start'
    */
   align?: 'start' | 'end' | undefined
 }
 
-/** One thing that somebody said. Put the words in a BubbleContent. */
+/**
+ * One thing that somebody said. At most four fifths of the width. Put the words in a
+ * `BubbleContent`.
+ * @renders `<div>`
+ */
 export function Bubble({ className, variant = 'default', align = 'start', ...props }: BubbleProps): ReactElement {
   return (
     <div
@@ -43,9 +48,16 @@ export function Bubble({ className, variant = 'default', align = 'start', ...pro
   )
 }
 
-export type BubbleContentProps = useRender.ComponentProps<'div'>
+/** Every prop of `<div>`, and these. */
+export type BubbleContentProps = useRender.ComponentProps<'div'> & {
+  /** Makes the bubble a choice that people can press: `render={<button type="button" />}`. */
+  render?: useRender.ComponentProps<'div'>['render']
+}
 
-/** The words. `render={<button type="button" />}` makes the bubble a choice that people can press. */
+/**
+ * The words, and the fill.
+ * @renders `<div>`
+ */
 export function BubbleContent({ className, render, ref, ...props }: BubbleContentProps): ReactElement | null {
   const contentProps = {
     'data-slot': 'bubble-content',
@@ -68,9 +80,13 @@ export function BubbleContent({ className, render, ref, ...props }: BubbleConten
   return useRender({ defaultTagName: 'div', render, ref, props: contentProps })
 }
 
+/** Every prop of `<div>`. */
 export type BubbleGroupProps = ComponentProps<'div'>
 
-/** Several bubbles from the same person, close together. */
+/**
+ * Several bubbles from the same person, 8px apart.
+ * @renders `<div>`
+ */
 export function BubbleGroup({ className, ...props }: BubbleGroupProps): ReactElement {
   return <div data-slot="bubble-group" className={cn('flex min-w-0 flex-col gap-2', className)} {...props} />
 }

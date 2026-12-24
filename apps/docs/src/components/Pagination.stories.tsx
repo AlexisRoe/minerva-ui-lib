@@ -16,33 +16,6 @@ const meta = preview.meta({
   parameters: { layout: 'centered', grounds: ['paper', 'night'] },
 })
 
-const page = (n: number) => `/reports?page=${n}`
-
-function Reports() {
-  return (
-    <Pagination>
-      <PaginationContent>
-        <PaginationItem>
-          <PaginationPrevious href={page(1)} />
-        </PaginationItem>
-        {[1, 2, 3].map((n) => (
-          <PaginationItem key={n}>
-            <PaginationLink href={page(n)} isActive={n === 2}>
-              {n}
-            </PaginationLink>
-          </PaginationItem>
-        ))}
-        <PaginationItem>
-          <PaginationEllipsis />
-        </PaginationItem>
-        <PaginationItem>
-          <PaginationNext href={page(3)} />
-        </PaginationItem>
-      </PaginationContent>
-    </Pagination>
-  )
-}
-
 async function check(canvasElement: HTMLElement): Promise<void> {
   const nav = within(within(canvasElement).getByRole('navigation', { name: 'Pagination' }))
   // Real links, not buttons, in the order people read them.
@@ -60,16 +33,165 @@ async function check(canvasElement: HTMLElement): Promise<void> {
   }
 }
 
+/** A long list with an address for each page. `isActive` marks the page people are on. */
 export const OnPaper = meta.story({
-  name: 'On Paper',
+  name: 'In the middle',
   globals: { ground: 'paper' },
-  render: () => <Reports />,
+  render: () => (
+    <Pagination>
+      <PaginationContent>
+        <PaginationItem>
+          <PaginationPrevious href="/reports?page=1" />
+        </PaginationItem>
+        <PaginationItem>
+          <PaginationLink href="/reports?page=1">1</PaginationLink>
+        </PaginationItem>
+        <PaginationItem>
+          <PaginationLink href="/reports?page=2" isActive>
+            2
+          </PaginationLink>
+        </PaginationItem>
+        <PaginationItem>
+          <PaginationLink href="/reports?page=3">3</PaginationLink>
+        </PaginationItem>
+        <PaginationItem>
+          <PaginationEllipsis />
+        </PaginationItem>
+        <PaginationItem>
+          <PaginationNext href="/reports?page=3" />
+        </PaginationItem>
+      </PaginationContent>
+    </Pagination>
+  ),
   play: async ({ canvasElement }) => check(canvasElement),
 })
 
-export const OnMidnight = meta.story({
-  name: 'On Midnight',
-  globals: { ground: 'night' },
-  render: () => <Reports />,
-  play: async ({ canvasElement }) => check(canvasElement),
+/** On the first page there is nothing before, so leave `PaginationPrevious` out. */
+export const FirstPage = meta.story({
+  name: 'First page',
+  render: () => (
+    <Pagination>
+      <PaginationContent>
+        <PaginationItem>
+          <PaginationLink href="/reports?page=1" isActive>
+            1
+          </PaginationLink>
+        </PaginationItem>
+        <PaginationItem>
+          <PaginationLink href="/reports?page=2">2</PaginationLink>
+        </PaginationItem>
+        <PaginationItem>
+          <PaginationLink href="/reports?page=3">3</PaginationLink>
+        </PaginationItem>
+        <PaginationItem>
+          <PaginationNext href="/reports?page=2" />
+        </PaginationItem>
+      </PaginationContent>
+    </Pagination>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await expect(canvas.queryByRole('link', { name: 'Go to previous page' })).toBeNull()
+    await expect(canvas.getByRole('link', { current: 'page' })).toHaveTextContent('1')
+  },
 })
+
+/** On the last page there is nothing after, so leave `PaginationNext` out. */
+export const LastPage = meta.story({
+  name: 'Last page',
+  render: () => (
+    <Pagination>
+      <PaginationContent>
+        <PaginationItem>
+          <PaginationPrevious href="/reports?page=2" />
+        </PaginationItem>
+        <PaginationItem>
+          <PaginationLink href="/reports?page=1">1</PaginationLink>
+        </PaginationItem>
+        <PaginationItem>
+          <PaginationLink href="/reports?page=2">2</PaginationLink>
+        </PaginationItem>
+        <PaginationItem>
+          <PaginationLink href="/reports?page=3" isActive>
+            3
+          </PaginationLink>
+        </PaginationItem>
+      </PaginationContent>
+    </Pagination>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await expect(canvas.queryByRole('link', { name: 'Go to next page' })).toBeNull()
+    await expect(canvas.getByRole('link', { current: 'page' })).toHaveTextContent('3')
+  },
+})
+
+/** With many pages, show the first, the last and the ones around the current page. */
+export const ManyPages = meta.story({
+  name: 'Many pages',
+  render: () => (
+    <Pagination>
+      <PaginationContent>
+        <PaginationItem>
+          <PaginationPrevious href="/reports?page=11" />
+        </PaginationItem>
+        <PaginationItem>
+          <PaginationLink href="/reports?page=1">1</PaginationLink>
+        </PaginationItem>
+        <PaginationItem>
+          <PaginationEllipsis />
+        </PaginationItem>
+        <PaginationItem>
+          <PaginationLink href="/reports?page=11">11</PaginationLink>
+        </PaginationItem>
+        <PaginationItem>
+          <PaginationLink href="/reports?page=12" isActive>
+            12
+          </PaginationLink>
+        </PaginationItem>
+        <PaginationItem>
+          <PaginationLink href="/reports?page=13">13</PaginationLink>
+        </PaginationItem>
+        <PaginationItem>
+          <PaginationEllipsis />
+        </PaginationItem>
+        <PaginationItem>
+          <PaginationLink href="/reports?page=40">40</PaginationLink>
+        </PaginationItem>
+        <PaginationItem>
+          <PaginationNext href="/reports?page=13" />
+        </PaginationItem>
+      </PaginationContent>
+    </Pagination>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await expect(canvas.getAllByText('More pages')).toHaveLength(2)
+    await expect(canvas.getByRole('link', { current: 'page' })).toHaveTextContent('12')
+  },
+})
+
+/** When the order has a meaning, such as time: change the words with `text`, and `aria-label` with them. */
+export const OwnWords = meta.story({
+  name: 'Other words',
+  render: () => (
+    <Pagination aria-label="Reports">
+      <PaginationContent>
+        <PaginationItem>
+          <PaginationPrevious href="/reports?page=1" text="Newer" aria-label="Newer reports" />
+        </PaginationItem>
+        <PaginationItem>
+          <PaginationNext href="/reports?page=3" text="Older" aria-label="Older reports" />
+        </PaginationItem>
+      </PaginationContent>
+    </Pagination>
+  ),
+  play: async ({ canvasElement }) => {
+    const nav = within(within(canvasElement).getByRole('navigation', { name: 'Reports' }))
+    await expect(nav.getByRole('link', { name: 'Newer reports' })).toHaveTextContent('Newer')
+    await expect(nav.getByRole('link', { name: 'Older reports' })).toHaveTextContent('Older')
+  },
+})
+
+/** The same pages in a Midnight view. */
+export const OnMidnight = OnPaper.extend({ name: 'On Midnight', globals: { ground: 'night' } })

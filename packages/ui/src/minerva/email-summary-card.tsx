@@ -18,26 +18,31 @@ import { UntrustedUrl } from '../security/untrusted-url.tsx'
 /** A long word breaks anywhere, so the attacker's text cannot make the page wider than the screen. */
 const wrap = 'wrap-anywhere'
 
+/** Every prop of `<div>`, except `children`, and these. */
 export type EmailSummaryCardProps = Omit<ComponentProps<'div'>, 'children' | 'dangerouslySetInnerHTML'> & {
-  /** The display name, exactly as it arrived. */
+  /** The display name, exactly as it arrived. Shown as text, whatever it contains. */
   sender: string
-  /** The address behind the name. Show it whenever you have it: the two often disagree. */
+  /** The address behind the name. Pass it whenever you have it: the two often disagree. A non-ASCII domain is shown in Punycode. */
   address?: string | undefined
+  /** The subject, exactly as it arrived. Shown as text, whatever it contains. */
   subject: string
   /** When it arrived, formatted for the reader. */
   received?: string | undefined
-  /** Shown as text, never as links. */
+  /** The addresses the email links to. Shown as text, never as links. */
   links?: readonly string[] | undefined
-  /** File names. */
+  /** The file names of the attachments. */
   attachments?: readonly string[] | undefined
-  /** Minerva's own buttons. They stand outside the quoted email. */
+  /** Minerva's own buttons. They stand below the ring, so an email cannot pass as one of them. */
   actions?: ReactNode
 }
 
 /** The same address can stand in an email twice, so the position is part of the key. */
 const keyed = (values: readonly string[]): { key: string; value: string }[] => values.map((value, index) => ({ key: `${index}:${value}`, value }))
 
-/** A reported or quarantined email, quoted inside a ring, with Minerva's actions below it. */
+/**
+ * A reported or quarantined email, quoted inside a ring, with Minerva's actions below it.
+ * @renders `<div>` with a `<section>`
+ */
 export function EmailSummaryCard({
   sender,
   address,

@@ -7,9 +7,20 @@ import { withClassName } from '../lib/cn.ts'
  * DESIGN.md draws its rules. No changes in behaviour.
  */
 
-export type SeparatorProps = ComponentProps<typeof SeparatorPrimitive>
+/** Every prop of `<div>`, and these. */
+export type SeparatorProps = ComponentProps<typeof SeparatorPrimitive> & {
+  /**
+   * `horizontal` separates what stands under each other, `vertical` what stands side by side. A
+   * vertical one is as high as the flex row it stands in.
+   * @default 'horizontal'
+   */
+  orientation?: 'horizontal' | 'vertical' | undefined
+}
 
-/** A hairline between two groups. */
+/**
+ * A hairline between two groups that belong to the same thing.
+ * @renders `<div>`
+ */
 export function Separator({ className, orientation = 'horizontal', ...props }: SeparatorProps): ReactElement {
   return (
     <SeparatorPrimitive

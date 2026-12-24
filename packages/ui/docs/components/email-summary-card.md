@@ -30,15 +30,19 @@ import { EmailSummaryCard } from 'minerva-ui-lib/minerva/email-summary-card'
 
 ## Parts, props and states
 
-| Prop | Type | Notes |
-| --- | --- | --- |
-| `sender` | `string` | The display name, as it arrived. |
-| `address` | `string` | The address behind it. Pass it whenever you have it: the two often disagree. A non-ASCII domain is shown in Punycode. |
-| `subject` | `string` | |
-| `received` | `string` | Formatted for the reader. |
-| `links` | `string[]` | Shown as text, never as links. |
-| `attachments` | `string[]` | File names. |
-| `actions` | node | Minerva's buttons, outside the ring. |
+<!-- props: minerva/email-summary-card -->
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `sender` | `string` | required | The display name, exactly as it arrived. Shown as text, whatever it contains. |
+| `address` | `string` | | The address behind the name. Pass it whenever you have it: the two often disagree. A non-ASCII domain is shown in Punycode. |
+| `subject` | `string` | required | The subject, exactly as it arrived. Shown as text, whatever it contains. |
+| `received` | `string` | | When it arrived, formatted for the reader. |
+| `links` | `readonly string[]` | | The addresses the email links to. Shown as text, never as links. |
+| `attachments` | `readonly string[]` | | The file names of the attachments. |
+| `actions` | `ReactNode` | | Minerva's own buttons. They stand below the ring, so an email cannot pass as one of them. |
+
+<!-- /props -->
 
 Other `<div>` props are passed on, except `children`. The rows without a value are left out.
 

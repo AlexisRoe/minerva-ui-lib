@@ -78,12 +78,16 @@ const SURROGATE = /\p{Cs}/u
 const PICTOGRAPH = /\p{Extended_Pictographic}/u
 
 /**
- * The marker name for a hidden character, or undefined for a visible one. A zero-width joiner
- * between two pictographs is part of an emoji (👩‍💻) and stays as it is.
+ * Tells a character that readers cannot see from one they can. Returns the name of its marker, or
+ * undefined for a visible one.
+ * @param char - the character to look at
+ * @param previous - the one before it, because some hidden characters are part of an emoji
+ * @param next - the one after it, for the same reason
  */
 export function hiddenName(char: string, previous: string | undefined, next: string | undefined): HiddenName | undefined {
   const codePoint = char.codePointAt(0)
   if (codePoint === undefined) return undefined
+  // A zero-width joiner between two pictographs is part of an emoji (👩‍💻) and stays as it is.
   if (codePoint === 0x200d && previous && next && PICTOGRAPH.test(previous) && PICTOGRAPH.test(next)) return undefined
   const named = NAMED.get(codePoint)
   if (named) return named
@@ -93,19 +97,43 @@ export function hiddenName(char: string, previous: string | undefined, next: str
   return undefined
 }
 
-/** `U+202E`: the visible part of a marker. */
+/**
+ * What a marker shows in place of a hidden character, such as `U+202E`.
+ * @param char - the hidden character
+ */
 export function codePointLabel(char: string): string {
   const codePoint = char.codePointAt(0) ?? 0
   return `U+${codePoint.toString(16).toUpperCase().padStart(4, '0')}`
 }
 
-export type TextToken = { kind: 'text'; offset: number; value: string } | { kind: 'hidden'; offset: number; value: string; name: HiddenName }
+/** A piece of a text: a run of visible characters, or one hidden character. */
+export type TextToken =
+  | {
+      /** Visible characters, to show as they are. */
+      kind: 'text'
+      /** Where the piece starts in the text. */
+      offset: number
+      /** The characters. */
+      value: string
+    }
+  | {
+      /** A character nobody can see, to show as a marker. */
+      kind: 'hidden'
+      /** Where the piece starts in the text. */
+      offset: number
+      /** The hidden character. Never render it. */
+      value: string
+      /** Which one it is, for the words of the marker. */
+      name: HiddenName
+    }
 
 /**
- * Splits text into visible runs and hidden characters. Works on code points, so a lone surrogate
- * becomes its own token instead of breaking the one beside it.
+ * Splits a hostile text into visible runs and hidden characters, so that each hidden one can be shown
+ * as a marker.
+ * @param text - the text as it arrived
  */
 export function tokenize(text: string): TextToken[] {
+  // By code point, so a lone surrogate becomes its own token instead of breaking the one beside it.
   const chars = Array.from(text)
   const tokens: TextToken[] = []
   let run = ''
@@ -129,16 +157,23 @@ export function tokenize(text: string): TextToken[] {
 
 let segmenter: Intl.Segmenter | undefined
 
+/** A text cut to a length, with the numbers for the note that says so. */
 export interface Shortened {
   /** The kept start of the text, never cut inside a character a reader sees as one. */
   text: string
-  /** Characters as a reader counts them. */
+  /** How many characters the whole text has, as a reader counts them. */
   total: number
+  /** How many of them are kept. */
   shown: number
+  /** Whether anything was cut. */
   truncated: boolean
 }
 
-/** Keeps the first `maxLength` characters, counted as a reader would (graphemes). */
+/**
+ * Cuts a long text, so that a hostile one cannot push the rest of the page away.
+ * @param text - the text as it arrived
+ * @param maxLength - how many characters to keep, counted as a reader would: an emoji is one
+ */
 export function shorten(text: string, maxLength: number): Shortened {
   const limit = Number.isFinite(maxLength) && maxLength > 0 ? Math.floor(maxLength) : 0
   let total = 0

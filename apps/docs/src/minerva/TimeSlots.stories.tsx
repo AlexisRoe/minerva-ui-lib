@@ -1,4 +1,5 @@
 import { TimeSlots } from 'minerva-ui-lib/minerva/time-slots'
+import { useState } from 'react'
 import { expect, userEvent } from 'storybook/test'
 import preview from '../../.storybook/preview.tsx'
 import { expectMeasures } from '../measure.ts'
@@ -9,26 +10,28 @@ const meta = preview.meta({
   parameters: { layout: 'centered', grounds: ['paper', 'night'] },
 })
 
-const slots = [
-  { value: '09:00', label: '9:00am' },
-  { value: '09:30', label: '9:30am', disabled: true },
-  { value: '10:00', label: '10:00am' },
-  { value: '10:30', label: '10:30am' },
-]
-
-const Times = () => (
-  <form className="flex max-w-72 flex-col gap-2">
-    <p id="times-day" className="font-body text-label font-medium">
-      Thu 22
-    </p>
-    <TimeSlots aria-labelledby="times-day" name="time" defaultValue="10:00" slots={slots} />
-  </form>
-)
-
+/** In a form, below the day the times belong to. A time that is full stays in view, crossed out. */
 export const OnPaper = meta.story({
-  name: 'On Paper',
+  name: 'Below a day on Paper',
   globals: { ground: 'paper' },
-  render: () => <Times />,
+  render: () => (
+    <form className="flex max-w-72 flex-col gap-2">
+      <p id="times-day" className="font-body text-label font-medium">
+        Thu 22
+      </p>
+      <TimeSlots
+        aria-labelledby="times-day"
+        name="time"
+        defaultValue="10:00"
+        slots={[
+          { value: '09:00', label: '9:00am' },
+          { value: '09:30', label: '9:30am', disabled: true },
+          { value: '10:00', label: '10:00am' },
+          { value: '10:30', label: '10:30am' },
+        ]}
+      />
+    </form>
+  ),
   play: async ({ canvas, canvasElement }) => {
     await expect(canvas.getByRole('radiogroup', { name: 'Thu 22' })).toBeVisible()
     const look = { radius: '12px', padding: '8px 10px', type: '14px / 300 / 20px / -0.2px' }
@@ -52,13 +55,71 @@ export const OnPaper = meta.story({
   },
 })
 
-export const OnMidnight = meta.story({ name: 'On Midnight', globals: { ground: 'night' }, render: () => <Times /> })
+/** When your app acts on the choice at once, without a form. It keeps the time in its own state. */
+export const Controlled = meta.story({
+  name: 'Kept by your app',
+  render: function CallTimes() {
+    const [time, setTime] = useState<string>()
+    return (
+      <div className="flex max-w-72 flex-col gap-3">
+        <TimeSlots
+          aria-label="Thursday, October 22"
+          value={time ?? ''}
+          onValueChange={setTime}
+          slots={[
+            { value: '09:00', label: '9:00am' },
+            { value: '10:00', label: '10:00am' },
+            { value: '10:30', label: '10:30am' },
+          ]}
+        />
+        <p role="status" className="font-body text-label">
+          {time ? `Your call is at ${time}.` : 'Choose a time for your call.'}
+        </p>
+      </div>
+    )
+  },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('radiogroup', { name: 'Thursday, October 22' })).toBeVisible()
+    await expect(canvas.queryAllByRole('radio', { checked: true })).toHaveLength(0)
+    await userEvent.click(canvas.getByRole('radio', { name: '10:00am' }))
+    await expect(canvas.getByRole('radio', { name: '10:00am' })).toBeChecked()
+    await expect(canvas.getByRole('status')).toHaveTextContent('Your call is at 10:00.')
+  },
+})
 
-export const Narrow = meta.story({
+/** While nobody can choose, such as while the booking is sent. */
+export const Disabled = meta.story({
+  name: 'Switched off',
+  render: () => (
+    <TimeSlots
+      disabled
+      aria-label="Friday, October 23"
+      defaultValue="14:00"
+      slots={[
+        { value: '14:00', label: '2:00pm' },
+        { value: '14:30', label: '2:30pm' },
+      ]}
+    />
+  ),
+  play: async ({ canvas }) => {
+    for (const time of canvas.getAllByRole('radio')) await expect(time).toHaveAttribute('aria-disabled', 'true')
+  },
+})
+
+/** The same times on Midnight. */
+export const OnMidnight = OnPaper.extend({
+  name: 'Below a day on Midnight',
+  globals: { ground: 'night' },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('radio', { name: '10:00am' })).toBeChecked()
+  },
+})
+
+export const Narrow = OnPaper.extend({
   name: 'At 320px',
+  tags: ['test-only'],
   parameters: { layout: 'padded' },
-  globals: { ground: 'paper', viewport: { value: 'w320', isRotated: false } },
-  render: () => <Times />,
+  globals: { viewport: { value: 'w320', isRotated: false } },
   play: async () => {
     await expect(window.innerWidth).toBe(320)
     await expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(320)

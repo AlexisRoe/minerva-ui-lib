@@ -2,13 +2,17 @@ import type { LucideIcon } from 'lucide-react'
 import type { ReactElement, ReactNode, Ref } from 'react'
 import { EmptyState, EmptyStateContent, EmptyStateDescription, EmptyStateHeader, EmptyStateMedia, EmptyStateTitle } from '../components/empty-state.tsx'
 
+/** What a page says when it has nothing else to show. */
 export interface StatusPageProps {
   /** Decoration only: the title says it in words. */
   icon: LucideIcon
+  /** What happened, as the heading of the page. */
   title: string
+  /** What it means, and what to do. */
   description: string
   /** The next step: one button or link. */
   children?: ReactNode
+  /** The heading, for moving focus to it. */
   headingRef?: Ref<HTMLHeadingElement> | undefined
 }
 

@@ -41,14 +41,57 @@ const teams = [
 
 ## Parts, props and states
 
-| Part | Notes |
-| --- | --- |
-| `Select` | `items` gives each value its label. `value` and `onValueChange`, or `defaultValue`. `multiple`, `name`, `required`, `disabled`, `readOnly`. |
-| `SelectTrigger` | The button. Looks like `Input`. |
-| `SelectValue` | The chosen label, or `placeholder`. Pass a function to format it. |
-| `SelectContent` | The list, in a portal. `side`, `align`, `sideOffset`, `alignOffset`, `alignItemWithTrigger`. |
-| `SelectItem` | One option: `value`, `disabled`. |
-| `SelectGroup`, `SelectLabel`, `SelectSeparator` | Group long lists. |
+<!-- props: components/select -->
+
+| Part | Renders | What it is for |
+| --- | --- | --- |
+| `Select` | nothing | Holds the parts and the choice: one from a list, or several with `multiple`. |
+| `SelectTrigger` | `<button>` | The button that shows the choice and opens the list. Looks like `Input`. |
+| `SelectValue` | `<span>` | The label of the choice, inside the trigger. Pass a function as `children` to format it. |
+| `SelectContent` | portal and list | The list with the options. |
+| `SelectItem` | `<div>` | One option. |
+| `SelectGroup` | `<div>` | Options that belong together, in a long list. Name them with a `SelectLabel`. |
+| `SelectLabel` | `<div>` | The name of a group of options. For the name of the whole select, use `FieldLabel`. |
+| `SelectSeparator` | `<div>` | A hairline between groups. |
+
+Props of `Select`:
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `items` | `readonly Group<any>[] \| readonly { label: React.ReactNode; value: any; }[] \| Record<string, ReactNode>` | | Gives each value its label: a list of `{ value, label }`, or an object. Without it, the trigger shows the raw value. |
+| `value` | `NonNullable<Multiple extends true ? readonly Value[] : Value>` | | The chosen value, when your app decides. Needs `onValueChange`. With `multiple`, a list. |
+| `onValueChange` | `(value: (Multiple extends true ? Value[] : Value) \| (Multiple extends true ? never : null), eventDetails: SelectRootChangeEventDetails) => void` | | Called with the new value when someone chooses. |
+| `defaultValue` | `NonNullable<Multiple extends true ? readonly Value[] : Value>` | | The value chosen at first, when the select keeps track itself. |
+| `multiple` | `Multiple` | `false` | Lets people choose several options. |
+| `name` | `string` | | Names the value when a form is sent. A `Field` with a `name` does this too. |
+| `required` | `boolean` | `false` | A value must be chosen before the form can be sent. |
+| `disabled` | `boolean` | `false` | Switches it off. Write the reason beside it. |
+| `readOnly` | `boolean` | `false` | Shows the choice, but it cannot be changed. |
+
+Props of `SelectValue`:
+
+| Prop | Type | What it does |
+| --- | --- | --- |
+| `placeholder` | `ReactNode` | What to show while nothing is chosen. |
+
+Props of `SelectContent`:
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `side` | `'top' \| 'bottom' \| 'left' \| 'right' \| 'inline-start' \| 'inline-end'` | `'bottom'` | The side of the trigger it opens on. It flips by itself when there is no room. |
+| `sideOffset` | `number \| OffsetFunction` | `4` | The gap to the trigger, in pixels. |
+| `align` | `'start' \| 'center' \| 'end'` | `'center'` | Which edge of the trigger it lines up with, or its middle. |
+| `alignOffset` | `number \| OffsetFunction` | `0` | Moves it along that side, in pixels. |
+| `alignItemWithTrigger` | `boolean` | `true` | Opens the list over the trigger, with the chosen option on top of it. Only with a mouse, and when there is room. `false` opens it below the trigger. |
+
+Props of `SelectItem`:
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `value` | `any` | | What the field gets when this option is chosen. |
+| `disabled` | `boolean` | `false` | Dims the option, and it cannot be chosen. |
+
+<!-- /props -->
 
 States as data attributes: `data-popup-open` and `data-placeholder` on the trigger, `data-highlighted`, `data-selected` and `data-disabled` on options, and the field's states on the trigger.
 

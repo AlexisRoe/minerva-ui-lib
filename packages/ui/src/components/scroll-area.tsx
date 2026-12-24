@@ -8,9 +8,20 @@ import { withClassName } from '../lib/cn.ts'
  * hairline colour: wheel, touch and keyboard scroll without it.
  */
 
-export type ScrollAreaProps = ComponentProps<typeof ScrollAreaPrimitive.Root>
+/** Every prop of `<div>`, and these. */
+export type ScrollAreaProps = ComponentProps<typeof ScrollAreaPrimitive.Root> & {
+  /** Names the part that takes focus. Give this or `aria-labelledby`. */
+  'aria-label'?: string | undefined
+  /** The id of the text that names the part that takes focus. */
+  'aria-labelledby'?: string | undefined
+  /** Needs a height, such as `h-48`, or a width for sideways scrolling. */
+  className?: ComponentProps<typeof ScrollAreaPrimitive.Root>['className']
+}
 
-/** A box that scrolls, with the same slim scrollbar in every browser. Give it a height and a name. */
+/**
+ * A box that scrolls when its content does not fit. Give it a size and a name.
+ * @renders `<div>`
+ */
 export function ScrollArea({ className, children, 'aria-label': label, 'aria-labelledby': labelledBy, ...props }: ScrollAreaProps): ReactElement {
   const name = label || labelledBy ? { role: 'group', 'aria-label': label, 'aria-labelledby': labelledBy } : {}
   return (
@@ -24,9 +35,17 @@ export function ScrollArea({ className, children, 'aria-label': label, 'aria-lab
   )
 }
 
-export type ScrollBarProps = ComponentProps<typeof ScrollAreaPrimitive.Scrollbar>
+/** Every prop of `<div>`, and these. */
+export type ScrollBarProps = ComponentProps<typeof ScrollAreaPrimitive.Scrollbar> & {
+  /** The way it scrolls. */
+  orientation?: 'vertical' | 'horizontal' | undefined
+}
 
-/** The vertical one is built in. For sideways scrolling, add `<ScrollBar orientation="horizontal" />` inside ScrollArea. */
+/**
+ * The vertical one is built in. To scroll sideways, add `<ScrollBar orientation="horizontal" />` inside
+ * `ScrollArea`.
+ * @renders `<div>`
+ */
 export function ScrollBar({ className, orientation = 'vertical', ...props }: ScrollBarProps): ReactElement {
   return (
     <ScrollAreaPrimitive.Scrollbar

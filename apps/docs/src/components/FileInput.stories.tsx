@@ -1,34 +1,30 @@
 import { Field, FieldDescription, FieldError, FieldLabel } from 'minerva-ui-lib/components/field'
-import { FileInput, type FileInputProps } from 'minerva-ui-lib/components/file-input'
+import { FileInput } from 'minerva-ui-lib/components/file-input'
+import { UntrustedText } from 'minerva-ui-lib/security'
+import { useState } from 'react'
 import { expect, fn, userEvent, within } from 'storybook/test'
 import preview from '../../.storybook/preview.tsx'
 
 const meta = preview.meta({
   title: 'Components/FileInput',
   component: FileInput,
-  args: { onChange: fn() },
   parameters: { layout: 'centered', grounds: ['paper', 'night'] },
 })
 
-function EmailFile({ invalid = false, disabled = false, onChange }: { invalid?: boolean; disabled?: boolean; onChange?: FileInputProps['onChange'] }) {
-  return (
+/** One file. `accept` helps people find it, and the description says the same in words. */
+export const OnPaper = meta.story({
+  name: 'One file',
+  globals: { ground: 'paper' },
+  render: () => (
     <div className="w-72 rounded-xl bg-card p-6 shadow-card">
-      <Field invalid={invalid} disabled={disabled} name="email">
+      <Field name="email">
         <FieldLabel>Email file</FieldLabel>
-        <FileInput accept=".eml,.msg" onChange={onChange} />
-        <FieldDescription>{disabled ? 'Uploads are switched off.' : 'An .eml or .msg file.'}</FieldDescription>
-        <FieldError>Choose an .eml or .msg file.</FieldError>
+        <FileInput accept=".eml,.msg" />
+        <FieldDescription>An .eml or .msg file.</FieldDescription>
       </Field>
     </div>
-  )
-}
-
-/** The browser's own input: it writes its text in the person's language. */
-export const OnPaper = meta.story({
-  name: 'FileInput on Paper',
-  globals: { ground: 'paper' },
-  render: (args) => <EmailFile onChange={args.onChange} />,
-  play: async ({ args, canvasElement }) => {
+  ),
+  play: async ({ canvasElement }) => {
     const input = within(canvasElement).getByLabelText<HTMLInputElement>('Email file')
     await expect(input.type).toBe('file')
     await expect(input).toHaveAccessibleDescription('An .eml or .msg file.')
@@ -37,23 +33,65 @@ export const OnPaper = meta.story({
     await expect(getComputedStyle(input).outlineWidth).toBe('2px')
     await userEvent.upload(input, new File(['From: sender@example.com'], 'report.eml', { type: 'message/rfc822' }))
     await expect(input.files?.[0]?.name).toBe('report.eml')
-    await expect(args.onChange).toHaveBeenCalledTimes(1)
   },
 })
 
-/** On Night Card. */
-export const OnMidnight = meta.story({
-  name: 'FileInput on Midnight',
-  globals: { ground: 'night' },
-  render: () => <EmailFile />,
+/** When the page shows what was picked. The name comes from outside, so show it with `UntrustedText`. */
+export const PickedFile = meta.story({
+  name: 'Showing the file',
+  render: function EmailFile() {
+    const [file, setFile] = useState<File>()
+    return (
+      <div className="flex w-72 flex-col gap-4 rounded-xl bg-card p-6 shadow-card">
+        <Field name="email">
+          <FieldLabel>Email file</FieldLabel>
+          <FileInput accept=".eml,.msg" onChange={(event) => setFile(event.target.files?.[0])} />
+        </Field>
+        <p role="status" className="font-body text-label font-light">
+          {file ? <UntrustedText text={file.name} /> : 'No email yet.'}
+        </p>
+      </div>
+    )
+  },
   play: async ({ canvasElement }) => {
-    await expect(getComputedStyle(within(canvasElement).getByLabelText('Email file')).backgroundColor).toBe('rgb(21, 20, 46)')
+    const canvas = within(canvasElement)
+    await expect(canvas.getByRole('status')).toHaveTextContent('No email yet.')
+    await userEvent.upload(canvas.getByLabelText('Email file'), new File(['From: sender@example.com'], 'report.eml', { type: 'message/rfc822' }))
+    await expect(canvas.getByRole('status')).toHaveTextContent('report.eml')
   },
 })
 
-/** Invalid: the same ring and message as Input (ADR 0023). */
+/** When several emails belong to one report. */
+export const Multiple = meta.story({
+  name: 'Several files',
+  render: () => (
+    <div className="w-72 rounded-xl bg-card p-6 shadow-card">
+      <Field name="emails">
+        <FieldLabel>Email files</FieldLabel>
+        <FileInput accept=".eml,.msg" multiple />
+        <FieldDescription>One or more .eml or .msg files.</FieldDescription>
+      </Field>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const input = within(canvasElement).getByLabelText<HTMLInputElement>('Email files')
+    await userEvent.upload(input, [new File(['1'], 'first.eml'), new File(['2'], 'second.eml')])
+    await expect(input.files).toHaveLength(2)
+  },
+})
+
+/** After the server refused the file. The message says which file to choose. */
 export const Invalid = meta.story({
-  render: () => <EmailFile invalid />,
+  render: () => (
+    <div className="w-72 rounded-xl bg-card p-6 shadow-card">
+      <Field invalid name="email">
+        <FieldLabel>Email file</FieldLabel>
+        <FileInput accept=".eml,.msg" />
+        <FieldDescription>An .eml or .msg file.</FieldDescription>
+        <FieldError>Choose an .eml or .msg file.</FieldError>
+      </Field>
+    </div>
+  ),
   play: async ({ canvasElement }) => {
     const input = within(canvasElement).getByLabelText('Email file')
     await expect(input).toHaveAttribute('aria-invalid', 'true')
@@ -61,10 +99,51 @@ export const Invalid = meta.story({
   },
 })
 
-/** Disabled, with the written reason (spec 5.3). */
+/** When nobody can send a file, with the reason below. */
 export const Disabled = meta.story({
-  render: () => <EmailFile disabled />,
+  render: () => (
+    <div className="w-72 rounded-xl bg-card p-6 shadow-card">
+      <Field disabled name="email">
+        <FieldLabel>Email file</FieldLabel>
+        <FileInput accept=".eml,.msg" />
+        <FieldDescription>Uploads are switched off.</FieldDescription>
+      </Field>
+    </div>
+  ),
   play: async ({ canvasElement }) => {
     await expect(within(canvasElement).getByLabelText('Email file')).toBeDisabled()
+  },
+})
+
+/** The same field in a Midnight view. */
+export const OnMidnight = OnPaper.extend({
+  name: 'On Midnight',
+  globals: { ground: 'night' },
+  play: async ({ canvasElement }) => {
+    await expect(getComputedStyle(within(canvasElement).getByLabelText('Email file')).backgroundColor).toBe('rgb(21, 20, 46)')
+  },
+})
+
+const onChange = fn()
+
+/** The app hears about a picked file once. */
+export const Change = meta.story({
+  name: 'File picked',
+  tags: ['test-only'],
+  render: () => (
+    <div className="w-72 rounded-xl bg-card p-6 shadow-card">
+      <Field name="email">
+        <FieldLabel>Email file</FieldLabel>
+        <FileInput accept=".eml,.msg" onChange={onChange} />
+        <FieldDescription>An .eml or .msg file.</FieldDescription>
+      </Field>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    onChange.mockClear()
+    const input = within(canvasElement).getByLabelText<HTMLInputElement>('Email file')
+    await userEvent.upload(input, new File(['From: sender@example.com'], 'report.eml', { type: 'message/rfc822' }))
+    await expect(input.files?.[0]?.name).toBe('report.eml')
+    await expect(onChange).toHaveBeenCalledTimes(1)
   },
 })

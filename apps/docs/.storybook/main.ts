@@ -9,6 +9,21 @@ export default defineMain({
   framework: '@storybook/react-vite',
   stories: ['../src/**/*.mdx', '../src/**/*.stories.tsx'],
   addons: ['@storybook/addon-docs', '@storybook/addon-a11y', '@storybook/addon-vitest'],
+  storySorts: [
+    {
+      order: [
+        'Start',
+        ['What Minerva UI is', 'Installing', 'The two grounds', 'Writing style'],
+        'Foundations',
+        'Components',
+        'Minerva',
+        'Security',
+        'Patterns',
+        'Views',
+        'Examples',
+      ],
+    },
+  ],
   core: { disableTelemetry: true },
   async viteFinal(config) {
     config.plugins = [...(config.plugins ?? []), tailwindcss()]

@@ -12,17 +12,25 @@ import { SafeLink, type SafeLinkProps } from '../security/safe-link.tsx'
  * - The ellipsis has a name screen readers can read, so it can label a menu button.
  */
 
+/** Every prop of `<nav>`. */
 export type BreadcrumbProps = ComponentProps<'nav'>
 
-/** The navigation landmark. Its name comes from the `ui` strings. */
+/**
+ * Shows where a page sits, and the way back up. Named "Breadcrumb" for screen readers, from the `ui` strings.
+ * @renders `<nav>`
+ */
 export function Breadcrumb(props: BreadcrumbProps): ReactElement {
   const { t } = useTranslation('ui')
   return <nav data-slot="breadcrumb" aria-label={t('breadcrumb.label')} {...props} />
 }
 
+/** Every prop of `<ol>`. */
 export type BreadcrumbListProps = ComponentProps<'ol'>
 
-/** The levels, from the top one to the current page. Wraps on narrow screens. */
+/**
+ * The levels, from the top one to the current page. Wraps on narrow screens.
+ * @renders `<ol>`
+ */
 export function BreadcrumbList({ className, ...props }: BreadcrumbListProps): ReactElement {
   return (
     <ol
@@ -33,16 +41,24 @@ export function BreadcrumbList({ className, ...props }: BreadcrumbListProps): Re
   )
 }
 
+/** Every prop of `<li>`. */
 export type BreadcrumbItemProps = ComponentProps<'li'>
 
-/** One level. */
+/**
+ * One level.
+ * @renders `<li>`
+ */
 export function BreadcrumbItem({ className, ...props }: BreadcrumbItemProps): ReactElement {
   return <li data-slot="breadcrumb-item" className={cn('inline-flex min-w-0 items-center gap-1', className)} {...props} />
 }
 
+/** The props of `Link`. */
 export type BreadcrumbLinkProps = SafeLinkProps
 
-/** A link to a level above. The target is checked, as in Link. */
+/**
+ * A link to a level above. The target is checked, as in `Link`.
+ * @renders `<a>`
+ */
 export function BreadcrumbLink({ className, ...props }: BreadcrumbLinkProps): ReactElement {
   return (
     <SafeLink
@@ -53,11 +69,17 @@ export function BreadcrumbLink({ className, ...props }: BreadcrumbLinkProps): Re
   )
 }
 
+/** Every prop of `<span>`. */
 export type BreadcrumbPageProps = ComponentProps<'span'>
 
+/** The props of `BreadcrumbLink`, except `children`. */
 export type BreadcrumbHomeProps = Omit<BreadcrumbLinkProps, 'children'>
 
-/** The first level: a house that leads to the start page. Screen readers hear "Start page", unless you set `aria-label`. */
+/**
+ * The first level, as a house that leads to the start page. Read as "Start page", from the `ui`
+ * strings, unless you set `aria-label`.
+ * @renders `<a>`
+ */
 export function BreadcrumbHome({ className, ...props }: BreadcrumbHomeProps): ReactElement {
   const { t } = useTranslation('ui')
   return (
@@ -67,7 +89,10 @@ export function BreadcrumbHome({ className, ...props }: BreadcrumbHomeProps): Re
   )
 }
 
-/** The current page, the last level, on a chip. Not a link. */
+/**
+ * The current page, on a chip, with `aria-current="page"`. It is the last level, and not a link.
+ * @renders `<span>`
+ */
 export function BreadcrumbPage({ className, ...props }: BreadcrumbPageProps): ReactElement {
   return (
     <span
@@ -79,9 +104,13 @@ export function BreadcrumbPage({ className, ...props }: BreadcrumbPageProps): Re
   )
 }
 
+/** Every prop of `<li>`. */
 export type BreadcrumbSeparatorProps = ComponentProps<'li'>
 
-/** The mark between two levels: a chevron, or your own as children. Hidden from screen readers. */
+/**
+ * The mark between two levels: a chevron, or your own as children. Screen readers skip it.
+ * @renders `<li>`
+ */
 export function BreadcrumbSeparator({ className, children, ...props }: BreadcrumbSeparatorProps): ReactElement {
   return (
     <li data-slot="breadcrumb-separator" role="presentation" aria-hidden="true" className={cn('[&>svg]:size-3.5', className)} {...props}>
@@ -90,9 +119,14 @@ export function BreadcrumbSeparator({ className, children, ...props }: Breadcrum
   )
 }
 
+/** Every prop of `<span>`. */
 export type BreadcrumbEllipsisProps = ComponentProps<'span'>
 
-/** Stands for levels left out. Put it in a DropdownMenuTrigger to make them reachable. */
+/**
+ * Three dots that stand for the levels left out, read as "More levels". Put it in a
+ * `DropdownMenuTrigger`, so people can reach them.
+ * @renders `<span>`
+ */
 export function BreadcrumbEllipsis({ className, ...props }: BreadcrumbEllipsisProps): ReactElement {
   const { t } = useTranslation('ui')
   return (

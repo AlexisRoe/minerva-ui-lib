@@ -33,12 +33,16 @@ import { DescriptionDetails, DescriptionItem, DescriptionList, DescriptionTerm }
 
 ## Parts, props and states
 
-| Part | Renders | Notes |
+<!-- props: components/description-list -->
+
+| Part | Renders | What it is for |
 | --- | --- | --- |
-| `DescriptionList` | `<dl>` | |
-| `DescriptionItem` | `<div>` | One name with its values, with a hairline below. |
+| `DescriptionList` | `<dl>` | The details of one thing, as names and values. |
+| `DescriptionItem` | `<div>` | One name with its value or values, with a hairline below. |
 | `DescriptionTerm` | `<dt>` | The name. |
-| `DescriptionDetails` | `<dd>` | The value. Use more than one for several values. |
+| `DescriptionDetails` | `<dd>` | The value. Use more than one for several values. Long addresses break instead of running out of the list. |
+
+<!-- /props -->
 
 Name and value stand side by side where the list is at least 24rem wide, and stacked below that. The width of the list counts, not that of the screen, so it also fits a `Drawer`.
 

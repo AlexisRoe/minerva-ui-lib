@@ -8,9 +8,13 @@ import { descriptionClass, titleClass } from '../lib/overlay.tsx'
  * the title can be a real heading through `render`, and the icon is large and stands without a tile.
  */
 
+/** Every prop of `<div>`. */
 export type EmptyStateProps = ComponentProps<'div'>
 
-/** Stands where content would be. It brings no surface of its own. */
+/**
+ * Fills the place where content would be. It has no surface: put it in a `Card`, or on the page.
+ * @renders `<div>`
+ */
 export function EmptyState({ className, ...props }: EmptyStateProps): ReactElement {
   return (
     <div
@@ -21,16 +25,24 @@ export function EmptyState({ className, ...props }: EmptyStateProps): ReactEleme
   )
 }
 
+/** Every prop of `<div>`. */
 export type EmptyStateHeaderProps = ComponentProps<'div'>
 
-/** Icon, title and description. */
+/**
+ * Icon, title and description.
+ * @renders `<div>`
+ */
 export function EmptyStateHeader({ className, ...props }: EmptyStateHeaderProps): ReactElement {
   return <div data-slot="empty-state-header" className={cn('flex max-w-sm flex-col items-center gap-2', className)} {...props} />
 }
 
+/** Every prop of `<div>`. */
 export type EmptyStateMediaProps = ComponentProps<'div'>
 
-/** One icon, 48px, as decoration. Its lines stay 1.5px. */
+/**
+ * One icon from `/icons`, shown at 48px. It is decoration, hidden from screen readers.
+ * @renders `<div>`
+ */
 export function EmptyStateMedia({ className, ...props }: EmptyStateMediaProps): ReactElement {
   return (
     <div
@@ -45,24 +57,39 @@ export function EmptyStateMedia({ className, ...props }: EmptyStateMediaProps): 
   )
 }
 
-export type EmptyStateTitleProps = useRender.ComponentProps<'div'>
+/** Every prop of `<div>`, and these. */
+export type EmptyStateTitleProps = useRender.ComponentProps<'div'> & {
+  /** Makes the title a heading of the right level: `render={(props) => <h2 {...props} />}`. */
+  render?: useRender.ComponentProps<'div'>['render']
+}
 
-/** What is not here, in a few words. Make it a heading: `render={(props) => <h2 {...props} />}`. */
+/**
+ * What is not here, in a few words.
+ * @renders `<div>`
+ */
 export function EmptyStateTitle({ className, render, ref, ...props }: EmptyStateTitleProps): ReactElement | null {
   const titleProps = { 'data-slot': 'empty-state-title', ...props, className: cn(titleClass, className) }
   return useRender({ defaultTagName: 'div', render, ref, props: titleProps })
 }
 
+/** Every prop of `<p>`. */
 export type EmptyStateDescriptionProps = ComponentProps<'p'>
 
-/** Why it is empty, or what will appear here. */
+/**
+ * Why it is empty, or what will appear here.
+ * @renders `<p>`
+ */
 export function EmptyStateDescription({ className, ...props }: EmptyStateDescriptionProps): ReactElement {
   return <p data-slot="empty-state-description" className={cn(descriptionClass, className)} {...props} />
 }
 
+/** Every prop of `<div>`. */
 export type EmptyStateContentProps = ComponentProps<'div'>
 
-/** The next step: a button or a link. */
+/**
+ * The next step: a button or a link.
+ * @renders `<div>`
+ */
 export function EmptyStateContent({ className, ...props }: EmptyStateContentProps): ReactElement {
   return <div data-slot="empty-state-content" className={cn('flex max-w-sm flex-wrap items-center justify-center gap-2.5', className)} {...props} />
 }

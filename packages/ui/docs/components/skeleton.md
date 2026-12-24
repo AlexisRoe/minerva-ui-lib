@@ -28,7 +28,15 @@ import { Skeleton } from 'minerva-ui-lib/components/skeleton'
 
 ## Parts, props and states
 
-It is one `<div>`. Every prop is passed on. It has no size of its own: set height and width with `className`.
+<!-- props: components/skeleton -->
+
+| Prop | Type | What it does |
+| --- | --- | --- |
+| `className` | `string` | Height and width, such as `h-4 w-full`. It has no size of its own. |
+
+<!-- /props -->
+
+It is one `<div>`, and every other prop is passed on to it.
 
 ## How do I adapt it?
 

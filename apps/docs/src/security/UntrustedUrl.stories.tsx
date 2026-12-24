@@ -8,26 +8,6 @@ const meta = preview.meta({
   parameters: { layout: 'centered', grounds: ['paper', 'night'] },
 })
 
-/** Invented links from a hostile email (spec 10.1). */
-const samples = [
-  { label: 'Look-alike host: a Cyrillic "а" in place of a Latin "a"', url: 'https://pаypal.example.com/signin' },
-  { label: 'Text before @ that looks like the host', url: 'https://login.example.com@evil.example/reset?user=4711' },
-  { label: 'Not a web address', url: 'javascript:alert(document.domain)' },
-] as const
-
-function Samples() {
-  return (
-    <ul className="flex w-96 flex-col gap-6 rounded-xl bg-card p-6 shadow-card-ring">
-      {samples.map((sample) => (
-        <li key={sample.url} className="flex flex-col gap-1">
-          <span className="font-body text-caption text-muted-foreground">{sample.label}</span>
-          <UntrustedUrl url={sample.url} className="text-label" />
-        </li>
-      ))}
-    </ul>
-  )
-}
-
 async function checkSamples(canvasElement: HTMLElement): Promise<void> {
   const canvas = within(canvasElement)
   // Addresses from an email never become links.
@@ -40,29 +20,49 @@ async function checkSamples(canvasElement: HTMLElement): Promise<void> {
   await expect(canvas.getAllByRole('button', { name: 'Copy address' })).toHaveLength(2)
 }
 
-/** On the ringed card on Paper. */
+/** For the links of a reported email. The host the browser would really visit stands out, whatever the rest pretends. */
 export const OnPaper = meta.story({
   name: 'Hostile links on Paper',
   globals: { ground: 'paper' },
-  render: () => <Samples />,
+  render: () => (
+    <ul className="flex w-96 flex-col gap-6 rounded-xl bg-card p-6 shadow-card-ring">
+      <li className="flex flex-col gap-1">
+        <span className="font-body text-caption text-muted-foreground">A Cyrillic letter in place of a Latin &quot;a&quot;</span>
+        <UntrustedUrl url={'https://p\u0430ypal.example.com/signin'} className="text-label" />
+      </li>
+      <li className="flex flex-col gap-1">
+        <span className="font-body text-caption text-muted-foreground">Text before @ that looks like the host</span>
+        <UntrustedUrl url="https://login.example.com@evil.example/reset?user=4711" className="text-label" />
+      </li>
+      <li className="flex flex-col gap-1">
+        <span className="font-body text-caption text-muted-foreground">Not a web address</span>
+        <UntrustedUrl url="javascript:alert(document.domain)" className="text-label" />
+      </li>
+    </ul>
+  ),
   play: async ({ canvasElement }) => checkSamples(canvasElement),
 })
 
-/** On Night Card, as in the Inspect view. */
-export const OnMidnight = meta.story({
-  name: 'Hostile links on Midnight',
-  globals: { ground: 'night' },
-  render: () => <Samples />,
-  play: async ({ canvasElement }) => checkSamples(canvasElement),
+/** In a dense table, or where nobody passes the address on. */
+export const WithoutCopy = meta.story({
+  name: 'Without the copy button',
+  render: () => (
+    <div className="w-96 rounded-xl bg-card p-6 shadow-card-ring">
+      <UntrustedUrl url="https://parcel.example.com/track/4711" copyable={false} />
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    await expect(canvas.getByText('parcel.example.com')).toBeVisible()
+    await expect(canvas.queryByRole('button')).toBeNull()
+  },
 })
 
-/** The copy button is reached with Tab and copies the defanged form, then says so. */
+/** For a ticket or a chat. The button copies a form that does not open as a link, and says so. */
 export const CopyDefanged = meta.story({
   name: 'Copy a defanged address',
-  args: { url: 'https://login.example.com/reset' },
-  render: (args) => (
+  render: () => (
     <div className="w-96 rounded-xl bg-card p-6 shadow-card-ring">
-      <UntrustedUrl {...args} />
+      <UntrustedUrl url="https://login.example.com/reset" />
     </div>
   ),
   play: async ({ canvasElement }) => {
@@ -83,10 +83,10 @@ export const CopyDefanged = meta.story({
 /** When the browser refuses the clipboard, the component says what to do instead. */
 export const CopyRefused = meta.story({
   name: 'Copy refused by the browser',
-  args: { url: 'https://login.example.com/reset' },
-  render: (args) => (
+  tags: ['test-only'],
+  render: () => (
     <div className="w-96 rounded-xl bg-card p-6 shadow-card-ring">
-      <UntrustedUrl {...args} />
+      <UntrustedUrl url="https://login.example.com/reset" />
     </div>
   ),
   play: async ({ canvasElement }) => {
@@ -100,3 +100,6 @@ export const CopyRefused = meta.story({
     }
   },
 })
+
+/** The same links in the Inspect view, which is on Midnight. */
+export const OnMidnight = OnPaper.extend({ name: 'Hostile links on Midnight', globals: { ground: 'night' } })

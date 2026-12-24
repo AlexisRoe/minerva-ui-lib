@@ -13,9 +13,52 @@ import { cn, withClassName } from '../lib/cn.ts'
 /** How many thumbs to draw: one per value. */
 const ThumbCount = createContext(1)
 
-export type SliderProps<Value extends number | readonly number[] = number> = Omit<SliderPrimitive.Root.Props<Value>, 'orientation'>
+/** Every prop of `<div>`, and these. */
+export type SliderProps<Value extends number | readonly number[] = number> = Omit<SliderPrimitive.Root.Props<Value>, 'orientation'> & {
+  /** The number, when your app decides. An array of two makes a range. Needs `onValueChange`. */
+  value?: Value | undefined
+  /** Called with the new number, or the new range, at every step while dragging. */
+  onValueChange?: SliderPrimitive.Root.Props<Value>['onValueChange']
+  /** Called once, when dragging ends. Save here. */
+  onValueCommitted?: SliderPrimitive.Root.Props<Value>['onValueCommitted']
+  /** The number at first, when the slider keeps track itself. An array of two makes a range. */
+  defaultValue?: Value | undefined
+  /**
+   * The lowest number.
+   * @default 0
+   */
+  min?: number | undefined
+  /**
+   * The highest number.
+   * @default 100
+   */
+  max?: number | undefined
+  /**
+   * The distance between two numbers people can choose.
+   * @default 1
+   */
+  step?: number | undefined
+  /**
+   * How far Page Up and Page Down go.
+   * @default 10
+   */
+  largeStep?: number | undefined
+  /** How the number reads, such as a unit. The options of `Intl.NumberFormat`. */
+  format?: Intl.NumberFormatOptions | undefined
+  /** Names the number when the form is sent. Inside a `Field`, set it there. */
+  name?: string | undefined
+  /**
+   * Switches the slider off. Write the reason beside it.
+   * @default false
+   */
+  disabled?: boolean | undefined
+}
 
-/** A number from a range, chosen by dragging. An array of two values makes a range with two thumbs. */
+/**
+ * A number from a range, where the rough position matters more than the exact figure. An array of
+ * two values makes a range with two thumbs.
+ * @renders `<div>`
+ */
 export function Slider<Value extends number | readonly number[]>({ className, ...props }: SliderProps<Value>): ReactElement {
   const value = props.value ?? props.defaultValue
   return (
@@ -25,16 +68,24 @@ export function Slider<Value extends number | readonly number[]>({ className, ..
   )
 }
 
+/** Every prop of `<div>`, and `render`. */
 export type SliderLabelProps = ComponentProps<typeof SliderPrimitive.Label>
 
-/** The slider's visible name. */
+/**
+ * The slider's visible name.
+ * @renders `<div>`
+ */
 export function SliderLabel({ className, ...props }: SliderLabelProps): ReactElement {
   return <SliderPrimitive.Label data-slot="slider-label" className={withClassName('font-body text-label font-light text-foreground', className)} {...props} />
 }
 
+/** Every prop of `<output>`, and `render`. */
 export type SliderValueProps = ComponentProps<typeof SliderPrimitive.Value>
 
-/** The current number, formatted with the slider's `format`. */
+/**
+ * The current number, formatted with the slider's `format`.
+ * @renders `<output>`
+ */
 export function SliderValue({ className, ...props }: SliderValueProps): ReactElement {
   return (
     <SliderPrimitive.Value
@@ -45,10 +96,18 @@ export function SliderValue({ className, ...props }: SliderValueProps): ReactEle
   )
 }
 
-export type SliderControlProps = Omit<ComponentProps<typeof SliderPrimitive.Control>, 'children'> &
-  Pick<ComponentProps<typeof SliderPrimitive.Thumb>, 'getAriaLabel' | 'getAriaValueText'>
+/** Every prop of `<div>`, and these. */
+export type SliderControlProps = Omit<ComponentProps<typeof SliderPrimitive.Control>, 'children'> & {
+  /** Names each thumb of a range for screen readers. Gets the position of the thumb: 0 or 1. */
+  getAriaLabel?: ComponentProps<typeof SliderPrimitive.Thumb>['getAriaLabel']
+  /** Puts the value of a thumb into words for screen readers, such as "30 days". */
+  getAriaValueText?: ComponentProps<typeof SliderPrimitive.Thumb>['getAriaValueText']
+}
 
-/** The track and its thumbs. With two thumbs, name each one with `getAriaLabel`. */
+/**
+ * The track and its thumbs, which people drag. With two thumbs, name each one with `getAriaLabel`.
+ * @renders `<div>`
+ */
 export function SliderControl({ className, getAriaLabel, getAriaValueText, ...props }: SliderControlProps): ReactElement {
   const count = use(ThumbCount)
   return (

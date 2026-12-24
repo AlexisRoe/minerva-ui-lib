@@ -6,9 +6,16 @@ import { cn } from '../lib/cn.ts'
  * shadcn has no Container. The column is at most 1280px wide, so that wide tables fit. The sides are 16px, and 24px from 640px.
  */
 
-export type ContainerProps = useRender.ComponentProps<'div'>
+/** Every prop of `<div>`, and these. */
+export type ContainerProps = useRender.ComponentProps<'div'> & {
+  /** Renders another element, such as `<main>`. */
+  render?: useRender.ComponentProps<'div'>['render']
+}
 
-/** The centred content column of a page. */
+/**
+ * The centred column that holds the content of a page, away from the edges of the screen.
+ * @renders `<div>`
+ */
 export function Container({ className, render, ref, ...props }: ContainerProps): ReactElement | null {
   return useRender({
     defaultTagName: 'div',

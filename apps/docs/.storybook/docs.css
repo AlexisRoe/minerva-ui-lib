@@ -1,0 +1,4 @@
+/* Tailwind's reset takes the numbers away from the lists of a docs page. Lists inside stories keep the reset, as in an app. */
+.sbdocs-content ol:not(.sb-story *) {
+  list-style: decimal;
+}

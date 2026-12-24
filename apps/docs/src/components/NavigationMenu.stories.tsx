@@ -60,10 +60,76 @@ function Main({ open }: { open?: string }) {
   )
 }
 
+async function isOpen(): Promise<void> {
+  await waitFor(() => expect(screen.getByRole('link', { name: 'Phishing' })).toBeVisible())
+}
+
+async function opens({ canvasElement }: { canvasElement: HTMLElement }): Promise<void> {
+  within(canvasElement).getByRole('button', { name: 'Training' }).focus()
+  await userEvent.keyboard('{Enter}')
+  await isOpen()
+}
+
+/** The main sections of an app or a site. A section with one page is a link, a section with many opens a panel. */
+export const OpenOnPaper = meta.story({
+  name: 'Sections',
+  globals: { ground: 'paper' },
+  render: () => (
+    <NavigationMenu>
+      <NavigationMenuList>
+        <NavigationMenuItem>
+          <NavigationMenuLink href="/reports" active>
+            Reports
+          </NavigationMenuLink>
+        </NavigationMenuItem>
+        <NavigationMenuItem value="training">
+          <NavigationMenuTrigger>Training</NavigationMenuTrigger>
+          <NavigationMenuContent className="w-56">
+            <NavigationMenuLink href="/training/phishing">Phishing</NavigationMenuLink>
+            <NavigationMenuLink href="/training/passwords">Passwords</NavigationMenuLink>
+            <NavigationMenuLink href="/training/usb-sticks">USB sticks</NavigationMenuLink>
+          </NavigationMenuContent>
+        </NavigationMenuItem>
+        <NavigationMenuItem value="help">
+          <NavigationMenuTrigger>Help</NavigationMenuTrigger>
+          <NavigationMenuContent className="w-56">
+            <NavigationMenuLink href="/help/contact">Contact</NavigationMenuLink>
+          </NavigationMenuContent>
+        </NavigationMenuItem>
+      </NavigationMenuList>
+    </NavigationMenu>
+  ),
+  play: opens,
+})
+
+/** For a section with many pages. The layout of the panel is yours. */
+export const TwoColumns = meta.story({
+  name: 'Two columns',
+  render: () => (
+    <NavigationMenu>
+      <NavigationMenuList>
+        <NavigationMenuItem>
+          <NavigationMenuTrigger>Training</NavigationMenuTrigger>
+          <NavigationMenuContent className="grid w-80 grid-cols-2">
+            <NavigationMenuLink href="/training">All lessons</NavigationMenuLink>
+            <NavigationMenuLink href="/training/phishing">Phishing</NavigationMenuLink>
+            <NavigationMenuLink href="/training/passwords">Passwords</NavigationMenuLink>
+            <NavigationMenuLink href="/training/usb-sticks">USB sticks</NavigationMenuLink>
+          </NavigationMenuContent>
+        </NavigationMenuItem>
+      </NavigationMenuList>
+    </NavigationMenu>
+  ),
+  play: opens,
+})
+
+/** The same menu in a Midnight view. */
+export const OpenOnMidnight = OpenOnPaper.extend({ name: 'Sections on Midnight', globals: { ground: 'night' }, play: opens })
+
 /** Enter opens a panel, Tab goes into it, and Escape closes it and returns focus. */
-export const Keyboard = meta.story({
+export const Keyboard = OpenOnPaper.extend({
+  tags: ['test-only'],
   name: 'Keyboard',
-  render: () => <Main />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     const trigger = canvas.getByRole('button', { name: 'Training' })
@@ -102,6 +168,7 @@ export const Keyboard = meta.story({
 
 /** Tab goes from the last link back to the row. The panel closes when focus leaves the navigation. */
 export const TabOut = meta.story({
+  tags: ['test-only'],
   name: 'Tab leaves the panel',
   render: () => (
     <div className="flex gap-4">
@@ -122,10 +189,10 @@ export const TabOut = meta.story({
   },
 })
 
-async function isOpen(): Promise<void> {
-  await waitFor(() => expect(screen.getByRole('link', { name: 'Phishing' })).toBeVisible())
-}
-
-/** Left open, so axe and the contrast check run on the panel. */
-export const OpenOnPaper = meta.story({ name: 'Open on Paper', globals: { ground: 'paper' }, render: () => <Main open="training" />, play: isOpen })
-export const OpenOnMidnight = meta.story({ name: 'Open on Midnight', globals: { ground: 'night' }, render: () => <Main open="training" />, play: isOpen })
+/** `defaultValue` opens a panel from the start. */
+export const OpenAtFirst = meta.story({
+  name: 'Open at first',
+  tags: ['test-only'],
+  render: () => <Main open="training" />,
+  play: isOpen,
+})

@@ -14,7 +14,7 @@ flowchart TB
     consumer["apps/consumer<br/>test app"]
     scripts["scripts, tools<br/>generators and checks"]
   end
-  scripts -->|generate CSS, logo, fonts| ui
+  scripts -->|generate CSS, logo, fonts, props tables| ui
   ui -->|source| docs
   ui -->|packed tarball| consumer
   docs -->|built by Cloudflare from main| site["minerva-ui.mnrv.cc"]
@@ -44,6 +44,7 @@ flowchart BT
 | `src/` | Source, one file for each component | hand |
 | `src/lib/tokens.ts` | **The only source of design values** | hand |
 | `css/`, `src/lib/merge-names.ts`, `src/brand/artwork.ts` | CSS, token names, logo | `pnpm generate` |
+| The props tables in `docs/components/*.md` | From the comments in `src/` | `pnpm generate` |
 | `fonts/` | Subset fonts | `pnpm fonts` |
 | `configs/` | Presets for TypeScript and Biome | hand |
 | `docs/` | Markdown that ships with the package | hand |

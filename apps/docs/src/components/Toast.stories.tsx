@@ -43,8 +43,81 @@ function Release(props: Omit<ToasterProps, 'toastManager'>) {
 const pause = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
 const press = (canvasElement: HTMLElement, name: string) => userEvent.click(within(canvasElement).getByRole('button', { name }))
 
-/** The plain toast goes after its timeout. The one with an action stays (spec 6.3). */
+/** Confirms an action at once and offers the way back. It stays until people undo or dismiss it. */
+export const Undo = meta.story({
+  name: 'With Undo',
+  render: function ReleaseEmail() {
+    // Only this page needs a queue for each example. In an app, use `toast` and one `<Toaster />`.
+    const [toast] = useState(() => createToastManager())
+    function release() {
+      const id = toast.add({
+        title: 'Email released',
+        description: 'It is back in 12 inboxes.',
+        actionProps: { children: 'Undo', onClick: () => toast.close(id) },
+      })
+    }
+    return (
+      <>
+        <Button onClick={release}>Release email</Button>
+        <Toaster toastManager={toast} />
+      </>
+    )
+  },
+  play: async ({ canvasElement }) => {
+    await press(canvasElement, 'Release email')
+    const released = await screen.findByRole('dialog', { name: 'Email released' })
+    await userEvent.click(within(released).getByRole('button', { name: 'Undo' }))
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+  },
+})
+
+/** For a small thing that worked and needs no way back. It goes away by itself. */
+export const Confirmation = meta.story({
+  name: 'Short confirmation',
+  render: function CopyLink() {
+    // Only this page needs a queue for each example. In an app, use `toast` and one `<Toaster />`.
+    const [toast] = useState(() => createToastManager())
+
+    return (
+      <>
+        <Button variant="secondary" onClick={() => toast.add({ title: 'Link copied' })}>
+          Copy link
+        </Button>
+        <Toaster toastManager={toast} />
+      </>
+    )
+  },
+  play: async ({ canvasElement }) => {
+    await press(canvasElement, 'Copy link')
+    await waitFor(() => expect(screen.getByRole('dialog', { name: 'Link copied' })).toBeVisible())
+  },
+})
+
+/** When the message is longer: `timeout` gives people more time to read it. */
+export const MoreTime = meta.story({
+  name: 'More time to read',
+  render: function SendSummary() {
+    // Only this page needs a queue for each example. In an app, use `toast` and one `<Toaster />`.
+    const [toast] = useState(() => createToastManager())
+
+    return (
+      <>
+        <Button variant="secondary" onClick={() => toast.add({ title: 'Summary sent', description: 'Your teams get it by email in a few minutes.' })}>
+          Send summary
+        </Button>
+        <Toaster toastManager={toast} timeout={10000} />
+      </>
+    )
+  },
+  play: async ({ canvasElement }) => {
+    await press(canvasElement, 'Send summary')
+    await waitFor(() => expect(screen.getByRole('dialog', { name: 'Summary sent' })).toBeVisible())
+  },
+})
+
+/** The plain toast goes after its timeout. The one with an action stays. */
 export const Timeout = meta.story({
+  tags: ['test-only'],
   name: 'A toast with an action stays',
   render: () => <Release timeout={300} />,
   play: async ({ canvasElement }) => {
@@ -64,6 +137,7 @@ export const Timeout = meta.story({
 
 /** F6 moves focus to the toasts; Tab reaches Undo and the close button. */
 export const Keyboard = meta.story({
+  tags: ['test-only'],
   name: 'Keyboard',
   render: () => <Release />,
   play: async ({ canvasElement }) => {
@@ -85,6 +159,7 @@ export const Keyboard = meta.story({
 
 /** Hover opens the stack: both toasts readable, 12px apart, and Undo can be pressed. */
 export const Expanded = meta.story({
+  tags: ['test-only'],
   name: 'Hover opens the stack',
   render: () => <Release timeout={0} />,
   play: async ({ canvasElement }) => {
@@ -105,6 +180,7 @@ export const Expanded = meta.story({
 
 /** Two toasts, left open, so axe and the contrast check run on them. */
 export const OnPaper = meta.story({
+  tags: ['test-only'],
   name: 'Two toasts on Paper',
   globals: { ground: 'paper' },
   render: () => <Release timeout={0} />,
@@ -121,7 +197,9 @@ export const OnPaper = meta.story({
   },
 })
 
+/** The stack on Midnight, opened by focus, for the contrast check. */
 export const OnMidnight = meta.story({
+  tags: ['test-only'],
   name: 'Two toasts on Midnight',
   globals: { ground: 'night' },
   render: () => <Release timeout={0} />,

@@ -1,4 +1,8 @@
-import { SiteNav } from 'minerva-ui-lib/minerva/site-nav'
+import { Logo } from 'minerva-ui-lib/brand'
+import { buttonVariants } from 'minerva-ui-lib/components/button'
+import { Link } from 'minerva-ui-lib/components/link'
+import { NavigationMenu, NavigationMenuItem, NavigationMenuLink, NavigationMenuList } from 'minerva-ui-lib/components/navigation-menu'
+import { SiteNav, SiteNavActions, SiteNavBrand, SiteNavLinks, SiteNavMenu } from 'minerva-ui-lib/minerva/site-nav'
 import { expect, screen, userEvent, waitFor, within } from 'storybook/test'
 import preview from '../../.storybook/preview.tsx'
 import { expectMeasures, slot } from '../measure.ts'
@@ -18,10 +22,58 @@ const Page = () => (
 
 const wide = { value: 'w1280', isRotated: false }
 
+/** At the top of every page of a website. The sections are written twice: for the bar, and for the menu on small screens. */
 export const OnPaper = meta.story({
-  name: 'On Paper',
+  name: 'With sections and one action',
   globals: { ground: 'paper', viewport: wide },
-  render: () => <Page />,
+  render: () => (
+    <div className="p-4">
+      <SiteNav>
+        <SiteNavBrand>
+          <Link href="/" aria-label="Minerva, start page">
+            <Logo size={24} />
+          </Link>
+        </SiteNavBrand>
+        <SiteNavLinks>
+          <NavigationMenu>
+            <NavigationMenuList>
+              {sections.map((name) => (
+                <NavigationMenuItem key={name}>
+                  <NavigationMenuLink href={`/${name.toLowerCase()}`} active={name === 'Report'}>
+                    {name}
+                  </NavigationMenuLink>
+                </NavigationMenuItem>
+              ))}
+            </NavigationMenuList>
+          </NavigationMenu>
+        </SiteNavLinks>
+        <SiteNavActions>
+          <Link href="/sign-in" className={buttonVariants({ variant: 'ghost' }).concat(' no-underline max-lg:hidden')}>
+            Sign in
+          </Link>
+          <Link href="/report" className={buttonVariants().concat(' no-underline')}>
+            Report email
+          </Link>
+          <SiteNavMenu>
+            <NavigationMenu className="max-w-none flex-none">
+              <NavigationMenuList className="flex-col items-stretch">
+                {sections.map((name) => (
+                  <NavigationMenuItem key={name}>
+                    <NavigationMenuLink href={`/${name.toLowerCase()}`} active={name === 'Report'}>
+                      {name}
+                    </NavigationMenuLink>
+                  </NavigationMenuItem>
+                ))}
+              </NavigationMenuList>
+            </NavigationMenu>
+            <Link href="/sign-in" className={buttonVariants({ variant: 'secondary' }).concat(' no-underline')}>
+              Sign in
+            </Link>
+          </SiteNavMenu>
+        </SiteNavActions>
+      </SiteNav>
+    </div>
+  ),
   play: async ({ canvas, canvasElement }) => {
     await expect(canvas.getByRole('banner')).toBeVisible()
     await expectMeasures(slot(canvasElement, 'site-nav'), { fill: '#FFFFFF', radius: '9999px' })
@@ -38,8 +90,10 @@ export const OnPaper = meta.story({
   },
 })
 
+/** Without the primary button, which on Midnight belongs to the suggested step. */
 export const OnMidnight = meta.story({
   name: 'On Midnight',
+  tags: ['test-only'],
   globals: { ground: 'night', viewport: wide },
   render: () => (
     <div className="p-4">
@@ -66,6 +120,7 @@ async function openMenu(canvasElement: HTMLElement): Promise<HTMLElement> {
 
 export const Narrow = meta.story({
   name: 'At 320px',
+  tags: ['test-only'],
   globals: { ground: 'paper', viewport: phone },
   render: () => <Page />,
   play: async ({ canvas, canvasElement }) => {
@@ -82,6 +137,7 @@ export const Narrow = meta.story({
 
 export const MenuOnPaper = meta.story({
   name: 'Open menu on Paper',
+  tags: ['test-only'],
   parameters: { a11y: { context: 'body' } },
   globals: { ground: 'paper', viewport: phone },
   render: () => <Page />,
@@ -92,6 +148,7 @@ export const MenuOnPaper = meta.story({
 
 export const MenuOnMidnight = meta.story({
   name: 'Open menu on Midnight',
+  tags: ['test-only'],
   parameters: { a11y: { context: 'body' } },
   globals: { ground: 'night', viewport: phone },
   render: () => <Page />,
@@ -103,6 +160,7 @@ export const MenuOnMidnight = meta.story({
 /** In an app that changes pages without a reload, a link closes the menu and focus stays off its button. */
 export const Follow = meta.story({
   name: 'A link closes the menu',
+  tags: ['test-only'],
   globals: { ground: 'paper', viewport: phone },
   render: () => <Page />,
   play: async ({ canvas, canvasElement }) => {
@@ -116,5 +174,56 @@ export const Follow = meta.story({
     } finally {
       document.removeEventListener('click', stay)
     }
+  },
+})
+
+/** For a small site with few sections and nothing to start: only the logo and the sections. */
+export const WithoutAction = meta.story({
+  name: 'Without an action',
+  globals: { ground: 'paper', viewport: wide },
+  render: () => (
+    <div className="p-4">
+      <SiteNav>
+        <SiteNavBrand>
+          <Link href="/" aria-label="Minerva, start page">
+            <Logo size={24} />
+          </Link>
+        </SiteNavBrand>
+        <SiteNavLinks>
+          <NavigationMenu>
+            <NavigationMenuList>
+              <NavigationMenuItem>
+                <NavigationMenuLink href="/lessons">Lessons</NavigationMenuLink>
+              </NavigationMenuItem>
+              <NavigationMenuItem>
+                <NavigationMenuLink href="/docs" active>
+                  Docs
+                </NavigationMenuLink>
+              </NavigationMenuItem>
+            </NavigationMenuList>
+          </NavigationMenu>
+        </SiteNavLinks>
+        <SiteNavActions>
+          <SiteNavMenu>
+            <NavigationMenu className="max-w-none flex-none">
+              <NavigationMenuList className="flex-col items-stretch">
+                <NavigationMenuItem>
+                  <NavigationMenuLink href="/lessons">Lessons</NavigationMenuLink>
+                </NavigationMenuItem>
+                <NavigationMenuItem>
+                  <NavigationMenuLink href="/docs" active>
+                    Docs
+                  </NavigationMenuLink>
+                </NavigationMenuItem>
+              </NavigationMenuList>
+            </NavigationMenu>
+          </SiteNavMenu>
+        </SiteNavActions>
+      </SiteNav>
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('link', { name: 'Docs' })).toHaveAttribute('aria-current', 'page')
+    await expect(canvas.queryByRole('link', { name: 'Report email' })).toBeNull()
   },
 })

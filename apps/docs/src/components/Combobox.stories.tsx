@@ -22,10 +22,27 @@ const meta = preview.meta({
 
 const domains = ['example.com', 'example.net', 'example.org', 'mail.example.com']
 
-function DomainField({ invalid = false, disabled = false }: { invalid?: boolean; disabled?: boolean }) {
-  return (
+const groups = [
+  { value: 'Internal', items: ['example.com', 'mail.example.com'] },
+  { value: 'External', items: ['example.net', 'example.org'] },
+]
+
+async function openGrouped(canvasElement: HTMLElement): Promise<void> {
+  await userEvent.click(await within(canvasElement).findByRole('button', { name: 'Show options' }))
+  await screen.findByRole('listbox')
+  // Wait for the fade, so the contrast check sees the final colours.
+  await waitFor(() => expect(getComputedStyle(document.querySelector('[data-slot="combobox-content"]') as Element).opacity).toBe('1'))
+  await expect(screen.getByRole('group', { name: 'External' })).toBeVisible()
+  await expect(screen.getByRole('option', { name: 'example.net' })).toHaveAttribute('aria-selected', 'true')
+}
+
+/** One choice from a list that is too long to read. People type a few letters and pick. */
+export const OnPaper = meta.story({
+  name: 'In a form',
+  globals: { ground: 'paper' },
+  render: () => (
     <div className="w-72 rounded-xl bg-card p-6 shadow-card">
-      <Field invalid={invalid} disabled={disabled} name="domain">
+      <Field name="domain">
         <FieldLabel>Sender domain</FieldLabel>
         <Combobox items={domains}>
           <ComboboxInput showClear placeholder="Type to search" />
@@ -40,18 +57,10 @@ function DomainField({ invalid = false, disabled = false }: { invalid?: boolean;
             </ComboboxList>
           </ComboboxContent>
         </Combobox>
-        <FieldDescription>{disabled ? 'Connect a mailbox first.' : 'Domains seen in the last 30 days.'}</FieldDescription>
-        <FieldError>Choose a domain from the list.</FieldError>
+        <FieldDescription>Domains seen in the last 30 days.</FieldDescription>
       </Field>
     </div>
-  )
-}
-
-/** Type to filter, arrows to move, Enter to choose, Escape to close. */
-export const OnPaper = meta.story({
-  name: 'Combobox on Paper',
-  globals: { ground: 'paper' },
-  render: () => <DomainField />,
+  ),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     const input = canvas.getByRole('combobox', { name: 'Sender domain' })
@@ -81,13 +90,11 @@ export const OnPaper = meta.story({
   },
 })
 
-const groups = [
-  { value: 'Internal', items: ['example.com', 'mail.example.com'] },
-  { value: 'External', items: ['example.net', 'example.org'] },
-]
-
-function Grouped() {
-  return (
+/** When the options come from different places, a name above each group helps people choose. */
+export const OpenOnPaper = meta.story({
+  name: 'Groups',
+  globals: { ground: 'paper' },
+  render: () => (
     <Combobox items={groups} defaultValue="example.net">
       <ComboboxInput aria-label="Sender domain" className="w-60" />
       <ComboboxContent>
@@ -108,42 +115,36 @@ function Grouped() {
         </ComboboxList>
       </ComboboxContent>
     </Combobox>
-  )
-}
-
-async function openGrouped(canvasElement: HTMLElement): Promise<void> {
-  await userEvent.click(await within(canvasElement).findByRole('button', { name: 'Show options' }))
-  await screen.findByRole('listbox')
-  // Wait for the fade, so the contrast check sees the final colours.
-  await waitFor(() => expect(getComputedStyle(document.querySelector('[data-slot="combobox-content"]') as Element).opacity).toBe('1'))
-  await expect(screen.getByRole('group', { name: 'External' })).toBeVisible()
-  await expect(screen.getByRole('option', { name: 'example.net' })).toHaveAttribute('aria-selected', 'true')
-}
-
-/** Left open, so axe and the contrast check run on the list. */
-export const OpenOnPaper = meta.story({
-  name: 'Open on Paper',
-  globals: { ground: 'paper' },
-  render: () => <Grouped />,
+  ),
   play: async ({ canvasElement }) => {
     await openGrouped(canvasElement)
   },
 })
 
-/** On Midnight the list is Night Card with a hairline ring. */
-export const OpenOnMidnight = meta.story({
-  name: 'Open on Midnight',
-  globals: { ground: 'night' },
-  render: () => <Grouped />,
-  play: async ({ canvasElement }) => {
-    await openGrouped(canvasElement)
-    await expect(getComputedStyle(document.querySelector('[data-slot="combobox-content"]') as Element).backgroundColor).toBe('rgb(21, 20, 46)')
-  },
-})
-
-/** Invalid: the ring goes around the whole field (ADR 0023). */
+/** When the choice is missing or wrong. The message says what to do. */
 export const Invalid = meta.story({
-  render: () => <DomainField invalid />,
+  render: () => (
+    <div className="w-72 rounded-xl bg-card p-6 shadow-card">
+      <Field name="domain" invalid>
+        <FieldLabel>Sender domain</FieldLabel>
+        <Combobox items={domains}>
+          <ComboboxInput showClear placeholder="Type to search" />
+          <ComboboxContent>
+            <ComboboxEmpty>No domain matches.</ComboboxEmpty>
+            <ComboboxList>
+              {(domain: string) => (
+                <ComboboxItem key={domain} value={domain}>
+                  {domain}
+                </ComboboxItem>
+              )}
+            </ComboboxList>
+          </ComboboxContent>
+        </Combobox>
+        <FieldDescription>Domains seen in the last 30 days.</FieldDescription>
+        <FieldError>Choose a domain from the list.</FieldError>
+      </Field>
+    </div>
+  ),
   play: async ({ canvasElement }) => {
     const input = within(canvasElement).getByRole('combobox', { name: 'Sender domain' })
     await expect(input).toHaveAttribute('aria-invalid', 'true')
@@ -155,12 +156,42 @@ export const Invalid = meta.story({
   },
 })
 
-/** Disabled, with the written reason (spec 5.3). */
+/** When there is nothing to choose yet, with the reason below it. */
 export const Disabled = meta.story({
-  render: () => <DomainField disabled />,
+  render: () => (
+    <div className="w-72 rounded-xl bg-card p-6 shadow-card">
+      <Field name="domain" disabled>
+        <FieldLabel>Sender domain</FieldLabel>
+        <Combobox items={domains}>
+          <ComboboxInput showClear placeholder="Type to search" />
+          <ComboboxContent>
+            <ComboboxEmpty>No domain matches.</ComboboxEmpty>
+            <ComboboxList>
+              {(domain: string) => (
+                <ComboboxItem key={domain} value={domain}>
+                  {domain}
+                </ComboboxItem>
+              )}
+            </ComboboxList>
+          </ComboboxContent>
+        </Combobox>
+        <FieldDescription>Connect a mailbox first.</FieldDescription>
+      </Field>
+    </div>
+  ),
   play: async ({ canvasElement }) => {
     const input = within(canvasElement).getByRole('combobox', { name: 'Sender domain' })
     await expect(input).toBeDisabled()
     await expect(input).toHaveAccessibleDescription('Connect a mailbox first.')
+  },
+})
+
+/** The list in a Midnight view. */
+export const OpenOnMidnight = OpenOnPaper.extend({
+  name: 'Groups on Midnight',
+  globals: { ground: 'night' },
+  play: async ({ canvasElement }) => {
+    await openGrouped(canvasElement)
+    await expect(getComputedStyle(document.querySelector('[data-slot="combobox-content"]') as Element).backgroundColor).toBe('rgb(21, 20, 46)')
   },
 })

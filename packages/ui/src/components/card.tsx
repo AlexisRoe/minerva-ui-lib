@@ -9,15 +9,19 @@ import { descriptionClass, titleClass } from '../lib/overlay.tsx'
  * heading through `render`, and the footer has a hairline without a fill.
  */
 
+/** Every prop of `<div>`, and these. */
 export type CardProps = ComponentProps<'div'> & {
   /**
-   * `default` has 24px padding, `sm` 16px.
+   * The space inside: `default` 24px, `sm` 16px.
    * @default 'default'
    */
   size?: 'default' | 'sm' | undefined
 }
 
-/** A white surface on Paper, Night Card on Midnight. */
+/**
+ * A surface that groups things that belong together.
+ * @renders `<div>`
+ */
 export function Card({ className, size = 'default', ...props }: CardProps): ReactElement {
   return (
     <div
@@ -35,9 +39,13 @@ export function Card({ className, size = 'default', ...props }: CardProps): Reac
   )
 }
 
+/** Every prop of `<div>`. */
 export type CardHeaderProps = ComponentProps<'div'>
 
-/** Title and description, with room for a CardAction on the right. */
+/**
+ * Title and description, with room for a `CardAction` on the right.
+ * @renders `<div>`
+ */
 export function CardHeader({ className, ...props }: CardHeaderProps): ReactElement {
   return (
     <div
@@ -48,9 +56,16 @@ export function CardHeader({ className, ...props }: CardHeaderProps): ReactEleme
   )
 }
 
-export type CardTitleProps = useRender.ComponentProps<'div'>
+/** Every prop of `<div>`, and these. */
+export type CardTitleProps = useRender.ComponentProps<'div'> & {
+  /** Makes the title a heading of the right level: `render={(props) => <h2 {...props} />}`. */
+  render?: useRender.ComponentProps<'div'>['render']
+}
 
-/** The title. Make it a heading of the right level: `render={(props) => <h2 {...props} />}`. */
+/**
+ * What the card is about.
+ * @renders `<div>`
+ */
 export function CardTitle({ className, render, ref, ...props }: CardTitleProps): ReactElement | null {
   return useRender({
     defaultTagName: 'div',
@@ -60,30 +75,46 @@ export function CardTitle({ className, render, ref, ...props }: CardTitleProps):
   })
 }
 
+/** Every prop of `<div>`. */
 export type CardDescriptionProps = ComponentProps<'div'>
 
-/** One or two supporting sentences. */
+/**
+ * One or two supporting sentences.
+ * @renders `<div>`
+ */
 export function CardDescription({ className, ...props }: CardDescriptionProps): ReactElement {
   return <div data-slot="card-description" className={cn(descriptionClass, className)} {...props} />
 }
 
+/** Every prop of `<div>`. */
 export type CardActionProps = ComponentProps<'div'>
 
-/** A control at the top right of the header. */
+/**
+ * A control at the top right of the header.
+ * @renders `<div>`
+ */
 export function CardAction({ className, ...props }: CardActionProps): ReactElement {
   return <div data-slot="card-action" className={cn('col-start-2 row-span-2 row-start-1 self-start justify-self-end', className)} {...props} />
 }
 
+/** Every prop of `<div>`. */
 export type CardContentProps = ComponentProps<'div'>
 
-/** The body. */
+/**
+ * The body.
+ * @renders `<div>`
+ */
 export function CardContent({ className, ...props }: CardContentProps): ReactElement {
   return <div data-slot="card-content" className={cn('px-(--card-space)', className)} {...props} />
 }
 
+/** Every prop of `<div>`. */
 export type CardFooterProps = ComponentProps<'div'>
 
-/** Actions, under a hairline. */
+/**
+ * Actions, under a hairline.
+ * @renders `<div>`
+ */
 export function CardFooter({ className, ...props }: CardFooterProps): ReactElement {
   return (
     <div

@@ -7,23 +7,26 @@ import { MarkedText } from './marked-text.tsx'
 /** Characters kept before the text is cut. A behaviour default, not a design value. */
 export const UNTRUSTED_TEXT_MAX_LENGTH = 300
 
+/** Every prop of `<span>`, except `children`, `dangerouslySetInnerHTML` and `dir`, and these. */
 export type UntrustedTextProps = Omit<ComponentProps<'span'>, 'children' | 'dangerouslySetInnerHTML' | 'dir'> & {
   /** The untrusted string: a subject, a sender name, a file name. Shown as text, never as markup. */
   text: string
   /**
-   * Characters to show, counted as a reader would. Longer text is cut and says so.
+   * How many characters to show, counted as a reader would: an emoji or an accented letter is one.
+   * Longer text is cut and says so.
    * @default 300
    */
   maxLength?: number | undefined
+  /** Layout and type size, such as `text-label`. */
+  className?: string | undefined
 }
 
+/* Spec 8.2. Closed on purpose (spec 6.2): it takes a string, not children. */
+
 /**
- * Shows a string from a hostile source, such as a reported email, as plain text (spec 8.2).
- * Control, zero-width and bidirectional characters become labelled markers, so `invoice‮fdp.exe`
- * cannot pose as `invoiceexe.pdf`. The text sits in `<bdi>`, so its direction cannot reorder the
- * interface around it. Long text is cut and the component says so.
- *
- * Closed on purpose (spec 6.2): it takes a string, not children.
+ * Shows a string from a hostile source, such as the subject or a file name of a reported email. It
+ * stays text, and nothing hidden in it can disguise what it says or disturb the page around it.
+ * @renders `<span>`
  */
 export function UntrustedText(props: UntrustedTextProps): ReactElement {
   // Removed at runtime as well as in the type, for callers that bypass TypeScript.

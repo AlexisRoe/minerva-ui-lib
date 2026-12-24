@@ -13,19 +13,42 @@ import { beforeClose, descriptionClass, TitleCheck, TitleContext, titleClass, us
  * - In development, a drawer without a title logs an error (spec 6.3).
  */
 
+/** The side a drawer sits on, and the way a swipe closes it. */
 type SwipeDirection = 'up' | 'right' | 'down' | 'left'
 
 const DrawerContext = createContext<{ swipeDirection: SwipeDirection; showSwipeHandle: boolean }>({ swipeDirection: 'down', showSwipeHandle: false })
 
+/** Most props of Base UI's `Drawer.Root`, and these. Snap points and `modal` are left out. */
 export type DrawerProps = Omit<
   ComponentProps<typeof DrawerPrimitive.Root>,
   'modal' | 'snapPoints' | 'snapPoint' | 'defaultSnapPoint' | 'onSnapPointChange' | 'snapToSequentialPoints'
 > & {
-  /** Shows a small grip on the edge that people drag. It is decoration: people also need the close button or a DrawerClose. */
+  /** Whether it is open, when your app decides. Needs `onOpenChange`. */
+  open?: boolean | undefined
+  /** Called when the drawer wants to open or close. */
+  onOpenChange?: ComponentProps<typeof DrawerPrimitive.Root>['onOpenChange']
+  /**
+   * Whether it is open at first, when the drawer keeps track itself.
+   * @default false
+   */
+  defaultOpen?: boolean | undefined
+  /**
+   * The side the drawer sits on, and the way a swipe closes it.
+   * @default 'down'
+   */
+  swipeDirection?: SwipeDirection | undefined
+  /**
+   * Shows a small grip on the edge that people drag, for touch users. It is decoration: people also need the X
+   * or a `DrawerClose`.
+   * @default false
+   */
   showSwipeHandle?: boolean | undefined
 }
 
-/** Holds the open state. `swipeDirection` is the side it sits on and the way a swipe closes it. */
+/**
+ * Holds the parts, and whether the drawer is open. Controlled with `open` and `onOpenChange`, or not.
+ * @renders nothing
+ */
 export function Drawer({ swipeDirection = 'down', showSwipeHandle = false, ...props }: DrawerProps): ReactElement {
   return (
     <DrawerContext value={{ swipeDirection, showSwipeHandle }}>
@@ -34,30 +57,43 @@ export function Drawer({ swipeDirection = 'down', showSwipeHandle = false, ...pr
   )
 }
 
+/** Every prop of `<button>`, and `render`. */
 export type DrawerTriggerProps = ComponentProps<typeof DrawerPrimitive.Trigger>
 
-/** Opens the drawer. Use `render={<Button variant="secondary" />}` to make it a Minerva button. */
+/**
+ * Opens the drawer. Use `render={<Button />}` to make it a Minerva button.
+ * @renders `<button>`
+ */
 export function DrawerTrigger(props: DrawerTriggerProps): ReactElement {
   return <DrawerPrimitive.Trigger data-slot="drawer-trigger" {...props} />
 }
 
+/** Every prop of `<button>`, and `render`. */
 export type DrawerCloseProps = ComponentProps<typeof DrawerPrimitive.Close>
 
-/** Closes the drawer. Use `render={<Button variant="secondary" />}` and a verb as the label. */
+/**
+ * Closes the drawer. Label it with a verb, and use `render={<Button variant="secondary" />}`.
+ * @renders `<button>`
+ */
 export function DrawerClose(props: DrawerCloseProps): ReactElement {
   return <DrawerPrimitive.Close data-slot="drawer-close" {...props} />
 }
 
+/** The props of Base UI's `Drawer.Portal`. */
 export type DrawerPortalProps = ComponentProps<typeof DrawerPrimitive.Portal>
 
-/** Renders the overlay into document.body, where it inherits the ground from <html>. */
+/** Puts its content above the page. Only for custom layouts: `DrawerContent` already includes one. */
 export function DrawerPortal(props: DrawerPortalProps): ReactElement {
   return <DrawerPrimitive.Portal data-slot="drawer-portal" {...props} />
 }
 
+/** Every prop of `<div>`, and `render`. */
 export type DrawerOverlayProps = ComponentProps<typeof DrawerPrimitive.Backdrop>
 
-/** The backdrop. It clears as the drawer is swiped away. DrawerContent includes one. */
+/**
+ * Dims the page behind the drawer. Only for custom layouts: `DrawerContent` already includes one.
+ * @renders `<div>`
+ */
 export function DrawerOverlay({ className, ...props }: DrawerOverlayProps): ReactElement {
   return (
     <DrawerPrimitive.Backdrop
@@ -78,15 +114,19 @@ const sides: Record<SwipeDirection, string> = {
   right: 'inset-y-0 right-0 w-3/4 max-w-sm flex-row rounded-l-xl data-starting-style:translate-x-full data-ending-style:translate-x-full',
 }
 
+/** Every prop of `<div>`, and these. */
 export type DrawerContentProps = ComponentProps<typeof DrawerPrimitive.Popup> & {
   /**
-   * The X in the top right corner. Without it, add a DrawerClose.
+   * Puts an X in the top right corner, which stays there while the content scrolls. Without it, add a `DrawerClose`.
    * @default true
    */
   showCloseButton?: boolean | undefined
 }
 
-/** The panel, with its portal and backdrop. Needs a DrawerTitle. Scrolls when its content is long. */
+/**
+ * The panel with everything the drawer shows. Needs a `DrawerTitle`. Scrolls when its content is long.
+ * @renders portal, backdrop and panel
+ */
 export function DrawerContent({ className, children, showCloseButton = true, ...props }: DrawerContentProps): ReactElement {
   const { swipeDirection, showSwipeHandle } = use(DrawerContext)
   const title = useRef(false)
@@ -137,31 +177,47 @@ export function DrawerContent({ className, children, showCloseButton = true, ...
   )
 }
 
+/** Every prop of `<div>`. */
 export type DrawerHeaderProps = ComponentProps<'div'>
 
-/** Groups the title and description. */
+/**
+ * Groups the title and the description.
+ * @renders `<div>`
+ */
 export function DrawerHeader({ className, ...props }: DrawerHeaderProps): ReactElement {
   return <div data-slot="drawer-header" className={cn('flex flex-col gap-2', className)} {...props} />
 }
 
+/** Every prop of `<div>`. */
 export type DrawerFooterProps = ComponentProps<'div'>
 
-/** Holds the actions, at the bottom of the drawer. The main action comes first. */
+/**
+ * Holds the actions, at the bottom. The main action comes first.
+ * @renders `<div>`
+ */
 export function DrawerFooter({ className, ...props }: DrawerFooterProps): ReactElement {
   return <div data-slot="drawer-footer" className={cn('mt-auto flex flex-col gap-2.5', className)} {...props} />
 }
 
+/** Every prop of `<h2>`, and `render`. */
 export type DrawerTitleProps = ComponentProps<typeof DrawerPrimitive.Title>
 
-/** The drawer's name, announced when it opens. */
+/**
+ * The drawer's name, announced when it opens.
+ * @renders `<h2>`
+ */
 export function DrawerTitle({ className, ...props }: DrawerTitleProps): ReactElement {
   useMarkTitle()
   return <DrawerPrimitive.Title data-slot="drawer-title" className={withClassName(cn(titleClass, beforeClose), className)} {...props} />
 }
 
+/** Every prop of `<p>`, and `render`. */
 export type DrawerDescriptionProps = ComponentProps<typeof DrawerPrimitive.Description>
 
-/** What the drawer is about. */
+/**
+ * What the drawer is about.
+ * @renders `<p>`
+ */
 export function DrawerDescription({ className, ...props }: DrawerDescriptionProps): ReactElement {
   return <DrawerPrimitive.Description data-slot="drawer-description" className={withClassName(descriptionClass, className)} {...props} />
 }

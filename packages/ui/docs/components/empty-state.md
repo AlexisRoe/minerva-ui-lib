@@ -35,14 +35,24 @@ import {
 
 ## Parts, props and states
 
-| Part | Renders | Notes |
+<!-- props: components/empty-state -->
+
+| Part | Renders | What it is for |
 | --- | --- | --- |
-| `EmptyState` | `<div>` | Fills its place. Has no surface: put it in a `Card`, or on the page. |
-| `EmptyStateHeader` | `<div>` | |
-| `EmptyStateMedia` | `<div>` | One icon from `/icons`, shown at 48px. Hidden from screen readers. |
-| `EmptyStateTitle` | `<div>` | `render` makes it a heading. |
-| `EmptyStateDescription` | `<p>` | |
-| `EmptyStateContent` | `<div>` | A button or a link. |
+| `EmptyState` | `<div>` | Fills the place where content would be. It has no surface: put it in a `Card`, or on the page. |
+| `EmptyStateHeader` | `<div>` | Icon, title and description. |
+| `EmptyStateMedia` | `<div>` | One icon from `/icons`, shown at 48px. It is decoration, hidden from screen readers. |
+| `EmptyStateTitle` | `<div>` | What is not here, in a few words. |
+| `EmptyStateDescription` | `<p>` | Why it is empty, or what will appear here. |
+| `EmptyStateContent` | `<div>` | The next step: a button or a link. |
+
+Props of `EmptyStateTitle`:
+
+| Prop | Type | What it does |
+| --- | --- | --- |
+| `render` | element or function | Makes the title a heading of the right level: `render={(props) => <h2 {...props} />}`. |
+
+<!-- /props -->
 
 ## How do I adapt it?
 

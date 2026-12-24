@@ -24,11 +24,15 @@ import { UntrustedEmailAddress } from 'minerva-ui-lib/security'
 
 ## Parts, props and states
 
-| Prop | Type | Default | Notes |
+<!-- props: security/untrusted-email-address -->
+
+| Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
-| `address` | `string` | | The address exactly as it arrived, without a display name. |
-| `maxLength` | `number` | `200` | Characters before the @ to show. The domain is never cut. |
-| `className` | `string` | | Layout and type size. |
+| `address` | `string` | required | The email address from the untrusted source, exactly as it arrived, without a display name. |
+| `maxLength` | `number` | `200` | How many characters before the @ to show. The domain is never cut. |
+| `className` | `string` | | Layout and type size, such as `text-label`. |
+
+<!-- /props -->
 
 Every other `<span>` prop is passed on, except `children`, `dangerouslySetInnerHTML` and `dir`.
 

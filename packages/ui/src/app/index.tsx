@@ -12,12 +12,19 @@ export { AppErrorBoundary, type AppErrorBoundaryProps } from './error-boundary.t
 export { type Ground, useGround } from './ground.ts'
 
 /** Names the X of Dialog and Drawer, which don't load the i18n library themselves. */
-function CloseLabel({ children }: { children: ReactNode }): ReactElement {
+function CloseLabel({
+  children,
+}: {
+  /** The app. */
+  children: ReactNode
+}): ReactElement {
   const { t } = useTranslation('ui')
   return <CloseLabelContext value={t('overlay.close')}>{children}</CloseLabelContext>
 }
 
+/** What `MinervaProviders` sets up. Every part can be left out. */
 export interface MinervaProvidersProps {
+  /** The app. */
   children?: ReactNode
   /** From `createI18n`. The library's own words need it, so leave it out only below another i18n provider. */
   i18n?: i18n | undefined
@@ -34,9 +41,8 @@ export interface MinervaProvidersProps {
 }
 
 /**
- * The providers every Minerva app needs (spec section 7): an error boundary around everything, then
- * CSP, i18n, query, tooltip and toast. Base UI may not render `<style>` elements, so the strict
- * policy in spec 8.3 holds. Put it once around the app; every part can be left out.
+ * Everything a Minerva app needs around it: a page for errors, texts, server data, tooltips and
+ * toasts, all working under the strict Content-Security-Policy. Put it once around the app.
  */
 export function MinervaProviders({
   children,

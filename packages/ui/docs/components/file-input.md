@@ -26,7 +26,21 @@ import { FileInput } from 'minerva-ui-lib/components/file-input'
 
 ## Parts, props and states
 
-Every prop of `<input type="file">`: `accept`, `multiple`, `capture`, `name`, `required`, `disabled`. There is no `value`, because browsers do not let a page set one.
+<!-- props: components/file-input -->
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `className` | string or function of state | | Layout only, such as `max-w-xs`. A function gets the state of the field. |
+| `accept` | `string` | | Which files the picker offers, such as `.eml,.msg`. A hint only: check the file on the server. |
+| `multiple` | `boolean` | `false` | Lets people pick several files. |
+| `capture` | `boolean \| 'user' \| 'environment'` | | Opens the camera on a phone: `user` for the front one, `environment` for the back one. |
+| `name` | `string` | | Names the file when the form is sent. Inside a `Field`, set it there. |
+| `required` | `boolean` | `false` | The form cannot be sent without a file. |
+| `disabled` | `boolean` | `false` | Switches the input off. Write the reason beside it. |
+
+<!-- /props -->
+
+Every other prop of `<input type="file">` works too. Read the picked files in `onChange`. There is no `value`, because browsers do not let a page set one.
 
 It takes the field's `data-invalid`, `data-disabled` and `data-touched`.
 

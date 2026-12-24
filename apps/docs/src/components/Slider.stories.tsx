@@ -1,4 +1,5 @@
 import { Slider, SliderControl, SliderLabel, SliderValue } from 'minerva-ui-lib/components/slider'
+import { useState } from 'react'
 import { expect, userEvent, within } from 'storybook/test'
 import preview from '../../.storybook/preview.tsx'
 
@@ -25,9 +26,104 @@ function Sliders() {
   )
 }
 
-/** Arrows move one step, Home and End go to the limits. Two values make a range. */
+/** One number where the rough position matters. `SliderValue` always shows the exact one. */
 export const OnPaper = meta.story({
-  name: 'Slider on Paper',
+  name: 'One number',
+  globals: { ground: 'paper' },
+  render: () => (
+    <div className="w-72 rounded-xl bg-card p-6 shadow-card">
+      <Slider defaultValue={30} min={0} max={90} step={5}>
+        <SliderLabel>Keep emails for (days)</SliderLabel>
+        <SliderValue />
+        <SliderControl />
+      </Slider>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    await expect(within(canvasElement).getByRole('slider', { name: 'Keep emails for (days)' })).toHaveValue('30')
+  },
+})
+
+/** A start and an end: give an array of two values. `getAriaLabel` names each thumb for screen readers. */
+export const Range = meta.story({
+  render: () => (
+    <div className="w-72 rounded-xl bg-card p-6 shadow-card">
+      <Slider defaultValue={[8, 18]} min={0} max={24}>
+        <SliderLabel>Office hours</SliderLabel>
+        <SliderValue />
+        <SliderControl getAriaLabel={(index) => (index === 0 ? 'Start of office hours' : 'End of office hours')} />
+      </Slider>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await expect(canvas.getByRole('slider', { name: 'Start of office hours' })).toHaveValue('8')
+    await expect(canvas.getByRole('slider', { name: 'End of office hours' })).toHaveValue('18')
+  },
+})
+
+/** A number with a unit, saved when people let go: `format` writes the unit, `onValueCommitted` runs once at the end. */
+export const Saving = meta.story({
+  name: 'With a unit, saved at the end',
+  render: function KeepEmails() {
+    const [saved, setSaved] = useState(30)
+    return (
+      <div className="flex w-72 flex-col gap-2 rounded-xl bg-card p-6 shadow-card">
+        <Slider defaultValue={30} max={90} step={5} format={{ style: 'unit', unit: 'day', unitDisplay: 'long' }} onValueCommitted={(value) => setSaved(value)}>
+          <SliderLabel>Keep emails for</SliderLabel>
+          <SliderValue />
+          <SliderControl />
+        </Slider>
+        <p role="status" className="font-body text-label font-light">
+          Saved: {saved}
+        </p>
+      </div>
+    )
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await expect(canvas.getByText('30 days')).toBeVisible()
+    await userEvent.tab()
+    await userEvent.keyboard('{ArrowRight}')
+    await expect(canvas.getByText('35 days')).toBeVisible()
+    await expect(canvas.getByText('Saved: 35')).toBeVisible()
+  },
+})
+
+/** When someone else decides the number. It stays readable, with the reason below. */
+export const Disabled = meta.story({
+  render: () => (
+    <div className="flex w-72 flex-col gap-2 rounded-xl bg-card p-6 shadow-card">
+      <Slider defaultValue={30} max={90} disabled>
+        <SliderLabel>Keep emails for (days)</SliderLabel>
+        <SliderValue />
+        <SliderControl />
+      </Slider>
+      <p className="font-body text-label font-light">Set by your organisation.</p>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    await expect(within(canvasElement).getByRole('slider', { name: 'Keep emails for (days)' })).toBeDisabled()
+    await expect(getComputedStyle(within(canvasElement).getByText('Keep emails for (days)')).opacity).toBe('1')
+  },
+})
+
+/** The same slider in a Midnight view. */
+export const OnMidnight = OnPaper.extend({
+  name: 'On Midnight',
+  globals: { ground: 'night' },
+  play: async ({ canvasElement }) => {
+    await expect(getComputedStyle(canvasElement.querySelector('[data-slot="slider-range"]') as Element).backgroundColor).toBe('rgb(255, 255, 255)')
+    await userEvent.tab()
+    const thumb = canvasElement.querySelector('[data-slot="slider-thumb"]') as HTMLElement
+    await expect(getComputedStyle(thumb).outlineStyle).toBe('solid')
+    await expect(getComputedStyle(thumb).outlineColor).toBe('rgb(194, 146, 255)')
+  },
+})
+
+/** Arrows move one step, Home and End go to the limits. Two values make a range. */
+export const Keyboard = meta.story({
+  tags: ['test-only'],
   globals: { ground: 'paper' },
   render: () => <Sliders />,
   play: async ({ canvasElement }) => {
@@ -52,37 +148,5 @@ export const OnPaper = meta.story({
     await userEvent.tab()
     await expect(canvas.getByRole('slider', { name: 'End of office hours' })).toHaveFocus()
     await expect(Number.parseFloat(getComputedStyle(thumb, '::after').height)).toBeGreaterThanOrEqual(24)
-  },
-})
-
-/** On Midnight the filled part is white, never violet (P4-1), and the ring Violet Pale. */
-export const OnMidnight = meta.story({
-  name: 'Slider on Midnight',
-  globals: { ground: 'night' },
-  render: () => <Sliders />,
-  play: async ({ canvasElement }) => {
-    await expect(getComputedStyle(canvasElement.querySelector('[data-slot="slider-range"]') as Element).backgroundColor).toBe('rgb(255, 255, 255)')
-    await userEvent.tab()
-    const thumb = canvasElement.querySelector('[data-slot="slider-thumb"]') as HTMLElement
-    await expect(getComputedStyle(thumb).outlineStyle).toBe('solid')
-    await expect(getComputedStyle(thumb).outlineColor).toBe('rgb(194, 146, 255)')
-  },
-})
-
-/** Disabled: the control dims, the label and the number do not. */
-export const Disabled = meta.story({
-  render: () => (
-    <div className="flex w-72 flex-col gap-2 rounded-xl bg-card p-6 shadow-card">
-      <Slider defaultValue={30} max={90} disabled>
-        <SliderLabel>Keep emails for (days)</SliderLabel>
-        <SliderValue />
-        <SliderControl />
-      </Slider>
-      <p className="font-body text-label font-light">Set by your organisation.</p>
-    </div>
-  ),
-  play: async ({ canvasElement }) => {
-    await expect(within(canvasElement).getByRole('slider', { name: 'Keep emails for (days)' })).toBeDisabled()
-    await expect(getComputedStyle(within(canvasElement).getByText('Keep emails for (days)')).opacity).toBe('1')
   },
 })

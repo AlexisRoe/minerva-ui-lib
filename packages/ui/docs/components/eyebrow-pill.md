@@ -24,10 +24,14 @@ import { EyebrowPill } from 'minerva-ui-lib/minerva/eyebrow-pill'
 
 ## Parts, props and states
 
-| Prop | Type | Default | Notes |
+<!-- props: minerva/eyebrow-pill -->
+
+| Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
-| `variant` | `'default' \| 'sunken'` | `'default'` | `default` is white. `sunken` is a step darker, for a pill on a white card. |
+| `variant` | `'default' \| 'sunken'` | `'default'` | `default` is white. `sunken` is one step darker, for a pill on a white card. |
 | `render` | element or function | | Renders another element, such as a `Link`. |
+
+<!-- /props -->
 
 Other props go to the `<span>`. Data attribute: `data-variant`.
 

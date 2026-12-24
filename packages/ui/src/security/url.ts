@@ -11,17 +11,19 @@ const HOST_SCHEMES: ReadonlySet<string> = /* @__PURE__ */ new Set(['http:', 'htt
 
 /**
  * Whether the text starts with a host written without a scheme, such as `example.com/path`, as
- * emails often do: up to the first `/`, `?`, `#` or `:`, no space, backslash or `@`, and a dot
- * with something on each side. Plain string checks, not one regular expression, so hostile
- * input cannot make it backtrack (CodeQL js/polynomial-redos).
+ * emails often do.
  */
 function isBareHost(input: string): boolean {
+  // Up to the first `/`, `?`, `#` or `:`, no space, backslash or `@`, and a dot with something on each
+  // side. Plain string checks, not one regular expression, so hostile input cannot make it backtrack
+  // (CodeQL js/polynomial-redos).
   const end = input.search(/[/?#:]/u)
   const host = end < 0 ? input : input.slice(0, end)
   const dot = host.indexOf('.')
   return dot > 0 && dot < host.length - 1 && !/[\s\\@]/u.test(host)
 }
 
+/** The parts of an address, each shown in its own way. */
 export interface UrlParts {
   /** `https:`, or empty when the address was written without one. */
   scheme: string
@@ -29,17 +31,19 @@ export interface UrlParts {
   userinfo: string
   /** The real host, with non-ASCII labels in Punycode. */
   host: string
+  /** The port, without the colon. Empty if there is none, or if it is the usual one. */
   port: string
   /** Path, query and fragment. */
   rest: string
 }
 
+/** What there is to show about an address, and to copy. */
 export interface UrlAnalysis {
   /** Undefined when the text is not an address with a host, such as `javascript:alert(1)`. */
   parts: UrlParts | undefined
   /** Whether the host has a non-ASCII label, now shown in Punycode. */
   punycode: boolean
-  /** `hxxps://example[.]com/path`: safe to paste into a ticket or chat. */
+  /** The address as `hxxps://example[.]com/path`, safe to paste into a ticket or chat. Undefined without `parts`. */
   defanged: string | undefined
 }
 
@@ -63,7 +67,10 @@ function defangScheme(scheme: string): string {
   return scheme.replace(/^http/i, 'hxxp').replace(/^ftp/i, 'fxp').replace(/^ws/i, 'wxs')
 }
 
-/** Splits an address into the parts UntrustedUrl shows (spec 8.2). */
+/**
+ * Finds out where an address would really lead, for people who have to judge it.
+ * @param input - the address as it arrived
+ */
 export function analyseUrl(input: string): UrlAnalysis {
   const parsed = parse(input.trim())
   if (!parsed) return { parts: undefined, punycode: false, defanged: undefined }

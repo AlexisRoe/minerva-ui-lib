@@ -41,21 +41,42 @@ import {
 
 ## Parts, props and states
 
-| Part | Renders | Notes |
+<!-- props: components/popover -->
+
+| Part | Renders | What it is for |
 | --- | --- | --- |
-| `Popover` | nothing | `open`, `onOpenChange`, `defaultOpen`. |
-| `PopoverTrigger` | `<button>` | Use `render={<Button />}`. |
-| `PopoverContent` | portal and panel | `side`, `sideOffset`, `align`, `alignOffset`. 18rem wide. Needs a `PopoverTitle` or an `aria-label`. |
-| `PopoverHeader` | `<div>` | Title and description. |
-| `PopoverTitle` | `<h2>` | Announced when it opens. |
-| `PopoverDescription` | `<p>` | |
-| `PopoverClose` | `<button>` | For a button inside that closes it. |
+| `Popover` | nothing | Holds the parts, and whether the popover is open. Controlled with `open` and `onOpenChange`, or not. |
+| `PopoverTrigger` | `<button>` | Opens the popover, which appears next to it. Use `render={<Button />}` to make it a Minerva button. |
+| `PopoverClose` | `<button>` | Closes the popover, for a button inside it. |
+| `PopoverContent` | portal and panel | The panel, 18rem wide. Needs a `PopoverTitle` or an `aria-label`. |
+| `PopoverHeader` | `<div>` | Groups the title and the description. |
+| `PopoverTitle` | `<h2>` | The popover's name, announced when it opens. |
+| `PopoverDescription` | `<p>` | A sentence or two about the element it belongs to. |
+
+Props of `Popover`:
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `open` | `boolean` | | Whether it is open, when your app decides. Needs `onOpenChange`. |
+| `onOpenChange` | `(open: boolean, eventDetails: ChangeEventDetails) => void` | | Called when the popover wants to open or close. |
+| `defaultOpen` | `boolean` | `false` | Whether it is open at first, when the popover keeps track itself. |
+
+Props of `PopoverContent`:
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `side` | `'top' \| 'bottom' \| 'left' \| 'right' \| 'inline-start' \| 'inline-end'` | `'bottom'` | The side of the trigger it opens on. It flips by itself when there is no room. |
+| `sideOffset` | `number \| OffsetFunction` | `4` | The gap to the trigger, in pixels. |
+| `align` | `'start' \| 'center' \| 'end'` | `'center'` | Which edge of the trigger it lines up with, or its middle. |
+| `alignOffset` | `number \| OffsetFunction` | `0` | Moves it along that side, in pixels. |
+
+<!-- /props -->
 
 States: `data-open`, `data-closed`, `data-side`, `data-align`, and `data-starting-style`, `data-ending-style` during the 120ms fade and zoom (off under reduced motion).
 
 ## How do I adapt it?
 
-1. Place it with `side` and `align`. It flips by itself when there is no room.
+1. Place it with `side` and `align`.
 2. Change the width with `className="w-96"` on `PopoverContent`.
 3. Leave out the header when the content explains itself, and give `PopoverContent` an `aria-label`.
 

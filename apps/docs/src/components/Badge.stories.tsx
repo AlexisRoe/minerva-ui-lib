@@ -1,4 +1,4 @@
-import { Badge, type BadgeVariant } from 'minerva-ui-lib/components/badge'
+import { Badge } from 'minerva-ui-lib/components/badge'
 import { expect, within } from 'storybook/test'
 import preview from '../../.storybook/preview.tsx'
 
@@ -8,23 +8,7 @@ const meta = preview.meta({
   parameters: { layout: 'centered', grounds: ['paper', 'night'] },
 })
 
-const labels: Record<BadgeVariant, string> = { default: '3 new', secondary: 'In quarantine', outline: 'Newsletter' }
-
-/** Every variant, on the ground and on a card. */
-function Badges() {
-  const row = (Object.keys(labels) as BadgeVariant[]).map((variant) => (
-    <Badge key={variant} variant={variant}>
-      {labels[variant]}
-    </Badge>
-  ))
-  return (
-    <div className="flex flex-col gap-4">
-      <div className="flex gap-2.5 px-6">{row}</div>
-      <div className="flex gap-2.5 rounded-xl bg-card p-6 shadow-card">{row}</div>
-    </div>
-  )
-}
-
+/** An inline element with small text. */
 async function check(canvasElement: HTMLElement): Promise<void> {
   for (const badge of within(canvasElement).getAllByText('In quarantine')) {
     await expect(badge.tagName).toBe('SPAN')
@@ -32,21 +16,22 @@ async function check(canvasElement: HTMLElement): Promise<void> {
   }
 }
 
-export const OnPaper = meta.story({
-  name: 'Variants on Paper',
-  globals: { ground: 'paper' },
-  render: () => <Badges />,
-  play: async ({ canvasElement }) => check(canvasElement),
+/** Most badges: a state in words, or a category. */
+export const Secondary = meta.story({
+  render: () => <Badge variant="secondary">In quarantine</Badge>,
 })
 
-export const OnMidnight = meta.story({
-  name: 'Variants on Midnight',
-  globals: { ground: 'night' },
-  render: () => <Badges />,
-  play: async ({ canvasElement }) => check(canvasElement),
+/** The one badge in a view that should be seen first, such as a count of new things. */
+export const Default = meta.story({
+  render: () => <Badge>3 new</Badge>,
 })
 
-/** As another element, here a list item. */
+/** The quietest, for something that only helps to sort. */
+export const Outline = meta.story({
+  render: () => <Badge variant="outline">Newsletter</Badge>,
+})
+
+/** Several badges on one thing. As a real list, screen readers say how many there are. */
 export const AsListItem = meta.story({
   name: 'As a list item',
   render: () => (
@@ -62,4 +47,32 @@ export const AsListItem = meta.story({
   play: async ({ canvasElement }) => {
     await expect(within(canvasElement).getAllByRole('listitem')).toHaveLength(2)
   },
+})
+
+/** Every variant on Midnight, on the ground and on a card. None of them is violet: that marks the step Minerva suggests. */
+export const OnMidnight = meta.story({
+  name: 'Variants on Midnight',
+  globals: { ground: 'night' },
+  render: () => (
+    <div className="flex flex-col gap-4">
+      <div className="flex gap-2.5 px-6">
+        <Badge>3 new</Badge>
+        <Badge variant="secondary">In quarantine</Badge>
+        <Badge variant="outline">Newsletter</Badge>
+      </div>
+      <div className="flex gap-2.5 rounded-xl bg-card p-6 shadow-card">
+        <Badge>3 new</Badge>
+        <Badge variant="secondary">In quarantine</Badge>
+        <Badge variant="outline">Newsletter</Badge>
+      </div>
+    </div>
+  ),
+  play: async ({ canvasElement }) => check(canvasElement),
+})
+
+export const OnPaper = OnMidnight.extend({
+  name: 'Variants on Paper',
+  tags: ['test-only'],
+  globals: { ground: 'paper' },
+  play: async ({ canvasElement }) => check(canvasElement),
 })

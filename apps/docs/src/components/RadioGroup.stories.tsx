@@ -9,41 +9,40 @@ const meta = preview.meta({
   parameters: { layout: 'centered', grounds: ['paper', 'night'] },
 })
 
-const options = [
-  { value: 'day', label: 'Every day' },
-  { value: 'week', label: 'Every week' },
-  { value: 'never', label: 'Never' },
-]
-
-function Summary({ invalid = false, disabled = false, defaultValue }: { invalid?: boolean; disabled?: boolean; defaultValue?: string }) {
-  return (
+/** One choice from a few options that people see at once. Each option has its own label in a `FieldItem`. */
+export const OnPaper = meta.story({
+  name: 'One below the other',
+  globals: { ground: 'paper' },
+  render: () => (
     <div className="w-72 rounded-xl bg-card p-6 shadow-card">
-      <Field invalid={invalid} disabled={disabled} name="summary">
-        <span id="summary-label" className="font-body text-label font-light">
+      <Field name="summary">
+        <span id="summary" className="font-body text-label font-light">
           Send a summary
         </span>
-        <RadioGroup aria-labelledby="summary-label" defaultValue={defaultValue}>
-          {options.map((option) => (
-            <FieldItem key={option.value}>
-              <FieldLabel className="flex items-center gap-2">
-                <RadioGroupItem value={option.value} />
-                {option.label}
-              </FieldLabel>
-            </FieldItem>
-          ))}
+        <RadioGroup aria-labelledby="summary" defaultValue="week">
+          <FieldItem>
+            <FieldLabel className="flex items-center gap-2">
+              <RadioGroupItem value="day" />
+              Every day
+            </FieldLabel>
+          </FieldItem>
+          <FieldItem>
+            <FieldLabel className="flex items-center gap-2">
+              <RadioGroupItem value="week" />
+              Every week
+            </FieldLabel>
+          </FieldItem>
+          <FieldItem>
+            <FieldLabel className="flex items-center gap-2">
+              <RadioGroupItem value="never" />
+              Never
+            </FieldLabel>
+          </FieldItem>
         </RadioGroup>
-        <FieldDescription>{disabled ? 'Set by your organisation.' : 'It covers your team only.'}</FieldDescription>
-        <FieldError>Choose how often.</FieldError>
+        <FieldDescription>It covers your team only.</FieldDescription>
       </Field>
     </div>
-  )
-}
-
-/** One tab stop. The arrow keys move and select, and wrap at the ends. */
-export const OnPaper = meta.story({
-  name: 'RadioGroup on Paper',
-  globals: { ground: 'paper' },
-  render: () => <Summary defaultValue="week" />,
+  ),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     await expect(canvas.getByRole('radiogroup', { name: 'Send a summary' })).toHaveAccessibleDescription('It covers your team only.')
@@ -65,19 +64,71 @@ export const OnPaper = meta.story({
   },
 })
 
-/** On Midnight the selected option is white, never violet (P4-1). */
-export const OnMidnight = meta.story({
-  name: 'RadioGroup on Midnight',
-  globals: { ground: 'night' },
-  render: () => <Summary defaultValue="week" />,
+/** For two or three options of one word each, where there is little room below. */
+export const Row = meta.story({
+  name: 'In a row',
+  render: () => (
+    <div className="w-72 rounded-xl bg-card p-6 shadow-card">
+      <Field name="language">
+        <span id="language" className="font-body text-label font-light">
+          Language of the feedback
+        </span>
+        <RadioGroup aria-labelledby="language" defaultValue="en" className="flex gap-6">
+          <FieldItem>
+            <FieldLabel className="flex items-center gap-2">
+              <RadioGroupItem value="en" />
+              English
+            </FieldLabel>
+          </FieldItem>
+          <FieldItem>
+            <FieldLabel className="flex items-center gap-2">
+              <RadioGroupItem value="de" />
+              German
+            </FieldLabel>
+          </FieldItem>
+        </RadioGroup>
+      </Field>
+    </div>
+  ),
   play: async ({ canvasElement }) => {
-    await expect(getComputedStyle(within(canvasElement).getByRole('radio', { name: 'Every week' })).backgroundColor).toBe('rgb(255, 255, 255)')
+    const [first, second] = within(canvasElement).getAllByRole('radio')
+    await expect(first?.getBoundingClientRect().top).toBe(second?.getBoundingClientRect().top)
   },
 })
 
-/** Nothing chosen yet, and an answer is needed. */
+/** When the choice matters, nothing is selected at first. This is what people see if they send the form without an answer. */
 export const Invalid = meta.story({
-  render: () => <Summary invalid />,
+  render: () => (
+    <div className="w-72 rounded-xl bg-card p-6 shadow-card">
+      <Field invalid name="summary">
+        <span id="summary-invalid" className="font-body text-label font-light">
+          Send a summary
+        </span>
+        <RadioGroup aria-labelledby="summary-invalid">
+          <FieldItem>
+            <FieldLabel className="flex items-center gap-2">
+              <RadioGroupItem value="day" />
+              Every day
+            </FieldLabel>
+          </FieldItem>
+          <FieldItem>
+            <FieldLabel className="flex items-center gap-2">
+              <RadioGroupItem value="week" />
+              Every week
+            </FieldLabel>
+          </FieldItem>
+          <FieldItem>
+            <FieldLabel className="flex items-center gap-2">
+              <RadioGroupItem value="never" />
+              Never
+            </FieldLabel>
+          </FieldItem>
+        </RadioGroup>
+        <FieldDescription>It covers your team only.</FieldDescription>
+        <FieldError>Choose how often.</FieldError>
+      </Field>
+    </div>
+  ),
   play: async ({ canvasElement }) => {
     await expect(within(canvasElement).getByRole('radiogroup', { name: 'Send a summary' })).toHaveAccessibleDescription(/Check this: Choose how often/)
     // The ring is on each option, not around the group.
@@ -86,13 +137,51 @@ export const Invalid = meta.story({
   },
 })
 
-/** Disabled: the options dim, the text and the reason do not. */
+/** When someone else decides. The words and the reason stay readable. */
 export const Disabled = meta.story({
-  render: () => <Summary disabled defaultValue="day" />,
+  render: () => (
+    <div className="w-72 rounded-xl bg-card p-6 shadow-card">
+      <Field disabled name="summary">
+        <span id="summary-disabled" className="font-body text-label font-light">
+          Send a summary
+        </span>
+        <RadioGroup aria-labelledby="summary-disabled" defaultValue="day">
+          <FieldItem>
+            <FieldLabel className="flex items-center gap-2">
+              <RadioGroupItem value="day" />
+              Every day
+            </FieldLabel>
+          </FieldItem>
+          <FieldItem>
+            <FieldLabel className="flex items-center gap-2">
+              <RadioGroupItem value="week" />
+              Every week
+            </FieldLabel>
+          </FieldItem>
+          <FieldItem>
+            <FieldLabel className="flex items-center gap-2">
+              <RadioGroupItem value="never" />
+              Never
+            </FieldLabel>
+          </FieldItem>
+        </RadioGroup>
+        <FieldDescription>Set by your organisation.</FieldDescription>
+      </Field>
+    </div>
+  ),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     await userEvent.click(canvas.getByText('Never'))
     await expect(canvas.getByRole('radio', { name: 'Every day' })).toHaveAttribute('aria-checked', 'true')
     await expect(getComputedStyle(canvas.getByText('Never')).opacity).toBe('1')
+  },
+})
+
+/** The same field in a Midnight view. */
+export const OnMidnight = OnPaper.extend({
+  name: 'On Midnight',
+  globals: { ground: 'night' },
+  play: async ({ canvasElement }) => {
+    await expect(getComputedStyle(within(canvasElement).getByRole('radio', { name: 'Every week' })).backgroundColor).toBe('rgb(255, 255, 255)')
   },
 })

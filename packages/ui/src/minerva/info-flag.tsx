@@ -1,9 +1,15 @@
 import type { ComponentProps, ReactElement } from 'react'
 import { cn } from '../lib/cn.ts'
 
+/* Never a verdict, never a call to action (ADR 0022). */
+
+/** Every prop of `<span>`. */
 export type InfoFlagProps = ComponentProps<'span'>
 
-/** A small editorial note, such as "New lesson". Never a verdict, never a call to action (ADR 0022). Paper only. */
+/**
+ * A small editorial note, such as "New lesson". Never a verdict, never a call to action. Paper only.
+ * @renders `<span>`
+ */
 export function InfoFlag({ className, ...props }: InfoFlagProps): ReactElement {
   return (
     <span

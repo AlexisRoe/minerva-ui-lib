@@ -23,10 +23,14 @@ import { Heading } from 'minerva-ui-lib/components/heading'
 
 ## Parts, props and states
 
-| Prop | Type | Default | Notes |
+<!-- props: components/heading -->
+
+| Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
-| `level` | 1 to 6 | required | `<h1>` to `<h6>`: the place in the outline. |
-| `size` | see below | follows the level | |
+| `level` | `1 \| 2 \| 3 \| 4 \| 5 \| 6` | required | Where it stands in the outline of the page: `1` is `<h1>`, `6` is `<h6>`. Never skip a level. |
+| `size` | `'display' \| 'display-alt' \| 'h2' \| 'h3' \| 'quote' \| 'title' \| 'lead'` | follows the level | How big it looks. Set it when the level fits the outline but not the look, such as `h3` for the title of an application page. |
+
+<!-- /props -->
 
 | `size` | Look | Default for |
 | --- | --- | --- |

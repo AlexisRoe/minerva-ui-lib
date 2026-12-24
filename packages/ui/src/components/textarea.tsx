@@ -1,6 +1,6 @@
 import { Field as FieldPrimitive } from '@base-ui/react/field'
 import type { ComponentProps, ReactElement } from 'react'
-import { type StatefulClassName, withClassName } from '../lib/cn.ts'
+import { withClassName } from '../lib/cn.ts'
 
 /*
  * Adapted from shadcn's base-nova Textarea (shadcn 4.24.1). It renders through Base UI's
@@ -14,15 +14,21 @@ const textareaClasses = [
   'data-disabled:opacity-50',
 ].join(' ')
 
+/** The props of Base UI's control, which renders the text area. */
 type ControlProps = ComponentProps<typeof FieldPrimitive.Control>
 
+/** Every prop of `<textarea>`, and these. */
 export type TextareaProps = Omit<ComponentProps<'textarea'>, 'className'> & {
-  className?: StatefulClassName<FieldPrimitive.Control.State>
+  /** Layout only, such as `max-h-60`. A function gets the state of the field. */
+  className?: ControlProps['className']
   /** Called with the new text on every change. */
   onValueChange?: ControlProps['onValueChange']
 }
 
-/** A text input with several lines. Place it inside a Field, so it gets a label and error message. */
+/**
+ * Text with several lines, such as a note for the reporter. Place it inside a `Field`, so it gets a label and an error message.
+ * @renders `<textarea>`
+ */
 export function Textarea({ className, ...props }: TextareaProps): ReactElement {
   return (
     <FieldPrimitive.Control

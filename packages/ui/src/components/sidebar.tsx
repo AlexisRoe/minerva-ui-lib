@@ -22,17 +22,21 @@ import { Tooltip, TooltipContent, TooltipTrigger } from './tooltip.tsx'
  * - Links go through SafeLink's check (spec 8.2), and `aria-current` marks the page.
  */
 
+/** What `useSidebar` tells about the sidebar. */
 interface SidebarState {
   /** Below 768px. The sidebar is a drawer. */
   isMobile: boolean
-  /** Only the icons show. */
+  /** Only the icons show. Never on a phone. */
   rail: boolean
   /** Opens or collapses the sidebar, and opens the drawer on a phone. */
   toggle: () => void
 }
 
+/** What the parts share: the state, and the drawer on a phone. */
 interface SidebarContextValue extends SidebarState {
+  /** Whether the drawer is open. Always `false` on wider windows. */
   drawerOpen: boolean
+  /** Opens or closes the drawer. */
   setDrawerOpen: (open: boolean) => void
 }
 
@@ -44,21 +48,29 @@ function useSidebarContext(): SidebarContextValue {
   return context
 }
 
-/** The state of the sidebar, for a control of your own. */
+/**
+ * The state of the sidebar, for a logo that fits the rail or a control of your own. Works only in a
+ * component inside `SidebarProvider`.
+ */
 export function useSidebar(): SidebarState {
   const { isMobile, rail, toggle } = useSidebarContext()
   return { isMobile, rail, toggle }
 }
 
+/** Every prop of `<div>`, and these. */
 export type SidebarProviderProps = ComponentProps<'div'> & {
-  /** Whether the sidebar starts open. Without it, the width of the window decides. */
+  /** Whether it starts open, when the sidebar keeps track itself. Without it, the width of the window decides. */
   defaultOpen?: boolean | undefined
-  /** Controls it, together with `onOpenChange`. Phones ignore it. */
+  /** Whether it is open, when your app decides, for example to keep the choice of the user. Needs `onOpenChange`. Phones ignore it. */
   open?: boolean | undefined
+  /** Called when people open or collapse it. Not for the drawer on a phone. */
   onOpenChange?: ((open: boolean) => void) | undefined
 }
 
-/** The whole window: a Sidebar, and a SidebarInset beside it. */
+/**
+ * The frame of the app, as high as the window: a `Sidebar`, and a `SidebarInset` beside it. Every other part goes inside.
+ * @renders `<div>`
+ */
 export function SidebarProvider({ defaultOpen, open: openProp, onOpenChange, className, ...props }: SidebarProviderProps): ReactElement {
   const wide = useMediaQuery('(min-width: 64rem)')
   const isMobile = !useMediaQuery('(min-width: 48rem)')
@@ -88,9 +100,13 @@ export function SidebarProvider({ defaultOpen, open: openProp, onOpenChange, cla
   )
 }
 
+/** Every prop of `<div>`. */
 export type SidebarProps = ComponentProps<'div'>
 
-/** The column at the left, or the drawer on a phone. */
+/**
+ * The column at the left, 240px wide, or 64px as a rail of icons. On a phone it is a drawer.
+ * @renders `<div>`, or a `Drawer`
+ */
 export function Sidebar({ className, children, ...props }: SidebarProps): ReactElement {
   const { t } = useTranslation('ui')
   const { isMobile, rail, drawerOpen, setDrawerOpen } = useSidebarContext()
@@ -139,26 +155,43 @@ export function Sidebar({ className, children, ...props }: SidebarProps): ReactE
   )
 }
 
+/** Every prop of `<div>`. */
 export type SidebarHeaderProps = ComponentProps<'div'>
 
-/** The logo and the SidebarTrigger. Not in the drawer, which has its own title. */
+/**
+ * The logo and the `SidebarTrigger`. Not in the drawer, which has its own title.
+ * @renders `<div>`
+ */
 export function SidebarHeader({ className, ...props }: SidebarHeaderProps): ReactElement | null {
   const { isMobile, rail } = useSidebarContext()
   if (isMobile) return null
   return <div data-slot="sidebar-header" className={cn('flex items-center gap-2', rail ? 'flex-col' : 'justify-between pl-3', className)} {...props} />
 }
 
+/** Every prop of `<header>`. */
 export type SidebarTopBarProps = ComponentProps<'header'>
 
-/** The bar above the content on a phone: the logo and the SidebarTrigger. Not there on wider windows. */
+/**
+ * The logo and the `SidebarTrigger` above the content on a phone. Only there below 768px.
+ * @renders `<header>`
+ */
 export function SidebarTopBar({ className, ...props }: SidebarTopBarProps): ReactElement | null {
   const { isMobile } = useSidebarContext()
   if (!isMobile) return null
   return <header data-slot="sidebar-top-bar" className={cn('flex shrink-0 items-center justify-between gap-4 px-4 pt-2', className)} {...props} />
 }
 
-/** Opens and collapses the sidebar, or opens the drawer on a phone. It names itself. */
-export function SidebarTrigger({ className }: { className?: string | undefined }): ReactElement {
+/**
+ * Opens and collapses the sidebar, or opens the drawer on a phone. It names itself: "Menu", "Open
+ * the sidebar" or "Collapse the sidebar".
+ * @renders `<button>`
+ */
+export function SidebarTrigger({
+  className,
+}: {
+  /** Layout only, such as `ml-auto`. */
+  className?: string | undefined
+}): ReactElement {
   const { t } = useTranslation('ui')
   const { isMobile, rail, toggle } = useSidebarContext()
   const Drawing = isMobile ? Menu : PanelLeft
@@ -175,38 +208,58 @@ export function SidebarTrigger({ className }: { className?: string | undefined }
   )
 }
 
+/** Every prop of `<nav>`. */
 export type SidebarContentProps = ComponentProps<'nav'>
 
-/** The navigation: groups of links. Named "Main" unless you set `aria-label`. */
+/**
+ * The navigation: lists of links. Named "Main" unless you set `aria-label`.
+ * @renders `<nav>`
+ */
 export function SidebarContent({ className, ...props }: SidebarContentProps): ReactElement {
   const { t } = useTranslation('ui')
   return <nav data-slot="sidebar-content" aria-label={t('sidebar.label')} className={cn('flex flex-1 flex-col gap-3', className)} {...props} />
 }
 
+/** Every prop of `<div>`. */
 export type SidebarFooterProps = ComponentProps<'div'>
 
-/** Stays at the bottom. Put it inside SidebarContent when it holds links, such as the settings. */
+/**
+ * Stays at the bottom, such as the settings. Put it inside `SidebarContent` when it holds links.
+ * @renders `<div>`
+ */
 export function SidebarFooter({ className, ...props }: SidebarFooterProps): ReactElement {
   return <div data-slot="sidebar-footer" className={cn('mt-auto', className)} {...props} />
 }
 
+/** The props of `Separator`. */
 export type SidebarSeparatorProps = SeparatorProps
 
-/** A line between two groups. */
+/**
+ * A line between two `SidebarMenu`s.
+ * @renders a line
+ */
 export function SidebarSeparator(props: SidebarSeparatorProps): ReactElement {
   return <Separator data-slot="sidebar-separator" {...props} />
 }
 
+/** Every prop of `<ul>`. */
 export type SidebarMenuProps = ComponentProps<'ul'>
 
-/** A list of entries. */
+/**
+ * A list of entries.
+ * @renders `<ul>`
+ */
 export function SidebarMenu({ className, ...props }: SidebarMenuProps): ReactElement {
   return <ul data-slot="sidebar-menu" className={cn('flex min-w-0 list-none flex-col gap-1', className)} {...props} />
 }
 
+/** Every prop of `<li>`. */
 export type SidebarMenuItemProps = ComponentProps<'li'>
 
-/** One entry: a SidebarMenuButton or a SidebarMenuGroup. */
+/**
+ * One entry: a `SidebarMenuButton` or a `SidebarMenuGroup`.
+ * @renders `<li>`
+ */
 export function SidebarMenuItem(props: SidebarMenuItemProps): ReactElement {
   return <li data-slot="sidebar-menu-item" {...props} />
 }
@@ -224,14 +277,21 @@ const marked = cn(
   "before:absolute before:inset-y-2 before:-left-2 before:w-1 before:rounded-r-sm before:bg-foreground before:content-['']",
 )
 
+/** Every prop of `SafeLink`, and these. */
 export type SidebarMenuButtonProps = SafeLinkProps & {
-  /** 20px. It is all that shows in the rail. */
+  /** An icon at 20px. It is all that shows in the rail. */
   icon: ReactNode
-  /** Marks the page people are on. */
+  /**
+   * Marks the page people are on.
+   * @default false
+   */
   active?: boolean | undefined
 }
 
-/** A link to a page. In the rail its label is a tooltip. The target is checked, as in Link. */
+/**
+ * A link to a page. In the rail its label is a tooltip. The target is checked, as in `Link`.
+ * @renders `<a>`
+ */
 export function SidebarMenuButton({ icon, active = false, className, children, ...props }: SidebarMenuButtonProps): ReactElement {
   const { rail } = useSidebarContext()
   const link = (
@@ -256,17 +316,25 @@ export function SidebarMenuButton({ icon, active = false, className, children, .
 
 const MenuContext = createContext(false)
 
+/** What the entry shows, and the links inside. */
 export type SidebarMenuGroupProps = {
-  /** 20px. It is all that shows in the rail. */
+  /** An icon at 20px. It is all that shows in the rail. */
   icon: ReactNode
+  /** The words beside the icon. In the rail they are its name and tooltip. */
   label: string
-  /** The page people are on is in this group. It then starts open. */
+  /**
+   * Says that the page people are on is in this group. It then starts open.
+   * @default false
+   */
   active?: boolean | undefined
-  /** SidebarMenuSubButtons. */
+  /** The links of the second level, each a `SidebarMenuSubButton`. */
   children: ReactNode
 }
 
-/** An entry with a second level. It opens in place, and as a menu beside the rail. */
+/**
+ * An entry with a second level. It opens in place, or as a menu beside the rail.
+ * @renders a button and its list
+ */
 export function SidebarMenuGroup({ icon, label, active = false, children }: SidebarMenuGroupProps): ReactElement {
   const { rail } = useSidebarContext()
   const [open, setOpen] = useState<boolean>()
@@ -306,12 +374,19 @@ export function SidebarMenuGroup({ icon, label, active = false, children }: Side
   )
 }
 
+/** Every prop of `SafeLink`, and these. */
 export type SidebarMenuSubButtonProps = SafeLinkProps & {
-  /** Marks the page people are on. */
+  /**
+   * Marks the page people are on.
+   * @default false
+   */
   active?: boolean | undefined
 }
 
-/** A link in the second level. It brings its own list item. */
+/**
+ * A link in the second level. It brings its own list item.
+ * @renders `<a>`
+ */
 export function SidebarMenuSubButton({ active = false, className, children, ...props }: SidebarMenuSubButtonProps): ReactElement {
   const inMenu = use(MenuContext)
   const current = active ? ('page' as const) : undefined
@@ -336,9 +411,14 @@ export function SidebarMenuSubButton({ active = false, className, children, ...p
   )
 }
 
+/** Every prop of `<main>`. */
 export type SidebarInsetProps = ComponentProps<'main'>
 
-/** The content: a card with 8px of ground around it. It scrolls by itself. The target of the SkipLink. */
+/**
+ * The content of the page: a card with 8px of ground around it. It scrolls by itself, and the
+ * `SkipLink` leads to it.
+ * @renders `<main id="main">`
+ */
 export function SidebarInset({ className, id = 'main', ...props }: SidebarInsetProps): ReactElement {
   return (
     <div data-slot="sidebar-inset-frame" className="flex min-h-0 min-w-0 flex-1 p-2 md:pl-0">

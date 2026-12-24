@@ -1,6 +1,6 @@
 import type { ComponentProps, MouseEvent, ReactElement } from 'react'
 import { cn, withClassName } from '../lib/cn.ts'
-import { Button, type ButtonProps } from './button.tsx'
+import { Button, type ButtonProps, type ButtonVariant } from './button.tsx'
 import { Input, type InputProps } from './input.tsx'
 import { Textarea, type TextareaProps } from './textarea.tsx'
 
@@ -15,9 +15,13 @@ import { Textarea, type TextareaProps } from './textarea.tsx'
 
 const CONTROL = '[data-slot="input-group-control"]'
 
+/** Every prop of `<div>`. */
 export type InputGroupProps = ComponentProps<'div'>
 
-/** One field made of an input or a textarea and what belongs to it: an icon, a unit, buttons. */
+/**
+ * One field made of a text and what belongs to it: an icon, a unit, buttons. Holds one control.
+ * @renders `<div>`
+ */
 export function InputGroup({ className, ...props }: InputGroupProps): ReactElement {
   return (
     <div
@@ -37,11 +41,14 @@ export function InputGroup({ className, ...props }: InputGroupProps): ReactEleme
   )
 }
 
+/** `inline` is on the line of the text, `block` is a row above or below it. */
 export type InputGroupAlign = 'inline-start' | 'inline-end' | 'block-start' | 'block-end'
 
+/** Every prop of `<div>`, and this one. */
 export type InputGroupAddonProps = ComponentProps<'div'> & {
   /**
-   * Where it stands: before or after the text, or in a row above or below it.
+   * Where it stands. `inline-start` is before the text and `inline-end` after it. `block-start` is a
+   * row above the text and `block-end` a row below it.
    * @default 'inline-start'
    */
   align?: InputGroupAlign | undefined
@@ -54,7 +61,10 @@ const aligns: Record<InputGroupAlign, string> = {
   'block-end': 'order-last w-full justify-start px-3 pb-2 has-[>button]:px-2 has-[>button]:[&>span:first-child]:ml-1',
 }
 
-/** What stands beside the text. A click on it puts the cursor in the text. */
+/**
+ * Holds what stands beside the text: an icon, words or buttons. Put it after the control in the code.
+ * @renders `<div>`
+ */
 export function InputGroupAddon({ className, align = 'inline-start', onClick, ...props }: InputGroupAddonProps): ReactElement {
   function focusControl(event: MouseEvent<HTMLDivElement>): void {
     onClick?.(event)
@@ -80,22 +90,49 @@ export function InputGroupAddon({ className, align = 'inline-start', onClick, ..
   )
 }
 
+/** `xs` and `sm` have words. `icon-xs` and `icon-sm` have only an icon. */
 export type InputGroupButtonSize = 'xs' | 'sm' | 'icon-xs' | 'icon-sm'
 
-type Named = { 'aria-label': string; 'aria-labelledby'?: undefined } | { 'aria-labelledby': string; 'aria-label'?: undefined }
+/** A button with only an icon needs one of these. */
+type Named =
+  | {
+      /** What the button does, in words. */
+      'aria-label': string
+      'aria-labelledby'?: undefined
+    }
+  | {
+      /** The id of the element that names the button. */
+      'aria-labelledby': string
+      'aria-label'?: undefined
+    }
 
-export type InputGroupButtonProps = Omit<ButtonProps, 'aria-label' | 'aria-labelledby'> &
+/** Every prop of `Button`, and these. */
+export type InputGroupButtonProps = {
+  /**
+   * `xs` and `sm` have words, and `sm` is the larger one. `icon-xs` and `icon-sm` have only an icon,
+   * and need an `aria-label`.
+   * @default 'xs'
+   */
+  size?: InputGroupButtonSize | undefined
+  /**
+   * How much the button stands out, as in `Button`.
+   * @default 'ghost'
+   */
+  variant?: ButtonVariant | undefined
+} & Omit<ButtonProps, 'aria-label' | 'aria-labelledby'> &
   (
     | {
-        /**
-         * `xs` and `sm` have words. `icon-xs` and `icon-sm` are square, and need an `aria-label`.
-         * @default 'xs'
-         */
+        /** A button with words. */
         size?: 'xs' | 'sm' | undefined
+        /** The name for screen readers. Required for `icon-xs` and `icon-sm`, unless `aria-labelledby` names the button. */
         'aria-label'?: string | undefined
+        /** The id of the element that names the button, instead of `aria-label`. */
         'aria-labelledby'?: string | undefined
       }
-    | ({ size: 'icon-xs' | 'icon-sm' } & Named)
+    | ({
+        /** A button with only an icon. */
+        size: 'icon-xs' | 'icon-sm'
+      } & Named)
   )
 
 const sizes: Record<InputGroupButtonSize, string> = {
@@ -105,14 +142,21 @@ const sizes: Record<InputGroupButtonSize, string> = {
   'icon-sm': 'size-8 rounded-md p-0 pointer-coarse:size-11',
 }
 
-/** A small button inside the field. It does not send the form unless its `type` is `submit`. */
+/**
+ * A small button inside the field. It does not send the form, unless its `type` is `submit`.
+ * @renders `<button>`
+ */
 export function InputGroupButton({ className, variant = 'ghost', size = 'xs', ...props }: InputGroupButtonProps): ReactElement {
   return <Button data-slot="input-group-button" data-size={size} variant={variant} className={withClassName(sizes[size], className)} {...props} />
 }
 
+/** Every prop of `<span>`. */
 export type InputGroupTextProps = ComponentProps<'span'>
 
-/** Words beside the text: a unit, a domain, how many characters are left. */
+/**
+ * Words beside the text: a unit, a domain, how many characters are left.
+ * @renders `<span>`
+ */
 export function InputGroupText({ className, ...props }: InputGroupTextProps): ReactElement {
   return (
     <span
@@ -126,16 +170,24 @@ export function InputGroupText({ className, ...props }: InputGroupTextProps): Re
 // The group has the edge, the fill and the rings.
 const control = 'flex-1 rounded-none border-0 bg-transparent shadow-none outline-none focus-visible:shadow-none'
 
+/** The props of `Input`. */
 export type InputGroupInputProps = InputProps
 
-/** The text on one line. Inside a Field it gets the label, or give it an `aria-label`. */
+/**
+ * The text on one line. A `FieldLabel` names it, or an `aria-label`.
+ * @renders `<input>`
+ */
 export function InputGroupInput({ className, ...props }: InputGroupInputProps): ReactElement {
   return <Input data-slot="input-group-control" className={withClassName(control, className)} {...props} />
 }
 
+/** The props of `Textarea`. */
 export type InputGroupTextareaProps = TextareaProps
 
-/** The text on several lines. It grows with its words. */
+/**
+ * The text on several lines. It grows with its words. A `FieldLabel` names it, or an `aria-label`.
+ * @renders `<textarea>`
+ */
 export function InputGroupTextarea({ className, ...props }: InputGroupTextareaProps): ReactElement {
   return <Textarea data-slot="input-group-control" className={withClassName(`${control} resize-none`, className)} {...props} />
 }

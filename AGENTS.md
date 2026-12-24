@@ -32,6 +32,7 @@ Nothing beyond this file is required up front. Don't read whole folders.
 - **Applications use the `Sidebar` layout, websites `SiteNav`** ([ADR 0034](docs/adr/0034-application-and-website-layouts.md)).
 - **Each design fact has one home** ([ADR 0033](docs/adr/0033-one-home-for-each-design-fact.md)). No values or measurements in `DESIGN.md`.
 - **Never edit generated files:** `packages/ui/css/`, `src/lib/merge-names.ts`, `src/brand/artwork.ts`. Change `src/lib/tokens.ts` and run `pnpm generate`.
+- **Never edit a props table** between the `props:` markers in a component page. Change the JSDoc and run `pnpm generate`.
 - **Never edit `packages/ui/assets/`** unless the owner asks. They are the owner's originals.
 - **No hard-coded English in components.** Use the `ui` i18n namespace.
 - **Exact versions only:** `pnpm add --save-exact`, shared ones in the `catalog` of `pnpm-workspace.yaml`. Only `peerDependencies` are ranges.
@@ -57,6 +58,6 @@ Nothing beyond this file is required up front. Don't read whole folders.
 | `pnpm verify` | Everything CI runs |
 | `pnpm test`, `pnpm typecheck`, `pnpm lint` | One check. One file: `pnpm test --project unit <file>` |
 | `pnpm format` | Formats, and applies safe fixes |
-| `pnpm generate` | CSS, token names and logo from their sources |
+| `pnpm generate` | CSS, token names, logo and props tables from their sources |
 
 All others: [commands](docs/guides/commands.md).

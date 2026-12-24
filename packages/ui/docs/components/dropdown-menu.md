@@ -38,18 +38,96 @@ import {
 
 ## Parts, props and states
 
-| Part | Notes |
-| --- | --- |
-| `DropdownMenu` | `open`, `onOpenChange`, `defaultOpen`. |
-| `DropdownMenuTrigger` | Use `render={<Button />}`. |
-| `DropdownMenuContent` | `side`, `sideOffset`, `align` (`start`), `alignOffset`. As wide as its longest item. |
-| `DropdownMenuItem` | `onClick`, `disabled`, `inset`, `variant`: `default` or `destructive`. |
-| `DropdownMenuGroup`, `DropdownMenuLabel` | A label names the group it stands in. |
-| `DropdownMenuCheckboxItem` | `checked`, `onCheckedChange`. The menu stays open. |
-| `DropdownMenuRadioGroup`, `DropdownMenuRadioItem` | `value`, `onValueChange`. The menu stays open. |
-| `DropdownMenuSub`, `DropdownMenuSubTrigger`, `DropdownMenuSubContent` | A submenu. |
-| `DropdownMenuSeparator`, `DropdownMenuShortcut` | A hairline, and a key shown at the end of an item. |
-| `DropdownMenuPortal` | `DropdownMenuContent` already includes one. |
+<!-- props: components/dropdown-menu -->
+
+| Part | Renders | What it is for |
+| --- | --- | --- |
+| `DropdownMenu` | nothing | Holds the parts, and whether the menu is open. Controlled with `open` and `onOpenChange`, or not. |
+| `DropdownMenuTrigger` | `<button>` | Opens the menu. Use `render={<Button />}` to make it a Minerva button. |
+| `DropdownMenuPortal` | | Puts its content above the page. Only for custom layouts: `DropdownMenuContent` already includes one. |
+| `DropdownMenuContent` | portal and menu | The menu. As wide as its longest item. |
+| `DropdownMenuGroup` | `<div>` | Items that belong together. Name them with a `DropdownMenuLabel`. |
+| `DropdownMenuLabel` | `<div>` | The name of the group it stands in. Only inside a `DropdownMenuGroup` or `DropdownMenuRadioGroup`. |
+| `DropdownMenuItem` | `<div>` | One action. Name it with a verb. |
+| `DropdownMenuCheckboxItem` | `<div>` | An option that is on or off. The menu stays open, so several can be changed. |
+| `DropdownMenuRadioGroup` | `<div>` | Options of which one is chosen. The menu stays open. |
+| `DropdownMenuRadioItem` | `<div>` | One option of a `DropdownMenuRadioGroup`. |
+| `DropdownMenuSeparator` | `<div>` | A hairline between groups. |
+| `DropdownMenuShortcut` | `<span>` | Shows a key at the end of an item. The app has to handle the key itself. |
+| `DropdownMenuSub` | nothing | Holds a submenu: a `DropdownMenuSubTrigger` and a `DropdownMenuSubContent`. |
+| `DropdownMenuSubTrigger` | `<div>` | The item that opens a submenu. |
+| `DropdownMenuSubContent` | portal and menu | The submenu, beside its trigger. |
+
+Props of `DropdownMenu`:
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `open` | `boolean` | | Whether it is open, when your app decides. Needs `onOpenChange`. |
+| `onOpenChange` | `(open: boolean, eventDetails: ChangeEventDetails) => void` | | Called when the menu wants to open or close. |
+| `defaultOpen` | `boolean` | `false` | Whether it is open at first, when the menu keeps track itself. |
+
+Props of `DropdownMenuContent`:
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `side` | `'top' \| 'bottom' \| 'left' \| 'right' \| 'inline-start' \| 'inline-end'` | `'bottom'` | The side of the trigger it opens on. It flips by itself when there is no room. |
+| `sideOffset` | `number \| OffsetFunction` | `4` | The gap to the trigger, in pixels. |
+| `align` | `'start' \| 'center' \| 'end'` | `'start'` | Which edge of the trigger it lines up with, or its middle. |
+| `alignOffset` | `number \| OffsetFunction` | `0` | Moves it along that side, in pixels. |
+
+Props of `DropdownMenuLabel`:
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `inset` | `boolean` | `false` | Lines the text up with items that start with an icon. |
+
+Props of `DropdownMenuItem`:
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `inset` | `boolean` | `false` | Lines the text up with items that start with an icon. |
+| `onClick` | `(event: BaseUIEvent<MouseEvent<HTMLDivElement, MouseEvent>>) => void` | | Runs the action, by pointer or keyboard. The menu closes by itself. |
+| `disabled` | `boolean` | `false` | Dims the item, and it cannot be chosen. |
+| `variant` | `'default' \| 'destructive'` | `'default'` | `destructive` is red, for an action that cannot be undone. Let it open a Dialog with `variant="alert"`. |
+
+Props of `DropdownMenuCheckboxItem`:
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `inset` | `boolean` | `false` | Lines the text up with items that start with an icon. |
+| `checked` | `boolean` | | Whether it is on, when your app decides. Needs `onCheckedChange`. |
+| `onCheckedChange` | `(checked: boolean, eventDetails: ChangeEventDetails) => void` | | Called with the new state when someone turns it on or off. |
+
+Props of `DropdownMenuRadioGroup`:
+
+| Prop | Type | What it does |
+| --- | --- | --- |
+| `value` | `unknown` | The `value` of the chosen item, when your app decides. Needs `onValueChange`. |
+| `onValueChange` | `(value: unknown, eventDetails: ChangeEventDetails) => void` | Called with the new value when someone chooses another item. |
+
+Props of `DropdownMenuRadioItem`:
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `inset` | `boolean` | `false` | Lines the text up with items that start with an icon. |
+| `value` | `any` | required | What the group gets when this option is chosen. |
+
+Props of `DropdownMenuSubTrigger`:
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `inset` | `boolean` | `false` | Lines the text up with items that start with an icon. |
+
+Props of `DropdownMenuSubContent`:
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `side` | `'top' \| 'bottom' \| 'left' \| 'right' \| 'inline-start' \| 'inline-end'` | `'inline-end'` | The side of the trigger it opens on. It flips by itself when there is no room. |
+| `sideOffset` | `number \| OffsetFunction` | `0` | The gap to the trigger, in pixels. |
+| `align` | `'start' \| 'center' \| 'end'` | `'start'` | Which edge of the trigger it lines up with, or its middle. |
+| `alignOffset` | `number \| OffsetFunction` | `-4` | Moves it along that side, in pixels. |
+
+<!-- /props -->
 
 States: `data-highlighted`, `data-disabled`, `data-checked` on items, `data-popup-open` on triggers, and `data-starting-style`, `data-ending-style` during the 120ms fade and zoom (off under reduced motion).
 

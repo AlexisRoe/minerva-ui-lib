@@ -12,10 +12,12 @@ import { cn } from '../lib/cn.ts'
  * - `scope="col"` is set, and a selected row is marked with `data-selected`.
  */
 
+/** Who decides the widths of the columns: the content, or you. */
 export type TableLayout = 'auto' | 'fixed'
 
 const LayoutContext = createContext<TableLayout>('auto')
 
+/** Every prop of `<table>`, and these. */
 export type TableProps = ComponentProps<'table'> & {
   /**
    * `auto` lets the content decide the widths. `fixed` keeps the width set on each `TableHead`, such
@@ -25,7 +27,11 @@ export type TableProps = ComponentProps<'table'> & {
   layout?: TableLayout | undefined
 }
 
-/** The table, in a box that scrolls sideways when there is no room. Name it with TableCaption or `aria-label`. */
+/**
+ * The table, in a box that scrolls sideways when the table is too wide. Name it with `TableCaption`
+ * or `aria-label`.
+ * @renders `<div>` and `<table>`
+ */
 export function Table({ className, layout = 'auto', ...props }: TableProps): ReactElement {
   const { t } = useTranslation('ui')
   const box = useRef<HTMLDivElement>(null)
@@ -66,17 +72,26 @@ export function Table({ className, layout = 'auto', ...props }: TableProps): Rea
   )
 }
 
+/** Every prop of `<thead>`. */
 export type TableHeaderProps = ComponentProps<'thead'>
 
-/** The row of headings. */
+/**
+ * The row of headings.
+ * @renders `<thead>`
+ */
 export function TableHeader(props: TableHeaderProps): ReactElement {
   return <thead data-slot="table-header" {...props} />
 }
 
+/** Every prop of `<tbody>`. */
 export type TableBodyProps = ComponentProps<'tbody'>
 
-/** Muted text turns to full ink on the hovered row, because it would fall below AA there (ADR 0035). */
+/**
+ * The rows.
+ * @renders `<tbody>`
+ */
 export function TableBody({ className, ...props }: TableBodyProps): ReactElement {
+  // Muted text turns to full ink on the hovered row, because it would fall below AA there (ADR 0035).
   return (
     <tbody
       data-slot="table-body"
@@ -89,18 +104,27 @@ export function TableBody({ className, ...props }: TableBodyProps): ReactElement
   )
 }
 
+/** Every prop of `<tfoot>`. */
 export type TableFooterProps = ComponentProps<'tfoot'>
 
-/** Totals. */
+/**
+ * The totals.
+ * @renders `<tfoot>`
+ */
 export function TableFooter({ className, ...props }: TableFooterProps): ReactElement {
   return <tfoot data-slot="table-footer" className={cn('border-t border-border font-medium [&_tr:last-child]:border-0', className)} {...props} />
 }
 
+/** Every prop of `<tr>`, and these. */
 export type TableRowProps = ComponentProps<'tr'> & {
-  /** Set it on a selected row, next to its checked checkbox. */
+  /** Marks a selected row. Its checkbox is checked too. */
   'data-selected'?: boolean | '' | undefined
 }
 
+/**
+ * One thing with its details, or the headings of the columns.
+ * @renders `<tr>`
+ */
 export function TableRow({ className, 'data-selected': selected, ...props }: TableRowProps): ReactElement {
   return (
     <tr
@@ -115,7 +139,13 @@ export function TableRow({ className, 'data-selected': selected, ...props }: Tab
   )
 }
 
+/** Every prop of `<th>`, and these. */
 export type TableHeadProps = ComponentProps<'th'> & {
+  /**
+   * What it heads: a column with `col`, or a row with `row`.
+   * @default 'col'
+   */
+  scope?: ComponentProps<'th'>['scope']
   /**
    * A shorter heading, such as "Sched.", for a fixed table narrower than 28rem. Screen readers always
    * read the full one.
@@ -123,7 +153,10 @@ export type TableHeadProps = ComponentProps<'th'> & {
   short?: string | undefined
 }
 
-/** The heading of a column. For the heading of a row, set `scope="row"`. */
+/**
+ * The heading of a column, or of a row.
+ * @renders `<th>`
+ */
 export function TableHead({ className, scope = 'col', short, children, ...props }: TableHeadProps): ReactElement {
   const fixed = use(LayoutContext) === 'fixed'
   // Only words are cut. A button in a heading keeps its focus ring.
@@ -151,15 +184,24 @@ export function TableHead({ className, scope = 'col', short, children, ...props 
   )
 }
 
+/** Every prop of `<td>`. */
 export type TableCellProps = ComponentProps<'td'>
 
+/**
+ * One detail. Long text wraps.
+ * @renders `<td>`
+ */
 export function TableCell({ className, ...props }: TableCellProps): ReactElement {
   return <td data-slot="table-cell" className={cn('p-2 align-middle has-[[role=checkbox]]:w-px', className)} {...props} />
 }
 
+/** Every prop of `<caption>`. */
 export type TableCaptionProps = ComponentProps<'caption'>
 
-/** Names the table, and stands below it. */
+/**
+ * Names the table, and stands below it.
+ * @renders `<caption>`
+ */
 export function TableCaption({ className, ...props }: TableCaptionProps): ReactElement {
   return <caption data-slot="table-caption" className={cn('mt-4 text-muted-foreground', className)} {...props} />
 }

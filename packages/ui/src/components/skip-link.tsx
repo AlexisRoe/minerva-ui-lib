@@ -1,4 +1,4 @@
-import type { ComponentProps, ReactElement } from 'react'
+import type { ComponentProps, ReactElement, ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { cn } from '../lib/cn.ts'
 
@@ -9,15 +9,24 @@ import { cn } from '../lib/cn.ts'
  * It looks like a menu while it has focus.
  */
 
+/** Every prop of `<a>` except `href`, and these. */
 export type SkipLinkProps = Omit<ComponentProps<'a'>, 'href'> & {
   /**
    * The id of the element to jump to, without `#`.
    * @default 'main'
    */
   targetId?: string | undefined
+  /**
+   * The text of the link.
+   * @default "Skip to main content", from the `ui` strings
+   */
+  children?: ReactNode
 }
 
-/** Moves focus and the view to the target, and makes it focusable if it is not. */
+/**
+ * Moves focus and the view to the target, and makes it focusable if it is not.
+ * @param target - where to go
+ */
 function jumpTo(target: HTMLElement): void {
   target.scrollIntoView()
   target.focus({ preventScroll: true })
@@ -26,7 +35,11 @@ function jumpTo(target: HTMLElement): void {
   target.focus({ preventScroll: true })
 }
 
-/** Lets keyboard users jump over the navigation. Hidden until it has focus. Put it first in the page. */
+/**
+ * Lets people who use a keyboard jump over the navigation. Hidden until it has focus. Put it first in the
+ * page.
+ * @renders `<a>`
+ */
 export function SkipLink({ targetId = 'main', className, children, onClick, onFocus, ...props }: SkipLinkProps): ReactElement {
   const { t } = useTranslation('ui')
   return (

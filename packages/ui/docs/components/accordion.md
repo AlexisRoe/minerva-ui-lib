@@ -29,12 +29,45 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from 'mi
 
 ## Parts, props and states
 
-| Part | Element | Notes |
+<!-- props: components/accordion -->
+
+| Part | Renders | What it is for |
 | --- | --- | --- |
-| `Accordion` | `<div>` | `defaultValue`, or `value` with `onValueChange`: a list of open parts. `multiple` lets several be open. |
-| `AccordionItem` | `<div>` | `value` names the part. `disabled`. |
-| `AccordionTrigger` | `<h3>` with a `<button>` | `level` sets the heading level, 2 to 6. Other props go to the button. |
-| `AccordionContent` | `<div>` | In the page only while it is open. `hiddenUntilFound` on `Accordion` lets the browser's search find and open a part. |
+| `Accordion` | `<div>` | Holds the parts, and which of them are open. |
+| `AccordionItem` | `<div>` | One part: a trigger and its content. |
+| `AccordionTrigger` | `<h3>` with a `<button>` | The heading of a part, which opens and closes it. Props other than `level` go to the button. |
+| `AccordionContent` | `<div>` | What a part shows. In the page only while it is open. |
+
+Props of `Accordion`:
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `defaultValue` | `AccordionValue<unknown>` | | The parts that are open at first, as a list of their values, when the accordion keeps track itself. |
+| `value` | `AccordionValue<unknown>` | | The open parts, as a list of their values, when your app decides. Needs `onValueChange`. |
+| `onValueChange` | `(value: AccordionValue<unknown>, eventDetails: AccordionRootChangeEventDetails) => void` | | Called with the new list when a part wants to open or close. |
+| `multiple` | `boolean` | `false` | Lets several parts be open. Otherwise opening one closes the other. |
+| `hiddenUntilFound` | `boolean` | `false` | Lets the browser's search find and open a closed part. |
+
+Props of `AccordionItem`:
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `value` | `any` | | Names the part, for `value` and `defaultValue` of the `Accordion`. |
+| `disabled` | `boolean` | `false` | Dims the part, and it cannot be opened or closed. |
+
+Props of `AccordionTrigger`:
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `level` | `2 \| 3 \| 4 \| 5 \| 6` | `3` | The level of the heading around the button. One below the heading above the accordion. |
+
+Props of `AccordionContent`:
+
+| Prop | Type | What it does |
+| --- | --- | --- |
+| `className` | `string` | Classes for the box around the content. |
+
+<!-- /props -->
 
 Data attributes: `data-panel-open` on the trigger, `data-open` and `data-closed` on the item and the content.
 

@@ -44,15 +44,19 @@ import {
 
 ## Parts, props and states
 
-| Part | Renders | Notes |
+<!-- props: minerva/stat-card -->
+
+| Part | Renders | What it is for |
 | --- | --- | --- |
-| `StatCard` | `<div>` | The quiet frame. |
-| `StatCardHeader` | `<div>` | Title and description. |
-| `StatCardTitle` | `<div>` | `render` makes it a heading. |
-| `StatCardDescription` | `<p>` | The period, or the comparison. |
-| `StatCardContent` | `<div>` | The white panel. |
-| `StatCardValue` | `<p>` | The figure. A line follows when something comes after it. |
-| `StatCardFacts` | `<ul>` | A few `<li>`. |
+| `StatCard` | `<div>` | One figure and what it means: a quiet frame around a white panel. |
+| `StatCardHeader` | `<div>` | Groups the title and the description. |
+| `StatCardTitle` | `<div>` | What is counted. Make it a heading of the right level: `render={(props) => <h2 {...props} />}`. |
+| `StatCardDescription` | `<p>` | A few words: the period, or what the figure is compared with. |
+| `StatCardContent` | `<div>` | The white panel: a `StatCardValue` and its facts, or a drawing. |
+| `StatCardValue` | `<p>` | The figure, formatted by the app for its language. A line follows when something comes after it. |
+| `StatCardFacts` | `<ul>` | What the figure is made of: a few `<li>`. |
+
+<!-- /props -->
 
 ## How do I adapt it?
 

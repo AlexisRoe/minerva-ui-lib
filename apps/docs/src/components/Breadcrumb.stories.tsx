@@ -9,6 +9,7 @@ import {
   BreadcrumbSeparator,
 } from 'minerva-ui-lib/components/breadcrumb'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from 'minerva-ui-lib/components/dropdown-menu'
+import { UntrustedText } from 'minerva-ui-lib/security'
 import { expect, screen, userEvent, waitFor, within } from 'storybook/test'
 import preview from '../../.storybook/preview.tsx'
 
@@ -17,30 +18,6 @@ const meta = preview.meta({
   component: Breadcrumb,
   parameters: { layout: 'centered', grounds: ['paper', 'night'] },
 })
-
-function Levels() {
-  return (
-    <Breadcrumb>
-      <BreadcrumbList>
-        <BreadcrumbItem>
-          <BreadcrumbHome href="/" />
-        </BreadcrumbItem>
-        <BreadcrumbSeparator />
-        <BreadcrumbItem>
-          <BreadcrumbLink href="/reports">Reports</BreadcrumbLink>
-        </BreadcrumbItem>
-        <BreadcrumbSeparator />
-        <BreadcrumbItem>
-          <BreadcrumbLink href="/reports/march">March</BreadcrumbLink>
-        </BreadcrumbItem>
-        <BreadcrumbSeparator />
-        <BreadcrumbItem>
-          <BreadcrumbPage>Your parcel is waiting</BreadcrumbPage>
-        </BreadcrumbItem>
-      </BreadcrumbList>
-    </Breadcrumb>
-  )
-}
 
 async function check(canvasElement: HTMLElement): Promise<void> {
   const nav = within(within(canvasElement).getByRole('navigation', { name: 'Breadcrumb' }))
@@ -62,21 +39,35 @@ async function check(canvasElement: HTMLElement): Promise<void> {
   await expect(canvasElement.contains(document.activeElement)).toBe(false)
 }
 
+/** Three levels or more. The house leads to the start page, and the last level is the page people are on. */
 export const OnPaper = meta.story({
-  name: 'On Paper',
+  name: 'All levels',
   globals: { ground: 'paper' },
-  render: () => <Levels />,
+  render: () => (
+    <Breadcrumb>
+      <BreadcrumbList>
+        <BreadcrumbItem>
+          <BreadcrumbHome href="/" />
+        </BreadcrumbItem>
+        <BreadcrumbSeparator />
+        <BreadcrumbItem>
+          <BreadcrumbLink href="/reports">Reports</BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbSeparator />
+        <BreadcrumbItem>
+          <BreadcrumbLink href="/reports/march">March</BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbSeparator />
+        <BreadcrumbItem>
+          <BreadcrumbPage>Your parcel is waiting</BreadcrumbPage>
+        </BreadcrumbItem>
+      </BreadcrumbList>
+    </Breadcrumb>
+  ),
   play: async ({ canvasElement }) => check(canvasElement),
 })
 
-export const OnMidnight = meta.story({
-  name: 'On Midnight',
-  globals: { ground: 'night' },
-  render: () => <Levels />,
-  play: async ({ canvasElement }) => check(canvasElement),
-})
-
-/** The middle levels in a menu. The three dots name the button. */
+/** With many levels: the ones in the middle go into a menu, so people can still reach them. */
 export const Collapsed = meta.story({
   name: 'Levels in a menu',
   parameters: { a11y: { context: 'body' } },
@@ -123,3 +114,36 @@ export const Collapsed = meta.story({
     await expect(trigger).toHaveFocus()
   },
 })
+
+/** When the page is a reported email. Its subject comes from outside, so it goes through `UntrustedText`. */
+export const EmailSubject = meta.story({
+  name: 'Subject of an email',
+  render: () => (
+    <Breadcrumb>
+      <BreadcrumbList>
+        <BreadcrumbItem>
+          <BreadcrumbHome href="/" />
+        </BreadcrumbItem>
+        <BreadcrumbSeparator />
+        <BreadcrumbItem>
+          <BreadcrumbLink href="/reports">Reports</BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbSeparator />
+        <BreadcrumbItem>
+          <BreadcrumbPage>
+            <UntrustedText text="Your parcel <b>is waiting</b>" maxLength={60} />
+          </BreadcrumbPage>
+        </BreadcrumbItem>
+      </BreadcrumbList>
+    </Breadcrumb>
+  ),
+  play: async ({ canvasElement }) => {
+    const page = canvasElement.querySelector('[aria-current=page]')
+    // Text, not markup.
+    await expect(page).toHaveTextContent('Your parcel <b>is waiting</b>')
+    await expect(page?.querySelector('b')).toBeNull()
+  },
+})
+
+/** The same levels in a Midnight view. */
+export const OnMidnight = OnPaper.extend({ name: 'On Midnight', globals: { ground: 'night' } })

@@ -38,15 +38,31 @@ import {
 
 ## Parts, props and states
 
-| Part | Renders | Notes |
+<!-- props: components/card -->
+
+| Part | Renders | What it is for |
 | --- | --- | --- |
-| `Card` | `<div>` | `size`: `default` (24px padding) or `sm` (16px). |
-| `CardHeader` | `<div>` | |
-| `CardTitle` | `<div>` | `render` makes it a heading. |
-| `CardDescription` | `<div>` | |
-| `CardAction` | `<div>` | Top right of the header. |
-| `CardContent` | `<div>` | |
+| `Card` | `<div>` | A surface that groups things that belong together. |
+| `CardHeader` | `<div>` | Title and description, with room for a `CardAction` on the right. |
+| `CardTitle` | `<div>` | What the card is about. |
+| `CardDescription` | `<div>` | One or two supporting sentences. |
+| `CardAction` | `<div>` | A control at the top right of the header. |
+| `CardContent` | `<div>` | The body. |
 | `CardFooter` | `<div>` | Actions, under a hairline. |
+
+Props of `Card`:
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `size` | `'default' \| 'sm'` | `'default'` | The space inside: `default` 24px, `sm` 16px. |
+
+Props of `CardTitle`:
+
+| Prop | Type | What it does |
+| --- | --- | --- |
+| `render` | element or function | Makes the title a heading of the right level: `render={(props) => <h2 {...props} />}`. |
+
+<!-- /props -->
 
 ## How do I adapt it?
 

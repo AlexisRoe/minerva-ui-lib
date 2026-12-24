@@ -25,6 +25,7 @@ import {
   SidebarMenuItem,
   SidebarMenuSubButton,
   SidebarProvider,
+  SidebarSeparator,
   SidebarTopBar,
   SidebarTrigger,
 } from 'minerva-ui-lib/components/sidebar'
@@ -66,22 +67,74 @@ import {
 
 ## Parts, props and states
 
-| Part | Renders | Notes |
+<!-- props: components/sidebar -->
+
+| Part | Renders | What it is for |
 | --- | --- | --- |
-| `SidebarProvider` | `<div>` | As high as the window. `defaultOpen`, or `open` with `onOpenChange`. |
-| `Sidebar` | `<div>`, or a `Drawer` | 240px, or 64px as a rail. |
-| `SidebarHeader` | `<div>` | Logo and `SidebarTrigger`. Not in the drawer. |
-| `SidebarTopBar` | `<header>` | Logo and `SidebarTrigger` above the content, below 768px only. |
-| `SidebarTrigger` | `<button>` | Names itself: "Menu", "Open the sidebar" or "Collapse the sidebar". |
-| `SidebarContent` | `<nav>` | Named "Main". |
-| `SidebarFooter` | `<div>` | At the bottom, such as the settings. |
-| `SidebarSeparator` | a line | Between two `SidebarMenu`s. |
-| `SidebarMenu`, `SidebarMenuItem` | `<ul>`, `<li>` | |
-| `SidebarMenuButton` | `<a>` | `href`, `icon`, `active`. In the rail the label is a tooltip. |
-| `SidebarMenuGroup` | a button and its list | `icon`, `label`, `active`. Opens in place, or as a menu beside the rail. |
-| `SidebarMenuSubButton` | `<a>` | `href`, `active`. It brings its own list item. |
-| `SidebarInset` | `<main id="main">` | The card, with 8px around it. It scrolls by itself. |
-| `useSidebar` | hook | `rail`, `isMobile` and `toggle()`. |
+| `SidebarProvider` | `<div>` | The frame of the app, as high as the window: a `Sidebar`, and a `SidebarInset` beside it. Every other part goes inside. |
+| `Sidebar` | `<div>`, or a `Drawer` | The column at the left, 240px wide, or 64px as a rail of icons. On a phone it is a drawer. |
+| `SidebarHeader` | `<div>` | The logo and the `SidebarTrigger`. Not in the drawer, which has its own title. |
+| `SidebarTopBar` | `<header>` | The logo and the `SidebarTrigger` above the content on a phone. Only there below 768px. |
+| `SidebarTrigger` | `<button>` | Opens and collapses the sidebar, or opens the drawer on a phone. It names itself: "Menu", "Open the sidebar" or "Collapse the sidebar". |
+| `SidebarContent` | `<nav>` | The navigation: lists of links. Named "Main" unless you set `aria-label`. |
+| `SidebarFooter` | `<div>` | Stays at the bottom, such as the settings. Put it inside `SidebarContent` when it holds links. |
+| `SidebarSeparator` | a line | A line between two `SidebarMenu`s. |
+| `SidebarMenu` | `<ul>` | A list of entries. |
+| `SidebarMenuItem` | `<li>` | One entry: a `SidebarMenuButton` or a `SidebarMenuGroup`. |
+| `SidebarMenuButton` | `<a>` | A link to a page. In the rail its label is a tooltip. The target is checked, as in `Link`. |
+| `SidebarMenuGroup` | a button and its list | An entry with a second level. It opens in place, or as a menu beside the rail. |
+| `SidebarMenuSubButton` | `<a>` | A link in the second level. It brings its own list item. |
+| `SidebarInset` | `<main id="main">` | The content of the page: a card with 8px of ground around it. It scrolls by itself, and the `SkipLink` leads to it. |
+
+Props of `SidebarProvider`:
+
+| Prop | Type | What it does |
+| --- | --- | --- |
+| `defaultOpen` | `boolean` | Whether it starts open, when the sidebar keeps track itself. Without it, the width of the window decides. |
+| `open` | `boolean` | Whether it is open, when your app decides, for example to keep the choice of the user. Needs `onOpenChange`. Phones ignore it. |
+| `onOpenChange` | `(open: boolean) => void` | Called when people open or collapse it. Not for the drawer on a phone. |
+
+Props of `SidebarTrigger`:
+
+| Prop | Type | What it does |
+| --- | --- | --- |
+| `className` | `string` | Layout only, such as `ml-auto`. |
+
+Props of `SidebarSeparator`:
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | `horizontal` separates what stands under each other, `vertical` what stands side by side. A vertical one is as high as the flex row it stands in. |
+
+Props of `SidebarMenuButton`:
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `href` | `string` | required | Where the link leads: a path of your app such as `/reports`, a `mailto:` address, or an `https:` URL. Anything else is shown as text. |
+| `rel` | `string` | | Your own value is kept. Links to other origins also get `noopener noreferrer`. |
+| `render` | `ReactElement \| ((props: ComponentProps<'a'>) => ReactElement)` | | Renders another element with the checked `href`, such as your router's link. Never set `href` on that element. |
+| `icon` | `ReactNode` | required | An icon at 20px. It is all that shows in the rail. |
+| `active` | `boolean` | `false` | Marks the page people are on. |
+
+Props of `SidebarMenuGroup`:
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `icon` | `ReactNode` | required | An icon at 20px. It is all that shows in the rail. |
+| `label` | `string` | required | The words beside the icon. In the rail they are its name and tooltip. |
+| `active` | `boolean` | `false` | Says that the page people are on is in this group. It then starts open. |
+| `children` | `ReactNode` | required | The links of the second level, each a `SidebarMenuSubButton`. |
+
+Props of `SidebarMenuSubButton`:
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `href` | `string` | required | Where the link leads: a path of your app such as `/reports`, a `mailto:` address, or an `https:` URL. Anything else is shown as text. |
+| `rel` | `string` | | Your own value is kept. Links to other origins also get `noopener noreferrer`. |
+| `render` | `ReactElement \| ((props: ComponentProps<'a'>) => ReactElement)` | | Renders another element with the checked `href`, such as your router's link. Never set `href` on that element. |
+| `active` | `boolean` | `false` | Marks the page people are on. |
+
+<!-- /props -->
 
 | Window | The sidebar is |
 | --- | --- |
@@ -89,12 +142,33 @@ import {
 | From 768px | A rail of icons |
 | Below 768px | A drawer behind the menu button |
 
+Other props go to the element.
+
+### Ask for the state of the sidebar
+
+`useSidebar()` is a hook for a component of your own inside `SidebarProvider`, such as a logo that fits the rail. Elsewhere it throws an error. It returns:
+
+| Name | What it says |
+| --- | --- |
+| `rail` | Only the icons show. |
+| `isMobile` | The window is narrower than 768px, and the sidebar is a drawer. |
+| `toggle()` | Opens or collapses the sidebar, and opens the drawer on a phone. |
+
+```tsx
+import { useSidebar } from 'minerva-ui-lib/components/sidebar'
+
+function Brand() {
+  const { rail } = useSidebar()
+  return <Logo size={24} variant={rail ? 'mark' : 'full'} />
+}
+```
+
 ## How do I adapt it?
 
 1. With React Router, pass its link to `render`, as in `Link`, and set `active` from the current address.
 2. Set `active` on the `SidebarMenuGroup` around that page as well.
 3. Keep the choice of the user with `open` and `onOpenChange`. The component stores nothing itself.
-4. In the rail show the mark alone: `const { rail } = useSidebar()`, then `<Logo variant={rail ? 'mark' : 'full'} />`.
+4. In the rail show the mark alone, with `useSidebar` as above.
 
 ## What must stay as it is, and why?
 
