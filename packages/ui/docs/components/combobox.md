@@ -12,14 +12,7 @@ One choice from a long list, found by typing, such as a sender domain.
 ## How do I import it?
 
 ```tsx
-import {
-  Combobox,
-  ComboboxContent,
-  ComboboxEmpty,
-  ComboboxInput,
-  ComboboxItem,
-  ComboboxList,
-} from 'minerva-ui-lib/components/combobox'
+import { Combobox, ComboboxContent, ComboboxEmpty, ComboboxInput, ComboboxItem, ComboboxList } from 'minerva-ui-lib/components/combobox'
 ```
 
 ## Smallest working example

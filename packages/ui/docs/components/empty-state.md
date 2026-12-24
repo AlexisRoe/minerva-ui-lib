@@ -12,14 +12,7 @@ Fills the place of a list or a page that has nothing to show: says why, and what
 ## How do I import it?
 
 ```tsx
-import {
-  EmptyState,
-  EmptyStateContent,
-  EmptyStateDescription,
-  EmptyStateHeader,
-  EmptyStateMedia,
-  EmptyStateTitle,
-} from 'minerva-ui-lib/components/empty-state'
+import { EmptyState, EmptyStateContent, EmptyStateDescription, EmptyStateHeader, EmptyStateMedia, EmptyStateTitle } from 'minerva-ui-lib/components/empty-state'
 ```
 
 ## Smallest working example

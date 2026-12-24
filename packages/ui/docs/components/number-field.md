@@ -12,13 +12,7 @@ An exact number that people type or step to, such as the days an email stays in 
 ## How do I import it?
 
 ```tsx
-import {
-  NumberField,
-  NumberFieldDecrement,
-  NumberFieldGroup,
-  NumberFieldIncrement,
-  NumberFieldInput,
-} from 'minerva-ui-lib/components/number-field'
+import { NumberField, NumberFieldDecrement, NumberFieldGroup, NumberFieldIncrement, NumberFieldInput } from 'minerva-ui-lib/components/number-field'
 ```
 
 ## Smallest working example

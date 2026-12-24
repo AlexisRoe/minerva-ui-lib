@@ -2,7 +2,7 @@
 
 ## What is it for?
 
-Showing an email address from a hostile source, such as the sender of a reported email. It shows the address as text, **never as a link**, with a non-ASCII domain in Punycode. It shows the address; judging it is the backend's job ([ADR 0026](https://github.com/AlexisRoe/minerva-ui-lib/blob/main/docs/adr/0026-frontend-renders-backend-judges.md)).
+Showing an email address from a hostile source, such as the sender of a reported email. It shows the address as text, **never as a link**, with a non-ASCII domain in Punycode. It shows the address; judging it is the backend's job.
 
 ## When should I use something else?
 

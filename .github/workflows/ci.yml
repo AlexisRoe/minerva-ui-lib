@@ -51,6 +51,8 @@ jobs:
         run: pnpm check:release
       - name: Generated CSS and fonts are current
         run: pnpm check:generated
+      - name: Every example in the docs type-checks
+        run: pnpm check:examples
       - name: Contrast
         run: pnpm check:contrast
       - name: Types

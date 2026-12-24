@@ -13,16 +13,7 @@ Things with the same details, to compare or go through: reported emails, connect
 ## How do I import it?
 
 ```tsx
-import {
-  Table,
-  TableBody,
-  TableCaption,
-  TableCell,
-  TableFooter,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from 'minerva-ui-lib/components/table'
+import { Table, TableBody, TableCaption, TableCell, TableFooter, TableHead, TableHeader, TableRow } from 'minerva-ui-lib/components/table'
 ```
 
 ## Smallest working example

@@ -1,8 +1,9 @@
 import { Markdown, Meta } from '@storybook/addon-docs/blocks'
 import doc from '../../../../packages/ui/docs/guides/installing.md?raw'
+import { withStorybookLinks } from '../../.storybook/doc-links.ts'
 
 <Meta title="Start/Installing" />
 
 {/* One source for people and agents: this page renders the guide that ships with the package. */}
 
-<Markdown>{doc}</Markdown>
+<Markdown>{withStorybookLinks(doc)}</Markdown>

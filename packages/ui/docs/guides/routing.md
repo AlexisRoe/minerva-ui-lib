@@ -5,6 +5,8 @@
 ```tsx
 import { createRouter, type PageHandle } from 'minerva-ui-lib/router'
 import { RouterProvider } from 'react-router/dom'
+import { Reports } from './reports.tsx'
+import { Start } from './start.tsx'
 
 const router = createRouter(
   [

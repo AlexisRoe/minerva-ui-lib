@@ -353,6 +353,7 @@
       "types": "./dist/vitest/index.d.mts",
       "default": "./dist/vitest/index.mjs"
     },
+    "./manifest.json": "./manifest.json",
     "./styles.css": "./css/styles.css",
     "./variables.css": "./css/variables.css",
     "./fonts.css": "./css/fonts.css",

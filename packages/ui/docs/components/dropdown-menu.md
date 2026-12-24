@@ -14,13 +14,7 @@ A short list of actions or settings behind one button, such as "More actions" on
 ## How do I import it?
 
 ```tsx
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from 'minerva-ui-lib/components/dropdown-menu'
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from 'minerva-ui-lib/components/dropdown-menu'
 ```
 
 ## Smallest working example

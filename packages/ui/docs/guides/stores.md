@@ -34,7 +34,12 @@ It is a Zustand store. Give each one its own name: it appears in Redux DevTools,
 Nothing is stored unless you list the keys:
 
 ```ts
-createAppStore<Table>('table', () => ({ density: 'normal', search: '' }), { persist: { keys: ['density'] } })
+interface TableSettings {
+  density: 'normal' | 'compact'
+  search: string
+}
+
+export const useTableSettings = createAppStore<TableSettings>('table', () => ({ density: 'normal', search: '' }), { persist: { keys: ['density'] } })
 ```
 
 - **Never store tokens, email content, or anything about a named employee.** Browser storage outlives the session, and every script on the page can read it.

@@ -100,4 +100,4 @@ pnpm exec minerva-ui-lib icons --master logo.svg --name "Minerva Inspect" --forc
 | The build stops and names a `VITE_` variable | Its name looks like a secret. Everything with this prefix ends up in the browser, so keep it on the server |
 | A text such as `overlay.close` | `MinervaProviders` got no `i18n` |
 
-Next: the guides on routing, texts, server state, stores and testing, in `docs/guides/` of the package.
+Next: the [overview of all pages](../index.md).

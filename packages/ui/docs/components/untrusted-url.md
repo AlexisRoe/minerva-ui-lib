@@ -2,7 +2,7 @@
 
 ## What is it for?
 
-Showing a link from a hostile source, such as a reported email, so a reader can judge it safely. It shows the address as text, **never as a link**. It emphasises the host the browser would really visit, and shows a non-ASCII host in Punycode. It shows the address; judging it is the backend's job ([ADR 0026](https://github.com/AlexisRoe/minerva-ui-lib/blob/main/docs/adr/0026-frontend-renders-backend-judges.md)).
+Showing a link from a hostile source, such as a reported email, so a reader can judge it safely. It shows the address as text, **never as a link**. It emphasises the host the browser would really visit, and shows a non-ASCII host in Punycode. It shows the address; judging it is the backend's job.
 
 ## When should I use something else?
 
