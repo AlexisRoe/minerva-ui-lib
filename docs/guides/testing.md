@@ -24,6 +24,7 @@ They fail first. Then build until they pass. A bug starts with a test that shows
 | A component | A story with a `play` function. axe runs on every story. | `apps/docs/src/` | `pnpm test --project storybook` |
 | Providers, router, stores | Integration test in Chromium | `packages/ui/tests/browser/` | `pnpm test --project browser` |
 | What an app gets: exports, presets, CSP, size | End-to-end, in a real app | `apps/consumer` | `pnpm build && pnpm check:consumer` |
+| `init`, its templates, `doctor` | Unit test, and a new app in an empty folder | `packages/ui/src/cli/` | `pnpm build && pnpm check:init` |
 | Colours | Contrast check | `contrastPairs` in `tokens.ts` | `pnpm check:contrast` |
 | How something looks | Screenshots on both grounds, at 320px and 1280px, in the pull request | | |
 | Documentation | The commands were run and the links open | | |
@@ -35,6 +36,6 @@ They fail first. Then build until they pass. A bug starts with a test that shows
 - **Check the exact error,** not only that something failed.
 - **Never weaken, skip or delete a test** so that it passes. If a test is wrong, say so in the pull request.
 - **Invented data only:** `example.com` addresses, no real emails.
-- `security/` and the app foundation keep at least 90% line coverage (`pnpm test:coverage`).
+- `security/`, `cli/` and the app foundation keep at least 90% line coverage (`pnpm test:coverage`).
 
 How *apps* test with this library is in the [package docs](../../packages/ui/docs/guides/testing.md).

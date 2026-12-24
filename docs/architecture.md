@@ -34,7 +34,7 @@ flowchart BT
   components["components<br/>base components"]
   minerva["minerva<br/>parts made for Minerva"]
   foundation["app, router, i18n, query, store<br/>app foundation"]
-  node["vite, vitest, headers<br/>run in Node"]
+  node["vite, vitest, headers, cli<br/>run in Node"]
   lib --> security --> components --> minerva
   components --> foundation
 ```
@@ -47,6 +47,9 @@ flowchart BT
 | The props tables in `docs/components/*.md` | From the comments in `src/` | `pnpm generate` |
 | `fonts/` | Subset fonts | `pnpm fonts` |
 | `configs/` | Presets for TypeScript and Biome | hand |
+| `templates/app/` | The files `minerva-ui-lib init` writes. A leading `_` keeps this repository's own tools from reading them | hand, `scripts/check-pinned.mjs` by `pnpm generate` |
+| `templates/public/`, `icons.lock.json` | The default app icons | `pnpm icons` |
+| `tested-versions.json` | The versions `init` gives an app | `pnpm generate` |
 | `docs/` | Markdown that ships with the package | hand |
 | `assets/` | The owner's originals. Not published, never edited | owner |
 

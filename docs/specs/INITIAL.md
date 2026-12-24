@@ -768,8 +768,11 @@ A run passes if the result type-checks, passes lint and axe, uses only public ex
 pnpm init
 pnpm add --save-exact minerva-ui-lib
 pnpm exec minerva-ui-lib init
+pnpm clean --lockfile
 pnpm install
 ```
+
+`pnpm clean --lockfile` was added on 24 December 2026. `pnpm add` installs the newest peers under pnpm's default age of one day, and `init` then asks for three. pnpm refuses a lockfile with anything younger, so a new app writes it again. `init` prints the step only when it applies.
 
 **Why `init` exists [verified].** After `pnpm add minerva-ui-lib` alone, pnpm installs all peer packages, and `vite`, `vitest`, `tsc` and `biome` run. But the app's own code **cannot import `react`, `react-router` or `zustand`**, because pnpm exposes only declared dependencies. `init` declares them, so versions are also visible to the lockfile and update tools.
 

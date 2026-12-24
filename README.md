@@ -52,24 +52,17 @@ All names, addresses and figures are invented.
 You need Node.js 26 and pnpm 12 or newer. Once the package is on npm:
 
 ```bash
+pnpm init
 pnpm add --save-exact minerva-ui-lib
+pnpm exec minerva-ui-lib init
+pnpm clean --lockfile
+pnpm install
+pnpm dev
 ```
+
+`init` writes a small app that runs: settings, an example page with a test, and icons. It keeps files that exist. [Installing](packages/ui/docs/guides/installing.md) explains each step, and what to do in an app you already have.
 
 > **Always write the full name.** `minerva-ui`, without `-lib`, is someone else's package.
-
-Your app declares the shared libraries itself, such as React and React Router. They are listed under `peerDependencies` in [`packages/ui/package.json`](packages/ui/package.json).
-
-```ts
-// vite.config.ts: Tailwind, React and the security headers
-import { defineMinervaConfig } from 'minerva-ui-lib/vite'
-
-export default defineMinervaConfig()
-```
-
-```css
-/* src/app.css */
-@import 'minerva-ui-lib/styles.css';
-```
 
 ```tsx
 import { Button } from 'minerva-ui-lib/components/button'

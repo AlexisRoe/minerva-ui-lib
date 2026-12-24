@@ -14,12 +14,23 @@ The shared React library for every Minerva frontend: components, design tokens, 
 Needs Node.js 26 and pnpm 12 or newer.
 
 ```bash
+pnpm init
 pnpm add --save-exact minerva-ui-lib
+pnpm exec minerva-ui-lib init
+pnpm clean --lockfile
+pnpm install
 ```
+
+`init` sets up a new app and keeps every file that exists. More, also for an app you already have: [`docs/guides/installing.md`](docs/guides/installing.md).
 
 **Always write the full name.** `minerva-ui`, without `-lib`, is someone else's package. This package has no install scripts. If it ever asks to run one, stop and [report it](https://github.com/AlexisRoe/minerva-ui-lib/security/advisories/new).
 
-Your app declares the packages under `peerDependencies` itself, such as `react` and `react-router`.
+| Command, after `pnpm exec minerva-ui-lib` | What it does |
+| --- | --- |
+| `check` | Looks whether this computer has what the library needs |
+| `init` | Sets up an app in this folder |
+| `doctor` | Finds problems in an app and changes nothing. For CI too |
+| `icons` | Draws every app icon from one SVG or PNG |
 
 ## Use
 
