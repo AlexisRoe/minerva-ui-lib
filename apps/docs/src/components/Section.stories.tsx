@@ -53,7 +53,7 @@ export const Large = meta.story({
   play: async ({ canvas }) => expectMeasures(canvas.getByRole('region', { name: 'Report easily' }), { padding: '96px 0px' }),
 })
 
-/** The shorter alternative, where the space of `lg` is too much. */
+/** Where two bands belong together, such as an introduction and its features. */
 export const Medium = meta.story({
   name: 'Medium',
   render: () => (

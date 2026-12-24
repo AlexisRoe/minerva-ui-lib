@@ -30,7 +30,7 @@ import { Section } from 'minerva-ui-lib/components/section'
 
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
-| `size` | `'sm' \| 'md' \| 'lg'` | `'lg'` | The space above and below: `lg` 96px, `md` 80px, and `sm` 48px, which is for the Inspect view only. |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'lg'` | The space above and below: `lg` 96px, `md` 80px where two bands belong together, and `sm` 48px, which is for the Inspect view only. |
 
 <!-- /props -->
 
@@ -38,7 +38,7 @@ Other props go to the `<section>`. Data attribute: `data-size`.
 
 ## How do I adapt it?
 
-1. Use one `size` for the whole page.
+1. Use `lg` for the bands of a page, and `md` where two bands belong together, such as an introduction and its features.
 
 ## What must stay as it is, and why?
 

@@ -2,7 +2,7 @@ import { Button } from 'minerva-ui-lib/components/button'
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from 'minerva-ui-lib/components/dialog'
 import { IconButton } from 'minerva-ui-lib/components/icon-button'
 import { Tooltip, TooltipContent, TooltipTrigger } from 'minerva-ui-lib/components/tooltip'
-import { ArrowUpIcon, RefreshCwIcon, TrashIcon } from 'minerva-ui-lib/icons'
+import { ArrowUpIcon, CopyIcon, RefreshCwIcon, TrashIcon } from 'minerva-ui-lib/icons'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import preview from '../../.storybook/preview.tsx'
 
@@ -12,31 +12,22 @@ const meta = preview.meta({
   parameters: { layout: 'centered', grounds: ['paper', 'night'] },
 })
 
-const onPrint = fn()
-
-/** An icon of the app's own. The library has none for printing. */
-function PrinterIcon() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-      <path d="M6 9V3h12v6M6 18H3v-7h18v7h-3M7 14h10v7H7z" />
-    </svg>
-  )
-}
+const onCopy = fn()
 
 function Example() {
   return (
     <div className="flex items-center gap-4">
-      <IconButton aria-label="Print report" onClick={onPrint}>
-        <PrinterIcon />
+      <IconButton aria-label="Copy report" onClick={onCopy}>
+        <CopyIcon />
       </IconButton>
       <Tooltip>
-        <TooltipTrigger render={<IconButton aria-label="Print summary" variant="secondary" />}>
-          <PrinterIcon />
+        <TooltipTrigger render={<IconButton aria-label="Copy summary" variant="secondary" />}>
+          <CopyIcon />
         </TooltipTrigger>
-        <TooltipContent>Print summary</TooltipContent>
+        <TooltipContent>Copy summary</TooltipContent>
       </Tooltip>
-      <IconButton aria-label="Print list" variant="primary">
-        <PrinterIcon />
+      <IconButton aria-label="Copy list" variant="primary">
+        <CopyIcon />
       </IconButton>
     </div>
   )
@@ -44,29 +35,29 @@ function Example() {
 
 /** Each has a name and a big enough target, and Enter presses it. */
 async function check(canvasElement: HTMLElement): Promise<void> {
-  onPrint.mockClear()
+  onCopy.mockClear()
   const canvas = within(canvasElement)
-  for (const name of ['Print report', 'Print summary', 'Print list']) {
+  for (const name of ['Copy report', 'Copy summary', 'Copy list']) {
     const { width, height } = canvas.getByRole('button', { name }).getBoundingClientRect()
     await expect([width, height]).toEqual([36, 36])
   }
   await userEvent.tab()
-  await expect(canvas.getByRole('button', { name: 'Print report' })).toHaveFocus()
+  await expect(canvas.getByRole('button', { name: 'Copy report' })).toHaveFocus()
   await userEvent.keyboard('{Enter}')
-  await expect(onPrint).toHaveBeenCalledOnce()
+  await expect(onCopy).toHaveBeenCalledOnce()
 }
 
-/** A quiet action that everyone knows by its icon, such as printing. `aria-label` says it in words. */
+/** A quiet action that everyone knows by its icon, such as copying. `aria-label` says it in words. */
 export const OnPaper = meta.story({
   name: 'Icon only',
   globals: { ground: 'paper' },
   render: () => (
-    <IconButton aria-label="Print report">
-      <PrinterIcon />
+    <IconButton aria-label="Copy report">
+      <CopyIcon />
     </IconButton>
   ),
   play: async ({ canvasElement }) => {
-    await expect(within(canvasElement).getByRole('button', { name: 'Print report' })).toHaveAttribute('data-variant', 'ghost')
+    await expect(within(canvasElement).getByRole('button', { name: 'Copy report' })).toHaveAttribute('data-variant', 'ghost')
   },
 })
 
@@ -75,16 +66,16 @@ export const WithTooltip = meta.story({
   name: 'With a tooltip',
   render: () => (
     <Tooltip>
-      <TooltipTrigger render={<IconButton aria-label="Print report" />}>
-        <PrinterIcon />
+      <TooltipTrigger render={<IconButton aria-label="Copy report" />}>
+        <CopyIcon />
       </TooltipTrigger>
-      <TooltipContent>Print report</TooltipContent>
+      <TooltipContent>Copy report</TooltipContent>
     </Tooltip>
   ),
   play: async ({ canvasElement }) => {
     await userEvent.tab()
-    await expect(within(canvasElement).getByRole('button', { name: 'Print report' })).toHaveFocus()
-    await waitFor(() => expect(screen.getByText('Print report')).toBeVisible())
+    await expect(within(canvasElement).getByRole('button', { name: 'Copy report' })).toHaveFocus()
+    await waitFor(() => expect(screen.getByText('Copy report')).toBeVisible())
   },
 })
 
@@ -146,16 +137,16 @@ export const Destructive = meta.story({
 export const Disabled = meta.story({
   render: () => (
     <div className="flex items-center gap-2">
-      <IconButton disabled aria-label="Print report" aria-describedby="print-reason">
-        <PrinterIcon />
+      <IconButton disabled aria-label="Copy report" aria-describedby="copy-reason">
+        <CopyIcon />
       </IconButton>
-      <p id="print-reason" className="font-body text-label font-light">
-        You can print the report when the check is done.
+      <p id="copy-reason" className="font-body text-label font-light">
+        You can copy the report when the check is done.
       </p>
     </div>
   ),
   play: async ({ canvasElement }) => {
-    const button = within(canvasElement).getByRole('button', { name: 'Print report' })
+    const button = within(canvasElement).getByRole('button', { name: 'Copy report' })
     await expect(button).toBeDisabled()
     await expect(button).toHaveAccessibleDescription(/when the check is done/)
   },

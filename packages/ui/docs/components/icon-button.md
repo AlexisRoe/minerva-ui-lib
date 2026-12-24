@@ -14,13 +14,14 @@ An action shown only as an icon, where the icon is well known and there is no ro
 
 ```tsx
 import { IconButton } from 'minerva-ui-lib/components/icon-button'
+import { CopyIcon } from 'minerva-ui-lib/icons'
 ```
 
 ## Smallest working example
 
 ```tsx
-<IconButton aria-label="Print report">
-  <PrinterIcon aria-hidden="true" />
+<IconButton aria-label="Copy report">
+  <CopyIcon />
 </IconButton>
 ```
 
@@ -43,11 +44,11 @@ Every other `Button` prop works too. It is 36px square, and 44px on touch screen
 
 ## How do I adapt it?
 
-1. Show the name on hover and focus with a `Tooltip`: `<TooltipTrigger render={<IconButton aria-label="Print report" />}>`.
+1. Show the name on hover and focus with a `Tooltip`: `<TooltipTrigger render={<IconButton aria-label="Copy report" />}>`.
 
 ## What must stay as it is, and why?
 
-- The name is an action from your translations: "Print report", not "Printer".
+- The name is an action from your translations: "Copy report", not "Two sheets".
 - When the name changes with the state, such as "Play" and "Pause", change the icon with it.
 - Don't make it smaller. A small target is hard to hit for many people.
 
