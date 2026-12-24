@@ -4,21 +4,11 @@ import addonA11y from '@storybook/addon-a11y'
 import addonDocs from '@storybook/addon-docs'
 import { definePreview } from '@storybook/react-vite'
 import { MinervaProviders } from 'minerva-ui-lib/app'
-import { createI18n } from 'minerva-ui-lib/i18n'
 import type { ReactNode } from 'react'
 import { type MockInstance, spyOn } from 'storybook/test'
 import { assertContrast } from './contrast-guard.ts'
+import { i18nFor, LANGUAGES } from './languages.ts'
 import { storyCode } from './story-code.ts'
-
-/** A missing translation fails the story (spec section 7). */
-const i18n = createI18n({
-  languages: ['en'],
-  fallback: 'en',
-  language: 'en',
-  onMissingKey: (language, namespace, key) => {
-    throw new Error(`Missing translation "${namespace}:${key}" for "${language}".`)
-  },
-})
 
 /* A console.error fails the story, unless the story expects it and clears the spy (spec section 9). */
 let consoleError: MockInstance<typeof console.error> | undefined
@@ -65,9 +55,27 @@ export default definePreview({
         dynamicTitle: true,
       },
     },
+    language: {
+      description: 'The language of the texts that come from the library',
+      toolbar: { title: 'Language', icon: 'globe', items: [...LANGUAGES], dynamicTitle: true },
+    },
+    motion: {
+      description: 'Shows a page to people who switched motion off on their device',
+      toolbar: {
+        title: 'Motion',
+        icon: 'lightning',
+        items: [
+          { value: 'device', title: 'Motion as on this device' },
+          { value: 'reduce', title: 'Reduced motion' },
+        ],
+        dynamicTitle: true,
+      },
+    },
   },
   initialGlobals: {
     ground: 'paper',
+    language: 'en',
+    motion: 'device',
     viewport: { value: undefined, isRotated: false },
   },
   parameters: {
@@ -96,6 +104,9 @@ export default definePreview({
       const allowedGrounds = (parameters.grounds ?? ['paper']) as Ground[]
       const wanted = globals.ground as Ground
       const ground = allowedGrounds.includes(wanted) ? wanted : (allowedGrounds[0] ?? 'paper')
+      const i18n = i18nFor(globals.language)
+      document.documentElement.lang = i18n.language
+      document.documentElement.dataset.motion = String(globals.motion)
       return (
         <GroundFrame ground={ground} docs={viewMode === 'docs'} padded={parameters.layout === 'centered'}>
           {/* Toast stories bring their own Toaster, and a story that throws must fail its test. */}
@@ -110,9 +121,12 @@ export default definePreview({
     consoleError = spyOn(console, 'error')
     return () => consoleError?.mockRestore()
   },
-  async afterEach({ canvasElement, viewMode }) {
+  async afterEach({ canvasElement, viewMode, globals, storyGlobals }) {
     // The checks belong to the story view and the tests. A docs page renders many stories at once.
     if (viewMode === 'docs') return
+    // Tests look for English words and real motion. Somebody who uses a switch wants to see the
+    // story, and an error here would cover it. Test runs never switch, so they check everything.
+    if (globals.language !== (storyGlobals.language ?? 'en') || globals.motion !== (storyGlobals.motion ?? 'device')) return
     const calls = consoleError?.mock.calls ?? []
     if (calls.length > 0) throw new Error(`console.error was called:\n${calls.map((c) => c.map(String).join(' ')).join('\n')}`)
     // Overlays render in a portal on body, so check the whole document while one is open.

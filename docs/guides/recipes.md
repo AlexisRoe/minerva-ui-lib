@@ -60,7 +60,8 @@ The app icons, such as the one in the browser tab, are something else: `pnpm ico
 1. `src/i18n/ui.<language>.ts`: copy `ui.en.ts`, type it as `UiStrings`, and translate. A missing key is then a type error. Some languages need more plural forms than English.
 2. `src/i18n/index.ts`: add it to `uiStrings`.
 3. `docs/guides/i18n.md`: list it.
-4. A test that a component shows the new words.
+4. `apps/docs/.storybook/languages.ts`: add it to the switch in the toolbar.
+5. A test that a component shows the new words.
 
 **Run:** `pnpm typecheck`, `pnpm test`.
 **Proof:** somebody who speaks the language has read it, and names it in the pull request. Pictures of `Pagination` and `Dialog` at 320px, because words get longer.

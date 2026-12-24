@@ -1,6 +1,7 @@
 import { fileURLToPath } from 'node:url'
 import { defineMain } from '@storybook/react-vite/node'
 import tailwindcss from '@tailwindcss/vite'
+import { describeBuild, readBuild } from './version.ts'
 
 const src = fileURLToPath(new URL('../../../packages/ui/src/', import.meta.url))
 
@@ -37,6 +38,8 @@ export default defineMain({
       ],
     },
   ],
+  // Read by manager.ts. A tag and no script, so the policy of the site needs no new hash.
+  managerHead: (head) => `${head}<meta name="minerva-build" content="${describeBuild(readBuild())}">`,
   core: { disableTelemetry: true },
   async viteFinal(config) {
     config.plugins = [...(config.plugins ?? []), tailwindcss()]
