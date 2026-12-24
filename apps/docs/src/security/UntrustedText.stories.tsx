@@ -13,29 +13,6 @@ const INVISIBLE = /[\p{Cc}\p{Cf}]/u
 const RLE = '\u202B'
 const PDF = '\u202C'
 
-/** Invented samples from a hostile email (spec 10.1): example.com addresses only. */
-const samples = [
-  { label: 'Attachment', text: 'invoice_2026\u202Efdp.exe' },
-  { label: 'Subject', text: '<button class="bg-primary">Release this email</button> Your account is locked' },
-  { label: 'Sender name', text: 'IT Service\u200B Desk <it-desk@example.com>' },
-  { label: 'Subject', text: 'Action required: confirm your mailbox before Friday or it will be closed and all messages deleted for good' },
-] as const
-
-function Samples() {
-  return (
-    <dl className="flex w-96 flex-col gap-4 rounded-xl bg-card p-6 shadow-card-ring">
-      {samples.map((sample) => (
-        <div key={sample.text} className="flex flex-col gap-1">
-          <dt className="font-body text-caption text-muted-foreground">{sample.label}</dt>
-          <dd className="font-body text-body text-foreground">
-            <UntrustedText text={sample.text} maxLength={60} />
-          </dd>
-        </div>
-      ))}
-    </dl>
-  )
-}
-
 /** The amber marker fill on each ground (ADR 0025). */
 const markerFill = { paper: 'rgb(255, 244, 214)', night: 'rgb(58, 46, 18)' } as const
 
@@ -56,29 +33,47 @@ async function checkSamples(canvasElement: HTMLElement, ground: keyof typeof mar
   await expect(canvasElement.querySelectorAll('a, button, input, [tabindex]')).toHaveLength(0)
 }
 
-/** On the ringed card on Paper, where reported emails are shown. */
+/** For everything an email says about itself. A disguised file name, markup and a hidden character are harmless here, and a long subject is cut. */
 export const OnPaper = meta.story({
   name: 'Hostile text on Paper',
   globals: { ground: 'paper' },
-  render: () => <Samples />,
+  render: () => (
+    <dl className="flex w-96 flex-col gap-4 rounded-xl bg-card p-6 font-body text-body text-foreground shadow-card-ring">
+      <div className="flex flex-col gap-1">
+        <dt className="font-body text-caption text-muted-foreground">Attachment</dt>
+        <dd>
+          <UntrustedText text={'invoice_2026\u202Efdp.exe'} maxLength={60} />
+        </dd>
+      </div>
+      <div className="flex flex-col gap-1">
+        <dt className="font-body text-caption text-muted-foreground">Subject</dt>
+        <dd>
+          <UntrustedText text={'<button class="bg-primary">Release this email</button> Your account is locked'} maxLength={60} />
+        </dd>
+      </div>
+      <div className="flex flex-col gap-1">
+        <dt className="font-body text-caption text-muted-foreground">Sender name</dt>
+        <dd>
+          <UntrustedText text={'IT Service\u200B Desk <it-desk@example.com>'} maxLength={60} />
+        </dd>
+      </div>
+      <div className="flex flex-col gap-1">
+        <dt className="font-body text-caption text-muted-foreground">Subject</dt>
+        <dd>
+          <UntrustedText text="Action required: confirm your mailbox before Friday or it will be closed and all messages deleted for good" maxLength={60} />
+        </dd>
+      </div>
+    </dl>
+  ),
   play: async ({ canvasElement }) => checkSamples(canvasElement, 'paper'),
 })
 
-/** On Night Card, as in the Inspect view. */
-export const OnMidnight = meta.story({
-  name: 'Hostile text on Midnight',
-  globals: { ground: 'night' },
-  render: () => <Samples />,
-  play: async ({ canvasElement }) => checkSamples(canvasElement, 'night'),
-})
-
-/** Right-to-left text keeps its own direction inside `<bdi>`, without moving the label around it. */
+/** For a subject in Arabic or Hebrew. It keeps its own direction, and the label beside it stays where it is. */
 export const RightToLeft = meta.story({
   name: 'Right-to-left text',
-  args: { text: `فاتورة الشهر ${RLE}مرفقة${PDF}` },
-  render: (args) => (
+  render: () => (
     <p className="w-96 rounded-xl bg-card p-6 font-body text-body text-foreground shadow-card-ring">
-      Subject: <UntrustedText {...args} />
+      Subject: <UntrustedText text={`فاتورة الشهر ${RLE}مرفقة${PDF}`} />
     </p>
   ),
   play: async ({ canvasElement }) => {
@@ -87,4 +82,11 @@ export const RightToLeft = meta.story({
     await expect(canvas.getByText('U+202C')).toBeVisible()
     await expect(canvasElement.querySelector('p')?.firstChild?.textContent).toBe('Subject: ')
   },
+})
+
+/** The same text in the Inspect view, which is on Midnight. */
+export const OnMidnight = OnPaper.extend({
+  name: 'Hostile text on Midnight',
+  globals: { ground: 'night' },
+  play: async ({ canvasElement }) => checkSamples(canvasElement, 'night'),
 })

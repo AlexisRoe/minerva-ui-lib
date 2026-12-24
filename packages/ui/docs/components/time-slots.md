@@ -32,13 +32,36 @@ import { TimeSlots } from 'minerva-ui-lib/minerva/time-slots'
 
 ## Parts, props and states
 
-| Prop | Type | Default | Notes |
+<!-- props: minerva/time-slots TimeSlots TimeSlot -->
+
+| Part | Renders | What it is for |
+| --- | --- | --- |
+| `TimeSlots` | `<div>` with radio buttons | Picks exactly one time out of a few, such as for a call. |
+| `TimeSlot` | | One time to choose from. |
+
+Props of `TimeSlots`:
+
+| Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
-| `slots` | `TimeSlot[]` | | `value`, `label`, and `disabled` for a full one. |
-| `aria-label` or `aria-labelledby` | `string` | | Required: what the times are for. |
-| `value`, `defaultValue` | `string` | | |
-| `onValueChange` | `(value: string) => void` | | |
-| `name`, `required`, `disabled` | | | As in a form. |
+| `slots` | `readonly TimeSlot[]` | required | The times to choose from, in order. |
+| `value` | `string` | | The chosen time, when your app keeps it. Needs `onValueChange`. |
+| `defaultValue` | `string` | | The time chosen at first, when the component keeps track itself. |
+| `onValueChange` | `(value: string, eventDetails: ChangeEventDetails) => void` | | Called with the `value` of the time someone chose. |
+| `name` | `string` | | The name of the field in a form. |
+| `required` | `boolean` | `false` | Whether a form needs a time before it can be sent. |
+| `disabled` | `boolean` | `false` | Switches all times off. For a single one, set `disabled` in `slots`. |
+| `aria-label` | `string` | | What the times are for: "Thursday, October 22". Required, unless `aria-labelledby` is set. |
+| `aria-labelledby` | `string` | | The `id` of the element that names the times, such as the day above them. Required, unless `aria-label` is set. |
+
+Props of `TimeSlot`:
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `value` | `string` | required | What the form and `onValueChange` get, such as `2026-10-22T10:00`. |
+| `label` | `string` | required | The time as people read it, in their language: "10:00am". |
+| `disabled` | `boolean` | `false` | Marks a time that is full or no longer free. It cannot be chosen, and is read as "full". |
+
+<!-- /props -->
 
 Data attributes on a time: `data-checked`, `data-disabled`.
 

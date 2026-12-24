@@ -27,11 +27,20 @@ import { StepNumeral } from 'minerva-ui-lib/minerva/step-numeral'
 
 ## Parts, props and states
 
+<!-- props: minerva/step-numeral -->
+
+| Part | Renders | What it is for |
+| --- | --- | --- |
+| `StepNumeral` | `<span>` | The number of a step, one or two digits. In an `<ol>`, which counts by itself, add `aria-hidden="true"`. |
+
+<!-- /props -->
+
 It has no props of its own. All `<span>` props are passed on.
 
 ## How do I adapt it?
 
-1. Place it with the layout around it.
+1. Beside a sentence, line both up on their text: `<li className="flex items-baseline gap-4">`.
+2. Above a heading, for steps with a title and a sentence each, put the `<li>`s in a grid.
 
 ## What must stay as it is, and why?
 

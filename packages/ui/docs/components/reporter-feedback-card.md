@@ -28,20 +28,23 @@ import { ReporterFeedbackCard } from 'minerva-ui-lib/minerva/reporter-feedback-c
 
 ## Parts, props and states
 
-| Prop | Type | Notes |
-| --- | --- | --- |
-| `sender` | `string` | Who answers. A team, or a colleague who agreed to it. |
-| `avatar` | node | An `Avatar`, with `aria-hidden="true"`, because the name stands beside it. |
-| `thanks` | node | Required. |
-| `outcome` | node | Required. What it was, and what happened. |
-| `recommendation` | node | Required. One, not three. |
+<!-- props: minerva/reporter-feedback-card -->
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `sender` | `string` | required | Who answers, such as "IT team": a team, or a colleague who agreed to it. Not the reporter. |
+| `avatar` | `ReactNode` | | An `Avatar` of the sender. Give it `aria-hidden="true"`, because the name stands beside it. |
+| `thanks` | `ReactNode` | required | The thanks: "Thanks for reporting this." Also when the email was harmless. |
+| `outcome` | `ReactNode` | required | What it was and what happened, in words: "It was a phishing email, and it is now in quarantine." |
+| `recommendation` | `ReactNode` | required | One thing to do or to remember, not three. It may hold a link to a lesson. |
+
+<!-- /props -->
 
 Other `<div>` props are passed on, except `children`.
 
 ## How do I adapt it?
 
-1. A link in `recommendation` can lead to a lesson.
-2. Place it with `className`.
+1. Place it with `className`.
 
 ## What must stay as it is, and why?
 

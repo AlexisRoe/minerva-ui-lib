@@ -5,6 +5,7 @@ import { tokenize } from './characters.ts'
  * and the domain with every non-ASCII label in Punycode, as UntrustedUrl does for a host (ADR 0026).
  */
 
+/** The parts of an email address, ready to show. */
 export interface EmailAddressAnalysis {
   /** Everything up to and including the last @. Empty if there is none. */
   local: string
@@ -33,11 +34,13 @@ function encode(run: string): string {
 }
 
 /**
- * Splits an email address at its last @, or one that looks like it, and encodes the domain. Hidden
- * characters stay, so that the component can mark them: the URL parser alone would drop them silently.
+ * Finds the domain an email address really belongs to, in a form that a look-alike cannot imitate.
+ * @param input - the address as it arrived, without a display name
  */
 export function analyseEmailAddress(input: string): EmailAddressAnalysis {
+  // The last @, or a character that looks like one.
   const at = Math.max(input.lastIndexOf('@'), input.lastIndexOf('\uFF20'), input.lastIndexOf('\uFE6B'))
+  // Hidden characters stay, so that the component can mark them: the URL parser alone would drop them silently.
   const domain = input
     .slice(at + 1)
     .split('.')

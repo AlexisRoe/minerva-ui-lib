@@ -28,12 +28,16 @@ import { GridRails, SectionRule } from 'minerva-ui-lib/minerva/grid-rails'
 
 ## Parts, props and states
 
-Neither has props of its own, and neither takes children. `<div>` props are passed on.
+<!-- props: minerva/grid-rails -->
 
-| Part | Notes |
-| --- | --- |
-| `GridRails` | Fills the nearest `relative` parent. |
-| `SectionRule` | Goes from edge to edge, so don't put it in a `Container`. |
+| Part | Renders | What it is for |
+| --- | --- | --- |
+| `GridRails` | `<div>` | The two lines beside the content column. They fill the nearest `relative` parent. |
+| `SectionRule` | `<div>` | Separates two sections, with a plus where it crosses the rails. It goes from edge to edge, so don't put it in a `Container`. |
+
+<!-- /props -->
+
+Neither has props of its own, and neither takes children. `<div>` props are passed on.
 
 ## How do I adapt it?
 

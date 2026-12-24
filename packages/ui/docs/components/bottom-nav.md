@@ -34,10 +34,26 @@ import { BottomNav, BottomNavItem } from 'minerva-ui-lib/minerva/bottom-nav'
 
 ## Parts, props and states
 
-| Part | Renders | Notes |
+<!-- props: minerva/bottom-nav -->
+
+| Part | Renders | What it is for |
 | --- | --- | --- |
-| `BottomNav` | `<nav>` with a list | Named "Main". Stays 8px above the bottom edge while the page scrolls. |
-| `BottomNavItem` | `<li>` with `<a>` | `href`, `icon` (20px), `active`. |
+| `BottomNav` | `<nav>` with a list | The three to five main places of an app made only for phones. It stays 8px above the bottom edge while the page scrolls, and is named "Main" unless you set `aria-label`. |
+| `BottomNavItem` | `<li>` with `<a>` | One place: an icon and one short word. The target is checked, as in `Link`. |
+
+Props of `BottomNavItem`:
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `href` | `string` | required | Where the link leads: a path of your app such as `/reports`, a `mailto:` address, or an `https:` URL. Anything else is shown as text. |
+| `rel` | `string` | | Your own value is kept. Links to other origins also get `noopener noreferrer`. |
+| `render` | `ReactElement \| ((props: ComponentProps<'a'>) => ReactElement)` | | Renders another element with the checked `href`, such as your router's link. Never set `href` on that element. |
+| `icon` | `ReactNode` | required | The picture of the place, as an icon of 20px: `<CalendarIcon size={20} />`. The label beside it gives the name. |
+| `active` | `boolean` | `false` | Marks the place people are in. Set it from the current address, for one item only. |
+
+<!-- /props -->
+
+Other props go to the `<nav>` and to each `<a>`. The current place has `aria-current="page"`, which also gives it its fill.
 
 ## How do I adapt it?
 
@@ -52,5 +68,5 @@ import { BottomNav, BottomNavItem } from 'minerva-ui-lib/minerva/bottom-nav'
 
 ## Keyboard and screen reader
 
-- It is a navigation with a list of links. The current place has `aria-current="page"`.
+- It is a navigation with a list of links. The place people are in is read as the current page.
 - The bar can cover what receives focus while the page scrolls. Give the page `scroll-pb-24` on `<html>`.

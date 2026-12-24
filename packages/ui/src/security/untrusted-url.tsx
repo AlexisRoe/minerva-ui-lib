@@ -12,31 +12,36 @@ import { analyseUrl } from './url.ts'
 /** Characters of path, query and fragment kept before they are cut. The host is never cut. */
 export const UNTRUSTED_URL_MAX_LENGTH = 200
 
+/** Every prop of `<span>`, except `children`, `dangerouslySetInnerHTML` and `dir`, and these. */
 export type UntrustedUrlProps = Omit<ComponentProps<'span'>, 'children' | 'dangerouslySetInnerHTML' | 'dir'> & {
   /** The address from the untrusted source, exactly as it arrived. */
   url: string
   /**
-   * Characters of path, query and fragment to show. The host is always shown in full.
+   * How many characters of path, query and fragment to show. The host is never cut.
    * @default 200
    */
   maxLength?: number | undefined
   /**
-   * Shows a button that copies the address defanged (`hxxps://example[.]com`), so pasting it
-   * into a ticket or chat does not make a working link.
+   * Shows the "Copy address" button, for people who pass the address on in a ticket or chat.
    * @default true
    */
   copyable?: boolean | undefined
+  /** Layout and type size, such as `text-label`. */
+  className?: string | undefined
 }
 
+/** How the last copy went, for the words in the status region. */
 type CopyState = 'idle' | 'copied' | 'failed'
 
+/*
+ * Spec 8.2. Closed on purpose (spec 6.2): it takes a string, not children. Judging an address is the
+ * backend's job (ADR 0026): this component only shows it safely.
+ */
+
 /**
- * Shows an address from a hostile source as text, never as a link (spec 8.2). The host the
- * browser would really visit is emphasised, also when text before `@` imitates another host, and
- * a non-ASCII host is shown in Punycode. The copy button copies a defanged form. Judging an
- * address is the backend's job (ADR 0026): this component only shows it safely.
- *
- * Closed on purpose (spec 6.2): it takes a string, not children.
+ * Shows a web address from a hostile source, so that a reader sees where it would really lead. It is
+ * text, never a link, and never a verdict.
+ * @renders `<span>`
  */
 export function UntrustedUrl(props: UntrustedUrlProps): ReactElement {
   const {

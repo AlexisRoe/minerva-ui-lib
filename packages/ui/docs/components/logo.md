@@ -23,13 +23,17 @@ import { Logo } from 'minerva-ui-lib/brand'
 
 ## Parts, props and states
 
-| Prop | Type | Default | Notes |
-| --- | --- | --- | --- |
-| `variant` | `'full' \| 'mark'` | `'full'` | With the name, or the mark alone. |
-| `title` | `string` | | What screen readers call it. Without it the logo is decoration. |
-| `size` | `number` | `32` | The height in pixels. At least 20 for `full` and 16 for `mark`. |
+<!-- props: brand -->
 
-Other `<svg>` props are passed on. Data attribute: `data-variant`. At 32px and below, `mark` uses a simplified drawing.
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `variant` | `'full' \| 'mark'` | `'full'` | `full` is the mark with the name, `mark` the mark alone. |
+| `title` | `string` | | What screen readers call it, such as "Minerva". Leave it out where the name stands beside it or the link around it has a name: then the logo is decoration. |
+| `size` | `number` | `32` | The height in pixels. The width follows. At least 20 for `full` and 16 for `mark`. At 32 and below, `mark` uses a simplified drawing. |
+
+<!-- /props -->
+
+Other `<svg>` props are passed on. Data attribute: `data-variant`.
 
 ## How do I adapt it?
 

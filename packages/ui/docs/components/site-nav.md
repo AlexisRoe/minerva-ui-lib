@@ -40,13 +40,23 @@ import { SiteNav, SiteNavActions, SiteNavBrand, SiteNavLinks, SiteNavMenu } from
 
 ## Parts, props and states
 
-| Part | Renders | Notes |
+<!-- props: minerva/site-nav -->
+
+| Part | Renders | What it is for |
 | --- | --- | --- |
-| `SiteNav` | `<header>` | One row that stays in view while the page scrolls. |
-| `SiteNavBrand` | `<div>` | The logo, in a link to the start page. |
-| `SiteNavLinks` | `<div>` | A `NavigationMenu`. Hidden below 1024px. |
-| `SiteNavActions` | `<div>` | Language select, sign-in, one primary button, and `SiteNavMenu` last. |
-| `SiteNavMenu` | a button and a `Drawer` | Below 1024px only. Holds the same sections again. A link in it closes the drawer. |
+| `SiteNav` | `<header>` | The bar at the top of every page of a website. One row that stays in view while the page scrolls. |
+| `SiteNavBrand` | `<div>` | Holds the logo, in a link to the start page. |
+| `SiteNavLinks` | `<div>` | The main sections: a `NavigationMenu`. Hidden below 1024px, where `SiteNavMenu` holds them. |
+| `SiteNavActions` | `<div>` | Language select, sign-in, the one primary button, and `SiteNavMenu` last. |
+| `SiteNavMenu` | a button and a `Drawer` | The way to the sections below 1024px, and only there. A link in it closes the drawer. |
+
+Props of `SiteNavMenu`:
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `children` | `ReactNode` | required | The same sections as in `SiteNavLinks`, and whatever else has no room in the bar. |
+
+<!-- /props -->
 
 ## How do I adapt it?
 

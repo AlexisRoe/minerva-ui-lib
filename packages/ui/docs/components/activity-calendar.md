@@ -24,15 +24,33 @@ import { ActivityCalendar } from 'minerva-ui-lib/minerva/activity-calendar'
 
 ## Parts, props and states
 
-| Prop | Type | Default | Notes |
-| --- | --- | --- | --- |
-| `month` | `string` | | `2026-12`. |
-| `totals` | `Record<string, number>` | | The team's reports per day. Days left out have none. |
-| `selected` | `string` | | `2026-12-03`. |
-| `onSelectedChange` | `(date: string) => void` | | Makes the days buttons. Without it the calendar only shows. |
-| `weekStartsOn` | `number` | `1` | 1 is Monday, 0 is Sunday. |
+<!-- props: minerva/activity-calendar ActivityCalendar ActivityDayCell -->
 
-`ActivityDayCell` is one day: `date`, `reports`, `selected`, `onSelect`. The calendar places them.
+| Part | Renders | What it is for |
+| --- | --- | --- |
+| `ActivityCalendar` | `<div>` with a table | What a team reported in one month, day by day. Totals only: it never shows who reported. |
+| `ActivityDayCell` | `<span>`, or `<button>` with `onSelect` | One day of the team's calendar. `ActivityCalendar` places them; use it alone only in a legend. |
+
+Props of `ActivityCalendar`:
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `month` | `string` | required | The month, as `2026-12`. |
+| `totals` | `Readonly<Record<string, number>>` | required | Reports of the whole team per day: `{ '2026-12-03': 4 }`. Days left out have none. |
+| `selected` | `string` | | The chosen day, as `2026-12-03`. Without it, the sentence below the calendar gives the total of the month. |
+| `onSelectedChange` | `(date: string) => void` | | Called with the day someone chose, and makes the days buttons. Leave it out for a calendar that only shows. |
+| `weekStartsOn` | `number` | `1` | The first column: 1 is Monday, 0 or 7 is Sunday. |
+
+Props of `ActivityDayCell`:
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `date` | `string` | required | The day, as `2026-12-23`. |
+| `reports` | `number` | required | How many emails the whole team reported on that day. |
+| `selected` | `boolean` | `false` | Marks the day as the chosen one. |
+| `onSelect` | `(date: string) => void` | | Called with the day when someone chooses it, and makes the day a button. Leave it out for a day that only shows. |
+
+<!-- /props -->
 
 Data attributes on a day: `data-reports`, `data-selected`. Month and weekdays follow the app's language.
 

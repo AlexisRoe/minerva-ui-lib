@@ -4,17 +4,31 @@ import { cn } from '../lib/cn.ts'
 
 /* Internal to /icons: one size scale and one stroke for every icon (spec 6.5). */
 
+/** Every prop of `<svg>` except those that would change its size, stroke or name, and these. */
 export type IconProps = Omit<LucideProps, 'size' | 'width' | 'height' | 'strokeWidth' | 'absoluteStrokeWidth' | 'children' | 'aria-label' | 'aria-hidden'> & {
   /**
-   * 16 or 20px. The stroke stays 1.5px.
+   * The height and width in pixels. The stroke is 1.5px at both sizes.
    * @default 16
    */
   size?: 16 | 20 | undefined
-  /** What the icon means, for screen readers. Leave it out where words beside it say the same: then it is decoration. */
+  /** What the icon means, for screen readers. Leave it out where words beside it say the same: without it the icon is decoration. */
   label?: string | undefined
 }
 
-export function Icon({ drawing: Drawing, size = 16, label, className, ...props }: IconProps & { drawing: LucideIcon }): ReactElement {
+/**
+ * Draws every icon of the library, so that all have the same sizes and stroke.
+ * @renders `<svg>`
+ */
+export function Icon({
+  drawing: Drawing,
+  size = 16,
+  label,
+  className,
+  ...props
+}: IconProps & {
+  /** The Lucide icon to draw. */
+  drawing: LucideIcon
+}): ReactElement {
   return (
     <Drawing
       data-slot="icon"

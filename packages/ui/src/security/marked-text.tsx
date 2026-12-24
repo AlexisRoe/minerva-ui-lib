@@ -7,12 +7,21 @@ import { codePointLabel, type HiddenName, tokenize } from './characters.ts'
  * character itself is never rendered, so a direction override has nothing left to act on.
  */
 
-/**
- * A hidden character, made visible: its code point on screen, its name for screen readers and on
- * hover. An amber chip in the finding-label face (Inter 500), so it does not read as part of the
- * text, also without colour (ADR 0025).
+/*
+ * An amber chip in the finding-label face (Inter 500), so it does not read as part of the text, also
+ * without colour (ADR 0025).
  */
-function HiddenMarker({ char, name }: { char: string; name: HiddenName }): ReactElement {
+
+/** Makes one hidden character visible: its code point for the eye, its name for screen readers and on hover. */
+function HiddenMarker({
+  char,
+  name,
+}: {
+  /** The hidden character. */
+  char: string
+  /** Which one it is, for its words. */
+  name: HiddenName
+}): ReactElement {
   const { t } = useTranslation('ui')
   const label = t('security.hidden.label', { name: t(`security.hidden.names.${name}`) })
   return (
@@ -28,8 +37,16 @@ function HiddenMarker({ char, name }: { char: string; name: HiddenName }): React
   )
 }
 
-/** Text with markers in place of hidden characters. Renders a fragment. */
-export function MarkedText({ text }: { text: string }): ReactElement {
+/**
+ * Shows hostile text with a marker in place of each character nobody can see.
+ * @renders text and `<span>`s, without an element around them
+ */
+export function MarkedText({
+  text,
+}: {
+  /** The text as it arrived. */
+  text: string
+}): ReactElement {
   return (
     <>
       {tokenize(text).map((token) =>

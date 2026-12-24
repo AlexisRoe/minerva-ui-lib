@@ -7,7 +7,7 @@
 /** Layers of percent-encoding inspected before an input is refused as too deep. */
 const MAX_DECODE_DEPTH = 5
 
-/** Control characters (spec 8.2). */
+/* Control characters (spec 8.2). */
 const CONTROL_CHAR = /\p{Cc}/u
 
 const PROBE_ORIGIN = 'https://minerva.invalid'
@@ -27,7 +27,10 @@ function staysOnOrigin(input: string): boolean {
   }
 }
 
-/** Whether the input is a same-origin path that is safe to navigate to. */
+/**
+ * Whether the input is a path on this origin that is safe to navigate to.
+ * @param input - the target, from any source. Anything but a string is unsafe
+ */
 export function isSafePath(input: unknown): input is string {
   if (typeof input !== 'string' || input.length === 0) return false
   let layer = input
@@ -47,11 +50,14 @@ export function isSafePath(input: unknown): input is string {
 
 /**
  * The path to go to after sign-in or another redirect, taken from a query parameter or other
- * untrusted input. Returns `input` if it is a path on this origin, otherwise `fallback`. Rejects
- * `//host`, `/\host`, absolute URLs, encoded variants such as `/%2F%2Fhost`, and control
- * characters.
+ * untrusted input. Returns `input` if it is a path on this origin, otherwise `fallback`, so nobody
+ * is sent to a foreign site.
  *
  * Throws if `fallback` itself is not a safe path, because that is a mistake in the app.
+ *
+ * @param input - the wanted target, exactly as it arrived. Refused are absolute URLs, `//host` and
+ * `/\host`, encoded variants such as `/%2F%2Fhost`, and control characters
+ * @param fallback - a fixed path of your app, such as `/`
  *
  * @example
  * navigate(safeRedirectPath(searchParams.get('next'), '/'))
@@ -61,17 +67,36 @@ export function safeRedirectPath(input: unknown, fallback: string): string {
   return isSafePath(input) ? input : fallback
 }
 
-export type LinkTarget = { kind: 'path' | 'mailto'; href: string; external: false } | { kind: 'https'; href: string; external: boolean }
+/** A target that passed the check, and what the link needs to know about it. */
+export type LinkTarget =
+  | {
+      /** A path on this origin, or an email address. */
+      kind: 'path' | 'mailto'
+      /** The target, unchanged. */
+      href: string
+      /** Never: neither opens another site. */
+      external: false
+    }
+  | {
+      /** A web address. */
+      kind: 'https'
+      /** The target, unchanged. */
+      href: string
+      /** Whether it leads to another origin than the app's own. */
+      external: boolean
+    }
 
 /**
- * Checks a target for SafeLink: a same-origin path, a `mailto:` address, or an `https:` URL.
- * Anything else is undefined. The URL parser reads the scheme as a browser would, so
- * `JAVASCRIPT:` and `java\tscript:` are refused too. `origin` is the app's
- * own, to tell external links apart; without one, every `https:` link counts as external.
+ * Decides whether a target may become a link: a same-origin path, a `mailto:` address, or an
+ * `https:` URL. Undefined for anything else.
+ * @param href - the target, which may come from a bad API response
+ * @param origin - the app's own, to tell external links apart. Without one, every `https:` link
+ * counts as external
  */
 export function checkLinkTarget(href: unknown, origin: string | undefined): LinkTarget | undefined {
   if (typeof href !== 'string' || href.length === 0) return undefined
   if (href.startsWith('/')) return isSafePath(href) ? { kind: 'path', href, external: false } : undefined
+  // The parser reads the scheme as a browser would, so `JAVASCRIPT:` and `java\tscript:` are refused too.
   let url: URL
   try {
     url = new URL(href)

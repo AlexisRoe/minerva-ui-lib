@@ -9,22 +9,25 @@ import { Note } from './note.tsx'
 /** Characters before the @ that are kept. The domain is never cut. */
 export const UNTRUSTED_EMAIL_ADDRESS_MAX_LENGTH = 200
 
+/** Every prop of `<span>`, except `children`, `dangerouslySetInnerHTML` and `dir`, and these. */
 export type UntrustedEmailAddressProps = Omit<ComponentProps<'span'>, 'children' | 'dangerouslySetInnerHTML' | 'dir'> & {
   /** The email address from the untrusted source, exactly as it arrived, without a display name. */
   address: string
   /**
-   * Characters before the @ to show. The domain is always shown in full.
+   * How many characters before the @ to show. The domain is never cut.
    * @default 200
    */
   maxLength?: number | undefined
+  /** Layout and type size, such as `text-label`. */
+  className?: string | undefined
 }
 
+/* Closed on purpose (spec 6.2): it takes a string, not children. Judging is the backend's job (ADR 0026). */
+
 /**
- * Shows an email address from a hostile source as text, never as a link. A non-ASCII domain is shown
- * in Punycode with a note, as in UntrustedUrl, so a look-alike cannot pass as the real one. Hidden
- * characters become markers. Judging the address is the backend's job (ADR 0026).
- *
- * Closed on purpose (spec 6.2): it takes a string, not children.
+ * Shows an email address from a hostile source, such as the sender of a reported email, so that a
+ * look-alike cannot pass as the real one. It is text, never a link, and never a verdict.
+ * @renders `<span>`
  */
 export function UntrustedEmailAddress(props: UntrustedEmailAddressProps): ReactElement {
   const {

@@ -29,16 +29,29 @@ import { KeyRoundIcon } from 'minerva-ui-lib/icons'
 
 ## Parts, props and states
 
-| Part | Renders | Notes |
+<!-- props: minerva/topic-tile -->
+
+| Part | Renders | What it is for |
 | --- | --- | --- |
-| `TopicTile` | `<a>` | Takes the props of `Link`: `href` is checked, `render` takes your router's link. |
-| `TopicTileIcon` | `<span>` | Holds one icon, 20px. Hidden from screen readers. |
-| `TopicTileTitle` | `<span>` | The name of the topic, and of the link. |
+| `TopicTile` | `<a>` | Opens a training topic. The whole tile is the link, and the target is checked, as in `Link`. |
+| `TopicTileIcon` | `<span>` | Holds one icon of 20px. It is decoration, so screen readers skip it. |
+| `TopicTileTitle` | `<span>` | The name of the topic, and of the link, in one to three words. |
+
+Props of `TopicTile`:
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `href` | `string` | required | Where the link leads: a path of your app such as `/reports`, a `mailto:` address, or an `https:` URL. Anything else is shown as text. |
+| `rel` | `string` | | Your own value is kept. Links to other origins also get `noopener noreferrer`. |
+| `render` | `ReactElement \| ((props: ComponentProps<'a'>) => ReactElement)` | | Renders another element with the checked `href`, such as your router's link. Never set `href` on that element. |
+
+<!-- /props -->
 
 ## How do I adapt it?
 
 1. Put tiles in a grid inside a list, with 24px between them: `<ul className="grid grid-cols-2 gap-6 sm:grid-cols-3">`.
-2. For a topic that is done, write it: "Passwords, done". Don't change the colour.
+2. With React Router, pass its link to `render`, as in `Link`.
+3. For a topic that is done, write it: "Passwords, done". Don't change the colour.
 
 ## What must stay as it is, and why?
 

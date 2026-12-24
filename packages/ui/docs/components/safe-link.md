@@ -30,11 +30,15 @@ navigate(safeRedirectPath(searchParams.get('next'), '/'))
 
 ### SafeLink
 
-| Prop | Type | Notes |
-| --- | --- | --- |
-| `href` | `string` | A path such as `/reports`, a `mailto:` address, or an `https:` URL. |
-| `render` | element or function | Renders another element with the checked `href`, such as your router's link. |
-| `rel` | `string` | Kept. External links also get `noopener noreferrer`. |
+<!-- props: security/safe-link -->
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `href` | `string` | required | Where the link leads: a path of your app such as `/reports`, a `mailto:` address, or an `https:` URL. Anything else is shown as text. |
+| `rel` | `string` | | Your own value is kept. Links to other origins also get `noopener noreferrer`. |
+| `render` | `ReactElement \| ((props: ComponentProps<'a'>) => ReactElement)` | | Renders another element with the checked `href`, such as your router's link. Never set `href` on that element. |
+
+<!-- /props -->
 
 Every other `<a>` prop is passed on.
 
