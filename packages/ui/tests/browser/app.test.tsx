@@ -3,7 +3,7 @@ import { AppErrorBoundary, MinervaProviders, useGround } from 'minerva-ui-lib/ap
 import { Dialog, DialogContent, DialogTitle } from 'minerva-ui-lib/components/dialog'
 import { toast, useToastManager } from 'minerva-ui-lib/components/toast'
 import { createI18n } from 'minerva-ui-lib/i18n'
-import { createQueryClient } from 'minerva-ui-lib/query'
+import { createQueryClient, QueryProvider } from 'minerva-ui-lib/query'
 import { type ReactElement, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { afterEach, describe, expect, it, vi } from 'vitest'
@@ -60,8 +60,10 @@ afterEach(() => {
 describe('MinervaProviders', () => {
   it('gives the app i18n, queries and toasts', async () => {
     render(
-      <MinervaProviders i18n={testI18n()} queryClient={createQueryClient()}>
-        <Page />
+      <MinervaProviders i18n={testI18n()}>
+        <QueryProvider client={createQueryClient()}>
+          <Page />
+        </QueryProvider>
       </MinervaProviders>,
     )
     await expect.element(page.getByText('Skip to main content, 12 reports, 0 toasts')).toBeVisible()

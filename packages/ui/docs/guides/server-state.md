@@ -1,13 +1,19 @@
 # Data from the server
 
-`createQueryClient` returns a React Query client with Minerva's defaults. Pass it to `MinervaProviders`.
+`createQueryClient` returns a React Query client with Minerva's defaults. Pass it to `QueryProvider`, inside `MinervaProviders`. Both need the package `@tanstack/react-query`. An app without data from a server needs none of this.
 
 ```tsx
-import { createQueryClient } from 'minerva-ui-lib/query'
+import { createQueryClient, QueryProvider } from 'minerva-ui-lib/query'
 
 export const queryClient = createQueryClient({
   onError: (error, { kind, key }) => report(error, kind, key),
 })
+
+<MinervaProviders i18n={i18n}>
+  <QueryProvider client={queryClient}>
+    {children}
+  </QueryProvider>
+</MinervaProviders>
 ```
 
 | Default | Value |

@@ -965,7 +965,7 @@ packages:
     resolution: {integrity: sha512-moag5MKy0yEu7j9XCuhob2sKCCnflNEAS3hIDi1Pra8zmU+V+A2rLXYzIvibdYWyAXW6ZPhYBMcgGsweR+uEWA==}
 
   minerva-ui-lib@file:.pack/minerva-ui-lib.tgz:
-    resolution: {integrity: sha512-fk4uVz3D7jBF6P35S+yvRjav7jQGh5iy3isEL19uPlle7vE9JseBH/XmQuMAfU+GT/dAozqeDfjzsQYEGBwx+Q==, tarball: file:.pack/minerva-ui-lib.tgz}
+    resolution: {integrity: sha512-ejJdNXU1hGlaFHiVNvjbzUEec6kdj17BW9veLxvpE89wH3+YpponNaXfpfwHriEVdv/iNXvQcD90aHSU7EowRA==, tarball: file:.pack/minerva-ui-lib.tgz}
     version: 0.2.0
     engines: {node: '>=26.0.0'}
     hasBin: true
@@ -987,9 +987,13 @@ packages:
     peerDependenciesMeta:
       '@tailwindcss/vite':
         optional: true
+      '@tanstack/react-query':
+        optional: true
       '@vitejs/plugin-react':
         optional: true
       '@vitest/browser-playwright':
+        optional: true
+      react-router:
         optional: true
       sharp:
         optional: true
@@ -1778,7 +1782,6 @@ snapshots:
   minerva-ui-lib@file:.pack/minerva-ui-lib.tgz(@tailwindcss/vite@4.3.5(vite@8.4.4(@types/node@26.6.12)(jiti@2.7.0)))(@tanstack/react-query@5.108.9(@types/react@19.3.4)(react@19.3.1))(@types/react@19.3.4)(@vitejs/plugin-react@6.3.1(vite@8.4.4(@types/node@26.6.12)(jiti@2.7.0)))(@vitest/browser-playwright@5.1.2)(i18next@27.2.15(typescript@7.1.2))(react-dom@19.3.1(react@19.3.1))(react-i18next@18.0.4(@types/react@19.3.4)(i18next@27.2.15(typescript@7.1.2))(react@19.3.1)(typescript@7.1.2))(react-router@8.5.5(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5)(vite@8.4.4(@types/node@26.6.12)(jiti@2.7.0))(vitest@5.1.2)(zustand@5.1.0(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))):
     dependencies:
       '@base-ui/react': 1.10.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@tanstack/react-query': 5.108.9(@types/react@19.3.4)(react@19.3.1)
       class-variance-authority: 0.7.1
       clsx: 2.1.1
       i18next: 27.2.15(typescript@7.1.2)
@@ -1786,13 +1789,14 @@ snapshots:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
       react-i18next: 18.0.4(@types/react@19.3.4)(i18next@27.2.15(typescript@7.1.2))(react@19.3.1)(typescript@7.1.2)
-      react-router: 8.5.5(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       tailwind-merge: 3.7.3
       zustand: 5.1.0(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))
     optionalDependencies:
       '@tailwindcss/vite': 4.3.5(vite@8.4.4(@types/node@26.6.12)(jiti@2.7.0))
+      '@tanstack/react-query': 5.108.9(@types/react@19.3.4)(react@19.3.1)
       '@vitejs/plugin-react': 6.3.1(vite@8.4.4(@types/node@26.6.12)(jiti@2.7.0))
       '@vitest/browser-playwright': 5.1.2(playwright@1.66.1)(vite@8.4.4(@types/node@26.6.12)(jiti@2.7.0))(vitest@5.1.2)
+      react-router: 8.5.5(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       tailwindcss: 4.3.5
       vite: 8.4.4(@types/node@26.6.12)(jiti@2.7.0)
       vitest: 5.1.2(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(vite@8.4.4(@types/node@26.6.12)(jiti@2.7.0))

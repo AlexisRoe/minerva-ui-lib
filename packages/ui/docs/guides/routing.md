@@ -1,6 +1,6 @@
 # Routing
 
-`createRouter` is React Router's data router with what every app needs: an error page, a not-found page, scroll restoration, focus and document titles.
+`createRouter` is React Router's data router with what every app needs: an error page, a not-found page, scroll restoration, focus and document titles. It needs the package `react-router`. An app with one page needs neither.
 
 ```tsx
 import { createRouter, type PageHandle } from 'minerva-ui-lib/router'
@@ -16,7 +16,7 @@ const router = createRouter(
   { appName: 'Minerva Inspect' },
 )
 
-<MinervaProviders i18n={i18n} queryClient={queryClient}>
+<MinervaProviders i18n={i18n}>
   <RouterProvider router={router} onError={(error) => report(error)} />
 </MinervaProviders>
 ```

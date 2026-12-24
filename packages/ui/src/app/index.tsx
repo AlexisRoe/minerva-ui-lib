@@ -1,5 +1,4 @@
 import { CSPProvider } from '@base-ui/react/csp-provider'
-import { type QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import type { i18n } from 'i18next'
 import { type ErrorInfo, type ReactElement, type ReactNode, Suspense } from 'react'
 import { I18nextProvider, useTranslation } from 'react-i18next'
@@ -28,8 +27,6 @@ export interface MinervaProvidersProps {
   children?: ReactNode
   /** From `createI18n`. The library's own words need it, so leave it out only below another i18n provider. */
   i18n?: i18n | undefined
-  /** From `createQueryClient`. Leave it out in an app without server data. */
-  queryClient?: QueryClient | undefined
   /** `false` leaves out the shared tooltip delay. @default true */
   tooltip?: boolean | undefined
   /** `false` leaves out the Toaster. An object sets its options, such as `timeout`. @default true */
@@ -41,22 +38,14 @@ export interface MinervaProvidersProps {
 }
 
 /**
- * Everything a Minerva app needs around it: a page for errors, texts, server data, tooltips and
- * toasts, all working under the strict Content-Security-Policy. Put it once around the app.
+ * Everything a Minerva app needs around it: a page for errors, texts, tooltips and toasts, all
+ * working under the strict Content-Security-Policy. Put it once around the app. For data from the
+ * server, put `QueryProvider` from `minerva-ui-lib/query` inside it.
  */
-export function MinervaProviders({
-  children,
-  i18n,
-  queryClient,
-  tooltip = true,
-  toast = true,
-  errorBoundary = true,
-  onError,
-}: MinervaProvidersProps): ReactElement {
+export function MinervaProviders({ children, i18n, tooltip = true, toast = true, errorBoundary = true, onError }: MinervaProvidersProps): ReactElement {
   let tree: ReactNode = children
   if (toast) tree = <Toaster {...(toast === true ? {} : toast)}>{tree}</Toaster>
   if (tooltip) tree = <TooltipProvider>{tree}</TooltipProvider>
-  if (queryClient) tree = <QueryClientProvider client={queryClient}>{tree}</QueryClientProvider>
   if (i18n) {
     // Suspense waits for a language that is loaded on demand (createI18n, `resources`).
     tree = (

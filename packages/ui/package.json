@@ -399,10 +399,16 @@
     "@tailwindcss/vite": {
       "optional": true
     },
+    "@tanstack/react-query": {
+      "optional": true
+    },
     "@vitejs/plugin-react": {
       "optional": true
     },
     "@vitest/browser-playwright": {
+      "optional": true
+    },
+    "react-router": {
       "optional": true
     },
     "sharp": {

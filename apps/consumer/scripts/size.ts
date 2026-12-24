@@ -25,8 +25,14 @@ const entries: Record<string, { code: string; budget: number; mustNotContain: st
     budget: 40 * KB,
     mustNotContain: ['i18next'],
   },
+  'providers-without-query': {
+    code: "export { MinervaProviders } from 'minerva-ui-lib/app'\nexport { createI18n } from 'minerva-ui-lib/i18n'\n",
+    // What an app without server data gets (ADR 0041).
+    budget: 57 * KB,
+    mustNotContain: ['dialog-content', 'QueryClient', 'RouterProvider', 'ScrollRestoration'],
+  },
   providers: {
-    code: "export { MinervaProviders } from 'minerva-ui-lib/app'\nexport { createI18n } from 'minerva-ui-lib/i18n'\nexport { createQueryClient } from 'minerva-ui-lib/query'\n",
+    code: "export { MinervaProviders } from 'minerva-ui-lib/app'\nexport { createI18n } from 'minerva-ui-lib/i18n'\nexport { createQueryClient, QueryProvider } from 'minerva-ui-lib/query'\n",
     // Raised from 45 KB by the owner, 23 December 2026 (ADR 0030).
     budget: 62 * KB,
     mustNotContain: ['dialog-content', 'RouterProvider', 'ScrollRestoration'],

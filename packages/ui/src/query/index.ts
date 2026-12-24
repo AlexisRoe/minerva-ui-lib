@@ -1,6 +1,8 @@
 import { type DefaultOptions, MutationCache, QueryCache, QueryClient } from '@tanstack/react-query'
 import { onClientReset } from '../lib/client-state.ts'
 
+export { QueryProvider, type QueryProviderProps } from './provider.tsx'
+
 /** Where an error came from. The keys may hold ids, so treat them as you treat the data. */
 export interface QueryErrorSource {
   /** What failed: reading data, or changing it. */

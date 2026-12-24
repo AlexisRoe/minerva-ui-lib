@@ -10,7 +10,7 @@ import { Skeleton } from 'minerva-ui-lib/components/skeleton'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from 'minerva-ui-lib/components/table'
 import { Text } from 'minerva-ui-lib/components/text'
 import { InboxIcon } from 'minerva-ui-lib/icons'
-import { createQueryClient } from 'minerva-ui-lib/query'
+import { createQueryClient, QueryProvider } from 'minerva-ui-lib/query'
 import { UntrustedEmailAddress, UntrustedText } from 'minerva-ui-lib/security'
 import { useState } from 'react'
 import { expect, screen, userEvent, within } from 'storybook/test'
@@ -134,10 +134,12 @@ function List({ load }: { load: () => Promise<readonly Email[]> }) {
 function View({ load = () => Promise.resolve(quarantined) }: { load?: () => Promise<readonly Email[]> }) {
   const [client] = useState(() => createQueryClient())
   return (
-    <MinervaProviders queryClient={client} toast={false} errorBoundary={false}>
-      <PageFrame current="/quarantine" width="full">
-        <List load={load} />
-      </PageFrame>
+    <MinervaProviders toast={false} errorBoundary={false}>
+      <QueryProvider client={client}>
+        <PageFrame current="/quarantine" width="full">
+          <List load={load} />
+        </PageFrame>
+      </QueryProvider>
     </MinervaProviders>
   )
 }

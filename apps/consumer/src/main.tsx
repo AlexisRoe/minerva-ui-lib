@@ -1,4 +1,5 @@
 import { MinervaProviders } from 'minerva-ui-lib/app'
+import { QueryProvider } from 'minerva-ui-lib/query'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { RouterProvider } from 'react-router/dom'
@@ -11,8 +12,10 @@ if (!root) throw new Error('index.html has no #root element.')
 
 createRoot(root).render(
   <StrictMode>
-    <MinervaProviders i18n={i18n} queryClient={queryClient}>
-      <RouterProvider router={createAppRouter()} />
+    <MinervaProviders i18n={i18n}>
+      <QueryProvider client={queryClient}>
+        <RouterProvider router={createAppRouter()} />
+      </QueryProvider>
     </MinervaProviders>
   </StrictMode>,
 )
