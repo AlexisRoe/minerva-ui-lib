@@ -102,12 +102,7 @@ The Outlook task pane has neither layout: Outlook brings its own frame. Show the
 
 The ground is a separate choice from the layout. It belongs to a whole view and is never mixed within one.
 
-| Ground | For |
-| --- | --- |
-| **Paper** (default) | Reporting, quarantine, feedback, analytics, lessons, settings, every website |
-| **Midnight** | Examining a suspicious email and deciding about it |
-
-Midnight says "you are looking at something dangerous, in a safe room". Don't use it as a dark mode or for style. Components follow the ground by themselves as long as they use semantic tokens.
+What each one is for, and how a view asks for it: [The two grounds](../../packages/ui/docs/guides/grounds.md). Components follow the ground by themselves as long as they use semantic tokens.
 
 ## 5. Colour
 
@@ -247,13 +242,7 @@ An error page says what happened and what to do next, never the technical detail
 
 ## 12. Words, pictures and logo
 
-**Words.** Finding, reason, next step. Short sentences, no alarm, no blame. Explain a technical term where it first appears. Buttons are verbs that name the result: "Report email", not "Submit".
-
-| Write | Not |
-| --- | --- |
-| Thanks for reporting this. It was a phishing email, and it is now in quarantine. | Threat detected! |
-| No reported emails | All safe |
-| It was a phishing email | You failed the phishing test |
+**Words.** Finding, reason, next step, without alarm or blame. The rules and examples are in [Writing style](../../packages/ui/docs/guides/writing-style.md).
 
 **Pictures.** The product is the picture: real screens with invented senders and `example.com` addresses. No photography, illustration, hooded hackers, padlocks or shields. Faces appear only as small avatars. Connector logos keep their own colours. Show logos of customers only if they really use Minerva.
 
