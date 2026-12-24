@@ -114,7 +114,7 @@ export const AppIcons = meta.story({
         <ScrollArea key={scheme} aria-label={`On ${scheme}`} className="rounded-xl">
           {/* favicon.svg turns white in a dark browser. An image follows the scheme of the place it is in. */}
           <ul
-            className={`flex w-max list-none items-end gap-6 p-6 ${scheme === 'dark' ? 'scheme-dark bg-night text-white' : 'scheme-light bg-white text-ink'}`}
+            className={`flex min-w-140 list-none flex-wrap items-end gap-6 p-6 ${scheme === 'dark' ? 'scheme-dark bg-night text-white' : 'scheme-light bg-white text-ink'}`}
           >
             {files.map(({ name, url }) => (
               <li key={name} className="flex flex-col items-center gap-2 text-caption">

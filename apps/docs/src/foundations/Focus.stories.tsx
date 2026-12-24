@@ -19,8 +19,10 @@ export const OnPaper = meta.story({
       <div className="flex max-w-sm flex-col items-start gap-6 rounded-xl bg-card p-6 text-card-foreground shadow-card">
         <Button>Report email</Button>
         <Field>
-          <Checkbox />
-          <FieldLabel>Tell me what it was</FieldLabel>
+          <FieldLabel className="flex items-center gap-2">
+            <Checkbox />
+            Tell me what it was
+          </FieldLabel>
         </Field>
         <Field className="w-full">
           <FieldLabel>Sender</FieldLabel>
