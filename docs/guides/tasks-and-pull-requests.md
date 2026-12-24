@@ -16,6 +16,8 @@ How a task becomes a merged change. For people and agents.
 7. **Watch the checks** until they are green: `gh pr checks <number> --watch`. A failure is part of the task. Fix the cause, never the check.
 8. **The owner merges.** Don't merge yourself, unless the owner said so for this pull request.
 
+An agent that did not write the change can review it first: [Reviewing pull requests](reviewing-pull-requests.md).
+
 ## The description
 
 Use every section of the [template](../../.github/pull_request_template.md). CI fails if "Original task", "Work done", "Proof" or "Risk" is empty.
