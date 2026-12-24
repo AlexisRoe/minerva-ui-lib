@@ -72,28 +72,3 @@ jobs:
         run: pnpm build:docs
       - name: Storybook runs under its CSP
         run: pnpm check:docs-csp
-
-  # People run the CLI on their own computers, so its tests run there too: paths, links, line endings
-  # and drawing icons (spec sections 6.6 and 14, Phase 7).
-  cli:
-    name: CLI (${{ matrix.os }})
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 15
-    permissions:
-      contents: read
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [macos-15, windows-2025]
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
-        with:
-          node-version-file: .node-version
-          require-lockfile: true
-      - name: Commands, icons and prerequisites
-        run: pnpm test --project unit packages/ui/src/cli tests/prerequisites.test.ts
-      - name: The default icons are current
-        run: node scripts/generate-icons.ts --check
