@@ -8,8 +8,8 @@ import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { parseArgs } from 'node:util'
 import type { UserConfig } from 'vite'
-import { AGENT_POINTER, findAgentInstructions, pnpmTemplate } from './init.ts'
-import { weakRules } from './pnpm-rules.ts'
+import { AGENT_POINTER, findAgentInstructions, rulesTemplate } from './init.ts'
+import { hasLockfile, type PackageManager, packageManagerOf, workspaceOf } from './package-manager.ts'
 import { prerequisites } from './prerequisites.ts'
 import { findUp, isPinned, type Manifest, readManifest } from './project.ts'
 
@@ -60,18 +60,18 @@ function packageFolder(from: string, name: string): string | undefined {
 }
 
 /** Peers: present, inside the tested range, and exactly one copy of what must be shared. */
-function checkVersions(root: string, app: Manifest, library: Manifest, libraryFolder: string): Finding[] {
+function checkVersions(root: string, app: Manifest, library: Manifest, libraryFolder: string, manager: PackageManager): Finding[] {
   const found: Finding[] = []
   const declared = allDependencies(app)
   for (const [name, range] of Object.entries(library.peerDependencies ?? {})) {
     if (declared[name] === undefined) {
       if (library.peerDependenciesMeta?.[name]?.optional) continue
-      found.push(problem(`${name} is not in package.json, so the app cannot import it.`, `pnpm add --save-exact ${name}, with a version in ${range}`))
+      found.push(problem(`${name} is not in package.json, so the app cannot import it.`, `${manager.add} ${name}, with a version in ${range}`))
       continue
     }
     const folder = packageFolder(root, name)
     const version = folder && readManifest(folder)?.version
-    if (!version) found.push(problem(`${name} is not installed.`, 'pnpm install'))
+    if (!version) found.push(problem(`${name} is not installed.`, manager.install))
     else if (!fitsCaret(version, range)) {
       found.push(problem(`${name} ${version} is outside ${range}, the versions this library works with.`, `Install a version in ${range}`))
     }
@@ -85,7 +85,7 @@ function checkVersions(root: string, app: Manifest, library: Manifest, libraryFo
       found.push(
         problem(
           `${name} is installed ${copies.size} times (${versions}). Hooks and texts then fail, because each copy has its own state.`,
-          `Run "pnpm why ${name}", bring all packages to one version, and run "pnpm dedupe"`,
+          `Run "${manager.why} ${name}", bring all packages to one version, and run "${manager.dedupe}"`,
         ),
       )
     }
@@ -93,32 +93,37 @@ function checkVersions(root: string, app: Manifest, library: Manifest, libraryFo
   return orOk(found, 'The shared packages fit this library, one copy each')
 }
 
-function checkPins(root: string, app: Manifest): Finding[] {
+function checkPins(root: string, app: Manifest, manager: PackageManager): Finding[] {
   const loose = Object.entries(allDependencies(app)).filter(([, version]) => !isPinned(version))
   const found = loose.map(([name, version]) =>
-    problem(
-      `${name} is "${version}". An update could arrive without anybody deciding it.`,
-      `Write the exact version. New packages: pnpm add --save-exact ${name}`,
-    ),
+    problem(`${name} is "${version}". An update could arrive without anybody deciding it.`, `Write the exact version. New packages: ${manager.add} ${name}`),
   )
-  if (!findUp(root, 'pnpm-lock.yaml')) {
-    found.push(problem('pnpm-lock.yaml is missing. It pins everything your dependencies bring along.', 'pnpm install, and commit the file'))
+  if (!hasLockfile(root, manager)) {
+    // init before 0.2.0 named pnpm in every app, also in one that uses npm.
+    const mixed = manager.name === 'pnpm' && existsSync(join(root, 'package-lock.json'))
+    const fix = `${manager.install}, and commit the file${mixed ? '. If this app uses npm: remove "packageManager" from package.json, and run init again' : ''}`
+    found.push(problem(`${manager.lockfiles[0]} is missing. It pins everything your dependencies bring along.`, fix))
   }
   if (allDependencies(app)['minerva-ui'] !== undefined) {
-    found.push(problem('package.json lists "minerva-ui". That is a package of somebody else.', 'pnpm remove minerva-ui. This library is called minerva-ui-lib'))
+    found.push(
+      problem('package.json lists "minerva-ui". That is a package of somebody else.', `${manager.remove} minerva-ui. This library is called minerva-ui-lib`),
+    )
   }
   return orOk(found, 'Every version is exact, and there is a lockfile')
 }
 
-/** pnpm's safety rules, from the app's own file or the one of its workspace. */
-function checkInstallRules(root: string): Finding[] {
-  const file = 'pnpm-workspace.yaml'
-  const folder = findUp(root, file)
-  const missing = weakRules(folder ? readFileSync(join(folder, file), 'utf8') : '', pnpmTemplate())
-  if (missing.length === 0) return [ok("pnpm's safety rules are on")]
+/** The safety rules of the package manager, from the app's own file or the one of its workspace. */
+function checkInstallRules(root: string, manager: PackageManager): Finding[] {
+  const file = manager.rulesFile
+  // pnpm takes the nearest file. npm takes only the one of the workspace.
+  const own = manager.name === 'pnpm' && existsSync(join(root, file)) ? root : (workspaceOf(root, manager) ?? root)
+  const path = join(own, file)
+  const exists = existsSync(path)
+  const missing = manager.weakRules(exists ? readFileSync(path, 'utf8') : '', rulesTemplate(manager))
+  if (missing.length === 0) return [ok(`${manager.name}'s safety rules are on`)]
   return [
     problem(
-      `${folder ? join(folder, file) : file} lacks or weakens ${missing.map((line) => line.split(':')[0]).join(', ')}. A hostile package could get in more easily.`,
+      `${exists ? path : file} lacks or weakens ${missing.map((line) => line.split(/[:=]/)[0]).join(', ')}. A hostile package could get in more easily.`,
       `Write each on a line of its own: ${missing.join('; ')}`,
     ),
   ]
@@ -159,7 +164,13 @@ async function checkHeaders(root: string): Promise<Finding[]> {
     const { default: exported } = (await import(pathToFileURL(file).href)) as { default: unknown }
     config = (await (typeof exported === 'function' ? exported({ command: 'serve', mode: 'development', isPreview: false }) : exported)) as UserConfig
   } catch (error) {
-    return [problem(`The Vite configuration does not load: ${(error as Error).message.split('\n')[0]}`, 'Correct vite.config.ts, and run this again')]
+    const wrongType = /import statement outside a module/.test((error as Error).message)
+    return [
+      problem(
+        `The Vite configuration does not load: ${(error as Error).message.split('\n')[0]}`,
+        wrongType ? 'Write "type": "module" into package.json' : 'Correct vite.config.ts, and run this again',
+      ),
+    ]
   }
   // Imported here, because it needs Vite, which a broken project may not have.
   const { findWeakeningOverrides } = await import('../vite/index.ts')
@@ -237,9 +248,9 @@ function checkRules(root: string, files: ReadonlyMap<string, string>): Finding[]
 }
 
 /** The `<link>` tags for the icons, and the files they name. */
-function checkIcons(root: string): Finding[] {
+function checkIcons(root: string, manager: PackageManager): Finding[] {
   const page = join(root, 'index.html')
-  if (!existsSync(page)) return [problem('There is no index.html, so the app has no page and no icons.', 'pnpm exec minerva-ui-lib init')]
+  if (!existsSync(page)) return [problem('There is no index.html, so the app has no page and no icons.', `${manager.exec} minerva-ui-lib init`)]
   const html = readFileSync(page, 'utf8')
   // Comments are matched too, so that a tag inside one is not. An open comment hides the rest, as in a browser.
   const tags = [...html.matchAll(/<!--[\s\S]*?(?:-->|$)|<link\b[^>]*>/gi)].map(([text]) => text).filter((text) => !text.startsWith('<!--'))
@@ -256,7 +267,7 @@ function checkIcons(root: string): Finding[] {
       const file = href.split(/[?#]/)[0] ?? ''
       if (!/^\/(?!\/)/.test(file)) continue
       if (!existsSync(join(root, 'public', file)))
-        found.push(problem(`public${file} is missing, but index.html links to it.`, 'pnpm exec minerva-ui-lib icons --master <your logo.svg>'))
+        found.push(problem(`public${file} is missing, but index.html links to it.`, `${manager.exec} minerva-ui-lib icons --master <your logo.svg>`))
     }
   }
   return orOk(found, 'The icons are there')
@@ -278,22 +289,23 @@ export async function diagnose(root: string): Promise<Finding[]> {
   const app = readManifest(root)
   if (!app) return [problem('This folder has no package.json.', 'Run this in the folder of your app')]
   const found: Finding[] = []
-  const report = prerequisites.evaluate('app')
+  const manager = packageManagerOf(root)
+  const report = prerequisites.evaluate(manager.profile)
   for (const { name, status, found: version, wanted, message, fix } of report.results) {
     if (status === 'missing' || status === 'outdated') found.push(problem(`${name} is ${version ?? 'not installed'}, needed is ${wanted}.`, fix ?? ''))
     else if (status === 'warning') found.push(note(`${name} is ${version}. ${message}.`, fix ?? ''))
   }
-  if (report.ready) found.push(ok('Node.js, pnpm and git are ready'))
+  if (report.ready) found.push(ok(`Node.js, ${manager.name} and git are ready`))
 
-  found.push(...checkPins(root, app), ...checkInstallRules(root))
+  found.push(...checkPins(root, app, manager), ...checkInstallRules(root, manager))
   const libraryFolder = packageFolder(root, 'minerva-ui-lib')
   const library = libraryFolder && readManifest(libraryFolder)
   if (allDependencies(app)['minerva-ui-lib'] === undefined || !library) {
-    found.push(problem('minerva-ui-lib is not installed in this app.', 'pnpm add --save-exact minerva-ui-lib'))
-  } else found.push(...checkVersions(root, app, library, libraryFolder))
+    found.push(problem('minerva-ui-lib is not installed in this app.', `${manager.add} minerva-ui-lib`))
+  } else found.push(...checkVersions(root, app, library, libraryFolder, manager))
 
   const files = new Map(sources(root).map((file) => [file, readFileSync(join(root, file), 'utf8')]))
-  found.push(...checkStyles(files), ...(await checkHeaders(root)), ...checkRules(root, files), ...checkIcons(root), ...checkAgentPointer(root))
+  found.push(...checkStyles(files), ...(await checkHeaders(root)), ...checkRules(root, files), ...checkIcons(root, manager), ...checkAgentPointer(root))
   return found
 }
 

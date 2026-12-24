@@ -24,6 +24,7 @@ You are working on an app that uses `minerva-ui-lib`. Its documentation is insta
 - **Icons** come from `minerva-ui-lib/icons`.
 - **Store nothing about people or emails** in the browser. `createAppStore` keeps only the keys you list.
 - **Never switch off a check,** a security header or a lint rule to make something work. Say what is blocked.
+- **pnpm or npm?** Use the one the app uses: `package-lock.json` means npm. Then read `pnpm add` as `npm install`, `pnpm exec` as `npx`, and `pnpm <script>` as `npm run <script>`.
 - **Exact versions only:** `pnpm add --save-exact`. The package is called `minerva-ui-lib`; `minerva-ui` belongs to somebody else.
 
 ## Check your work

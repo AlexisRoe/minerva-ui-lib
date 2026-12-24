@@ -28,6 +28,10 @@ dist/cli/index.d.mts
 dist/cli/index.mjs
 dist/cli/init.d.mts
 dist/cli/init.mjs
+dist/cli/npm-rules.d.mts
+dist/cli/npm-rules.mjs
+dist/cli/package-manager.d.mts
+dist/cli/package-manager.mjs
 dist/cli/pnpm-rules.d.mts
 dist/cli/pnpm-rules.mjs
 dist/cli/prerequisites.d.mts
@@ -358,6 +362,7 @@ skills/minerva-ui-lib/SKILL.md
 templates/app/AGENTS.md
 templates/app/_biome.json
 templates/app/_gitignore
+templates/app/_npmrc
 templates/app/_pnpm-workspace.yaml
 templates/app/_tsconfig.json
 templates/app/_tsconfig.node.json

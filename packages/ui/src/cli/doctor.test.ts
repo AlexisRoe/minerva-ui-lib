@@ -4,7 +4,8 @@ import { dirname, join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { diagnose, fitsCaret, weakenedRules } from './doctor.ts'
 import { main } from './index.ts'
-import { pnpmTemplate } from './init.ts'
+import { rulesTemplate } from './init.ts'
+import { packageManagerOf } from './package-manager.ts'
 import { prerequisites } from './prerequisites.ts'
 
 let root: string
@@ -29,7 +30,7 @@ beforeEach(() => {
   vi.spyOn(prerequisites, 'evaluate').mockReturnValue({ profile: 'app', ready: true, results: [] })
   manifest(DEPENDENCIES)
   write('pnpm-lock.yaml', '')
-  write('pnpm-workspace.yaml', pnpmTemplate())
+  write('pnpm-workspace.yaml', rulesTemplate(packageManagerOf(root)))
   install('node_modules/minerva-ui-lib', '1.0.0', {
     peerDependencies: { react: '^19.2.7', i18next: '^27.0.1', sharp: '^0.35.0' },
     peerDependenciesMeta: { sharp: { optional: true } },
@@ -114,10 +115,12 @@ describe('protections', () => {
   })
 
   it("reports pnpm's safety rules when they are missing or weaker", async () => {
-    write('pnpm-workspace.yaml', pnpmTemplate().replace('4320', '60'))
+    write('pnpm-workspace.yaml', rulesTemplate(packageManagerOf(root)).replace('4320', '60'))
     expect(await problems()).toEqual([expect.stringMatching(/pnpm-workspace\.yaml lacks or weakens minimumReleaseAge\. /)])
     rmSync(join(root, 'pnpm-workspace.yaml'))
-    expect(await problems()).toEqual([expect.stringContaining('minimumReleaseAge, blockExoticSubdeps, strictDepBuilds, trustPolicy')])
+    expect(await problems()).toEqual([
+      expect.stringContaining('pnpm-workspace.yaml lacks or weakens minimumReleaseAge, blockExoticSubdeps, strictDepBuilds, trustPolicy'),
+    ])
   })
 
   it("accepts pnpm's safety rules from the workspace the app is in", async () => {
@@ -153,6 +156,65 @@ describe('protections', () => {
       expect.stringContaining('src/c.ts ignores every lint rule'),
     ])
   })
+})
+
+describe('an app that uses npm', () => {
+  beforeEach(() => {
+    rmSync(join(root, 'pnpm-lock.yaml'))
+    rmSync(join(root, 'pnpm-workspace.yaml'))
+    write('package-lock.json', '{}')
+    write('.npmrc', rulesTemplate(packageManagerOf(root)))
+  })
+
+  it('is healthy with its own lockfile and rules', async () => {
+    expect(await problems()).toEqual([])
+    expect(prerequisites.evaluate).toHaveBeenCalledWith('app-npm')
+    expect(await diagnose(root)).toContainEqual({ level: 'ok', message: "npm's safety rules are on" })
+  })
+
+  it("reports npm's safety rules when they are missing or weaker, with npm's commands and without its token", async () => {
+    write('.npmrc', '//registry.example.com/:_authToken=secret-value\nmin-release-age=1\nallow-git=root\nstrict-allow-scripts=true\n')
+    manifest({ ...DEPENDENCIES, react: '^19.3.1' })
+    expect(await main(['doctor'], root)).toBe(1)
+    const text = output.join('\n')
+    expect(text).toMatch(
+      /\.npmrc lacks or weakens min-release-age, allow-remote\. [^\n]*\n {10}Fix: Write each on a line of its own: min-release-age=3; allow-remote=root/,
+    )
+    expect(text).toContain('npm install --save-exact react')
+    expect(text).not.toContain('secret-value')
+    expect(text).not.toContain('pnpm')
+  })
+
+  it('needs its lockfile', async () => {
+    write('package.json', JSON.stringify({ packageManager: 'npm@11.21.3', dependencies: DEPENDENCIES }))
+    rmSync(join(root, 'package-lock.json'))
+    expect(await problems()).toEqual([expect.stringContaining('package-lock.json is missing')])
+  })
+
+  it('is told how to get rid of "packageManager", which an earlier init wrote', async () => {
+    write('package.json', JSON.stringify({ packageManager: 'pnpm@12.30.1', dependencies: DEPENDENCIES }))
+    await main(['doctor'], root)
+    expect(output.join('\n')).toContain('If this app uses npm: remove "packageManager" from package.json, and run init again')
+  })
+
+  it('takes lockfile and rules from its workspace, and not from any folder above', async () => {
+    vi.stubEnv('npm_config_user_agent', 'npm/11.21.3')
+    write('apps/web/package.json', '{}')
+    const missing = async (): Promise<string[]> =>
+      (await diagnose(join(root, 'apps/web'))).filter(({ level }) => level === 'problem').map(({ message }) => message)
+    expect(await missing()).toEqual(expect.arrayContaining([expect.stringContaining('package-lock.json is missing'), expect.stringContaining('.npmrc lacks')]))
+    write('package.json', '{ "workspaces": ["apps/*"] }')
+    expect(await missing()).not.toEqual(expect.arrayContaining([expect.stringMatching(/package-lock|npmrc/)]))
+    vi.unstubAllEnvs()
+  })
+})
+
+it('says what to write when the project is not an ES module', async () => {
+  // The words of Node.js. Vitest loads the file in its own way, and would not say them.
+  write('vite.config.mjs', 'throw new Error("Cannot use import statement outside a module")')
+  write('package.json', JSON.stringify({ type: 'commonjs', dependencies: DEPENDENCIES }))
+  await main(['doctor'], root)
+  expect(output.join('\n')).toContain('Fix: Write "type": "module" into package.json')
 })
 
 describe('the page', () => {

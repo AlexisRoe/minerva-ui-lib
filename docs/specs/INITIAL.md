@@ -500,6 +500,8 @@ minimumReleaseAgeExclude:
   - 'minerva-ui-lib'                # in apps only, so our own releases install at once
 ```
 
+An app that uses npm gets the same in `.npmrc` ([ADR 0040](../adr/0040-support-npm-in-apps.md)): `save-exact`, `min-release-age=3`, `allow-git=root`, `allow-remote=root`, `strict-allow-scripts=true`. npm has no counterpart to `trustPolicy`.
+
 - Commit the lockfile. CI installs with a frozen lockfile.
 - Approve install scripts package by package. Expect none for the runtime dependencies.
 - Weekly grouped updates through Dependabot. `pnpm audit` in CI (section 8.6).
@@ -776,19 +778,21 @@ pnpm install
 
 `pnpm clean --lockfile` was added on 24 December 2026. `pnpm add` installs the newest peers under pnpm's default age of one day, and `init` then asks for three. pnpm refuses a lockfile with anything younger, so a new app writes it again. `init` prints the step only when it applies.
 
+**With npm** the same works ([ADR 0040](../adr/0040-support-npm-in-apps.md)). pnpm stays the recommendation and the default. `init`, `doctor`, `check` and `icons` find out which one the app uses, and name its commands.
+
 **Why `init` exists [verified].** After `pnpm add minerva-ui-lib` alone, pnpm installs all peer packages, and `vite`, `vitest`, `tsc` and `biome` run. But the app's own code **cannot import `react`, `react-router` or `zustand`**, because pnpm exposes only declared dependencies. `init` declares them, so versions are also visible to the lockfile and update tools.
 
 `minerva-ui-lib init`:
 
 - adds the peer packages to `package.json` with **exact versions**: the set this library release was tested with, shipped as `tested-versions.json`. It also writes `.node-version`, `packageManager`, `saveExact: true` and the pin check. A package the app already declares keeps its version, unless it is a range. Then `init` prints the exact version to use.
-- writes `vite.config.ts`, `vitest.config.ts`, `tsconfig.json`, `biome.json`, `pnpm-workspace.yaml`, `index.html`, `src/main.tsx`, `src/app.css`, `AGENTS.md` if the project has no agent instructions, the default icons and web manifest, one example route, one test, and scripts
+- writes `vite.config.ts`, `vitest.config.ts`, `tsconfig.json`, `biome.json`, `pnpm-workspace.yaml` or `.npmrc`, `index.html`, `src/main.tsx`, `src/app.css`, `AGENTS.md` if the project has no agent instructions, the default icons and web manifest, one example route, one test, and scripts
 - accepts `--profile app|outlook-addin`, `--dry-run` and `--force`
-- **never overwrites** an existing file without `--force`, and prints what it skipped. One exception: it adds the safety rules that an existing `pnpm-workspace.yaml` lacks, and changes no value the app set. Agent instruction files such as `AGENTS.md` are never overwritten, **not even with `--force`** (section 10.3)
+- **never overwrites** an existing file without `--force`, and prints what it skipped. One exception: it adds the safety rules that an existing `pnpm-workspace.yaml` or `.npmrc` lacks, and changes no value the app set. Agent instruction files such as `AGENTS.md` are never overwritten, **not even with `--force`** (section 10.3)
 - makes no network request, starts no other process, and writes only inside the current folder. It refuses to follow links that lead outside it.
 
 **Watch the name.** `minerva-ui`, without `-lib`, is someone else's npm package. Always write the full name `minerva-ui-lib`. The command has the same name as the package, so `npx` and `pnpm dlx` can't resolve it to a stranger's code. Document `pnpm exec`, which runs the installed version. Put this warning in the README, and have `doctor` flag `minerva-ui` in a `package.json`.
 
-`minerva-ui-lib doctor` reports, and never changes: version drift from the peer ranges, versions that are not pinned, a missing lockfile, missing or weaker safety rules of pnpm, duplicate copies of React or i18next, a missing CSS import, weakened headers, and disabled security rules. It exits non-zero on a problem, so apps can run it in CI.
+`minerva-ui-lib doctor` reports, and never changes: version drift from the peer ranges, versions that are not pinned, a missing lockfile, missing or weaker safety rules of pnpm or npm, duplicate copies of React or i18next, a missing CSS import, weakened headers, and disabled security rules. It exits non-zero on a problem, so apps can run it in CI.
 
 ### 11.1 Prerequisite check
 
@@ -798,7 +802,7 @@ A script tells people what to install or update before they run into an unclear 
 | --- | --- | --- |
 | This repository | `node packages/ui/bin/check-prerequisites.cjs --profile repo` | Node, pnpm, git, installed packages, Playwright's Chromium |
 | Before a release | same, with `--profile release` | Node, pnpm, git, npm 11.15 or newer |
-| An app | `pnpm exec minerva-ui-lib check` | Node, pnpm, git |
+| An app | `pnpm exec minerva-ui-lib check` | Node, pnpm or npm, git |
 
 `sharp` is listed as optional. `--json` gives the same result for tools and agents. The exit code is 0 when ready, 1 when something is missing or too old, 2 for wrong usage.
 
@@ -806,7 +810,8 @@ A script tells people what to install or update before they run into an unclear 
 | --- | --- | --- |
 | Node.js | 26.0.0 | 26.13.0, the first LTS release |
 | pnpm | 12.0.0 | 12.11.0, links the agent skill |
-| npm, releases only | 11.15.0 | |
+| npm, for releases | 11.15.0 | |
+| npm, in an app that uses it | 11.17.0, the first with every safety rule | |
 | git | 2.30.0 | |
 
 Rules:

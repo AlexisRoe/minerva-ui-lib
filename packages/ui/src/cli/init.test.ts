@@ -26,9 +26,12 @@ beforeEach(() => {
   for (const method of ['log', 'error'] as const) vi.spyOn(console, method).mockImplementation((text: string) => output.push(text))
   // What this computer has installed is not what these tests are about.
   vi.spyOn(prerequisites, 'evaluate').mockReturnValue({ profile: 'app', ready: true, results: [] })
+  // Nor what started the tests: without files that say so, it decides between pnpm and npm.
+  vi.stubEnv('npm_config_user_agent', 'pnpm/12.30.1')
   write('package.json', '{\n  "name": "app"\n}\n')
 })
 afterEach(() => {
+  vi.unstubAllEnvs()
   vi.restoreAllMocks()
   rmSync(folder, { recursive: true, force: true })
 })
@@ -130,6 +133,54 @@ describe('an existing project', () => {
     await init()
     expect(existsSync(join(root, 'pnpm-workspace.yaml'))).toBe(false)
     expect(JSON.parse(read('package.json'))).not.toHaveProperty('packageManager')
+  })
+})
+
+describe('an app that uses npm', () => {
+  /** What `npm init -y` and `npm install` leave behind. */
+  const fromNpm = (extra: object = {}): void => {
+    write('package.json', JSON.stringify({ name: 'app', type: 'commonjs', scripts: { test: 'echo "Error: no test specified" && exit 1' }, ...extra }))
+    write('package-lock.json', '{}')
+  }
+  const manifest = (): Record<string, unknown> => JSON.parse(read('package.json')) as Record<string, unknown>
+
+  it("gets npm's safety rules, and nothing of pnpm", async () => {
+    fromNpm()
+    expect(await init()).toBe(0)
+    expect(prerequisites.evaluate).toHaveBeenCalledWith('app-npm')
+    expect(read('.npmrc')).toContain('\nstrict-allow-scripts=true\n')
+    expect(existsSync(join(root, 'pnpm-workspace.yaml'))).toBe(false)
+    expect(manifest()).toMatchObject({ type: 'module', allowScripts: { fsevents: false } })
+    expect(manifest()).not.toHaveProperty('packageManager')
+    const next = output.join('\n').split('Next\n')[1]
+    expect(next).toContain('Delete node_modules and package-lock.json')
+    expect(next).toContain('npx playwright install chromium   (for npm run test)')
+    expect(next).not.toContain('pnpm')
+  })
+
+  it('is recognised by what started the command, if no file says it', async () => {
+    vi.stubEnv('npm_config_user_agent', 'npm/11.21.3 node/v26.15.1')
+    await init()
+    expect(existsSync(join(root, '.npmrc'))).toBe(true)
+  })
+
+  it('keeps its own choices, and prints no token', async () => {
+    fromNpm({ type: 'commonjs', scripts: { test: 'jest' }, allowScripts: { fsevents: true, other: true } })
+    write('.npmrc', '//registry.example.com/:_authToken=secret-value\nmin-release-age=7\n')
+    await init()
+    expect(read('.npmrc')).toMatch(/^\/\/registry\.example\.com\/:_authToken=secret-value\nmin-release-age=7\n\n# Added/)
+    expect(read('.npmrc').match(/min-release-age=/g)).toHaveLength(1)
+    expect(manifest()).toMatchObject({ type: 'commonjs', allowScripts: { fsevents: true, other: true } })
+    expect(output.join('\n')).not.toContain('secret-value')
+  })
+
+  it('gets no rules of its own inside a workspace, where npm would ignore them', async () => {
+    writeFileSync(join(folder, 'package.json'), '{ "workspaces": ["app"] }')
+    vi.stubEnv('npm_config_user_agent', '')
+    await init()
+    expect(existsSync(join(root, '.npmrc'))).toBe(false)
+    expect(manifest()).not.toHaveProperty('allowScripts')
+    expect(output.join('\n')).toContain('.npmrc: this app belongs to the workspace')
   })
 })
 

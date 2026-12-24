@@ -113,11 +113,21 @@ for (const path of walk(root)) {
   else if (/(^|\/)pnpm-workspace\.yaml$/.test(file)) checkWorkspace(path)
   else if (/^\.github\/.*\.ya?ml$/.test(file)) checkWorkflow(path)
 }
-if (existsSync(join(root, 'package.json')) && !existsSync(join(root, 'pnpm-lock.yaml'))) {
-  problems.push('pnpm-lock.yaml is missing. It pins everything your dependencies bring along.')
+/* A project that names pnpm needs pnpm's lockfile. Without a name, npm's counts as well. */
+const manager = existsSync(join(root, 'package.json')) ? JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')).packageManager : undefined
+const any = (...files) => files.some((file) => existsSync(join(root, file)))
+const usesNpm =
+  manager === undefined
+    ? !any('pnpm-lock.yaml', 'pnpm-workspace.yaml') && any('package-lock.json', 'npm-shrinkwrap.json', '.npmrc')
+    : manager.startsWith('npm@')
+const lockfiles = usesNpm ? ['package-lock.json', 'npm-shrinkwrap.json'] : ['pnpm-lock.yaml']
+if (existsSync(join(root, 'package.json')) && !any(...lockfiles)) {
+  problems.push(`${lockfiles[0]} is missing. It pins everything your dependencies bring along.`)
 }
 
 if (problems.length > 0) {
-  console.error(`Not pinned:\n- ${problems.join('\n- ')}\n\nUse exact versions such as "1.2.3". Add packages with: pnpm add --save-exact <name>`)
+  console.error(
+    `Not pinned:\n- ${problems.join('\n- ')}\n\nUse exact versions such as "1.2.3". Add packages with: ${usesNpm ? 'npm install' : 'pnpm add'} --save-exact <name>`,
+  )
   process.exitCode = 1
 } else console.log('Everything is pinned.')

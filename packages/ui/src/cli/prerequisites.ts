@@ -19,8 +19,12 @@ export interface PrerequisiteReport {
   results: PrerequisiteResult[]
 }
 
+/** The package managers the commands know. */
+export type PackageManagerName = 'pnpm' | 'npm'
+
 /** The check behind `minerva-ui-lib check`. The same path from `src/cli` and `dist/cli`. */
 export const prerequisites: {
-  evaluate: (profile: 'app' | 'repo' | 'release') => PrerequisiteReport
+  evaluate: (profile: 'app' | 'app-npm' | 'repo' | 'release') => PrerequisiteReport
+  packageManagerOf: (root: string) => PackageManagerName
   print: (report: PrerequisiteReport) => void
 } = createRequire(import.meta.url)('../../bin/check-prerequisites.cjs')
