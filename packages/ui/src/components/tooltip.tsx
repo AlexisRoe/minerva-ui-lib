@@ -9,31 +9,74 @@ import { cn, withClassName } from '../lib/cn.ts'
  * shadcn: it fades and zooms like the other popups, without the slide.
  */
 
-export type TooltipProviderProps = ComponentProps<typeof TooltipPrimitive.Provider>
+/** Every prop of Base UI's `Tooltip.Provider`, and these. */
+export type TooltipProviderProps = ComponentProps<typeof TooltipPrimitive.Provider> & {
+  /** How long the pointer rests on a trigger before its tooltip opens, in milliseconds, for all tooltips inside. */
+  delay?: number | undefined
+}
 
-/** Shares one delay between the tooltips inside, so moving along a toolbar shows them at once. */
+/**
+ * Optional. Shares one delay between the tooltips inside, so moving along a toolbar shows each name at once.
+ * @renders nothing
+ */
 export function TooltipProvider({ delay = 0, ...props }: TooltipProviderProps): ReactElement {
   return <TooltipPrimitive.Provider delay={delay} {...props} />
 }
 
-export type TooltipProps = ComponentProps<typeof TooltipPrimitive.Root>
+/** Every prop of Base UI's `Tooltip.Root`, and these. */
+export type TooltipProps = ComponentProps<typeof TooltipPrimitive.Root> & {
+  /** Whether it is open, when your app decides. Needs `onOpenChange`. */
+  open?: boolean | undefined
+  /** Called when the tooltip wants to open or close. */
+  onOpenChange?: ComponentProps<typeof TooltipPrimitive.Root>['onOpenChange']
+  /**
+   * Keeps the tooltip closed.
+   * @default false
+   */
+  disabled?: boolean | undefined
+}
 
-/** Holds the open state of one tooltip. */
+/**
+ * Holds one trigger and its tooltip, and whether it is open.
+ * @renders nothing
+ */
 export function Tooltip(props: TooltipProps): ReactElement {
   return <TooltipPrimitive.Root data-slot="tooltip" {...props} />
 }
 
-export type TooltipTriggerProps = ComponentProps<typeof TooltipPrimitive.Trigger>
+/** Every prop of `<button>`, and these. */
+export type TooltipTriggerProps = ComponentProps<typeof TooltipPrimitive.Trigger> & {
+  /**
+   * How long the pointer rests on the trigger before the tooltip opens, in milliseconds.
+   * @default 600, or the `delay` of the `TooltipProvider` around it
+   */
+  delay?: number | undefined
+}
 
-/** The control the tooltip belongs to. It needs its own name: visible text or an `aria-label`. */
+/**
+ * The control the tooltip belongs to. Needs its own name: visible text or an `aria-label`.
+ * @renders `<button>`
+ */
 export function TooltipTrigger(props: TooltipTriggerProps): ReactElement {
   return <TooltipPrimitive.Trigger data-slot="tooltip-trigger" {...props} />
 }
 
-export type TooltipContentProps = ComponentProps<typeof TooltipPrimitive.Popup> &
-  Pick<ComponentProps<typeof TooltipPrimitive.Positioner>, 'side' | 'sideOffset' | 'align' | 'alignOffset'>
+/** Every prop of `<div>`, and where the bubble appears. */
+export type TooltipContentProps = ComponentProps<typeof TooltipPrimitive.Popup> & {
+  /** The side of the trigger it opens on. It flips by itself when there is no room. */
+  side?: 'top' | 'bottom' | 'left' | 'right' | 'inline-start' | 'inline-end' | undefined
+  /** The gap to the trigger, in pixels. */
+  sideOffset?: ComponentProps<typeof TooltipPrimitive.Positioner>['sideOffset']
+  /** Which edge of the trigger it lines up with, or its middle. */
+  align?: 'start' | 'center' | 'end' | undefined
+  /** Moves it along that side, in pixels. */
+  alignOffset?: ComponentProps<typeof TooltipPrimitive.Positioner>['alignOffset']
+}
 
-/** A few words, Ink on Paper and white on Midnight, with a small arrow. */
+/**
+ * The few words it shows. At most 20rem wide.
+ * @renders portal and bubble
+ */
 export function TooltipContent({
   className,
   children,

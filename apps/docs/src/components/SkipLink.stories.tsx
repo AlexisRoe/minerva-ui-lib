@@ -1,4 +1,5 @@
 import { Button } from 'minerva-ui-lib/components/button'
+import { Input } from 'minerva-ui-lib/components/input'
 import { SkipLink } from 'minerva-ui-lib/components/skip-link'
 import { expect, userEvent, waitFor, within } from 'storybook/test'
 import preview from '../../.storybook/preview.tsx'
@@ -9,8 +10,18 @@ const meta = preview.meta({
   parameters: { grounds: ['paper', 'night'] },
 })
 
-function Page() {
-  return (
+const skip = (canvasElement: HTMLElement) => within(canvasElement).getByRole('link', { name: 'Skip to main content' })
+
+async function shown(canvasElement: HTMLElement): Promise<void> {
+  await userEvent.tab()
+  await expect(skip(canvasElement)).toHaveFocus()
+}
+
+/** On every page with a navigation, as the first thing in it. Press Tab in the example to see it. */
+export const OnPaper = meta.story({
+  name: 'To the main content',
+  globals: { ground: 'paper' },
+  render: () => (
     <div className="flex min-h-60 flex-col gap-6 p-6 font-body text-body text-foreground">
       <SkipLink targetId="content" />
       <nav aria-label="Main" className="flex justify-end gap-2.5">
@@ -22,15 +33,48 @@ function Page() {
         <Button>Report email</Button>
       </main>
     </div>
-  )
-}
+  ),
+  play: async ({ canvasElement }) => shown(canvasElement),
+})
 
-const skip = (canvasElement: HTMLElement) => within(canvasElement).getByRole('link', { name: 'Skip to main content' })
+/** A second link, when people often want to go somewhere else, such as to a search. Each one has its own text. */
+export const SecondTarget = meta.story({
+  name: 'To a second target',
+  render: () => (
+    <div className="flex min-h-60 flex-col gap-6 p-6 font-body text-body text-foreground">
+      <SkipLink targetId="reports" />
+      <SkipLink targetId="find-report">Skip to search</SkipLink>
+      <nav aria-label="Main" className="flex justify-end gap-2.5">
+        <Button variant="secondary">Reports</Button>
+        <Button variant="secondary">Training</Button>
+      </nav>
+      <main id="reports" className="flex flex-col items-start gap-4 rounded-xl">
+        <Input id="find-report" aria-label="Search reports" type="search" />
+        <p>12 emails reported.</p>
+      </main>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    await userEvent.tab()
+    await userEvent.tab()
+    await expect(within(canvasElement).getByRole('link', { name: 'Skip to search' })).toHaveFocus()
+    await userEvent.keyboard('{Enter}')
+    await waitFor(() => expect(within(canvasElement).getByRole('searchbox', { name: 'Search reports' })).toHaveFocus())
+  },
+})
+
+/** Left visible, so axe and the contrast check run on it. */
+export const OnMidnight = OnPaper.extend({
+  tags: ['test-only'],
+  name: 'Visible on Midnight',
+  globals: { ground: 'night' },
+  play: async ({ canvasElement }) => shown(canvasElement),
+})
 
 /** Hidden at first. Tab shows it, Enter jumps over the navigation, and Tab goes on from there. */
-export const Keyboard = meta.story({
+export const Keyboard = OnPaper.extend({
+  tags: ['test-only'],
   name: 'Keyboard',
-  render: () => <Page />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     const link = skip(canvasElement)
@@ -43,26 +87,6 @@ export const Keyboard = meta.story({
     await userEvent.tab()
     await expect(canvas.getByRole('button', { name: 'Report email' })).toHaveFocus()
   },
-})
-
-async function shown(canvasElement: HTMLElement): Promise<void> {
-  await userEvent.tab()
-  await expect(skip(canvasElement)).toHaveFocus()
-}
-
-/** Left visible, so axe and the contrast check run on it. */
-export const OnPaper = meta.story({
-  name: 'Visible on Paper',
-  globals: { ground: 'paper' },
-  render: () => <Page />,
-  play: async ({ canvasElement }) => shown(canvasElement),
-})
-
-export const OnMidnight = meta.story({
-  name: 'Visible on Midnight',
-  globals: { ground: 'night' },
-  render: () => <Page />,
-  play: async ({ canvasElement }) => shown(canvasElement),
 })
 
 /** Without a target the link leads nowhere, which is an error in development. */

@@ -1,6 +1,6 @@
 import { Select as SelectPrimitive } from '@base-ui/react/select'
 import { Check, ChevronDown, ChevronUp } from 'lucide-react'
-import type { ComponentProps, ReactElement } from 'react'
+import type { ComponentProps, ReactElement, ReactNode } from 'react'
 import { cn, withClassName } from '../lib/cn.ts'
 
 /*
@@ -11,19 +11,58 @@ import { cn, withClassName } from '../lib/cn.ts'
  *   faint to show where the keyboard is (spec 6.1, rule 5).
  */
 
-export type SelectProps<Value, Multiple extends boolean | undefined = false> = SelectPrimitive.Root.Props<Value, Multiple>
+/** Every prop of Base UI's `Select.Root`, and these. */
+export type SelectProps<Value, Multiple extends boolean | undefined = false> = SelectPrimitive.Root.Props<Value, Multiple> & {
+  /**
+   * Gives each value its label: a list of `{ value, label }`, or an object. Without it, the trigger shows the
+   * raw value.
+   */
+  items?: SelectPrimitive.Root.Props<Value, Multiple>['items']
+  /** The chosen value, when your app decides. Needs `onValueChange`. With `multiple`, a list. */
+  value?: SelectPrimitive.Root.Props<Value, Multiple>['value']
+  /** Called with the new value when someone chooses. */
+  onValueChange?: SelectPrimitive.Root.Props<Value, Multiple>['onValueChange']
+  /** The value chosen at first, when the select keeps track itself. */
+  defaultValue?: SelectPrimitive.Root.Props<Value, Multiple>['defaultValue']
+  /**
+   * Lets people choose several options.
+   * @default false
+   */
+  multiple?: Multiple | undefined
+  /** Names the value when a form is sent. A `Field` with a `name` does this too. */
+  name?: string | undefined
+  /**
+   * A value must be chosen before the form can be sent.
+   * @default false
+   */
+  required?: boolean | undefined
+  /**
+   * Switches it off. Write the reason beside it.
+   * @default false
+   */
+  disabled?: boolean | undefined
+  /**
+   * Shows the choice, but it cannot be changed.
+   * @default false
+   */
+  readOnly?: boolean | undefined
+}
 
 /**
- * One choice from a list, or several with `multiple`. Pass `items`, so the trigger can show the
- * label of the chosen value and not the value itself.
+ * Holds the parts and the choice: one from a list, or several with `multiple`.
+ * @renders nothing
  */
 export function Select<Value, Multiple extends boolean | undefined = false>(props: SelectProps<Value, Multiple>): ReactElement {
   return <SelectPrimitive.Root {...props} />
 }
 
+/** Every prop of `<button>`, and `render`. */
 export type SelectTriggerProps = ComponentProps<typeof SelectPrimitive.Trigger>
 
-/** The button that shows the choice and opens the list. */
+/**
+ * The button that shows the choice and opens the list. Looks like `Input`.
+ * @renders `<button>`
+ */
 export function SelectTrigger({ className, children, ...props }: SelectTriggerProps): ReactElement {
   return (
     <SelectPrimitive.Trigger
@@ -47,19 +86,43 @@ export function SelectTrigger({ className, children, ...props }: SelectTriggerPr
   )
 }
 
-export type SelectValueProps = ComponentProps<typeof SelectPrimitive.Value>
+/** Every prop of `<span>`, and these. */
+export type SelectValueProps = ComponentProps<typeof SelectPrimitive.Value> & {
+  /** What to show while nothing is chosen. */
+  placeholder?: ReactNode
+}
 
-/** The chosen label, or `placeholder` while nothing is chosen. */
+/**
+ * The label of the choice, inside the trigger. Pass a function as `children` to format it.
+ * @renders `<span>`
+ */
 export function SelectValue({ className, ...props }: SelectValueProps): ReactElement {
   return <SelectPrimitive.Value data-slot="select-value" className={withClassName('min-w-0 flex-1 truncate', className)} {...props} />
 }
 
 const arrow = 'z-10 flex h-6 w-full cursor-default items-center justify-center bg-popover data-[direction=down]:bottom-0 data-[direction=up]:top-0'
 
-export type SelectContentProps = ComponentProps<typeof SelectPrimitive.Popup> &
-  Pick<ComponentProps<typeof SelectPrimitive.Positioner>, 'side' | 'sideOffset' | 'align' | 'alignOffset' | 'alignItemWithTrigger'>
+/** Every prop of `<div>`, and where the list appears. */
+export type SelectContentProps = ComponentProps<typeof SelectPrimitive.Popup> & {
+  /** The side of the trigger it opens on. It flips by itself when there is no room. */
+  side?: 'top' | 'bottom' | 'left' | 'right' | 'inline-start' | 'inline-end' | undefined
+  /** The gap to the trigger, in pixels. */
+  sideOffset?: ComponentProps<typeof SelectPrimitive.Positioner>['sideOffset']
+  /** Which edge of the trigger it lines up with, or its middle. */
+  align?: 'start' | 'center' | 'end' | undefined
+  /** Moves it along that side, in pixels. */
+  alignOffset?: ComponentProps<typeof SelectPrimitive.Positioner>['alignOffset']
+  /**
+   * Opens the list over the trigger, with the chosen option on top of it. Only with a mouse, and when there is
+   * room. `false` opens it below the trigger.
+   */
+  alignItemWithTrigger?: boolean | undefined
+}
 
-/** The list, with its portal. With a mouse it opens over the trigger, the chosen option on top of it. */
+/**
+ * The list with the options.
+ * @renders portal and list
+ */
 export function SelectContent({
   className,
   children,
@@ -107,9 +170,21 @@ export function SelectContent({
   )
 }
 
-export type SelectItemProps = ComponentProps<typeof SelectPrimitive.Item>
+/** Every prop of `<div>`, and these. */
+export type SelectItemProps = ComponentProps<typeof SelectPrimitive.Item> & {
+  /** What the field gets when this option is chosen. */
+  value?: ComponentProps<typeof SelectPrimitive.Item>['value']
+  /**
+   * Dims the option, and it cannot be chosen.
+   * @default false
+   */
+  disabled?: boolean | undefined
+}
 
-/** One option. The chosen one carries a check mark. */
+/**
+ * One option.
+ * @renders `<div>`
+ */
 export function SelectItem({ className, children, ...props }: SelectItemProps): ReactElement {
   return (
     <SelectPrimitive.Item
@@ -131,16 +206,24 @@ export function SelectItem({ className, children, ...props }: SelectItemProps): 
   )
 }
 
+/** Every prop of `<div>`, and `render`. */
 export type SelectGroupProps = ComponentProps<typeof SelectPrimitive.Group>
 
-/** Options that belong together. Name them with a SelectLabel. */
+/**
+ * Options that belong together, in a long list. Name them with a `SelectLabel`.
+ * @renders `<div>`
+ */
 export function SelectGroup(props: SelectGroupProps): ReactElement {
   return <SelectPrimitive.Group data-slot="select-group" {...props} />
 }
 
+/** Every prop of `<div>`, and `render`. */
 export type SelectLabelProps = ComponentProps<typeof SelectPrimitive.GroupLabel>
 
-/** The name of a group of options. For the name of the whole select, use FieldLabel. */
+/**
+ * The name of a group of options. For the name of the whole select, use `FieldLabel`.
+ * @renders `<div>`
+ */
 export function SelectLabel({ className, ...props }: SelectLabelProps): ReactElement {
   return (
     <SelectPrimitive.GroupLabel
@@ -151,9 +234,13 @@ export function SelectLabel({ className, ...props }: SelectLabelProps): ReactEle
   )
 }
 
+/** Every prop of `<div>`, and `render`. */
 export type SelectSeparatorProps = ComponentProps<typeof SelectPrimitive.Separator>
 
-/** A hairline between groups. */
+/**
+ * A hairline between groups.
+ * @renders `<div>`
+ */
 export function SelectSeparator({ className, ...props }: SelectSeparatorProps): ReactElement {
   return <SelectPrimitive.Separator data-slot="select-separator" className={withClassName('-mx-1 my-1 h-px bg-border', className)} {...props} />
 }

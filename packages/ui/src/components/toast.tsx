@@ -16,30 +16,42 @@ import { Button } from './button.tsx'
  * - The close button is never hidden from screen readers.
  */
 
-/** Shows toasts from anywhere: `toast.add({ title: 'Email released' })`. Needs a Toaster. */
+/**
+ * Shows toasts from anywhere, also outside React: `toast.add({ title: 'Email released' })`. `update`, `close`
+ * and `promise` change them later. Needs a `Toaster`.
+ */
 export const toast: ReturnType<typeof ToastPrimitive.createToastManager> = ToastPrimitive.createToastManager()
-/** A separate queue, for a Toaster with its own `toastManager`. */
+/** Makes a separate queue, for a `Toaster` with its own `toastManager`. */
 export const createToastManager: typeof ToastPrimitive.createToastManager = ToastPrimitive.createToastManager
-/** The toasts of the surrounding ToastProvider or Toaster, and the methods to change them. */
+/** The toasts of the `ToastProvider` or `Toaster` around it, and the methods to change them. For a custom layout. */
 export const useToastManager: typeof ToastPrimitive.useToastManager = ToastPrimitive.useToastManager
 
+/** The props of Base UI's `Toast.Provider`. */
 export type ToastProviderProps = ComponentProps<typeof ToastPrimitive.Provider>
 
-/** Holds the queue. `Toaster` includes one. */
+/**
+ * Holds the queue. `Toaster` includes one.
+ * @renders nothing
+ */
 export function ToastProvider(props: ToastProviderProps): ReactElement {
   return <ToastPrimitive.Provider {...props} />
 }
 
+/** The props of Base UI's `Toast.Portal`. */
 export type ToastPortalProps = ComponentProps<typeof ToastPrimitive.Portal>
 
-/** Renders the toasts into document.body. `Toaster` includes one. */
+/** Puts the toasts above the page. `Toaster` includes one. */
 export function ToastPortal(props: ToastPortalProps): ReactElement {
   return <ToastPrimitive.Portal data-slot="toast-portal" {...props} />
 }
 
+/** Every prop of `<div>`, and `render`. */
 export type ToastViewportProps = ComponentProps<typeof ToastPrimitive.Viewport>
 
-/** The corner the toasts appear in: across the bottom on phones, bottom right from 640px. */
+/**
+ * The corner the toasts appear in: across the bottom on phones, bottom right from 640px.
+ * @renders `<div>`
+ */
 export function ToastViewport({ className, ...props }: ToastViewportProps): ReactElement {
   const { t } = useTranslation('ui')
   return (
@@ -52,6 +64,7 @@ export function ToastViewport({ className, ...props }: ToastViewportProps): Reac
   )
 }
 
+/** Every prop of `<div>`, and `toast`: the toast to show, from `useToastManager`. */
 export type ToastProps = ComponentProps<typeof ToastPrimitive.Root>
 
 /*
@@ -77,7 +90,10 @@ const stack = cn(
   'data-ending-style:data-[swipe-direction=right]:transform-(--aside)',
 )
 
-/** One toast. Can be swiped away to the right or down. */
+/**
+ * One toast. Can be swiped away to the right or down.
+ * @renders `<div>`
+ */
 export function Toast({ className, toast: item, ...props }: ToastProps): ReactElement {
   const { update } = useToastManager()
   const mustStay = item.actionProps !== undefined && item.timeout !== 0
@@ -102,9 +118,13 @@ export function Toast({ className, toast: item, ...props }: ToastProps): ReactEl
   )
 }
 
+/** Every prop of `<div>`, and `render`. */
 export type ToastContentProps = ComponentProps<typeof ToastPrimitive.Content>
 
-/** The row inside a toast: text, action and close button. Hidden while it stands behind another. */
+/**
+ * The row inside a toast: text, action and close button.
+ * @renders `<div>`
+ */
 export function ToastContent({ className, ...props }: ToastContentProps): ReactElement {
   return (
     <ToastPrimitive.Content
@@ -122,30 +142,46 @@ export function ToastContent({ className, ...props }: ToastContentProps): ReactE
   )
 }
 
+/** Every prop of `<h2>`, and `render`. */
 export type ToastTitleProps = ComponentProps<typeof ToastPrimitive.Title>
 
-/** What happened, in a few words. Shows the toast's `title`. */
+/**
+ * What happened, in a few words. Shows the toast's `title`.
+ * @renders `<h2>`
+ */
 export function ToastTitle({ className, ...props }: ToastTitleProps): ReactElement {
   return <ToastPrimitive.Title data-slot="toast-title" className={withClassName('font-body text-body font-medium', className)} {...props} />
 }
 
+/** Every prop of `<p>`, and `render`. */
 export type ToastDescriptionProps = ComponentProps<typeof ToastPrimitive.Description>
 
-/** One more sentence. Shows the toast's `description`. */
+/**
+ * One more sentence. Shows the toast's `description`.
+ * @renders `<p>`
+ */
 export function ToastDescription({ className, ...props }: ToastDescriptionProps): ReactElement {
   return <ToastPrimitive.Description data-slot="toast-description" className={withClassName(descriptionClass, className)} {...props} />
 }
 
+/** Every prop of `<button>`, and `render`. */
 export type ToastActionProps = ComponentProps<typeof ToastPrimitive.Action>
 
-/** The toast's action, such as Undo. Renders nothing for a toast without `actionProps`. */
+/**
+ * The toast's action, such as Undo. Renders nothing for a toast without `actionProps`.
+ * @renders `<button>`
+ */
 export function ToastAction({ className, ...props }: ToastActionProps): ReactElement {
   return <ToastPrimitive.Action render={<Button variant="secondary" />} data-slot="toast-action" className={withClassName('shrink-0', className)} {...props} />
 }
 
+/** Every prop of `<button>`, and `render`. */
 export type ToastCloseProps = ComponentProps<typeof ToastPrimitive.Close>
 
-/** Dismisses the toast. */
+/**
+ * Dismisses the toast.
+ * @renders `<button>`
+ */
 export function ToastClose({ className, children, ...props }: ToastCloseProps): ReactElement {
   const { t } = useTranslation('ui')
   return (
@@ -178,9 +214,30 @@ function ToastList(): ReactElement[] {
   ))
 }
 
-export type ToasterProps = ToastProviderProps
+/** The props of Base UI's `Toast.Provider`, and these. */
+export type ToasterProps = ToastProviderProps & {
+  /**
+   * How long a toast stays, in milliseconds. `0` keeps it until it is dismissed. A toast with an action always
+   * stays.
+   * @default 5000
+   */
+  timeout?: number | undefined
+  /**
+   * How many toasts can be seen at once.
+   * @default 3
+   */
+  limit?: number | undefined
+  /**
+   * The queue to show, from `createToastManager`.
+   * @default toast
+   */
+  toastManager?: ToastProviderProps['toastManager']
+}
 
-/** Shows the toasts. Put one at the root of the app; `toast.add` then works everywhere. */
+/**
+ * Shows the toasts. Put one at the root of the app, and `toast.add` works everywhere.
+ * @renders the toasts, in a portal
+ */
 export function Toaster({ children, toastManager = toast, ...props }: ToasterProps): ReactElement {
   return (
     <ToastProvider toastManager={toastManager} {...props}>

@@ -10,17 +10,35 @@ import { cn, withClassName } from '../lib/cn.ts'
  * - Tabs wrap on narrow screens, and the panel keeps its focus ring.
  */
 
+/** How the active tab is marked: a raised fill on a track, or a line under it. */
 export type TabsVariant = 'default' | 'line'
 
 const VariantContext: Context<TabsVariant> = createContext<TabsVariant>('default')
 
-export type TabsProps = ComponentProps<typeof TabsPrimitive.Root>
+/** Every prop of `<div>`, and these. */
+export type TabsProps = ComponentProps<typeof TabsPrimitive.Root> & {
+  /** The `value` of the tab that is open at first, when the tabs keep track themselves. */
+  defaultValue?: ComponentProps<typeof TabsPrimitive.Root>['defaultValue']
+  /** The `value` of the open tab, when your app decides. Needs `onValueChange`. */
+  value?: ComponentProps<typeof TabsPrimitive.Root>['value']
+  /** Called with the new value when someone opens another tab. */
+  onValueChange?: ComponentProps<typeof TabsPrimitive.Root>['onValueChange']
+  /**
+   * `vertical` puts the tabs under each other, beside the view.
+   * @default 'horizontal'
+   */
+  orientation?: 'horizontal' | 'vertical' | undefined
+}
 
-/** Holds the active tab. Set `defaultValue`, or `value` with `onValueChange`. */
+/**
+ * Holds the tabs and their views, and which one is open. Set `defaultValue`, or `value` with `onValueChange`.
+ * @renders `<div>`
+ */
 export function Tabs({ className, ...props }: TabsProps): ReactElement {
   return <TabsPrimitive.Root data-slot="tabs" className={withClassName('flex flex-col gap-4 data-[orientation=vertical]:flex-row', className)} {...props} />
 }
 
+/** Every prop of `<div>`, and these. */
 export type TabsListProps = ComponentProps<typeof TabsPrimitive.List> & {
   /**
    * `default` is a track with a raised active tab. `line` underlines the active tab.
@@ -32,9 +50,17 @@ export type TabsListProps = ComponentProps<typeof TabsPrimitive.List> & {
    * @default false
    */
   fullWidth?: boolean | undefined
+  /**
+   * Opens a tab as soon as the arrow keys reach it. Otherwise Enter or Space opens it.
+   * @default false
+   */
+  activateOnFocus?: boolean | undefined
 }
 
-/** The row of tabs. Give it an `aria-label` that says what they switch. */
+/**
+ * The row of tabs. Give it an `aria-label` that says what they switch.
+ * @renders `<div>`
+ */
 export function TabsList({ className, variant = 'default', fullWidth = false, ...props }: TabsListProps): ReactElement {
   return (
     <VariantContext value={variant}>
@@ -73,16 +99,40 @@ const variants: Record<TabsVariant, string> = {
   ),
 }
 
-export type TabsTriggerProps = ComponentProps<typeof TabsPrimitive.Tab>
+/** Every prop of `<button>`, and these. */
+export type TabsTriggerProps = ComponentProps<typeof TabsPrimitive.Tab> & {
+  /** The same as on the `TabsContent` it opens. */
+  value: ComponentProps<typeof TabsPrimitive.Tab>['value']
+  /**
+   * Dims the tab, and it cannot be opened.
+   * @default false
+   */
+  disabled?: boolean | undefined
+}
 
-/** One tab. Its `value` matches a TabsContent. */
+/**
+ * One tab.
+ * @renders `<button>`
+ */
 export function TabsTrigger({ className, ...props }: TabsTriggerProps): ReactElement {
   return <TabsPrimitive.Tab data-slot="tabs-trigger" className={withClassName(cn(tab, variants[use(VariantContext)]), className)} {...props} />
 }
 
-export type TabsContentProps = ComponentProps<typeof TabsPrimitive.Panel>
+/** Every prop of `<div>`, and these. */
+export type TabsContentProps = ComponentProps<typeof TabsPrimitive.Panel> & {
+  /** The same as on the `TabsTrigger` that opens it. */
+  value: ComponentProps<typeof TabsPrimitive.Panel>['value']
+  /**
+   * Keeps the view in the page while it is hidden.
+   * @default false
+   */
+  keepMounted?: boolean | undefined
+}
 
-/** What a tab shows. Only the active one is in the page, unless `keepMounted` is set. */
+/**
+ * What a tab shows.
+ * @renders `<div>`
+ */
 export function TabsContent({ className, ...props }: TabsContentProps): ReactElement {
   return (
     <TabsPrimitive.Panel data-slot="tabs-content" className={withClassName('min-w-0 flex-1 rounded-md font-body text-body font-light', className)} {...props} />

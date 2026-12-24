@@ -16,10 +16,22 @@ const teams = [
   { value: 'support', label: 'Support' },
 ]
 
-function TeamSelect({ invalid = false, disabled = false }: { invalid?: boolean; disabled?: boolean }) {
-  return (
+async function openGrouped(canvasElement: HTMLElement): Promise<void> {
+  within(canvasElement).getByRole('combobox', { name: 'Team' }).focus()
+  await userEvent.keyboard('{Enter}')
+  await screen.findByRole('listbox')
+  // Wait for the fade, so the contrast check sees the final colours.
+  await waitFor(() => expect(getComputedStyle(document.querySelector('[data-slot="select-content"]') as Element).opacity).toBe('1'))
+  await expect(screen.getByRole('group', { name: 'Teams' })).toBeVisible()
+}
+
+/** One choice in a form, from more options than you want to show at once. */
+export const OnPaper = meta.story({
+  name: 'In a form',
+  globals: { ground: 'paper' },
+  render: () => (
     <div className="w-72 rounded-xl bg-card p-6 shadow-card">
-      <Field invalid={invalid} disabled={disabled} name="team">
+      <Field name="team">
         <FieldLabel nativeLabel={false} render={<div />}>
           Team
         </FieldLabel>
@@ -35,18 +47,10 @@ function TeamSelect({ invalid = false, disabled = false }: { invalid?: boolean; 
             ))}
           </SelectContent>
         </Select>
-        <FieldDescription>{disabled ? 'Your organisation has one team.' : 'The summary covers this team.'}</FieldDescription>
-        <FieldError>Choose a team.</FieldError>
+        <FieldDescription>The summary covers this team.</FieldDescription>
       </Field>
     </div>
-  )
-}
-
-/** Opens with the keyboard, moves with the arrows, chooses with Enter, closes on Escape. */
-export const OnPaper = meta.story({
-  name: 'Select on Paper',
-  globals: { ground: 'paper' },
-  render: () => <TeamSelect />,
+  ),
   play: async ({ canvasElement }) => {
     const trigger = within(canvasElement).getByRole('combobox', { name: 'Team' })
     await expect(trigger).toHaveAccessibleDescription('The summary covers this team.')
@@ -74,9 +78,12 @@ export const OnPaper = meta.story({
   },
 })
 
-function Grouped() {
-  return (
-    <Select items={{ ...Object.fromEntries(teams.map((t) => [t.value, t.label])), all: 'All teams' }} defaultValue="all">
+/** A longer list, sorted into groups. An option people cannot choose now stays visible. */
+export const OpenOnPaper = meta.story({
+  name: 'Groups',
+  globals: { ground: 'paper' },
+  render: () => (
+    <Select items={[{ value: 'all', label: 'All teams' }, ...teams]} defaultValue="all">
       <SelectTrigger aria-label="Team" className="w-60">
         <SelectValue />
       </SelectTrigger>
@@ -93,48 +100,68 @@ function Grouped() {
         </SelectGroup>
       </SelectContent>
     </Select>
-  )
-}
-
-async function openGrouped(canvasElement: HTMLElement): Promise<void> {
-  within(canvasElement).getByRole('combobox', { name: 'Team' }).focus()
-  await userEvent.keyboard('{Enter}')
-  await screen.findByRole('listbox')
-  // Wait for the fade, so the contrast check sees the final colours.
-  await waitFor(() => expect(getComputedStyle(document.querySelector('[data-slot="select-content"]') as Element).opacity).toBe('1'))
-  await expect(screen.getByRole('group', { name: 'Teams' })).toBeVisible()
-}
-
-/** Left open, so axe and the contrast check run on the list. A group, a separator, a disabled option. */
-export const OpenOnPaper = meta.story({
-  name: 'Open on Paper',
-  globals: { ground: 'paper' },
-  render: () => <Grouped />,
+  ),
   play: async ({ canvasElement }) => {
     await openGrouped(canvasElement)
     await expect(screen.getByRole('option', { name: 'Support' })).toHaveAttribute('aria-disabled', 'true')
   },
 })
 
-/** On Midnight the list is Night Card with a hairline ring. */
-export const OpenOnMidnight = meta.story({
-  name: 'Open on Midnight',
-  globals: { ground: 'night' },
-  render: () => <Grouped />,
+/** When several answers are right, such as the teams a summary covers. The list stays open while people choose. */
+export const Multiple = meta.story({
+  name: 'Several choices',
+  render: () => (
+    <Select items={teams} multiple defaultValue={['finance']}>
+      <SelectTrigger aria-label="Teams" className="w-60">
+        <SelectValue placeholder="Choose teams" />
+      </SelectTrigger>
+      <SelectContent>
+        {teams.map((team) => (
+          <SelectItem key={team.value} value={team.value}>
+            {team.label}
+          </SelectItem>
+        ))}
+      </SelectContent>
+    </Select>
+  ),
   play: async ({ canvasElement }) => {
-    await openGrouped(canvasElement)
-    const popup = document.querySelector('[data-slot="select-content"]') as HTMLElement
-    await expect(getComputedStyle(popup).backgroundColor).toBe('rgb(21, 20, 46)')
-    // The focused option shows the night ring.
-    const all = screen.getByRole('option', { name: 'All teams' })
-    await waitFor(() => expect(all).toHaveFocus())
-    await expect(getComputedStyle(all).boxShadow).toContain('rgb(194, 146, 255) 0px 0px 0px 4px')
+    const trigger = within(canvasElement).getByRole('combobox', { name: 'Teams' })
+    await expect(trigger).toHaveTextContent('Finance')
+    trigger.focus()
+    await userEvent.keyboard('{Enter}')
+    await userEvent.click(await screen.findByRole('option', { name: 'Sales' }))
+    await waitFor(() => expect(screen.getByRole('listbox')).toBeVisible())
+    await expect(trigger).toHaveTextContent('Finance, Sales')
+    await userEvent.keyboard('{Escape}')
+    await waitFor(() => expect(screen.queryByRole('listbox')).toBeNull())
   },
 })
 
-/** Invalid: the same ring and message as Input (ADR 0023). */
+/** When the choice is missing or wrong. The message says what to do. */
 export const Invalid = meta.story({
-  render: () => <TeamSelect invalid />,
+  render: () => (
+    <div className="w-72 rounded-xl bg-card p-6 shadow-card">
+      <Field name="team" invalid>
+        <FieldLabel nativeLabel={false} render={<div />}>
+          Team
+        </FieldLabel>
+        <Select items={teams}>
+          <SelectTrigger>
+            <SelectValue placeholder="Choose a team" />
+          </SelectTrigger>
+          <SelectContent>
+            {teams.map((team) => (
+              <SelectItem key={team.value} value={team.value}>
+                {team.label}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+        <FieldDescription>The summary covers this team.</FieldDescription>
+        <FieldError>Choose a team.</FieldError>
+      </Field>
+    </div>
+  ),
   play: async ({ canvasElement }) => {
     const trigger = within(canvasElement).getByRole('combobox', { name: 'Team' })
     await expect(trigger).toHaveAttribute('aria-invalid', 'true')
@@ -143,13 +170,49 @@ export const Invalid = meta.story({
   },
 })
 
-/** Disabled, with the written reason (spec 5.3). */
+/** When there is nothing to choose, with the reason below it. */
 export const Disabled = meta.story({
-  render: () => <TeamSelect disabled />,
+  render: () => (
+    <div className="w-72 rounded-xl bg-card p-6 shadow-card">
+      <Field name="team" disabled>
+        <FieldLabel nativeLabel={false} render={<div />}>
+          Team
+        </FieldLabel>
+        <Select items={teams}>
+          <SelectTrigger>
+            <SelectValue placeholder="Choose a team" />
+          </SelectTrigger>
+          <SelectContent>
+            {teams.map((team) => (
+              <SelectItem key={team.value} value={team.value}>
+                {team.label}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+        <FieldDescription>Your organisation has one team.</FieldDescription>
+      </Field>
+    </div>
+  ),
   play: async ({ canvasElement }) => {
     const trigger = within(canvasElement).getByRole('combobox', { name: 'Team' })
     await expect(trigger).toHaveAccessibleDescription(/one team/)
     await userEvent.click(trigger, { pointerEventsCheck: 0 })
     await expect(screen.queryByRole('listbox')).toBeNull()
+  },
+})
+
+/** The list in a Midnight view. */
+export const OpenOnMidnight = OpenOnPaper.extend({
+  name: 'Groups on Midnight',
+  globals: { ground: 'night' },
+  play: async ({ canvasElement }) => {
+    await openGrouped(canvasElement)
+    const popup = document.querySelector('[data-slot="select-content"]') as HTMLElement
+    await expect(getComputedStyle(popup).backgroundColor).toBe('rgb(21, 20, 46)')
+    // The focused option shows the night ring.
+    const all = screen.getByRole('option', { name: 'All teams' })
+    await waitFor(() => expect(all).toHaveFocus())
+    await expect(getComputedStyle(all).boxShadow).toContain('rgb(194, 146, 255) 0px 0px 0px 4px')
   },
 })

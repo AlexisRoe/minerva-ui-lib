@@ -31,12 +31,47 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from 'minerva-ui-lib/compone
 
 ## Parts, props and states
 
-| Part | Renders | Notes |
+<!-- props: components/tabs -->
+
+| Part | Renders | What it is for |
 | --- | --- | --- |
-| `Tabs` | `<div>` | `defaultValue`, or `value` with `onValueChange`. `orientation`: `horizontal` (default) or `vertical`. |
-| `TabsList` | `<div>` | `variant`: `default` (a track with a raised tab) or `line` (an underline). `fullWidth` fills the row with tabs of the same width. `activateOnFocus` switches as the arrow keys move. |
-| `TabsTrigger` | `<button>` | `value`, `disabled`. |
-| `TabsContent` | `<div>` | `value`, `keepMounted`. |
+| `Tabs` | `<div>` | Holds the tabs and their views, and which one is open. Set `defaultValue`, or `value` with `onValueChange`. |
+| `TabsList` | `<div>` | The row of tabs. Give it an `aria-label` that says what they switch. |
+| `TabsTrigger` | `<button>` | One tab. |
+| `TabsContent` | `<div>` | What a tab shows. |
+
+Props of `Tabs`:
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `defaultValue` | `any` | | The `value` of the tab that is open at first, when the tabs keep track themselves. |
+| `value` | `any` | | The `value` of the open tab, when your app decides. Needs `onValueChange`. |
+| `onValueChange` | `(value: Value, eventDetails: ChangeEventDetails) => void` | | Called with the new value when someone opens another tab. |
+| `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | `vertical` puts the tabs under each other, beside the view. |
+
+Props of `TabsList`:
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `variant` | `'default' \| 'line'` | `'default'` | `default` is a track with a raised active tab. `line` underlines the active tab. |
+| `fullWidth` | `boolean` | `false` | Takes the whole width, and gives every tab the same share. For a few short labels. |
+| `activateOnFocus` | `boolean` | `false` | Opens a tab as soon as the arrow keys reach it. Otherwise Enter or Space opens it. |
+
+Props of `TabsTrigger`:
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `value` | `any` | required | The same as on the `TabsContent` it opens. |
+| `disabled` | `boolean` | `false` | Dims the tab, and it cannot be opened. |
+
+Props of `TabsContent`:
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `value` | `any` | required | The same as on the `TabsTrigger` that opens it. |
+| `keepMounted` | `boolean` | `false` | Keeps the view in the page while it is hidden. |
+
+<!-- /props -->
 
 States: `data-active` on the active tab, `data-disabled`, `data-orientation`.
 

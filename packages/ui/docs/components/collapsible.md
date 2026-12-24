@@ -27,11 +27,33 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from 'minerva-ui-
 
 ## Parts, props and states
 
-| Part | Element | Notes |
+<!-- props: components/collapsible -->
+
+| Part | Renders | What it is for |
 | --- | --- | --- |
-| `Collapsible` | `<div>` | `variant`: `card` (default) or `plain`. `defaultOpen`, or `open` with `onOpenChange`. `disabled`. |
-| `CollapsibleTrigger` | `<button>` | The title, with an arrow in front that turns. In `plain` it has no look and no arrow. |
-| `CollapsibleContent` | `<div>` | In the page only while it is open. `keepMounted` keeps it there; `hiddenUntilFound` lets the browser's search find and open it. |
+| `Collapsible` | `<div>` | Holds one trigger and what it opens. Set `defaultOpen`, or `open` with `onOpenChange`. |
+| `CollapsibleTrigger` | `<button>` | The title, which opens and closes the content. The arrow in front of it turns. In `plain` it has no look and no arrow. |
+| `CollapsibleContent` | `<div>` | What the trigger opens. In the page only while it is open. |
+
+Props of `Collapsible`:
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `variant` | `'card' \| 'plain'` | `'card'` | `card` is a card with an arrow in front of the title. `plain` has no look, for a trigger and content that bring their own. |
+| `open` | `boolean` | | Whether it is open, when your app decides. Needs `onOpenChange`. |
+| `onOpenChange` | `(open: boolean, eventDetails: CollapsibleRootChangeEventDetails) => void` | | Called when it wants to open or close. |
+| `defaultOpen` | `boolean` | `false` | Whether it is open at first, when it keeps track itself. |
+| `disabled` | `boolean` | `false` | Dims the trigger, and it cannot be opened or closed. |
+
+Props of `CollapsibleContent`:
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `className` | `string` | | Classes for the box around the content. |
+| `keepMounted` | `boolean` | `false` | Keeps the content in the page while it is closed. |
+| `hiddenUntilFound` | `boolean` | `false` | Lets the browser's search find and open it while it is closed. |
+
+<!-- /props -->
 
 Data attributes: `data-panel-open` on the trigger, `data-open` and `data-closed` on the content.
 

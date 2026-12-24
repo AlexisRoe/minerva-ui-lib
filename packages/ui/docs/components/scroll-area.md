@@ -26,10 +26,28 @@ import { ScrollArea, ScrollBar } from 'minerva-ui-lib/components/scroll-area'
 
 ## Parts, props and states
 
-| Part | Notes |
-| --- | --- |
-| `ScrollArea` | Needs a height, or a width for sideways scrolling, in `className`. `aria-label` or `aria-labelledby` names the part that takes focus. |
-| `ScrollBar` | The vertical one is built in. Add `<ScrollBar orientation="horizontal" />` inside `ScrollArea` to scroll sideways. |
+<!-- props: components/scroll-area -->
+
+| Part | Renders | What it is for |
+| --- | --- | --- |
+| `ScrollArea` | `<div>` | A box that scrolls when its content does not fit. Give it a size and a name. |
+| `ScrollBar` | `<div>` | The vertical one is built in. To scroll sideways, add `<ScrollBar orientation="horizontal" />` inside `ScrollArea`. |
+
+Props of `ScrollArea`:
+
+| Prop | Type | What it does |
+| --- | --- | --- |
+| `aria-label` | `string` | Names the part that takes focus. Give this or `aria-labelledby`. |
+| `aria-labelledby` | `string` | The id of the text that names the part that takes focus. |
+| `className` | string or function of state | Needs a height, such as `h-48`, or a width for sideways scrolling. |
+
+Props of `ScrollBar`:
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `orientation` | `'vertical' \| 'horizontal'` | `'vertical'` | The way it scrolls. |
+
+<!-- /props -->
 
 A scrollbar is there only when there is something to scroll. It is very light.
 

@@ -40,21 +40,42 @@ import {
 
 ## Parts, props and states
 
-| Part | Renders | Notes |
+<!-- props: components/drawer -->
+
+| Part | Renders | What it is for |
 | --- | --- | --- |
-| `Drawer` | nothing | `open`, `onOpenChange`, `defaultOpen`, `swipeDirection`, `showSwipeHandle`. |
-| `DrawerTrigger` | `<button>` | Use `render={<Button />}`. |
-| `DrawerContent` | portal, backdrop and panel | Needs a `DrawerTitle`. `showCloseButton` (default `true`) puts an X in the top right corner, which stays there while the content scrolls. Scrolls when its content is long. |
-| `DrawerHeader` | `<div>` | Title and description. |
-| `DrawerTitle` | `<h2>` | Announced when the drawer opens. |
-| `DrawerDescription` | `<p>` | |
-| `DrawerFooter` | `<div>` | Actions, at the bottom. The main action first. |
-| `DrawerClose` | `<button>` | Closes the drawer. Label it with a verb. |
-| `DrawerOverlay`, `DrawerPortal` | | For custom layouts. `DrawerContent` already includes both. |
+| `Drawer` | nothing | Holds the parts, and whether the drawer is open. Controlled with `open` and `onOpenChange`, or not. |
+| `DrawerTrigger` | `<button>` | Opens the drawer. Use `render={<Button />}` to make it a Minerva button. |
+| `DrawerClose` | `<button>` | Closes the drawer. Label it with a verb, and use `render={<Button variant="secondary" />}`. |
+| `DrawerPortal` | | Puts its content above the page. Only for custom layouts: `DrawerContent` already includes one. |
+| `DrawerOverlay` | `<div>` | Dims the page behind the drawer. Only for custom layouts: `DrawerContent` already includes one. |
+| `DrawerContent` | portal, backdrop and panel | The panel with everything the drawer shows. Needs a `DrawerTitle`. Scrolls when its content is long. |
+| `DrawerHeader` | `<div>` | Groups the title and the description. |
+| `DrawerFooter` | `<div>` | Holds the actions, at the bottom. The main action comes first. |
+| `DrawerTitle` | `<h2>` | The drawer's name, announced when it opens. |
+| `DrawerDescription` | `<p>` | What the drawer is about. |
 
-`swipeDirection` is the side the drawer sits on, and the way a swipe closes it, as in shadcn:
+Props of `Drawer`:
 
-| Value | Side | Size |
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `open` | `boolean` | | Whether it is open, when your app decides. Needs `onOpenChange`. |
+| `onOpenChange` | `(open: boolean, eventDetails: ChangeEventDetails) => void` | | Called when the drawer wants to open or close. |
+| `defaultOpen` | `boolean` | `false` | Whether it is open at first, when the drawer keeps track itself. |
+| `swipeDirection` | `'up' \| 'right' \| 'down' \| 'left'` | `'down'` | The side the drawer sits on, and the way a swipe closes it. |
+| `showSwipeHandle` | `boolean` | `false` | Shows a small grip on the edge that people drag, for touch users. It is decoration: people also need the X or a `DrawerClose`. |
+
+Props of `DrawerContent`:
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `showCloseButton` | `boolean` | `true` | Puts an X in the top right corner, which stays there while the content scrolls. Without it, add a `DrawerClose`. |
+
+<!-- /props -->
+
+The names of the sides are those of shadcn:
+
+| `swipeDirection` | Side | Size |
 | --- | --- | --- |
 | `down` (default) | Bottom | Full width, up to the screen height minus 6rem |
 | `up` | Top | As `down` |

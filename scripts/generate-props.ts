@@ -212,7 +212,8 @@ class Source {
     const type = this.checker.getNonNullableType(this.checker.getTypeFromTypeNode(node))
     const written = this.checker.typeToString(type, node, TypeFormatFlags.NoTruncation | TypeFormatFlags.UseSingleQuotesForStringLiteralType)
     // `DialogPrimitive` is a name only this package's source uses.
-    return written.replace(/\b\w+Primitive\.(?:\w+\.)*/g, '')
+    // The same goes for `import('…/useAnchorPositioning').OffsetFunction`.
+    return written.replace(/import\('[^']+'\)\./g, '').replace(/\b\w+Primitive\.(?:\w+\.)*/g, '')
   }
 
   private choices(node: Node): string[] | undefined {

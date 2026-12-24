@@ -10,20 +10,54 @@ import { cn, withClassName } from '../lib/cn.ts'
  * - An inner box leaves room for the focus ring of what is in the content.
  */
 
-export type AccordionProps = ComponentProps<typeof AccordionPrimitive.Root>
+/** Every prop of `<div>`, and these. */
+export type AccordionProps = ComponentProps<typeof AccordionPrimitive.Root> & {
+  /** The parts that are open at first, as a list of their values, when the accordion keeps track itself. */
+  defaultValue?: ComponentProps<typeof AccordionPrimitive.Root>['defaultValue']
+  /** The open parts, as a list of their values, when your app decides. Needs `onValueChange`. */
+  value?: ComponentProps<typeof AccordionPrimitive.Root>['value']
+  /** Called with the new list when a part wants to open or close. */
+  onValueChange?: ComponentProps<typeof AccordionPrimitive.Root>['onValueChange']
+  /**
+   * Lets several parts be open. Otherwise opening one closes the other.
+   * @default false
+   */
+  multiple?: boolean | undefined
+  /**
+   * Lets the browser's search find and open a closed part.
+   * @default false
+   */
+  hiddenUntilFound?: boolean | undefined
+}
 
-/** Parts under each other, of which one is open. `multiple` lets several be open. */
+/**
+ * Holds the parts, and which of them are open.
+ * @renders `<div>`
+ */
 export function Accordion({ className, ...props }: AccordionProps): ReactElement {
   return <AccordionPrimitive.Root data-slot="accordion" className={withClassName('flex w-full flex-col', className)} {...props} />
 }
 
-export type AccordionItemProps = ComponentProps<typeof AccordionPrimitive.Item>
+/** Every prop of `<div>`, and these. */
+export type AccordionItemProps = ComponentProps<typeof AccordionPrimitive.Item> & {
+  /** Names the part, for `value` and `defaultValue` of the `Accordion`. */
+  value?: ComponentProps<typeof AccordionPrimitive.Item>['value']
+  /**
+   * Dims the part, and it cannot be opened or closed.
+   * @default false
+   */
+  disabled?: boolean | undefined
+}
 
-/** One part: a trigger and its content. `value` names it. */
+/**
+ * One part: a trigger and its content.
+ * @renders `<div>`
+ */
 export function AccordionItem({ className, ...props }: AccordionItemProps): ReactElement {
   return <AccordionPrimitive.Item data-slot="accordion-item" className={withClassName('border-border not-last:border-b', className)} {...props} />
 }
 
+/** Every prop of `<button>`, and `level`. */
 export type AccordionTriggerProps = ComponentProps<typeof AccordionPrimitive.Trigger> & {
   /**
    * The level of the heading around the button. One below the heading above the accordion.
@@ -32,7 +66,10 @@ export type AccordionTriggerProps = ComponentProps<typeof AccordionPrimitive.Tri
   level?: 2 | 3 | 4 | 5 | 6 | undefined
 }
 
-/** The heading of a part, which opens and closes it. */
+/**
+ * The heading of a part, which opens and closes it. Props other than `level` go to the button.
+ * @renders `<h3>` with a `<button>`
+ */
 export function AccordionTrigger({ className, children, level = 3, ...props }: AccordionTriggerProps): ReactElement {
   const Level = `h${level}` as const
   return (
@@ -56,12 +93,16 @@ export function AccordionTrigger({ className, children, level = 3, ...props }: A
   )
 }
 
+/** Every prop of `<div>`, and these. */
 export type AccordionContentProps = Omit<ComponentProps<typeof AccordionPrimitive.Panel>, 'className'> & {
   /** Classes for the box around the content. */
   className?: string | undefined
 }
 
-/** What a part shows while it is open. */
+/**
+ * What a part shows. In the page only while it is open.
+ * @renders `<div>`
+ */
 export function AccordionContent({ className, children, ...props }: AccordionContentProps): ReactElement {
   return (
     <AccordionPrimitive.Panel

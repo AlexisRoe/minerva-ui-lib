@@ -27,12 +27,16 @@ import { SkipLink } from 'minerva-ui-lib/components/skip-link'
 
 ## Parts, props and states
 
-| Prop | Type | Default | Notes |
-| --- | --- | --- | --- |
-| `targetId` | `string` | `'main'` | The id to jump to, without `#`. |
-| `children` | text | "Skip to main content" | From the `ui` strings. |
+<!-- props: components/skip-link -->
 
-Every other `<a>` prop is passed on. It moves focus to the target and scrolls to it, without changing the address, so it works with every router and with a `<base>` address. In development it logs an error when it gets focus and no element has the id.
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `targetId` | `string` | `'main'` | The id of the element to jump to, without `#`. |
+| `children` | `ReactNode` | "Skip to main content", from the `ui` strings | The text of the link. |
+
+<!-- /props -->
+
+Every other `<a>` prop is passed on, except `href`. The link moves focus to the target and scrolls to it, without changing the address, so it works with every router and with a `<base>` address. In development it logs an error when it gets focus and no element has the id.
 
 ## How do I adapt it?
 
