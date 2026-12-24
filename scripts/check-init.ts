@@ -6,7 +6,7 @@
  * its build, because its policy lets only Outlook frame it.
  */
 import { execFile } from 'node:child_process'
-import { copyFileSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -34,6 +34,12 @@ async function refused(cwd: string, ...args: string[]): Promise<string> {
 
 async function checkedApp(profile: 'app' | 'outlook-addin'): Promise<string> {
   const app = join(work, profile)
+  // What `pnpm add` writes itself when the library is only hours old. One app starts with it, and
+  // doctor, one of the checks below, fails if init does not add the safety rules.
+  if (profile === 'app') {
+    mkdirSync(app)
+    writeFileSync(join(app, 'pnpm-workspace.yaml'), 'minimumReleaseAgeExclude:\n  - minerva-ui-lib@0.1.0\n')
+  }
   await createApp(app, profile)
   await together(APP_CHECKS.map((script) => run(app, script)))
   return app

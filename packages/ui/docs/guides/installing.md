@@ -32,7 +32,7 @@ Open the address it prints. You see "Report an email" on a light grey page, with
 
 ## An app you already have
 
-Run the same `add` and `init`, then `pnpm install`. `init` keeps your files and versions, and lists what it kept. Then run `pnpm exec minerva-ui-lib doctor`: it names what is missing. These are the parts that matter:
+Run the same `add` and `init`, then `pnpm install`. `init` keeps your files and versions, and lists what it kept. Only `pnpm-workspace.yaml` gets the safety rules it lacks. Then run `pnpm exec minerva-ui-lib doctor`: it names what is missing. These are the parts that matter:
 
 ```ts
 // vite.config.ts: React, Tailwind and the security headers

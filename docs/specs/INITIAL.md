@@ -783,12 +783,12 @@ pnpm install
 - adds the peer packages to `package.json` with **exact versions**: the set this library release was tested with, shipped as `tested-versions.json`. It also writes `.node-version`, `packageManager`, `saveExact: true` and the pin check. A package the app already declares keeps its version, unless it is a range. Then `init` prints the exact version to use.
 - writes `vite.config.ts`, `vitest.config.ts`, `tsconfig.json`, `biome.json`, `pnpm-workspace.yaml`, `index.html`, `src/main.tsx`, `src/app.css`, `AGENTS.md` if the project has no agent instructions, the default icons and web manifest, one example route, one test, and scripts
 - accepts `--profile app|outlook-addin`, `--dry-run` and `--force`
-- **never overwrites** an existing file without `--force`, and prints what it skipped. Agent instruction files such as `AGENTS.md` are never overwritten, **not even with `--force`** (section 10.3)
+- **never overwrites** an existing file without `--force`, and prints what it skipped. One exception: it adds the safety rules that an existing `pnpm-workspace.yaml` lacks, and changes no value the app set. Agent instruction files such as `AGENTS.md` are never overwritten, **not even with `--force`** (section 10.3)
 - makes no network request, starts no other process, and writes only inside the current folder. It refuses to follow links that lead outside it.
 
 **Watch the name.** `minerva-ui`, without `-lib`, is someone else's npm package. Always write the full name `minerva-ui-lib`. The command has the same name as the package, so `npx` and `pnpm dlx` can't resolve it to a stranger's code. Document `pnpm exec`, which runs the installed version. Put this warning in the README, and have `doctor` flag `minerva-ui` in a `package.json`.
 
-`minerva-ui-lib doctor` reports, and never changes: version drift from the peer ranges, versions that are not pinned, a missing lockfile, duplicate copies of React or i18next, a missing CSS import, weakened headers, and disabled security rules. It exits non-zero on a problem, so apps can run it in CI.
+`minerva-ui-lib doctor` reports, and never changes: version drift from the peer ranges, versions that are not pinned, a missing lockfile, missing or weaker safety rules of pnpm, duplicate copies of React or i18next, a missing CSS import, weakened headers, and disabled security rules. It exits non-zero on a problem, so apps can run it in CI.
 
 ### 11.1 Prerequisite check
 
@@ -874,7 +874,7 @@ If a budget proves wrong after an honest attempt, report the measured number and
 - Every action pinned to a full commit SHA. Default workflow permissions `contents: read`. No `pull_request_target`. **No dependency cache in the release workflow.**
 - An SBOM attached to each GitHub release.
 
-Staged publishing works only for a package that already exists. The owner publishes the first version by hand: [Publishing on npm](../releases/PUBLISHING.md).
+The trusted publisher is set up in the settings of a package that exists. The owner publishes the first version by hand: [Publishing on npm](../releases/PUBLISHING.md).
 
 ---
 

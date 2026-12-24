@@ -4,6 +4,7 @@ import { dirname, join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { diagnose, fitsCaret, weakenedRules } from './doctor.ts'
 import { main } from './index.ts'
+import { pnpmTemplate } from './init.ts'
 import { prerequisites } from './prerequisites.ts'
 
 let root: string
@@ -28,6 +29,7 @@ beforeEach(() => {
   vi.spyOn(prerequisites, 'evaluate').mockReturnValue({ profile: 'app', ready: true, results: [] })
   manifest(DEPENDENCIES)
   write('pnpm-lock.yaml', '')
+  write('pnpm-workspace.yaml', pnpmTemplate())
   install('node_modules/minerva-ui-lib', '1.0.0', {
     peerDependencies: { react: '^19.2.7', i18next: '^27.0.1', sharp: '^0.35.0' },
     peerDependenciesMeta: { sharp: { optional: true } },
@@ -109,6 +111,19 @@ describe('protections', () => {
   ])('reports %s', async (_name, text, message) => {
     write('vite.config.mjs', text)
     expect(await problems()).toEqual([expect.stringContaining(message)])
+  })
+
+  it("reports pnpm's safety rules when they are missing or weaker", async () => {
+    write('pnpm-workspace.yaml', pnpmTemplate().replace('4320', '60'))
+    expect(await problems()).toEqual([expect.stringMatching(/pnpm-workspace\.yaml lacks or weakens minimumReleaseAge\. /)])
+    rmSync(join(root, 'pnpm-workspace.yaml'))
+    expect(await problems()).toEqual([expect.stringContaining('minimumReleaseAge, blockExoticSubdeps, strictDepBuilds, trustPolicy')])
+  })
+
+  it("accepts pnpm's safety rules from the workspace the app is in", async () => {
+    write('apps/web/package.json', '{}')
+    const found = await diagnose(join(root, 'apps/web'))
+    expect(found).toContainEqual({ level: 'ok', message: "pnpm's safety rules are on" })
   })
 
   it('reports a missing configuration', async () => {
