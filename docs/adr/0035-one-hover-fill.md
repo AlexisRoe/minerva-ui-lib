@@ -26,9 +26,9 @@ Muted text would have 4.24:1 on this fill, below AA. So in table rows, options a
 ## Consequences
 
 - **Better:** hover can be seen, and one token decides it.
-- **Worse:** a secondary `Badge` has the same grey, so its shape disappears on a hovered row; its text stays. In `Sidebar` and `BottomNav`, hover still looks like the current place.
+- **Worse:** a secondary `Badge` has the same grey, so its shape disappears on a hovered row; its text stays. In `Sidebar` and `BottomNav`, hover has the same fill as the current place.
 - **Security and privacy:** in `UntrustedUrl` the domain stands out by weight and not only by ink, so it stays marked on a hovered row.
-- **Follow-up work:** the owner decides how the current place differs from hover.
+- **Follow-up work:** none. Decided the same day (D13): hover, selected and current share this fill, and the lasting states always have a second sign.
 
 ## Evidence
 

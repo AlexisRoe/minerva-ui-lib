@@ -196,11 +196,14 @@ Inter for everything, Roboto Mono for technical values and step numerals. The sy
 | --- | --- |
 | Hover | One visible step in the fill: `accent`, the same for every quiet control, row and option. Muted text turns to full ink on it. Never the only sign that something can be pressed. |
 | Pressed | The button moves down slightly |
-| Current place | Quiet fill and a heavier label |
-| On, selected | The reversed ground |
+| Current place | The fill of hover and a heavier label |
+| Selected row | The fill of hover and a checked checkbox |
+| On, chosen | The reversed ground |
 | Disabled | Dimmed, with the reason beside it in full contrast. Prefer an enabled control that explains. |
 | Invalid | Red ring, icon, and a message that starts with "Check this:" |
 | Loading | `Skeleton` for content, `Spinner` for an action, words when it takes long |
+
+Hover passes, so it needs only the fill. What lasts has a second sign, because the fill alone would look like hover.
 
 Fills and small popups change in 120ms. Things that travel, such as a drawer or a toast, take 200ms. Motion explains where something came from; it never decorates.
 

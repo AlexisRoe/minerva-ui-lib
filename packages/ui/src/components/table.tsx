@@ -106,7 +106,10 @@ export function TableRow({ className, 'data-selected': selected, ...props }: Tab
     <tr
       data-slot="table-row"
       data-selected={selected === true || selected === '' ? '' : undefined}
-      className={cn('border-b border-border transition-colors duration-120 data-selected:bg-muted data-selected:[--behind:var(--muted)]', className)}
+      className={cn(
+        'border-b border-border transition-colors duration-120 data-selected:bg-accent data-selected:[--muted-foreground:var(--accent-foreground)] data-selected:[--behind:var(--accent)]',
+        className,
+      )}
       {...props}
     />
   )
