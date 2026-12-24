@@ -47,6 +47,8 @@ jobs:
         run: node packages/ui/bin/check-prerequisites.cjs --profile repo
       - name: Everything is pinned
         run: pnpm check:pinned
+      - name: The version has release notes
+        run: pnpm check:release
       - name: Generated CSS and fonts are current
         run: pnpm check:generated
       - name: Contrast

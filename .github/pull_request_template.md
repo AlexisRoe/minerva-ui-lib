@@ -65,6 +65,6 @@ $
 - [ ] Keyboard use and screen reader text were checked, for interface changes
 - [ ] No secrets, real emails or personal data, screenshots included
 - [ ] New dependencies are named above, with the reason
-- [ ] A changeset is included, or the change does not affect the published package
+- [ ] The version is raised and `docs/releases/vX.Y.Z.md` is written, or no release is due (`docs/releases/README.md`)
 
 **Written with an AI agent?** <!-- No. Or: yes, which one, and which person read the full diff. -->
