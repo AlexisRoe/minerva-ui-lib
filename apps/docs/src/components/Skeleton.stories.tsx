@@ -46,16 +46,66 @@ async function check(canvasElement: HTMLElement): Promise<void> {
   }
 }
 
+/** A heading and its text. One hidden sentence tells screen readers what is loading. */
 export const OnPaper = meta.story({
-  name: 'On Paper',
+  name: 'Heading and text',
+  globals: { ground: 'paper' },
+  render: () => (
+    <div aria-busy="true" className="flex w-72 flex-col gap-2.5">
+      <Spinner className="sr-only">Loading reports</Spinner>
+      <Skeleton className="h-5 w-48" />
+      <Skeleton className="h-4 w-full" />
+      <Skeleton className="h-4 w-full" />
+    </div>
+  ),
+  play: async ({ canvasElement }) => check(canvasElement),
+})
+
+/** Rows of a list, with a circle where the avatar will be. Draw about as many rows as will appear. */
+export const List = meta.story({
+  name: 'List with avatars',
+  render: () => (
+    <div aria-busy="true" className="flex w-72 flex-col gap-6">
+      <Spinner className="sr-only">Loading reports</Spinner>
+      {[1, 2, 3].map((row) => (
+        <div key={row} className="flex items-center gap-4">
+          <Skeleton className="size-8 rounded-full" />
+          <div className="flex flex-1 flex-col gap-2">
+            <Skeleton className="h-4 w-1/2" />
+            <Skeleton className="h-4 w-full" />
+          </div>
+        </div>
+      ))}
+    </div>
+  ),
+  play: async ({ canvasElement }) => check(canvasElement),
+})
+
+/** When only the content of a card is loading. The card itself is already there, so nothing moves later. */
+export const InCard = meta.story({
+  name: 'In a card',
+  render: () => (
+    <Card aria-busy="true" className="w-72">
+      <CardContent className="flex flex-col gap-2.5">
+        <Spinner className="sr-only">Loading reports</Spinner>
+        <Skeleton className="h-4 w-1/2" />
+        <Skeleton className="h-24 w-full" />
+      </CardContent>
+    </Card>
+  ),
+  play: async ({ canvasElement }) => check(canvasElement),
+})
+
+/** The same shapes in a Midnight view. */
+export const OnMidnight = OnPaper.extend({ name: 'On Midnight', globals: { ground: 'night' } })
+
+/** All of them together, with the keyboard. */
+export const AllOnPaper = meta.story({
+  name: 'All on Paper',
+  tags: ['test-only'],
   globals: { ground: 'paper' },
   render: () => <Loading />,
   play: async ({ canvasElement }) => check(canvasElement),
 })
 
-export const OnMidnight = meta.story({
-  name: 'On Midnight',
-  globals: { ground: 'night' },
-  render: () => <Loading />,
-  play: async ({ canvasElement }) => check(canvasElement),
-})
+export const AllOnMidnight = AllOnPaper.extend({ name: 'All on Midnight', globals: { ground: 'night' } })

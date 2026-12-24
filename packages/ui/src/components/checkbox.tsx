@@ -19,9 +19,50 @@ const checkboxClasses = [
   'data-disabled:cursor-default data-disabled:opacity-50',
 ].join(' ')
 
-export type CheckboxProps = Omit<ComponentProps<typeof CheckboxPrimitive.Root>, 'children'>
+/** Every prop of `<span>` except `children`, and these. */
+export type CheckboxProps = Omit<ComponentProps<typeof CheckboxPrimitive.Root>, 'children'> & {
+  /** Whether it is checked, when your app decides. Needs `onCheckedChange`. */
+  checked?: boolean | undefined
+  /**
+   * Whether it is checked at first, when the checkbox keeps track itself.
+   * @default false
+   */
+  defaultChecked?: boolean | undefined
+  /** Called with the new state when people check or uncheck it. */
+  onCheckedChange?: ComponentProps<typeof CheckboxPrimitive.Root>['onCheckedChange']
+  /**
+   * Mixed: some of the choices below it are checked. Shows a dash.
+   * @default false
+   */
+  indeterminate?: boolean | undefined
+  /** Names the choice when the form is sent. Inside a `Field`, set it there. */
+  name?: string | undefined
+  /**
+   * What the form sends when it is checked.
+   * @default 'on'
+   */
+  value?: string | undefined
+  /**
+   * The form cannot be sent while it is not checked.
+   * @default false
+   */
+  required?: boolean | undefined
+  /**
+   * Switches the checkbox off. Write the reason beside it.
+   * @default false
+   */
+  disabled?: boolean | undefined
+  /**
+   * People can read the state, but not change it.
+   * @default false
+   */
+  readOnly?: boolean | undefined
+}
 
-/** A yes-or-no choice that takes effect when the form is saved. Put it inside a FieldLabel or Label. */
+/**
+ * A yes-or-no choice that takes effect when the form is saved. Put it inside a `FieldLabel` or `Label`.
+ * @renders `<span role="checkbox">`
+ */
 export function Checkbox({ className, ...props }: CheckboxProps): ReactElement {
   return (
     <CheckboxPrimitive.Root data-slot="checkbox" className={withClassName(checkboxClasses, className)} {...props}>

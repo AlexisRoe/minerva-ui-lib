@@ -10,15 +10,33 @@ import { withClassName } from '../lib/cn.ts'
  * (spec 6.2, principle 3). State shows as data attributes: data-invalid, data-disabled, data-touched.
  */
 
-/** Whether the app marked the field invalid, so FieldError shows without its own `match`. */
+/** Whether the app marked the field invalid, so `FieldError` shows without its own `match`. */
 const InvalidContext = createContext(false)
 
-export type FieldProps = ComponentProps<typeof FieldPrimitive.Root>
+/** Every prop of `<div>`, and these. */
+export type FieldProps = ComponentProps<typeof FieldPrimitive.Root> & {
+  /** Marks the field as wrong, for errors from the server or a form library. Shows `FieldError`. */
+  invalid?: boolean | undefined
+  /** Checks the value in the field. Return an error message, or `null` when the value is right. */
+  validate?: ComponentProps<typeof FieldPrimitive.Root>['validate']
+  /**
+   * When `validate` runs: when the form is sent, when focus leaves the field, or on every change.
+   * @default 'onSubmit'
+   */
+  validationMode?: 'onSubmit' | 'onBlur' | 'onChange' | undefined
+  /**
+   * Switches the control off. Write the reason in a `FieldDescription`.
+   * @default false
+   */
+  disabled?: boolean | undefined
+  /** Names the value when the form is sent. */
+  name?: string | undefined
+}
 
 /**
- * One form field: a label, a control such as Input, and optional description and error. Set
- * `invalid` for errors from the server or a form library, or `validate` for checks in the field.
- * When disabled, only the control dims: the label and the written reason stay readable.
+ * One form field: a label, a control such as `Input`, and an optional description and error. Links
+ * them, so screen readers read them together.
+ * @renders `<div>`
  */
 export function Field({ className, ...props }: FieldProps): ReactElement {
   return (
@@ -28,25 +46,37 @@ export function Field({ className, ...props }: FieldProps): ReactElement {
   )
 }
 
+/** Every prop of `<div>`. */
 export type FieldItemProps = ComponentProps<typeof FieldPrimitive.Item>
 
-/** One option of a group inside the field, such as a radio button with its own FieldLabel. */
+/**
+ * One option of a group, such as a `RadioGroupItem` with its own `FieldLabel`.
+ * @renders `<div>`
+ */
 export function FieldItem({ className, ...props }: FieldItemProps): ReactElement {
   return <FieldPrimitive.Item data-slot="field-item" className={withClassName('flex flex-col gap-2', className)} {...props} />
 }
 
+/** Every prop of `<label>`, and `render`. */
 export type FieldLabelProps = ComponentProps<typeof FieldPrimitive.Label>
 
-/** The field's visible name. Every field needs one. */
+/**
+ * The field's visible name. Required.
+ * @renders `<label>`
+ */
 export function FieldLabel({ className, ...props }: FieldLabelProps): ReactElement {
   return (
     <FieldPrimitive.Label data-slot="field-label" className={withClassName('w-fit font-body text-label font-light text-foreground', className)} {...props} />
   )
 }
 
+/** Every prop of `<p>`, and `render`. */
 export type FieldDescriptionProps = ComponentProps<typeof FieldPrimitive.Description>
 
-/** A hint that helps people fill in the field. Linked to the control by aria-describedby. */
+/**
+ * A hint that helps people fill in the field. Linked to the control with `aria-describedby`.
+ * @renders `<p>`
+ */
 export function FieldDescription({ className, ...props }: FieldDescriptionProps): ReactElement {
   return (
     <FieldPrimitive.Description
@@ -57,12 +87,18 @@ export function FieldDescription({ className, ...props }: FieldDescriptionProps)
   )
 }
 
-export type FieldErrorProps = ComponentProps<typeof FieldPrimitive.Error>
+/** Every prop of `<div>`, and this one. */
+export type FieldErrorProps = ComponentProps<typeof FieldPrimitive.Error> & {
+  /**
+   * Shows the message only for one kind of error, named as in the browser's `ValidityState`, such as `"valueMissing"`. `true` always shows it.
+   */
+  match?: ComponentProps<typeof FieldPrimitive.Error>['match']
+}
 
 /**
- * The error message, shown while the field is invalid. In the error colour (ADR 0023), and it
- * starts with "Check this:" and an icon, so the state never depends on colour alone (spec 5.3).
- * Say what to change: "Enter an email address".
+ * Says what to change, such as "Enter an email address". Shown while the field is invalid. Starts
+ * with an icon and "Check this:".
+ * @renders `<div>`
  */
 export function FieldError({ className, children, match, ...props }: FieldErrorProps): ReactElement {
   const { t } = useTranslation('ui')

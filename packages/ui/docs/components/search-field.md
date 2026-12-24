@@ -28,11 +28,17 @@ In a toolbar without a visible label: `<SearchField aria-label="Search the quara
 
 ## Parts, props and states
 
-| Prop | Type | Notes |
-| --- | --- | --- |
-| `value`, `defaultValue` | `string` | Controlled or uncontrolled. |
-| `onValueChange` | `(value: string) => void` | On every change, and with `''` when cleared. |
-| `className`, `ref` | | Go to the outer box. |
+<!-- props: components/search-field -->
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `value` | `string` | | The search text, when your app decides. Needs `onValueChange`. |
+| `defaultValue` | `string` | `''` | The search text at first, when the field keeps track itself. |
+| `onValueChange` | `(value: string) => void` | | Called with the new text on every change, and with an empty string when it is cleared. |
+| `className` | `string` | | Layout only, such as `max-w-xs`. Goes to the outer box. |
+| `ref` | `Ref<HTMLDivElement>` | | A ref to the outer box, not to the input. |
+
+<!-- /props -->
 
 Every other prop of `Input` goes to the input. The clear button appears once there is text, unless the field is disabled or read-only.
 

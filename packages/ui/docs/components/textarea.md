@@ -28,7 +28,16 @@ Always inside a `Field`, so it has a label:
 
 ## Parts, props and states
 
-Every prop of `<textarea>`, plus `onValueChange(value)` and `className` as a string or a function of state. Inside a `Field` it takes the field's `data-invalid`, `data-disabled`, `data-touched`, `data-dirty`, `data-filled` and `data-focused`.
+<!-- props: components/textarea -->
+
+| Prop | Type | What it does |
+| --- | --- | --- |
+| `className` | string or function of state | Layout only, such as `max-h-60`. A function gets the state of the field. |
+| `onValueChange` | `(value: string, eventDetails: ChangeEventDetails) => void` | Called with the new text on every change. |
+
+<!-- /props -->
+
+Every other prop of `<textarea>` works too. Inside a `Field` it takes the field's `data-invalid`, `data-disabled`, `data-touched`, `data-dirty`, `data-filled` and `data-focused`.
 
 It looks like `Input`: 16px text and a 12px radius. It is at least 64 pixels high and grows with its text in browsers that support `field-sizing`; elsewhere it scrolls.
 

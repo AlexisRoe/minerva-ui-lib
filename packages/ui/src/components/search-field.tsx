@@ -1,5 +1,5 @@
 import { Search, X } from 'lucide-react'
-import { type ComponentProps, type ReactElement, useRef, useState } from 'react'
+import { type ReactElement, type Ref, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { cn } from '../lib/cn.ts'
 import { Input, type InputProps } from './input.tsx'
@@ -9,20 +9,28 @@ import { Input, type InputProps } from './input.tsx'
  * it. The browser's own clear button is hidden, because it has no name and no keyboard access.
  */
 
+/** Every prop of `Input`, and these. */
 export type SearchFieldProps = Omit<InputProps, 'type' | 'value' | 'defaultValue' | 'onValueChange' | 'className' | 'ref'> & {
-  /** The search text, when the app controls it. */
+  /** The search text, when your app decides. Needs `onValueChange`. */
   value?: string | undefined
-  /** The search text at the start, when the app does not control it. */
+  /**
+   * The search text at first, when the field keeps track itself.
+   * @default ''
+   */
   defaultValue?: string | undefined
   /** Called with the new text on every change, and with an empty string when it is cleared. */
   onValueChange?: ((value: string) => void) | undefined
-  /** Layout classes for the outer box. */
+  /** Layout only, such as `max-w-xs`. Goes to the outer box. */
   className?: string | undefined
-  /** The outer box. */
-  ref?: ComponentProps<'div'>['ref']
+  /** A ref to the outer box, not to the input. */
+  ref?: Ref<HTMLDivElement> | undefined
 }
 
-/** A search box with a clear button. Give it a name: a FieldLabel, or `aria-label` in a toolbar. */
+/**
+ * Filters what is on the page, such as the quarantine list. Give it a name: a `FieldLabel`, or
+ * `aria-label` in a toolbar.
+ * @renders `<div>` with the input and a clear button
+ */
 export function SearchField({ className, ref, value, defaultValue = '', onValueChange, ...props }: SearchFieldProps): ReactElement {
   const { t } = useTranslation('ui')
   const input = useRef<HTMLInputElement>(null)

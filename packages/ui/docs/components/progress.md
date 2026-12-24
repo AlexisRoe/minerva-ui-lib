@@ -28,11 +28,32 @@ import { Progress, ProgressLabel, ProgressValue } from 'minerva-ui-lib/component
 
 ## Parts, props and states
 
-| Part | Renders | Notes |
+<!-- props: components/progress -->
+
+| Part | Renders | What it is for |
 | --- | --- | --- |
-| `Progress` | `<div role="progressbar">` and the track | `value`: a number, or `null` while nobody knows. `min` (0), `max` (100), `format`, `locale` (the app's language), `getAriaValueText`. |
-| `ProgressLabel` | `<span>` | Names the bar. |
-| `ProgressValue` | `<span>` | The number. Pass a function as children to write it yourself. |
+| `Progress` | `<div role="progressbar">` and the track | Shows how far something has come that takes more than a few seconds, such as a file being checked. |
+| `ProgressLabel` | `<span>` | Names the bar. Without it, set `aria-label` on `Progress`. |
+| `ProgressValue` | `<span>` | The number, formatted with the `format` of `Progress`. Empty while nobody knows the value. |
+
+Props of `Progress`:
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `value` | `number \| null` | required | How far it has come, from `min` to `max`. `null` while nobody knows. |
+| `min` | `number` | `0` | Where the bar is empty. |
+| `max` | `number` | `100` | Where the bar is full, such as the number of steps. |
+| `format` | `Intl.NumberFormatOptions` | | How the number reads. The options of `Intl.NumberFormat`. Left out, it is a percentage. |
+| `locale` | `Intl.LocalesArgument` | the app's language | The language the number is written in. |
+| `getAriaValueText` | `(formattedValue: string, value: number \| null) => string` | | Puts the value into words for screen readers, such as "3 of 5 lessons". |
+
+Props of `ProgressValue`:
+
+| Prop | Type | What it does |
+| --- | --- | --- |
+| `children` | `(formattedValue: string \| null, value: number \| null) => React.ReactNode` | A function that writes the number yourself, such as "3 of 5". Left out, it follows `format`. |
+
+<!-- /props -->
 
 States: `data-indeterminate`, `data-progressing`, `data-complete`.
 

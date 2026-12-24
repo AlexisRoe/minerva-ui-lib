@@ -234,8 +234,8 @@ class Source {
       if (!handle.path.toLowerCase().includes('/packages/ui/src/')) return []
       const node = handle.resolve()
       if (!node) return []
-      // `export { Icon } from './icon.tsx'` points at the real one.
-      if (is.isExportSpecifier(node)) return this.declarations(this.checker.getAliasedSymbol(symbol))
+      // An import, or `export { Icon } from './icon.tsx'`, points at the real one.
+      if (is.isExportSpecifier(node) || is.isImportSpecifier(node)) return this.declarations(this.checker.getAliasedSymbol(symbol))
       return [node]
     })
   }

@@ -19,9 +19,45 @@ const switchClasses = [
   'data-disabled:cursor-default data-disabled:opacity-50',
 ].join(' ')
 
-export type SwitchProps = Omit<ComponentProps<typeof SwitchPrimitive.Root>, 'children'>
+/** Every prop of `<span>` except `children`, and these. */
+export type SwitchProps = Omit<ComponentProps<typeof SwitchPrimitive.Root>, 'children'> & {
+  /** Whether it is on, when your app decides. Needs `onCheckedChange`. */
+  checked?: boolean | undefined
+  /**
+   * Whether it is on at first, when the switch keeps track itself.
+   * @default false
+   */
+  defaultChecked?: boolean | undefined
+  /** Called with the new state when people switch it. Save the setting here. */
+  onCheckedChange?: ComponentProps<typeof SwitchPrimitive.Root>['onCheckedChange']
+  /** Names the choice when the form is sent. Inside a `Field`, set it there. */
+  name?: string | undefined
+  /**
+   * What the form sends when it is on.
+   * @default 'on'
+   */
+  value?: string | undefined
+  /**
+   * The form cannot be sent while it is off.
+   * @default false
+   */
+  required?: boolean | undefined
+  /**
+   * Switches the control off. Write the reason beside it.
+   * @default false
+   */
+  disabled?: boolean | undefined
+  /**
+   * People can read the state, but not change it.
+   * @default false
+   */
+  readOnly?: boolean | undefined
+}
 
-/** Turns a setting on or off at once. Always write the state beside it: "On" or "Off". */
+/**
+ * Turns a setting on or off at once. Always write the state beside it: "On" or "Off".
+ * @renders `<span role="switch">`
+ */
 export function Switch({ className, ...props }: SwitchProps): ReactElement {
   return (
     <SwitchPrimitive.Root data-slot="switch" className={withClassName(switchClasses, className)} {...props}>

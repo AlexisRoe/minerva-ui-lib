@@ -34,7 +34,7 @@ type Ground = 'paper' | 'night'
  * when someone presses or focuses inside it. The iframe also outlives navigation, so a docs page
  * first resets <html> to Paper; otherwise a Midnight story seen before would stay on it.
  */
-function GroundFrame({ ground, docs, children }: { ground: Ground; docs: boolean; children: ReactNode }): ReactNode {
+function GroundFrame({ ground, docs, padded, children }: { ground: Ground; docs: boolean; padded: boolean; children: ReactNode }): ReactNode {
   if (!docs) {
     document.documentElement.dataset.ground = ground
     return children
@@ -44,7 +44,7 @@ function GroundFrame({ ground, docs, children }: { ground: Ground; docs: boolean
     document.documentElement.dataset.ground = ground
   }
   return (
-    <div data-ground={ground} className="bg-background text-foreground" onPointerDownCapture={claim} onFocusCapture={claim}>
+    <div data-ground={ground} className={`bg-background text-foreground ${padded ? 'p-6' : ''}`} onPointerDownCapture={claim} onFocusCapture={claim}>
       {children}
     </div>
   )
@@ -97,7 +97,7 @@ export default definePreview({
       const wanted = globals.ground as Ground
       const ground = allowedGrounds.includes(wanted) ? wanted : (allowedGrounds[0] ?? 'paper')
       return (
-        <GroundFrame ground={ground} docs={viewMode === 'docs'}>
+        <GroundFrame ground={ground} docs={viewMode === 'docs'} padded={parameters.layout === 'centered'}>
           {/* Toast stories bring their own Toaster, and a story that throws must fail its test. */}
           <MinervaProviders i18n={i18n} toast={false} errorBoundary={false}>
             <Story />

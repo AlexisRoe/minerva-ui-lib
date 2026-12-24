@@ -29,11 +29,20 @@ Write the state beside it. Hide those words from screen readers, which already a
 
 ## Parts, props and states
 
-| Prop | Type | Notes |
-| --- | --- | --- |
-| `checked`, `defaultChecked` | `boolean` | Controlled or uncontrolled. |
-| `onCheckedChange` | `(checked, details) => void` | Save the setting here. |
-| `name`, `value`, `required`, `disabled`, `readOnly` | | As on a native checkbox. |
+<!-- props: components/switch -->
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `checked` | `boolean` | | Whether it is on, when your app decides. Needs `onCheckedChange`. |
+| `defaultChecked` | `boolean` | `false` | Whether it is on at first, when the switch keeps track itself. |
+| `onCheckedChange` | `(checked: boolean, eventDetails: ChangeEventDetails) => void` | | Called with the new state when people switch it. Save the setting here. |
+| `name` | `string` | | Names the choice when the form is sent. Inside a `Field`, set it there. |
+| `value` | `string` | `'on'` | What the form sends when it is on. |
+| `required` | `boolean` | `false` | The form cannot be sent while it is off. |
+| `disabled` | `boolean` | `false` | Switches the control off. Write the reason beside it. |
+| `readOnly` | `boolean` | `false` | People can read the state, but not change it. |
+
+<!-- /props -->
 
 States as data attributes: `data-checked`, `data-unchecked`, `data-disabled`, and `data-invalid` inside a `Field`.
 

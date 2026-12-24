@@ -1,5 +1,5 @@
 import { LoaderCircle } from 'lucide-react'
-import type { ComponentProps, ReactElement } from 'react'
+import type { ComponentProps, ReactElement, ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { cn } from '../lib/cn.ts'
 
@@ -8,9 +8,24 @@ import { cn } from '../lib/cn.ts'
  * text from the `ui` strings inside a status region, not an English label on the icon.
  */
 
-export type SpinnerProps = ComponentProps<'span'>
+/** Every prop of `<span>`, and these. */
+export type SpinnerProps = ComponentProps<'span'> & {
+  /**
+   * Says what is loading, such as "Loading reports". Only screen readers read it.
+   * @default "Loading", from the `ui` strings
+   */
+  children?: ReactNode
+  /**
+   * Size, such as `size-6`.
+   * @default `size-4`, 16px
+   */
+  className?: string | undefined
+}
 
-/** Shows that something is going on. Children replace the hidden text, "Loading". */
+/**
+ * Shows a short wait without a known end, such as while an email is being released.
+ * @renders `<span role="status">`
+ */
 export function Spinner({ className, children, ...props }: SpinnerProps): ReactElement {
   const { t } = useTranslation('ui')
   return (

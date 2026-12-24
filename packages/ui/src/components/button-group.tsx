@@ -9,9 +9,20 @@ import { Separator, type SeparatorProps } from './separator.tsx'
  * is a group by itself, so it needs no `role`.
  */
 
+/** Every prop of `<fieldset>`, and these. */
 export type ButtonGroupProps = ComponentProps<'fieldset'> & {
-  /** @default 'horizontal' */
+  /** Names the group for screen readers, such as "Email". */
+  'aria-label'?: string | undefined
+  /**
+   * Whether the buttons stand side by side or on top of each other.
+   * @default 'horizontal'
+   */
   orientation?: 'horizontal' | 'vertical' | undefined
+  /**
+   * Switches off every button in the group.
+   * @default false
+   */
+  disabled?: boolean | undefined
 }
 
 const joined = {
@@ -19,7 +30,10 @@ const joined = {
   vertical: 'flex-col [&>[data-slot]:has(~[data-slot])]:rounded-b-none [&>[data-slot]~[data-slot]]:rounded-t-none',
 }
 
-/** Buttons that belong together, joined into one shape. Name it with `aria-label`. */
+/**
+ * Joins two or three actions on the same thing. Name it with `aria-label`.
+ * @renders `<fieldset>`, a group for screen readers
+ */
 export function ButtonGroup({ className, orientation = 'horizontal', ...props }: ButtonGroupProps): ReactElement {
   return (
     <fieldset
@@ -31,9 +45,19 @@ export function ButtonGroup({ className, orientation = 'horizontal', ...props }:
   )
 }
 
-export type ButtonGroupSeparatorProps = SeparatorProps
+/** Every prop of `Separator`. */
+export type ButtonGroupSeparatorProps = {
+  /**
+   * The direction of the line. In a vertical group, set `horizontal`.
+   * @default 'vertical'
+   */
+  orientation?: 'horizontal' | 'vertical' | undefined
+} & SeparatorProps
 
-/** The line between two buttons. It stands upright in a horizontal group. */
+/**
+ * The line between two buttons. Screen readers skip it.
+ * @renders `<div>`
+ */
 export function ButtonGroupSeparator({ orientation = 'vertical', ...props }: ButtonGroupSeparatorProps): ReactElement {
   return <Separator data-slot="button-group-separator" aria-hidden="true" orientation={orientation} {...props} />
 }

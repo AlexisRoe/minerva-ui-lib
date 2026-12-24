@@ -30,12 +30,21 @@ Put it inside the label, so the words are part of the target:
 
 ## Parts, props and states
 
-| Prop | Type | Notes |
-| --- | --- | --- |
-| `checked`, `defaultChecked` | `boolean` | Controlled or uncontrolled. |
-| `onCheckedChange` | `(checked, details) => void` | |
-| `indeterminate` | `boolean` | Mixed: some of the choices below it are checked. Shows a dash. |
-| `name`, `value`, `required`, `disabled`, `readOnly` | | As on a native checkbox. |
+<!-- props: components/checkbox -->
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `checked` | `boolean` | | Whether it is checked, when your app decides. Needs `onCheckedChange`. |
+| `defaultChecked` | `boolean` | `false` | Whether it is checked at first, when the checkbox keeps track itself. |
+| `onCheckedChange` | `(checked: boolean, eventDetails: CheckboxRootChangeEventDetails) => void` | | Called with the new state when people check or uncheck it. |
+| `indeterminate` | `boolean` | `false` | Mixed: some of the choices below it are checked. Shows a dash. |
+| `name` | `string` | | Names the choice when the form is sent. Inside a `Field`, set it there. |
+| `value` | `string` | `'on'` | What the form sends when it is checked. |
+| `required` | `boolean` | `false` | The form cannot be sent while it is not checked. |
+| `disabled` | `boolean` | `false` | Switches the checkbox off. Write the reason beside it. |
+| `readOnly` | `boolean` | `false` | People can read the state, but not change it. |
+
+<!-- /props -->
 
 States as data attributes: `data-checked`, `data-unchecked`, `data-indeterminate`, `data-disabled`, and `data-invalid` inside a `Field`.
 

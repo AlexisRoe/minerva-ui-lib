@@ -9,24 +9,19 @@ const meta = preview.meta({
   parameters: { layout: 'centered', grounds: ['paper', 'night'] },
 })
 
-function Note({ invalid = false, disabled = false }: { invalid?: boolean; disabled?: boolean }) {
-  return (
+/** Text with several lines. It grows as people write. Always inside a `Field`, so it has a label. */
+export const OnPaper = meta.story({
+  name: 'With a label',
+  globals: { ground: 'paper' },
+  render: () => (
     <div className="w-72 rounded-xl bg-card p-6 shadow-card">
-      <Field invalid={invalid} disabled={disabled}>
+      <Field>
         <FieldLabel>Note for the reporter</FieldLabel>
         <Textarea name="note" />
-        <FieldDescription>{disabled ? 'This report is closed, so the note cannot change.' : 'The reporter reads this in their feedback.'}</FieldDescription>
-        <FieldError>Write at least one sentence.</FieldError>
+        <FieldDescription>The reporter reads this in their feedback.</FieldDescription>
       </Field>
     </div>
-  )
-}
-
-/** Linked to its label and description by the field. Enter starts a new line, and the field grows. */
-export const OnPaper = meta.story({
-  name: 'Textarea on Paper',
-  globals: { ground: 'paper' },
-  render: () => <Note />,
+  ),
   play: async ({ canvasElement }) => {
     const note = within(canvasElement).getByRole('textbox', { name: 'Note for the reporter' })
     await expect(note.tagName).toBe('TEXTAREA')
@@ -43,21 +38,18 @@ export const OnPaper = meta.story({
   },
 })
 
-/** On Night Card. */
-export const OnMidnight = meta.story({
-  name: 'Textarea on Midnight',
-  globals: { ground: 'night' },
-  render: () => <Note />,
-  play: async ({ canvasElement }) => {
-    const note = within(canvasElement).getByRole('textbox', { name: 'Note for the reporter' })
-    await expect(getComputedStyle(note).backgroundColor).toBe('rgb(21, 20, 46)')
-    await expect(getComputedStyle(note).color).toBe('rgb(255, 255, 255)')
-  },
-})
-
-/** Invalid: the same ring and message as Input (ADR 0023). */
+/** After a check found a mistake. The message says what to change. */
 export const Invalid = meta.story({
-  render: () => <Note invalid />,
+  render: () => (
+    <div className="w-72 rounded-xl bg-card p-6 shadow-card">
+      <Field invalid>
+        <FieldLabel>Note for the reporter</FieldLabel>
+        <Textarea name="note" />
+        <FieldDescription>The reporter reads this in their feedback.</FieldDescription>
+        <FieldError>Write at least one sentence.</FieldError>
+      </Field>
+    </div>
+  ),
   play: async ({ canvasElement }) => {
     const note = within(canvasElement).getByRole('textbox', { name: 'Note for the reporter' })
     await expect(note).toHaveAttribute('aria-invalid', 'true')
@@ -66,13 +58,53 @@ export const Invalid = meta.story({
   },
 })
 
-/** Disabled, with the written reason at full contrast (spec 5.3). */
+/** When the text can no longer change, with the reason below. */
 export const Disabled = meta.story({
-  render: () => <Note disabled />,
+  render: () => (
+    <div className="w-72 rounded-xl bg-card p-6 shadow-card">
+      <Field disabled>
+        <FieldLabel>Note for the reporter</FieldLabel>
+        <Textarea name="note" />
+        <FieldDescription>This report is closed, so the note cannot change.</FieldDescription>
+      </Field>
+    </div>
+  ),
   play: async ({ canvasElement }) => {
     const note = within(canvasElement).getByRole('textbox', { name: 'Note for the reporter' })
     await expect(note).toBeDisabled()
     await expect(getComputedStyle(note).opacity).toBe('0.5')
     await expect(note).toHaveAccessibleDescription(/cannot change/)
+  },
+})
+
+/** For a text with a limit. `maxLength` stops the typing, and `max-h-60` lets a long text scroll. Say the limit in words. */
+export const Limited = meta.story({
+  name: 'With a limit',
+  render: () => (
+    <div className="w-72 rounded-xl bg-card p-6 shadow-card">
+      <Field>
+        <FieldLabel>Reason for the release</FieldLabel>
+        <Textarea name="reason" maxLength={500} className="max-h-60" />
+        <FieldDescription>Up to 500 characters.</FieldDescription>
+      </Field>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const reason = within(canvasElement).getByRole('textbox', { name: 'Reason for the release' })
+    await userEvent.click(reason)
+    await userEvent.paste('One line.\n'.repeat(60))
+    await expect(reason).toHaveProperty('value.length', 500)
+    await expect(reason.offsetHeight).toBe(240)
+  },
+})
+
+/** The same field in a Midnight view. */
+export const OnMidnight = OnPaper.extend({
+  name: 'On Midnight',
+  globals: { ground: 'night' },
+  play: async ({ canvasElement }) => {
+    const note = within(canvasElement).getByRole('textbox', { name: 'Note for the reporter' })
+    await expect(getComputedStyle(note).backgroundColor).toBe('rgb(21, 20, 46)')
+    await expect(getComputedStyle(note).color).toBe('rgb(255, 255, 255)')
   },
 })

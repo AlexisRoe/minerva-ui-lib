@@ -28,10 +28,28 @@ import { ButtonGroup, ButtonGroupSeparator } from 'minerva-ui-lib/components/but
 
 ## Parts, props and states
 
-| Part | Element | Notes |
+<!-- props: components/button-group -->
+
+| Part | Renders | What it is for |
 | --- | --- | --- |
-| `ButtonGroup` | `<fieldset>`, a group for screen readers | `aria-label` names it. `disabled` disables every button. `orientation`: `horizontal` or `vertical`. |
-| `ButtonGroupSeparator` | `<div>` | The line between two buttons. In a vertical group, set `orientation="horizontal"`. |
+| `ButtonGroup` | `<fieldset>`, a group for screen readers | Joins two or three actions on the same thing. Name it with `aria-label`. |
+| `ButtonGroupSeparator` | `<div>` | The line between two buttons. Screen readers skip it. |
+
+Props of `ButtonGroup`:
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `aria-label` | `string` | | Names the group for screen readers, such as "Email". |
+| `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | Whether the buttons stand side by side or on top of each other. |
+| `disabled` | `boolean` | `false` | Switches off every button in the group. |
+
+Props of `ButtonGroupSeparator`:
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `orientation` | `'horizontal' \| 'vertical'` | `'vertical'` | The direction of the line. In a vertical group, set `horizontal`. |
+
+<!-- /props -->
 
 Data attribute: `data-orientation`.
 

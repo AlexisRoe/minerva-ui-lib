@@ -13,34 +13,51 @@ import { buttonVariants } from './button.tsx'
  * - The words come from the `ui` strings.
  */
 
+/** Every prop of `<nav>`. */
 export type PaginationProps = ComponentProps<'nav'>
 
-/** The navigation landmark. With two on a page, give each its own `aria-label`. */
+/**
+ * Moves through a long list one page at a time. Named "Pagination" for screen readers, from the `ui`
+ * strings. With two on a page, give each its own `aria-label`.
+ * @renders `<nav>`
+ */
 export function Pagination({ className, ...props }: PaginationProps): ReactElement {
   const { t } = useTranslation('ui')
   return <nav data-slot="pagination" aria-label={t('pagination.label')} className={cn('flex w-full justify-center', className)} {...props} />
 }
 
+/** Every prop of `<ul>`. */
 export type PaginationContentProps = ComponentProps<'ul'>
 
-/** The list of pages. */
+/**
+ * The list of pages. Wraps on narrow screens.
+ * @renders `<ul>`
+ */
 export function PaginationContent({ className, ...props }: PaginationContentProps): ReactElement {
   return <ul data-slot="pagination-content" className={cn('flex flex-wrap items-center gap-1', className)} {...props} />
 }
 
+/** Every prop of `<li>`. */
 export type PaginationItemProps = ComponentProps<'li'>
 
-/** One place in the list. */
+/**
+ * One place in the list.
+ * @renders `<li>`
+ */
 export function PaginationItem(props: PaginationItemProps): ReactElement {
   return <li data-slot="pagination-item" {...props} />
 }
 
+/** The props of `Link`, and this one. */
 export type PaginationLinkProps = SafeLinkProps & {
-  /** Marks the page people are on. */
+  /** Marks the page people are on. Set it on exactly one link. */
   isActive?: boolean | undefined
 }
 
-/** A link to one page. The target is checked, as in Link. */
+/**
+ * A link to one page. The target is checked, as in `Link`.
+ * @renders `<a>`
+ */
 export function PaginationLink({ className, isActive = false, ...props }: PaginationLinkProps): ReactElement {
   return (
     <SafeLink
@@ -59,12 +76,19 @@ export function PaginationLink({ className, isActive = false, ...props }: Pagina
   )
 }
 
+/** The props of `PaginationLink`, with `text` in place of `children`. */
 export type PaginationStepProps = Omit<PaginationLinkProps, 'isActive' | 'children'> & {
-  /** The visible word, from 640px. Defaults to the `ui` strings. */
+  /**
+   * The visible word. If you change it, change `aria-label` to match.
+   * @default from the `ui` strings
+   */
   text?: string | undefined
 }
 
-/** The page before. Leave it out on the first page. */
+/**
+ * Goes to the page before. An arrow and a word, and below 640px only the arrow. Leave it out on the first page.
+ * @renders `<a>`
+ */
 export function PaginationPrevious({ className, text, ...props }: PaginationStepProps): ReactElement {
   const { t } = useTranslation('ui')
   return (
@@ -75,7 +99,10 @@ export function PaginationPrevious({ className, text, ...props }: PaginationStep
   )
 }
 
-/** The page after. Leave it out on the last page. */
+/**
+ * Goes to the page after. An arrow and a word, and below 640px only the arrow. Leave it out on the last page.
+ * @renders `<a>`
+ */
 export function PaginationNext({ className, text, ...props }: PaginationStepProps): ReactElement {
   const { t } = useTranslation('ui')
   return (
@@ -86,9 +113,13 @@ export function PaginationNext({ className, text, ...props }: PaginationStepProp
   )
 }
 
+/** Every prop of `<span>`. */
 export type PaginationEllipsisProps = ComponentProps<'span'>
 
-/** Stands for pages left out. */
+/**
+ * Three dots that stand for the pages left out. Read as "More pages".
+ * @renders `<span>`
+ */
 export function PaginationEllipsis({ className, ...props }: PaginationEllipsisProps): ReactElement {
   const { t } = useTranslation('ui')
   return (

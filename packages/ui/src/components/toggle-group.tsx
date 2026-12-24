@@ -11,15 +11,37 @@ import { type ToggleVariant, toggleVariants } from './toggle.tsx'
 
 const VariantContext: Context<ToggleVariant> = createContext<ToggleVariant>('default')
 
+/** Every prop of `<div>`, and these. */
 export type ToggleGroupProps = ComponentProps<typeof ToggleGroupPrimitive> & {
+  /** Names the group for screen readers, such as "Period". */
+  'aria-label'?: string | undefined
+  /** Which toggles are on, when your app decides: always a list. Needs `onValueChange`. */
+  value?: readonly string[] | undefined
+  /** Which toggles are on at first, when the group keeps track itself: always a list. */
+  defaultValue?: readonly string[] | undefined
+  /** Called with the list of toggles that are on. The list is empty when none is. */
+  onValueChange?: ComponentProps<typeof ToggleGroupPrimitive>['onValueChange']
   /**
-   * The look of every toggle in the group.
+   * Lets several toggles be on at once.
+   * @default false
+   */
+  multiple?: boolean | undefined
+  /**
+   * Whether the toggles stand side by side or on top of each other.
+   * @default 'horizontal'
+   */
+  orientation?: 'horizontal' | 'vertical' | undefined
+  /**
+   * The look of every toggle in the group, as in `Toggle`.
    * @default 'default'
    */
   variant?: ToggleVariant | undefined
 }
 
-/** Toggles that belong together. One can be on, or several with `multiple`. Name it with `aria-label`. */
+/**
+ * Holds toggles that belong together, such as "Day", "Week" and "Month" above a list.
+ * @renders `<div role="group">`
+ */
 export function ToggleGroup({ className, variant = 'default', ...props }: ToggleGroupProps): ReactElement {
   return (
     <VariantContext value={variant}>
@@ -36,9 +58,21 @@ export function ToggleGroup({ className, variant = 'default', ...props }: Toggle
   )
 }
 
-export type ToggleGroupItemProps = ComponentProps<typeof TogglePrimitive>
+/** Every prop of `<button>`, and these. */
+export type ToggleGroupItemProps = ComponentProps<typeof TogglePrimitive> & {
+  /** Names the toggle in the `value` of the group. */
+  value?: string | undefined
+  /**
+   * Switches off this one toggle.
+   * @default false
+   */
+  disabled?: boolean | undefined
+}
 
-/** One toggle. Its `value` is what the group reports. */
+/**
+ * One toggle of the group.
+ * @renders `<button>`
+ */
 export function ToggleGroupItem({ className, ...props }: ToggleGroupItemProps): ReactElement {
   const variant = use(VariantContext)
   return <TogglePrimitive data-slot="toggle-group-item" className={withClassName(toggleVariants({ variant }), className)} {...props} />
