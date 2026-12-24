@@ -141,6 +141,10 @@
       "types": "./dist/components/message.d.mts",
       "default": "./dist/components/message.mjs"
     },
+    "./components/meter": {
+      "types": "./dist/components/meter.d.mts",
+      "default": "./dist/components/meter.mjs"
+    },
     "./components/navigation-menu": {
       "types": "./dist/components/navigation-menu.d.mts",
       "default": "./dist/components/navigation-menu.mjs"

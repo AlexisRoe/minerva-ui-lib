@@ -393,7 +393,7 @@ export const semantic: readonly SemanticToken[] = [
   // One token for each use, so a colour can change without touching a component (spec 5.2).
   { name: 'weekday-ink', paper: 'label-dim', night: 'label-dim', role: 'The weekday labels in the activity calendar, on Paper only.' },
   { name: 'day-selected-ink', paper: 'white', night: 'white', role: 'The numeral on the selected day.' },
-  { name: 'toggle-track', paper: 'track', night: 'track', role: 'The track of a switch that is off, and of a slider and a progress bar.' },
+  { name: 'toggle-track', paper: 'track', night: 'track', role: 'The track of a switch that is off, and of a slider, a progress bar and a meter.' },
   { name: 'focus-ring-night', paper: 'shadow:focus-night', night: 'shadow:focus-night', role: 'The focus ring stack on midnight.' },
   // Button fills. Paper: the Ink gradient with its top light. Midnight:
   // the violet CTA gradient. Hover and press follow shadcn and mix from `primary` and `secondary`.
