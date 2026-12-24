@@ -70,7 +70,7 @@ export function AvatarGroup({ className, ...props }: AvatarGroupProps): ReactEle
       data-slot="avatar-group"
       className={cn(
         // A small overlap, so that every initial can be read. shadcn's 8px cuts them off.
-        'group/avatar-group flex -space-x-1 has-data-[size=sm]:space-x-0 [--behind:var(--background)] in-data-[slot=card]:[--behind:var(--card)]',
+        'group/avatar-group flex -space-x-1 has-data-[size=sm]:space-x-0',
         '*:data-[slot=avatar]:bg-(--behind) *:data-[slot=avatar]:ring-2 *:data-[slot=avatar]:ring-(--behind)',
         className,
       )}

@@ -21,7 +21,7 @@ export function AppNav({ className, ...props }: AppNavProps): ReactElement {
     <header
       data-slot="app-nav"
       className={cn(
-        'sticky top-4 z-40 flex items-center justify-between gap-4 rounded-full bg-card px-4 py-2 text-card-foreground shadow-card lg:px-6',
+        'sticky top-4 z-40 flex items-center justify-between gap-4 rounded-full bg-card [--behind:var(--card)] px-4 py-2 text-card-foreground shadow-card lg:px-6',
         className,
       )}
       {...props}

@@ -327,6 +327,12 @@ export function semanticKind(token: SemanticToken): 'color' | 'shadow' | 'fill' 
 
 export const semantic: readonly SemanticToken[] = [
   { name: 'background', paper: 'paper', night: 'night', role: 'The ground on body.' },
+  {
+    name: 'behind',
+    paper: 'paper',
+    night: 'night',
+    role: 'The colour of the surface something lies on. Each surface sets it for its content, for gaps such as in AvatarGroup.',
+  },
   { name: 'foreground', paper: 'ink', night: 'white', role: 'Default ink on the ground.' },
   { name: 'card', paper: 'card', night: 'night-card', role: 'Card plane.' },
   { name: 'card-foreground', paper: 'ink', night: 'white', role: 'Ink on a card.' },

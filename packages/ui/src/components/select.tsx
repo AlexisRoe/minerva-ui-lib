@@ -85,7 +85,7 @@ export function SelectContent({
           className={withClassName(
             cn(
               'relative max-h-(--available-height) w-(--anchor-width) min-w-36 origin-(--transform-origin) overflow-x-hidden overflow-y-auto',
-              'rounded-lg bg-popover text-popover-foreground shadow-card ring-1 ring-border',
+              'rounded-lg bg-popover [--behind:var(--popover)] text-popover-foreground shadow-card ring-1 ring-border',
               'transition-[opacity,scale] duration-120 data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0',
               // Lying over the trigger, it must not zoom away from the text it lines up with.
               'data-[side=none]:transition-none data-[side=none]:data-starting-style:scale-100',

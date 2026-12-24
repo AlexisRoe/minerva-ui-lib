@@ -30,7 +30,9 @@ export function Collapsible({ variant = 'card', className, ...props }: Collapsib
       <CollapsiblePrimitive.Root
         data-slot="collapsible"
         data-variant={variant}
-        className={variant === 'card' ? withClassName('rounded-lg bg-card text-card-foreground ring-1 ring-border', className) : className}
+        className={
+          variant === 'card' ? withClassName('rounded-lg bg-card [--behind:var(--card)] text-card-foreground ring-1 ring-border', className) : className
+        }
         {...props}
       />
     </VariantContext>

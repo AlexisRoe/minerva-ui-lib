@@ -14,7 +14,7 @@ export type AlertVariant = 'default' | 'info' | 'warning' | 'error'
 const icons: Record<AlertVariant, LucideIcon> = { default: Bell, info: Info, warning: TriangleAlert, error: CircleAlert }
 
 const looks: Record<AlertVariant, string> = {
-  default: 'bg-card ring-border',
+  default: 'bg-card [--behind:var(--card)] ring-border',
   info: 'bg-(--alert-info) ring-(--alert-info-foreground)/25 [--tone:var(--alert-info-foreground)]',
   warning: 'bg-(--alert-warning) ring-(--alert-warning-foreground)/25 [--tone:var(--alert-warning-foreground)]',
   error: 'bg-(--alert-error) ring-(--alert-error-foreground)/25 [--tone:var(--alert-error-foreground)]',

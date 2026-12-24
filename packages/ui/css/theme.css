@@ -112,6 +112,7 @@
 /* Semantic classes follow the ground. Card (#FFFFFF) is the Paper value of --card. */
 @theme inline {
   --color-background: var(--background);
+  --color-behind: var(--behind);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
@@ -184,6 +185,7 @@
 [data-ground='paper'] {
   color-scheme: light;
   --background: #F4F4F4;
+  --behind: #F4F4F4;
   --foreground: #242424;
   --card: #FFFFFF;
   --card-foreground: #242424;
@@ -231,6 +233,7 @@
 [data-ground='night'] {
   color-scheme: dark;
   --background: #0D0C27;
+  --behind: #0D0C27;
   --foreground: #FFFFFF;
   --card: #15142E;
   --card-foreground: #FFFFFF;

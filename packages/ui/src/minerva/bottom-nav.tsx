@@ -19,7 +19,7 @@ export function BottomNav({ className, children, ...props }: BottomNavProps): Re
       aria-label={t('bottomNav.label')}
       className={cn(
         // Above the line that some phones draw at the bottom of the screen.
-        'sticky bottom-[max(--spacing(2),env(safe-area-inset-bottom))] z-40 rounded-xl bg-card p-2 text-card-foreground shadow-card ring-1 ring-border',
+        'sticky bottom-[max(--spacing(2),env(safe-area-inset-bottom))] z-40 rounded-xl bg-card [--behind:var(--card)] p-2 text-card-foreground shadow-card ring-1 ring-border',
         className,
       )}
       {...props}

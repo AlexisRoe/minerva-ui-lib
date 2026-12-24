@@ -92,7 +92,7 @@ export function ComboboxContent({
           className={withClassName(
             cn(
               'w-(--anchor-width) max-w-(--available-width) origin-(--transform-origin) overflow-hidden',
-              'rounded-lg bg-popover text-popover-foreground shadow-card ring-1 ring-border',
+              'rounded-lg bg-popover [--behind:var(--popover)] text-popover-foreground shadow-card ring-1 ring-border',
               'transition-[opacity,scale] duration-120 data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0',
             ),
             className,

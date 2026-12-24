@@ -80,7 +80,10 @@ export function TableBody({ className, ...props }: TableBodyProps): ReactElement
   return (
     <tbody
       data-slot="table-body"
-      className={cn('[&_tr:last-child]:border-0 [&_tr]:hover:bg-accent [&_tr]:hover:[--muted-foreground:var(--accent-foreground)]', className)}
+      className={cn(
+        '[&_tr:last-child]:border-0 [&_tr]:hover:bg-accent [&_tr]:hover:[--behind:var(--accent)] [&_tr]:hover:[--muted-foreground:var(--accent-foreground)]',
+        className,
+      )}
       {...props}
     />
   )
@@ -103,7 +106,7 @@ export function TableRow({ className, 'data-selected': selected, ...props }: Tab
     <tr
       data-slot="table-row"
       data-selected={selected === true || selected === '' ? '' : undefined}
-      className={cn('border-b border-border transition-colors duration-120 data-selected:bg-muted', className)}
+      className={cn('border-b border-border transition-colors duration-120 data-selected:bg-muted data-selected:[--behind:var(--muted)]', className)}
       {...props}
     />
   )

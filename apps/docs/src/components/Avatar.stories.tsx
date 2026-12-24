@@ -1,4 +1,10 @@
+import { Alert, AlertTitle } from 'minerva-ui-lib/components/alert'
 import { Avatar, AvatarFallback, AvatarGroup, AvatarGroupCount, AvatarImage } from 'minerva-ui-lib/components/avatar'
+import { Card, CardContent } from 'minerva-ui-lib/components/card'
+import { SidebarInset, SidebarProvider } from 'minerva-ui-lib/components/sidebar'
+import { Table, TableBody, TableCell, TableRow } from 'minerva-ui-lib/components/table'
+import { FeatureCard } from 'minerva-ui-lib/minerva/feature-card'
+import { StatCard, StatCardContent, StatCardHeader } from 'minerva-ui-lib/minerva/stat-card'
 import { expect, waitFor, within } from 'storybook/test'
 import preview from '../../.storybook/preview.tsx'
 // Drawn: Storybook is public, so no photo of a real person.
@@ -84,5 +90,83 @@ export const Broken = meta.story({
     await new Promise((done) => setTimeout(done, 200))
     await expect(canvas.queryByRole('img')).toBeNull()
     await expect(canvas.getByText('AM')).toBeVisible()
+  },
+})
+
+const Group = () => (
+  <AvatarGroup>
+    <Avatar>
+      <AvatarFallback>AM</AvatarFallback>
+    </Avatar>
+    <Avatar>
+      <AvatarFallback>JK</AvatarFallback>
+    </Avatar>
+  </AvatarGroup>
+)
+
+/** The first opaque fill behind an element. */
+function fillBehind(element: Element): string {
+  for (let parent = element.parentElement; parent; parent = parent.parentElement) {
+    const { backgroundColor } = getComputedStyle(parent)
+    if (backgroundColor.startsWith('rgb(')) return backgroundColor
+  }
+  throw new Error('Nothing is painted behind it')
+}
+
+/** Each surface tells the group its colour, also inside another surface or ground. */
+export const Surfaces = meta.story({
+  name: 'On every surface',
+  globals: { ground: 'paper' },
+  render: () => (
+    <div className="flex w-80 flex-col gap-4">
+      <Group />
+      <Card>
+        <CardContent>
+          <Group />
+        </CardContent>
+      </Card>
+      <FeatureCard>
+        <Group />
+        <section data-ground="night" className="rounded-lg bg-background p-4">
+          <Group />
+        </section>
+      </FeatureCard>
+      <StatCard>
+        <StatCardHeader>
+          <Group />
+        </StatCardHeader>
+        <StatCardContent>
+          <Group />
+        </StatCardContent>
+      </StatCard>
+      <Alert>
+        <AlertTitle>
+          <Group />
+        </AlertTitle>
+      </Alert>
+      <Card>
+        <Table aria-label="Teams">
+          <TableBody>
+            <TableRow data-selected>
+              <TableCell>
+                <Group />
+              </TableCell>
+            </TableRow>
+          </TableBody>
+        </Table>
+      </Card>
+      <SidebarProvider>
+        <SidebarInset>
+          <Group />
+        </SidebarInset>
+      </SidebarProvider>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const groups = [...canvasElement.querySelectorAll('[data-slot=avatar-group]')]
+    await expect(groups).toHaveLength(9)
+    for (const group of groups) {
+      await expect(getComputedStyle(group.firstElementChild as Element).boxShadow).toContain(`${fillBehind(group)} 0px 0px 0px 2px`)
+    }
   },
 })
