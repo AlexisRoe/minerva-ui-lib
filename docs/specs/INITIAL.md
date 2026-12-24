@@ -861,8 +861,8 @@ If a budget proves wrong after an honest attempt, report the measured number and
 **Release flow (GitHub Actions):**
 
 1. A pull request raises the version and adds `docs/releases/vX.Y.Z.md`. The owner merges it.
-2. The tag `vX.Y.Z` on that commit starts `release.yml`, which publishes the file as the GitHub release **[built]**. The rest comes in Phase 8: the workflow runs every gate and packs one tarball in a job **without** publish rights.
-3. A second job, in a protected `npm-release` environment, downloads that exact tarball and runs `npm stage publish` with `id-token: write`.
+2. The tag `vX.Y.Z` on that commit starts `release.yml` **[built]**. It runs every gate and packs one tarball in a job **without** publish rights. A second job publishes the notes as the GitHub release, with the tarball, its checksum and the SBOM ([ADR 0039](../adr/0039-stage-on-npm-from-the-release-workflow.md)).
+3. A third job, in the protected `npm-release` environment, downloads that exact tarball and runs `npm stage publish` with `id-token: write` **[built, unverified]**. It is skipped for the first version.
 4. A maintainer inspects the staged package and approves it with 2FA. Only then does it go live.
 
 **Requirements:**
@@ -874,7 +874,7 @@ If a budget proves wrong after an honest attempt, report the measured number and
 - Every action pinned to a full commit SHA. Default workflow permissions `contents: read`. No `pull_request_target`. **No dependency cache in the release workflow.**
 - An SBOM attached to each GitHub release.
 
-Staged publishing works only for a package that already exists. The owner publishes the first version by hand.
+Staged publishing works only for a package that already exists. The owner publishes the first version by hand: [Publishing on npm](../releases/PUBLISHING.md).
 
 ---
 
