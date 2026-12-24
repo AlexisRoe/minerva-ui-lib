@@ -9,6 +9,9 @@
  */
 import { appendFileSync, readFileSync } from 'node:fs'
 
+/* Written out, not read from package.json: no file decides where this request goes. */
+const REGISTRY = 'https://registry.npmjs.org/minerva-ui-lib'
+
 /** `stage` is true if the version can be staged. `reason` is for the person who reads the log. */
 export interface NpmStatus {
   readonly stage: boolean
@@ -32,8 +35,8 @@ export function npmStatus(status: number, body: unknown, version: string): NpmSt
 }
 
 if (import.meta.main) {
-  const { name, version } = JSON.parse(readFileSync(new URL('../packages/ui/package.json', import.meta.url), 'utf8')) as { name: string; version: string }
-  const response = await fetch(`https://registry.npmjs.org/${name}`, { signal: AbortSignal.timeout(20_000) })
+  const { version } = JSON.parse(readFileSync(new URL('../packages/ui/package.json', import.meta.url), 'utf8')) as { version: string }
+  const response = await fetch(REGISTRY, { signal: AbortSignal.timeout(20_000) })
   const { stage, reason } = npmStatus(response.status, response.ok ? await response.json() : undefined, version)
   console.log(process.env.GITHUB_ACTIONS ? `::notice title=npm::${reason}` : reason)
   if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `stage=${stage}\n`)
