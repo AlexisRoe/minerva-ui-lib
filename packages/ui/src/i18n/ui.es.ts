@@ -1,0 +1,151 @@
+import type { UiStrings } from './ui.en.ts'
+
+/*
+ * The library's strings in Spanish. It says "tú". What each is for: ui.en.ts.
+ * Spanish has a plural form of its own for millions, `many`.
+ */
+/** Every word the library says itself, in Spanish. */
+export const uiEs: UiStrings & { readonly activityCalendar: { readonly reports_many: string } } = {
+  activityCalendar: {
+    day: '{{date}}: {{reports}}',
+    month: 'Este mes: {{reports}}',
+    reports_zero: 'ningún aviso',
+    reports_one: '{{count}} aviso',
+    reports_other: '{{count}} avisos',
+    reports_many: '{{count}} avisos',
+  },
+  siteFooter: {
+    label: 'Pie de página',
+  },
+  siteNav: {
+    menu: 'Menú',
+  },
+  bottomNav: {
+    label: 'Principal',
+  },
+  breadcrumb: {
+    home: 'Página de inicio',
+    label: 'Ruta de navegación',
+    more: 'Más niveles',
+  },
+  combobox: {
+    clear: 'Borrar',
+    open: 'Mostrar opciones',
+  },
+  emailSummaryCard: {
+    label: 'Correo notificado',
+    subject: 'Asunto',
+    sender: 'Remitente',
+    address: 'Dirección',
+    received: 'Recibido',
+    links: 'Enlaces',
+    attachments: 'Archivos adjuntos',
+  },
+  errorPage: {
+    title: 'No se ha podido mostrar esta página',
+    description: 'Algo ha fallado por nuestra parte. Vuelve a cargar la página o inténtalo de nuevo en unos minutos.',
+    reload: 'Volver a cargar la página',
+  },
+  field: {
+    errorPrefix: 'Revisa esto:',
+  },
+  navigationMenu: {
+    label: 'Principal',
+  },
+  notFoundPage: {
+    title: 'Esta página no existe',
+    description: 'Puede que el enlace sea antiguo o que la página se haya movido.',
+    home: 'Ir a la página de inicio',
+  },
+  numberField: {
+    decrease: 'Disminuir',
+    increase: 'Aumentar',
+    role: 'Campo numérico',
+  },
+  overlay: {
+    close: 'Cerrar',
+  },
+  pagination: {
+    label: 'Paginación',
+    previous: 'Anterior',
+    next: 'Siguiente',
+    previousPage: 'Ir a la página anterior',
+    nextPage: 'Ir a la página siguiente',
+    more: 'Más páginas',
+  },
+  progress: {
+    unknown: 'En curso',
+  },
+  searchField: {
+    clear: 'Borrar la búsqueda',
+  },
+  security: {
+    hidden: {
+      label: 'Carácter oculto: {{name}}',
+      names: {
+        lre: 'incrustación de izquierda a derecha',
+        rle: 'incrustación de derecha a izquierda',
+        pdf: 'fin del cambio de dirección',
+        lro: 'dirección forzada de izquierda a derecha',
+        rlo: 'dirección forzada de derecha a izquierda',
+        lri: 'aislamiento de izquierda a derecha',
+        rli: 'aislamiento de derecha a izquierda',
+        fsi: 'aislamiento según el primer carácter con dirección',
+        pdi: 'fin del aislamiento',
+        lrm: 'marca de izquierda a derecha',
+        rlm: 'marca de derecha a izquierda',
+        alm: 'marca de letra árabe',
+        zwsp: 'espacio de ancho cero',
+        zwnj: 'separador de ancho cero',
+        zwj: 'conector de ancho cero',
+        wj: 'conector de palabras',
+        bom: 'espacio de no separación de ancho cero',
+        softHyphen: 'guion opcional',
+        tab: 'tabulación',
+        lineBreak: 'salto de línea',
+        carriageReturn: 'retorno de carro',
+        lineSeparator: 'separador de líneas',
+        paragraphSeparator: 'separador de párrafos',
+        control: 'carácter de control',
+        format: 'carácter de formato invisible',
+        blank: 'letra en blanco',
+        invalid: 'carácter dañado',
+      },
+    },
+    truncated: 'Texto acortado: se muestran {{shown}} de {{total}} caracteres.',
+    url: {
+      punycode: 'Dirección internacional, mostrada en su forma codificada (Punycode).',
+      copy: 'Copiar la dirección',
+      copied: 'Copiada en una forma que no se abre como enlace.',
+      copyFailed: 'No se ha podido copiar. Selecciona la dirección y cópiala a mano.',
+    },
+  },
+  sidebar: {
+    label: 'Principal',
+    menu: 'Menú',
+    collapse: 'Contraer la barra lateral',
+    expand: 'Abrir la barra lateral',
+  },
+  skipLink: {
+    label: 'Saltar al contenido principal',
+  },
+  spinner: {
+    loading: 'Cargando',
+  },
+  table: {
+    scrolls: 'Tabla, se desplaza hacia los lados',
+  },
+  timeSlots: {
+    full: 'completo',
+  },
+  toast: {
+    close: 'Descartar',
+    region: 'Notificaciones',
+  },
+  weekCalendar: {
+    day: 'Día',
+    empty: 'Sin reuniones',
+    now: 'ahora',
+    times: 'De {{start}} a {{end}}',
+  },
+}

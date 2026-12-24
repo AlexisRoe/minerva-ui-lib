@@ -112,6 +112,8 @@ describe('isSafePath and checkLinkTarget', () => {
     expect(checkLinkTarget('https://other.example.com/', 'https://app.example.com')?.external).toBe(true)
     expect(checkLinkTarget('https://other.example.com/', undefined)?.external).toBe(true)
     expect(checkLinkTarget('mailto:help@example.com', undefined)).toEqual({ kind: 'mailto', href: 'mailto:help@example.com', external: false })
+    expect(checkLinkTarget('#signals', undefined)).toEqual({ kind: 'fragment', href: '#signals', external: false })
+    expect(checkLinkTarget(`#${'%25'.repeat(7)}41`, undefined)).toBeUndefined()
     expect(checkLinkTarget('https://', undefined)).toBeUndefined()
     expect(checkLinkTarget(undefined, undefined)).toBeUndefined()
   })

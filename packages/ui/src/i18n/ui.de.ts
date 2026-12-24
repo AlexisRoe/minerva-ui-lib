@@ -1,0 +1,149 @@
+import type { UiStrings } from './ui.en.ts'
+
+/*
+ * The library's strings in German. It says "du", as Minerva's apps do. What each is for: ui.en.ts.
+ */
+/** Every word the library says itself, in German. */
+export const uiDe: UiStrings = {
+  activityCalendar: {
+    day: '{{date}}: {{reports}}',
+    month: 'Dieser Monat: {{reports}}',
+    reports_zero: 'keine Meldungen',
+    reports_one: '{{count}} Meldung',
+    reports_other: '{{count}} Meldungen',
+  },
+  siteFooter: {
+    label: 'Fußzeile',
+  },
+  siteNav: {
+    menu: 'Menü',
+  },
+  bottomNav: {
+    label: 'Hauptnavigation',
+  },
+  breadcrumb: {
+    home: 'Startseite',
+    label: 'Brotkrumen-Navigation',
+    more: 'Weitere Ebenen',
+  },
+  combobox: {
+    clear: 'Leeren',
+    open: 'Optionen anzeigen',
+  },
+  emailSummaryCard: {
+    label: 'Gemeldete E-Mail',
+    subject: 'Betreff',
+    sender: 'Absender',
+    address: 'Adresse',
+    received: 'Empfangen',
+    links: 'Links',
+    attachments: 'Anhänge',
+  },
+  errorPage: {
+    title: 'Diese Seite konnte nicht angezeigt werden',
+    description: 'Bei uns ist etwas schiefgelaufen. Lade die Seite neu oder versuche es in ein paar Minuten noch einmal.',
+    reload: 'Seite neu laden',
+  },
+  field: {
+    errorPrefix: 'Bitte prüfen:',
+  },
+  navigationMenu: {
+    label: 'Hauptnavigation',
+  },
+  notFoundPage: {
+    title: 'Diese Seite gibt es nicht',
+    description: 'Der Link ist vielleicht veraltet, oder die Seite ist umgezogen.',
+    home: 'Zur Startseite',
+  },
+  numberField: {
+    decrease: 'Verringern',
+    increase: 'Erhöhen',
+    role: 'Zahlenfeld',
+  },
+  overlay: {
+    close: 'Schließen',
+  },
+  pagination: {
+    label: 'Seitennavigation',
+    previous: 'Zurück',
+    next: 'Weiter',
+    previousPage: 'Zur vorherigen Seite',
+    nextPage: 'Zur nächsten Seite',
+    more: 'Weitere Seiten',
+  },
+  progress: {
+    unknown: 'Läuft',
+  },
+  searchField: {
+    clear: 'Suche leeren',
+  },
+  security: {
+    hidden: {
+      label: 'Verstecktes Zeichen: {{name}}',
+      names: {
+        lre: 'Einbettung von links nach rechts',
+        rle: 'Einbettung von rechts nach links',
+        pdf: 'Ende der Richtungsänderung',
+        lro: 'erzwungene Richtung von links nach rechts',
+        rlo: 'erzwungene Richtung von rechts nach links',
+        lri: 'Isolierung von links nach rechts',
+        rli: 'Isolierung von rechts nach links',
+        fsi: 'Isolierung nach dem ersten eindeutigen Zeichen',
+        pdi: 'Ende der Isolierung',
+        lrm: 'Links-nach-rechts-Zeichen',
+        rlm: 'Rechts-nach-links-Zeichen',
+        alm: 'arabisches Richtungszeichen',
+        zwsp: 'Leerzeichen ohne Breite',
+        zwnj: 'Trennzeichen ohne Breite',
+        zwj: 'Verbindungszeichen ohne Breite',
+        wj: 'Wortverbinder',
+        bom: 'geschütztes Leerzeichen ohne Breite',
+        softHyphen: 'weiches Trennzeichen',
+        tab: 'Tabulator',
+        lineBreak: 'Zeilenumbruch',
+        carriageReturn: 'Wagenrücklauf',
+        lineSeparator: 'Zeilentrenner',
+        paragraphSeparator: 'Absatztrenner',
+        control: 'Steuerzeichen',
+        format: 'unsichtbares Formatzeichen',
+        blank: 'leerer Buchstabe',
+        invalid: 'defektes Zeichen',
+      },
+    },
+    truncated: 'Gekürzt: {{shown}} von {{total}} Zeichen.',
+    url: {
+      punycode: 'Internationale Adresse in ihrer codierten Form (Punycode).',
+      copy: 'Adresse kopieren',
+      copied: 'In einer Form kopiert, die sich nicht als Link öffnet.',
+      copyFailed: 'Kopieren nicht möglich. Markiere die Adresse und kopiere sie von Hand.',
+    },
+  },
+  sidebar: {
+    label: 'Hauptnavigation',
+    menu: 'Menü',
+    collapse: 'Seitenleiste einklappen',
+    expand: 'Seitenleiste öffnen',
+  },
+  skipLink: {
+    label: 'Zum Hauptinhalt springen',
+  },
+  spinner: {
+    loading: 'Wird geladen',
+  },
+  table: {
+    scrolls: 'Tabelle, seitlich scrollbar',
+  },
+  timeSlots: {
+    full: 'belegt',
+  },
+  toast: {
+    close: 'Ausblenden',
+    region: 'Benachrichtigungen',
+  },
+  weekCalendar: {
+    day: 'Tag',
+    empty: 'Keine Termine',
+    now: 'jetzt',
+    times: '{{start}} bis {{end}}',
+  },
+}
