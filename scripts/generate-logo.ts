@@ -8,7 +8,7 @@
  *   node scripts/generate-logo.ts --check   fail if it is stale (CI)
  */
 import { readFileSync, writeFileSync } from 'node:fs'
-import { assertSafeSvg } from './lib/safe-svg.ts'
+import { assertSafeSvg } from '../packages/ui/src/cli/safe-svg.ts'
 
 export interface Artwork {
   width: number

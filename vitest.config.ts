@@ -39,7 +39,7 @@ export default defineConfig({
       'apps/docs/vitest.config.ts',
     ],
     // `pnpm test:coverage`: line coverage of the unit and browser tests (spec section 12).
-    // security/ and the app foundation must reach 90%; cli/ joins in Phase 7.
+    // security/, the app foundation and cli/ must reach 90%.
     coverage: {
       provider: 'v8',
       include: ['packages/ui/src/**/*.{ts,tsx}'],
@@ -47,6 +47,7 @@ export default defineConfig({
       reporter: ['text-summary', 'text'],
       thresholds: {
         'packages/ui/src/security/**': { lines: 90 },
+        'packages/ui/src/cli/**': { lines: 90 },
         'packages/ui/src/{app,i18n,router,query,store}/**': { lines: 90 },
       },
     },

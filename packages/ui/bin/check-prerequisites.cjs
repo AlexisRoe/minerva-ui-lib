@@ -194,6 +194,35 @@ const CHECKS = {
   },
 }
 
+/* The result for a profile, without printing it. The init and doctor commands use it too. */
+function evaluate(profile) {
+  const results = PROFILES[profile].map(function (name) {
+    return CHECKS[name]()
+  })
+  const ready = results.every(function (r) {
+    return r.status !== 'missing' && r.status !== 'outdated'
+  })
+  return { profile: profile, ready: ready, results: results }
+}
+
+function print(report) {
+  const label = { ok: 'OK      ', warning: 'UPDATE  ', optional: 'OPTIONAL', missing: 'MISSING ', outdated: 'TOO OLD ' }
+  const problems = report.results.filter(function (r) {
+    return r.status === 'missing' || r.status === 'outdated'
+  })
+  console.log('Minerva UI prerequisites (' + report.profile + ')\n')
+  report.results.forEach(function (r) {
+    const needed = r.wanted.indexOf('>=') === 0 ? ' (needs ' + r.wanted + ')' : ''
+    const version = r.found ? r.found + needed : 'not ' + (needed ? 'found' : 'installed') + needed
+    console.log(label[r.status] + '  ' + (r.name + '            ').slice(0, 14) + version)
+    if (r.message) console.log('                          ' + r.message)
+    if (r.fix) console.log('                          Fix: ' + r.fix)
+  })
+  console.log(
+    report.ready ? '\nReady.' : '\nNot ready. Fix the ' + problems.length + ' item(s) marked MISSING or TOO OLD, open a new terminal, and run this again.',
+  )
+}
+
 function usage(message) {
   console.error(message + '\nUsage: check-prerequisites [--profile app|repo|release] [--json]')
   process.exit(2)
@@ -209,30 +238,11 @@ function main(args) {
   }
   if (!Object.prototype.hasOwnProperty.call(PROFILES, profile)) usage('Unknown profile: ' + profile)
 
-  const results = PROFILES[profile].map(function (name) {
-    return CHECKS[name]()
-  })
-  const problems = results.filter(function (r) {
-    return r.status === 'missing' || r.status === 'outdated'
-  })
-  const ready = problems.length === 0
-
-  if (json) {
-    console.log(JSON.stringify({ profile: profile, ready: ready, results: results }, null, 2))
-  } else {
-    const label = { ok: 'OK      ', warning: 'UPDATE  ', optional: 'OPTIONAL', missing: 'MISSING ', outdated: 'TOO OLD ' }
-    console.log('Minerva UI prerequisites (' + profile + ')\n')
-    results.forEach(function (r) {
-      const needed = r.wanted.indexOf('>=') === 0 ? ' (needs ' + r.wanted + ')' : ''
-      const version = r.found ? r.found + needed : 'not ' + (needed ? 'found' : 'installed') + needed
-      console.log(label[r.status] + '  ' + (r.name + '            ').slice(0, 14) + version)
-      if (r.message) console.log('                          ' + r.message)
-      if (r.fix) console.log('                          Fix: ' + r.fix)
-    })
-    console.log(ready ? '\nReady.' : '\nNot ready. Fix the ' + problems.length + ' item(s) marked MISSING or TOO OLD, open a new terminal, and run this again.')
-  }
-  process.exitCode = ready ? 0 : 1
+  const report = evaluate(profile)
+  if (json) console.log(JSON.stringify(report, null, 2))
+  else print(report)
+  process.exitCode = report.ready ? 0 : 1
 }
 
 if (require.main === module) main(process.argv.slice(2))
-module.exports = { NEEDS: NEEDS, parse: parse, atLeast: atLeast, main: main }
+module.exports = { NEEDS: NEEDS, parse: parse, atLeast: atLeast, evaluate: evaluate, print: print, main: main }

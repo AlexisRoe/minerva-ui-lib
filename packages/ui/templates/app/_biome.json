@@ -1,0 +1,6 @@
+{
+  "extends": ["minerva-ui-lib/biome"],
+  "files": {
+    "includes": ["**", "!node_modules", "!dist", "!dist-headers", "!icons.lock.json"]
+  }
+}

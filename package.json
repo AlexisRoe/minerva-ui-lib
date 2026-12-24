@@ -24,14 +24,16 @@
     "check": "node packages/ui/bin/check-prerequisites.cjs --profile repo",
     "dev": "pnpm --filter @minerva/docs dev",
     "check:pinned": "node scripts/check-pinned.mjs",
-    "check:generated": "node scripts/generate-css.ts --check && node scripts/generate-logo.ts --check && node scripts/generate-props.ts --check && node scripts/check-fonts.ts",
+    "check:generated": "node scripts/generate-css.ts --check && node scripts/generate-logo.ts --check && node scripts/generate-props.ts --check && node scripts/generate-templates.ts --check && node scripts/generate-icons.ts --check && node scripts/check-fonts.ts",
     "check:contrast": "node scripts/check-contrast.ts",
     "check:consumer": "node scripts/check-consumer.ts",
+    "check:init": "node scripts/check-init.ts",
     "check:docs-csp": "node scripts/check-docs-csp.ts",
     "check:release": "node scripts/check-release.ts",
     "check:pr": "node scripts/check-pr.ts",
     "screenshots": "node scripts/screenshots.ts",
-    "generate": "node scripts/generate-css.ts && node scripts/generate-logo.ts && node scripts/generate-props.ts",
+    "generate": "node scripts/generate-css.ts && node scripts/generate-logo.ts && node scripts/generate-props.ts && node scripts/generate-templates.ts",
+    "icons": "node scripts/generate-icons.ts",
     "fonts": "pnpm --dir tools/fonts install --frozen-lockfile && node tools/fonts/subset.ts",
     "typecheck": "tsc --noEmit -p tsconfig.json && pnpm -r --if-present typecheck",
     "lint": "biome ci .",
@@ -40,7 +42,7 @@
     "test:coverage": "vitest run --project unit --project browser --coverage",
     "build": "pnpm --filter minerva-ui-lib build",
     "build:docs": "pnpm --filter @minerva/docs build",
-    "verify": "pnpm check:pinned && pnpm check:release && pnpm check:generated && pnpm check:contrast && pnpm typecheck && pnpm lint && pnpm test && pnpm test:coverage && pnpm build && pnpm check:consumer && pnpm build:docs && pnpm check:docs-csp"
+    "verify": "pnpm check:pinned && pnpm check:release && pnpm check:generated && pnpm check:contrast && pnpm typecheck && pnpm lint && pnpm test && pnpm test:coverage && pnpm build && pnpm check:consumer && pnpm check:init && pnpm build:docs && pnpm check:docs-csp"
   },
   "devDependencies": {
     "@biomejs/biome": "catalog:",

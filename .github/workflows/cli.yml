@@ -1,0 +1,43 @@
+# The CLI on macOS and Windows, once a night. People run it on their own computers: paths, links, line
+# endings and drawing icons differ there (spec sections 6.6 and 14, Phase 7).
+#
+# Not on pull requests: these runners are slow to get. ci.yml runs the same tests on Linux.
+# Before merging a risky change to the CLI, start it by hand: gh workflow run cli.yml --ref <branch>
+#
+# Rules for this file: the same as in ci.yml.
+name: CLI on macOS and Windows
+
+on:
+  schedule:
+    - cron: '53 3 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: cli-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  cli:
+    name: CLI (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, windows-2025]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
+        with:
+          node-version-file: .node-version
+          require-lockfile: true
+      - name: Commands, icons and prerequisites
+        run: pnpm test --project unit packages/ui/src/cli tests/prerequisites.test.ts
+      - name: The default icons are current
+        run: node scripts/generate-icons.ts --check

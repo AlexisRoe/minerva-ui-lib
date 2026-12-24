@@ -74,9 +74,14 @@ function checkWorkspace(path) {
 
 /* The Playwright image holds the test browsers, so its tag must match the installed Playwright. */
 function playwrightVersion() {
-  const path = join(root, 'pnpm-workspace.yaml')
-  if (!existsSync(path)) return undefined
-  return /^\s+(['"]?)playwright\1:\s+(['"]?)([^\s'"#]+)\2/m.exec(readFileSync(path, 'utf8'))?.[3]
+  const [workspace, manifest] = ['pnpm-workspace.yaml', 'package.json'].map((file) => {
+    const path = join(root, file)
+    return existsSync(path) ? readFileSync(path, 'utf8') : undefined
+  })
+  const { dependencies, devDependencies } = JSON.parse(manifest ?? '{}')
+  const direct = devDependencies?.playwright ?? dependencies?.playwright
+  if (direct && EXACT.test(direct)) return direct
+  return /^\s+(['"]?)playwright\1:\s+(['"]?)([^\s'"#]+)\2/m.exec(workspace ?? '')?.[3]
 }
 
 function checkImage(path, line, image) {
@@ -84,7 +89,7 @@ function checkImage(path, line, image) {
   const tag = /^mcr\.microsoft\.com\/playwright(?::v([^-@]+))?/.exec(image)
   const wanted = playwrightVersion()
   if (tag && tag[1] !== wanted) {
-    report(path, `line ${line} uses the Playwright image ${tag[1] ?? 'without a version'}, but pnpm-workspace.yaml has ${wanted}`)
+    report(path, `line ${line} uses the Playwright image ${tag[1] ?? 'without a version'}, but this project has ${wanted}`)
   }
 }
 

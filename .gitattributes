@@ -1,0 +1,2 @@
+# The same bytes on every operating system: the icon check compares hashes, and init copies files.
+* text=auto eol=lf

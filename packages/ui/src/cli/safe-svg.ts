@@ -1,4 +1,4 @@
-/* Shared by generate-icons.ts and generate-logo.ts, so both refuse the same files (spec 6.6). */
+/* Shared by the icon generator and scripts/generate-logo.ts, so both refuse the same files (spec 6.6). */
 
 /** Rejects anything in an SVG that could run code, load a file, or render differently elsewhere. */
 export function assertSafeSvg(svg: string): void {

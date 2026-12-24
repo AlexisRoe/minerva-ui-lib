@@ -76,7 +76,15 @@
   },
   "overrides": [
     {
-      "includes": ["packages/ui/bin/check-prerequisites.cjs"],
+      "includes": ["packages/ui/templates/**"],
+      "css": {
+        "formatter": {
+          "quoteStyle": "single"
+        }
+      }
+    },
+    {
+      "includes": ["packages/ui/bin/*.cjs"],
       "linter": {
         "rules": {
           "complexity": {

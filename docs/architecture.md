@@ -34,7 +34,7 @@ flowchart BT
   components["components<br/>base components"]
   minerva["minerva<br/>parts made for Minerva"]
   foundation["app, router, i18n, query, store<br/>app foundation"]
-  node["vite, vitest, headers<br/>run in Node"]
+  node["vite, vitest, headers, cli<br/>run in Node"]
   lib --> security --> components --> minerva
   components --> foundation
 ```
@@ -47,6 +47,9 @@ flowchart BT
 | The props tables in `docs/components/*.md` | From the comments in `src/` | `pnpm generate` |
 | `fonts/` | Subset fonts | `pnpm fonts` |
 | `configs/` | Presets for TypeScript and Biome | hand |
+| `templates/app/` | The files `minerva-ui-lib init` writes. A leading `_` keeps this repository's own tools from reading them | hand, `scripts/check-pinned.mjs` by `pnpm generate` |
+| `templates/public/`, `icons.lock.json` | The default app icons | `pnpm icons` |
+| `tested-versions.json` | The versions `init` gives an app | `pnpm generate` |
 | `docs/` | Markdown that ships with the package | hand |
 | `assets/` | The owner's originals. Not published, never edited | owner |
 
@@ -89,7 +92,7 @@ One source for everyone ([ADR 0010](adr/0010-storybook-and-markdown-docs.md)): S
 | While you work | `pnpm dev`, single tests |
 | Before you push | `pnpm verify` |
 | Pull request | `ci.yml`: the same as `verify`. `security.yml`: CodeQL, vulnerabilities, new dependencies, workflows. `pr-checks.yml`: title and description |
-| Every night | `security.yml` again, because new vulnerabilities appear without a change here |
+| Every night | `security.yml` again, because new vulnerabilities appear without a change here. `cli.yml`: the CLI on macOS and Windows |
 | After a merge | Cloudflare builds and publishes Storybook |
 | A tag `vX.Y.Z` | `release.yml` publishes `docs/releases/vX.Y.Z.md` as the GitHub release |
 

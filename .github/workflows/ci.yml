@@ -66,6 +66,8 @@ jobs:
       - name: Consumer app installs the tarball and runs under the full CSP
         # apps/consumer has its own lockfile; only the tarball's integrity line may differ.
         run: pnpm check:consumer
+      - name: The documented commands turn an empty folder into a working app
+        run: pnpm check:init
       - name: Build Storybook with its headers
         run: pnpm build:docs
       - name: Storybook runs under its CSP
