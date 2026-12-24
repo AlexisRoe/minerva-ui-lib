@@ -295,6 +295,8 @@ export const Rail = OnPaper.extend({
     await expect(getComputedStyle(teams).fontWeight).toBe('500')
     await userEvent.keyboard('{Escape}')
     await waitFor(() => expect(canvas.getByRole('button', { name: 'Insights' })).toHaveFocus())
+    // axe runs after this. It must not meet a menu that is still closing.
+    await waitFor(() => expect(screen.queryByRole('menuitem', { name: 'Teams' })).toBeNull())
   },
 })
 

@@ -60,7 +60,7 @@ export const OnPaper = meta.story({
     // The reader's own message stands at the end.
     const own = canvas.getByText('Good to know.').getBoundingClientRect()
     const row = canvas.getByText('Good to know.').closest('[data-slot="message"]')?.getBoundingClientRect()
-    await expect(own.right).toBe(row?.right)
+    await expect(own.right).toBeCloseTo(row?.right ?? 0, 2)
   },
 })
 

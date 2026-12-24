@@ -10,6 +10,10 @@
       // check-consumer.ts starts the Vite of apps/consumer, a separate pnpm project.
       "ignoreBinaries": ["vite"]
     },
+    "apps/docs": {
+      // vitest.config.ts loads it for Firefox and WebKit only, which knip doesn't see.
+      "entry": [".storybook/patient.ts"]
+    },
     "packages/ui": {
       "ignore": [
         // The owner's originals. Scripts read them as text.

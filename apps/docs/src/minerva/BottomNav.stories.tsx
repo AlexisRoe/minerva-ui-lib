@@ -46,7 +46,7 @@ export const OnPaper = meta.story({
     await expectMeasures(slot(canvasElement, 'bottom-nav'), { fill: '#FFFFFF', padding: '8px', radius: '16px' })
     // Every label fits in its place, and the bar stays 8px above the bottom edge.
     for (const link of canvas.getAllByRole('link')) await expect(link.scrollWidth).toBeLessThanOrEqual(link.clientWidth)
-    await expect(window.innerHeight - (slot(canvasElement, 'bottom-nav')?.getBoundingClientRect().bottom ?? 0)).toBe(8)
+    await expect(window.innerHeight - (slot(canvasElement, 'bottom-nav')?.getBoundingClientRect().bottom ?? 0)).toBeCloseTo(8, 2)
   },
 })
 

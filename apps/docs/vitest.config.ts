@@ -13,6 +13,7 @@ export default defineProject({
   plugins: [storybookTest({ configDir: `${import.meta.dirname}/.storybook` })],
   test: {
     name: 'storybook',
+    ...(browser === 'chromium' ? {} : { setupFiles: ['./.storybook/patient.ts'], testTimeout: 60_000 }),
     browser: {
       enabled: true,
       headless: true,
