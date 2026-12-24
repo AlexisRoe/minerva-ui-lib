@@ -29,7 +29,7 @@ export function HelpContact({ onSave }: { onSave: (address: string) => void }): 
           ref={input}
           type="email"
           name="address"
-          autoComplete="email"
+          autoComplete="off"
           value={address}
           onChange={(event) => {
             setAddress(event.target.value)
@@ -53,6 +53,7 @@ In a real app the words come from your [translations](i18n.md).
 - **Take the error away** as soon as its field changes.
 - **`noValidate`** switches off the browser's own bubbles, which look and read differently everywhere.
 - **Say how to fix it.** `FieldError` starts with "Check this:", so the sentence only needs the rest.
+- **Help the browser fill in** what is about the person typing: `autoComplete="email"` for their own address. For somebody else's, as here, `off`.
 - **Keep what people typed** when the server fails. Say so in an `Alert` with `variant="error"` above the button, and let them try again.
 - **Never disable the submit button** because a field is empty. Nobody learns from it what is missing.
 - **The server decides.** Everything checked in the browser can be bypassed, so the server checks it again.

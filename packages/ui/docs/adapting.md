@@ -83,7 +83,7 @@ Only when no combination of parts does it.
 
 Open an issue when a second app needs the same thing, when a component has a mistake, or when it lacks a variant that belongs to the design. **Don't build a workaround in the app:** it stays there after the library is fixed. Say what people need to do, not only which prop is missing. Until the change is released, take the closest thing that exists.
 
-This also holds for a new look of an existing component, such as a green button or a larger radius. That is a decision about the design, so it is made once, for all apps.
+This also holds for a new look of an existing component, however small. That is a decision about the design, so it is made once, for all apps.
 
 ## Never
 
