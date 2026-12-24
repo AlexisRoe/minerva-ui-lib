@@ -7,7 +7,7 @@
  *   node scripts/generate-manifest.ts           write the file
  *   node scripts/generate-manifest.ts --check   fail if it is stale (CI)
  */
-import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { API } from 'typescript/sync'
 import { colors, fonts, gradients, radius, semantic, semanticKind, shadows, spacing, text, tracking } from '../packages/ui/src/lib/tokens.ts'
@@ -181,15 +181,13 @@ function main(): void {
       tokens: tokens(),
     }
     const wanted = `${JSON.stringify(manifest, null, 2)}\n`
-    const current = existsSync(TARGET) ? readFileSync(TARGET, 'utf8') : ''
-    if (process.argv.includes('--check')) {
-      if (wanted !== current) {
-        console.error('packages/ui/manifest.json is stale. Run: pnpm generate')
-        process.exitCode = 1
-      } else console.log('The manifest is up to date.')
-    } else {
+    if (!process.argv.includes('--check')) {
       writeFileSync(TARGET, wanted)
       console.log(`Wrote manifest.json: ${manifest.components.length} components, ${manifest.tokens.length} tokens, ${Math.round(wanted.length / 1024)} KB.`)
+    } else if (readFileSync(TARGET, 'utf8') === wanted) console.log('The manifest is up to date.')
+    else {
+      console.error('packages/ui/manifest.json is stale. Run: pnpm generate')
+      process.exitCode = 1
     }
   } finally {
     api.close()
