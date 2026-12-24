@@ -37,6 +37,8 @@ export const OnPaper = meta.story({
     await expect(days).toHaveFocus()
     const thumb = days.closest('[data-slot="slider-thumb"]') as HTMLElement
     await expect(getComputedStyle(thumb).outlineWidth).toBe('2px')
+    const track = canvasElement.querySelector('[data-slot=slider-track]') as HTMLElement
+    await expect(getComputedStyle(track).backgroundColor).toBe('rgb(137, 137, 137)')
     await expect(getComputedStyle(thumb).outlineStyle).toBe('solid')
     await userEvent.keyboard('{ArrowRight}')
     await expect(days).toHaveValue('35')

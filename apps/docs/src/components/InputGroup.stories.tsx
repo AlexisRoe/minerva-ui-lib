@@ -67,7 +67,7 @@ export const OnPaper = meta.story({
     await expect(domain).toHaveAccessibleDescription('The part before the dot.')
     await expectMeasures(group, { radius: '12px', fill: '#FFFFFF' })
     // As high as a plain Input.
-    await expect(group?.getBoundingClientRect().height).toBe(42)
+    await expect(group?.getBoundingClientRect().height).toBe(36)
     // One ring, around the group.
     await userEvent.tab()
     await expect(domain).toHaveFocus()
@@ -99,7 +99,7 @@ export const OnMidnight = meta.story({
     await userEvent.tab()
     await expectMeasures(group, {
       fill: '#15142E',
-      shadow: 'rgb(43, 37, 75) 0px 0px 0px 3px, rgb(194, 146, 255) 0px 0px 0px 4px, rgb(12, 6, 30) 0px 0px 0px 1px',
+      shadow: 'rgb(43, 37, 75) 0px 0px 0px 2px, rgb(194, 146, 255) 0px 0px 0px 4px, rgb(12, 6, 30) 0px 0px 0px 1px',
     })
   },
 })
@@ -125,7 +125,7 @@ export const InvalidOnMidnight = meta.story({
     await userEvent.tab()
     const { boxShadow } = getComputedStyle(slot(canvasElement, 'input-group') as Element)
     await expect(boxShadow).toContain('0px 0px 0px 2px inset')
-    await expect(boxShadow).toContain('rgb(43, 37, 75) 0px 0px 0px 3px')
+    await expect(boxShadow).toContain('rgb(43, 37, 75) 0px 0px 0px 2px')
   },
 })
 

@@ -24,9 +24,9 @@ We will use **C**. If people work in it, it is an application: `Sidebar`, conten
 ## Consequences
 
 - **Better:** the first design decision has a rule and an example.
-- **Worse:** eight of the nine views in Storybook show product screens in the website layout. They no longer match.
+- **Worse:** eight of the nine views in Storybook show product screens in the website layout. They no longer matched, and moved to the application layout the same day.
 - **Security and privacy:** none.
-- **Follow-up work:** the owner decides about those views, about a Midnight example of the application layout, and about the names `AppNav` and `AppFooter`, which sound like applications.
+- **Follow-up work:** the owner decides about the names `AppNav` and `AppFooter`, which sound like applications.
 
 ## Evidence
 

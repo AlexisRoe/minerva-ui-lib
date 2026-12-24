@@ -6,7 +6,7 @@ import { ReportEmail } from './ReportEmail.tsx'
 const meta = preview.meta({ title: 'Views/Report an email', parameters: { grounds: ['paper'], ...viewParameters } })
 
 const View = () => (
-  <PageFrame current="Report" report={false}>
+  <PageFrame current="/report" width="narrow">
     <ReportEmail />
   </PageFrame>
 )

@@ -76,7 +76,7 @@ export function NavigationMenuItem(props: NavigationMenuItemProps): ReactElement
 
 const row = cn(
   'flex min-h-9 cursor-pointer items-center gap-2 rounded-md px-3 py-2 text-foreground no-underline select-none pointer-coarse:min-h-11',
-  'font-body text-label font-light transition-colors duration-120 hover:bg-muted',
+  'font-body text-label font-light transition-colors duration-120 hover:bg-accent',
   'in-data-[ground=night]:focus-visible:shadow-focus-ring-night',
   '[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*=size-])]:size-4',
 )
@@ -88,7 +88,7 @@ export function NavigationMenuTrigger({ className, children, ...props }: Navigat
   return (
     <NavigationMenuPrimitive.Trigger
       data-slot="navigation-menu-trigger"
-      className={withClassName(cn(row, 'group data-popup-open:bg-muted data-disabled:pointer-events-none data-disabled:opacity-50'), className)}
+      className={withClassName(cn(row, 'group data-popup-open:bg-accent data-disabled:pointer-events-none data-disabled:opacity-50'), className)}
       {...props}
     >
       {children}

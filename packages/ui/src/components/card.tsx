@@ -24,7 +24,7 @@ export function Card({ className, size = 'default', ...props }: CardProps): Reac
       data-slot="card"
       data-size={size}
       className={cn(
-        'flex flex-col gap-(--card-space) rounded-xl bg-card py-(--card-space) font-body text-body font-light text-card-foreground shadow-card',
+        'flex flex-col gap-(--card-space) rounded-xl bg-card [--behind:var(--card)] py-(--card-space) font-body text-body font-light text-card-foreground shadow-card',
         '[--card-space:--spacing(6)] data-[size=sm]:[--card-space:--spacing(4)]',
         // An image at the top or bottom reaches the edge.
         'has-[>img:first-child]:pt-0 has-[>img:last-child]:pb-0 [&>img:first-child]:rounded-t-xl [&>img:last-child]:rounded-b-xl',

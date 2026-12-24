@@ -4,11 +4,11 @@ import { withClassName } from '../lib/cn.ts'
 
 /*
  * Adapted from shadcn's base-nova Input (shadcn 4.24.1). It takes
- * the button's measurements: 8px by 12px padding and a 12px radius (OPEN-QUESTIONS, P2-3). 16px
+ * the button's measurements: 36px high, 12px at the sides and a 12px radius (OPEN-QUESTIONS, D9). 16px
  * text keeps mobile browsers from zooming. The invalid ring comes from the base layer in styles.css.
  */
 const inputClasses = [
-  'w-full min-w-0 rounded-lg border border-input bg-card px-3 py-2',
+  'w-full min-w-0 rounded-lg border border-input bg-card px-3 py-1.25',
   'font-body text-body font-light text-card-foreground placeholder:text-muted-foreground',
   'min-h-6 pointer-coarse:min-h-11',
   'data-disabled:opacity-50',

@@ -202,7 +202,7 @@ There is no root `.` export. Subpaths keep Node code out of browser bundles and 
 | `--spacing-2` to `--spacing-48` inside `@theme` | They replace Tailwind's scale. `p-4` becomes 4px instead of 16px, `h-10` becomes 10px instead of 40px. `p-6` stays 24px, so the damage is uneven. | Keep the names as plain `:root` variables. **Do not put them in `@theme`.** Tailwind's own 4px scale already covers every value: 10px is `2.5`, 24px is `6`. |
 | `--color-muted` is a text colour | shadcn uses `bg-muted` as a surface, so surfaces turn mid-grey. | Rename Minerva's text token to `--color-ink-muted`. Map shadcn's `muted` to `--color-wash`. |
 | `--leading-body` beside `--text-body` | Tailwind does not pair them. `text-body` sets the size and no line height. | Add `--text-body--line-height` for every text role, and `--text-label--letter-spacing: -0.2px` (also `lead`). |
-| `tailwind-merge` does not know the custom names | `cn('text-label text-white')` silently deletes `text-label`. `rounded-lg rounded-pill` keeps both. | Configure `extendTailwindMerge` with every custom text, radius and shadow name. Unit-test each one. |
+| `tailwind-merge` does not know the custom names | `cn('text-label text-white')` silently deletes `text-label`. `rounded-lg rounded-tool` keeps both. | Configure `extendTailwindMerge` with every custom text, radius and shadow name. Unit-test each one. |
 
 Also:
 
@@ -635,7 +635,7 @@ Storybook (`apps/docs`) is the workshop, the visual reference, the test bench an
 
 **Foundations are generated from the token source, never typed by hand.** Each entry shows a live sample, token name, CSS variable, Tailwind class, value and role. Colour entries add the contrast against each surface they are used on. Typography shows every role in its real font, weight and line height. The icon page is searchable. A token without an entry fails CI.
 
-**Views** show how the parts fit together:
+**Views** show how the parts fit together, in the application layout ([ADR 0034](../adr/0034-application-and-website-layouts.md)). The Outlook task pane has no layout of its own. "Examples / Website" shows the website layout:
 
 | View | Ground | Shows |
 | --- | --- | --- |

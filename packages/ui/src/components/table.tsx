@@ -75,8 +75,18 @@ export function TableHeader(props: TableHeaderProps): ReactElement {
 
 export type TableBodyProps = ComponentProps<'tbody'>
 
+/** Muted text turns to full ink on the hovered row, because it would fall below AA there (ADR 0035). */
 export function TableBody({ className, ...props }: TableBodyProps): ReactElement {
-  return <tbody data-slot="table-body" className={cn('[&_tr:last-child]:border-0 [&_tr]:hover:bg-accent', className)} {...props} />
+  return (
+    <tbody
+      data-slot="table-body"
+      className={cn(
+        '[&_tr:last-child]:border-0 [&_tr]:hover:bg-accent [&_tr]:hover:[--behind:var(--accent)] [&_tr]:hover:[--muted-foreground:var(--accent-foreground)]',
+        className,
+      )}
+      {...props}
+    />
+  )
 }
 
 export type TableFooterProps = ComponentProps<'tfoot'>
@@ -96,7 +106,10 @@ export function TableRow({ className, 'data-selected': selected, ...props }: Tab
     <tr
       data-slot="table-row"
       data-selected={selected === true || selected === '' ? '' : undefined}
-      className={cn('border-b border-border transition-colors duration-120 data-selected:bg-muted', className)}
+      className={cn(
+        'border-b border-border transition-colors duration-120 data-selected:bg-accent data-selected:[--muted-foreground:var(--accent-foreground)] data-selected:[--behind:var(--accent)]',
+        className,
+      )}
       {...props}
     />
   )

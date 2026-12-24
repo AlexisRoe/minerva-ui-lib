@@ -51,6 +51,9 @@ async function check(canvasElement: HTMLElement): Promise<void> {
   const links = nav.getAllByRole('link')
   await expect(links.map((link) => link.getAttribute('aria-label') ?? link.textContent)).toEqual(['Start page', 'Reports', 'March'])
   await expect(getComputedStyle(links[1] as Element).color).toBe(getComputedStyle(nav.getByText('Your parcel is waiting')).color)
+  // As large as all other navigation, and still easy to hit.
+  await expect(getComputedStyle(links[1] as Element).fontSize).toBe('14px')
+  for (const link of links) await expect(link.getBoundingClientRect().height).toBeGreaterThanOrEqual(24)
   for (const link of links) {
     await userEvent.tab()
     await expect(link).toHaveFocus()

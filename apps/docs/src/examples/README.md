@@ -1,8 +1,10 @@
 # Examples
 
-Whole screens after screenshots from the owner, built with the library's components. All names, addresses and figures are invented. The gauge in `Insights.tsx` is a drawing in place of a chart.
+Whole screens, built with the library's components. The app follows screenshots from the owner. All names, addresses and figures are invented. The gauge in `Insights.tsx` is a drawing in place of a chart.
 
 `App.tsx` is one app, shown twice: "Desktop app", and "Desktop app on a phone" at 320px. There the navigation is a bar at the top, and the content a white card with 8px around it.
+
+`Website.stories.tsx` shows the other layout: a product page and a documentation page, with the bar at the top and the footer (DESIGN.md, "Choose the layout"). `AppShell.tsx` is also the frame of the pages under "Views".
 
 ## Not in the library yet
 

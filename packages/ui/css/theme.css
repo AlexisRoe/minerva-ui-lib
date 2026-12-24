@@ -6,43 +6,31 @@
   --color-paper: #F4F4F4;
   --color-panel: #FCFCFC;
   --color-card-sunken: #F5F5F5;
-  --color-card-alt: #F7F7F7;
   --color-wash: #F3F4F6;
   --color-ink: #242424;
   --color-ink-soft: #292929;
-  --color-ink-title: #101010;
   --color-link-ink: #111111;
   --color-ink-muted: #6E6E6E;
   --color-black: #000000;
   --color-white: #FFFFFF;
   --color-link-default: #0000EE;
   --color-rule: rgba(20, 20, 20, 0.15);
-  --color-rule-soft: rgba(20, 20, 20, 0.07);
-  --color-line: #E1E2E3;
-  --color-line-strong: #D3D3D3;
-  --color-line-faint: #EEEEEE;
   --color-slot: #E5E7EB;
   --color-track: #898989;
   --color-control-edge: #898989;
-  --color-selected: #374151;
-  --color-label-muted: #9CA3AF;
   --color-label-dim: #6B7280;
   --color-info: #006FBF;
   --color-info-wash: #EFF6FE;
   --color-error: #C62828;
   --color-error-wash: rgba(198, 40, 40, 0.08);
   --color-marker-wash: #FFF4D6;
-  --color-chip-start: #F7F7F8;
   --color-chip-end: #EAEAEB;
-  --color-chip-ghost: rgba(255, 255, 255, 0.8);
   --color-veil: rgba(36, 36, 36, 0.2);
   --color-step-ink: rgba(20, 20, 20, 0.6);
   --color-night: #0D0C27;
   --color-night-card: #15142E;
   --color-night-bubble: #1D1C3C;
-  --color-night-raised: #2A2947;
   --color-night-chip: #262543;
-  --color-night-chip-alt: #2C2D42;
   --color-night-border: #352F4B;
   --color-violet: #6349EA;
   --color-violet-light: #845CDE;
@@ -53,7 +41,6 @@
   --color-night-info-wash: rgba(0, 111, 191, 0.3);
   --color-violet-pale: #C292FF;
   --color-night-ink: rgba(255, 255, 255, 0.7);
-  --color-night-ink-soft: rgba(255, 255, 255, 0.6);
   --color-night-ink-dim: rgba(255, 255, 255, 0.4);
   --color-night-fill: rgba(255, 255, 255, 0.1);
   --font-display: 'Inter', ui-sans-serif, system-ui, sans-serif;
@@ -91,27 +78,23 @@
   --radius-xs: 2px;
   --radius-sm: 4px;
   --radius-tool: 6px;
-  --radius-chip: 7px;
   --radius-md: 8px;
   --radius-lg: 12px;
   --radius-xl: 16px;
-  --radius-track: 29px;
-  --radius-pill: 100px;
   --radius-full: 9999px;
   --shadow-card: rgba(36, 36, 36, 0.7) 0px 1px 5px -4px, rgba(36, 36, 36, 0.05) 0px 4px 8px 0px;
   --shadow-card-ring: rgba(19, 19, 22, 0.7) 0px 1px 5px -4px, rgba(34, 42, 53, 0.08) 0px 0px 0px 1px, rgba(34, 42, 53, 0.05) 0px 4px 8px 0px;
   --shadow-card-ring-strong: rgba(19, 19, 22, 0.7) 0px 1px 5px -4px, rgba(34, 42, 53, 0.1) 0px 0px 0px 1px, rgba(34, 42, 53, 0.05) 0px 4px 8px 0px;
   --shadow-pill: rgba(34, 42, 53, 0.05) 0px 4px 8px 0px;
   --shadow-inset-dark: rgba(255, 255, 255, 0.15) 0px 2px 0px 0px inset;
-  --shadow-inset-light: rgb(255, 255, 255) 0px 2px 0px 0px inset;
   --shadow-track: rgba(0, 0, 0, 0.16) 0px 1px 1.9px 0px inset;
-  --shadow-tile: rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.06) 0px 0px 2px 0px;
-  --shadow-focus-night: rgb(43, 37, 75) 0px 0px 0px 3px, rgb(194, 146, 255) 0px 0px 0px 4px, rgb(12, 6, 30) 0px 0px 0px 1px;
+  --shadow-focus-night: rgb(43, 37, 75) 0px 0px 0px 2px, rgb(194, 146, 255) 0px 0px 0px 4px, rgb(12, 6, 30) 0px 0px 0px 1px;
 }
 
 /* Semantic classes follow the ground. Card (#FFFFFF) is the Paper value of --card. */
 @theme inline {
   --color-background: var(--background);
+  --color-behind: var(--behind);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
@@ -171,11 +154,7 @@
   --section-lg: 96px;
   --card-padding: 24px;
   --gradient-primary: linear-gradient(#292929, #242424);
-  --gradient-secondary: linear-gradient(#FCFCFC, #FFFFFF);
-  --gradient-tertiary: linear-gradient(#F7F7F8, #EAEAEB);
-  --gradient-panel: linear-gradient(#FFFFFF, #EEEEEE);
   --gradient-violet: linear-gradient(#6349EA, #845CDE);
-  --gradient-violet-deep: linear-gradient(#352F4B, #845CDE);
   --gradient-violet-text: linear-gradient(#6349EA, #C292FF);
 }
 
@@ -184,6 +163,7 @@
 [data-ground='paper'] {
   color-scheme: light;
   --background: #F4F4F4;
+  --behind: #F4F4F4;
   --foreground: #242424;
   --card: #FFFFFF;
   --card-foreground: #242424;
@@ -195,7 +175,7 @@
   --secondary-foreground: #242424;
   --muted: #F3F4F6;
   --muted-foreground: #6E6E6E;
-  --accent: #FCFCFC;
+  --accent: #EAEAEB;
   --accent-foreground: #242424;
   --border: rgba(20, 20, 20, 0.15);
   --input: #898989;
@@ -223,7 +203,7 @@
   --weekday-ink: #6B7280;
   --day-selected-ink: #FFFFFF;
   --toggle-track: #898989;
-  --focus-ring-night: rgb(43, 37, 75) 0px 0px 0px 3px, rgb(194, 146, 255) 0px 0px 0px 4px, rgb(12, 6, 30) 0px 0px 0px 1px;
+  --focus-ring-night: rgb(43, 37, 75) 0px 0px 0px 2px, rgb(194, 146, 255) 0px 0px 0px 4px, rgb(12, 6, 30) 0px 0px 0px 1px;
   --primary-fill: linear-gradient(#292929, #242424);
   --primary-inset: rgba(255, 255, 255, 0.15) 0px 2px 0px 0px inset;
 }
@@ -231,6 +211,7 @@
 [data-ground='night'] {
   color-scheme: dark;
   --background: #0D0C27;
+  --behind: #0D0C27;
   --foreground: #FFFFFF;
   --card: #15142E;
   --card-foreground: #FFFFFF;
@@ -270,7 +251,7 @@
   --weekday-ink: #6B7280;
   --day-selected-ink: #FFFFFF;
   --toggle-track: #898989;
-  --focus-ring-night: rgb(43, 37, 75) 0px 0px 0px 3px, rgb(194, 146, 255) 0px 0px 0px 4px, rgb(12, 6, 30) 0px 0px 0px 1px;
+  --focus-ring-night: rgb(43, 37, 75) 0px 0px 0px 2px, rgb(194, 146, 255) 0px 0px 0px 4px, rgb(12, 6, 30) 0px 0px 0px 1px;
   --primary-fill: linear-gradient(#6349EA, #845CDE);
   --primary-inset: none;
 }

@@ -9,7 +9,7 @@ import { Input, type InputProps } from './input.tsx'
  */
 const fileClasses = [
   'cursor-pointer p-1 text-label text-muted-foreground data-disabled:cursor-default',
-  'file:mr-3 file:cursor-pointer file:rounded-md file:border-0 file:bg-secondary-on-card file:px-3 file:py-1.5',
+  'file:mr-3 file:cursor-pointer file:rounded-md file:border-0 file:bg-secondary-on-card file:px-3 file:py-0.75',
   'file:font-body file:text-label file:font-light file:text-secondary-foreground pointer-coarse:file:min-h-9',
 ].join(' ')
 

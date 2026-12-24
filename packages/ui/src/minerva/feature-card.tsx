@@ -13,7 +13,11 @@ export type FeatureCardProps = ComponentProps<'div'>
 /** Introduces one thing: a capability, a team summary, a lesson. Copy first, a product view beneath. */
 export function FeatureCard({ className, ...props }: FeatureCardProps): ReactElement {
   return (
-    <div data-slot="feature-card" className={cn('flex min-w-0 flex-col gap-8 rounded-xl bg-card p-6 text-card-foreground shadow-card', className)} {...props} />
+    <div
+      data-slot="feature-card"
+      className={cn('flex min-w-0 flex-col gap-8 rounded-xl bg-card [--behind:var(--card)] p-6 text-card-foreground shadow-card', className)}
+      {...props}
+    />
   )
 }
 

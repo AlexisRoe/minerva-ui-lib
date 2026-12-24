@@ -49,7 +49,7 @@ function Empty({ filtered, onClear }: { filtered: boolean; onClear: () => void }
 
 function Loading() {
   return (
-    <div role="status" className="flex flex-col gap-3 p-6">
+    <div role="status" className="flex flex-col gap-3">
       <Text size="label">Loading emails</Text>
       {['one', 'two', 'three'].map((row) => (
         <Skeleton key={row} className="h-9" />
@@ -93,39 +93,37 @@ function List({ load }: { load: () => Promise<readonly Email[]> }) {
           </SelectContent>
         </Select>
       </div>
-      <div className="rounded-xl bg-card shadow-card">
+      <div>
         {!shown && <Loading />}
         {shown?.length === 0 && <Empty filtered={(data?.length ?? 0) > 0} onClear={clear} />}
         {shown && shown.length > 0 && (
-          <div className="p-4">
-            <Table aria-label="Emails in quarantine" className="min-w-xl">
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Subject</TableHead>
-                  <TableHead>Sender</TableHead>
-                  <TableHead>Reason</TableHead>
-                  <TableHead>Decision</TableHead>
+          <Table aria-label="Emails in quarantine" className="min-w-xl">
+            <TableHeader>
+              <TableRow>
+                <TableHead>Subject</TableHead>
+                <TableHead>Sender</TableHead>
+                <TableHead>Reason</TableHead>
+                <TableHead>Decision</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {shown.map((email) => (
+                <TableRow key={email.id}>
+                  <TableCell>
+                    <UntrustedText text={email.subject} maxLength={80} />
+                  </TableCell>
+                  <TableCell className="wrap-anywhere">
+                    <UntrustedEmailAddress address={email.address} maxLength={80} />
+                  </TableCell>
+                  <TableCell>{email.reason}</TableCell>
+                  <TableCell>
+                    {/* Named by its number: the subject is the attacker's text. */}
+                    <Link href={`/quarantine/${email.id}`}>Review {email.id}</Link>
+                  </TableCell>
                 </TableRow>
-              </TableHeader>
-              <TableBody>
-                {shown.map((email) => (
-                  <TableRow key={email.id}>
-                    <TableCell>
-                      <UntrustedText text={email.subject} maxLength={80} />
-                    </TableCell>
-                    <TableCell className="wrap-anywhere">
-                      <UntrustedEmailAddress address={email.address} maxLength={80} />
-                    </TableCell>
-                    <TableCell>{email.reason}</TableCell>
-                    <TableCell>
-                      {/* Named by its number: the subject is the attacker's text. */}
-                      <Link href={`/quarantine/${email.id}`}>Review {email.id}</Link>
-                    </TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </div>
+              ))}
+            </TableBody>
+          </Table>
         )}
       </div>
     </>
@@ -137,7 +135,7 @@ function View({ load = () => Promise.resolve(quarantined) }: { load?: () => Prom
   const [client] = useState(() => createQueryClient())
   return (
     <MinervaProviders queryClient={client} toast={false} errorBoundary={false}>
-      <PageFrame current="Respond" report={false}>
+      <PageFrame current="/quarantine" width="full">
         <List load={load} />
       </PageFrame>
     </MinervaProviders>

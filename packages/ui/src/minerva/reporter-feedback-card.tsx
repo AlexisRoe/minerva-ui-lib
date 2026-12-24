@@ -25,7 +25,10 @@ export function ReporterFeedbackCard({ sender, avatar, thanks, outcome, recommen
   return (
     <div
       data-slot="reporter-feedback-card"
-      className={cn('flex flex-col gap-3 rounded-lg bg-sunken p-4 font-body text-body font-light text-foreground shadow-card-ring-strong', className)}
+      className={cn(
+        'flex flex-col gap-3 rounded-lg bg-sunken [--behind:var(--sunken)] p-4 font-body text-body font-light text-foreground shadow-card-ring-strong',
+        className,
+      )}
       {...props}
     >
       <div className="flex items-center gap-2.5">

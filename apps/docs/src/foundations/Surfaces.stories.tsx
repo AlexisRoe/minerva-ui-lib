@@ -30,7 +30,10 @@ function Surfaces() {
 
 function FocusRings() {
   return (
-    <Page title="Focus rings" intro="Paper: a 2px Ink outline at 2px offset. Midnight: the three-ring stack. Press Tab to see the ring on the button below.">
+    <Page
+      title="Focus rings"
+      intro="Paper: a 2px Ink outline at 2px offset. Midnight: a 2px Violet Pale line after a 2px gap. Press Tab to see the ring on the button below."
+    >
       <div className="flex flex-col items-start gap-4 rounded-xl bg-card p-6 shadow-card">
         <button type="button" className="rounded-lg bg-primary px-3 py-2 text-label text-primary-foreground">
           Focus me

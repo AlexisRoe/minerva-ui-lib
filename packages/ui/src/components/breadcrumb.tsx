@@ -27,7 +27,7 @@ export function BreadcrumbList({ className, ...props }: BreadcrumbListProps): Re
   return (
     <ol
       data-slot="breadcrumb-list"
-      className={cn('flex flex-wrap items-center gap-1.5 font-body text-body font-light wrap-break-word text-foreground', className)}
+      className={cn('flex flex-wrap items-center gap-1.5 font-body text-label font-light wrap-break-word text-foreground', className)}
       {...props}
     />
   )

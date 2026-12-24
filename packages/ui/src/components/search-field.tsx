@@ -59,7 +59,7 @@ export function SearchField({ className, ref, value, defaultValue = '', onValueC
             // The button disappears, so focus goes back to the text.
             input.current?.focus()
           }}
-          className="absolute top-1/2 right-1 flex size-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground pointer-coarse:right-0 pointer-coarse:size-11"
+          className="absolute top-1/2 right-1 flex size-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground pointer-coarse:right-0 pointer-coarse:size-11"
         >
           <X aria-hidden="true" focusable="false" strokeWidth={1.5} absoluteStrokeWidth className="size-4" />
         </button>

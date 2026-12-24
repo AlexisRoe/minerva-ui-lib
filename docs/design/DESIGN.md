@@ -51,7 +51,7 @@ There are two layouts. Decide this first, because it settles navigation, density
 | Content | One card that fills the window and scrolls by itself | Bands over the full width, then `AppFooter` |
 | Density | Compact: lists, tables, hairlines | Spacious: one idea for each band |
 | Leave out | Hero, `EyebrowPill`, `GridRails`, `AppFooter` | `Sidebar`, `BottomNav` |
-| See in Storybook | **Examples / Desktop app**, **Desktop app on a phone** | **Patterns / Navigation and page frame** |
+| See in Storybook | **Examples / Desktop app**, **Desktop app on a phone**, every page under **Views** | **Examples / Website** |
 
 Don't mix the two in one product area. A website may link into an application; the frame changes there.
 
@@ -71,7 +71,7 @@ Don't mix the two in one product area. A website may link into an application; t
 
 - **Frame.** The navigation stands on the ground without a surface of its own. The content is one card with a narrow margin of ground around it.
 - **Navigation.** Every place has an icon and a label. Two levels at most; a third belongs on the page as `Tabs`. Settings stand at the bottom. The sidebar is open on wide windows, a rail of icons on medium ones and a drawer on phones.
-- **Inside the card.** The content already lies on a card, so don't fill it with more shadowed cards. Separate things with space, hairlines and quiet fills. `StatCard` is made for this place.
+- **Inside the card.** The content already lies on a card, so don't fill it with more shadowed cards. Separate things with space, hairlines and quiet fills. `StatCard` is made for this place. White tiles, such as `TopicTile`, stand on a quiet frame. A quoted email keeps its own card, because the edge is what marks it as foreign.
 - **Page title.** One `h1`, in the `h3` or `title` size. Large headlines belong to websites.
 - **Width follows the task:**
 
@@ -153,9 +153,10 @@ Passing the contrast check does not make an application conform to WCAG. That al
 
 ## 7. Typography
 
-Inter for everything, Roboto Mono for technical values and step numerals. The system has two voices:
+Inter for everything, Roboto Mono for technical values and step numerals. The system has two voices, and a small step between them:
 
 - **It states:** semibold, in the display sizes. Headlines, titles, figures.
+- **It names:** medium, from `caption` to `body`. Small titles, such as those of an alert, a toast or an accordion; names, column headings and captions; the current place.
 - **It explains:** light. Paragraphs, labels, buttons, navigation.
 
 | Size | For |
@@ -169,7 +170,7 @@ Inter for everything, Roboto Mono for technical values and step numerals. The sy
 | `caption` | Short additions. Never essential information. |
 
 - Don't set the display style below the `title` size.
-- Heavier weights are for captions and product data, such as names, column headings and numerals. Running text stays light.
+- Never set running text in medium or semibold. If everything is heavy, nothing is named.
 - Leave letter spacing to the size token.
 - Choose a heading level by the outline of the page, then a size by its look.
 
@@ -177,7 +178,7 @@ Inter for everything, Roboto Mono for technical values and step numerals. The sy
 
 **Space.** Steps of 4px, plus 10px as the default gap between small things. Less space inside a group than around it. Use `Stack` for gaps.
 
-**Radius.** The larger the thing, the larger the radius. A shape inside another one has the smaller radius.
+**Radius.** The larger the thing, the larger the radius. A shape inside another one has the smaller radius: the outer radius minus the gap, so the corners run parallel.
 
 | Token | For |
 | --- | --- |
@@ -193,13 +194,16 @@ Inter for everything, Roboto Mono for technical values and step numerals. The sy
 
 | State | How it shows |
 | --- | --- |
-| Hover | One visible step in the fill. Never the only sign that something can be pressed. |
+| Hover | One visible step in the fill: `accent`, the same for every quiet control, row and option. Muted text turns to full ink on it. Never the only sign that something can be pressed. |
 | Pressed | The button moves down slightly |
-| Current place | Quiet fill and a heavier label |
-| On, selected | The reversed ground |
+| Current place | The fill of hover and a heavier label |
+| Selected row | The fill of hover and a checked checkbox |
+| On, chosen | The reversed ground |
 | Disabled | Dimmed, with the reason beside it in full contrast. Prefer an enabled control that explains. |
 | Invalid | Red ring, icon, and a message that starts with "Check this:" |
 | Loading | `Skeleton` for content, `Spinner` for an action, words when it takes long |
+
+Hover passes, so it needs only the fill. What lasts has a second sign, because the fill alone would look like hover.
 
 Fills and small popups change in 120ms. Things that travel, such as a drawer or a toast, take 200ms. Motion explains where something came from; it never decorates.
 
@@ -233,7 +237,7 @@ An error page says what happened and what to do next, never the technical detail
 
 1. **Check that it is needed.** Can existing components be composed? Two uses in different places are a reason, one is not.
 2. **Start from shadcn** and Base UI: same names, same behaviour. Write down every deviation and its reason.
-3. **Use semantic tokens only.** If none fits, take the closest and add a line to [`OPEN-QUESTIONS.md`](OPEN-QUESTIONS.md). Never invent a value.
+3. **Use semantic tokens only.** If none fits, take the closest and add a line to [`OPEN-QUESTIONS.md`](OPEN-QUESTIONS.md). Never invent a value. A component with its own surface also sets `--behind` to that colour.
 4. **Design every state:** default, hover, focus, pressed, on, disabled, invalid, loading, empty, long text.
 5. **Check both grounds** at 320px and 1280px, on the ground and on a card.
 6. **Decide what is hostile.** Content from outside goes through `/security`, and such a component takes strings, not children.

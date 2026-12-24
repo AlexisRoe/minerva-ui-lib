@@ -118,6 +118,10 @@ export const OpenOnPaper = meta.story({
   render: () => <Actions />,
   play: async ({ canvasElement }) => {
     await openWithKeyboard(canvasElement)
+    // The shared hover fill, and full ink for the muted shortcut on it (ADR 0035).
+    await waitFor(() => expect(item(/Copy link/)).toHaveFocus())
+    await expect(getComputedStyle(item(/Copy link/)).backgroundColor).toBe('rgb(234, 234, 235)')
+    await expect(getComputedStyle(screen.getByText('Ctrl C')).color).toBe('rgb(36, 36, 36)')
     await userEvent.keyboard('{End}')
     await waitFor(() => expect(item('Delete email')).toHaveFocus())
     await expect(getComputedStyle(item('Delete email')).color).toBe('rgb(198, 40, 40)')

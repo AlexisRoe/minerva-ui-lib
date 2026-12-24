@@ -31,7 +31,7 @@ Always inside a `Field`, so it has a label:
 
 Every prop of `<input>`, plus `className` as a string or a function of state. Inside a `Field` it takes the field's `data-invalid`, `data-disabled`, `data-touched`, `data-dirty`, `data-filled` and `data-focused`.
 
-Text is 16px, so mobile browsers do not zoom in. The field is a card-coloured box with a 12px radius and the button's padding.
+Text is 16px, so mobile browsers do not zoom in. The field is a card-coloured box with the height and the radius of a button, so both line up in a row.
 
 ## How do I adapt it?
 

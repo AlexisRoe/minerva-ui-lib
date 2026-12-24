@@ -36,7 +36,7 @@ import { Avatar, AvatarFallback, AvatarGroup, AvatarGroupCount, AvatarImage } fr
 
 ## How do I adapt it?
 
-1. In a group on another surface than the page or a `Card`, set the edge colour: `className="[--behind:var(--popover)]"`.
+1. The edges in a group take the colour of the surface behind them. On a surface of your own, set it there: `className="bg-muted [--behind:var(--muted)]"`.
 2. For someone without initials, leave it empty: `<AvatarFallback />`.
 
 ## What must stay as it is, and why?

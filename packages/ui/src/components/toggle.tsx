@@ -15,7 +15,7 @@ export const toggleVariants: (props?: { variant?: ToggleVariant | undefined }) =
   [
     'inline-flex min-h-9 min-w-9 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-lg px-2.5 py-2 whitespace-nowrap select-none',
     'font-body text-label font-light text-foreground transition-colors duration-120 pointer-coarse:min-h-11 pointer-coarse:min-w-11',
-    'not-data-pressed:hover:bg-muted data-pressed:bg-foreground data-pressed:text-background',
+    'not-data-pressed:hover:bg-accent data-pressed:bg-foreground data-pressed:text-background',
     'in-data-[ground=night]:focus-visible:shadow-focus-ring-night',
     'data-disabled:pointer-events-none data-disabled:opacity-50',
     '[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*=size-])]:size-4',

@@ -64,7 +64,7 @@ export function EmailSummaryCard({
         data-slot="email-summary-card-email"
         aria-labelledby={label}
         className={cn(
-          'flex min-w-0 flex-col gap-3 rounded-xl bg-card p-6 text-card-foreground shadow-card-ring',
+          'flex min-w-0 flex-col gap-3 rounded-xl bg-card [--behind:var(--card)] p-6 text-card-foreground shadow-card-ring',
           // The ring of the shadow cannot be seen on Midnight. The hairline there is the List Popup's.
           'in-data-[ground=night]:shadow-card in-data-[ground=night]:ring-1 in-data-[ground=night]:ring-border',
         )}

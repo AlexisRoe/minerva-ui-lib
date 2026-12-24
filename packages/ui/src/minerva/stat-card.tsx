@@ -11,7 +11,9 @@ export type StatCardProps = ComponentProps<'div'>
 
 /** One figure and what it means. */
 export function StatCard({ className, ...props }: StatCardProps): ReactElement {
-  return <div data-slot="stat-card" className={cn('flex min-w-0 flex-col rounded-xl bg-muted p-1 text-foreground', className)} {...props} />
+  return (
+    <div data-slot="stat-card" className={cn('flex min-w-0 flex-col rounded-xl bg-muted [--behind:var(--muted)] p-1 text-foreground', className)} {...props} />
+  )
 }
 
 export type StatCardHeaderProps = ComponentProps<'div'>
@@ -25,7 +27,7 @@ export type StatCardTitleProps = useRender.ComponentProps<'div'>
 
 /** What is counted. Make it a heading of the right level: `render={(props) => <h2 {...props} />}`. */
 export function StatCardTitle({ className, render, ref, ...props }: StatCardTitleProps): ReactElement | null {
-  const titleProps = { 'data-slot': 'stat-card-title', ...props, className: cn('font-body text-lead font-semibold', className) }
+  const titleProps = { 'data-slot': 'stat-card-title', ...props, className: cn('font-body text-lead font-light', className) }
   return useRender({ defaultTagName: 'div', render, ref, props: titleProps })
 }
 
@@ -43,7 +45,7 @@ export function StatCardContent({ className, ...props }: StatCardContentProps): 
   return (
     <div
       data-slot="stat-card-content"
-      className={cn('flex min-w-0 flex-1 flex-col gap-4 rounded-xl bg-card p-5 text-card-foreground ring-1 ring-border', className)}
+      className={cn('flex min-w-0 flex-1 flex-col gap-4 rounded-lg bg-card [--behind:var(--card)] p-5 text-card-foreground ring-1 ring-border', className)}
       {...props}
     />
   )

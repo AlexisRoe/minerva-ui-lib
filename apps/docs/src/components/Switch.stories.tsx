@@ -46,7 +46,7 @@ export const OnPaper = meta.story({
     const addon = canvas.getByRole('switch', { name: 'Outlook add-on' })
     await expect(addon).toHaveAttribute('aria-checked', 'false')
     await expect(getComputedStyle(addon).backgroundColor).toBe('rgb(137, 137, 137)')
-    await expect(getComputedStyle(addon).borderTopLeftRadius).toBe('29px')
+    await expect(getComputedStyle(addon).borderTopLeftRadius).toBe('9999px')
     await userEvent.tab()
     await expect(addon).toHaveFocus()
     await expect(getComputedStyle(addon).outlineWidth).toBe('2px')

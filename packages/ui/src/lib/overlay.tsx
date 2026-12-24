@@ -14,12 +14,15 @@ export const backdropClass: string = cn('fixed inset-0 z-50 bg-overlay', fade)
 /** The centred panel: a white card on Paper, Night Card on Midnight. */
 export const panelClass: string = cn(
   'fixed top-1/2 left-1/2 z-50 grid w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 gap-4',
-  'rounded-xl bg-popover p-6 text-popover-foreground shadow-card',
+  'rounded-xl bg-popover [--behind:var(--popover)] p-6 text-popover-foreground shadow-card',
   fadeAndZoom,
 )
 
 /** A small panel placed next to its trigger: card shadow and hairline ring. */
-export const popupClass: string = cn('origin-(--transform-origin) rounded-lg bg-popover text-popover-foreground shadow-card ring-1 ring-border', fadeAndZoom)
+export const popupClass: string = cn(
+  'origin-(--transform-origin) rounded-lg bg-popover [--behind:var(--popover)] text-popover-foreground shadow-card ring-1 ring-border',
+  fadeAndZoom,
+)
 
 export const headerClass = 'flex flex-col gap-2'
 /** Stacked on narrow screens, the last action on top; in a row from 640px. */

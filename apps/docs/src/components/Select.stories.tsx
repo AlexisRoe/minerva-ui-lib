@@ -59,6 +59,7 @@ export const OnPaper = meta.story({
     const finance = screen.getByRole('option', { name: 'Finance' })
     await waitFor(() => expect(finance).toHaveFocus())
     await expect(getComputedStyle(finance).outlineStyle).toBe('solid')
+    await expect(getComputedStyle(finance).backgroundColor).toBe('rgb(234, 234, 235)')
     await userEvent.keyboard('{ArrowDown}')
     await waitFor(() => expect(screen.getByRole('option', { name: 'Sales' })).toHaveFocus())
     await userEvent.keyboard('{Enter}')

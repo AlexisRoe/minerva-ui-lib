@@ -1,6 +1,6 @@
 import { Checkbox } from 'minerva-ui-lib/components/checkbox'
 import { Table, TableBody, TableCaption, TableCell, TableFooter, TableHead, TableHeader, TableRow } from 'minerva-ui-lib/components/table'
-import { expect, userEvent, within } from 'storybook/test'
+import { expect, userEvent, waitFor, within } from 'storybook/test'
 import preview from '../../.storybook/preview.tsx'
 
 const meta = preview.meta({
@@ -88,6 +88,13 @@ export const Selected = meta.story({
     const row = within(canvasElement).getByRole('row', { name: /Your parcel/ })
     await expect(row).toHaveAttribute('data-selected')
     await expect(within(row).getByRole('checkbox')).toBeChecked()
+    // As strong as hover, so a row under the pointer never stands out more than a selected one.
+    const probe = document.createElement('div')
+    probe.className = 'bg-accent'
+    canvasElement.append(probe)
+    const fill = getComputedStyle(probe).backgroundColor
+    probe.remove()
+    await waitFor(() => expect(getComputedStyle(row).backgroundColor).toBe(fill))
   },
 })
 

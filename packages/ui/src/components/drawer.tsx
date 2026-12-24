@@ -102,7 +102,7 @@ export function DrawerContent({ className, children, showCloseButton = true, ...
             cn(
               // Focus starts on the panel itself, so long content isn't scrolled to its first button.
               // The panel is no control, so it shows no ring; everything inside keeps its own.
-              'absolute flex bg-popover text-popover-foreground shadow-card outline-none',
+              'absolute flex bg-popover [--behind:var(--popover)] text-popover-foreground shadow-card outline-none',
               // Follows the finger; the slide in and out sets `translate`, so the two don't clash.
               'transform-[translate3d(var(--drawer-swipe-movement-x,0px),var(--drawer-swipe-movement-y,0px),0)] transition-[translate,transform] duration-200 data-swiping:duration-0',
               sides[swipeDirection],

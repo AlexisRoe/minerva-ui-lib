@@ -30,7 +30,7 @@ export function SelectTrigger({ className, children, ...props }: SelectTriggerPr
       data-slot="select-trigger"
       className={withClassName(
         cn(
-          'flex w-full min-w-0 cursor-pointer items-center justify-between gap-2 rounded-lg border border-input bg-card px-3 py-2 text-left',
+          'flex w-full min-w-0 cursor-pointer items-center justify-between gap-2 rounded-lg border border-input bg-card px-3 py-1.25 text-left',
           'font-body text-body font-light text-card-foreground data-placeholder:text-muted-foreground',
           'min-h-6 pointer-coarse:min-h-11',
           'data-disabled:cursor-default data-disabled:opacity-50',
@@ -85,7 +85,7 @@ export function SelectContent({
           className={withClassName(
             cn(
               'relative max-h-(--available-height) w-(--anchor-width) min-w-36 origin-(--transform-origin) overflow-x-hidden overflow-y-auto',
-              'rounded-lg bg-popover text-popover-foreground shadow-card ring-1 ring-border',
+              'rounded-lg bg-popover [--behind:var(--popover)] text-popover-foreground shadow-card ring-1 ring-border',
               'transition-[opacity,scale] duration-120 data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0',
               // Lying over the trigger, it must not zoom away from the text it lines up with.
               'data-[side=none]:transition-none data-[side=none]:data-starting-style:scale-100',
@@ -117,7 +117,7 @@ export function SelectItem({ className, children, ...props }: SelectItemProps): 
       className={withClassName(
         cn(
           'relative flex w-full cursor-default items-center gap-2 rounded-md py-1.5 pr-8 pl-2 select-none pointer-coarse:min-h-11',
-          'font-body text-body font-light -outline-offset-2 data-highlighted:bg-muted data-disabled:pointer-events-none data-disabled:opacity-50',
+          'font-body text-body font-light -outline-offset-2 data-highlighted:bg-accent data-highlighted:[--muted-foreground:var(--accent-foreground)] data-disabled:pointer-events-none data-disabled:opacity-50',
         ),
         className,
       )}

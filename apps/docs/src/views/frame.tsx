@@ -1,10 +1,11 @@
 /* What every view shares: the page around it, invented data, and the checks of the Phase 6 gate. */
-import { Container } from 'minerva-ui-lib/components/container'
-import { SkipLink } from 'minerva-ui-lib/components/skip-link'
+import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from 'minerva-ui-lib/components/breadcrumb'
 import { createToastManager, Toaster, useToastManager } from 'minerva-ui-lib/components/toast'
+import { BookOpenIcon, ChartColumnIcon, FlagIcon, InboxIcon, MessageCircleIcon, SearchIcon, SettingsIcon } from 'minerva-ui-lib/icons'
 import { type ReactElement, type ReactNode, useState } from 'react'
 import { expect } from 'storybook/test'
-import { Footer, Navigation, type SectionName } from '../minerva/parts.tsx'
+import { AppShell } from '../examples/AppShell.tsx'
+import type { NavEntry } from '../examples/navigation.tsx'
 
 /** Each story has its own toasts. An app uses the ones of MinervaProviders. */
 export function Toasts({ children }: { children: ReactNode }): ReactElement {
@@ -30,18 +31,55 @@ export function useUndoToast(): (title: string, description: string, undo: () =>
   }
 }
 
-/** `report={false}` where the view has its own primary action, because a view has only one. */
-export function PageFrame({ current, report = true, children }: { current: SectionName; report?: boolean; children: ReactNode }): ReactElement {
+/* What employees need, then what administrators need. An app shows only what a role may open. */
+const groups: readonly (readonly NavEntry[])[] = [
+  [
+    { label: 'Report', href: '/report', icon: <FlagIcon size={20} /> },
+    { label: 'My reports', href: '/my-reports', icon: <MessageCircleIcon size={20} /> },
+    { label: 'Lessons', href: '/lessons', icon: <BookOpenIcon size={20} /> },
+  ],
+  [
+    { label: 'Inspect', href: '/inspect', icon: <SearchIcon size={20} /> },
+    { label: 'Quarantine', href: '/quarantine', icon: <InboxIcon size={20} /> },
+    { label: 'Teams', href: '/teams', icon: <ChartColumnIcon size={20} /> },
+  ],
+]
+const footer: readonly NavEntry[] = [{ label: 'Settings', href: '/settings', icon: <SettingsIcon size={20} /> }]
+
+/** The width follows the task (DESIGN.md, Choose the layout): read, compare, or a wide table. */
+const widths = { narrow: 'max-w-2xl', medium: 'max-w-5xl', full: '' }
+
+interface PageFrameProps {
+  /** The page people are on. It marks the entry it belongs to. */
+  current: string
+  width?: keyof typeof widths
+  /** For a page below another one: the page above, and the name of this one. */
+  trail?: { label: string; href: string; here: string }
+  children: ReactNode
+}
+
+/** The application layout. The links of the navigation lead nowhere, because each view is one page. */
+export function PageFrame({ current, width = 'medium', trail, children }: PageFrameProps): ReactElement {
   return (
     <Toasts>
-      <SkipLink />
-      <Container className="flex min-h-svh flex-col gap-12 py-4">
-        <Navigation current={current} report={report} />
-        <main id="main" className="flex flex-1 flex-col gap-8">
+      <AppShell current={current} onNavigate={() => undefined} groups={groups} footer={footer}>
+        <div className={`mx-auto flex flex-col gap-8 p-4 pt-8 md:p-8 ${widths[width]}`}>
+          {trail && (
+            <Breadcrumb>
+              <BreadcrumbList>
+                <BreadcrumbItem>
+                  <BreadcrumbLink href={trail.href}>{trail.label}</BreadcrumbLink>
+                </BreadcrumbItem>
+                <BreadcrumbSeparator />
+                <BreadcrumbItem>
+                  <BreadcrumbPage>{trail.here}</BreadcrumbPage>
+                </BreadcrumbItem>
+              </BreadcrumbList>
+            </Breadcrumb>
+          )}
           {children}
-        </main>
-        <Footer />
-      </Container>
+        </div>
+      </AppShell>
     </Toasts>
   )
 }
@@ -61,6 +99,8 @@ export async function expectView(width: 320 | 1280): Promise<void> {
   await expect(visible('h1')).toHaveLength(1)
   await expect(visible('main')).toHaveLength(1)
   await expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(width)
+  // The content of an application scrolls by itself, so the page would not show that it is too wide.
+  for (const main of visible('main')) await expect(main.scrollWidth).toBeLessThanOrEqual(main.clientWidth)
 }
 
 export interface Email {

@@ -34,7 +34,9 @@ async function check(canvasElement: HTMLElement): Promise<void> {
   await expect(known).toHaveAttribute('aria-valuenow', '60')
   await expect(known).toHaveAttribute('aria-valuetext', '60%')
   await expect(canvas.getByText('60%')).toBeVisible()
-  await expect(known.querySelector('[data-slot=progress-track]')?.getBoundingClientRect().height).toBe(8)
+  const track = known.querySelector('[data-slot=progress-track]') as HTMLElement
+  await expect(track.getBoundingClientRect().height).toBe(4)
+  await expect(getComputedStyle(track).backgroundColor).toBe('rgb(137, 137, 137)')
   await expect(canvas.getByRole('progressbar', { name: 'Lessons' })).toHaveAttribute('aria-valuetext', '3 of 5 lessons')
   const unknown = canvas.getByRole('progressbar', { name: 'Waiting for the server' })
   await expect(unknown).not.toHaveAttribute('aria-valuenow')

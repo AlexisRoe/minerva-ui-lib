@@ -18,7 +18,7 @@ import {
 } from 'minerva-ui-lib/components/sidebar'
 import { SkipLink } from 'minerva-ui-lib/components/skip-link'
 import { Fragment, type MouseEvent, type ReactElement, type ReactNode } from 'react'
-import { footer, groups, type NavEntry } from './navigation.tsx'
+import { footer as exampleFooter, groups as exampleGroups, type NavEntry } from './navigation.tsx'
 
 interface AppShellProps {
   current: string
@@ -26,6 +26,10 @@ interface AppShellProps {
   onNavigate: (href: string) => void
   /** Without it the width of the window decides. */
   defaultOpen?: boolean
+  /** The entries, in groups with a line between them. */
+  groups?: readonly (readonly NavEntry[])[]
+  /** The entries at the bottom. */
+  footer?: readonly NavEntry[]
   children: ReactNode
 }
 
@@ -35,7 +39,7 @@ function Brand(): ReactElement {
 }
 
 /** A desktop application: navigation left, content right. */
-export function AppShell({ current, onNavigate, defaultOpen, children }: AppShellProps): ReactElement {
+export function AppShell({ current, onNavigate, defaultOpen, groups = exampleGroups, footer = exampleFooter, children }: AppShellProps): ReactElement {
   const go = (href: string) => ({
     href,
     // A page below, such as one booking, marks the entry it belongs to.

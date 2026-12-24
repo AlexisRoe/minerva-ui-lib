@@ -36,7 +36,7 @@ export function NumberFieldInput({ className, ...props }: NumberFieldInputProps)
       aria-roledescription={t('numberField.role')}
       className={withClassName(
         cn(
-          'w-full min-w-0 rounded-lg border border-input bg-card px-11 py-2 text-center tabular-nums pointer-coarse:px-12',
+          'w-full min-w-0 rounded-lg border border-input bg-card px-11 py-1.25 text-center tabular-nums pointer-coarse:px-12',
           'font-body text-body font-light text-card-foreground placeholder:text-muted-foreground',
           'min-h-6 pointer-coarse:min-h-11 data-disabled:opacity-50',
         ),
@@ -48,7 +48,7 @@ export function NumberFieldInput({ className, ...props }: NumberFieldInputProps)
 }
 
 const step = [
-  'absolute top-1/2 flex size-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-md text-foreground hover:bg-muted pointer-coarse:size-11',
+  'absolute top-1/2 flex size-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-md text-foreground hover:bg-accent pointer-coarse:size-11',
   'data-disabled:pointer-events-none data-disabled:opacity-50',
 ].join(' ')
 

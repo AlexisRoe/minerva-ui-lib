@@ -1,8 +1,6 @@
 import { Heading } from 'minerva-ui-lib/components/heading'
 import { Text } from 'minerva-ui-lib/components/text'
 import { BookOpenIcon, DoorOpenIcon, GlobeIcon, KeyRoundIcon, MailWarningIcon, UsbIcon } from 'minerva-ui-lib/icons'
-import { EyebrowPill } from 'minerva-ui-lib/minerva/eyebrow-pill'
-import { FeatureCard, FeatureCardDescription, FeatureCardHeader, FeatureCardTitle } from 'minerva-ui-lib/minerva/feature-card'
 import { InfoFlag } from 'minerva-ui-lib/minerva/info-flag'
 import { StepNumeral } from 'minerva-ui-lib/minerva/step-numeral'
 import { TopicTile, TopicTileIcon, TopicTileTitle } from 'minerva-ui-lib/minerva/topic-tile'
@@ -27,25 +25,26 @@ const topics = [
 ]
 
 const View = () => (
-  <PageFrame current="Educate">
+  <PageFrame current="/lessons/sender-address" width="narrow" trail={{ label: 'Lessons', href: '/lessons', here: 'Sender addresses' }}>
     <div className="flex flex-col items-start gap-4">
-      <EyebrowPill>Educate</EyebrowPill>
       <Heading level={1} size="h3">
         How to read a sender address
       </Heading>
       <InfoFlag>New lesson</InfoFlag>
       <Text>Three steps, about two minutes. This lesson is new.</Text>
     </div>
-    <ol className="grid list-none gap-6 lg:grid-cols-3">
+    <ol className="list-none">
       {steps.map(({ title, text }, index) => (
-        <li key={title} className="grid">
-          <FeatureCard>
-            <FeatureCardHeader>
-              <StepNumeral aria-hidden="true">{index + 1}</StepNumeral>
-              <FeatureCardTitle render={(props) => <h2 {...props} />}>{title}</FeatureCardTitle>
-              <FeatureCardDescription>{text}</FeatureCardDescription>
-            </FeatureCardHeader>
-          </FeatureCard>
+        <li key={title} className="flex gap-4 border-border py-6 not-last:border-b">
+          <StepNumeral aria-hidden="true" className="pt-1">
+            {index + 1}
+          </StepNumeral>
+          <div className="flex min-w-0 flex-col gap-1">
+            <Heading level={2} size="lead">
+              {title}
+            </Heading>
+            <Text>{text}</Text>
+          </div>
         </li>
       ))}
     </ol>
@@ -53,10 +52,11 @@ const View = () => (
       <Heading level={2} size="title" id="topics">
         More topics
       </Heading>
-      <ul className="grid list-none grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-6">
+      {/* The tiles are white, so on the white content card they stand on a quiet frame. */}
+      <ul className="grid list-none grid-cols-2 gap-2 rounded-xl bg-muted p-2 sm:grid-cols-3">
         {topics.map(({ name, href, Icon }) => (
           <li key={name} className="grid">
-            <TopicTile href={href}>
+            <TopicTile href={href} className="rounded-md">
               <TopicTileIcon>
                 <Icon size={20} />
               </TopicTileIcon>

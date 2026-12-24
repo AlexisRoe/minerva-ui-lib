@@ -79,7 +79,8 @@ export const OnMidnight = meta.story({
     for (const button of within(canvasElement).getAllByRole('button')) {
       await userEvent.tab()
       await expect(button).toHaveFocus()
-      await expect(getComputedStyle(button).boxShadow).toContain('rgb(194, 146, 255) 0px 0px 0px 4px')
+      // The gap covers the inner 2px, so 2px of the line can be seen, as on Paper.
+      await expect(getComputedStyle(button).boxShadow).toContain('rgb(43, 37, 75) 0px 0px 0px 2px, rgb(194, 146, 255) 0px 0px 0px 4px')
     }
   },
 })

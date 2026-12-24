@@ -22,7 +22,7 @@ export function Combobox<Value, Multiple extends boolean | undefined = false, It
 }
 
 const iconButton = [
-  'flex size-8 cursor-pointer items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground pointer-coarse:size-11',
+  'flex size-8 cursor-pointer items-center justify-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground pointer-coarse:size-11',
   'data-disabled:pointer-events-none data-disabled:opacity-50',
 ].join(' ')
 
@@ -44,7 +44,7 @@ export function ComboboxInput({ className, showClear = false, ...props }: Combob
       <ComboboxPrimitive.Input
         data-slot="combobox-input"
         className={cn(
-          'w-full min-w-0 rounded-lg border border-input bg-card py-2 pl-3',
+          'w-full min-w-0 rounded-lg border border-input bg-card py-1.25 pl-3',
           showClear ? 'pr-18 pointer-coarse:pr-24' : 'pr-10 pointer-coarse:pr-12',
           'font-body text-body font-light text-card-foreground placeholder:text-muted-foreground',
           'min-h-6 pointer-coarse:min-h-11 data-disabled:opacity-50',
@@ -92,7 +92,7 @@ export function ComboboxContent({
           className={withClassName(
             cn(
               'w-(--anchor-width) max-w-(--available-width) origin-(--transform-origin) overflow-hidden',
-              'rounded-lg bg-popover text-popover-foreground shadow-card ring-1 ring-border',
+              'rounded-lg bg-popover [--behind:var(--popover)] text-popover-foreground shadow-card ring-1 ring-border',
               'transition-[opacity,scale] duration-120 data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0',
             ),
             className,
@@ -128,7 +128,7 @@ export function ComboboxItem({ className, children, ...props }: ComboboxItemProp
         cn(
           'relative flex w-full cursor-default items-center gap-2 rounded-md py-1.5 pr-8 pl-2 select-none pointer-coarse:min-h-11',
           'font-body text-body font-light data-disabled:pointer-events-none data-disabled:opacity-50',
-          'outline-ring data-highlighted:bg-muted data-highlighted:outline-2 data-highlighted:-outline-offset-2',
+          'outline-ring data-highlighted:bg-accent data-highlighted:[--muted-foreground:var(--accent-foreground)] data-highlighted:outline-2 data-highlighted:-outline-offset-2',
         ),
         className,
       )}
