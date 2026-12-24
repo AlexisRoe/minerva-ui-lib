@@ -25,7 +25,7 @@ export type StatCardTitleProps = useRender.ComponentProps<'div'>
 
 /** What is counted. Make it a heading of the right level: `render={(props) => <h2 {...props} />}`. */
 export function StatCardTitle({ className, render, ref, ...props }: StatCardTitleProps): ReactElement | null {
-  const titleProps = { 'data-slot': 'stat-card-title', ...props, className: cn('font-body text-lead font-semibold', className) }
+  const titleProps = { 'data-slot': 'stat-card-title', ...props, className: cn('font-body text-lead font-light', className) }
   return useRender({ defaultTagName: 'div', render, ref, props: titleProps })
 }
 
