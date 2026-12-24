@@ -38,6 +38,10 @@ async function check(canvasElement: HTMLElement): Promise<void> {
   await expect(corners('Next')).toBe('0px 12px 12px 0px')
   await expect(corners('Larger')).toBe('12px 12px 0px 0px')
   await expect(corners('Smaller')).toBe('0px 0px 12px 12px')
+  // Secondary buttons share one border. Theirs lie on each other, and nothing else adds to the line.
+  const box = (name: string) => canvas.getByRole('button', { name }).getBoundingClientRect()
+  await expect(box('Previous').right - box('Next').left).toBeCloseTo(1, 1)
+  await expect(box('Larger').bottom - box('Smaller').top).toBeCloseTo(1, 1)
   for (const name of ['Previous', 'Next', 'Larger', 'Smaller']) {
     await userEvent.tab()
     await expect(canvas.getByRole('button', { name })).toHaveFocus()
@@ -126,7 +130,45 @@ export const Disabled = meta.story({
     </div>
   ),
   play: async ({ canvasElement }) => {
-    for (const button of within(canvasElement).getAllByRole('button')) await expect(button).toBeDisabled()
+    const canvas = within(canvasElement)
+    for (const button of canvas.getAllByRole('button')) await expect(button).toBeDisabled()
+    // Dimmed as one, like a single disabled button.
+    await expect(getComputedStyle(canvas.getByRole('group')).opacity).toBe('0.5')
+  },
+})
+
+/** A button that is disabled itself, in a disabled group, is not dimmed twice. A quiet group keeps its line. */
+export const EdgeCases = meta.story({
+  name: 'Edge cases',
+  tags: ['test-only'],
+  render: () => (
+    <div className="flex items-start gap-6">
+      <ButtonGroup aria-label="Off" disabled>
+        <Button variant="secondary" disabled>
+          First
+        </Button>
+        <ButtonGroupSeparator />
+        <Button variant="secondary">Second</Button>
+      </ButtonGroup>
+      <ButtonGroup aria-label="Quiet">
+        <Button variant="ghost">Third</Button>
+        <ButtonGroupSeparator />
+        <Button variant="ghost">Fourth</Button>
+      </ButtonGroup>
+      <ButtonGroup aria-label="Without a line">
+        <Button variant="secondary">Fifth</Button>
+        <Button variant="secondary">Sixth</Button>
+      </ButtonGroup>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const button = (name: string) => canvas.getByRole('button', { name })
+    await expect(getComputedStyle(button('First')).opacity).toBe('1')
+    await expect(getComputedStyle(button('Second')).opacity).toBe('1')
+    const gap = (left: string, right: string) => button(right).getBoundingClientRect().left - button(left).getBoundingClientRect().right
+    await expect(gap('Third', 'Fourth')).toBeCloseTo(1, 1)
+    await expect(gap('Fifth', 'Sixth')).toBeCloseTo(-1, 1)
   },
 })
 

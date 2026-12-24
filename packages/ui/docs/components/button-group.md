@@ -41,7 +41,7 @@ Props of `ButtonGroup`:
 | --- | --- | --- | --- |
 | `aria-label` | `string` | | Names the group for screen readers, such as "Email". |
 | `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | Whether the buttons stand side by side or on top of each other. |
-| `disabled` | `boolean` | `false` | Switches off every button in the group. |
+| `disabled` | `boolean` | `false` | Switches off and dims every button in the group. Write the reason beside it. |
 
 Props of `ButtonGroupSeparator`:
 
