@@ -2,9 +2,9 @@
 
 ## What is it for?
 
-`SafeLink` is a link to one of Minerva's own destinations: a page in the app, a help address, a privacy notice. It allows only same-origin paths, `mailto:` and `https:`. Anything else, such as a `javascript:` URL from a bad API response, renders as plain text.
+`SafeLink` is a link to one of Minerva's own destinations: a page in the app, a help address, a privacy notice. It allows only same-origin paths, parts of the same page such as `#findings`, `mailto:` and `https:`. Anything else, such as a `javascript:` URL from a bad API response, renders as plain text.
 
-`safeRedirectPath` checks where to send someone after sign-in or another redirect, when the target comes from a query parameter. It accepts same-origin paths only.
+`safeRedirectPath` checks where to send someone after sign-in or another redirect, when the target comes from a query parameter. It accepts same-origin paths only, and no `#findings`.
 
 ## When should I use something else?
 
@@ -34,7 +34,7 @@ navigate(safeRedirectPath(searchParams.get('next'), '/'))
 
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
-| `href` | `string` | required | Where the link leads: a path of your app such as `/reports`, a `mailto:` address, or an `https:` URL. Anything else is shown as text. |
+| `href` | `string` | required | Where the link leads: a path of your app such as `/reports`, a part of the same page such as `#findings`, a `mailto:` address, or an `https:` URL. Anything else is shown as text. |
 | `rel` | `string` | | Your own value is kept. Links to other origins also get `noopener noreferrer`. |
 | `render` | `ReactElement \| ((props: ComponentProps<'a'>) => ReactElement)` | | Renders another element with the checked `href`, such as your router's link. Never set `href` on that element. |
 
@@ -46,6 +46,7 @@ Refused, and rendered as text with a development warning:
 
 - Any scheme other than `https:` and `mailto:`, plain `http:` included.
 - `//host` and `/\host`, also percent-encoded, and control characters in a path.
+- `#` without a name, and a name with spaces or control characters, also percent-encoded.
 - A `render` element that sets its own `href`.
 
 The scheme is read as the browser reads it, so `JAVASCRIPT:` and `java\tscript:` are refused too.
