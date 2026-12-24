@@ -17,6 +17,11 @@ describe('readComment', () => {
     expect(tags.get('renders')).toBe('`<div>`')
   })
 
+  it('ignores a normal comment above', () => {
+    expect(readComment('/*\n * For us.\n */\n\n/** For readers. */').text).toBe('For readers.')
+    expect(readComment('/* For us. */').text).toBe('')
+  })
+
   it('reads an empty comment as no text', () => {
     expect(readComment('').text).toBe('')
   })

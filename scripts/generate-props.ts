@@ -86,8 +86,9 @@ export function propsMarkdown(parts: readonly Part[]): string {
 
 /** What a comment block says: its text, and its tags by name. */
 export function readComment(comment: string): { text: string; tags: ReadonlyMap<string, string> } {
-  const lines = comment
-    .replace(/^\/\*\*/, '')
+  // The compiler hands over a normal comment above it too. Only the last block is the JSDoc.
+  const start = comment.lastIndexOf('/**')
+  const lines = (start === -1 ? '' : comment.slice(start + 3))
     .replace(/\*\/$/, '')
     .split('\n')
     .map((line) => line.replace(/^\s*\* ?/, '').trim())
@@ -95,10 +96,10 @@ export function readComment(comment: string): { text: string; tags: ReadonlyMap<
   const text: string[] = []
   let tag: string | undefined
   for (const line of lines) {
-    const start = /^@(\w+)\s*(.*)$/.exec(line)
-    if (start?.[1]) {
-      tag = start[1]
-      tags.set(tag, start[2] ?? '')
+    const opened = /^@(\w+)\s*(.*)$/.exec(line)
+    if (opened?.[1]) {
+      tag = opened[1]
+      tags.set(tag, opened[2] ?? '')
     } else if (tag === undefined) text.push(line)
     else tags.set(tag, `${tags.get(tag)} ${line}`.trim())
   }
