@@ -21,7 +21,7 @@ The highest one counts. The [commit types](../guides/commits.md) say the same.
 
 ## Prepare, in the pull request of the task
 
-1. Raise `version` in `packages/ui/package.json`.
+1. Raise `version` in `packages/ui/package.json`, and the same number for `minerva-ui-lib` in `apps/consumer/pnpm-lock.yaml`.
 2. Copy [`TEMPLATE.md`](TEMPLATE.md) to `docs/releases/vX.Y.Z.md` and fill in every section.
 3. Run `pnpm check:release`. CI does the same.
 
