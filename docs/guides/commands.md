@@ -12,6 +12,7 @@ Run them from the root of the repository. `pnpm verify` runs all checks in the o
 | `pnpm check:contrast` | Checks every token colour pair. `contrast-exceptions.json` is empty; only the owner may add an exception |
 | `pnpm check:consumer` | Packs the package, installs it in `apps/consumer`, checks types, lint, tests, size budgets, and runs it under the full CSP in Chromium, Firefox and WebKit (run `pnpm build` first) |
 | `pnpm check:docs-csp` | Serves the built Storybook with its `_headers` and fails on any CSP violation in Chromium, Firefox or WebKit (run `pnpm build:docs` first). Locally, `CSP_ENGINES=chromium,webkit` leaves out Firefox if Playwright's build won't start; CI refuses it |
+| `pnpm check:release` | Fails if the version of the package has no complete release notes. With a tag, `pnpm check:release v1.2.3`, also if the two differ |
 | `pnpm check:pr` | Checks a pull request's title and description, from `PR_TITLE` and `PR_BODY` |
 | `pnpm generate` | Writes the CSS and the token names for `cn` from `packages/ui/src/lib/tokens.ts`, and the logo from the SVGs in `packages/ui/assets/logo/` |
 | `pnpm fonts` | Installs the font tool and regenerates the woff2 files (ADR 0020) |

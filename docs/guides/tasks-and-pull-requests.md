@@ -7,14 +7,16 @@ How a task becomes a merged change. For people and agents.
 3. **List the cases, then write the tests** ([testing](testing.md)).
 4. **Build, and commit often.** Each commit is one step that works and could be undone alone. Don't collect a day of work in one commit.
 5. **Prove it.** `pnpm verify` passes. Changes people can see get screenshots.
-6. **Open the pull request** and assign it to the owner. **Always, without exception:**
+6. **Prepare the release** if one is due: from 1.0.0 on, for every change to the package ([releases](../releases/README.md)).
+7. **Open the pull request** and assign it to the owner. **Always, without exception:**
 
    ```bash
    gh pr create --assignee @me --title "feat(dialog): add undo" --body-file <file>
    ```
 
-7. **Watch the checks** until they are green: `gh pr checks <number> --watch`. A failure is part of the task. Fix the cause, never the check.
-8. **The owner merges.** Don't merge yourself, unless the owner said so for this pull request.
+8. **Watch the checks** until they are green: `gh pr checks <number> --watch`. A failure is part of the task. Fix the cause, never the check.
+9. **The owner merges.** Don't merge yourself, unless the owner said so for this pull request.
+10. **Push the tag** after the merge, if the pull request prepared a release.
 
 ## The description
 
