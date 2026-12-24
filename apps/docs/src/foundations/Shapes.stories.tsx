@@ -29,7 +29,7 @@ function Spacing() {
 
 function Radius() {
   return (
-    <Page title="Radius" intro="Two full-round values coexist: 100px on dots and night chips, 9999px on eyebrow pills. Pick one per component family.">
+    <Page title="Radius" intro="The larger the thing, the larger the radius. Everything fully round uses full.">
       <Table label="Radius tokens" head={['Sample', 'Tailwind', 'CSS variable', 'Value', 'Element']}>
         {radius.map((r) => (
           <tr key={r.name}>

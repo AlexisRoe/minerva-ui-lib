@@ -26,9 +26,9 @@ export function Avatar({ className, size = 'default', ...props }: AvatarProps): 
       data-size={size}
       className={withClassName(
         cn(
-          'group/avatar relative flex size-8 shrink-0 rounded-pill select-none data-[size=lg]:size-10 data-[size=sm]:size-6',
+          'group/avatar relative flex size-8 shrink-0 rounded-full select-none data-[size=lg]:size-10 data-[size=sm]:size-6',
           // A hairline, so that a white picture has an edge on a white card.
-          "after:pointer-events-none after:absolute after:inset-0 after:rounded-pill after:ring-1 after:ring-border after:ring-inset after:content-['']",
+          "after:pointer-events-none after:absolute after:inset-0 after:rounded-full after:ring-1 after:ring-border after:ring-inset after:content-['']",
         ),
         className,
       )}
@@ -41,10 +41,10 @@ export type AvatarImageProps = ComponentProps<typeof AvatarPrimitive.Image>
 
 /** The picture. Use `alt=""` when the name stands beside it. */
 export function AvatarImage({ className, ...props }: AvatarImageProps): ReactElement {
-  return <AvatarPrimitive.Image data-slot="avatar-image" className={withClassName('aspect-square size-full rounded-pill object-cover', className)} {...props} />
+  return <AvatarPrimitive.Image data-slot="avatar-image" className={withClassName('aspect-square size-full rounded-full object-cover', className)} {...props} />
 }
 
-const initials = 'flex items-center justify-center rounded-pill bg-(--secondary-on-card) font-body text-caption font-medium text-foreground'
+const initials = 'flex items-center justify-center rounded-full bg-(--secondary-on-card) font-body text-caption font-medium text-foreground'
 
 export type AvatarFallbackProps = ComponentProps<typeof AvatarPrimitive.Fallback>
 

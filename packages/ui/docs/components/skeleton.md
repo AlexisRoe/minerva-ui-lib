@@ -33,7 +33,7 @@ It is one `<div>`. Every prop is passed on. It has no size of its own: set heigh
 ## How do I adapt it?
 
 1. Copy the layout of what will appear, with one Skeleton for each block, not for each word.
-2. For an avatar: `className="size-8 rounded-pill"`.
+2. For an avatar: `className="size-8 rounded-full"`.
 
 ## What must stay as it is, and why?
 

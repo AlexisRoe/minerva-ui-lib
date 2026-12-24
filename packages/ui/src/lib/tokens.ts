@@ -6,9 +6,7 @@
  * when they are stale. Storybook's Foundations pages, the contrast script and cn() read it too.
  * Change a value here, never in the generated CSS.
  *
- * "No role yet" marks a token from the first design that nothing uses. Those are listed in
- * docs/design/OPEN-QUESTIONS.md (P1-1). Do not use them in components until the owner gives them a
- * role.
+ * Every token has a role. Add one only when something uses it, and remove it with its last use.
  */
 
 export type Ground = 'paper' | 'night'
@@ -23,19 +21,15 @@ export interface ColorToken {
   readonly ground: Ground | 'both'
 }
 
-const UNDESCRIBED = 'No role yet.'
-
 export const colors: readonly ColorToken[] = [
   // Light system
   { label: 'Paper', name: 'paper', value: '#F4F4F4', ground: 'paper', role: 'The light ground, painted on body. Never a card fill.' },
   { label: 'Panel', name: 'panel', value: '#FCFCFC', ground: 'paper', role: 'Table rows and bands.' },
   { label: 'Card', name: 'card', value: '#FFFFFF', ground: 'paper', role: 'Card fill and every eyebrow pill. The only true white.' },
   { label: 'Sunken Card', name: 'card-sunken', value: '#F5F5F5', ground: 'paper', role: 'Reporter feedback, going down from white.' },
-  { label: 'card-alt', name: 'card-alt', value: '#F7F7F7', ground: 'paper', role: UNDESCRIBED },
   { label: 'wash', name: 'wash', value: '#F3F4F6', ground: 'paper', role: "Surface behind muted content. shadcn's muted maps here (spec 5.1)." },
   { label: 'Ink', name: 'ink', value: '#242424', ground: 'paper', role: 'Heading and display ink; the dark end of the primary button. Not pure black.' },
   { label: 'Ink Soft', name: 'ink-soft', value: '#292929', ground: 'paper', role: 'Nav labels, table rows, the light end of the button gradient.' },
-  { label: 'ink-title', name: 'ink-title', value: '#101010', ground: 'paper', role: UNDESCRIBED },
   { label: 'Link Ink', name: 'link-ink', value: '#111111', ground: 'paper', role: 'Footer and nav anchors only.' },
   {
     label: 'Muted',
@@ -54,10 +48,6 @@ export const colors: readonly ColorToken[] = [
     ground: 'paper',
     role: 'Section rules and in-card dividers, painted as a fill on 1px divs.',
   },
-  { label: 'rule-soft', name: 'rule-soft', value: 'rgba(20, 20, 20, 0.07)', ground: 'paper', role: UNDESCRIBED },
-  { label: 'line', name: 'line', value: '#E1E2E3', ground: 'paper', role: UNDESCRIBED },
-  { label: 'line-strong', name: 'line-strong', value: '#D3D3D3', ground: 'paper', role: UNDESCRIBED },
-  { label: 'line-faint', name: 'line-faint', value: '#EEEEEE', ground: 'paper', role: UNDESCRIBED },
   { label: 'Slot Grey', name: 'slot', value: '#E5E7EB', ground: 'paper', role: 'The fill for a day with reports in the activity calendar. Never a surface.' },
   {
     label: 'track',
@@ -67,8 +57,6 @@ export const colors: readonly ColorToken[] = [
     role: 'The track of a switch that is off, and of a slider and a progress bar. Dark enough to be seen, and for the knob on it.',
   },
   { label: 'Control Edge', name: 'control-edge', value: '#898989', ground: 'paper', role: 'The outline of fields and unchecked controls. Never text.' },
-  { label: 'Selected Slate', name: 'selected', value: '#374151', ground: 'paper', role: UNDESCRIBED },
-  { label: 'label-muted', name: 'label-muted', value: '#9CA3AF', ground: 'paper', role: UNDESCRIBED },
   { label: 'label-dim', name: 'label-dim', value: '#6B7280', ground: 'paper', role: 'The weekday labels in the activity calendar.' },
   {
     label: 'Info Blue',
@@ -100,9 +88,7 @@ export const colors: readonly ColorToken[] = [
   },
   { label: 'Error Wash', name: 'error-wash', value: 'rgba(198, 40, 40, 0.08)', ground: 'paper', role: 'The fill of an error alert: Error at 8% (ADR 0031).' },
   { label: 'Marker Wash', name: 'marker-wash', value: '#FFF4D6', ground: 'paper', role: 'The chip behind a hidden-character marker (ADR 0025).' },
-  { label: 'chip-start', name: 'chip-start', value: '#F7F7F8', ground: 'paper', role: UNDESCRIBED },
   { label: 'chip-end', name: 'chip-end', value: '#EAEAEB', ground: 'paper', role: 'The quiet fill of chips, tracks and the current entry of a menu.' },
-  { label: 'chip-ghost', name: 'chip-ghost', value: 'rgba(255, 255, 255, 0.8)', ground: 'paper', role: UNDESCRIBED },
   { label: 'veil', name: 'veil', value: 'rgba(36, 36, 36, 0.2)', ground: 'paper', role: 'Overlay backdrop on Paper (spec 5.3).' },
   { label: 'step-ink', name: 'step-ink', value: 'rgba(20, 20, 20, 0.6)', ground: 'paper', role: 'Roboto Mono step numerals.' },
   // Dark system
@@ -115,10 +101,8 @@ export const colors: readonly ColorToken[] = [
     ground: 'night',
     role: 'Quiet panels and chips on midnight. A luminance step, not a tint change.',
   },
-  { label: 'night-raised', name: 'night-raised', value: '#2A2947', ground: 'night', role: UNDESCRIBED },
   { label: 'Night chip', name: 'night-chip', value: '#262543', ground: 'night', role: 'Pills and chips on midnight.' },
-  { label: 'night-chip-alt', name: 'night-chip-alt', value: '#2C2D42', ground: 'night', role: UNDESCRIBED },
-  { label: 'night-border', name: 'night-border', value: '#352F4B', ground: 'night', role: UNDESCRIBED },
+  { label: 'night-border', name: 'night-border', value: '#352F4B', ground: 'night', role: 'Hairlines on Midnight.' },
   { label: 'Violet', name: 'violet', value: '#6349EA', ground: 'night', role: 'The only saturated accent; the start of every violet gradient.' },
   { label: 'Violet Light', name: 'violet-light', value: '#845CDE', ground: 'night', role: "The CTA gradient's end stop. Never a flat fill alone." },
   {
@@ -158,7 +142,6 @@ export const colors: readonly ColorToken[] = [
   },
   { label: 'violet-pale', name: 'violet-pale', value: '#C292FF', ground: 'night', role: 'The end stop of the violet text gradient.' },
   { label: 'Night Ink', name: 'night-ink', value: 'rgba(255, 255, 255, 0.7)', ground: 'night', role: 'Body copy on midnight.' },
-  { label: 'night-ink-soft', name: 'night-ink-soft', value: 'rgba(255, 255, 255, 0.6)', ground: 'night', role: UNDESCRIBED },
   {
     label: 'night-ink-dim',
     name: 'night-ink-dim',
@@ -184,11 +167,7 @@ export interface GradientToken {
 
 export const gradients: readonly GradientToken[] = [
   { name: 'primary', stops: ['ink-soft', 'ink'], role: 'The primary button.' },
-  { name: 'secondary', stops: ['panel', 'card'], role: UNDESCRIBED },
-  { name: 'tertiary', stops: ['chip-start', 'chip-end'], role: UNDESCRIBED },
-  { name: 'panel', stops: ['card', 'line-faint'], role: UNDESCRIBED },
   { name: 'violet', stops: ['violet', 'violet-light'], role: 'The violet CTA: the suggested next step on midnight.' },
-  { name: 'violet-deep', stops: ['night-border', 'violet-light'], role: UNDESCRIBED },
   { name: 'violet-text', stops: ['violet', 'violet-pale'], role: 'Violet text on midnight.' },
 ]
 
@@ -272,13 +251,10 @@ export const radius: readonly ScalarToken[] = [
   { name: 'xs', value: '2px', role: 'Chip strip, micro-bar.' },
   { name: 'sm', value: '4px', role: 'Activity day cell.' },
   { name: 'tool', value: '6px', role: 'Toolbar tile.' },
-  { name: 'chip', value: '7px', role: UNDESCRIBED },
   { name: 'md', value: '8px', role: 'Icon tile, inline badge.' },
   { name: 'lg', value: '12px', role: 'Button, alert, sunken card.' },
   { name: 'xl', value: '16px', role: 'Card, panel, dark card.' },
-  { name: 'track', value: '29px', role: 'Toggle track: a hard-coded half-height.' },
-  { name: 'pill', value: '100px', role: 'Avatar dot, night chip.' },
-  { name: 'full', value: '9999px', role: 'Eyebrow pill.' },
+  { name: 'full', value: '9999px', role: 'Everything fully round: pills, avatars, switches, bars.' },
 ]
 
 export const shadows: readonly ScalarToken[] = [
@@ -295,9 +271,7 @@ export const shadows: readonly ScalarToken[] = [
   },
   { name: 'pill', value: 'rgba(34, 42, 53, 0.05) 0px 4px 8px 0px', role: 'Eyebrow pill.' },
   { name: 'inset-dark', value: 'rgba(255, 255, 255, 0.15) 0px 2px 0px 0px inset', role: 'Top light on dark buttons.' },
-  { name: 'inset-light', value: 'rgb(255, 255, 255) 0px 2px 0px 0px inset', role: UNDESCRIBED },
   { name: 'track', value: 'rgba(0, 0, 0, 0.16) 0px 1px 1.9px 0px inset', role: 'Toggle track.' },
-  { name: 'tile', value: 'rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.06) 0px 0px 2px 0px', role: UNDESCRIBED },
   {
     name: 'focus-night',
     value: 'rgb(43, 37, 75) 0px 0px 0px 2px, rgb(194, 146, 255) 0px 0px 0px 4px, rgb(12, 6, 30) 0px 0px 0px 1px',
@@ -413,7 +387,6 @@ export const contrastPairs: readonly ContrastPair[] = [
   { fg: 'black', bg: 'card', min: 4.5, use: 'Eyebrow pill label' },
   { fg: 'white', bg: 'gradient:primary', min: 4.5, use: 'Primary button label' },
   { fg: 'ink', bg: 'card', min: 4.5, use: 'Secondary button label and border on paper' },
-  { fg: 'ink', bg: 'gradient:tertiary', min: 4.5, use: 'Secondary button label on a card' },
   { fg: 'step-ink', bg: 'card', min: 4.5, use: 'Step numerals on a topic tile' },
   { fg: 'step-ink', bg: 'paper', min: 4.5, use: 'Step numerals on Paper' },
   { fg: 'black', bg: 'card-sunken', min: 4.5, use: 'Label of the quieter eyebrow pill' },

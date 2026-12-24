@@ -9,7 +9,7 @@ import { withClassName } from '../lib/cn.ts'
  * The ::after box enlarges the target to 44px on a coarse pointer (spec 6.1, rule 5).
  */
 const switchClasses = [
-  'relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-track bg-toggle-track p-0.5',
+  'relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full bg-toggle-track p-0.5',
   // The rings for focus on Midnight and for invalid are box shadows in the base layer. A shadow
   // utility would replace them, so the track's own shadow gives way.
   'not-focus-visible:not-aria-invalid:shadow-track',

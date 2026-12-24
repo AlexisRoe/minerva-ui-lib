@@ -13,7 +13,7 @@ const meta = preview.meta({
 function Lines() {
   return (
     <div className="flex items-center gap-4">
-      <Skeleton className="size-10 rounded-pill" />
+      <Skeleton className="size-10 rounded-full" />
       <div className="flex flex-1 flex-col gap-2.5">
         <Skeleton className="h-4 w-1/2" />
         <Skeleton className="h-4 w-full" />
