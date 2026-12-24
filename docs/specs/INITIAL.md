@@ -362,6 +362,7 @@ pnpm exec minerva-ui-lib icons --master mark.svg --check
 | `--small` | Simplified drawing for 32px and below | the master |
 | `--out` | Output folder, inside the project only | `public` |
 | `--background` | Fill behind icons that must be opaque | Paper, `#F4F4F4` |
+| `--tile` | Paints a one-colour SVG white on a tile in this colour, for the home screen and installed apps ([ADR 0037](../adr/0037-app-icons-on-a-dark-tile.md)) | off |
 | `--name` | App name in the manifest | `Minerva` |
 | `--profile` | `app`, or `outlook-addin` for the extra sizes | `app` |
 | `--check` | Change nothing, fail if icons are out of date | off |
@@ -372,7 +373,7 @@ pnpm exec minerva-ui-lib icons --master mark.svg --check
 | `favicon.svg` | Only with an SVG master. Adds one `<style>` rule that paints the artwork white under `prefers-color-scheme: dark`, so the mark stays visible on dark browser tabs (owner's decision, 23 December 2026, ADR 0017). |
 | `favicon.ico` | 16, 32 and 48px in one file |
 | `apple-touch-icon.png` | 180px, opaque, with padding |
-| `icons/icon-192.png`, `icons/icon-512.png` | Transparent, purpose `any` |
+| `icons/icon-192.png`, `icons/icon-512.png` | Transparent, purpose `any`. With `--tile`, a tile with round corners |
 | `icons/maskable-512.png` | Opaque, artwork inside the central circle that is 80% of the width |
 | `site.webmanifest` | Lists the icons, `display: browser` |
 | `icons/outlook-*.png` | 16, 20, 24, 32, 40, 48, 64, 80 and 128px. Microsoft requires 16, 32 and 80 for buttons, 64 and 128 for the add-in entry. |
@@ -383,7 +384,7 @@ Rules:
 - **The master is checked, not repaired.** Scripts, event handlers, external references, embedded images, `<text>` and DOCTYPEs stop the run with a clear message, because `favicon.svg` is published as it is. Use the same `assertSafeSvg` function for the icons in 6.5.
 - **`icons.lock.json`** in the project root stores hashes of the input and output. `--check` compares hashes and does not draw again, because pixels can differ slightly between operating systems. Commit the lock file and run `--check` in CI.
 - No network request. No writing outside the project, links included.
-- **This library uses it too.** `pnpm icons` builds the default Minerva icons into `templates/public`, and `init` copies them, so a new app has icons without `sharp`. Apps run the command only when they need their own icon. The masters are `assets/logo/minerva-mark-ink.svg`, with `assets/logo/minerva-mark-small-ink.svg` as `--small`.
+- **This library uses it too.** `pnpm icons` builds the default Minerva icons into `templates/public`, and `init` copies them, so a new app has icons without `sharp`. Apps run the command only when they need their own icon. The masters are `assets/logo/minerva-mark-ink.svg`, with `assets/logo/minerva-mark-small-ink.svg` as `--small` and Ink as `--tile`.
 - `init` adds the matching `<link>` tags to `index.html`. `doctor` reports missing icon files or tags.
 - The Storybook icons page shows every generated file at real size on light and dark, with the maskable circle drawn over it.
 
@@ -757,7 +758,7 @@ Not allowed at any step, each with its reason in the guide: hex values or arbitr
 **Test it, do not assume it.** In Phase 7, run these five tasks in a fresh app: a form with validation, an undo toast after an action, a hostile email shown safely, a wrapped component from step 4, and a request that belongs in step 6.
 
 - **Agents:** a new session that has only the installed package, no access to this repository, three runs per task.
-- **People:** one developer who has not worked on the library, using only Storybook.
+- **People:** one developer who has not worked on the library, using only Storybook. **Skipped** (owner's decision, 24 December 2026): the owner will use the library in an existing app instead, and what is missing there becomes an issue.
 
 A run passes if the result type-checks, passes lint and axe, uses only public exports and tokens, and picked the right adaptation step. At least 13 of 15 agent runs must pass. Every failure is treated as a docs or API problem first. Keep the tasks in `apps/consumer/evals/` and repeat them before each minor release.
 
@@ -887,7 +888,7 @@ Staged publishing works only for a package that already exists. The owner publis
 | **4. Base components** | Section 6.3, in the order Forms, Overlays, Navigation, Data, Feedback, Layout | Every component meets 6.1 |
 | **5. App foundation** | Section 7, `/vitest` preset | Consumer app uses every factory. `resetClientState` test passes. |
 | **6. Minerva components and views** | Section 6.4, icons, logo slot, and the patterns and views from 10.1 | Stories test the measurements. Every view passes axe at 320px and 1280px. |
-| **7. CLI and docs** | `check`, `init`, `doctor`, `icons`, Markdown docs, skill, remaining Storybook pages, the toolbar switches for language and reduced motion (10.1) | Section 11 works in an empty folder. The icon tests from 6.6 pass on Linux, macOS and Windows. At least 13 of 15 agent runs from 10.3 pass, and one new developer completes the tasks. Every example type-checks. |
+| **7. CLI and docs** | `check`, `init`, `doctor`, `icons`, Markdown docs, skill, remaining Storybook pages, the toolbar switches for language and reduced motion (10.1) | Section 11 works in an empty folder. The icon tests from 6.6 pass on Linux, macOS and Windows. At least 13 of 15 agent runs from 10.3 pass, and one new developer completes the tasks (skipped by the owner, see 10.3). Every example type-checks. |
 | **8. Release readiness** | npm staging in `release.yml`, with the flow and requirements of section 13 (`e-ink-ui-lib` has a working example), SBOM, release notes, `0.1.0` tarball | Every gate in section 12 passes. A person has the publish checklist: publish the first version by hand, set up the trusted publisher that may only stage, create the protected `npm-release` environment. |
 
 **Stop for the owner's review after Phases 0, 2 and 8.** Phase 2 matters most: it proves the packaging, CSS, CSP and build together while changes are still cheap.
