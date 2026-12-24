@@ -7,9 +7,9 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parseArgs } from 'node:util'
 import type { Profile } from './icons.ts'
-import { completeRules } from './pnpm-rules.ts'
+import { type PackageManager, packageManagerOf, workspaceOf } from './package-manager.ts'
 import { prerequisites } from './prerequisites.ts'
-import { findUp, insideProject, isPinned, type Manifest, readManifest, UsageError, writeInside } from './project.ts'
+import { insideProject, isPinned, type Manifest, readManifest, UsageError, writeInside } from './project.ts'
 
 /** The package folder. The same from `src/cli` and `dist/cli`. */
 const PACKAGE = fileURLToPath(new URL('../../', import.meta.url))
@@ -44,13 +44,17 @@ const PLACEHOLDER_TEST = /^echo "Error: no test specified" && exit 1$/
 const RENAMED: Readonly<Record<string, string>> = {
   '_biome.json': 'biome.json',
   _gitignore: '.gitignore',
+  _npmrc: '.npmrc',
   '_pnpm-workspace.yaml': 'pnpm-workspace.yaml',
   '_tsconfig.json': 'tsconfig.json',
   '_tsconfig.node.json': 'tsconfig.node.json',
 }
 
-/** The pnpm-workspace.yaml of a new app, with pnpm's safety rules. */
-export const pnpmTemplate = (): string => readFileSync(join(PACKAGE, 'templates/app/_pnpm-workspace.yaml'), 'utf8')
+/**
+ * The file of a new app that holds the safety rules of its package manager.
+ * @param manager - the package manager of the app
+ */
+export const rulesTemplate = (manager: PackageManager): string => readFileSync(join(PACKAGE, 'templates/app', manager.rulesTemplate), 'utf8')
 
 /** The versions this release was tested with. */
 export function testedVersions(): TestedVersions {
@@ -83,11 +87,12 @@ function filesIn(folder: string, prefix = ''): string[] {
 }
 
 /** Every file of a new app, by its path in the project. */
-function templates(profile: Profile): Map<string, Buffer> {
+function templates(profile: Profile, manager: PackageManager): Map<string, Buffer> {
   const files = new Map<string, Buffer>()
   const app = join(PACKAGE, 'templates/app')
   for (const name of filesIn(app)) {
     if (name.startsWith('vite.config.')) continue
+    if (['_npmrc', '_pnpm-workspace.yaml'].includes(name) && name !== manager.rulesTemplate) continue
     files.set(RENAMED[name] ?? name, readFileSync(join(app, name)))
   }
   files.set('vite.config.ts', readFileSync(join(app, profile === 'app' ? 'vite.config.ts' : 'vite.config.outlook-addin.ts')))
@@ -105,18 +110,31 @@ function templates(profile: Profile): Map<string, Buffer> {
  * @param manifest - the app's package.json
  * @param tested - the versions to add
  * @param ownsWorkspace - false if the app is part of a workspace, whose root names the package manager
+ * @param manager - the package manager of the app
  * @returns the new package.json, what was added, and advice about versions that are ranges
  */
-export function completeManifest(manifest: Manifest, tested: TestedVersions, ownsWorkspace = true): { manifest: Manifest; added: string[]; advice: string[] } {
+export function completeManifest(
+  manifest: Manifest,
+  tested: TestedVersions,
+  ownsWorkspace = true,
+  manager: 'pnpm' | 'npm' = 'pnpm',
+): { manifest: Manifest; added: string[]; advice: string[] } {
   const next: Manifest = structuredClone(manifest)
   const added: string[] = []
   const advice: string[] = []
 
-  if (next.type === undefined) {
+  // `npm init` writes "commonjs" without being asked. Beside its placeholder test, nobody chose it.
+  const untouched = PLACEHOLDER_TEST.test(next.scripts?.test ?? '')
+  if (next.type === undefined || (next.type === 'commonjs' && untouched)) {
     next.type = 'module'
     added.push('type')
   }
-  if (ownsWorkspace && next.packageManager === undefined) {
+  // On a Mac, npm would stop at fsevents, a part of Vite. It comes ready-built and needs no script.
+  if (ownsWorkspace && manager === 'npm' && next.allowScripts?.fsevents === undefined) {
+    next.allowScripts = { ...next.allowScripts, fsevents: false }
+    added.push('allowScripts: fsevents may not run its script')
+  }
+  if (ownsWorkspace && manager === 'pnpm' && next.packageManager === undefined) {
     next.packageManager = tested.packageManager
     added.push('packageManager')
   }
@@ -158,19 +176,21 @@ export function init(args: readonly string[], root: string): number {
   const { profile, force, 'dry-run': dryRun } = values
   if (profile !== 'app' && profile !== 'outlook-addin') throw new UsageError('--profile must be app or outlook-addin.')
 
-  const report = prerequisites.evaluate('app')
+  const manager = packageManagerOf(root)
+  const report = prerequisites.evaluate(manager.profile)
   if (!report.ready) {
     prerequisites.print(report)
     return 1
   }
   const current = readManifest(root)
-  if (!current) throw new Error('This folder has no package.json. Run "pnpm init" first, in the folder of your app.')
+  if (!current) throw new Error(`This folder has no package.json. Run "${manager.name} init" first, in the folder of your app.`)
 
-  // An app inside a workspace takes the pnpm settings from the workspace's root. Its own file
-  // would cut it off.
-  const workspace = findUp(join(root, '..'), 'pnpm-workspace.yaml')
-  const files = templates(profile)
-  if (workspace) files.delete('pnpm-workspace.yaml')
+  // An app inside a workspace takes the safety rules from the workspace's root. A pnpm file of its own
+  // would cut it off, and npm would ignore one.
+  const workspace = workspaceOf(root, manager)
+  const files = templates(profile, manager)
+  const { rulesFile } = manager
+  if (workspace) files.delete(rulesFile)
   const instructions = findAgentInstructions(root)
   if (instructions.length > 0) files.delete('AGENTS.md')
 
@@ -184,10 +204,10 @@ export function init(args: readonly string[], root: string): number {
     const exists = existsSync(path)
     // `pnpm add` creates this file itself when the library is only hours old. Kept as it is, the app
     // would go without the safety rules.
-    if (exists && !force && name === 'pnpm-workspace.yaml') {
+    if (exists && !force && name === rulesFile) {
       const own = readFileSync(path, 'utf8')
-      const completed = completeRules(own, data.toString())
-      if (!completed) byHand.push(...pnpmTemplate().trimEnd().split('\n'))
+      const completed = manager.completeRules(own, data.toString())
+      if (!completed) byHand.push(...data.toString().trimEnd().split('\n'))
       if (completed && completed.text !== own) {
         write.push([name, completed.text])
         written.push(`extend    ${name}${completed.added.length > 0 ? `: ${completed.added.join(', ')}` : ''}`)
@@ -200,7 +220,7 @@ export function init(args: readonly string[], root: string): number {
       written.push(`${exists ? 'replace' : 'create '}  ${name}`)
     }
   }
-  const { manifest, added, advice } = completeManifest(current, testedVersions(), workspace === undefined)
+  const { manifest, added, advice } = completeManifest(current, testedVersions(), workspace === undefined, manager.name)
   if (added.length > 0) {
     const path = insideProject(root, 'package.json')
     const indent = /^([ \t]+)"/m.exec(readFileSync(path, 'utf8'))?.[1] ?? '  '
@@ -218,23 +238,23 @@ export function init(args: readonly string[], root: string): number {
   section(dryRun ? 'Would add to package.json' : 'Added to package.json', added)
   section(force ? 'Unchanged, because they are the same' : 'Kept, because they exist (--force replaces them)', kept)
   section('Pin these versions yourself', advice)
-  section('Could not extend pnpm-workspace.yaml. Add what is missing by hand', byHand)
-  if (workspace) section('Left out', [`pnpm-workspace.yaml: this app belongs to the workspace in ${workspace}`])
+  section(`Could not extend ${rulesFile}. Add what is missing by hand`, byHand)
+  if (workspace) section('Left out', [`${rulesFile}: this app belongs to the workspace in ${workspace}`])
   if (instructions.length > 0) section(`Not changed: ${instructions.join(', ')} belongs to your project. Add this line by hand`, [AGENT_POINTER])
   if (profile === 'outlook-addin') {
     section('Outlook add-in', ['Office.js and the add-in manifest are not set up. This profile was not tested inside Outlook yet.'])
   }
-  // `pnpm add` wrote the lockfile under pnpm's own, looser rules, and pnpm refuses it if a package in
-  // it is younger than three days. In a new app nothing is lost by writing it again.
+  // The first install wrote the lockfile under looser rules. pnpm refuses it if a package in it is
+  // younger than three days, and npm keeps that package. In a new app nothing is lost by writing it again.
   const created = (name: string): boolean => written.includes(`create   ${name}`)
-  const rules = created('pnpm-workspace.yaml') || written.some((line) => line.startsWith('extend '))
-  const renew = rules && created('src/main.tsx') && existsSync(join(root, 'pnpm-lock.yaml'))
+  const rules = created(rulesFile) || written.some((line) => line.startsWith('extend '))
+  const renew = rules && created('src/main.tsx') && manager.lockfiles.some((file) => existsSync(join(root, file)))
   if (!dryRun)
     section('Next', [
-      ...(renew ? ['pnpm clean --lockfile   (the lockfile is older than the new safety settings)'] : []),
-      'pnpm install',
-      'pnpm exec playwright install chromium   (for pnpm test)',
-      'pnpm dev',
+      ...(renew ? [`${manager.renew}   (the lockfile is older than the new safety settings)`] : []),
+      manager.install,
+      `${manager.exec} playwright install chromium   (for ${manager.run} test)`,
+      `${manager.run} dev`,
     ])
   return 0
 }

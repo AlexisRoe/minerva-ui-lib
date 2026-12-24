@@ -11,7 +11,7 @@ The shared React library for every Minerva frontend: components, design tokens, 
 
 ## Install
 
-Needs Node.js 26 and pnpm 12 or newer.
+Needs Node.js 26, and pnpm 12 or newer. npm works too, with [a little less protection](docs/guides/installing.md#with-npm).
 
 ```bash
 pnpm init
@@ -25,7 +25,7 @@ pnpm install
 
 **Always write the full name.** `minerva-ui`, without `-lib`, is someone else's package. This package has no install scripts. If it ever asks to run one, stop and [report it](https://github.com/AlexisRoe/minerva-ui-lib/security/advisories/new).
 
-| Command, after `pnpm exec minerva-ui-lib` | What it does |
+| Command, after `pnpm exec minerva-ui-lib` or `npx minerva-ui-lib` | What it does |
 | --- | --- |
 | `check` | Looks whether this computer has what the library needs |
 | `init` | Sets up an app in this folder |

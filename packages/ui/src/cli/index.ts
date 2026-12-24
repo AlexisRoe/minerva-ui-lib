@@ -1,11 +1,11 @@
-/* The commands behind `pnpm exec minerva-ui-lib`. bin/minerva-ui-lib.cjs answers `check` itself. */
+/* The commands behind `pnpm exec minerva-ui-lib` and `npx minerva-ui-lib`. bin/minerva-ui-lib.cjs answers `check` itself. */
 import { fileURLToPath } from 'node:url'
 import { doctor } from './doctor.ts'
 import { icons } from './icons.ts'
 import { init } from './init.ts'
 import { readManifest, UsageError } from './project.ts'
 
-const USAGE = `Usage: pnpm exec minerva-ui-lib <command>
+const USAGE = `Usage: pnpm exec minerva-ui-lib <command>   (with npm: npx minerva-ui-lib <command>)
 
   check    Does this computer have what the library needs?
            [--json]

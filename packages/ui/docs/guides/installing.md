@@ -1,6 +1,6 @@
 # Installing
 
-You need Node.js 26 and pnpm 12 or newer.
+You need Node.js 26, and pnpm 12 or newer. **pnpm is recommended.** npm 11.17 or newer works too: see [With npm](#with-npm).
 
 ## A new app
 
@@ -30,9 +30,36 @@ Open the address it prints. You see "Report an email" on a light grey page, with
 
 `--force` never replaces instructions for agents, such as `AGENTS.md` or `CLAUDE.md`. If you have such a file, add this line: `For UI work, read node_modules/minerva-ui-lib/docs/agents.md first.`
 
+## With npm
+
+```bash
+npm init -y
+npm install --save-exact minerva-ui-lib
+npx minerva-ui-lib init
+```
+
+Now delete `node_modules` and `package-lock.json`: the first install made them before the safety rules were set. Then:
+
+```bash
+npm install
+npm run dev
+```
+
+`init` and `doctor` see which of the two your app uses, and name its commands. They look at `packageManager` in `package.json` first, then at the lockfile. Everywhere else in these pages, read `pnpm add` as `npm install`, `pnpm exec` as `npx`, and `pnpm <script>` as `npm run <script>`.
+
+| | pnpm | npm |
+| --- | --- | --- |
+| Safety rules | `pnpm-workspace.yaml` | `.npmrc` |
+| Nothing younger than three days | Also refuses a lockfile that holds something younger | Only when npm picks a version. `npm ci` takes what the lockfile says |
+| No install scripts without your approval | Yes | Yes. `fsevents`, a part of Vite for the Mac, is denied in `package.json`; it needs no script |
+| Refuses a package whose publisher is suddenly less trusted | Yes | npm has no such rule |
+| Your code can import only what `package.json` lists | Yes | No |
+
+**An app that `init` set up with an older version** names pnpm in `package.json`. If you use npm, remove `packageManager` there, write `"type": "module"`, delete `pnpm-workspace.yaml`, and run `init` again.
+
 ## An app you already have
 
-Run the same `add` and `init`, then `pnpm install`. `init` keeps your files and versions, and lists what it kept. Only `pnpm-workspace.yaml` gets the safety rules it lacks. Then run `pnpm exec minerva-ui-lib doctor`: it names what is missing. These are the parts that matter:
+Run the same `add` and `init`, then `pnpm install`. `init` keeps your files and versions, and lists what it kept. Only the file with the safety rules gets the ones it lacks. Then run `pnpm exec minerva-ui-lib doctor`: it names what is missing. These are the parts that matter:
 
 ```ts
 // vite.config.ts: React, Tailwind and the security headers

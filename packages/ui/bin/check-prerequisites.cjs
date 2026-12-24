@@ -2,7 +2,7 @@
 /*
  * Checks that this computer has what Minerva UI needs, and says how to fix what is missing.
  *
- *   node check-prerequisites.cjs                    for building an app with the library
+ *   node check-prerequisites.cjs                    for building an app with the library, with pnpm or npm
  *   node check-prerequisites.cjs --profile repo     for working on the library itself
  *   node check-prerequisites.cjs --profile release  for publishing it
  *   node check-prerequisites.cjs --json             for tools and agents
@@ -25,10 +25,13 @@ const NEEDS = {
   node: { min: '26.0.0', good: '26.13.0', why: '26.13.0 is the first long-term support release' },
   pnpm: { min: '12.0.0', good: '12.11.0', why: '12.11 can link the agent skill in the package' },
   npm: { min: '11.15.0', why: 'needed for staged publishing' },
+  /* For apps that use npm. Older versions ignore some of the safety rules without a word. */
+  npmApp: { min: '11.17.0', why: 'the first version that knows every safety rule init writes' },
   git: { min: '2.30.0', why: 'needed for version control' },
 }
 const PROFILES = {
   app: ['node', 'pnpm', 'git', 'sharp'],
+  'app-npm': ['node', 'npmApp', 'git', 'sharp'],
   repo: ['node', 'pnpm', 'git', 'dependencies', 'browser', 'sharp'],
   release: ['node', 'pnpm', 'git', 'npm'],
 }
@@ -93,8 +96,12 @@ function gitFix() {
   return 'Install git with your system package manager, for example: sudo apt install git'
 }
 
-function checkTool(name, found, fix) {
-  const need = NEEDS[name]
+function npmFix() {
+  return 'npm install --global npm@latest'
+}
+
+function checkTool(name, found, fix, needs) {
+  const need = NEEDS[needs || name]
   const wanted = '>= ' + need.min
   if (!found) return { name: name, status: 'missing', found: null, wanted: wanted, message: '', fix: fix(false) }
   const result = { name: name, status: 'ok', found: found.text, wanted: wanted, message: '', fix: null }
@@ -136,9 +143,10 @@ const CHECKS = {
     return checkTool('pnpm', versionOf('pnpm'), pnpmFix)
   },
   npm: function () {
-    return checkTool('npm', versionOf('npm'), function () {
-      return 'npm install --global npm@latest'
-    })
+    return checkTool('npm', versionOf('npm'), npmFix)
+  },
+  npmApp: function () {
+    return checkTool('npm', versionOf('npm'), npmFix, 'npmApp')
   },
   git: function () {
     return checkTool('git', versionOf('git'), gitFix)
@@ -189,9 +197,52 @@ const CHECKS = {
       found: ok ? 'installed' : null,
       wanted: 'optional',
       message: ok ? '' : 'only needed to generate app icons',
-      fix: ok ? null : 'pnpm add -D --save-exact sharp',
+      fix: ok ? null : (packageManagerOf(process.cwd()) === 'npm' ? 'npm install' : 'pnpm add') + ' -D --save-exact sharp',
     }
   },
+}
+
+function readJson(file) {
+  try {
+    return JSON.parse(fs.readFileSync(file, 'utf8')) || {}
+  } catch (error) {
+    return {}
+  }
+}
+
+/* What the files of one folder say: the choice in package.json first, then the lockfile. */
+function managerIn(folder) {
+  const has = function (file) {
+    return fs.existsSync(path.join(folder, file))
+  }
+  const manifest = readJson(path.join(folder, 'package.json'))
+  const engines = manifest.devEngines ? [].concat(manifest.devEngines.packageManager || []) : []
+  const named = [String(manifest.packageManager || '').split('@')[0]].concat(
+    engines.map(function (engine) {
+      return engine.name
+    }),
+  )
+  for (let i = 0; i < named.length; i++) if (named[i] === 'pnpm' || named[i] === 'npm') return named[i]
+  if (has('pnpm-lock.yaml') || has('pnpm-workspace.yaml')) return 'pnpm'
+  if (has('package-lock.json') || has('npm-shrinkwrap.json')) return 'npm'
+  return null
+}
+
+/*
+ * The package manager of an app, 'pnpm' or 'npm': from its own files, then from the workspace it is
+ * part of, then from the one that started this command. Other folders above do not count: a forgotten
+ * lockfile in the home folder says nothing about the app.
+ */
+function packageManagerOf(root) {
+  let folder = path.resolve(root)
+  const own = managerIn(folder)
+  if (own) return own
+  while (path.dirname(folder) !== folder) {
+    folder = path.dirname(folder)
+    if (fs.existsSync(path.join(folder, 'pnpm-workspace.yaml'))) return 'pnpm'
+    if (readJson(path.join(folder, 'package.json')).workspaces) return managerIn(folder) || 'npm'
+  }
+  return /^npm\//.test(process.env.npm_config_user_agent || '') ? 'npm' : 'pnpm'
 }
 
 /* The result for a profile, without printing it. The init and doctor commands use it too. */
@@ -224,12 +275,12 @@ function print(report) {
 }
 
 function usage(message) {
-  console.error(message + '\nUsage: check-prerequisites [--profile app|repo|release] [--json]')
+  console.error(message + '\nUsage: check-prerequisites [--profile app|app-npm|repo|release] [--json]')
   process.exit(2)
 }
 
 function main(args) {
-  let profile = 'app'
+  let profile = packageManagerOf(process.cwd()) === 'npm' ? 'app-npm' : 'app'
   let json = false
   for (let i = 0; i < args.length; i++) {
     if (args[i] === '--json') json = true
@@ -245,4 +296,4 @@ function main(args) {
 }
 
 if (require.main === module) main(process.argv.slice(2))
-module.exports = { NEEDS: NEEDS, parse: parse, atLeast: atLeast, evaluate: evaluate, print: print, main: main }
+module.exports = { NEEDS: NEEDS, parse: parse, atLeast: atLeast, evaluate: evaluate, packageManagerOf: packageManagerOf, print: print, main: main }

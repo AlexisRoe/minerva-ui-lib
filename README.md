@@ -49,7 +49,7 @@ All names, addresses and figures are invented.
 
 ## Use it in an app
 
-You need Node.js 26 and pnpm 12 or newer. Once the package is on npm:
+You need Node.js 26, and pnpm 12 or newer. npm works too: [With npm](packages/ui/docs/guides/installing.md#with-npm).
 
 ```bash
 pnpm init

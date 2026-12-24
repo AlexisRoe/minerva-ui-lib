@@ -58,7 +58,7 @@ Show figures for teams, never for one employee. Store nothing about people or em
 
 ## Packages
 
-- `init` sets the safety rules of pnpm: exact versions, nothing younger than three days, no install scripts. Keep them, and commit the lockfile.
+- `init` sets the safety rules of pnpm or npm: exact versions, nothing younger than three days, no install scripts. Keep them, and commit the lockfile. pnpm protects a little more ([the differences](installing.md#with-npm)).
 - **An urgent fix in a package the library brings along,** before the library has a new version: force the exact version in `pnpm-workspace.yaml`, and remove the line after the next update.
 
   ```yaml
@@ -66,6 +66,8 @@ Show figures for teams, never for one employee. Store nothing about people or em
     # The exact version that contains the fix, from the security advisory
     '@base-ui/react': 1.10.1
   ```
+
+  With npm: `"overrides": { "@base-ui/react": "1.10.1" }` in `package.json`.
 
 - `minerva-ui-lib` has no install scripts. If it ever asks to run one, stop and report it.
 

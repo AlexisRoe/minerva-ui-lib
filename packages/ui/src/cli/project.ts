@@ -8,6 +8,9 @@ export interface Manifest {
   type?: string
   version?: string
   packageManager?: string
+  workspaces?: unknown
+  /** Install scripts that npm may run. */
+  allowScripts?: Record<string, boolean>
   scripts?: Record<string, string>
   dependencies?: Record<string, string>
   devDependencies?: Record<string, string>

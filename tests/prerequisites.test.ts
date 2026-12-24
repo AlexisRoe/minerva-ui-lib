@@ -58,6 +58,7 @@ describe('minerva-ui-lib check', () => {
   interface Computer {
     node?: string
     pnpm?: string
+    npm?: string
     git?: string
     /** Where Node.js is installed, below the test's folder. */
     path?: string
@@ -68,7 +69,7 @@ describe('minerva-ui-lib check', () => {
   function run(computer: Computer, args: string[] = ['check', '--json']): { status: number | null; stdout: string; stderr: string } {
     const bin = join(folder, 'bin')
     mkdirSync(bin)
-    for (const tool of ['pnpm', 'git'] as const) {
+    for (const tool of ['pnpm', 'npm', 'git'] as const) {
       const version = computer[tool]
       if (version === undefined) continue
       if (process.platform === 'win32') writeFileSync(join(bin, `${tool}.cmd`), `@echo ${version}\r\n`)
@@ -116,6 +117,28 @@ describe('minerva-ui-lib check', () => {
     const result = run({ ...GOOD, ...computer } as Computer)
     expect(status(result.stdout)).toMatchObject(expected)
     expect(result.status).toBe(code)
+  })
+
+  describe('for an app that uses npm', () => {
+    beforeEach(() => writeFileSync(join(folder, 'package-lock.json'), '{}'))
+
+    it('asks for npm, and not for pnpm', () => {
+      const { status: code, stdout } = run({ node: GOOD.node, git: GOOD.git, npm: '11.17.0' })
+      expect(code).toBe(0)
+      expect(status(stdout)).toEqual({ node: 'ok', npm: 'ok', git: 'ok', sharp: 'optional' })
+      expect(stdout).toContain('npm install -D --save-exact sharp')
+    })
+
+    it('refuses an npm that ignores some of the safety rules', () => {
+      const { status: code, stdout } = run({ ...GOOD, npm: '11.16.0' })
+      expect(code).toBe(1)
+      expect(status(stdout)).toMatchObject({ npm: 'outdated' })
+    })
+
+    it('still asks for pnpm if package.json names it', () => {
+      writeFileSync(join(folder, 'package.json'), '{ "packageManager": "pnpm@12.30.1" }')
+      expect(status(run(GOOD).stdout)).toHaveProperty('pnpm', 'ok')
+    })
   })
 
   it.each([

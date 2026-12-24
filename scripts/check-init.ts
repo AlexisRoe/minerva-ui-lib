@@ -3,17 +3,17 @@
  * The gate of Phase 7 for the CLI (spec sections 11 and 14): the documented commands turn an empty
  * folder into an app that type-checks, passes lint, tests and `doctor`, builds, and runs under its
  * Content-Security-Policy. Run `pnpm build` first. Both profiles are checked; the add-in only up to
- * its build, because its policy lets only Outlook frame it.
+ * its build, because its policy lets only Outlook frame it. A third app is made with npm.
  */
 import { execFile } from 'node:child_process'
-import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { promisify } from 'node:util'
 import { chromium } from 'playwright'
 import { watchViolations } from './lib/csp-probe.ts'
-import { APP_CHECKS, createApp, packLibrary, run, together } from './lib/new-app.ts'
+import { APP_CHECKS, createApp, createNpmApp, packLibrary, run, runTool, together } from './lib/new-app.ts'
 import { serveStatic } from './lib/static-server.ts'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
@@ -23,12 +23,13 @@ process.on('exit', () => rmSync(work, { recursive: true, force: true }))
 const execute = promisify(execFile)
 
 /** Runs a command that must fail, and returns what it printed. */
-async function refused(cwd: string, ...args: string[]): Promise<string> {
-  const { code, output } = await execute('pnpm', args, { cwd }).then(
+const refused = (cwd: string, ...args: string[]): Promise<string> => refusedBy('pnpm', cwd, ...args)
+async function refusedBy(tool: 'pnpm' | 'npm', cwd: string, ...args: string[]): Promise<string> {
+  const { code, output } = await execute(tool, args, { cwd }).then(
     ({ stdout, stderr }) => ({ code: 0, output: stdout + stderr }),
     (error: { code: number; stdout: string; stderr: string }) => ({ code: error.code, output: error.stdout + error.stderr }),
   )
-  if (code !== 1) throw new Error(`"pnpm ${args.join(' ')}" ended with ${code}, expected 1.\n${output}`)
+  if (code !== 1) throw new Error(`"${tool} ${args.join(' ')}" ended with ${code}, expected 1.\n${output}`)
   return output
 }
 
@@ -100,5 +101,20 @@ async function checkApp(): Promise<void> {
   await openInBrowser(app)
   await breakIt(app)
 }
-await together([checkApp(), checkedApp('outlook-addin')])
-console.log('\nThe documented commands turn an empty folder into a working app, for both profiles.')
+/** The same app with npm: its checks pass, and its safety rules stop an install script nobody allowed. */
+async function checkNpmApp(): Promise<void> {
+  const app = join(work, 'npm')
+  await createNpmApp(app)
+  await together(APP_CHECKS.map((script) => runTool('npm', app, 'run', script)))
+  if (existsSync(join(app, 'pnpm-workspace.yaml'))) throw new Error('init gave an npm app the settings of pnpm.')
+
+  const hostile = join(work, 'hostile')
+  mkdirSync(hostile)
+  writeFileSync(join(hostile, 'package.json'), '{ "name": "hostile", "version": "1.0.0", "scripts": { "postinstall": "node -e 0" } }')
+  await runTool('npm', hostile, 'pack')
+  const refusal = await refusedBy('npm', app, 'install', '--no-save', join(hostile, 'hostile-1.0.0.tgz'))
+  if (!refusal.includes('hostile@1.0.0 (postinstall')) throw new Error(`npm did not refuse the install script:\n${refusal}`)
+  console.log('\nok   The npm app passes its checks, and npm refused an install script.')
+}
+await together([checkApp(), checkedApp('outlook-addin'), checkNpmApp()])
+console.log('\nThe documented commands turn an empty folder into a working app, for both profiles and with npm.')

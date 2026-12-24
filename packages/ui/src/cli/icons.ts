@@ -8,6 +8,7 @@ import { readFile } from 'node:fs/promises'
 import { extname, join, resolve } from 'node:path'
 import { parseArgs } from 'node:util'
 import type { Sharp } from 'sharp'
+import { packageManagerOf } from './package-manager.ts'
 import { insideProject, UsageError, writeInside } from './project.ts'
 import { assertSafeSvg } from './safe-svg.ts'
 
@@ -74,7 +75,9 @@ async function loadSharp(): Promise<typeof import('sharp').default> {
   try {
     return (await import('sharp')).default
   } catch (error) {
-    throw new Error(`Drawing icons needs the package "sharp". Install it with: pnpm add -D --save-exact sharp\n(${(error as Error).message.split('\n')[0]})`)
+    throw new Error(
+      `Drawing icons needs the package "sharp". Install it with: ${packageManagerOf(process.cwd()).addDev} sharp\n(${(error as Error).message.split('\n')[0]})`,
+    )
   }
 }
 
