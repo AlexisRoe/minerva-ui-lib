@@ -153,9 +153,10 @@ Passing the contrast check does not make an application conform to WCAG. That al
 
 ## 7. Typography
 
-Inter for everything, Roboto Mono for technical values and step numerals. The system has two voices:
+Inter for everything, Roboto Mono for technical values and step numerals. The system has two voices, and a small step between them:
 
 - **It states:** semibold, in the display sizes. Headlines, titles, figures.
+- **It names:** medium, from `caption` to `body`. Small titles, such as those of an alert, a toast or an accordion; names, column headings and captions; the current place.
 - **It explains:** light. Paragraphs, labels, buttons, navigation.
 
 | Size | For |
@@ -169,7 +170,7 @@ Inter for everything, Roboto Mono for technical values and step numerals. The sy
 | `caption` | Short additions. Never essential information. |
 
 - Don't set the display style below the `title` size.
-- Heavier weights are for captions and product data, such as names, column headings and numerals. Running text stays light.
+- Never set running text in medium or semibold. If everything is heavy, nothing is named.
 - Leave letter spacing to the size token.
 - Choose a heading level by the outline of the page, then a size by its look.
 

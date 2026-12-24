@@ -36,7 +36,7 @@ export function TopicTileTitle({ className, ...props }: TopicTileTitleProps): Re
     <span
       data-slot="topic-tile-title"
       // 14px with 18.2px lines and normal spacing: the caption has its own voice.
-      className={cn('max-w-full font-ui text-label leading-[1.3] font-semibold tracking-normal wrap-break-word', className)}
+      className={cn('max-w-full font-ui text-label leading-[1.3] font-medium tracking-normal wrap-break-word', className)}
       {...props}
     />
   )
