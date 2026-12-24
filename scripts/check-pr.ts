@@ -2,7 +2,7 @@
 /*
  * Checks the title and description of a pull request (docs/guides/tasks-and-pull-requests.md).
  * The title becomes the commit on main, so it follows Conventional Commits. The description must
- * say something in each section of the template that asks for proof.
+ * say something in each section of the template except the checklist.
  *
  *   PR_TITLE="feat(dialog): add undo" PR_BODY="$(cat body.md)" pnpm check:pr
  *
@@ -16,7 +16,7 @@ import { unfilledSections } from './lib/markdown-sections.ts'
 export const COMMIT_TYPES = ['feat', 'fix', 'docs', 'refactor', 'perf', 'test', 'build', 'ci', 'chore', 'style', 'revert'] as const
 
 /** Sections that must hold more than the empty template. "None" is an answer. */
-export const REQUIRED_SECTIONS = ['Original task', 'Work done', 'Proof', 'Risk'] as const
+export const REQUIRED_SECTIONS = ['Summary', 'What you have to do', 'Original task', 'Work done', 'Proof', 'Risk'] as const
 
 /** Problems with a title, in words for its author. An empty list means it is fine. */
 export function checkTitle(title: string): string[] {

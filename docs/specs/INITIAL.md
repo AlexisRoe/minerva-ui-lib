@@ -515,7 +515,7 @@ These files are supplied. Keep them, and extend them only with a reason in the p
 | `.github/workflows/security.yml` | Runs on every push, every pull request and daily |
 | `.github/dependabot.yml` | Security updates at once, version updates weekly and after a cooldown |
 | `.github/CODEOWNERS` | Owners, with security-critical paths listed separately |
-| `.github/pull_request_template.md` | Original task, work done, proof, risk |
+| `.github/pull_request_template.md` | Summary, what the owner has to do, original task, work done, proof, risk |
 | `.github/ISSUE_TEMPLATE/` | Forms for bugs and tasks. Numbered requirements carry over into the pull request. |
 | `docs/specs/TEMPLATE.md` | Feature spec with requirement IDs |
 | `docs/adr/0000-template.md` | Architecture decision record |

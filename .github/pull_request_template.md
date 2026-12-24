@@ -4,6 +4,17 @@ Title: type(scope): what changes, for example "feat(dialog): add confirm and und
 Found a vulnerability? Stop here and use SECURITY.md instead.
 -->
 
+## Summary
+
+<!-- Two or three plain sentences: what changes for people who use the library, and why. -->
+
+## What you have to do
+
+<!--
+For the person who merges: steps nobody else can do, such as a setting on npm or "say when to tag".
+Write "before" or "after the merge" for each. "None" if merging is all.
+-->
+
 ## Original task
 
 <!-- Quote or link the task as it was given, before any interpretation. -->
@@ -12,8 +23,6 @@ Found a vulnerability? Stop here and use SECURITY.md instead.
 - **Task as given:**
 
   > 
-
-- **What "done" means:** 
 
 ## Work done
 
@@ -31,6 +40,8 @@ Found a vulnerability? Stop here and use SECURITY.md instead.
 One row per requirement. Proof is something a reviewer can check: a test name, command output,
 a screenshot, a link to a CI run. "Tested locally" or "looks good" is not proof.
 Mark anything you could not check as "Not verified" and say why.
+Something looks different? Add screenshots, before and after, on Paper and Midnight where both
+apply, at 320px and 1280px.
 -->
 
 | Requirement | Proof | Result |
@@ -48,16 +59,17 @@ $
 
 **Does the new test fail without the change?** <!-- Yes, and how you checked. Or: no test, because ... -->
 
-**Screenshots:** <!-- For visual changes: before and after, on Paper and Midnight where both apply, at 320px and 1280px. -->
-
 ## Risk
 
-- **Security:** <!-- Untrusted input, headers, dependencies, permissions, workflows. What could an attacker do now? -->
-- **Privacy:** <!-- Any new data stored, logged or shown? Does anything identify an employee? -->
-- **Breaking change:** <!-- Which one, and how do apps migrate? -->
-- **How to undo this:** 
+<!--
+One short paragraph. Security: untrusted input, headers, dependencies, permissions, workflows. What
+could an attacker do now? Privacy: new data that is stored, logged or shown. Breaking changes: which
+one, and how do apps migrate?
+-->
 
 ## Checklist
+
+<!-- Delete the points that don't apply. Tick the others once they are true: an open box means unfinished work. -->
 
 - [ ] The diff contains only what the task needs
 - [ ] All checks pass, and none was skipped, weakened or silenced
@@ -66,5 +78,3 @@ $
 - [ ] No secrets, real emails or personal data, screenshots included
 - [ ] New dependencies are named above, with the reason
 - [ ] The version is raised and `docs/releases/vX.Y.Z.md` is written, or no release is due (`docs/releases/README.md`)
-
-**Written with an AI agent?** <!-- No. Or: yes, which one, and which person read the full diff. -->

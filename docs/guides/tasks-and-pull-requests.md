@@ -22,11 +22,13 @@ An agent that did not write the change can review it first: [Reviewing pull requ
 
 ## The description
 
-Use every section of the [template](../../.github/pull_request_template.md). CI fails if "Original task", "Work done", "Proof" or "Risk" is empty.
+Use every section of the [template](../../.github/pull_request_template.md). CI fails if a section before the checklist is empty; "None" is an answer.
 
+- **Start with a summary** in plain words, and with what the person who merges has to do.
 - **Quote the task** word for word, before any interpretation.
 - **Name what you did not do,** or did differently.
 - **Give proof** someone can check: a test name, real output, a screenshot. Write "Not verified" where you have none.
+- **Checklist:** delete the points that don't apply, and tick the others once they are true. An open box means unfinished work.
 - **Update it** when a later commit changes what the pull request does.
 
 Check it before you push: `PR_TITLE="…" PR_BODY="$(cat body.md)" pnpm check:pr`
