@@ -181,6 +181,16 @@ function storybookCss(): string {
 /* Storybook's stylesheet: the package's styles.css plus every token class the Foundations pages use. */
 @import 'minerva-ui-lib/styles.css';
 
+/* The classes for reduced motion also follow the switch in the toolbar. */
+@custom-variant motion-reduce {
+  @media (prefers-reduced-motion: reduce) {
+    @slot;
+  }
+  [data-motion='reduce'] & {
+    @slot;
+  }
+}
+
 /* Stories import the components from source, not from dist. */
 @source '../../../packages/ui/src';
 

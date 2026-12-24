@@ -1,4 +1,5 @@
 import { EmptyState, EmptyStateDescription, EmptyStateHeader, EmptyStateTitle } from 'minerva-ui-lib/components/empty-state'
+import { ScrollArea, ScrollBar } from 'minerva-ui-lib/components/scroll-area'
 import { SearchField } from 'minerva-ui-lib/components/search-field'
 import * as icons from 'minerva-ui-lib/icons'
 import { MailIcon, PaperclipIcon, SearchIcon } from 'minerva-ui-lib/icons'
@@ -94,5 +95,54 @@ export const Sizes = meta.story({
   play: async ({ canvasElement }) => {
     const widths = [...canvasElement.querySelectorAll('svg')].map((icon) => icon.getBoundingClientRect().width)
     await expect(widths).toEqual([16, 20])
+  },
+})
+
+/** Every file that `minerva-ui-lib icons` draws, here from Minerva's own mark. */
+const files = Object.entries(
+  import.meta.glob<string>('../../../../packages/ui/templates/public/**/*.{ico,png,svg}', { eager: true, query: '?url', import: 'default' }),
+)
+  .map(([path, url]) => ({ name: path.split('/public/')[1] ?? path, url }))
+  .sort((a, b) => a.name.localeCompare(b.name, 'en', { numeric: true }))
+
+/** What `minerva-ui-lib icons` makes for the browser tab, the home screen and Outlook, at real size. The dashed circle on the maskable icon is what a phone surely shows. */
+export const AppIcons = meta.story({
+  name: 'App icons',
+  render: () => (
+    <Page title="App icons" intro="Every generated file at its real size, on a light and on a dark background.">
+      {(['light', 'dark'] as const).map((scheme) => (
+        <ScrollArea key={scheme} aria-label={`On ${scheme}`} className="rounded-xl">
+          {/* favicon.svg turns white in a dark browser. An image follows the scheme of the place it is in. */}
+          <ul
+            className={`flex min-w-140 list-none flex-wrap items-end gap-6 p-6 ${scheme === 'dark' ? 'scheme-dark bg-night text-white' : 'scheme-light bg-white text-ink'}`}
+          >
+            {files.map(({ name, url }) => (
+              <li key={name} className="flex flex-col items-center gap-2 text-caption">
+                <span className="relative">
+                  {/* An SVG has no size of its own. A browser tab shows it at 16px, or 32 on a sharp screen. */}
+                  <img src={url} alt="" className={name.endsWith('.svg') ? 'size-8' : 'max-w-none'} />
+                  {name.includes('maskable') && (
+                    <span data-testid="safe-circle" className="absolute inset-[10%] rounded-full border-2 border-dashed border-info" />
+                  )}
+                </span>
+                {name}
+              </li>
+            ))}
+          </ul>
+          <ScrollBar orientation="horizontal" />
+        </ScrollArea>
+      ))}
+    </Page>
+  ),
+  play: async ({ canvas, canvasElement }) => {
+    const images = [...canvasElement.querySelectorAll('img')]
+    await expect(images).toHaveLength(files.length * 2)
+    await Promise.all(images.map((image) => image.decode()))
+    for (const image of images) {
+      await expect(image.getBoundingClientRect().width).toBe(image.className === 'size-8' ? 32 : image.naturalWidth)
+      const size = /-(\d+)\.png$/.exec(image.closest('li')?.textContent ?? '')?.[1]
+      if (size) await expect(image.naturalWidth).toBe(Number(size))
+    }
+    await expect(canvas.getAllByTestId('safe-circle')).toHaveLength(2)
   },
 })

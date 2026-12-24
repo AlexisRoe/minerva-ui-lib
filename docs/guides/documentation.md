@@ -53,6 +53,14 @@ A story answers "when do I use this?" for one variant.
 - One Midnight example per page is enough, as the last of the variants. If it is the same example, use `OnPaper.extend({ globals: { ground: 'night' } })`.
 - Never rename the export of a story. It is part of its address, and tests use it.
 
+## The switches in Storybook
+
+The toolbar changes the ground, the language, the motion and the width.
+
+- **"Longer words (test)"** stretches the library's words by about a third, with accents and brackets. A word without accents is not translated by the library, and a missing bracket means that a text is cut off. A real language gets its own entry in `apps/docs/.storybook/languages.ts`.
+- **"Reduced motion"** shows the page to people who switched motion off.
+- Try both when you change a component. To test one, give the story `globals: { language: 'en-XA' }` or `globals: { motion: 'reduce' }`.
+
 ## Markdown
 
 - **The first sentence says what the page is for.** Then the most needed thing.

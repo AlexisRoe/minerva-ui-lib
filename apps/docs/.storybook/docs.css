@@ -2,3 +2,11 @@
 .sbdocs-content ol:not(.sb-story *) {
   list-style: decimal;
 }
+
+/* "Reduced motion" in the toolbar. A page cannot switch the setting of the device, so this repeats the rule in the library's styles.css. It needs no !important, because Tailwind's classes are in layers and this is not. */
+[data-motion="reduce"] :is(*, ::before, ::after) {
+  animation-duration: 0s;
+  animation-iteration-count: 1;
+  transition-duration: 0s;
+  scroll-behavior: auto;
+}
