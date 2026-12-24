@@ -13,13 +13,13 @@ import { cn } from '../lib/cn.ts'
  * is one row at every width and stays in view while the page scrolls.
  */
 
-export type AppNavProps = ComponentProps<'header'>
+export type SiteNavProps = ComponentProps<'header'>
 
 /** The bar at the top of every page. Put a SkipLink before it. */
-export function AppNav({ className, ...props }: AppNavProps): ReactElement {
+export function SiteNav({ className, ...props }: SiteNavProps): ReactElement {
   return (
     <header
-      data-slot="app-nav"
+      data-slot="site-nav"
       className={cn(
         'sticky top-4 z-40 flex items-center justify-between gap-4 rounded-full bg-card [--behind:var(--card)] px-4 py-2 text-card-foreground shadow-card lg:px-6',
         className,
@@ -29,34 +29,34 @@ export function AppNav({ className, ...props }: AppNavProps): ReactElement {
   )
 }
 
-export type AppNavBrandProps = ComponentProps<'div'>
+export type SiteNavBrandProps = ComponentProps<'div'>
 
 /** The logo, usually inside a link to the start page. */
-export function AppNavBrand({ className, ...props }: AppNavBrandProps): ReactElement {
-  return <div data-slot="app-nav-brand" className={cn('flex shrink-0 items-center', className)} {...props} />
+export function SiteNavBrand({ className, ...props }: SiteNavBrandProps): ReactElement {
+  return <div data-slot="site-nav-brand" className={cn('flex shrink-0 items-center', className)} {...props} />
 }
 
-export type AppNavLinksProps = ComponentProps<'div'>
+export type SiteNavLinksProps = ComponentProps<'div'>
 
-/** The main sections: a NavigationMenu. Below 1024px it is hidden, and AppNavMenu holds them. */
-export function AppNavLinks({ className, ...props }: AppNavLinksProps): ReactElement {
-  return <div data-slot="app-nav-links" className={cn('flex min-w-0 justify-center max-lg:hidden', className)} {...props} />
+/** The main sections: a NavigationMenu. Below 1024px it is hidden, and SiteNavMenu holds them. */
+export function SiteNavLinks({ className, ...props }: SiteNavLinksProps): ReactElement {
+  return <div data-slot="site-nav-links" className={cn('flex min-w-0 justify-center max-lg:hidden', className)} {...props} />
 }
 
-export type AppNavActionsProps = ComponentProps<'div'>
+export type SiteNavActionsProps = ComponentProps<'div'>
 
-/** Language select, sign-in, the one primary action, and AppNavMenu at the end. */
-export function AppNavActions({ className, ...props }: AppNavActionsProps): ReactElement {
-  return <div data-slot="app-nav-actions" className={cn('flex shrink-0 items-center gap-2', className)} {...props} />
+/** Language select, sign-in, the one primary action, and SiteNavMenu at the end. */
+export function SiteNavActions({ className, ...props }: SiteNavActionsProps): ReactElement {
+  return <div data-slot="site-nav-actions" className={cn('flex shrink-0 items-center gap-2', className)} {...props} />
 }
 
-export type AppNavMenuProps = {
-  /** The same sections as in AppNavLinks, and whatever else has no room in the bar. */
+export type SiteNavMenuProps = {
+  /** The same sections as in SiteNavLinks, and whatever else has no room in the bar. */
   children: ReactNode
 }
 
 /** The menu button below 1024px, and the drawer it opens. Following a link closes the drawer. */
-export function AppNavMenu({ children }: AppNavMenuProps): ReactElement {
+export function SiteNavMenu({ children }: SiteNavMenuProps): ReactElement {
   const { t } = useTranslation('ui')
   const [open, setOpen] = useState(false)
   const followed = useRef(false)
@@ -76,12 +76,12 @@ export function AppNavMenu({ children }: AppNavMenuProps): ReactElement {
         setOpen(next)
       }}
     >
-      <DrawerTrigger render={<IconButton aria-label={t('appNav.menu')} className="lg:hidden" />}>
+      <DrawerTrigger render={<IconButton aria-label={t('siteNav.menu')} className="lg:hidden" />}>
         <Menu aria-hidden="true" strokeWidth={1.5} absoluteStrokeWidth />
       </DrawerTrigger>
       {/* After a link, focus belongs to the new page and not to the menu button. */}
-      <DrawerContent data-slot="app-nav-menu" onClick={follow} finalFocus={() => !followed.current}>
-        <DrawerTitle>{t('appNav.menu')}</DrawerTitle>
+      <DrawerContent data-slot="site-nav-menu" onClick={follow} finalFocus={() => !followed.current}>
+        <DrawerTitle>{t('siteNav.menu')}</DrawerTitle>
         {children}
       </DrawerContent>
     </Drawer>

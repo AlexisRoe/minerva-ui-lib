@@ -1,12 +1,12 @@
-import { AppNav } from 'minerva-ui-lib/minerva/app-nav'
+import { SiteNav } from 'minerva-ui-lib/minerva/site-nav'
 import { expect, screen, userEvent, waitFor, within } from 'storybook/test'
 import preview from '../../.storybook/preview.tsx'
 import { expectMeasures, slot } from '../measure.ts'
 import { Navigation, sections } from './parts.tsx'
 
 const meta = preview.meta({
-  title: 'Minerva/AppNav',
-  component: AppNav,
+  title: 'Minerva/SiteNav',
+  component: SiteNav,
   parameters: { grounds: ['paper', 'night'] },
 })
 
@@ -24,13 +24,13 @@ export const OnPaper = meta.story({
   render: () => <Page />,
   play: async ({ canvas, canvasElement }) => {
     await expect(canvas.getByRole('banner')).toBeVisible()
-    await expectMeasures(slot(canvasElement, 'app-nav'), { fill: '#FFFFFF', radius: '9999px' })
+    await expectMeasures(slot(canvasElement, 'site-nav'), { fill: '#FFFFFF', radius: '9999px' })
     // Logo, sections, actions: one row, and the same order for the keyboard.
     for (const name of ['Minerva, start page', ...sections, 'Sign in', 'Report email']) {
       await userEvent.tab()
       await expect(canvas.getByRole('link', { name })).toHaveFocus()
     }
-    const tops = ['app-nav-brand', 'app-nav-links', 'app-nav-actions'].map((name) => {
+    const tops = ['site-nav-brand', 'site-nav-links', 'site-nav-actions'].map((name) => {
       const box = slot(canvasElement, name)?.getBoundingClientRect()
       return Math.round((box?.top ?? 0) + (box?.height ?? 0) / 2)
     })
@@ -69,8 +69,8 @@ export const Narrow = meta.story({
   globals: { ground: 'paper', viewport: phone },
   render: () => <Page />,
   play: async ({ canvas, canvasElement }) => {
-    await expectMeasures(slot(canvasElement, 'app-nav'), { radius: '9999px' })
-    await expect(slot(canvasElement, 'app-nav')?.getBoundingClientRect().height).toBe(52)
+    await expectMeasures(slot(canvasElement, 'site-nav'), { radius: '9999px' })
+    await expect(slot(canvasElement, 'site-nav')?.getBoundingClientRect().height).toBe(52)
     await expect(canvas.getByRole('link', { name: 'Report email' })).toBeVisible()
     // Escape closes the menu and gives focus back to its button.
     await openMenu(canvasElement)

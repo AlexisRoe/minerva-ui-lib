@@ -12,11 +12,11 @@ export const uiEn = {
     reports_one: '{{count}} report',
     reports_other: '{{count}} reports',
   },
-  appFooter: {
+  siteFooter: {
     /** What screen readers call the navigation, unless the app names it. */
     label: 'Footer',
   },
-  appNav: {
+  siteNav: {
     /** The button that opens the sections on a narrow screen, and the title of what it opens. */
     menu: 'Menu',
   },

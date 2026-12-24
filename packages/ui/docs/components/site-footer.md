@@ -1,4 +1,4 @@
-# AppFooter
+# SiteFooter
 
 ## What is it for?
 
@@ -7,53 +7,53 @@ The end of every page of a website: one column of links per capability, with the
 ## When should I use something else?
 
 - An application, where people work: no footer. Its last places stand in `SidebarFooter`.
-- The main sections: `AppNav`.
+- The main sections: `SiteNav`.
 
 ## How do I import it?
 
 ```tsx
 import {
-  AppFooter,
-  AppFooterAside,
-  AppFooterColumn,
-  AppFooterLink,
-  AppFooterList,
-  AppFooterNav,
-  AppFooterTitle,
-} from 'minerva-ui-lib/minerva/app-footer'
+  SiteFooter,
+  SiteFooterAside,
+  SiteFooterColumn,
+  SiteFooterLink,
+  SiteFooterList,
+  SiteFooterNav,
+  SiteFooterTitle,
+} from 'minerva-ui-lib/minerva/site-footer'
 ```
 
 ## Smallest working example
 
 ```tsx
-<AppFooter>
-  <AppFooterAside>
+<SiteFooter>
+  <SiteFooterAside>
     <Logo title="Minerva" />
-  </AppFooterAside>
-  <AppFooterNav>
-    <AppFooterColumn>
-      <AppFooterTitle>Educate</AppFooterTitle>
-      <AppFooterList>
+  </SiteFooterAside>
+  <SiteFooterNav>
+    <SiteFooterColumn>
+      <SiteFooterTitle>Educate</SiteFooterTitle>
+      <SiteFooterList>
         <li>
-          <AppFooterLink href="/lessons">Lessons</AppFooterLink>
+          <SiteFooterLink href="/lessons">Lessons</SiteFooterLink>
         </li>
-      </AppFooterList>
-    </AppFooterColumn>
-  </AppFooterNav>
-</AppFooter>
+      </SiteFooterList>
+    </SiteFooterColumn>
+  </SiteFooterNav>
+</SiteFooter>
 ```
 
 ## Parts, props and states
 
 | Part | Renders | Notes |
 | --- | --- | --- |
-| `AppFooter` | `<footer>` | |
-| `AppFooterAside` | `<div>` | Logo, badges, language select, status. |
-| `AppFooterNav` | `<nav>` | Up to five columns. Named "Footer" unless you set `aria-label`. |
-| `AppFooterColumn` | `<div>` | |
-| `AppFooterTitle` | `<h2>` | Names the list below it. |
-| `AppFooterList` | `<ul>` | |
-| `AppFooterLink` | `<a>` | Takes the props of `Link`. `href` is checked. |
+| `SiteFooter` | `<footer>` | |
+| `SiteFooterAside` | `<div>` | Logo, badges, language select, status. |
+| `SiteFooterNav` | `<nav>` | Up to five columns. Named "Footer" unless you set `aria-label`. |
+| `SiteFooterColumn` | `<div>` | |
+| `SiteFooterTitle` | `<h2>` | Names the list below it. |
+| `SiteFooterList` | `<ul>` | |
+| `SiteFooterLink` | `<a>` | Takes the props of `Link`. `href` is checked. |
 
 ## How do I adapt it?
 

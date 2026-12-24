@@ -16,7 +16,7 @@ Instructions for coding agents and people who change this library. Apps that *us
 - **Never weaken a check to make it pass.** No `unsafe-inline`, no `unsafe-eval`, no `biome-ignore` on a security rule, no skipped test. If a check cannot pass, stop and report.
 - **Never invent a design value.** Use the closest token and add a line to `docs/design/OPEN-QUESTIONS.md`.
 - **Write each design fact once** ([ADR 0033](docs/adr/0033-one-home-for-each-design-fact.md)). No values or component measurements in `DESIGN.md`.
-- **Applications use the `Sidebar` layout, websites the `AppNav` layout** ([ADR 0034](docs/adr/0034-application-and-website-layouts.md)).
+- **Applications use the `Sidebar` layout, websites the `SiteNav` layout** ([ADR 0034](docs/adr/0034-application-and-website-layouts.md)).
 - **Tokens live in `packages/ui/src/lib/tokens.ts`.** Never edit the generated CSS, `src/lib/merge-names.ts` or `src/brand/artwork.ts`; run `pnpm generate`.
 - **Components use semantic tokens only** (`bg-card`, `text-muted-foreground`, `[background:var(--primary-fill)]`), never a palette colour, so they follow the ground.
 - **Exact versions only.** `pnpm add --save-exact`. Shared versions go in the `catalog` of `pnpm-workspace.yaml`. Only `peerDependencies` are ranges.
