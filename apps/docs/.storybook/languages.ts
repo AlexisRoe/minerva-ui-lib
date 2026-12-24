@@ -1,4 +1,4 @@
-import { createI18n, type I18n } from 'minerva-ui-lib/i18n'
+import { createI18n, type I18n } from '../../../packages/ui/src/i18n/index.ts'
 import { uiEn } from '../../../packages/ui/src/i18n/ui.en.ts'
 
 /** What the language switch in the toolbar offers. The library ships only English so far. */
