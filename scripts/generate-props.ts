@@ -161,8 +161,8 @@ class Source {
 
   private prop(owner: string, symbol: TsSymbol, defaults: ReadonlyMap<string, string>): (Prop & { readonly position: number }) | undefined {
     // A prop that narrows one from HTML or Base UI has several declarations. Ours carries the text.
-    // Names for our own styles and tests, not something people set.
-    if (symbol.name.startsWith('data-')) return
+    // A name for our own styles and tests, not something people set.
+    if (symbol.name === 'data-slot') return
     const nodes = this.declarations(symbol).filter((node) => is.isPropertySignatureDeclaration(node))
     const node = nodes.find((candidate) => this.comment(candidate).text !== '') ?? nodes[0]
     if (!node) return

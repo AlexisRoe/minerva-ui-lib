@@ -66,6 +66,12 @@ Props of `Table`:
 | --- | --- | --- | --- |
 | `layout` | `'auto' \| 'fixed'` | `'auto'` | `auto` lets the content decide the widths. `fixed` keeps the width set on each `TableHead`, such as `className="w-20"`, and columns without one share the rest. |
 
+Props of `TableRow`:
+
+| Prop | Type | What it does |
+| --- | --- | --- |
+| `data-selected` | `boolean \| ''` | Marks a selected row. Its checkbox is checked too. |
+
 Props of `TableHead`:
 
 | Prop | Type | Default | What it does |
