@@ -9,7 +9,7 @@ import { ArrowUpIcon, ChevronRightIcon, CircleCheckIcon, MicIcon } from 'minerva
 import { type FormEvent, type ReactElement, type ReactNode, useState } from 'react'
 
 /** What the person wrote. */
-export function Question({ children }: { children: ReactNode }): ReactElement {
+function Question({ children }: { children: ReactNode }): ReactElement {
   return (
     <Message align="end">
       <MessageContent>

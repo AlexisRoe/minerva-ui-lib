@@ -32,6 +32,9 @@
     "evals": "node scripts/evals.ts",
     "check:docs-csp": "node scripts/check-docs-csp.ts",
     "check:release": "node scripts/check-release.ts",
+    "check:unused": "knip --no-progress",
+    "check:package": "node scripts/check-package.ts",
+    "check:secrets": "node scripts/check-secrets.ts",
     "check:pr": "node scripts/check-pr.ts",
     "screenshots": "node scripts/screenshots.ts",
     "generate": "node scripts/generate-css.ts && node scripts/generate-logo.ts && node scripts/generate-props.ts && node scripts/generate-manifest.ts && node scripts/generate-templates.ts",
@@ -44,13 +47,14 @@
     "test:coverage": "vitest run --project unit --project browser --coverage",
     "build": "pnpm --filter minerva-ui-lib build",
     "build:docs": "pnpm --filter @minerva/docs build",
-    "verify": "pnpm check:pinned && pnpm check:release && pnpm check:generated && pnpm check:examples && pnpm check:contrast && pnpm typecheck && pnpm lint && pnpm test && pnpm test:coverage && pnpm build && pnpm check:consumer && pnpm check:init && pnpm build:docs && pnpm check:docs-csp"
+    "verify": "pnpm check:pinned && pnpm check:release && pnpm check:generated && pnpm check:examples && pnpm check:contrast && pnpm typecheck && pnpm lint && pnpm check:unused && pnpm test && pnpm test:coverage && pnpm build && pnpm check:package && pnpm check:consumer && pnpm check:init && pnpm build:docs && pnpm check:secrets && pnpm check:docs-csp"
   },
   "devDependencies": {
     "@biomejs/biome": "catalog:",
     "@types/node": "catalog:",
     "@vitest/browser-playwright": "catalog:",
     "@vitest/coverage-v8": "catalog:",
+    "knip": "catalog:",
     "playwright": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:"

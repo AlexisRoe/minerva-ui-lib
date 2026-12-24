@@ -6,11 +6,14 @@ Run them from the root of the repository. `pnpm verify` runs all checks in the o
 | --- | --- |
 | `pnpm check` | Prerequisites for working on this repository |
 | `pnpm dev` | Starts Storybook at http://localhost:6099, with the components loaded from source |
-| `pnpm verify` | Everything CI runs: pins, generated files, contrast, types, lint, tests, builds, both CSP checks |
+| `pnpm verify` | Everything CI runs: pins, generated files, contrast, types, lint, unused code, tests, builds, the files of the package, secrets, both CSP checks |
 | `pnpm check:pinned` | Fails on any version that is not exact |
 | `pnpm check:generated` | Fails if the generated CSS, token names, logo, props tables, manifest, app templates, default icons or fonts are stale |
 | `pnpm check:examples` | Type-checks every TypeScript example in the docs that ship with the package, and fails on a link to a file that does not exist |
 | `pnpm check:contrast` | Checks every token colour pair. `contrast-exceptions.json` is empty; only the owner may add an exception |
+| `pnpm check:unused` | Fails on unused files, exports and dependencies (knip, `knip.jsonc`) |
+| `pnpm check:package` | Packs the package and fails if its files differ from `packages/ui/package-files.txt`, or if it has an install script (run `pnpm build` first). `--write` renews the list |
+| `pnpm check:secrets` | Looks for keys and tokens in the built Storybook and the built package (run `pnpm build` and `pnpm build:docs` first) |
 | `pnpm check:consumer` | Packs the package, installs it in `apps/consumer`, checks types, lint, tests, size budgets, and runs it under the full CSP in Chromium, Firefox and WebKit (run `pnpm build` first) |
 | `pnpm check:init` | Runs the documented commands in an empty folder, for both profiles, and checks the new app: types, lint, tests, build, `doctor`, and its CSP in Chromium (run `pnpm build` first) |
 | `pnpm check:docs-csp` | Serves the built Storybook with its `_headers` and fails on any CSP violation in Chromium, Firefox or WebKit (run `pnpm build:docs` first). Locally, `CSP_ENGINES=chromium,webkit` leaves out Firefox if Playwright's build won't start; CI refuses it |
@@ -28,5 +31,7 @@ Run them from the root of the repository. `pnpm verify` runs all checks in the o
 | `pnpm format` | Formats the code and applies safe lint fixes |
 | `pnpm screenshots` | Renews the pictures in `docs/screenshots/` for the README (run `pnpm build:docs` first) |
 | `pnpm evals` | Prepares and grades the tasks that show whether agents can use the library ([how](../../apps/consumer/evals/README.md)) |
+
+Stories in another browser: `STORY_BROWSER=webkit pnpm test --project storybook`, or `firefox`. CI does both every night.
 
 Run one test file: `pnpm test --project unit tests/logo.test.ts`. The projects are `unit`, `browser` and `storybook`.

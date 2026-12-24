@@ -1,7 +1,7 @@
 import { CalendarIcon, ChartColumnIcon, MicIcon, NotebookPenIcon, SettingsIcon, SparklesIcon, SunriseIcon, TicketIcon, UsersIcon } from 'minerva-ui-lib/icons'
 import type { ReactNode } from 'react'
 
-export interface NavPage {
+interface NavPage {
   label: string
   href: string
 }

@@ -94,7 +94,7 @@ One source for everyone ([ADR 0010](adr/0010-storybook-and-markdown-docs.md)): S
 | While you work | `pnpm dev`, single tests |
 | Before you push | `pnpm verify` |
 | Pull request | `ci.yml`: the same as `verify`. `security.yml`: CodeQL, vulnerabilities, new dependencies, workflows. `pr-checks.yml`: title and description |
-| Every night | `security.yml` again, because new vulnerabilities appear without a change here. `cli.yml`: the CLI on macOS and Windows |
+| Every night | `security.yml` again, because new vulnerabilities appear without a change here. `cli.yml`: the CLI on macOS and Windows. `stories.yml`: every story in Firefox and WebKit |
 | After a merge | Cloudflare builds and publishes Storybook |
 | A tag `vX.Y.Z` | `release.yml` publishes `docs/releases/vX.Y.Z.md` as the GitHub release |
 

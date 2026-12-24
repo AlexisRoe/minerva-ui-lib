@@ -1,0 +1,24 @@
+{
+  // Unused files, exports and dependencies (spec section 12): `pnpm check:unused`.
+  // Every ignore below needs its reason. Don't add one to silence a real finding.
+  "$schema": "./node_modules/knip/schema.json",
+  "workspaces": {
+    ".": {
+      "entry": ["scripts/*.{ts,mjs}", "tests/**/*.test.ts"],
+      // tools/fonts is a separate pnpm project with its own packages (ADR 0020).
+      "ignore": ["tools/fonts/**"],
+      // check-consumer.ts starts the Vite of apps/consumer, a separate pnpm project.
+      "ignoreBinaries": ["vite"]
+    },
+    "packages/ui": {
+      "ignore": [
+        // The owner's originals. Scripts read them as text.
+        "assets/**",
+        // init copies these files into a new app. Nothing here imports them.
+        "templates/app/**",
+        // Started by tests/vitest-preset.test.ts as a project of its own.
+        "tests/fixtures/**"
+      ]
+    }
+  }
+}
