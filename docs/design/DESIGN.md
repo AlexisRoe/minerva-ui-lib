@@ -94,7 +94,7 @@ The Outlook task pane has neither layout: Outlook brings its own frame. Show the
 
 - **Frame.** A `Container` holds the content column. `GridRails` and `SectionRule` draw the grid with hairlines.
 - **Rhythm.** Bands with the large section spacing, the medium one where two bands belong together.
-- **Section.** `EyebrowPill`, headline, one supporting sentence, then a grid of `FeatureCard`.
+- **Section.** `SectionHeader` (`EyebrowPill`, headline, one supporting sentence), then a grid of `FeatureCard`.
 - **Headlines** use the `h2` size and larger. On phones they step down (`stepDown`).
 - **Action.** One primary button in the bar, the same on every page.
 
