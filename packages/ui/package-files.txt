@@ -156,8 +156,12 @@ dist/headers/index.d.mts
 dist/headers/index.mjs
 dist/i18n/index.d.mts
 dist/i18n/index.mjs
+dist/i18n/ui.de.d.mts
+dist/i18n/ui.de.mjs
 dist/i18n/ui.en.d.mts
 dist/i18n/ui.en.mjs
+dist/i18n/ui.es.d.mts
+dist/i18n/ui.es.mjs
 dist/icons/icon.d.mts
 dist/icons/icon.mjs
 dist/icons/index.d.mts

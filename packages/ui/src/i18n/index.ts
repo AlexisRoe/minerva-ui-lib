@@ -1,11 +1,13 @@
 import { type BackendModule, createInstance, type i18n, type ResourceLanguage } from 'i18next'
+import { uiDe } from './ui.de.ts'
 import { type UiStrings, uiEn } from './ui.en.ts'
+import { uiEs } from './ui.es.ts'
 
 export type { i18n as I18n } from 'i18next'
 export type { UiStrings } from './ui.en.ts'
 
 /** The library's strings per language. Languages without an entry fall back to English. */
-const uiStrings: Readonly<Record<string, UiStrings>> = { en: uiEn }
+const uiStrings: Readonly<Record<string, UiStrings>> = { en: uiEn, de: uiDe, es: uiEs }
 
 /** Loads one language's strings when it is first needed: `() => import('./de.ts')`. */
 export type LanguageLoader = () => Promise<ResourceLanguage | { default: ResourceLanguage }>
