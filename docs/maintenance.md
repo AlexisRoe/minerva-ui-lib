@@ -47,6 +47,10 @@ Cloudflare builds https://minerva-ui.mnrv.cc from `main` with `pnpm build:docs` 
 - **Something is broken after a merge:** in the Cloudflare dashboard, go back to an earlier deployment. Then revert the commit in a pull request.
 - **A page stays blank:** open the browser's console. A blocked script usually means that Storybook changed its inline scripts. `pnpm build:docs && pnpm check:docs-csp` shows the same locally.
 
+## A release is broken
+
+Tags are never moved or deleted. Release the next patch version, as described in [Releases](releases/README.md#something-is-wrong).
+
 ## A check fails without a change
 
 | Check | Likely cause | Do |

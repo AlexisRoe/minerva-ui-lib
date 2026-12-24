@@ -1,0 +1,39 @@
+# 0036. One file of release notes for each version, and agents may push its tag
+
+- **Status:** Accepted
+- **Date:** 2026-12-24
+- **Decided by:** Owner, 24 December 2026
+- **Related:** spec sections 0, 13 and 14, [`docs/releases/README.md`](../releases/README.md), threat model TM6
+
+## Context
+
+The specification planned versions and a changelog with Changesets: a small file in each pull request, then a second pull request by a bot. It was never built. The owner's other projects keep one hand-written file for each version and publish it when the tag arrives. The specification also left all tags to a person.
+
+## Options
+
+| Option | For | Against |
+| --- | --- | --- |
+| A. Changesets | Chooses the version, collects changes by itself | Another dependency and a bot that writes to the repository. Notes are fragments |
+| B. One file for each version | Written for readers, reviewed with the change, same as in the other projects | The author chooses the version. Two open pull requests can choose the same |
+| C. Both | Automation and a summary | Every release is described twice |
+
+## Decision
+
+We will use **B**. The files in `docs/releases/` are the only changelog. The version and the file are part of the pull request of the task. A tag `vX.Y.Z` on `main` publishes the file as the GitHub release. From 1.0.0 on, every change to the package gets a version.
+
+**Agents may create and push release tags** when the owner asks or the task includes a release. Publishing to npm, deploying and creating credentials stay with a person.
+
+## Consequences
+
+- **Better:** one dependency less, one text for each release, and no second pull request.
+- **Worse:** nothing notices when a change to the package forgets its version. Reviews have to.
+- **Security and privacy:** a pushed tag starts a workflow that can write releases (`contents: write`). It runs only code that is already on `main`, installs nothing and cannot reach npm. When npm staging joins in Phase 8, a tag will also stage a package, but it goes live only after a person approves it with 2FA.
+- **Follow-up work:** npm staging and the SBOM in Phase 8. The owner can add a rule on GitHub that protects `v*` tags from being moved or deleted.
+
+## Evidence
+
+`email-analyser` has released this way since its first version, with the same workflow.
+
+## Review
+
+When several people release in parallel and version numbers collide often.

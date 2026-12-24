@@ -15,6 +15,7 @@ Nothing beyond this file is required up front. Don't read whole folders.
 | Component or layout | Its page in `packages/ui/docs/components/`, [DESIGN.md](docs/design/DESIGN.md) |
 | Comments, stories, Markdown | [Documentation](docs/guides/documentation.md) |
 | Untrusted content, links, headers, storage, dependencies, CI | [Security checklist](docs/guides/security-checklist.md) |
+| A release, or any package change from 1.0.0 on | [Releases](docs/releases/README.md) |
 | How parts fit together | [Architecture](docs/architecture.md) |
 | Updates, deploy, failing checks | [Maintenance](docs/maintenance.md) |
 | A phase of the build plan | Only that section of the [spec](docs/specs/INITIAL.md) |
@@ -37,7 +38,8 @@ Nothing beyond this file is required up front. Don't read whole folders.
 - **Exact versions only:** `pnpm add --save-exact`, shared ones in the `catalog` of `pnpm-workspace.yaml`. Only `peerDependencies` are ranges.
 - **Ask before** adding a runtime dependency, a GitHub Action or a Storybook addon.
 - **Never approve** a dependency's agent skill (`pnpm approve`). The notice about tsdown is expected ([ADR 0016](docs/adr/0016-no-dependency-agent-skills.md)).
-- **Never** publish, deploy, push tags, or create npm or Cloudflare credentials.
+- **Release tags:** create and push one when the owner asks or the task includes a release, and only on `main`. Never move or delete a tag.
+- **Never** publish to npm, deploy, or create npm or Cloudflare credentials.
 
 ## Workflow
 
