@@ -161,6 +161,8 @@ class Source {
 
   private prop(owner: string, symbol: TsSymbol, defaults: ReadonlyMap<string, string>): (Prop & { readonly position: number }) | undefined {
     // A prop that narrows one from HTML or Base UI has several declarations. Ours carries the text.
+    // Names for our own styles and tests, not something people set.
+    if (symbol.name.startsWith('data-')) return
     const nodes = this.declarations(symbol).filter((node) => is.isPropertySignatureDeclaration(node))
     const node = nodes.find((candidate) => this.comment(candidate).text !== '') ?? nodes[0]
     if (!node) return
@@ -197,6 +199,8 @@ class Source {
       const choices = is.isTypeReferenceNode(member) ? this.choices(member) : undefined
       return choices ?? [text]
     })
+    // `((open: boolean) => void) | undefined` needs its brackets only beside `undefined`.
+    if (texts.length === 1 && members.some((member) => is.isParenthesizedTypeNode(member))) return (texts[0] ?? '').replace(/^\(([\s\S]*)\)$/, '$1')
     return texts.join(' | ')
   }
 

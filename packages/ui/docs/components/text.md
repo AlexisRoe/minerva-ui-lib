@@ -24,10 +24,14 @@ import { Text } from 'minerva-ui-lib/components/text'
 
 ## Parts, props and states
 
-| Prop | Type | Default | Notes |
+<!-- props: components/text -->
+
+| Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
-| `size` | `'lead' \| 'body' \| 'label' \| 'caption'` | `'body'` | 18px, 16px, 14px or 12px, always at weight 300. |
+| `size` | `'lead' \| 'body' \| 'label' \| 'caption'` | `'body'` | `lead` 18px, `body` 16px, `label` 14px, `caption` 12px, always at weight 300. |
 | `render` | element or function | | Renders another element, such as `<span>`. |
+
+<!-- /props -->
 
 Other props go to the `<p>`. Data attribute: `data-size`.
 

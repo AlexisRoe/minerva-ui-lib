@@ -24,10 +24,14 @@ import { Badge } from 'minerva-ui-lib/components/badge'
 
 ## Parts, props and states
 
-| Prop | Type | Default | Notes |
+<!-- props: components/badge -->
+
+| Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
-| `variant` | `'default' \| 'secondary' \| 'outline'` | `'default'` | How much it stands out, nothing more. |
+| `variant` | `'default' \| 'secondary' \| 'outline'` | `'default'` | How much it stands out. It never says whether something is good or bad. |
 | `render` | element or function | | Renders another element, such as `<li>`. |
+
+<!-- /props -->
 
 Other props go to the `<span>`. Data attribute: `data-variant`.
 

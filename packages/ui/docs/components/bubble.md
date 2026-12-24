@@ -25,11 +25,28 @@ import { Bubble, BubbleContent, BubbleGroup } from 'minerva-ui-lib/components/bu
 
 ## Parts, props and states
 
-| Part | Props | Notes |
+<!-- props: components/bubble -->
+
+| Part | Renders | What it is for |
 | --- | --- | --- |
-| `Bubble` | `variant`, `align` | At most four fifths of the width. |
-| `BubbleContent` | `render` | The words, and the fill. |
-| `BubbleGroup` | | Bubbles from the same person, 8px apart. |
+| `Bubble` | `<div>` | One thing that somebody said. At most four fifths of the width. Put the words in a `BubbleContent`. |
+| `BubbleContent` | `<div>` | The words, and the fill. |
+| `BubbleGroup` | `<div>` | Several bubbles from the same person, 8px apart. |
+
+Props of `Bubble`:
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `variant` | `'default' \| 'secondary' \| 'muted' \| 'outline' \| 'ghost' \| 'destructive'` | `'default'` | How much it stands out. Never for the verdict on an email. |
+| `align` | `'start' \| 'end'` | `'start'` | The side it stands on. Inside a `Message` it follows the message. |
+
+Props of `BubbleContent`:
+
+| Prop | Type | What it does |
+| --- | --- | --- |
+| `render` | element or function | Makes the bubble a choice that people can press: `render={<button type="button" />}`. |
+
+<!-- /props -->
 
 | `variant` | For |
 | --- | --- |
@@ -38,8 +55,6 @@ import { Bubble, BubbleContent, BubbleGroup } from 'minerva-ui-lib/components/bu
 | `outline` | A hairline edge, for a suggestion to press. |
 | `ghost` | No fill and the full width, for a long answer. |
 | `destructive` | A message that could not be sent. |
-
-`align` is `start` or `end`. Inside a `Message` the bubble follows the message.
 
 ## How do I adapt it?
 

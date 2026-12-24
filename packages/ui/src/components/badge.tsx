@@ -8,6 +8,7 @@ import { cn } from '../lib/cn.ts'
  * and not the primary fill, because violet on Midnight marks the suggested next step.
  */
 
+/** How much a badge stands out. */
 export type BadgeVariant = 'default' | 'secondary' | 'outline'
 
 const variants: Record<BadgeVariant, string> = {
@@ -16,15 +17,21 @@ const variants: Record<BadgeVariant, string> = {
   outline: 'text-foreground ring-1 ring-border ring-inset',
 }
 
+/** Every prop of `<span>`, and these. */
 export type BadgeProps = useRender.ComponentProps<'span'> & {
   /**
    * How much it stands out. It never says whether something is good or bad.
    * @default 'default'
    */
   variant?: BadgeVariant | undefined
+  /** Renders another element, such as `<li>`. */
+  render?: useRender.ComponentProps<'span'>['render']
 }
 
-/** A short label on a thing: a category, a count, a state in words. */
+/**
+ * A short label on a thing: a category, a count, or a state in words.
+ * @renders `<span>`
+ */
 export function Badge({ className, variant = 'default', render, ref, ...props }: BadgeProps): ReactElement | null {
   const badgeProps = {
     'data-slot': 'badge',

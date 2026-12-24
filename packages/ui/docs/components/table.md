@@ -47,14 +47,33 @@ import {
 
 ## Parts, props and states
 
-| Part | Renders | Notes |
+<!-- props: components/table -->
+
+| Part | Renders | What it is for |
 | --- | --- | --- |
-| `Table` | `<div>` and `<table>` | `layout`: `auto` (default) or `fixed`. The box scrolls sideways when the table is too wide. |
-| `TableHeader`, `TableBody`, `TableFooter` | `<thead>`, `<tbody>`, `<tfoot>` | |
-| `TableRow` | `<tr>` | `data-selected` marks a selected row. |
-| `TableHead` | `<th>` | `scope` is `col`. Set `scope="row"` for the heading of a row. `short`: a shorter heading for a narrow fixed table. |
-| `TableCell` | `<td>` | Wraps. |
-| `TableCaption` | `<caption>` | Names the table, below it. |
+| `Table` | `<div>` and `<table>` | The table, in a box that scrolls sideways when the table is too wide. Name it with `TableCaption` or `aria-label`. |
+| `TableHeader` | `<thead>` | The row of headings. |
+| `TableBody` | `<tbody>` | The rows. |
+| `TableFooter` | `<tfoot>` | The totals. |
+| `TableRow` | `<tr>` | One thing with its details, or the headings of the columns. |
+| `TableHead` | `<th>` | The heading of a column, or of a row. |
+| `TableCell` | `<td>` | One detail. Long text wraps. |
+| `TableCaption` | `<caption>` | Names the table, and stands below it. |
+
+Props of `Table`:
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `layout` | `'auto' \| 'fixed'` | `'auto'` | `auto` lets the content decide the widths. `fixed` keeps the width set on each `TableHead`, such as `className="w-20"`, and columns without one share the rest. |
+
+Props of `TableHead`:
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `scope` | `string` | `'col'` | What it heads: a column with `col`, or a row with `row`. |
+| `short` | `string` | | A shorter heading, such as "Sched.", for a fixed table narrower than 28rem. Screen readers always read the full one. |
+
+<!-- /props -->
 
 It is markup and style only. Sorting, selecting and paging belong to your app.
 

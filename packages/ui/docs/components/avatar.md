@@ -26,13 +26,23 @@ import { Avatar, AvatarFallback, AvatarGroup, AvatarGroupCount, AvatarImage } fr
 
 ## Parts, props and states
 
-| Part | Renders | Notes |
+<!-- props: components/avatar -->
+
+| Part | Renders | What it is for |
 | --- | --- | --- |
-| `Avatar` | `<span>` | `size`: `sm` (24px), `default` (32px) or `lg` (40px). |
-| `AvatarImage` | `<img>` | A photo, cropped to the circle. Shown once it has loaded. |
-| `AvatarFallback` | `<span>` | Shown until then, and when loading fails. Without children it shows a person. |
-| `AvatarGroup` | `<div>` | Avatars that overlap. |
-| `AvatarGroupCount` | `<div>` | "+3" after the last one. |
+| `Avatar` | `<span>` | A small round picture of a colleague or a team, with initials behind it. |
+| `AvatarImage` | `<img>` | A photo, cropped to the circle. Shown once it has loaded. Use `alt=""` when the name stands beside it. |
+| `AvatarFallback` | `<span>` | One or two initials, shown until there is a picture, and when loading fails. Without children it shows a person. |
+| `AvatarGroup` | `<div>` | Several avatars that overlap, for the people who belong to one thing. |
+| `AvatarGroupCount` | `<div>` | How many more there are, such as "+3", after the last avatar. |
+
+Props of `Avatar`:
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `size` | `'sm' \| 'default' \| 'lg'` | `'default'` | How big it is: `sm` 24px, `default` 32px or `lg` 40px. |
+
+<!-- /props -->
 
 ## How do I adapt it?
 
