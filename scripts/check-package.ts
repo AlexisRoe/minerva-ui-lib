@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /*
  * The npm package holds exactly the files listed in packages/ui/package-files.txt, so nothing slips
- * in or out unseen (spec section 12). Run `pnpm build` first.
+ * in or out unseen (spec section 12), and the calendar's package shows in none of them but the
+ * calendar (ADR 0048). Run `pnpm build` first.
  *
  *   pnpm check:package                 packs the built library and checks it
  *   pnpm check:package <file.tgz>      checks this tarball
@@ -12,6 +13,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { checkBuilt, readFiles, type TextFile } from './check-isolated.ts'
 import { packLibrary } from './lib/new-app.ts'
 
 const REQUIRED = ['LICENSE', 'README.md', 'THIRD-PARTY-NOTICES.md', 'package.json']
@@ -67,26 +69,36 @@ export function readTarball(path: string): PackedPackage {
   return { files, manifest: JSON.parse(tar('-xzOf', path, 'package/package.json')) as PackedPackage['manifest'] }
 }
 
+/** The code and types in a tarball, unpacked into a folder. */
+function readBuilt(path: string, folder: string): TextFile[] {
+  execFileSync('tar', ['-xzf', path, '-C', folder, 'package/dist'])
+  return readFiles(join(folder, 'package', 'dist'), join(folder, 'package'))
+}
+
 if (import.meta.main) {
   const list = fileURLToPath(new URL('../packages/ui/package-files.txt', import.meta.url))
   const argument = process.argv[2]
   const write = argument === '--write'
-  let folder: string | undefined
+  const folder = mkdtempSync(join(tmpdir(), 'minerva-package-'))
   try {
     let tarball = argument
     if (tarball === undefined || write) {
-      folder = mkdtempSync(join(tmpdir(), 'minerva-package-'))
       await packLibrary(folder)
       tarball = join(folder, 'minerva-ui-lib.tgz')
     }
     const packed = readTarball(tarball)
     if (write) writeFileSync(list, `${packed.files.join('\n')}\n`)
     const problems = checkPackage(packed, readFileSync(list, 'utf8').trimEnd().split('\n'))
+    const leaks = checkBuilt(readBuilt(tarball, folder))
+    if (leaks.length > 0) {
+      console.error(`${leaks.join('\n')}\n\nOnly the code of the calendar may use its package, and no types (docs/adr/0048-react-day-picker-in-one-file.md).`)
+      process.exitCode = 1
+    }
     if (problems.length > 0) {
       console.error(`${problems.join('\n')}\n\nIs the change to the list of files intended? Run: pnpm check:package --write`)
       process.exitCode = 1
     } else console.log(`The package holds the ${packed.files.length} files it should, and no install script.`)
   } finally {
-    if (folder !== undefined) rmSync(folder, { recursive: true, force: true })
+    rmSync(folder, { recursive: true, force: true })
   }
 }
