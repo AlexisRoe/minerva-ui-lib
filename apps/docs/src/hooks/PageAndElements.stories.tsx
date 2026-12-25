@@ -21,6 +21,13 @@ const meta = preview.meta({ title: 'Hooks/Page and elements', parameters: { layo
 
 const people = Array.from({ length: 12 }, (_, i) => `person-${i + 1}@example.com`)
 
+/** Does something until it has an effect. A test can start before React has added the listeners. */
+const untilHeard = (act: () => unknown, check: () => unknown): Promise<void> =>
+  waitFor(async () => {
+    await act()
+    await check()
+  })
+
 /** Escape empties the field, wherever the focus is. */
 export const UseEventListener = meta.story({
   name: 'useEventListener',
@@ -40,8 +47,10 @@ export const UseEventListener = meta.story({
   play: async ({ canvasElement }) => {
     const input = within(canvasElement).getByRole('textbox', { name: 'Team' })
     await expect(input).toHaveValue('Finance')
-    await userEvent.keyboard('{Escape}')
-    await expect(input).toHaveValue('')
+    await untilHeard(
+      () => userEvent.keyboard('{Escape}'),
+      () => expect(input).toHaveValue(''),
+    )
   },
 })
 
@@ -61,8 +70,10 @@ export const UseKeyPress = meta.story({
     const canvas = within(canvasElement)
     // One session, so that it remembers which key is down.
     const user = userEvent.setup()
-    await user.keyboard('{Shift>}')
-    await canvas.findByText('Received at 9:41:07')
+    await untilHeard(
+      () => user.keyboard('{Shift>}'),
+      () => expect(canvas.getByText('Received at 9:41:07')).toBeVisible(),
+    )
     await user.keyboard('{/Shift}')
     await canvas.findByText('Received at 9:41')
   },
@@ -119,6 +130,8 @@ export const UseIntersectionObserver = meta.story({
     const canvas = within(canvasElement)
     const status = canvas.getByRole('status')
     await expect(status).toHaveTextContent('There is more below.')
+    // ScrollArea becomes a stop for Tab once it has measured that its content is longer.
+    await waitFor(() => expect(canvas.getByRole('group', { name: 'People' })).toHaveAttribute('tabindex', '0'))
     await userEvent.tab()
     await expect(canvas.getByRole('group', { name: 'People' })).toHaveFocus()
     await userEvent.tab()
@@ -231,8 +244,10 @@ export const UsePageLeave = meta.story({
   },
   play: async ({ canvasElement }) => {
     const status = within(canvasElement).getByRole('status')
-    document.dispatchEvent(new MouseEvent('mouseleave'))
-    await waitFor(() => expect(status).toHaveTextContent('Your draft is not sent yet.'))
+    await untilHeard(
+      () => document.dispatchEvent(new MouseEvent('mouseleave')),
+      () => expect(status).toHaveTextContent('Your draft is not sent yet.'),
+    )
     await userEvent.tab()
     await userEvent.tab()
     await userEvent.keyboard('{Enter}')
