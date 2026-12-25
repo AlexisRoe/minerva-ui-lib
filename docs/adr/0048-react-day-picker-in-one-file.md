@@ -35,14 +35,14 @@ Typing, limits, time zones and changes of the clock are not in the package. They
 ## Consequences
 
 - **Better:** One look and one behaviour in every browser. The package can go without a breaking change.
-- **Worse:** Three more packages to follow, and more code in apps that use a calendar. A new major version can change how it marks days, which our tests notice.
+- **Worse:** Three more packages to follow, and 22.5 KB more in apps that use a calendar. The words of the pickers, in three languages, add 1.5 KB to every app that uses `createI18n`. A new major version can change how it marks days, which our tests notice.
 - **Security and privacy:** Three more packages could be compromised (TM5). They are pinned exactly, have no install scripts and are MIT. They make no network requests, and need no inline style, so the CSP stays as it is.
 - **Follow-up work:** None. `chrono-node`, for typed sentences such as "next Friday", is not approved and not used.
 
 ## Evidence
 
 - The three packages and their licences: `THIRD-PARTY-NOTICES.md`. `pnpm audit --prod` knew no vulnerability on 25 December 2026.
-- Size, gzip, without React, measured by `apps/consumer/scripts/size.ts`: SIZES
+- Size, gzip, without React, measured from the installed tarball: a field without a calendar 42.4 KB, `Calendar` 57.9 KB, `DatePicker` 118.6 KB, `DateRangePicker` 128.3 KB, `DateTimePicker` 129.1 KB. The package itself is 22.5 KB of that. The rest is ours, Base UI and i18next, which an app mostly has already. No entry without a calendar holds any of the package.
 - The consumer app opens the calendar under the full policy in `pnpm check:consumer`, without a violation.
 
 ## Review

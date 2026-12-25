@@ -53,7 +53,7 @@ entries.input = {
   budget: 45 * KB,
   mustNotContain: [CALENDAR],
 }
-/* Measured 57.9, 118.6, 128.3 and 129.1 KB. About 45 KB of each is Base UI and i18next, which an app has anyway. */
+/* Measured 57.9, 118.6, 128.3 and 129.1 KB. react-day-picker with date-fns is 22.5 KB of each (ADR 0048). */
 const withCalendar: Record<string, number> = { calendar: 61, 'date-picker': 122, 'date-range-picker': 132, 'date-time-picker': 133 }
 for (const [name, budget] of Object.entries(withCalendar))
   entries[name] = { code: `export * from 'minerva-ui-lib/components/${name}'\n`, budget: budget * KB, mustNotContain: ['QueryClient'] }
