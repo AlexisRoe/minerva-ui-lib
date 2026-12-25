@@ -94,6 +94,10 @@ export const uiEn = {
     /** Starts every error message (spec 5.3, "Invalid field"). */
     errorPrefix: 'Check this:',
   },
+  insights: {
+    /** Hidden text for screen readers, in place of a figure that is on its way. */
+    loading: 'Loading the figure',
+  },
   metricsBar: {
     /** What screen readers call the list. */
     order: 'From the smallest to the largest',
@@ -179,6 +183,7 @@ export const uiEn = {
     truncated: 'Shortened: showing {{shown}} of {{total}} characters.',
     url: {
       punycode: 'International address, shown in its coded form (Punycode).',
+      hiddenLeftOut: 'This address contained hidden characters. They are left out here.',
       copy: 'Copy address',
       copied: 'Copied in a form that does not open as a link.',
       copyFailed: 'Could not copy. Select the address and copy it by hand.',

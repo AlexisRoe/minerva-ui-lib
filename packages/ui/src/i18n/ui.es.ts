@@ -74,6 +74,9 @@ export const uiEs: UiStrings & { readonly activityCalendar: { readonly reports_m
   field: {
     errorPrefix: 'Revisa esto:',
   },
+  insights: {
+    loading: 'Cargando la cifra',
+  },
   metricsBar: {
     order: 'Del valor más pequeño al más grande',
     named: '{{name}}:',
@@ -146,6 +149,7 @@ export const uiEs: UiStrings & { readonly activityCalendar: { readonly reports_m
     truncated: 'Texto acortado: se muestran {{shown}} de {{total}} caracteres.',
     url: {
       punycode: 'Dirección internacional, mostrada en su forma codificada (Punycode).',
+      hiddenLeftOut: 'Esta dirección contenía caracteres ocultos. Aquí se han omitido.',
       copy: 'Copiar la dirección',
       copied: 'Copiada en una forma que no se abre como enlace.',
       copyFailed: 'No se ha podido copiar. Selecciona la dirección y cópiala a mano.',

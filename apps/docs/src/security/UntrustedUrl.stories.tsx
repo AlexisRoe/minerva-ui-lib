@@ -43,6 +43,25 @@ export const OnPaper = meta.story({
   play: async ({ canvasElement }) => checkSamples(canvasElement),
 })
 
+/** When the address held characters nobody sees. The browser drops them, so the address stands here without them, and a note says so. */
+export const HiddenCharacters = meta.story({
+  name: 'Hidden characters left out',
+  render: () => (
+    <div className="w-72 rounded-xl bg-card p-6 shadow-card">
+      <UntrustedUrl url={'https://par\u200Bcel.example.com/track/4711'} />
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    const host = canvas.getByText('parcel.example.com')
+    const note = canvas.getByText('This address contained hidden characters. They are left out here.')
+    await expect(note).toBeVisible()
+    // Screen readers read in this order: the address, the note, the button.
+    await expect(host.compareDocumentPosition(note) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    await expect(note.compareDocumentPosition(canvas.getByRole('button')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    await expect(note.closest('[aria-hidden]')).toBeNull()
+  },
+})
+
 /** In a dense table, or where nobody passes the address on. */
 export const WithoutCopy = meta.story({
   name: 'Without the copy button',
@@ -103,3 +122,6 @@ export const CopyRefused = meta.story({
 
 /** The same links on the dark ground. */
 export const OnMidnight = OnPaper.extend({ name: 'Hostile links, dark', globals: { ground: 'night' } })
+
+/** The note about hidden characters on the dark ground. */
+export const HiddenCharactersDark = HiddenCharacters.extend({ name: 'Hidden characters left out, dark', globals: { ground: 'night' } })
