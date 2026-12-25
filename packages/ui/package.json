@@ -97,6 +97,18 @@
       "types": "./dist/components/context-menu.d.mts",
       "default": "./dist/components/context-menu.mjs"
     },
+    "./components/date-picker": {
+      "types": "./dist/components/date-picker.d.mts",
+      "default": "./dist/components/date-picker.mjs"
+    },
+    "./components/date-range-picker": {
+      "types": "./dist/components/date-range-picker.d.mts",
+      "default": "./dist/components/date-range-picker.mjs"
+    },
+    "./components/date-time-picker": {
+      "types": "./dist/components/date-time-picker.d.mts",
+      "default": "./dist/components/date-time-picker.mjs"
+    },
     "./components/description-list": {
       "types": "./dist/components/description-list.d.mts",
       "default": "./dist/components/description-list.mjs"

@@ -87,6 +87,57 @@ export const uiEn = {
     /** The button that opens the list. */
     open: 'Show options',
   },
+  datePicker: {
+    /** The button with the calendar, and the title of what it opens. */
+    open: 'Choose a date',
+    /** The same button once there is a date. */
+    change: 'Change the date, {{date}}',
+    /** One letter for each digit, put in the order of the language: MM/DD/YYYY. */
+    day: 'DD',
+    month: 'MM',
+    year: 'YYYY',
+    /** What is wrong with a typed date. */
+    problems: {
+      format: 'Write the date as {{pattern}}, such as {{example}}.',
+      year: 'Write the year with four digits, such as {{example}}.',
+      impossible: '{{month}} has only {{count}} days.',
+      early: 'Choose {{date}} or a later day.',
+      late: 'Choose {{date}} or an earlier day.',
+      blocked: 'This day cannot be chosen.',
+    },
+  },
+  dateRangePicker: {
+    start: 'First day',
+    end: 'Last day',
+    /** The title of the calendar. */
+    title: 'Choose a period',
+    /** The buttons with the calendar, and what to do next in it. */
+    chooseStart: 'Choose the first day',
+    chooseEnd: 'Choose the last day',
+    order: 'The last day is before the first day.',
+    /** The group of quick choices, and the choices. */
+    presets: 'Quick choice',
+    lastDays: 'Last {{days}} days',
+    lastMonth: 'Last month',
+  },
+  dateTimePicker: {
+    date: 'Date',
+    time: 'Time',
+    zone: 'Time zone: {{zone}}',
+    problems: {
+      time: 'Write the time as {{example}}.',
+      halfDay: 'Add AM or PM.',
+      noDay: 'Add a date.',
+      noTime: 'Add a time.',
+      /** The hour left out when the clocks go forward. */
+      skipped: '{{time}} does not exist on this day, because the clocks go forward.',
+      repeated: 'Choose which {{time}} you mean.',
+    },
+    /** The hour that comes twice when the clocks go back, and the two choices with their distance to UTC. */
+    twice: '{{time}} comes twice on this day, because the clocks go back. Which one do you mean?',
+    first: 'The first, {{distance}}',
+    second: 'The second, {{distance}}',
+  },
   emailSummaryCard: {
     /** Says that what follows is quoted, and not Minerva speaking. */
     label: 'Reported email',
