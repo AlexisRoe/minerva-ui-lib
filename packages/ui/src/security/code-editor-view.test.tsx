@@ -107,6 +107,11 @@ describe('isLong', () => {
     expect(isLong(Array.from({ length: 101 }, () => 'a'.repeat(9000)))).toBe(true)
     expect(isLong(['a'.repeat(1_000_000)])).toBe(false)
   })
+
+  it('counts a hidden character more, because its marker is several elements', () => {
+    expect(isLong(Array.from({ length: 50 }, () => 'a'.repeat(300)))).toBe(false)
+    expect(isLong(Array.from({ length: 50 }, () => '\u200B'.repeat(300)))).toBe(true)
+  })
 })
 
 describe('CodeEditorView', () => {

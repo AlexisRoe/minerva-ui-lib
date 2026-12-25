@@ -20,7 +20,7 @@
 
 ## Decision
 
-We will use **D**, from 500 lines on, or with more than 30,000 characters shown. Below that, the browser does everything itself.
+We will use **D**, from 500 lines on, or with more than 30,000 characters shown, where a hidden one counts as five because its marker is several elements. Below that, the browser does everything itself.
 
 1. The height of a line is guessed from its length, and measured once it is in the page. Missing lines are a margin above the next one, set through the DOM. When a height turns out different, the line people read stays in its place.
 2. **Search:** a field of its own, with plain text and never a pattern, which could keep the browser busy for ever.
@@ -31,7 +31,7 @@ We will use **D**, from 500 lines on, or with more than 30,000 characters shown.
 ## Consequences
 
 - **Better:** a hostile text cannot fill the page with elements, and no package reads it.
-- **Worse:** about 300 lines of our own code that depend on how browsers scroll. A copy that starts outside the view has only the lines in view, and says so.
+- **Worse:** about 450 lines of our own code that depend on how browsers scroll. A copy that starts outside the view has only the lines in view, and says so.
 - **Security and privacy:** the text stays in memory. Nothing is stored or logged.
 - **Follow-up work:** none.
 

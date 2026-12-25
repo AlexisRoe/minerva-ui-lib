@@ -10,6 +10,10 @@ export const LINE_START = 300
 /** Characters that "Show more" adds. Few enough that a line of nothing but hidden characters does not stop the page. */
 export const LINE_STEP = 5000
 
+/** A marker is three elements and wider than a letter, so a hidden character counts as much as this many others. */
+const HIDDEN_COUNTS = 5
+
+const HIDDEN = /[\p{Cc}\p{Cf}\p{Cs}]/gu
 const LOW_SURROGATE = /[\uDC00-\uDFFF]/
 
 /**
@@ -29,7 +33,12 @@ export function splitLines(text: string): string[] {
  */
 export function isLong(lines: readonly string[]): boolean {
   if (lines.length >= LONG_LINES) return true
-  return lines.reduce((sum, line) => sum + Math.min(line.length, LINE_START), 0) > LONG_CHARACTERS
+  let sum = 0
+  for (const line of lines) {
+    const start = line.slice(0, LINE_START)
+    sum += start.length + (start.match(HIDDEN)?.length ?? 0) * (HIDDEN_COUNTS - 1)
+  }
+  return sum > LONG_CHARACTERS
 }
 
 let segmenter: Intl.Segmenter | undefined

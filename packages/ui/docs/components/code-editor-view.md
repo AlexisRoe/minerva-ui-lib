@@ -48,7 +48,7 @@ import { CodeEditorView } from 'minerva-ui-lib/security'
 - **`text` or `lines`:** a text is split at `\n` and `\r\n`. A carriage return alone is no line end: it shows as a marker, so it cannot pretend to start a header. The end of the last line starts no empty line.
 - **Numbers** in `markedLines` and `scrollToLine` are those people see. With `firstLine={41}`, the second line is 42. While you develop, the console names marks that are outside the text.
 - **Long lines:** 300 characters are shown. After them stand how many are missing, and "Show more", which adds 5,000.
-- **Long texts:** from 500 lines on, or with more than 30,000 characters in view, the view scrolls in its own box and gets a search field. See below.
+- **Long texts:** from 500 lines on, or with more than 30,000 characters to show, the view scrolls in its own box and gets a search field. A hidden character counts as five. See below.
 - **More than 200,000 lines:** the first 200,000 are shown, and a sentence says so. Show such a file in parts, with `firstLine`.
 
 State attributes: `data-marked` and `data-line` on a line, `aria-current` on the line the search is at.
