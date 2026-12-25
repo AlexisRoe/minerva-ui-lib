@@ -42,7 +42,8 @@ Small helpers for React, one import for each: `minerva-ui-lib/hooks/use-toggle`.
 | Page | Holds |
 | --- | --- |
 | [State](hooks/state.md) | On and off, counting, undo, the value from before |
-| [Browser](hooks/browser.md) | Copying, saving a file, network, language, orientation, a tab in the background, routes after `#` |
+| [App](hooks/app.md) | Switching the language, the dark mode of the system, a cover for the first loading, the running build |
+| [Browser](hooks/browser.md) | Copying, saving a file, network, language, media queries, orientation, a tab in the background, routes after `#` |
 | [Page and elements](hooks/page-and-elements.md) | Events, keys, size, scrolling, coming into view |
 | [Time](hooks/time.md) | Waiting, slowing down, repeating, the clock |
 

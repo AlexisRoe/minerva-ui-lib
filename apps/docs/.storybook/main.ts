@@ -34,7 +34,7 @@ export default defineMain({
         'Minerva',
         'Security',
         'Hooks',
-        ['State', 'Browser', 'Page and elements', 'Time'],
+        ['State', 'App', 'Browser', 'Page and elements', 'Time'],
         'Patterns',
         'Views',
         'Examples',

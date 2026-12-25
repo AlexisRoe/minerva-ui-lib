@@ -6596,6 +6596,21 @@
   ],
   "hooks": [
     {
+      "name": "useBuildInfo",
+      "import": "minerva-ui-lib/hooks/use-build-info",
+      "purpose": "Tells which build of the app is running, so that support doesn't have to ask. The values come from the option `buildInfo` of `defineMinervaConfig`, and never change while the page is open.",
+      "params": [],
+      "returns": {
+        "type": "Readonly<BuildInfo>",
+        "description": "the build. Without the option everything is `unknown`."
+      },
+      "alsoExports": [
+        "BuildInfo"
+      ],
+      "docs": "docs/hooks/app.md",
+      "storybook": "https://minerva-ui.mnrv.cc/?path=/docs/hooks-app--docs"
+    },
+    {
       "name": "useCopyToClipboard",
       "import": "minerva-ui-lib/hooks/use-copy-to-clipboard",
       "purpose": "Copies text, and tells you whether it worked, so that you can tell the person.",
@@ -6756,6 +6771,30 @@
       "storybook": "https://minerva-ui.mnrv.cc/?path=/docs/hooks-state--docs"
     },
     {
+      "name": "useInitialLoading",
+      "import": "minerva-ui-lib/hooks/use-initial-loading",
+      "purpose": "Times a cover over a page that would otherwise fill up piece by piece. It stays until the page is ready and a minimum time has passed, whichever comes later, and never comes back.",
+      "params": [
+        {
+          "name": "options",
+          "type": "InitialLoadingOptions",
+          "required": true,
+          "description": "what to wait for, and how long"
+        }
+      ],
+      "returns": {
+        "type": "InitialLoading",
+        "description": "where the cover is, and whether the content is out of reach."
+      },
+      "alsoExports": [
+        "InitialLoadingOptions",
+        "InitialLoading",
+        "InitialLoadingPhase"
+      ],
+      "docs": "docs/hooks/app.md",
+      "storybook": "https://minerva-ui.mnrv.cc/?path=/docs/hooks-app--docs"
+    },
+    {
       "name": "useIntersectionObserver",
       "import": "minerva-ui-lib/hooks/use-intersection-observer",
       "purpose": "Tells you when an element comes into view, for example to load more at the end of a list.",
@@ -6830,6 +6869,22 @@
       "storybook": "https://minerva-ui.mnrv.cc/?path=/docs/hooks-page-and-elements--docs"
     },
     {
+      "name": "useLanguage",
+      "import": "minerva-ui-lib/hooks/use-language",
+      "purpose": "Everything for a language switcher: the current language, the languages of the app, and the way to change it. It stores nothing, so the choice is gone after a reload unless the app keeps it.",
+      "params": [],
+      "returns": {
+        "type": "LanguageChoice",
+        "description": "the language, the choices, and the function that switches."
+      },
+      "alsoExports": [
+        "LanguageOption",
+        "LanguageChoice"
+      ],
+      "docs": "docs/hooks/app.md",
+      "storybook": "https://minerva-ui.mnrv.cc/?path=/docs/hooks-app--docs"
+    },
+    {
       "name": "useLockBodyScroll",
       "import": "minerva-ui-lib/hooks/use-lock-body-scroll",
       "purpose": "Keeps the page behind something from scrolling, for as long as the component is there.",
@@ -6852,6 +6907,32 @@
       ],
       "docs": "docs/hooks/page-and-elements.md",
       "storybook": "https://minerva-ui.mnrv.cc/?path=/docs/hooks-page-and-elements--docs"
+    },
+    {
+      "name": "useMediaQuery",
+      "import": "minerva-ui-lib/hooks/use-media-query",
+      "purpose": "Whether the window matches a media query, such as `(min-width: 48rem)`. Only for parts that behave differently, such as a drawer instead of a column; looks belong in CSS.",
+      "params": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": true,
+          "description": "the media query"
+        },
+        {
+          "name": "initial",
+          "type": "boolean",
+          "default": "true",
+          "description": "the answer where nobody can tell: on a server, which has no window, and in a browser without `matchMedia`"
+        }
+      ],
+      "returns": {
+        "type": "boolean",
+        "description": "whether it matches now. It follows every change."
+      },
+      "alsoExports": [],
+      "docs": "docs/hooks/browser.md",
+      "storybook": "https://minerva-ui.mnrv.cc/?path=/docs/hooks-browser--docs"
     },
     {
       "name": "useNetworkState",
@@ -6951,6 +7032,19 @@
       "alsoExports": [],
       "docs": "docs/hooks/state.md",
       "storybook": "https://minerva-ui.mnrv.cc/?path=/docs/hooks-state--docs"
+    },
+    {
+      "name": "useSystemGround",
+      "import": "minerva-ui-lib/hooks/use-system-ground",
+      "purpose": "Gives a view the dark ground when the system asks for a dark mode, and the light one otherwise. It follows a change while the page is open. Call it once per view, in place of `useGround`. The ground from before comes back when the component goes away.",
+      "params": [],
+      "returns": {
+        "type": "Ground",
+        "description": "the ground, `paper` (light) or `night` (dark), for the few things CSS cannot do."
+      },
+      "alsoExports": [],
+      "docs": "docs/hooks/app.md",
+      "storybook": "https://minerva-ui.mnrv.cc/?path=/docs/hooks-app--docs"
     },
     {
       "name": "useThrottle",

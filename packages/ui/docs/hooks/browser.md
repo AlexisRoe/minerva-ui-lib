@@ -94,6 +94,29 @@ const date = new Intl.DateTimeFormat(language).format(received)
 
 <!-- /hook -->
 
+## useMediaQuery
+
+For a part that behaves differently on a wide window, such as a column that becomes a drawer.
+
+**Something else?** For looks, use CSS, such as `md:` and `motion-reduce:`. For the dark mode of the whole app, use `useSystemGround`.
+
+```tsx
+import { useMediaQuery } from 'minerva-ui-lib/hooks/use-media-query'
+
+const wide = useMediaQuery('(min-width: 64rem)')
+```
+
+<!-- hook: use-media-query -->
+
+| Argument | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `query` | `string` | required | The media query |
+| `initial` | `boolean` | `true` | The answer where nobody can tell: on a server, which has no window, and in a browser without `matchMedia` |
+
+**Returns** `boolean`: whether it matches now. It follows every change.
+
+<!-- /hook -->
+
 ## useOrientation
 
 For a drawing or a camera picture that has to turn with the device.
@@ -194,4 +217,4 @@ const page = route === '/settings' ? 'settings' : 'start'
 
 ## Where they come from
 
-All hooks on this page except `useDownload` and `useHashRoute` are adapted from [usehooks](https://github.com/uidotdev/usehooks) (MIT, © 2023 ui.dev). The licence is in the package, in `THIRD-PARTY-NOTICES.md`.
+All hooks on this page except `useDownload`, `useHashRoute` and `useMediaQuery` are adapted from [usehooks](https://github.com/uidotdev/usehooks) (MIT, © 2023 ui.dev). The licence is in the package, in `THIRD-PARTY-NOTICES.md`.
