@@ -222,7 +222,7 @@ export function ActionBar({ open, finalFocus, className, children, ref, 'aria-la
         <>
           {open && (
             <AnnounceContext value={announce}>
-              <div className="grid grid-cols-1 items-center @2xl:grid-cols-[minmax(12rem,1fr)_auto] @2xl:gap-x-6">{children}</div>
+              <div className="grid grid-cols-1 items-center @lg:grid-cols-[minmax(12rem,1fr)_auto] @lg:gap-x-6">{children}</div>
             </AnnounceContext>
           )}
           <span role="status" data-slot="action-bar-status" className="sr-only">
@@ -251,7 +251,7 @@ export function ActionBarMessage({ className, ref, ...props }: ActionBarMessageP
   return useRender({
     defaultTagName: 'p',
     ref: ref ? [words, ref] : words,
-    props: { 'data-slot': 'action-bar-message', ...props, className: cn('min-w-0 wrap-break-word font-body text-body font-bold', className) },
+    props: { 'data-slot': 'action-bar-message', ...props, className: cn('col-start-1 min-w-0 wrap-break-word font-body text-body font-bold', className) },
   }) as ReactElement
 }
 
@@ -263,7 +263,9 @@ export type ActionBarDescriptionProps = ComponentProps<'div'>
  * @renders `<div>`
  */
 export function ActionBarDescription({ className, ...props }: ActionBarDescriptionProps): ReactElement {
-  return <div data-slot="action-bar-description" className={cn('mt-1 min-w-0 wrap-break-word font-body text-label font-normal', className)} {...props} />
+  return (
+    <div data-slot="action-bar-description" className={cn('col-start-1 mt-1 min-w-0 wrap-break-word font-body text-label font-normal', className)} {...props} />
+  )
 }
 
 /** Every prop of `<div>`. */
@@ -277,7 +279,7 @@ export function ActionBarActions({ className, ...props }: ActionBarActionsProps)
   return (
     <div
       data-slot="action-bar-actions"
-      className={cn('mt-3 flex flex-wrap gap-2.5 @2xl:col-start-2 @2xl:row-span-2 @2xl:row-start-1 @2xl:mt-0 print:hidden', className)}
+      className={cn('mt-3 flex flex-wrap gap-2.5 @lg:col-start-2 @lg:row-span-2 @lg:row-start-1 @lg:mt-0 @lg:justify-end print:hidden', className)}
       {...props}
     />
   )

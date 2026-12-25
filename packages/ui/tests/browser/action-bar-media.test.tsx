@@ -37,13 +37,18 @@ it('has a heavy edge in a contrast theme, where its shadow is gone', async () =>
 })
 
 it('says on paper what is not saved, after the content and without its buttons', async () => {
+  await page.viewport(1280, 800)
   const bar = await show()
   expect(getComputedStyle(bar).position).toBe('sticky')
   await emulate('print', false)
   expect(getComputedStyle(bar).position).toBe('static')
   expect(getComputedStyle(bar).breakInside).toBe('avoid')
   await expect.element(page.getByText('2 changes are not saved').first()).toBeVisible()
-  await expect.element(page.getByText('Help address, Summary by email')).toBeVisible()
+  const description = page.getByText('Help address, Summary by email')
+  await expect.element(description).toBeVisible()
+  // Under the message, not in the place of the actions.
+  const message = document.querySelector('[data-slot="action-bar-message"]') as Element
+  expect(description.element().getBoundingClientRect().left).toBe(message.getBoundingClientRect().left)
   expect(getComputedStyle(document.querySelector('[data-slot="action-bar-actions"]') as Element).display).toBe('none')
 })
 

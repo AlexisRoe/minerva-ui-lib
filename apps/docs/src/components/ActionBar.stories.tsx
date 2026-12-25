@@ -222,7 +222,7 @@ export const WithSubject = meta.story({
 /** In an app made for phones. The bar stands above `BottomNav`, and the actions under the message. */
 export const OnPhone = meta.story({
   name: 'On a phone, with BottomNav',
-  globals: onPaper.narrow,
+  globals: atWidth.narrow,
   render: () => (
     <div className="flex min-h-svh flex-col">
       <Queue rows={twenty} initial={['4701', '4702']} />

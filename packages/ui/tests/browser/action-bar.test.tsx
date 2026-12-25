@@ -10,8 +10,8 @@ import { Table, TableBody, TableCell, TableRow } from 'minerva-ui-lib/components
 import { BottomNav } from 'minerva-ui-lib/minerva/bottom-nav'
 import { type ReactNode, StrictMode, useRef, useState } from 'react'
 import { I18nextProvider } from 'react-i18next'
-import { beforeEach, describe, expect, it } from 'vitest'
-import { page, userEvent } from 'vitest/browser'
+import { beforeEach, describe, expect, it, onTestFinished } from 'vitest'
+import { cdp, page, userEvent } from 'vitest/browser'
 import './media.css'
 import { render as renderNode, testI18n } from './render.tsx'
 
@@ -165,7 +165,8 @@ describe('what has the focus', () => {
     // Its checkbox can be seen, and the end of the row is behind the bar.
     const id = rows.find((one) => row(one).getBoundingClientRect().bottom > edge) as string
     root.scrollTop += box(id).getBoundingClientRect().bottom - edge + 4
-    await userEvent.click(box(id))
+    // Held as long as a person does.
+    await userEvent.click(box(id), { delay: 100 })
     await expect.element(page.getByRole('checkbox', { name: id })).toBeChecked()
     await settled()
     expect(isInView(row(id))).toBe(true)
@@ -259,6 +260,25 @@ describe('at the bottom of the window', () => {
       await settled()
       expect(isInView(row(id)), id).toBe(true)
     }
+  })
+
+  it.each([
+    ['alone', undefined],
+    ['above BottomNav', nav],
+  ])('stays above the line that some phones draw at the bottom, %s', async (_, after) => {
+    const phone = cdp() as unknown as { send: (method: string, params: { insets: { bottom?: number } }) => Promise<unknown> }
+    await phone.send('Emulation.setSafeAreaInsetsOverride', { insets: { bottom: 34 } })
+    onTestFinished(async () => {
+      await phone.send('Emulation.setSafeAreaInsetsOverride', { insets: {} })
+    })
+    render(<List initial={['4701']} after={after} />)
+    await ready()
+    await settled()
+    const { bottom } = bar().getBoundingClientRect()
+    if (after === undefined) return expect(window.innerHeight - bottom).toBeCloseTo(34, 0)
+    const below = page.getByRole('navigation', { name: 'Main' }).element().getBoundingClientRect()
+    expect(window.innerHeight - below.bottom).toBeCloseTo(34, 0)
+    expect(bottom).toBeCloseTo(below.top - 12, 0)
   })
 
   it('keeps its distance without BottomNav, on a phone and on a wide window', async () => {
