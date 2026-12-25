@@ -3498,7 +3498,7 @@
               "name": "scale",
               "type": "'linear' | 'log'",
               "default": "'linear'",
-              "description": "`linear` starts at zero, or at the lowest figure below it. `log` is for figures from thousands to billions on one line: each step is ten times the one before, and a sentence says so. It throws an error for zero and less."
+              "description": "`linear` starts at zero, or at the lowest figure below it. `log` is for figures from thousands to billions on one line: each step is ten times the one before. Gaps in the line show the steps, and a sentence says so. It throws an error for zero and less."
             }
           ]
         },
@@ -3569,7 +3569,7 @@
               "name": "scale",
               "type": "'linear' | 'log'",
               "default": "'linear'",
-              "description": "`linear` starts at zero, or at the lowest figure below it. `log` is for figures from thousands to billions on one line: each step is ten times the one before, and a sentence says so. It throws an error for zero and less."
+              "description": "`linear` starts at zero, or at the lowest figure below it. `log` is for figures from thousands to billions on one line: each step is ten times the one before. Gaps in the line show the steps, and a sentence says so. It throws an error for zero and less."
             },
             {
               "name": "rowLabel",

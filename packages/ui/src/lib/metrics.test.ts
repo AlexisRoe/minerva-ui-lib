@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { inOrder, labelBox, nameBoxes, placer, widthOf } from './metrics.ts'
+import { inOrder, labelBox, nameBoxes, placer, stepsOf, widthOf } from './metrics.ts'
 
 const landmarks = [
   { name: 'A village', shortName: 'Village', value: 1_000 },
@@ -75,6 +75,36 @@ describe('a place on a log scale', () => {
     expect(() => place([1_000, value], 'log', 1_000)).toThrow(
       `"Landmark 1" is ${value}, but a log scale has only values above zero. Use scale="linear", or leave it out.`,
     )
+  })
+})
+
+describe('the steps of a log scale', () => {
+  const steps = (...values: number[]): number[] => stepsOf(values.map((value, index) => ({ name: `Landmark ${index}`, value })))
+
+  it.each([
+    [
+      [1_000, 8e9],
+      [10, 20, 30, 40, 50, 60, 70, 80, 90],
+    ],
+    [[1, 100], [50]],
+    [
+      [0.01, 100],
+      [25, 50, 75],
+    ],
+    [[1], []],
+    [[], []],
+  ])('%j: between two powers of ten there is one step', (values, expected) => {
+    expect(steps(...values)).toEqual(expected)
+  })
+
+  it('stand where the powers of ten are', () => {
+    expect(steps(1_000, 8e9)).toContain(place([1_000, 8e9], 'log', 100_000))
+  })
+
+  it('are left out where they would run together', () => {
+    expect(steps(1, 1e24)).toHaveLength(23)
+    expect(steps(1, 1e25)).toEqual([])
+    expect(steps(1e-300, 1e300)).toEqual([])
   })
 })
 

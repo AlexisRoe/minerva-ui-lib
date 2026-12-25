@@ -72,17 +72,27 @@ describe.each([
   })
 })
 
-it('fills the line up to the value', () => {
-  const width = (value: number, given: readonly Landmark[]): string | undefined =>
-    /data-slot="metrics-bar-fill"[^>]* width="([^"]*)"/.exec(markup(<MetricsBar value={value} label="You" landmarks={given} />))?.[1]
-  expect(width(40, [{ name: 'All', value: 80 }])).toBe('50%')
-  expect(
-    width(0, [
-      { name: 'Cold', value: -20 },
-      { name: 'Warm', value: 20 },
-    ]),
-  ).toBe('50%')
-  expect(width(Number.NaN, [{ name: 'All', value: 80 }])).toBeUndefined()
+it.each([
+  ['above zero, from the start', 40, [80], '0%', '50%'],
+  ['above zero, from zero', 10, [-20, 20], '50%', '25%'],
+  ['below zero, from zero to the left', -10, [-20, 20], '25%', '25%'],
+  ['below zero only, from the end', -10, [-20], '50%', '50%'],
+  ['at zero, nothing', 0, [-20, 20], '50%', '0%'],
+] as const)('fills the line between zero and the value: %s', (_name, value, given, start, width) => {
+  const html = markup(<MetricsBar value={value} label="You" landmarks={given.map((figure) => ({ name: `${figure}`, value: figure }))} />)
+  const [fill = ''] = /<rect data-slot="metrics-bar-fill"[^>]*>/.exec(html) ?? []
+  expect([/ x="([^"]*)"/.exec(fill)?.[1], / width="([^"]*)"/.exec(fill)?.[1]]).toEqual([start, width])
+})
+
+it('fills nothing without a value', () => {
+  expect(markup(<MetricsBar value={Number.NaN} label="You" landmarks={[{ name: 'All', value: 80 }]} />)).not.toContain('metrics-bar-fill')
+})
+
+it('shows the steps of a log scale, also without a value, and none on a linear one', () => {
+  const steps = (html: string): number => html.split('data-slot="metrics-bar-step"').length - 1
+  expect(steps(markup(<MetricsBar value={84_000} label="You" landmarks={landmarks} scale="log" />))).toBe(9)
+  expect(steps(markup(<MetricsBar value={Number.NaN} label="You" landmarks={landmarks} scale="log" />))).toBe(9)
+  expect(steps(markup(<MetricsBar value={84_000} label="You" landmarks={landmarks} />))).toBe(0)
 })
 
 it('uses the longer words in the list only', () => {

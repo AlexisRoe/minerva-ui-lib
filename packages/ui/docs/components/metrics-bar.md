@@ -54,7 +54,7 @@ Props of `MetricsBar`:
 | `label` | `string` | required | Names the value in one or two words, such as "You". |
 | `landmarks` | `readonly Landmark[]` | required | What to compare with, in any order. Five are easy to read, and more than eight are too many for a scale. |
 | `format` | `Intl.NumberFormatOptions` | | How the figures read. The options of `Intl.NumberFormat`, such as a unit. |
-| `scale` | `'linear' \| 'log'` | `'linear'` | `linear` starts at zero, or at the lowest figure below it. `log` is for figures from thousands to billions on one line: each step is ten times the one before, and a sentence says so. It throws an error for zero and less. |
+| `scale` | `'linear' \| 'log'` | `'linear'` | `linear` starts at zero, or at the lowest figure below it. `log` is for figures from thousands to billions on one line: each step is ten times the one before. Gaps in the line show the steps, and a sentence says so. It throws an error for zero and less. |
 
 Props of `MetricsList`:
 
@@ -74,7 +74,7 @@ Props of `MetricsComparison`:
 | `label` | `string` | required | Names the value in one or two words, such as "You". |
 | `landmarks` | `readonly Landmark[]` | required | What to compare with, in any order. Five are easy to read, and more than eight are too many for a scale. |
 | `format` | `Intl.NumberFormatOptions` | | How the figures read. The options of `Intl.NumberFormat`, such as a unit. |
-| `scale` | `'linear' \| 'log'` | `'linear'` | `linear` starts at zero, or at the lowest figure below it. `log` is for figures from thousands to billions on one line: each step is ten times the one before, and a sentence says so. It throws an error for zero and less. |
+| `scale` | `'linear' \| 'log'` | `'linear'` | `linear` starts at zero, or at the lowest figure below it. `log` is for figures from thousands to billions on one line: each step is ten times the one before. Gaps in the line show the steps, and a sentence says so. It throws an error for zero and less. |
 | `rowLabel` | `string` | | Longer words for the row of the value, such as "You stand out among". Left out, it is `label`. |
 
 <!-- /props -->
@@ -82,6 +82,8 @@ Props of `MetricsComparison`:
 - **Order:** you may pass the landmarks in any order. The value stands after a landmark that is equal to it.
 - **Outside the landmarks:** a smaller or larger value extends the scale, and is the first or last row of the list.
 - **Where the scale starts:** a `linear` scale contains zero. A `log` scale starts at 1, or lower if a figure is smaller, and ends at a power of ten.
+- **What is filled:** the line from zero to the value, so a value below zero fills it to the left. A `log` scale has no zero and is filled from its start.
+- **Steps:** gaps in the line of a `log` scale show where each step of ten times ends. With more than 24 steps they are left out.
 - **Names on the scale** never cover each other. They move to a second line, and are left out if that is full too. A shorter mark stays, and the list has every name. A name that is wider than half of the scale is cut.
 - **No usable number,** such as `NaN`: the row says "no value" and stands at the end, and the scale leaves it out.
 - **Width:** `MetricsComparison` shows its scale from 448px on. It follows the width it gets, not the window.

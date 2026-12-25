@@ -53,10 +53,7 @@ export type MetricsScale = 'linear' | 'log'
  * @param scale - the kind of scale
  */
 export function placer(spots: readonly Pick<Spot, 'name' | 'value'>[], scale: MetricsScale): (value: unknown) => number | null {
-  const known = spots.flatMap(({ name, value }) => {
-    const figure = finite(value)
-    return figure === null ? [] : [{ name, figure }]
-  })
+  const known = knownOf(spots)
   const place = scale === 'log' ? logPlace(known) : linearPlace(known)
   return (value) => {
     const figure = finite(value)
@@ -66,11 +63,19 @@ export function placer(spots: readonly Pick<Spot, 'name' | 'value'>[], scale: Me
 
 type Known = readonly { readonly name: string; readonly figure: number }[]
 
+function knownOf(spots: readonly Pick<Spot, 'name' | 'value'>[]): Known {
+  return spots.flatMap(({ name, value }) => {
+    const figure = finite(value)
+    return figure === null ? [] : [{ name, figure }]
+  })
+}
+
 function linearPlace(known: Known): (figure: number) => number {
   return scaleOf(known.map(({ figure }) => figure)).share
 }
 
-function logPlace(known: Known): (figure: number) => number {
+/** The powers of ten at both ends of a log scale. */
+function powersOf(known: Known): { min: number; max: number } {
   const wrong = known.find(({ figure }) => figure <= 0)
   if (wrong) {
     throw new Error(`"${wrong.name}" is ${wrong.figure}, but a log scale has only values above zero. Use scale="linear", or leave it out.`)
@@ -78,7 +83,25 @@ function logPlace(known: Known): (figure: number) => number {
   const powers = known.map(({ figure }) => Math.log10(figure))
   const min = powers.reduce((least, power) => Math.min(least, Math.floor(power)), 0)
   const max = powers.reduce((most, power) => Math.max(most, Math.ceil(power)), min + 1)
+  return { min, max }
+}
+
+function logPlace(known: Known): (figure: number) => number {
+  const { min, max } = powersOf(known)
   return (figure) => (Math.log10(figure) - min) / (max - min)
+}
+
+/** With more steps than this, their marks would run together on a phone. */
+const MOST_STEPS = 24
+
+/**
+ * The places of the powers of ten between both ends of a log scale, so that people see what a step is.
+ * @param spots - the same as for `placer`
+ */
+export function stepsOf(spots: readonly Pick<Spot, 'name' | 'value'>[]): number[] {
+  const { min, max } = powersOf(knownOf(spots))
+  const count = max - min
+  return count > MOST_STEPS ? [] : Array.from({ length: count - 1 }, (_, index) => round(((index + 1) / count) * 100))
 }
 
 /** A box across the drawing, in percent, and where the words stand in it. */

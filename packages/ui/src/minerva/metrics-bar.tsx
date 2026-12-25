@@ -1,7 +1,8 @@
 import type { ComponentProps, ReactElement, ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
+import { round } from '../lib/chart.ts'
 import { cn } from '../lib/cn.ts'
-import { type Box, inOrder, labelBox, type MetricsScale, nameBoxes, placer, type Spot, widthOf } from '../lib/metrics.ts'
+import { type Box, inOrder, labelBox, type MetricsScale, nameBoxes, placer, type Spot, stepsOf, widthOf } from '../lib/metrics.ts'
 
 /*
  * Places are percentages in SVG attributes, because our CSP blocks the `style` attribute (ADR 0047). Each
@@ -39,7 +40,7 @@ export interface MetricsData {
 export interface MetricsScaleOptions {
   /**
    * `linear` starts at zero, or at the lowest figure below it. `log` is for figures from thousands to billions on one
-   * line: each step is ten times the one before, and a sentence says so. It throws an error for zero and less.
+   * line: each step is ten times the one before. Gaps in the line show the steps, and a sentence says so. It throws an error for zero and less.
    * @default 'linear'
    */
   scale?: MetricsScale | undefined
@@ -182,6 +183,8 @@ function Drawing({ value, label, landmarks, format, scale = 'linear' }: MetricsD
   })
   const own = placed.find((spot) => spot.own)
   const others = placed.filter((spot) => !spot.own)
+  // From zero, as a bar in a chart. A log scale has no zero, so there it is the start.
+  const zero = placeOf(0) ?? 0
   return (
     <div data-slot="metrics-bar-drawing" className="@container/metrics w-full min-w-0">
       {/* A scale runs from left to right in every language, like the charts. */}
@@ -199,11 +202,31 @@ function Drawing({ value, label, landmarks, format, scale = 'linear' }: MetricsD
           </>
         )}
         <div data-slot="metrics-bar-track" className="h-2 bg-toggle-track forced-colors:border forced-colors:border-[CanvasText]">
-          {own && (
-            <Row className="h-full">
-              <rect data-slot="metrics-bar-fill" width={`${own.place}%`} height="100%" className="fill-foreground forced-colors:fill-[CanvasText]" />
-            </Row>
-          )}
+          <Row className="h-full">
+            {own && (
+              <rect
+                data-slot="metrics-bar-fill"
+                x={`${Math.min(zero, own.place)}%`}
+                width={`${round(Math.abs(own.place - zero))}%`}
+                height="100%"
+                className="fill-foreground forced-colors:fill-[CanvasText]"
+              />
+            )}
+            {/* Gaps in the line, which show on its filled part and on the rest. */}
+            {scale === 'log' &&
+              stepsOf(spots).map((place) => (
+                <line
+                  key={place}
+                  data-slot="metrics-bar-step"
+                  x1={`${place}%`}
+                  x2={`${place}%`}
+                  y1="0"
+                  y2="100%"
+                  strokeWidth="2"
+                  className="stroke-background forced-colors:stroke-[Canvas]"
+                />
+              ))}
+          </Row>
         </div>
         {others.length > 0 &&
           layouts.map(({ width, className }) => (

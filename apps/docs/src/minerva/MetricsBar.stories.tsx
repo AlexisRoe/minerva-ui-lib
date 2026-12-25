@@ -114,7 +114,7 @@ export const List = meta.story({
   play: async ({ canvasElement }) => expectRows(canvasElement, read),
 })
 
-/** For figures of a similar size, also below zero. The line is filled from its lowest end. */
+/** For figures of a similar size, also below zero. The line is filled from zero to the value, as a bar in a chart. */
 export const BelowZero = meta.story({
   name: 'Zero and below',
   render: () => (
