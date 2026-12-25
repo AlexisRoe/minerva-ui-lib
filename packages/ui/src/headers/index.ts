@@ -199,6 +199,8 @@ export function contentSecurityPolicy(options: SecurityHeaderOptions = {}): stri
     // Without this directive, workers fall back to script-src.
     ...(selfContained ? [['worker-src', ["'none'"]] satisfies [string, string[]]] : []),
     ['manifest-src', ["'self'"]],
+    // Falls back to default-src as well. Named, so that nobody has to know that.
+    ...(selfContained ? [['object-src', ["'none'"]] satisfies [string, string[]]] : []),
     ['base-uri', ["'none'"]],
     ['form-action', [selfContained ? "'none'" : "'self'"]],
     ['frame-ancestors', addin ? [...OUTLOOK_FRAME_ANCESTORS, ...ancestors] : ancestors.length > 0 ? ancestors : ["'none'"]],
