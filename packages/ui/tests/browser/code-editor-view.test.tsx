@@ -1,0 +1,293 @@
+/*
+ * The parts of CodeEditorView that need a real page: only the lines in view exist, nothing jumps,
+ * a copy has every line, and the search finds what the browser cannot.
+ */
+
+import { CodeEditorView, type CodeEditorViewProps } from 'minerva-ui-lib/security'
+import { StrictMode } from 'react'
+import { I18nextProvider } from 'react-i18next'
+import { beforeEach, describe, expect, it } from 'vitest'
+import { page, userEvent } from 'vitest/browser'
+import './media.css'
+import { render, testI18n } from './render.tsx'
+
+const RLO = '\u202E'
+const COUNT = 10_000
+/** Every seventh line is long enough to wrap, so the heights differ. */
+const long = Array.from({ length: COUNT }, (_, index) => `entry ${index + 1}${index % 7 === 0 ? ' and more words'.repeat(12) : ''}`)
+
+const show = (props: Partial<CodeEditorViewProps>): void => {
+  render(
+    <StrictMode>
+      <I18nextProvider i18n={testI18n()}>
+        <CodeEditorView {...({ title: 'Header', ...props } as CodeEditorViewProps)} />
+      </I18nextProvider>
+    </StrictMode>,
+  )
+}
+
+const list = (): HTMLElement => page.getByRole('list').element() as HTMLElement
+const box = (): HTMLElement => list().parentElement as HTMLElement
+const row = (number: number): HTMLElement | null => list().querySelector<HTMLElement>(`[data-line="${number}"]`)
+const textOf = (number: number): HTMLElement => row(number)?.querySelector('bdi') as HTMLElement
+const frames = async (count = 3): Promise<void> => {
+  for (let frame = 0; frame < count; frame++) await new Promise((resolve) => requestAnimationFrame(resolve))
+}
+const inView = (number: number): boolean => {
+  const line = row(number)?.getBoundingClientRect()
+  const frame = box().getBoundingClientRect()
+  return line !== undefined && line.top >= frame.top - 1 && line.bottom <= frame.bottom + 1
+}
+/** The numbers in the page, from top to bottom. */
+const numbers = (): number[] => [...list().children].map((line) => Number((line as HTMLElement).dataset.line))
+/** Whether the box is filled with lines that follow each other, without a gap or an overlap. */
+const isFilled = (): boolean => {
+  const frame = box().getBoundingClientRect()
+  let edge = frame.top + 1
+  for (const line of list().children) {
+    const { top, bottom } = line.getBoundingClientRect()
+    if (bottom <= frame.top || top >= frame.bottom) continue
+    if (Math.abs(top - edge) > 1.5 && top > edge) return false
+    edge = bottom
+  }
+  return edge >= frame.bottom - 1.5
+}
+
+/** What Ctrl+C or Cmd+C would put on the clipboard. `null` leaves it to the browser. */
+function copied(): string | null {
+  const event = new ClipboardEvent('copy', { bubbles: true, cancelable: true, clipboardData: new DataTransfer() })
+  const from = document.getSelection()?.anchorNode
+  ;(from instanceof Element ? from : (from?.parentElement ?? document.body)).dispatchEvent(event)
+  return event.defaultPrevented ? (event.clipboardData?.getData('text/plain') ?? '') : null
+}
+function select(from: Node, start: number, to: Node, end: number): void {
+  document.getSelection()?.setBaseAndExtent(from, start, to, end)
+}
+
+beforeEach(async () => {
+  document.getSelection()?.removeAllRanges()
+  await page.viewport(1280, 800)
+})
+
+describe('a long text', () => {
+  it('has only the lines in view in the page, and fills the box wherever people scroll', async () => {
+    show({ lines: long })
+    await expect.element(page.getByRole('list')).toBeInTheDocument()
+    await frames()
+    for (const share of [0, 0.1, 0.5, 0.123, 0.9, 1]) {
+      box().scrollTop = share * box().scrollHeight
+      await frames()
+      expect(numbers().length).toBeLessThan(150)
+      expect(isFilled()).toBe(true)
+    }
+    expect(inView(COUNT)).toBe(true)
+  })
+
+  it('keeps the line people read in its place while heights become known', async () => {
+    show({ lines: long })
+    await frames()
+    box().scrollTop = 100_000
+    await frames()
+    // Upwards, where nothing was measured yet.
+    for (let step = 0; step < 40; step++) {
+      const first = numbers().find(inView) as number
+      const before = (row(first) as HTMLElement).getBoundingClientRect().top
+      box().scrollTop -= 150
+      await frames(2)
+      const after = (row(first) as HTMLElement).getBoundingClientRect().top
+      expect(Math.abs(after - before - 150)).toBeLessThanOrEqual(1.5)
+    }
+  })
+
+  it('stays at the same line when the width changes', async () => {
+    show({ lines: long, scrollToLine: 5000 })
+    await frames()
+    const first = numbers().find(inView) as number
+    await page.viewport(320, 800)
+    await frames(6)
+    const { top } = (row(first) as HTMLElement).getBoundingClientRect()
+    expect(Math.abs(top - box().getBoundingClientRect().top)).toBeLessThan(60)
+    expect(isFilled()).toBe(true)
+    expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(320)
+  })
+
+  it('brings a line into view, and tells screen readers where it stands', async () => {
+    show({ lines: long, scrollToLine: 7777 })
+    await expect.poll(() => row(7777) !== null && inView(7777)).toBe(true)
+    expect(row(7777)?.getAttribute('aria-posinset')).toBe('7777')
+    expect(row(7777)?.getAttribute('aria-setsize')).toBe(String(COUNT))
+  })
+
+  it('scrolls with the keyboard', async () => {
+    show({ lines: long })
+    await frames()
+    box().focus()
+    await userEvent.keyboard('{End}')
+    await expect.poll(() => row(COUNT) !== null && inView(COUNT)).toBe(true)
+  })
+
+  it('shows again after it was hidden, such as in a closed tab', async () => {
+    show({ lines: long })
+    await frames()
+    const view = page.getByRole('region', { name: 'Header' }).element() as HTMLElement
+    view.style.display = 'none'
+    await frames()
+    view.style.display = ''
+    await frames()
+    expect(isFilled()).toBe(true)
+  })
+})
+
+describe('the search field', () => {
+  it('finds lines that are not in the page, and goes on with Enter', async () => {
+    show({ lines: long })
+    const field = page.getByRole('searchbox', { name: 'Search all 10,000 lines' })
+    await userEvent.fill(field, 'ENTRY 99')
+    // 99, 990 to 999, and 9900 to 9999.
+    await expect.element(page.getByText('1 of 111 lines: line 99.')).toBeVisible()
+    await expect.poll(() => row(99) !== null && inView(99)).toBe(true)
+    expect(row(99)?.getAttribute('aria-current')).toBe('true')
+    await userEvent.keyboard('{Enter}')
+    await expect.element(page.getByText('2 of 111 lines: line 990.')).toBeVisible()
+    await expect.poll(() => row(990) !== null && inView(990)).toBe(true)
+    await userEvent.keyboard('{Shift>}{Enter}{Enter}{/Shift}')
+    await expect.element(page.getByText('111 of 111 lines: line 9999.')).toBeVisible()
+    await userEvent.click(page.getByRole('button', { name: 'Next line found' }))
+    await expect.element(page.getByText('1 of 111 lines: line 99.')).toBeVisible()
+    await userEvent.fill(field, 'zebra')
+    await expect.element(page.getByText('Not found.')).toBeVisible()
+  })
+
+  it('opens a long line as far as the words are', async () => {
+    const lines = [...long]
+    lines[8000] = `${'x'.repeat(2000)} needle ${'y'.repeat(9000)}`
+    show({ lines })
+    await userEvent.fill(page.getByRole('searchbox'), 'needle')
+    await expect.poll(() => row(8001)?.textContent ?? '').toContain('needle')
+    await expect.element(page.getByText('1 of 1 line: line 8001.')).toBeVisible()
+  })
+
+  it('says so when the words are too far inside a line', async () => {
+    const lines = [...long]
+    lines[4] = `${'x'.repeat(200_000)} needle`
+    show({ lines })
+    await userEvent.fill(page.getByRole('searchbox'), 'needle')
+    await expect.element(page.getByText(/The words are in the part of the line that is not shown yet\./)).toBeVisible()
+    expect(row(5)?.textContent).not.toContain('needle')
+  })
+})
+
+describe('a long line', () => {
+  it('opens in steps until nothing is missing, and does not lose the focus', async () => {
+    show({ lines: [`${'a'.repeat(6000)}END`] })
+    const more = page.getByRole('button', { name: 'Show more of line 1' })
+    await expect.element(page.getByText('5,703 more characters')).toBeVisible()
+    await userEvent.click(more)
+    await expect.element(page.getByText('703 more characters', { exact: true })).toBeVisible()
+    await expect.element(more).toHaveFocus()
+    await userEvent.keyboard('{Enter}')
+    await expect.element(more).not.toBeInTheDocument()
+    expect(textOf(1).textContent).toHaveLength(6003)
+    expect(row(1)?.contains(document.activeElement)).toBe(true)
+  })
+})
+
+describe('copying', () => {
+  it('leaves the numbers out of a selection', async () => {
+    show({ lines: ['From: a@example.com', '  folded', 'To: b@example.org'], markedLines: [2] })
+    await expect.element(page.getByRole('list')).toBeInTheDocument()
+    select(textOf(1), 0, textOf(3), textOf(3).childNodes.length)
+    expect(copied()).toBe('From: a@example.com\n  folded\nTo: b@example.org')
+    await expect.element(page.getByText('Copied. The addresses in it work, so do not open them.')).toBeVisible()
+  })
+
+  it('takes a part of a line exactly, with hidden characters as people see them', async () => {
+    show({ lines: [`\tinvoice${RLO}fdp.exe`, 'next line'] })
+    await expect.element(page.getByRole('list')).toBeInTheDocument()
+    const [, invoice, , end] = textOf(1).childNodes as unknown as [Node, Node, Node, Node]
+    select(invoice.firstChild as Node, 2, end.firstChild as Node, 3)
+    expect(copied()).toBe('voice[U+202E]fdp')
+    select(invoice.firstChild as Node, 2, textOf(2).firstChild?.firstChild as Node, 4)
+    expect(copied()).toBe('voice[U+202E]fdp.exe\nnext')
+  })
+
+  it('has every line between two that are far apart, also those not in the page', async () => {
+    show({ lines: long })
+    await frames()
+    const from = textOf(2).firstChild?.firstChild as Node
+    select(from, 6, from, 7)
+    await frames()
+    box().scrollTop = box().scrollHeight
+    await frames()
+    expect(row(5000)).toBeNull()
+    document.getSelection()?.extend(textOf(COUNT).firstChild?.firstChild as Node, 5)
+    await frames()
+    const lines = copied()?.split('\n') ?? []
+    expect(lines).toHaveLength(COUNT - 1)
+    expect(lines[0]).toBe('2')
+    expect(lines[4998]).toBe(long[5000 - 0])
+    expect(lines.at(-1)).toBe('entry')
+  })
+
+  it('selects everything with Ctrl+A in the box, long lines included', async () => {
+    const lines = [...long.slice(0, 999), 'z'.repeat(2000)]
+    show({ lines })
+    await frames()
+    box().focus()
+    await userEvent.keyboard('{ControlOrMeta>}a{/ControlOrMeta}')
+    expect(copied()).toBe(lines.join('\n'))
+  })
+
+  it('says so when a copy of the page has only the lines in view', async () => {
+    show({ lines: long })
+    await frames()
+    document.getSelection()?.selectAllChildren(document.body)
+    expect(copied()).toBeNull()
+    await expect.element(page.getByText('Only the lines in view were copied. Select inside the text to copy more.')).toBeVisible()
+  })
+
+  it('copies the exact text with the button, and says what it holds', async () => {
+    let written = ''
+    const own = Object.getOwnPropertyDescriptor(navigator, 'clipboard')
+    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async (text: string) => void (written = text) } })
+    try {
+      const text = `Subject: a${RLO}b\r\nTo: c\r\n`
+      show({ text, copyable: true })
+      await expect.element(page.getByText('The copy holds working addresses and hidden characters.')).toBeVisible()
+      await userEvent.click(page.getByRole('button', { name: 'Copy all lines' }))
+      await expect.element(page.getByText('Copied. The addresses in it work, so do not open them.')).toBeVisible()
+      expect(written).toBe(text)
+    } finally {
+      if (own) Object.defineProperty(navigator, 'clipboard', own)
+      else Reflect.deleteProperty(navigator, 'clipboard')
+    }
+  })
+})
+
+describe('a short text', () => {
+  it('takes no focus, and has every line in the page', async () => {
+    show({ lines: long.slice(0, 200) })
+    await expect.element(page.getByRole('list')).toBeInTheDocument()
+    expect(numbers()).toHaveLength(200)
+    expect(box().hasAttribute('tabindex')).toBe(false)
+  })
+
+  it('scrolls in its own box with maxLines, and Tab stops there', async () => {
+    show({ lines: long.slice(0, 200), maxLines: 5, scrollToLine: 150 })
+    await expect.poll(() => row(150) !== null && inView(150)).toBe(true)
+    expect(box().clientHeight).toBe(176)
+    expect(box().tabIndex).toBe(0)
+  })
+
+  it('keeps the number in place when long lines scroll sideways', async () => {
+    show({ lines: ['a'.repeat(280)], wrap: false })
+    await expect.element(page.getByRole('list')).toBeInTheDocument()
+    await frames()
+    expect(box().scrollWidth).toBeGreaterThan(box().clientWidth)
+    const number = row(1)?.firstElementChild as HTMLElement
+    const before = number.getBoundingClientRect().left
+    box().scrollLeft = 300
+    await frames()
+    expect(number.getBoundingClientRect().left).toBe(before)
+  })
+})
