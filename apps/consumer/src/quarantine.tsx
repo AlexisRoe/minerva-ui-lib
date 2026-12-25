@@ -27,6 +27,8 @@ export function Quarantine(): ReactElement {
     <main className="mx-auto flex max-w-xl flex-col gap-6 p-6">
       <h1 className="font-display text-h3 font-black">Quarantine</h1>
       <section aria-label="Reported email" className="flex flex-col gap-3 rounded-xl bg-card p-6 shadow-card-ring">
+        {/* The one font of the package, so the check can see it load under the policy. */}
+        <p className="font-mono text-mono">QR-4711</p>
         <p className="text-body">
           <UntrustedText text={reported.subject} />
         </p>

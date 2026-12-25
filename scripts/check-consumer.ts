@@ -112,12 +112,12 @@ async function useTheApp(page: Page): Promise<void> {
     .waitFor()
   if ((await page.getByRole('link', { name: 'Back to the list' }).getAttribute('href')) !== '/') throw new Error('safeRedirectPath did not fall back to "/".')
 
-  // The self-hosted fonts loaded under font-src 'self'.
+  // The self-hosted font loaded under font-src 'self'. All other text uses the fonts of the device (ADR 0043).
   const fonts = await page.evaluate(async () => {
     await document.fonts.ready
     return [...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family)
   })
-  if (!fonts.some((f) => f.includes('Inter'))) throw new Error(`Inter did not load (loaded: ${fonts.join(', ') || 'none'}).`)
+  if (!fonts.some((f) => f.includes('Roboto Mono'))) throw new Error(`Roboto Mono did not load (loaded: ${fonts.join(', ') || 'none'}).`)
 }
 
 /** The app foundation (spec section 7): router, query, store, language, toast, ground and reset. */
