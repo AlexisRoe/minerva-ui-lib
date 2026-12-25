@@ -94,6 +94,10 @@ export const uiEn = {
     /** Starts every error message (spec 5.3, "Invalid field"). */
     errorPrefix: 'Check this:',
   },
+  insights: {
+    /** Hidden text for screen readers, in place of a figure that is on its way. */
+    loading: 'Loading the figure',
+  },
   navigationMenu: {
     /** What screen readers call the navigation, unless the app names it. */
     label: 'Main',

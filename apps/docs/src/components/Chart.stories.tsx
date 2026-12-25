@@ -311,8 +311,8 @@ export const InCard = meta.story({
         <StatCardTitle render={(props) => <h2 {...props} />}>Reported emails</StatCardTitle>
         <StatCardDescription>By all teams, more each month since August</StatCardDescription>
       </StatCardHeader>
-      <StatCardContent className="grid grid-cols-2 items-center">
-        <StatCardValue className="not-last:border-b-0 not-last:pb-0">912</StatCardValue>
+      <StatCardContent orientation="horizontal">
+        <StatCardValue>912</StatCardValue>
         <Sparkline values={[58, 61, 66, 64, 72, 78, 70, 69, 84, 92, 97, 101]} />
       </StatCardContent>
     </StatCard>

@@ -31,7 +31,12 @@ describe('the trend', () => {
     const html = withTrend([58, 61, 101])
     expect(html).toMatch(/<svg[^>]*data-slot="sparkline"[^>]*aria-hidden="true"/)
     expect(lines(html)).toHaveLength(2)
-    expect(html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()).toBe('Reported emails By all teams 912 Rising since March')
+    expect(
+      html
+        .replace(/<[^>]+>/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim(),
+    ).toBe('Reported emails By all teams 912 Rising since March')
   })
 
   it('keeps the colour of the text, up and down', () => {
@@ -39,7 +44,7 @@ describe('the trend', () => {
       [1, 9],
       [9, 1],
     ])
-      expect(withTrend(trend).match(/stroke-[a-z][\w-]*/g)).toEqual(['stroke-foreground'])
+      expect(withTrend(trend).match(/(?<=class=")stroke-[\w-]+/g)).toEqual(['stroke-foreground'])
   })
 
   it.each([
