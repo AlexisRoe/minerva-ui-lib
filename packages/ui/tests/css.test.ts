@@ -40,15 +40,15 @@ describe('styles.css under Tailwind', () => {
     for (const s of spacing) expect(css).not.toMatch(new RegExp(`--spacing-${s.name}\\s*:`))
   })
 
-  it('pairs every text role with its line height, and labels with -0.2px', () => {
+  it('pairs every text role with its line height, and headlines with their spacing', () => {
     const css = build(text.map((t) => `text-${t.name}`))
     for (const t of text) {
       const body = rule(css, `text-${t.name}`)
       expect(body, t.name).toContain(`font-size: var(--text-${t.name})`)
       expect(body, t.name).toContain(`--text-${t.name}--line-height`)
     }
-    expect(rule(css, 'text-label')).toContain('--text-label--letter-spacing')
-    expect(rule(css, 'text-lead')).toContain('--text-lead--letter-spacing')
+    expect(rule(css, 'text-display')).toContain('--text-display--letter-spacing')
+    expect(rule(css, 'text-title')).toContain('--text-title--letter-spacing')
   })
 
   it('writes font sizes in rem: 64px is 4rem', () => {
@@ -63,6 +63,19 @@ describe('styles.css under Tailwind', () => {
     expect(css).not.toMatch(/--color-red-500/)
   })
 
+  it("has none of Tailwind's round corners and soft shadows", () => {
+    const css = build(['rounded-2xl', 'shadow-md', 'shadow-2xl'])
+    for (const name of ['rounded-2xl', 'shadow-md', 'shadow-2xl']) expect(rule(css, name), name).toBe('')
+  })
+
+  it('keeps emphasis on fonts without a medium weight: 500 and 600 are bold', () => {
+    const css = build(['font-light', 'font-medium', 'font-semibold', 'font-thin'])
+    expect(css).toMatch(/--font-weight-light:\s*400/)
+    expect(css).toMatch(/--font-weight-medium:\s*700/)
+    expect(css).toMatch(/--font-weight-semibold:\s*700/)
+    expect(rule(css, 'font-thin')).toBe('')
+  })
+
   it('has a utility for every colour, radius and shadow token', () => {
     const candidates = [...colors.map((c) => `bg-${c.name}`), ...radius.map((r) => `rounded-${r.name}`), ...shadows.map((s) => `shadow-${s.name}`)]
     const css = build(candidates)
@@ -73,7 +86,7 @@ describe('styles.css under Tailwind', () => {
     const css = build(['bg-muted', 'bg-card', 'text-muted-foreground'])
     expect(rule(css, 'bg-muted')).toContain('background-color: var(--muted)')
     expect(rule(css, 'bg-card')).toContain('background-color: var(--card)')
-    expect(css).toMatch(/:root,\s*\[data-ground='paper'\]\s*\{[^}]*--muted:\s*#F3F4F6/)
-    expect(css).toMatch(/\[data-ground='night'\]\s*\{[^}]*--card:\s*#15142E/)
+    expect(css).toMatch(/:root,\s*\[data-ground='paper'\]\s*\{[^}]*--muted:\s*#F2F2F2/)
+    expect(css).toMatch(/\[data-ground='night'\]\s*\{[^}]*--card:\s*#141414/)
   })
 })

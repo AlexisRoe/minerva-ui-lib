@@ -47,7 +47,7 @@ export function SkipLink({ targetId = 'main', className, children, onClick, onFo
       data-slot="skip-link"
       className={cn(
         'sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:flex focus:min-h-9 focus:items-center focus:px-3 focus:py-2 pointer-coarse:focus:min-h-11',
-        'rounded-lg bg-popover font-body text-label font-light text-popover-foreground no-underline shadow-card ring-1 ring-border',
+        'rounded-lg bg-popover font-body text-label font-normal text-popover-foreground no-underline shadow-raised ring-1 ring-border',
         'in-data-[ground=night]:focus-visible:shadow-focus-ring-night',
         className,
       )}

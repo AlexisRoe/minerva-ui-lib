@@ -121,7 +121,7 @@ export const Invalid = meta.story({
     const input = within(canvasElement).getByRole('textbox', { name: 'Days in quarantine' })
     await expect(input).toHaveAttribute('aria-invalid', 'true')
     await expect(input).toHaveAccessibleDescription(/Check this: Enter a number/)
-    await expect(getComputedStyle(input).boxShadow).toBe('rgb(198, 40, 40) 0px 0px 0px 2px inset')
+    await expect(getComputedStyle(input).boxShadow).toBe('rgb(200, 30, 30) 0px 0px 0px 2px inset')
   },
 })
 
@@ -149,11 +149,11 @@ export const Disabled = meta.story({
   },
 })
 
-/** The same field in a Midnight view. */
+/** The same field in the dark mode. */
 export const OnMidnight = OnPaper.extend({
-  name: 'On Midnight',
+  name: 'Dark',
   globals: { ground: 'night' },
   play: async ({ canvasElement }) => {
-    await expect(getComputedStyle(within(canvasElement).getByRole('textbox', { name: 'Days in quarantine' })).backgroundColor).toBe('rgb(21, 20, 46)')
+    await expect(getComputedStyle(within(canvasElement).getByRole('textbox', { name: 'Days in quarantine' })).backgroundColor).toBe('rgb(20, 20, 20)')
   },
 })

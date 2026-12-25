@@ -48,7 +48,7 @@ Put it inside the label, so the words are part of the target:
 
 States as data attributes: `data-checked`, `data-unchecked`, `data-indeterminate`, `data-disabled`, and `data-invalid` inside a `Field`.
 
-The checked box is Ink on Paper and white on Midnight, never violet.
+The checked box is black in the light mode and white in the dark.
 
 ## How do I adapt it?
 

@@ -28,7 +28,7 @@ import { InfoFlag } from 'minerva-ui-lib/minerva/info-flag'
 
 | Part | Renders | What it is for |
 | --- | --- | --- |
-| `InfoFlag` | `<span>` | A small editorial note, such as "New lesson". Never a verdict, never a call to action. Paper only. |
+| `InfoFlag` | `<span>` | A small editorial note, such as "New lesson". Never a verdict, never a call to action. |
 
 <!-- /props -->
 
@@ -42,7 +42,7 @@ It has no props of its own. All `<span>` props are passed on.
 ## What must stay as it is, and why?
 
 - Keep it to two or three words. It stays on one line, so a sentence would not fit.
-- Info Blue always stands on its own wash, here and in an info `Alert`. Never use it for a verdict or an action.
+- Blue means "good to know". Never use it for a verdict or an action.
 
 ## Keyboard and screen reader
 

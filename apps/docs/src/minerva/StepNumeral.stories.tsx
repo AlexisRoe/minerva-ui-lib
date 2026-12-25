@@ -13,7 +13,7 @@ const meta = preview.meta({
 
 /** For instructions that people follow one after the other, each in a sentence. */
 export const OnPaper = meta.story({
-  name: 'Steps in a list on Paper',
+  name: 'Steps in a list, light',
   globals: { ground: 'paper' },
   render: () => (
     <ol className="flex list-none flex-col gap-4">
@@ -33,7 +33,7 @@ export const OnPaper = meta.story({
   ),
   play: async ({ canvas, canvasElement }) => {
     await expect(canvas.getAllByRole('listitem')).toHaveLength(3)
-    await expectMeasures(slot(canvasElement, 'step-numeral'), { type: '14px / 600 / 14px / normal', ink: 'rgba(20, 20, 20, 0.6)', family: 'Roboto Mono' })
+    await expectMeasures(slot(canvasElement, 'step-numeral'), { type: '30px / 900 / 36px / -0.8px', ink: '#000000', family: 'Arial Black' })
   },
 })
 
@@ -92,9 +92,9 @@ export const Alone = meta.story({
   },
 })
 
-/** The same list on Midnight. */
+/** The same list on the dark ground. */
 export const OnMidnight = OnPaper.extend({
-  name: 'Steps in a list on Midnight',
+  name: 'Steps in a list, dark',
   globals: { ground: 'night' },
   play: async ({ canvas }) => {
     await expect(canvas.getAllByRole('listitem')).toHaveLength(3)

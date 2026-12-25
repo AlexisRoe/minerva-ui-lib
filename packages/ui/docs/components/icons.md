@@ -27,7 +27,7 @@ import { SearchIcon } from 'minerva-ui-lib/icons'
 
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
-| `size` | `16 \| 20` | `16` | The height and width in pixels. The stroke is 1.5px at both sizes. |
+| `size` | `16 \| 20` | `16` | The height and width in pixels. The stroke is 2px at both sizes. |
 | `label` | `string` | | What the icon means, for screen readers. Leave it out where words beside it say the same: without it the icon is decoration. |
 
 <!-- /props -->

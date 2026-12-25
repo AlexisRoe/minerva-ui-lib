@@ -112,12 +112,12 @@ async function useTheApp(page: Page): Promise<void> {
     .waitFor()
   if ((await page.getByRole('link', { name: 'Back to the list' }).getAttribute('href')) !== '/') throw new Error('safeRedirectPath did not fall back to "/".')
 
-  // The self-hosted fonts loaded under font-src 'self'.
+  // The self-hosted font loaded under font-src 'self'. All other text uses the fonts of the device (ADR 0044).
   const fonts = await page.evaluate(async () => {
     await document.fonts.ready
     return [...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family)
   })
-  if (!fonts.some((f) => f.includes('Inter'))) throw new Error(`Inter did not load (loaded: ${fonts.join(', ') || 'none'}).`)
+  if (!fonts.some((f) => f.includes('Roboto Mono'))) throw new Error(`Roboto Mono did not load (loaded: ${fonts.join(', ') || 'none'}).`)
 }
 
 /** The app foundation (spec section 7): router, query, store, language, toast, ground and reset. */
@@ -134,7 +134,7 @@ async function useTheFoundation(page: Page): Promise<void> {
   await page.getByText('Parcel waiting').waitFor()
   await title('Reports')
   await page.waitForFunction(() => document.activeElement?.tagName === 'H1')
-  if ((await ground()) !== 'night') throw new Error('useGround did not set Midnight.')
+  if ((await ground()) !== 'night') throw new Error('useGround did not set the dark ground.')
   // The Minerva components (spec 6.4). The quoted email stays text, and Minerva's buttons stand outside it.
   await page.getByRole('img', { name: 'Minerva' }).waitFor()
   const email = page.getByRole('region', { name: 'Reported email' })
@@ -152,7 +152,7 @@ async function useTheFoundation(page: Page): Promise<void> {
   await page.getByRole('dialog', { name: 'You are signed out.' }).waitFor()
   await title('Quarantine')
   if ((await stored()) !== undefined) throw new Error('resetClientState left something in the browser storage.')
-  if ((await ground()) !== 'paper') throw new Error('useGround did not restore Paper.')
+  if ((await ground()) !== 'paper') throw new Error('useGround did not restore the light ground.')
 
   const response = await page.goto(new URL('/nowhere', page.url()).href)
   if (!response?.ok()) throw new Error('The server has no fallback to index.html.')

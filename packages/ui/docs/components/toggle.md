@@ -29,7 +29,7 @@ import { Toggle } from 'minerva-ui-lib/components/toggle'
 
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
-| `variant` | `'default' \| 'outline'` | `'default'` | `outline` has a hairline edge. Use it for a toggle that stands alone. |
+| `variant` | `'default' \| 'outline'` | `'default'` | `outline` has a thin edge. Use it for a toggle that stands alone. |
 | `pressed` | `boolean` | | Whether it is on, when your app decides. Needs `onPressedChange`. |
 | `defaultPressed` | `boolean` | `false` | Whether it is on at first, when the toggle keeps track itself. |
 | `onPressedChange` | `(pressed: boolean, eventDetails: ChangeEventDetails) => void` | | Called with the new state when people press it. |
@@ -49,7 +49,6 @@ Data attributes: `data-pressed`, `data-disabled`, `data-variant`.
 
 - The words stay the same when it is on. Screen readers add "pressed", so "Show all" that is pressed would say the opposite of what is meant.
 - When it is on, the fill is the reversed ground. A lighter fill is missed by many people.
-- Never violet. On Midnight that marks the step Minerva suggests.
 
 ## Keyboard and screen reader
 

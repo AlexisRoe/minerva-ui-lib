@@ -23,7 +23,7 @@ export function StatusPage({ icon: Icon, title, description, children, headingRe
       <EmptyState>
         <EmptyStateHeader>
           <EmptyStateMedia>
-            <Icon aria-hidden="true" focusable="false" strokeWidth={1.5} absoluteStrokeWidth />
+            <Icon aria-hidden="true" focusable="false" strokeWidth={2} absoluteStrokeWidth />
           </EmptyStateMedia>
           <EmptyStateTitle
             render={(props) => (

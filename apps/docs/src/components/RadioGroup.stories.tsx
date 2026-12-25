@@ -16,7 +16,7 @@ export const OnPaper = meta.story({
   render: () => (
     <div className="w-72 rounded-xl bg-card p-6 shadow-card">
       <Field name="summary">
-        <span id="summary" className="font-body text-label font-light">
+        <span id="summary" className="font-body text-label font-normal">
           Send a summary
         </span>
         <RadioGroup aria-labelledby="summary" defaultValue="week">
@@ -50,7 +50,7 @@ export const OnPaper = meta.story({
     await userEvent.tab()
     await expect(radio('Every week')).toHaveFocus()
     await expect(getComputedStyle(radio('Every week')).outlineWidth).toBe('2px')
-    await expect(getComputedStyle(radio('Every week')).backgroundColor).toBe('rgb(36, 36, 36)')
+    await expect(getComputedStyle(radio('Every week')).backgroundColor).toBe('rgb(0, 0, 0)')
     await userEvent.keyboard('{ArrowDown}')
     await expect(radio('Never')).toHaveFocus()
     await expect(radio('Never')).toHaveAttribute('aria-checked', 'true')
@@ -70,7 +70,7 @@ export const Row = meta.story({
   render: () => (
     <div className="w-72 rounded-xl bg-card p-6 shadow-card">
       <Field name="language">
-        <span id="language" className="font-body text-label font-light">
+        <span id="language" className="font-body text-label font-normal">
           Language of the feedback
         </span>
         <RadioGroup aria-labelledby="language" defaultValue="en" className="flex gap-6">
@@ -101,7 +101,7 @@ export const Invalid = meta.story({
   render: () => (
     <div className="w-72 rounded-xl bg-card p-6 shadow-card">
       <Field invalid name="summary">
-        <span id="summary-invalid" className="font-body text-label font-light">
+        <span id="summary-invalid" className="font-body text-label font-normal">
           Send a summary
         </span>
         <RadioGroup aria-labelledby="summary-invalid">
@@ -132,8 +132,8 @@ export const Invalid = meta.story({
   play: async ({ canvasElement }) => {
     await expect(within(canvasElement).getByRole('radiogroup', { name: 'Send a summary' })).toHaveAccessibleDescription(/Check this: Choose how often/)
     // The ring is on each option, not around the group.
-    await expect(getComputedStyle(within(canvasElement).getByRole('radiogroup')).boxShadow).not.toContain('rgb(198, 40, 40)')
-    await expect(getComputedStyle(within(canvasElement).getByRole('radio', { name: 'Never' })).boxShadow).toContain('rgb(198, 40, 40)')
+    await expect(getComputedStyle(within(canvasElement).getByRole('radiogroup')).boxShadow).not.toContain('rgb(200, 30, 30)')
+    await expect(getComputedStyle(within(canvasElement).getByRole('radio', { name: 'Never' })).boxShadow).toContain('rgb(200, 30, 30)')
   },
 })
 
@@ -142,7 +142,7 @@ export const Disabled = meta.story({
   render: () => (
     <div className="w-72 rounded-xl bg-card p-6 shadow-card">
       <Field disabled name="summary">
-        <span id="summary-disabled" className="font-body text-label font-light">
+        <span id="summary-disabled" className="font-body text-label font-normal">
           Send a summary
         </span>
         <RadioGroup aria-labelledby="summary-disabled" defaultValue="day">
@@ -177,9 +177,9 @@ export const Disabled = meta.story({
   },
 })
 
-/** The same field in a Midnight view. */
+/** The same field in the dark mode. */
 export const OnMidnight = OnPaper.extend({
-  name: 'On Midnight',
+  name: 'Dark',
   globals: { ground: 'night' },
   play: async ({ canvasElement }) => {
     await expect(getComputedStyle(within(canvasElement).getByRole('radio', { name: 'Every week' })).backgroundColor).toBe('rgb(255, 255, 255)')

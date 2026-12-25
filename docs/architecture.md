@@ -45,6 +45,7 @@ flowchart BT
 | `src/lib/tokens.ts` | **The only source of design values** | hand |
 | `css/`, `src/lib/merge-names.ts`, `src/brand/artwork.ts` | CSS, token names, logo | `pnpm generate` |
 | The props tables in `docs/components/*.md` | From the comments in `src/` | `pnpm generate` |
+| The front matter of `docs/design/DESIGN.md` | The tokens as data for AI agents, in Google's DESIGN.md format | `pnpm generate` |
 | `manifest.json` | Every component, prop and token as data, from the pages, stories, comments and tokens | `pnpm generate` |
 | `skills/` | A skill for coding agents. It only points to `docs/` | hand |
 | `fonts/` | Subset fonts | `pnpm fonts` |

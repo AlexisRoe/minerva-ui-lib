@@ -41,7 +41,7 @@ It is one `<div>`, and every other prop is passed on to it.
 ## How do I adapt it?
 
 1. Copy the layout of what will appear, with one Skeleton for each block, not for each word.
-2. For an avatar: `className="size-8 rounded-full"`.
+2. For an avatar: `className="size-8"`.
 
 ## What must stay as it is, and why?
 

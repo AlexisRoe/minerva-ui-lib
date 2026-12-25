@@ -46,7 +46,7 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSepara
 | `DropdownMenuCheckboxItem` | `<div>` | An option that is on or off. The menu stays open, so several can be changed. |
 | `DropdownMenuRadioGroup` | `<div>` | Options of which one is chosen. The menu stays open. |
 | `DropdownMenuRadioItem` | `<div>` | One option of a `DropdownMenuRadioGroup`. |
-| `DropdownMenuSeparator` | `<div>` | A hairline between groups. |
+| `DropdownMenuSeparator` | `<div>` | A line between groups. |
 | `DropdownMenuShortcut` | `<span>` | Shows a key at the end of an item. The app has to handle the key itself. |
 | `DropdownMenuSub` | nothing | Holds a submenu: a `DropdownMenuSubTrigger` and a `DropdownMenuSubContent`. |
 | `DropdownMenuSubTrigger` | `<div>` | The item that opens a submenu. |

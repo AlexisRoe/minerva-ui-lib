@@ -95,13 +95,13 @@ export const Vertical = meta.story({
   },
 })
 
-/** The same tabs in a Midnight view. */
-export const OnMidnight = OnPaper.extend({ name: 'Track on Midnight', globals: { ground: 'night' } })
+/** The same tabs in the dark mode. */
+export const OnMidnight = OnPaper.extend({ name: 'Track, dark', globals: { ground: 'night' } })
 
-/** The line on Midnight, for the contrast check. */
-export const LineOnMidnight = LineOnPaper.extend({ tags: ['test-only'], name: 'Line on Midnight', globals: { ground: 'night' } })
+/** The line on the dark ground, for the contrast check. */
+export const LineOnMidnight = LineOnPaper.extend({ tags: ['test-only'], name: 'Line, dark', globals: { ground: 'night' } })
 
-/** The line in full width, on Midnight. */
+/** The line in full width, on the dark ground. */
 export const FullWidthLine = meta.story({
   tags: ['test-only'],
   name: 'Full width, line',

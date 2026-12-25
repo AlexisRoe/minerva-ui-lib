@@ -37,7 +37,7 @@ export const Right = meta.story({
           <DrawerTitle>Findings</DrawerTitle>
           <DrawerDescription>These things stand out in this email.</DrawerDescription>
         </DrawerHeader>
-        <ul className="flex list-disc flex-col gap-2 pl-5 font-body text-body font-light">
+        <ul className="flex list-disc flex-col gap-2 pl-5 font-body text-body font-normal">
           <li>The address belongs to another domain.</li>
           <li>The link leads to a page that was made yesterday.</li>
           <li>The email asks for a password.</li>
@@ -63,7 +63,7 @@ export const LeftOnPaper = meta.story({
           <DrawerTitle>Findings</DrawerTitle>
           <DrawerDescription>These things stand out in this email.</DrawerDescription>
         </DrawerHeader>
-        <ul className="flex list-disc flex-col gap-2 pl-5 font-body text-body font-light">
+        <ul className="flex list-disc flex-col gap-2 pl-5 font-body text-body font-normal">
           <li>The address belongs to another domain.</li>
           <li>The link leads to a page that was made yesterday.</li>
           <li>The email asks for a password.</li>
@@ -89,7 +89,7 @@ export const Top = meta.story({
           <DrawerTitle>Findings</DrawerTitle>
           <DrawerDescription>These things stand out in this email.</DrawerDescription>
         </DrawerHeader>
-        <ul className="flex list-disc flex-col gap-2 pl-5 font-body text-body font-light">
+        <ul className="flex list-disc flex-col gap-2 pl-5 font-body text-body font-normal">
           <li>The address belongs to another domain.</li>
           <li>The link leads to a page that was made yesterday.</li>
           <li>The email asks for a password.</li>
@@ -114,7 +114,7 @@ export const WithoutCloseButton = meta.story({
           <DrawerTitle>Findings</DrawerTitle>
           <DrawerDescription>These things stand out in this email.</DrawerDescription>
         </DrawerHeader>
-        <ul className="flex list-disc flex-col gap-2 pl-5 font-body text-body font-light">
+        <ul className="flex list-disc flex-col gap-2 pl-5 font-body text-body font-normal">
           <li>The address belongs to another domain.</li>
           <li>The link leads to a page that was made yesterday.</li>
           <li>The email asks for a password.</li>
@@ -134,7 +134,7 @@ export const WithoutCloseButton = meta.story({
 
 /** For phones: easy to reach with a thumb, with a grip to drag. Long content scrolls inside. */
 export const Bottom = meta.story({
-  name: 'From the bottom, with long content, on Midnight',
+  name: 'From the bottom, with long content, dark',
   globals: { ground: 'night' },
   render: () => (
     <Drawer showSwipeHandle>
@@ -144,7 +144,7 @@ export const Bottom = meta.story({
           <DrawerTitle>Findings</DrawerTitle>
           <DrawerDescription>These things stand out in this email.</DrawerDescription>
         </DrawerHeader>
-        <ul className="flex list-disc flex-col gap-2 pl-5 font-body text-body font-light">
+        <ul className="flex list-disc flex-col gap-2 pl-5 font-body text-body font-normal">
           {findings.map((finding) => (
             <li key={finding}>{finding}</li>
           ))}
@@ -168,10 +168,10 @@ export const Bottom = meta.story({
   },
 })
 
-/** The panel on Midnight, on the left. Left open for the contrast check. */
+/** The panel on the dark ground, on the left. Left open for the contrast check. */
 export const Left = meta.story({
   tags: ['test-only'],
-  name: 'Left, on Midnight',
+  name: 'Left, dark',
   globals: { ground: 'night' },
   render: () => (
     <Drawer swipeDirection="left" showSwipeHandle>
@@ -181,7 +181,7 @@ export const Left = meta.story({
           <DrawerTitle>Findings</DrawerTitle>
           <DrawerDescription>These things stand out in this email.</DrawerDescription>
         </DrawerHeader>
-        <ul className="flex list-disc flex-col gap-2 pl-5 font-body text-body font-light">
+        <ul className="flex list-disc flex-col gap-2 pl-5 font-body text-body font-normal">
           <li>The address belongs to another domain.</li>
           <li>The link leads to a page that was made yesterday.</li>
           <li>The email asks for a password.</li>
@@ -191,7 +191,7 @@ export const Left = meta.story({
   ),
   play: async ({ canvasElement }) => {
     const drawer = await openWithKeyboard(canvasElement)
-    await expect(getComputedStyle(drawer).backgroundColor).toBe('rgb(21, 20, 46)')
+    await expect(getComputedStyle(drawer).backgroundColor).toBe('rgb(20, 20, 20)')
     await waitFor(() => expect(box(drawer).slice(0, 2)).toEqual([0, 0]))
     await expect(box(drawer)[3]).toBe(window.innerHeight)
   },

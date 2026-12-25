@@ -32,7 +32,7 @@ async function checkLinks(canvasElement: HTMLElement): Promise<void> {
 
 /** For the links of your app: a page, an email address, another site. The last target came from an API and is refused, so it stays text. */
 export const OnPaper = meta.story({
-  name: 'Allowed and refused targets on Paper',
+  name: 'Allowed and refused targets, light',
   globals: { ground: 'paper' },
   render: () => (
     <ul className="flex w-80 flex-col gap-3 rounded-xl bg-card p-6 font-body text-body text-foreground shadow-card">
@@ -94,8 +94,8 @@ export const SamePage = meta.story({
   },
 })
 
-/** The same links on Midnight. */
-export const OnMidnight = OnPaper.extend({ name: 'Allowed and refused targets on Midnight', globals: { ground: 'night' } })
+/** The same links on the dark ground. */
+export const OnMidnight = OnPaper.extend({ name: 'Allowed and refused targets, dark', globals: { ground: 'night' } })
 
 /** An element with its own `href` would go around the check, so it is refused too. */
 export const OwnHref = meta.story({

@@ -29,7 +29,7 @@ function WeekSummary(): ReactElement {
       question="Summarize my week"
       context={
         attached && (
-          <div className="flex items-center gap-2 py-1 pr-1 pl-3 font-body text-label font-light">
+          <div className="flex items-center gap-2 py-1 pr-1 pl-3 font-body text-label font-normal">
             <CalendarIcon />
             <span className="flex-1">This week (15 meetings)</span>
             <IconButton aria-label="Remove this week from the question" onClick={() => setAttached(false)}>

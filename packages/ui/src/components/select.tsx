@@ -2,11 +2,12 @@ import { Select as SelectPrimitive } from '@base-ui/react/select'
 import { Check, ChevronDown, ChevronUp } from 'lucide-react'
 import type { ComponentProps, ReactElement, ReactNode } from 'react'
 import { cn, withClassName } from '../lib/cn.ts'
+import { nameClass } from '../lib/label.ts'
 
 /*
  * Adapted from shadcn's base-nova Select (shadcn 4.24.1). Changes from shadcn:
  * - The trigger looks like Input and fills its container, so fields in a form line up. One size.
- * - The popup's edge is a hairline shadow ring, so it stands out from a card of the same colour.
+ * - The popup's edge is a shadow ring, so it stands out from a card of the same colour.
  * - The highlighted option keeps the focus ring, inside its edge: the highlight fill alone is too
  *   faint to show where the keyboard is (spec 6.1, rule 5).
  */
@@ -70,7 +71,7 @@ export function SelectTrigger({ className, children, ...props }: SelectTriggerPr
       className={withClassName(
         cn(
           'flex w-full min-w-0 cursor-pointer items-center justify-between gap-2 rounded-lg border border-input bg-card px-3 py-1.25 text-left',
-          'font-body text-body font-light text-card-foreground data-placeholder:text-muted-foreground',
+          'font-body text-body font-normal text-card-foreground data-placeholder:text-muted-foreground',
           'min-h-6 pointer-coarse:min-h-11',
           'data-disabled:cursor-default data-disabled:opacity-50',
         ),
@@ -80,7 +81,7 @@ export function SelectTrigger({ className, children, ...props }: SelectTriggerPr
     >
       {children}
       <SelectPrimitive.Icon className="shrink-0 text-muted-foreground">
-        <ChevronDown aria-hidden="true" focusable="false" strokeWidth={1.5} absoluteStrokeWidth className="size-4" />
+        <ChevronDown aria-hidden="true" focusable="false" strokeWidth={2} absoluteStrokeWidth className="size-4" />
       </SelectPrimitive.Icon>
     </SelectPrimitive.Trigger>
   )
@@ -148,7 +149,7 @@ export function SelectContent({
           className={withClassName(
             cn(
               'relative max-h-(--available-height) w-(--anchor-width) min-w-36 origin-(--transform-origin) overflow-x-hidden overflow-y-auto',
-              'rounded-lg bg-popover [--behind:var(--popover)] text-popover-foreground shadow-card ring-1 ring-border',
+              'rounded-lg bg-popover [--behind:var(--popover)] text-popover-foreground shadow-raised ring-1 ring-border',
               'transition-[opacity,scale] duration-120 data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0',
               // Lying over the trigger, it must not zoom away from the text it lines up with.
               'data-[side=none]:transition-none data-[side=none]:data-starting-style:scale-100',
@@ -158,11 +159,11 @@ export function SelectContent({
           {...props}
         >
           <SelectPrimitive.ScrollUpArrow className={arrow}>
-            <ChevronUp aria-hidden="true" focusable="false" strokeWidth={1.5} absoluteStrokeWidth className="size-4" />
+            <ChevronUp aria-hidden="true" focusable="false" strokeWidth={2} absoluteStrokeWidth className="size-4" />
           </SelectPrimitive.ScrollUpArrow>
           <SelectPrimitive.List className="p-1">{children}</SelectPrimitive.List>
           <SelectPrimitive.ScrollDownArrow className={arrow}>
-            <ChevronDown aria-hidden="true" focusable="false" strokeWidth={1.5} absoluteStrokeWidth className="size-4" />
+            <ChevronDown aria-hidden="true" focusable="false" strokeWidth={2} absoluteStrokeWidth className="size-4" />
           </SelectPrimitive.ScrollDownArrow>
         </SelectPrimitive.Popup>
       </SelectPrimitive.Positioner>
@@ -192,7 +193,7 @@ export function SelectItem({ className, children, ...props }: SelectItemProps): 
       className={withClassName(
         cn(
           'relative flex w-full cursor-default items-center gap-2 rounded-md py-1.5 pr-8 pl-2 select-none pointer-coarse:min-h-11',
-          'font-body text-body font-light -outline-offset-2 data-highlighted:bg-accent data-highlighted:[--muted-foreground:var(--accent-foreground)] data-disabled:pointer-events-none data-disabled:opacity-50',
+          'font-body text-body font-normal -outline-offset-2 data-highlighted:bg-accent data-highlighted:[--muted-foreground:var(--accent-foreground)] data-disabled:pointer-events-none data-disabled:opacity-50',
         ),
         className,
       )}
@@ -200,7 +201,7 @@ export function SelectItem({ className, children, ...props }: SelectItemProps): 
     >
       <SelectPrimitive.ItemText className="min-w-0 flex-1">{children}</SelectPrimitive.ItemText>
       <SelectPrimitive.ItemIndicator className="absolute right-2 flex size-4 items-center justify-center">
-        <Check aria-hidden="true" focusable="false" strokeWidth={1.5} absoluteStrokeWidth className="size-4" />
+        <Check aria-hidden="true" focusable="false" strokeWidth={2} absoluteStrokeWidth className="size-4" />
       </SelectPrimitive.ItemIndicator>
     </SelectPrimitive.Item>
   )
@@ -226,11 +227,7 @@ export type SelectLabelProps = ComponentProps<typeof SelectPrimitive.GroupLabel>
  */
 export function SelectLabel({ className, ...props }: SelectLabelProps): ReactElement {
   return (
-    <SelectPrimitive.GroupLabel
-      data-slot="select-label"
-      className={withClassName('px-2 py-1.5 font-body text-caption font-light text-muted-foreground', className)}
-      {...props}
-    />
+    <SelectPrimitive.GroupLabel data-slot="select-label" className={withClassName(`${nameClass} px-2 py-1.5 text-muted-foreground`, className)} {...props} />
   )
 }
 
@@ -238,7 +235,7 @@ export function SelectLabel({ className, ...props }: SelectLabelProps): ReactEle
 export type SelectSeparatorProps = ComponentProps<typeof SelectPrimitive.Separator>
 
 /**
- * A hairline between groups.
+ * A line between groups.
  * @renders `<div>`
  */
 export function SelectSeparator({ className, ...props }: SelectSeparatorProps): ReactElement {

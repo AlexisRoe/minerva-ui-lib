@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import preview from '../../.storybook/preview.tsx'
-import { Cell, colors, contrastPairs, exceptions, expectRows, gradients, measurePair, Page, Swatch, semantic, Table } from './parts.tsx'
+import { Cell, colors, contrastPairs, exceptions, expectRows, measurePair, Page, Swatch, semantic, Table } from './parts.tsx'
 
 const provisional = new Set(exceptions.map((e) => `${e.foreground} on ${e.background}`))
 
@@ -8,10 +8,7 @@ function contrastFor(name: string): string[] {
   return contrastPairs
     .filter((pair) => pair.fg === name)
     .flatMap(measurePair)
-    .map(
-      (r) =>
-        `${r.ratio} on ${r.pair.bg.replace('gradient:', 'gradient ')} (${r.background})${provisional.has(`${r.foreground} on ${r.background}`) ? ', provisional' : ''}`,
-    )
+    .map((r) => `${r.ratio} on ${r.pair.bg} (${r.background})${provisional.has(`${r.foreground} on ${r.background}`) ? ', provisional' : ''}`)
 }
 
 function Colors() {
@@ -25,7 +22,7 @@ function Colors() {
             </Cell>
             <Cell>{c.label}</Cell>
             <Cell mono>--color-{c.name}</Cell>
-            <Cell mono>{c.name === 'card' ? 'bg-white (Paper value of bg-card)' : `bg-${c.name}, text-${c.name}`}</Cell>
+            <Cell mono>{c.name === 'card' ? 'bg-white (bg-card in the light mode)' : `bg-${c.name}, text-${c.name}`}</Cell>
             <Cell mono>{c.value}</Cell>
             <Cell>{c.role}</Cell>
             <Cell>{contrastFor(c.name).join('; ') || '—'}</Cell>
@@ -38,8 +35,8 @@ function Colors() {
 
 function Semantic() {
   return (
-    <Page title="Semantic tokens" intro="Components use only these: colours, shadows and button fills. They switch with data-ground on <html>.">
-      <Table label="Semantic tokens" head={['Paper', 'Midnight', 'CSS variable', 'Paper value', 'Midnight value', 'Role']}>
+    <Page title="Semantic tokens" intro="Components use only these: colours, shadows and fills. They switch with data-ground on <html>.">
+      <Table label="Semantic tokens" head={['Light', 'Dark', 'CSS variable', 'Light value', 'Dark value', 'Role']}>
         {semantic.map((s) => (
           <tr key={s.name}>
             <Cell>{sample(s.paper)}</Cell>
@@ -55,29 +52,9 @@ function Semantic() {
   )
 }
 
-function Gradients() {
-  return (
-    <Page title="Gradients" intro="Vertical gradients, top stop first. Plain CSS variables, used in background-image.">
-      <Table label="Gradient tokens" head={['Sample', 'CSS variable', 'Stops', 'Role']}>
-        {gradients.map((g) => (
-          <tr key={g.name}>
-            <Cell>
-              <Swatch style={{ backgroundImage: `var(--gradient-${g.name})` }} />
-            </Cell>
-            <Cell mono>--gradient-{g.name}</Cell>
-            <Cell mono>{g.stops.join(' → ')}</Cell>
-            <Cell>{g.role}</Cell>
-          </tr>
-        ))}
-      </Table>
-    </Page>
-  )
-}
-
-/** A swatch for a colour or gradient reference; shadows and `none` have no swatch. */
+/** A swatch for a colour reference; shadows have no swatch. */
 function sample(ref: string): ReactNode {
-  if (ref === 'none' || ref.startsWith('shadow:')) return '—'
-  if (ref.startsWith('gradient:')) return <Swatch style={{ backgroundImage: `var(--gradient-${ref.slice('gradient:'.length)})` }} />
+  if (ref.startsWith('shadow:')) return '—'
   return <Swatch style={{ background: colors.find((c) => c.name === ref)?.value ?? ref }} />
 }
 
@@ -85,4 +62,3 @@ const meta = preview.meta({ title: 'Foundations/Colours' })
 
 export const Palette = meta.story({ render: Colors, play: expectRows('Colour tokens', colors.length) })
 export const SemanticColours = meta.story({ name: 'Semantic', render: Semantic, play: expectRows('Semantic tokens', semantic.length) })
-export const GradientList = meta.story({ name: 'Gradients', render: Gradients, play: expectRows('Gradient tokens', gradients.length) })

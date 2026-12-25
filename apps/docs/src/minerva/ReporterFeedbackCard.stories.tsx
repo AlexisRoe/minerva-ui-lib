@@ -9,7 +9,7 @@ import { expectMeasures, slot } from '../measure.ts'
 const meta = preview.meta({
   title: 'Minerva/ReporterFeedbackCard',
   component: ReporterFeedbackCard,
-  parameters: { layout: 'centered', grounds: ['paper'] },
+  parameters: { layout: 'centered', grounds: ['paper', 'night'] },
 })
 
 /** When the email was an attack. It says what happened to it, and leads to a lesson. */
@@ -35,12 +35,12 @@ export const Phishing = meta.story({
   ),
   play: async ({ canvas, canvasElement }) => {
     await expectMeasures(slot(canvasElement, 'reporter-feedback-card'), {
-      fill: '#F5F5F5',
+      fill: '#F2F2F2',
       padding: '16px',
-      radius: '12px',
-      shadow: 'rgba(19, 19, 22, 0.7) 0px 1px 5px -4px, rgba(34, 42, 53, 0.1) 0px 0px 0px 1px, rgba(34, 42, 53, 0.05) 0px 4px 8px 0px',
+      radius: '0px',
+      shadow: 'rgb(0, 0, 0) 0px 0px 0px 2px',
     })
-    await expectMeasures(slot(canvasElement, 'reporter-feedback-card-sender'), { type: '14px / 500 / 21px / normal' })
+    await expectMeasures(slot(canvasElement, 'reporter-feedback-card-sender'), { type: '14px / 700 / 21px / normal' })
     // Thanks, outcome, recommendation, in this order.
     const parts = ['thanks', 'outcome', 'recommendation'].map((part) => slot(canvasElement, `reporter-feedback-card-${part}`) as HTMLElement)
     await expect(parts.map((part) => part.previousElementSibling?.getAttribute('data-slot')).slice(1)).toEqual([

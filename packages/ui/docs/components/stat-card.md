@@ -40,11 +40,11 @@ import { StatCard, StatCardContent, StatCardDescription, StatCardFacts, StatCard
 
 | Part | Renders | What it is for |
 | --- | --- | --- |
-| `StatCard` | `<div>` | One figure and what it means: a quiet frame around a white panel. |
+| `StatCard` | `<div>` | One figure and what it means: its name above a line, the number below. |
 | `StatCardHeader` | `<div>` | Groups the title and the description. |
 | `StatCardTitle` | `<div>` | What is counted. Make it a heading of the right level: `render={(props) => <h2 {...props} />}`. |
 | `StatCardDescription` | `<p>` | A few words: the period, or what the figure is compared with. |
-| `StatCardContent` | `<div>` | The white panel: a `StatCardValue` and its facts, or a drawing. |
+| `StatCardContent` | `<div>` | The part below the line: a `StatCardValue` and its facts, or a drawing. |
 | `StatCardValue` | `<p>` | The figure, formatted by the app for its language. A line follows when something comes after it. |
 | `StatCardFacts` | `<ul>` | What the figure is made of: a few `<li>`. |
 

@@ -13,7 +13,7 @@ const used = semantic.filter(({ name }) => ['ring', 'focus-ring-night', 'destruc
 
 /** Shows where you are when you use a keyboard. Press Tab to go through the examples. */
 export const OnPaper = meta.story({
-  name: 'On Paper',
+  name: 'Light',
   render: () => (
     <Page title="Focus rings" intro="Press Tab. The ring comes with every control, so an app never sets or changes it.">
       <div className="flex max-w-sm flex-col items-start gap-6 rounded-xl bg-card p-6 text-card-foreground shadow-card">
@@ -35,7 +35,7 @@ export const OnPaper = meta.story({
         </Field>
         <SafeLink href="/help">How reporting works</SafeLink>
       </div>
-      <Table label="Focus tokens" head={['CSS variable', 'Paper', 'Midnight', 'Role']}>
+      <Table label="Focus tokens" head={['CSS variable', 'Light', 'Dark', 'Role']}>
         {used.map((token) => (
           <tr key={token.name}>
             <Cell mono>--{token.name}</Cell>
@@ -59,12 +59,12 @@ export const OnPaper = meta.story({
       await userEvent.tab()
       await expect(control).toHaveFocus()
       const { outlineStyle, outlineWidth, boxShadow } = getComputedStyle(control)
-      // Midnight draws the ring as a shadow. Its outline is see-through, for forced colours.
+      // The dark ground draws the ring as a shadow. Its outline is see-through, for forced colours.
       if (globals.ground === 'night') await expect(boxShadow).not.toBe('none')
       else await expect(`${outlineStyle} ${outlineWidth}`).toBe('solid 2px')
     }
   },
 })
 
-/** The same controls on Midnight, where a stack of light and dark rings keeps the contrast. */
-export const OnMidnight = OnPaper.extend({ name: 'On Midnight', globals: { ground: 'night' } })
+/** The same controls on the dark ground, where a stack of light and dark rings keeps the contrast. */
+export const OnMidnight = OnPaper.extend({ name: 'Dark', globals: { ground: 'night' } })

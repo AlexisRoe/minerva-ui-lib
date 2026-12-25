@@ -56,6 +56,5 @@ describe('the manifest', () => {
         .filter((token) => !theme.includes(`${token.variable}:`))
         .map((token) => token.variable),
     ).toEqual([])
-    expect(tokens().find((token) => token.name === 'primary-fill')?.class).toBe('[background:var(--primary-fill)]')
   })
 })

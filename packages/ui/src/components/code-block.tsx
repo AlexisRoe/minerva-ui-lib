@@ -43,10 +43,10 @@ export function CodeBlock({ children, wrap = false, className, ...props }: CodeB
     <ScrollArea
       data-slot="code-block"
       data-wrap={wrap || undefined}
-      className={withClassName('w-full rounded-lg bg-(--secondary-on-card) text-foreground', className)}
+      className={withClassName('w-full rounded-lg bg-muted text-foreground ring-1 ring-border ring-inset', className)}
       {...props}
     >
-      <pre className={cn('p-4 font-mono text-mono leading-(--leading-label) font-semibold', wrap ? 'whitespace-pre-wrap wrap-anywhere' : 'w-max min-w-full')}>
+      <pre className={cn('p-4 font-mono text-mono leading-(--leading-label) font-normal', wrap ? 'whitespace-pre-wrap wrap-anywhere' : 'w-max min-w-full')}>
         <code>{children}</code>
       </pre>
       <ScrollBar orientation="horizontal" />

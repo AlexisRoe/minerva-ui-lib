@@ -9,12 +9,12 @@ const tailwindStep = (value: string): string => {
 
 function Spacing() {
   return (
-    <Page title="Spacing" intro="Base unit 4px. The names stay plain CSS variables; in classes, use Tailwind's own scale, so p-4 is 16px.">
+    <Page title="Spacing" intro="Steps of 4px, with Tailwind's own classes: p-4 is 16px. Only the space above and below a band of a website has a name.">
       <Table label="Spacing tokens" head={['Sample', 'CSS variable', 'Tailwind', 'Value', 'Role']}>
         {spacing.map((s) => (
           <tr key={s.name}>
             <Cell>
-              <div aria-hidden="true" className="h-3 rounded-xs bg-ink" style={{ width: `var(--${s.name})` }} />
+              <div aria-hidden="true" className="h-3 bg-ink" style={{ width: `var(--${s.name})` }} />
             </Cell>
             <Cell mono>--{s.name}</Cell>
             <Cell mono>{tailwindStep(s.value)}</Cell>
@@ -29,7 +29,7 @@ function Spacing() {
 
 function Radius() {
   return (
-    <Page title="Radius" intro="The larger the thing, the larger the radius. Everything fully round uses full.">
+    <Page title="Radius" intro="Corners are square. The names stay, so a class still says what the thing is. Only radio buttons and dots use full.">
       <Table label="Radius tokens" head={['Sample', 'Tailwind', 'CSS variable', 'Value', 'Element']}>
         {radius.map((r) => (
           <tr key={r.name}>
@@ -49,15 +49,12 @@ function Radius() {
 
 function Shadows() {
   return (
-    <Page title="Shadows" intro="On Paper, depth is shadow. On Midnight, depth is luminance; the one real shadow there is the focus ring.">
+    <Page title="Shadows" intro="The first ones are edges, drawn as a shadow so they take no room. raised is the hard shadow of what lies above the page.">
       <Table label="Shadow tokens" head={['Sample', 'Tailwind', 'CSS variable', 'Value', 'Role']}>
         {shadows.map((s) => (
           <tr key={s.name}>
             <Cell>
-              <div
-                aria-hidden="true"
-                className={`m-2 h-10 w-16 rounded-lg ${s.name.startsWith('inset-dark') || s.name === 'focus-night' ? 'bg-night-card' : 'bg-card'} shadow-${s.name}`}
-              />
+              <div aria-hidden="true" className={`m-2 h-10 w-16 rounded-lg ${s.name === 'focus-night' ? 'bg-night-card' : 'bg-card'} shadow-${s.name}`} />
             </Cell>
             <Cell mono>shadow-{s.name}</Cell>
             <Cell mono>--shadow-{s.name}</Cell>

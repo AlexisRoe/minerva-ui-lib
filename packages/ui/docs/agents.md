@@ -20,6 +20,7 @@ You are working on an app that uses `minerva-ui-lib`. Its documentation is insta
 - **`className` is for layout only,** such as `mt-6 w-full`. Never change colours, shadows or focus styles.
 - **A new look or a missing variant is a change to the library.** Don't build it in the app. Say so, and describe the issue to open.
 - **Words on the screen** come from the app's translations.
+- **The look is black, white and square.** One heavy headline at the left, lines instead of grey areas, one black button. Colour only where something has a state, and always with its word. How to build a screen: https://github.com/AlexisRoe/minerva-ui-lib/blob/main/docs/design/DESIGN.md
 - **Colours are named after their use:** `bg-card`, `text-muted-foreground`. No hex values.
 - **Icons** come from `minerva-ui-lib/icons`.
 - **Store nothing about people or emails** in the browser. `createAppStore` keeps only the keys you list.

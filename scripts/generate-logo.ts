@@ -19,7 +19,7 @@ export interface Artwork {
 const NUMBERS = /^[\d\s.,-]+$/
 const PATH_DATA = /^[MmLlHhVvCcSsQqTtAaZz\d\s.,-]+$/
 const TRANSFORM = /^(?:(?:translate|scale)\([\d\s.,-]+\)\s*)+$/
-const FILLS = new Set(['currentColor', '#242424'])
+const FILLS = new Set(['currentColor', '#000000'])
 
 function attributesOf(source: string): Map<string, string> {
   const found = new Map<string, string>()

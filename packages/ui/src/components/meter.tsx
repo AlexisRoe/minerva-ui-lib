@@ -12,8 +12,8 @@ import { withClassName } from '../lib/cn.ts'
  * - Forced colours remove backgrounds, so there the filled part is solid and the rest an outline.
  */
 
-const track = 'h-1 min-w-0 flex-1 overflow-hidden rounded-full bg-toggle-track forced-colors:border forced-colors:border-[CanvasText]'
-const filled = 'block h-full rounded-full bg-foreground forced-colors:bg-[CanvasText]'
+const track = 'h-2 min-w-0 flex-1 overflow-hidden bg-toggle-track forced-colors:border forced-colors:border-[CanvasText]'
+const filled = 'block h-full bg-foreground forced-colors:bg-[CanvasText]'
 
 /** Every prop of `<div>`, and these. */
 export type MeterProps = ComponentProps<typeof MeterPrimitive.Root> & {
@@ -65,7 +65,7 @@ export function Meter({ className, children, value, min = 0, max = 100, segments
       min={min}
       max={max}
       locale={locale ?? i18n.language}
-      className={withClassName('flex w-full flex-wrap gap-x-4 gap-y-2 font-body text-label font-light text-foreground', className)}
+      className={withClassName('flex w-full flex-wrap gap-x-4 gap-y-2 font-body text-label font-normal text-foreground', className)}
       {...props}
     >
       {children}
@@ -109,5 +109,5 @@ export type MeterValueProps = ComponentProps<typeof MeterPrimitive.Value> & {
  * @renders `<span>`
  */
 export function MeterValue({ className, ...props }: MeterValueProps): ReactElement {
-  return <MeterPrimitive.Value data-slot="meter-value" className={withClassName('ml-auto font-interface tabular-nums', className)} {...props} />
+  return <MeterPrimitive.Value data-slot="meter-value" className={withClassName('ml-auto font-body tabular-nums', className)} {...props} />
 }

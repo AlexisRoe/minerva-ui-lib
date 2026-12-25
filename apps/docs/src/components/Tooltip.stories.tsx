@@ -38,7 +38,7 @@ export const OpenOnPaper = meta.story({
   play: async () => {
     await userEvent.tab()
     await waitFor(() => expect(tooltip()).toBeVisible())
-    await expect(getComputedStyle(tooltip() as HTMLElement).backgroundColor).toBe('rgb(36, 36, 36)')
+    await expect(getComputedStyle(tooltip() as HTMLElement).backgroundColor).toBe('rgb(0, 0, 0)')
     await expect(screen.getByText('Copy address')).toBeVisible()
   },
 })
@@ -58,15 +58,15 @@ export const Single = meta.story({
   },
 })
 
-/** The same toolbar in a Midnight view. */
+/** The same toolbar in the dark mode. */
 export const OpenOnMidnight = OpenOnPaper.extend({
-  name: 'Toolbar on Midnight',
+  name: 'Toolbar, dark',
   globals: { ground: 'night' },
   play: async () => {
     await userEvent.tab()
     await waitFor(() => expect(tooltip()).toBeVisible())
     await expect(getComputedStyle(tooltip() as HTMLElement).backgroundColor).toBe('rgb(255, 255, 255)')
-    await expect(getComputedStyle(tooltip() as HTMLElement).color).toBe('rgb(13, 12, 39)')
+    await expect(getComputedStyle(tooltip() as HTMLElement).color).toBe('rgb(10, 10, 10)')
   },
 })
 

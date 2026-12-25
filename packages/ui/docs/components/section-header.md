@@ -38,7 +38,7 @@ import { SectionHeader } from 'minerva-ui-lib/minerva/section-header'
 | `titleId` | `string` | | The id of the headline. Give the `Section` the same one as `aria-labelledby`, so screen readers can name it. |
 | `level` | `2 \| 3` | `2` | The place of the headline in the outline of the page. `3` is for a part of a section, and smaller. |
 | `eyebrow` | `ReactNode` | | One or two words above the headline that name the section, such as "Report". Shown as an `EyebrowPill`. |
-| `align` | `'center' \| 'start'` | `'center'` | `center` for a band of a website. `start` where the content below starts at the left edge too, such as a list. |
+| `align` | `'start' \| 'center'` | `'start'` | `start` lines up with the content below. `center` is for a band that stands alone. |
 | `children` | `ReactNode` | | One supporting sentence below the headline. |
 
 <!-- /props -->

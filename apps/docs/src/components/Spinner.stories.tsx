@@ -60,7 +60,7 @@ export const InButton = meta.story({
 export const WithWords = meta.story({
   name: 'With words',
   render: () => (
-    <p role="status" className="flex items-center gap-2 font-body text-label font-light">
+    <p role="status" className="flex items-center gap-2 font-body text-label font-normal">
       <Spinner aria-hidden="true" />
       Checking the attachment. This can take a minute.
     </p>
@@ -82,19 +82,20 @@ export const Larger = meta.story({
     const spinner = within(canvasElement).getByRole('status')
     await expect(spinner).toHaveTextContent('Loading reports')
     await expect(spinner.getBoundingClientRect().width).toBe(24)
+    await expect(getComputedStyle(spinner.querySelector('rect') as Element).animationName).toBe('wave')
   },
 })
 
-/** It takes the colour of the text around it, also in a Midnight view. */
-export const OnMidnight = OnPaper.extend({ name: 'On Midnight', globals: { ground: 'night' } })
+/** It takes the colour of the text around it, also in the dark mode. */
+export const OnMidnight = OnPaper.extend({ name: 'Dark', globals: { ground: 'night' } })
 
 /** All of them together, with the keyboard. */
 export const AllOnPaper = meta.story({
-  name: 'All on Paper',
+  name: 'All, light',
   tags: ['test-only'],
   globals: { ground: 'paper' },
   render: () => <Spinners />,
   play: async ({ canvasElement }) => check(canvasElement),
 })
 
-export const AllOnMidnight = AllOnPaper.extend({ name: 'All on Midnight', globals: { ground: 'night' } })
+export const AllOnMidnight = AllOnPaper.extend({ name: 'All, dark', globals: { ground: 'night' } })

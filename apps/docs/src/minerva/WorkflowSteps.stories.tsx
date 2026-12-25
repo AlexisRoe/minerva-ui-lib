@@ -11,7 +11,7 @@ const meta = preview.meta({ title: 'Minerva/WorkflowSteps', component: WorkflowS
 
 /** To show what Minerva does by itself: what starts it, each step after that, and how far it has come. */
 export const OnPaper = meta.story({
-  name: 'A workflow on Paper',
+  name: 'A workflow, light',
   globals: { ground: 'paper' },
   render: () => (
     <WorkflowSteps className="w-72">
@@ -40,7 +40,7 @@ export const OnPaper = meta.story({
   ),
   play: async ({ canvas, canvasElement }) => {
     await expect(canvas.getAllByRole('listitem')).toHaveLength(3)
-    await expectMeasures(slot(canvasElement, 'workflow-step-card'), { fill: '#FFFFFF', radius: '16px' })
+    await expectMeasures(slot(canvasElement, 'workflow-step-card'), { fill: '#FFFFFF', radius: '0px' })
   },
 })
 
@@ -108,11 +108,11 @@ export const WithMenu = meta.story({
   },
 })
 
-/** The same workflow on Midnight. */
+/** The same workflow on the dark ground. */
 export const OnMidnight = OnPaper.extend({
-  name: 'A workflow on Midnight',
+  name: 'A workflow, dark',
   globals: { ground: 'night' },
   play: async ({ canvasElement }) => {
-    await expectMeasures(slot(canvasElement, 'workflow-step-card'), { fill: '#15142E' })
+    await expectMeasures(slot(canvasElement, 'workflow-step-card'), { fill: '#141414' })
   },
 })

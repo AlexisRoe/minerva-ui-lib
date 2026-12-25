@@ -75,5 +75,5 @@ async function play({ canvasElement }: { canvasElement: HTMLElement }): Promise<
   await expect(canvas.getByText('4711')).toBeVisible()
 }
 
-export const OnPaper = meta.story({ name: 'On Paper', globals: { ground: 'paper' }, render: () => <View />, play })
-export const OnMidnight = meta.story({ name: 'On Midnight', globals: { ground: 'night' }, render: () => <View />, play })
+export const OnPaper = meta.story({ name: 'Light', globals: { ground: 'paper' }, render: () => <View />, play })
+export const OnMidnight = meta.story({ name: 'Dark', globals: { ground: 'night' }, render: () => <View />, play })

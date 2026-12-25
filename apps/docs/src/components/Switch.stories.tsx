@@ -17,7 +17,7 @@ function Setting({ label, initial }: { label: string; initial: boolean }) {
     <Field>
       <div className="flex items-center justify-between gap-4">
         <FieldLabel>{label}</FieldLabel>
-        <span className="flex items-center gap-2 font-body text-label font-light">
+        <span className="flex items-center gap-2 font-body text-label font-normal">
           <span aria-hidden="true">{on ? 'On' : 'Off'}</span>
           <Switch checked={on} onCheckedChange={setOn} />
         </span>
@@ -45,7 +45,7 @@ export const OnPaper = meta.story({
       <div className="w-72 rounded-xl bg-card p-6 shadow-card">
         <Field className="flex-row items-center gap-2">
           <FieldLabel className="mr-auto">Outlook add-on</FieldLabel>
-          <span aria-hidden="true" className="font-body text-label font-light">
+          <span aria-hidden="true" className="font-body text-label font-normal">
             {on ? 'On' : 'Off'}
           </span>
           <Switch checked={on} onCheckedChange={setOn} />
@@ -71,7 +71,7 @@ export const WithDescription = meta.story({
         <Field>
           <div className="flex items-center gap-2">
             <FieldLabel className="mr-auto">Weekly summary</FieldLabel>
-            <span aria-hidden="true" className="font-body text-label font-light">
+            <span aria-hidden="true" className="font-body text-label font-normal">
               {on ? 'On' : 'Off'}
             </span>
             <Switch checked={on} onCheckedChange={setOn} />
@@ -93,7 +93,7 @@ export const Disabled = meta.story({
       <Field disabled>
         <div className="flex items-center gap-2">
           <FieldLabel className="mr-auto">Audit log</FieldLabel>
-          <span aria-hidden="true" className="font-body text-label font-light">
+          <span aria-hidden="true" className="font-body text-label font-normal">
             On
           </span>
           <Switch defaultChecked />
@@ -110,8 +110,8 @@ export const Disabled = meta.story({
   },
 })
 
-/** The same setting in a Midnight view. */
-export const OnMidnight = OnPaper.extend({ name: 'On Midnight', globals: { ground: 'night' } })
+/** The same setting in the dark mode. */
+export const OnMidnight = OnPaper.extend({ name: 'Dark', globals: { ground: 'night' } })
 
 /** Off and on. Space and Enter switch it, and so does a click on the label. */
 export const Keyboard = meta.story({
@@ -123,7 +123,7 @@ export const Keyboard = meta.story({
     const addon = canvas.getByRole('switch', { name: 'Outlook add-on' })
     await expect(addon).toHaveAttribute('aria-checked', 'false')
     await expect(getComputedStyle(addon).backgroundColor).toBe('rgb(137, 137, 137)')
-    await expect(getComputedStyle(addon).borderTopLeftRadius).toBe('9999px')
+    await expect(getComputedStyle(addon).borderTopLeftRadius).toBe('0px')
     await userEvent.tab()
     await expect(addon).toHaveFocus()
     await expect(getComputedStyle(addon).outlineWidth).toBe('2px')
@@ -136,28 +136,28 @@ export const Keyboard = meta.story({
     await expect(canvas.queryByText('Off')).toBeNull()
     // On: an Ink track and a white knob (spec 5.3).
     const summary = canvas.getByRole('switch', { name: 'Weekly summary' })
-    await expect(getComputedStyle(summary).backgroundColor).toBe('rgb(36, 36, 36)')
+    await expect(getComputedStyle(summary).backgroundColor).toBe('rgb(0, 0, 0)')
     await expect(getComputedStyle(summary.querySelector('[data-slot="switch-thumb"]') as Element).backgroundColor).toBe('rgb(255, 255, 255)')
     // The target is at least 24px high (spec 6.1, rule 5).
     await expect(Number.parseFloat(getComputedStyle(summary, '::after').height)).toBeGreaterThanOrEqual(24)
   },
 })
 
-/** On Midnight the track is white when on, and the knob Night Card (P4-2). */
+/** On the dark ground the track is white when on, and the knob dark. */
 export const KeyboardOnMidnight = meta.story({
-  name: 'Keyboard on Midnight',
+  name: 'Keyboard, dark',
   tags: ['test-only'],
   globals: { ground: 'night' },
   render: () => <Settings />,
   play: async ({ canvasElement }) => {
     const summary = within(canvasElement).getByRole('switch', { name: 'Weekly summary' })
     await expect(getComputedStyle(summary).backgroundColor).toBe('rgb(255, 255, 255)')
-    await expect(getComputedStyle(summary.querySelector('[data-slot="switch-thumb"]') as Element).backgroundColor).toBe('rgb(21, 20, 46)')
-    // The night focus ring is not hidden by the track's shadow.
-    await expect(getComputedStyle(summary).boxShadow).toContain('inset')
+    await expect(getComputedStyle(summary.querySelector('[data-slot="switch-thumb"]') as Element).backgroundColor).toBe('rgb(20, 20, 20)')
+    // The focus ring is a shadow on this ground, and nothing else draws one here.
+    await expect(getComputedStyle(summary).boxShadow).toBe('none')
     await userEvent.tab()
     await userEvent.tab()
     await expect(summary).toHaveFocus()
-    await expect(getComputedStyle(summary).boxShadow).toContain('rgb(194, 146, 255) 0px 0px 0px 4px')
+    await expect(getComputedStyle(summary).boxShadow).toContain('rgb(255, 255, 255) 0px 0px 0px 4px')
   },
 })

@@ -91,7 +91,7 @@ export function NumberFieldInput({ className, ...props }: NumberFieldInputProps)
       className={withClassName(
         cn(
           'w-full min-w-0 rounded-lg border border-input bg-card px-11 py-1.25 text-center tabular-nums pointer-coarse:px-12',
-          'font-body text-body font-light text-card-foreground placeholder:text-muted-foreground',
+          'font-body text-body font-normal text-card-foreground placeholder:text-muted-foreground',
           'min-h-6 pointer-coarse:min-h-11 data-disabled:opacity-50',
         ),
         className,
@@ -122,7 +122,7 @@ export function NumberFieldDecrement({ className, ...props }: NumberFieldDecreme
       className={withClassName(cn(step, 'left-1'), className)}
       {...props}
     >
-      <Minus aria-hidden="true" focusable="false" strokeWidth={1.5} absoluteStrokeWidth className="size-4" />
+      <Minus aria-hidden="true" focusable="false" strokeWidth={2} absoluteStrokeWidth className="size-4" />
     </NumberFieldPrimitive.Decrement>
   )
 }
@@ -143,7 +143,7 @@ export function NumberFieldIncrement({ className, ...props }: NumberFieldIncreme
       className={withClassName(cn(step, 'right-1'), className)}
       {...props}
     >
-      <Plus aria-hidden="true" focusable="false" strokeWidth={1.5} absoluteStrokeWidth className="size-4" />
+      <Plus aria-hidden="true" focusable="false" strokeWidth={2} absoluteStrokeWidth className="size-4" />
     </NumberFieldPrimitive.Increment>
   )
 }

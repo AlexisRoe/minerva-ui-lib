@@ -5,8 +5,7 @@ import { withClassName } from '../lib/cn.ts'
 
 /*
  * Adapted from shadcn's base-nova Checkbox (shadcn 4.24.1). Changes from shadcn:
- * - The checked fill is `foreground`, not `primary`. On Paper both are Ink. On Midnight `primary`
- *   is violet, which marks the suggested next step only (DESIGN.md, Colour).
+ * - The checked fill is `foreground`, not `primary`: the reversed ground means "on" (DESIGN.md, Colors).
  * - The mixed state has its own icon, a dash.
  * The ::after box enlarges the target: 40 by 32px, and 44px on a coarse pointer (spec 6.1, rule 5).
  */
@@ -67,8 +66,8 @@ export function Checkbox({ className, ...props }: CheckboxProps): ReactElement {
   return (
     <CheckboxPrimitive.Root data-slot="checkbox" className={withClassName(checkboxClasses, className)} {...props}>
       <CheckboxPrimitive.Indicator data-slot="checkbox-indicator" className="grid place-content-center">
-        <Check aria-hidden="true" focusable="false" strokeWidth={1.5} absoluteStrokeWidth className="size-3.5 group-data-indeterminate/checkbox:hidden" />
-        <Minus aria-hidden="true" focusable="false" strokeWidth={1.5} absoluteStrokeWidth className="hidden size-3.5 group-data-indeterminate/checkbox:block" />
+        <Check aria-hidden="true" focusable="false" strokeWidth={2} absoluteStrokeWidth className="size-3.5 group-data-indeterminate/checkbox:hidden" />
+        <Minus aria-hidden="true" focusable="false" strokeWidth={2} absoluteStrokeWidth className="hidden size-3.5 group-data-indeterminate/checkbox:block" />
       </CheckboxPrimitive.Indicator>
     </CheckboxPrimitive.Root>
   )

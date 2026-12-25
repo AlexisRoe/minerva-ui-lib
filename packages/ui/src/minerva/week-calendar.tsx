@@ -153,16 +153,16 @@ export function WeekCalendar({
     const current = isNow(item, present)
     const roomy = item.to - item.from >= ROOM_FOR_TIME
     const look = cn(
-      'flex h-full gap-2 overflow-hidden rounded-md px-2 font-body text-label font-light no-underline',
+      'flex h-full gap-2 overflow-hidden rounded-md px-2 font-body text-label font-normal no-underline',
       roomy ? 'py-1' : 'items-center',
-      // The chip's fill lies on the card's: on Midnight it is see-through, and the hour lines would show.
+      // The chip's fill lies on the card's: on the dark ground it is see-through, and the hour lines would show.
       current
         ? 'bg-foreground text-background'
         : 'bg-card [background-image:linear-gradient(var(--secondary-on-card),var(--secondary-on-card))] text-foreground',
     )
     const content = (
       <>
-        <span aria-hidden="true" className="w-0.5 shrink-0 self-stretch rounded-full bg-current" />
+        <span aria-hidden="true" className="w-0.5 shrink-0 self-stretch bg-current" />
         <span className="min-w-0 flex-1">
           {/* Link refuses an address that is no page of the app. Then nothing is underlined either. */}
           <span className="block truncate leading-4 in-[a]:underline in-[a]:underline-offset-2">
@@ -215,7 +215,7 @@ export function WeekCalendar({
         ))}
       </ToggleGroup>
       <div className="flex min-w-0">
-        <div aria-hidden="true" className="relative mt-10 w-16 shrink-0 font-body text-caption font-light">
+        <div aria-hidden="true" className="relative mt-10 w-16 shrink-0 font-body text-caption font-normal">
           {lines.map((line) => (
             <span key={line} className="absolute right-2 -translate-y-1/2 whitespace-nowrap" style={{ top: from(line * 60) }}>
               {clock(line * 3_600_000)}
@@ -230,7 +230,7 @@ export function WeekCalendar({
             aria-labelledby={`${id}-${date}`}
             className={cn('min-w-0 flex-1 border-l border-border', date !== shown && (view === 'day' ? 'hidden' : 'hidden @3xl:block'))}
           >
-            <div className={cn('h-10 truncate border-b border-border px-3 py-2 font-interface text-label', date === today ? 'font-semibold' : 'font-light')}>
+            <div className={cn('h-10 truncate border-b border-border px-3 py-2 font-body text-label', date === today ? 'font-bold' : 'font-normal')}>
               <span aria-hidden="true">{short(time)}</span>
               <span id={`${id}-${date}`} aria-current={date === today ? 'date' : undefined} className="sr-only">
                 {format({ weekday: 'long', day: 'numeric', month: 'long' }, time)}
@@ -238,7 +238,7 @@ export function WeekCalendar({
             </div>
             <div className="relative" style={{ height: height((last - first) * 60) }}>
               {lines.map((line) => (
-                <div key={line} aria-hidden="true" className="absolute inset-x-0 border-t border-border" style={{ top: from(line * 60) }} />
+                <div key={line} aria-hidden="true" className="absolute inset-x-0 border-t border-border-quiet" style={{ top: from(line * 60) }} />
               ))}
               {date === today && minute >= first * 60 && minute < last * 60 && (
                 // Behind the meetings, so it never crosses a title. The dot stands on the edge of the day.
@@ -252,7 +252,7 @@ export function WeekCalendar({
                 </div>
               )}
               {placed.length === 0 ? (
-                <p className="relative p-3 font-body text-label font-light">{t('weekCalendar.empty')}</p>
+                <p className="relative p-3 font-body text-label font-normal">{t('weekCalendar.empty')}</p>
               ) : (
                 <ul className="list-none">{placed.map(block)}</ul>
               )}

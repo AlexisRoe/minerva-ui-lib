@@ -149,10 +149,10 @@ export const Invalid = meta.story({
     const input = within(canvasElement).getByRole('combobox', { name: 'Sender domain' })
     await expect(input).toHaveAttribute('aria-invalid', 'true')
     await expect(input).toHaveAccessibleDescription(/Check this: Choose a domain/)
-    await expect(getComputedStyle(input).boxShadow).toBe('rgb(198, 40, 40) 0px 0px 0px 2px inset')
+    await expect(getComputedStyle(input).boxShadow).toBe('rgb(200, 30, 30) 0px 0px 0px 2px inset')
     // The open button keeps its own name in a field, and has no ring of its own.
     const open = await within(canvasElement).findByRole('button', { name: 'Show options' })
-    await expect(getComputedStyle(open).boxShadow).not.toContain('rgb(198, 40, 40)')
+    await expect(getComputedStyle(open).boxShadow).not.toContain('rgb(200, 30, 30)')
   },
 })
 
@@ -186,12 +186,12 @@ export const Disabled = meta.story({
   },
 })
 
-/** The list in a Midnight view. */
+/** The list in the dark mode. */
 export const OpenOnMidnight = OpenOnPaper.extend({
-  name: 'Groups on Midnight',
+  name: 'Groups, dark',
   globals: { ground: 'night' },
   play: async ({ canvasElement }) => {
     await openGrouped(canvasElement)
-    await expect(getComputedStyle(document.querySelector('[data-slot="combobox-content"]') as Element).backgroundColor).toBe('rgb(21, 20, 46)')
+    await expect(getComputedStyle(document.querySelector('[data-slot="combobox-content"]') as Element).backgroundColor).toBe('rgb(20, 20, 20)')
   },
 })

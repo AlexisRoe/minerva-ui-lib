@@ -16,8 +16,8 @@
 /* Stories import the components from source, not from dist. */
 @source '../../../packages/ui/src';
 
-@source inline("text-{display,display-alt,h2,h3,quote,title,lead,body,label,caption,mono}");
-@source inline("font-{display,body,ui,interface,mono}");
-@source inline("rounded-{xs,sm,tool,md,lg,xl,full}");
-@source inline("shadow-{card,card-ring,card-ring-strong,pill,inset-dark,track,focus-night}");
-@source inline("bg-{paper,panel,card,card-sunken,wash,ink,ink-soft,link-ink,ink-muted,black,white,link-default,rule,slot,track,control-edge,label-dim,info,info-wash,error,marker,error-wash,marker-wash,chip-end,veil,step-ink,night,night-card,night-bubble,night-chip,night-border,violet,violet-light,night-error,night-marker,night-marker-wash,night-error-wash,night-info-wash,violet-pale,night-ink,night-ink-dim,night-fill}");
+@source inline("text-{display,display-alt,h2,h3,quote,title,lead,body,label,caption,badge,mono}");
+@source inline("font-{display,body,mono}");
+@source inline("rounded-{sm,md,lg,xl,full}");
+@source inline("shadow-{card,card-ring-strong,raised,focus-night}");
+@source inline("bg-{paper,card,wash,ink,ink-muted,black,white,rule,slot,track,info,info-wash,warning,marker,marker-wash,error,error-wash,success,success-wash,suspicious,suspicious-wash,quiet,veil,night,night-card,night-bubble,night-chip,night-border,night-rule,night-raised,night-ink,night-info,night-info-wash,night-marker,night-marker-wash,night-error,night-error-wash,night-success,night-success-wash,night-suspicious,night-suspicious-wash}");

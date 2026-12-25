@@ -6,12 +6,12 @@ import { EyebrowPill } from './eyebrow-pill.tsx'
 
 /* The opening of a band: DESIGN.md, Website layout, "Section". The grid of cards below it belongs to the app. */
 
-/** Where the lines stand: in the middle of the band, or at its start. */
-export type SectionHeaderAlign = 'center' | 'start'
+/** Where the lines stand: at the start of the band, or in its middle. */
+export type SectionHeaderAlign = 'start' | 'center'
 
 const aligns: Record<SectionHeaderAlign, string> = {
-  center: 'items-center text-center',
   start: 'items-start text-start',
+  center: 'items-center text-center',
 }
 
 /** Every prop of `<div>` except `title`, and these. */
@@ -28,8 +28,8 @@ export type SectionHeaderProps = Omit<ComponentProps<'div'>, 'title'> & {
   /** One or two words above the headline that name the section, such as "Report". Shown as an `EyebrowPill`. */
   eyebrow?: ReactNode
   /**
-   * `center` for a band of a website. `start` where the content below starts at the left edge too, such as a list.
-   * @default 'center'
+   * `start` lines up with the content below. `center` is for a band that stands alone.
+   * @default 'start'
    */
   align?: SectionHeaderAlign | undefined
   /** One supporting sentence below the headline. */
@@ -40,7 +40,7 @@ export type SectionHeaderProps = Omit<ComponentProps<'div'>, 'title'> & {
  * Opens a section of a website: a name, a headline and one sentence. Put it first in a `Section`.
  * @renders `<div>` with a heading
  */
-export function SectionHeader({ title, titleId, level = 2, eyebrow, align = 'center', className, children, ...props }: SectionHeaderProps): ReactElement {
+export function SectionHeader({ title, titleId, level = 2, eyebrow, align = 'start', className, children, ...props }: SectionHeaderProps): ReactElement {
   return (
     <div data-slot="section-header" data-align={align} className={cn('flex flex-col gap-4', aligns[align], className)} {...props}>
       {eyebrow ? <EyebrowPill>{eyebrow}</EyebrowPill> : null}

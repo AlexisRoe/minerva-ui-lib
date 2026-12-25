@@ -8,7 +8,7 @@ import { codePointLabel, type HiddenName, tokenize } from './characters.ts'
  */
 
 /*
- * An amber chip in the finding-label face (Inter 500), so it does not read as part of the text, also
+ * An amber chip in bold, so it does not read as part of the text, also
  * without colour (ADR 0025).
  */
 
@@ -29,7 +29,7 @@ function HiddenMarker({
       data-slot="untrusted-marker"
       data-name={name}
       title={label}
-      className="mx-px inline-block rounded-md bg-marker px-1 align-baseline font-interface text-caption font-medium text-marker-foreground"
+      className="mx-px inline-block rounded-md bg-marker px-1 align-baseline font-body text-caption font-bold text-marker-foreground"
     >
       <span aria-hidden="true">{codePointLabel(char)}</span>
       <span className="sr-only">{label}</span>

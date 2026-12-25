@@ -142,7 +142,7 @@ export function DrawerContent({ className, children, showCloseButton = true, ...
             cn(
               // Focus starts on the panel itself, so long content isn't scrolled to its first button.
               // The panel is no control, so it shows no ring; everything inside keeps its own.
-              'absolute flex bg-popover [--behind:var(--popover)] text-popover-foreground shadow-card outline-none',
+              'absolute flex bg-popover [--behind:var(--popover)] text-popover-foreground ring-2 ring-border outline-none',
               // Follows the finger; the slide in and out sets `translate`, so the two don't clash.
               'transform-[translate3d(var(--drawer-swipe-movement-x,0px),var(--drawer-swipe-movement-y,0px),0)] transition-[translate,transform] duration-200 data-swiping:duration-0',
               sides[swipeDirection],
@@ -157,7 +157,7 @@ export function DrawerContent({ className, children, showCloseButton = true, ...
               data-slot="drawer-swipe-handle"
               className={cn('flex shrink-0 cursor-grab items-center justify-center', vertical ? 'h-6' : 'w-6')}
             >
-              <div className={cn('rounded-full bg-border', vertical ? 'h-1 w-24' : 'h-24 w-1')} />
+              <div className={cn('bg-border', vertical ? 'h-1 w-24' : 'h-24 w-1')} />
             </div>
           ) : null}
           <DrawerPrimitive.Content data-slot="drawer-body" className="flex min-h-0 min-w-0 flex-1 flex-col gap-4 overflow-y-auto overscroll-contain p-6">
@@ -185,7 +185,7 @@ export type DrawerHeaderProps = ComponentProps<'div'>
  * @renders `<div>`
  */
 export function DrawerHeader({ className, ...props }: DrawerHeaderProps): ReactElement {
-  return <div data-slot="drawer-header" className={cn('flex flex-col gap-2', className)} {...props} />
+  return <div data-slot="drawer-header" className={cn('-mx-6 flex flex-col gap-2 border-b border-border px-6 pb-6', className)} {...props} />
 }
 
 /** Every prop of `<div>`. */
@@ -196,7 +196,7 @@ export type DrawerFooterProps = ComponentProps<'div'>
  * @renders `<div>`
  */
 export function DrawerFooter({ className, ...props }: DrawerFooterProps): ReactElement {
-  return <div data-slot="drawer-footer" className={cn('mt-auto flex flex-col gap-2.5', className)} {...props} />
+  return <div data-slot="drawer-footer" className={cn('-mx-6 mt-auto flex flex-col gap-2.5 border-t border-border px-6 pt-6', className)} {...props} />
 }
 
 /** Every prop of `<h2>`, and `render`. */

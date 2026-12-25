@@ -19,10 +19,10 @@ type Ground = 'paper' | 'night'
  * A story lists the grounds it allows (spec 10.1). The toolbar switch respects that. A story on
  * its own sets the ground on <html>, as an app does, so overlays in portals inherit it.
  *
- * A docs page shows several stories at once on Paper, so each gets its ground on its own frame.
+ * A docs page shows several stories at once on the light ground, so each gets its ground on its own frame.
  * Overlays open in a portal on <body>, outside the frame, so a frame hands its ground to <html>
  * when someone presses or focuses inside it. The iframe also outlives navigation, so a docs page
- * first resets <html> to Paper; otherwise a Midnight story seen before would stay on it.
+ * first resets <html> to light; otherwise a dark story seen before would stay on it.
  */
 function GroundFrame({ ground, docs, padded, children }: { ground: Ground; docs: boolean; padded: boolean; children: ReactNode }): ReactNode {
   if (!docs) {
@@ -44,13 +44,13 @@ export default definePreview({
   addons: [addonDocs(), addonA11y()],
   globalTypes: {
     ground: {
-      description: 'The ground on <html> (spec 5.4)',
+      description: 'Light or dark: the ground on <html> (spec 5.4)',
       toolbar: {
         title: 'Ground',
         icon: 'contrast',
         items: [
-          { value: 'paper', title: 'Paper' },
-          { value: 'night', title: 'Midnight' },
+          { value: 'paper', title: 'Light' },
+          { value: 'night', title: 'Dark' },
         ],
         dynamicTitle: true,
       },
@@ -101,7 +101,7 @@ export default definePreview({
   },
   decorators: [
     (Story, { globals, parameters, viewMode }) => {
-      const allowedGrounds = (parameters.grounds ?? ['paper']) as Ground[]
+      const allowedGrounds = (parameters.grounds ?? ['paper', 'night']) as Ground[]
       const wanted = globals.ground as Ground
       const ground = allowedGrounds.includes(wanted) ? wanted : (allowedGrounds[0] ?? 'paper')
       const i18n = i18nFor(globals.language)

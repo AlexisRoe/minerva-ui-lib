@@ -35,7 +35,7 @@ async function check(canvasElement: HTMLElement): Promise<void> {
   await expect(known).toHaveAttribute('aria-valuetext', '60%')
   await expect(canvas.getByText('60%')).toBeVisible()
   const track = known.querySelector('[data-slot=progress-track]') as HTMLElement
-  await expect(track.getBoundingClientRect().height).toBe(4)
+  await expect(track.getBoundingClientRect().height).toBe(8)
   await expect(getComputedStyle(track).backgroundColor).toBe('rgb(137, 137, 137)')
   await expect(canvas.getByRole('progressbar', { name: 'Lessons' })).toHaveAttribute('aria-valuetext', '3 of 5 lessons')
   const unknown = canvas.getByRole('progressbar', { name: 'Waiting for the server' })
@@ -131,7 +131,7 @@ export const Complete = meta.story({
         <ProgressLabel>Checking the attachment</ProgressLabel>
         <ProgressValue />
       </Progress>
-      <p role="status" className="font-body text-label font-light">
+      <p role="status" className="font-body text-label font-normal">
         Done. The findings are below.
       </p>
     </div>
@@ -141,16 +141,16 @@ export const Complete = meta.story({
   },
 })
 
-/** The same bar in a Midnight view. */
-export const OnMidnight = OnPaper.extend({ name: 'On Midnight', globals: { ground: 'night' } })
+/** The same bar in the dark mode. */
+export const OnMidnight = OnPaper.extend({ name: 'Dark', globals: { ground: 'night' } })
 
 /** All of them together, with the keyboard. */
 export const AllOnPaper = meta.story({
-  name: 'All on Paper',
+  name: 'All, light',
   tags: ['test-only'],
   globals: { ground: 'paper' },
   render: () => <Bars />,
   play: async ({ canvasElement }) => check(canvasElement),
 })
 
-export const AllOnMidnight = AllOnPaper.extend({ name: 'All on Midnight', globals: { ground: 'night' } })
+export const AllOnMidnight = AllOnPaper.extend({ name: 'All, dark', globals: { ground: 'night' } })

@@ -22,10 +22,10 @@ async function checkSamples(canvasElement: HTMLElement): Promise<void> {
 
 /** For the links of a reported email. The host the browser would really visit stands out, whatever the rest pretends. */
 export const OnPaper = meta.story({
-  name: 'Hostile links on Paper',
+  name: 'Hostile links, light',
   globals: { ground: 'paper' },
   render: () => (
-    <ul className="flex w-96 flex-col gap-6 rounded-xl bg-card p-6 shadow-card-ring">
+    <ul className="flex w-96 flex-col gap-6 rounded-xl bg-card p-6 shadow-card">
       <li className="flex flex-col gap-1">
         <span className="font-body text-caption text-muted-foreground">A Cyrillic letter in place of a Latin &quot;a&quot;</span>
         <UntrustedUrl url={'https://p\u0430ypal.example.com/signin'} className="text-label" />
@@ -47,7 +47,7 @@ export const OnPaper = meta.story({
 export const WithoutCopy = meta.story({
   name: 'Without the copy button',
   render: () => (
-    <div className="w-96 rounded-xl bg-card p-6 shadow-card-ring">
+    <div className="w-96 rounded-xl bg-card p-6 shadow-card">
       <UntrustedUrl url="https://parcel.example.com/track/4711" copyable={false} />
     </div>
   ),
@@ -61,7 +61,7 @@ export const WithoutCopy = meta.story({
 export const CopyDefanged = meta.story({
   name: 'Copy a defanged address',
   render: () => (
-    <div className="w-96 rounded-xl bg-card p-6 shadow-card-ring">
+    <div className="w-96 rounded-xl bg-card p-6 shadow-card">
       <UntrustedUrl url="https://login.example.com/reset" />
     </div>
   ),
@@ -85,7 +85,7 @@ export const CopyRefused = meta.story({
   name: 'Copy refused by the browser',
   tags: ['test-only'],
   render: () => (
-    <div className="w-96 rounded-xl bg-card p-6 shadow-card-ring">
+    <div className="w-96 rounded-xl bg-card p-6 shadow-card">
       <UntrustedUrl url="https://login.example.com/reset" />
     </div>
   ),
@@ -101,5 +101,5 @@ export const CopyRefused = meta.story({
   },
 })
 
-/** The same links in the Inspect view, which is on Midnight. */
-export const OnMidnight = OnPaper.extend({ name: 'Hostile links on Midnight', globals: { ground: 'night' } })
+/** The same links on the dark ground. */
+export const OnMidnight = OnPaper.extend({ name: 'Hostile links, dark', globals: { ground: 'night' } })

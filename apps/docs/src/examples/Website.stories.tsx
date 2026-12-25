@@ -16,10 +16,10 @@ import type { ReactElement, ReactNode } from 'react'
 import { expect } from 'storybook/test'
 import preview from '../../.storybook/preview.tsx'
 import { Footer, Navigation, type SectionName } from '../minerva/parts.tsx'
-import { expectView, onPaper, parcel } from '../views/frame.tsx'
+import { atWidth, expectView, parcel } from '../views/frame.tsx'
 
 /* The website layout (DESIGN.md, Choose the layout): pages people read. For tools, see Desktop app. */
-const meta = preview.meta({ title: 'Examples/Website', parameters: { grounds: ['paper'], a11y: { context: 'body' } } })
+const meta = preview.meta({ title: 'Examples/Website', parameters: { grounds: ['paper', 'night'], a11y: { context: 'body' } } })
 
 /** The bar at the top and the footer. The bar has the one primary action, the same on every page. */
 function Site({ current, children }: { current?: SectionName; children: ReactNode }): ReactElement {
@@ -28,9 +28,7 @@ function Site({ current, children }: { current?: SectionName; children: ReactNod
       <SkipLink />
       <div className="relative">
         <GridRails />
-        <Container className="sticky top-0 z-40 pt-4">
-          <Navigation {...(current ? { current } : {})} />
-        </Container>
+        <Navigation {...(current ? { current } : {})} />
         <main id="main" className="relative">
           {children}
         </main>
@@ -59,8 +57,8 @@ function ProductPage(): ReactElement {
   return (
     <Site>
       <Section aria-labelledby="hero">
-        <Container className="flex flex-col items-center gap-12">
-          <div className="flex flex-col items-center gap-6 text-center">
+        <Container className="flex flex-col items-start gap-12">
+          <div className="flex flex-col items-start gap-6">
             <Heading level={1} size="display" id="hero" stepDown className="max-w-4xl">
               Your employees see it first
             </Heading>
@@ -136,7 +134,7 @@ function DocumentationPage(): ReactElement {
                 <Link
                   href={href}
                   aria-current={href === here ? 'page' : undefined}
-                  className="inline-flex min-h-9 items-center text-label no-underline hover:underline aria-[current]:font-medium"
+                  className="inline-flex min-h-9 items-center text-label no-underline hover:underline aria-[current]:font-bold"
                 >
                   {label}
                 </Link>
@@ -180,12 +178,12 @@ const website = (width: 320 | 1280) => async (): Promise<void> => {
   await expectView(width)
 }
 
-export const Product = meta.story({ name: 'Product page', globals: onPaper.wide, render: () => <ProductPage />, play: website(1280) })
-export const ProductNarrow = meta.story({ name: 'Product page at 320px', globals: onPaper.narrow, render: () => <ProductPage />, play: website(320) })
-export const Documentation = meta.story({ name: 'Documentation page', globals: onPaper.wide, render: () => <DocumentationPage />, play: website(1280) })
+export const Product = meta.story({ name: 'Product page', globals: atWidth.wide, render: () => <ProductPage />, play: website(1280) })
+export const ProductNarrow = meta.story({ name: 'Product page at 320px', globals: atWidth.narrow, render: () => <ProductPage />, play: website(320) })
+export const Documentation = meta.story({ name: 'Documentation page', globals: atWidth.wide, render: () => <DocumentationPage />, play: website(1280) })
 export const DocumentationNarrow = meta.story({
   name: 'Documentation page at 320px',
-  globals: onPaper.narrow,
+  globals: atWidth.narrow,
   render: () => <DocumentationPage />,
   play: website(320),
 })

@@ -59,7 +59,7 @@ Props of `FieldError`:
 
 States as data attributes on the field and the control: `data-invalid`, `data-valid`, `data-disabled`, `data-touched`, `data-dirty`, `data-filled`, `data-focused`. The control gets `aria-invalid="true"` while invalid.
 
-An invalid control shows a 2px ring in the error colour (`destructive`: Error on Paper, Night Error on Midnight), and the message is red too; the label stays Ink (ADR 0023). The ring, the icon and the words carry the state, never colour alone. Red is for form errors only, never for an email verdict.
+An invalid control shows a 2px ring in the error colour (`destructive`: `error` in the light mode, `night-error` in the dark), and the message is red too; the label stays Ink (ADR 0023). The ring, the icon and the words carry the state, never colour alone. Red is for form errors only, never for an email verdict.
 
 ## How do I adapt it?
 

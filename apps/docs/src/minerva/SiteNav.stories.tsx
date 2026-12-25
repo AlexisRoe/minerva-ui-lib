@@ -76,7 +76,7 @@ export const OnPaper = meta.story({
   ),
   play: async ({ canvas, canvasElement }) => {
     await expect(canvas.getByRole('banner')).toBeVisible()
-    await expectMeasures(slot(canvasElement, 'site-nav'), { fill: '#FFFFFF', radius: '9999px' })
+    await expectMeasures(slot(canvasElement, 'site-nav'), { fill: '#FFFFFF', radius: '0px' })
     // Logo, sections, actions: one row, and the same order for the keyboard.
     for (const name of ['Minerva, start page', ...sections, 'Sign in', 'Report email']) {
       await userEvent.tab()
@@ -90,9 +90,9 @@ export const OnPaper = meta.story({
   },
 })
 
-/** Without the primary button, which on Midnight belongs to the suggested step. */
+/** Without the primary button, for a page that has one of its own. */
 export const OnMidnight = meta.story({
-  name: 'On Midnight',
+  name: 'Dark',
   tags: ['test-only'],
   globals: { ground: 'night', viewport: wide },
   render: () => (
@@ -124,8 +124,8 @@ export const Narrow = meta.story({
   globals: { ground: 'paper', viewport: phone },
   render: () => <Page />,
   play: async ({ canvas, canvasElement }) => {
-    await expectMeasures(slot(canvasElement, 'site-nav'), { radius: '9999px' })
-    await expect(slot(canvasElement, 'site-nav')?.getBoundingClientRect().height).toBe(52)
+    await expectMeasures(slot(canvasElement, 'site-nav'), { radius: '0px' })
+    await expect(slot(canvasElement, 'site-nav')?.getBoundingClientRect().height).toBe(61)
     await expect(canvas.getByRole('link', { name: 'Report email' })).toBeVisible()
     // Escape closes the menu and gives focus back to its button.
     await openMenu(canvasElement)
@@ -136,7 +136,7 @@ export const Narrow = meta.story({
 })
 
 export const MenuOnPaper = meta.story({
-  name: 'Open menu on Paper',
+  name: 'Open menu, light',
   tags: ['test-only'],
   parameters: { a11y: { context: 'body' } },
   globals: { ground: 'paper', viewport: phone },
@@ -147,7 +147,7 @@ export const MenuOnPaper = meta.story({
 })
 
 export const MenuOnMidnight = meta.story({
-  name: 'Open menu on Midnight',
+  name: 'Open menu, dark',
   tags: ['test-only'],
   parameters: { a11y: { context: 'body' } },
   globals: { ground: 'night', viewport: phone },

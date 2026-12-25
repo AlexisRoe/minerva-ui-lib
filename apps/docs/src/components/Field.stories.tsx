@@ -60,12 +60,12 @@ export const Invalid = meta.story({
     const input = within(canvasElement).getByRole('textbox', { name: 'Help address' })
     await expect(input).toHaveAttribute('aria-invalid', 'true')
     await expect(input).toHaveAccessibleDescription(/Check this: Enter a full email address/)
-    await expect(getComputedStyle(input).boxShadow).toBe('rgb(198, 40, 40) 0px 0px 0px 2px inset')
+    await expect(getComputedStyle(input).boxShadow).toBe('rgb(200, 30, 30) 0px 0px 0px 2px inset')
     const error = canvasElement.querySelector('[data-slot="field-error"]') as HTMLElement
-    await expect(getComputedStyle(error).color).toBe('rgb(198, 40, 40)')
+    await expect(getComputedStyle(error).color).toBe('rgb(200, 30, 30)')
     await expect(error.querySelector('svg')).toHaveAttribute('aria-hidden', 'true')
     // The label stays Ink, so the field's name stays readable.
-    await expect(getComputedStyle(within(canvasElement).getByText('Help address')).color).toBe('rgb(36, 36, 36)')
+    await expect(getComputedStyle(within(canvasElement).getByText('Help address')).color).toBe('rgb(0, 0, 0)')
   },
 })
 
@@ -138,17 +138,17 @@ export const Disabled = meta.story({
   },
 })
 
-/** An invalid field in a Midnight view. */
+/** An invalid field in the dark mode. */
 export const InvalidOnMidnight = Invalid.extend({
-  name: 'On Midnight',
+  name: 'Dark',
   globals: { ground: 'night' },
   play: async ({ canvasElement }) => {
     const input = within(canvasElement).getByRole('textbox', { name: 'Help address' })
-    await expect(getComputedStyle(input).boxShadow).toBe('rgb(249, 112, 102) 0px 0px 0px 2px inset')
+    await expect(getComputedStyle(input).boxShadow).toBe('rgb(255, 122, 112) 0px 0px 0px 2px inset')
     await userEvent.tab()
     await expect(input).toHaveFocus()
-    await expect(getComputedStyle(input).boxShadow).toContain('rgb(194, 146, 255) 0px 0px 0px 4px')
-    await expect(getComputedStyle(input).boxShadow).toContain('rgb(249, 112, 102) 0px 0px 0px 2px inset')
+    await expect(getComputedStyle(input).boxShadow).toContain('rgb(255, 255, 255) 0px 0px 0px 4px')
+    await expect(getComputedStyle(input).boxShadow).toContain('rgb(255, 122, 112) 0px 0px 0px 2px inset')
   },
 })
 

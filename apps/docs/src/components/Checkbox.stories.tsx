@@ -64,7 +64,7 @@ export const Several = meta.story({
   name: 'Several choices',
   render: () => (
     <fieldset className="flex w-72 flex-col gap-3 rounded-xl bg-card p-6 shadow-card">
-      <legend className="contents font-body text-label font-light">Who gets the summary?</legend>
+      <legend className="contents font-body text-label font-normal">Who gets the summary?</legend>
       <Field name="administrators">
         <FieldLabel className="flex items-center gap-2">
           <Checkbox defaultChecked />
@@ -139,7 +139,7 @@ export const Invalid = meta.story({
     const box = within(canvasElement).getByRole('checkbox', { name: 'I checked the sender' })
     await expect(box).toHaveAttribute('aria-invalid', 'true')
     await expect(box).toHaveAccessibleDescription(/Check this: Confirm/)
-    await expect(getComputedStyle(box).boxShadow).toBe('rgb(198, 40, 40) 0px 0px 0px 2px inset')
+    await expect(getComputedStyle(box).boxShadow).toBe('rgb(200, 30, 30) 0px 0px 0px 2px inset')
   },
 })
 
@@ -165,8 +165,8 @@ export const Disabled = meta.story({
   },
 })
 
-/** The same choice in a Midnight view. */
-export const OnMidnight = OnPaper.extend({ name: 'On Midnight', globals: { ground: 'night' } })
+/** The same choice in the dark mode. */
+export const OnMidnight = OnPaper.extend({ name: 'Dark', globals: { ground: 'night' } })
 
 /** Unchecked, checked and mixed. Space toggles, and so does a click on the label. */
 export const Keyboard = meta.story({
@@ -189,15 +189,15 @@ export const Keyboard = meta.story({
     await expect(notify).toHaveAttribute('aria-checked', 'true')
     // The state is a mark, not colour alone.
     await expect(notify.querySelector('svg')).toBeVisible()
-    await expect(getComputedStyle(canvas.getByRole('checkbox', { name: 'Keep a copy' })).backgroundColor).toBe('rgb(36, 36, 36)')
+    await expect(getComputedStyle(canvas.getByRole('checkbox', { name: 'Keep a copy' })).backgroundColor).toBe('rgb(0, 0, 0)')
     // The target is larger than the box (spec 6.1, rule 5).
     await expect(Number.parseFloat(getComputedStyle(notify, '::after').height)).toBeGreaterThanOrEqual(24)
   },
 })
 
-/** On Midnight the checked box is white, never violet: that marks the suggested next step. */
+/** On the dark ground the checked box is white. */
 export const StatesOnMidnight = meta.story({
-  name: 'States on Midnight',
+  name: 'States, dark',
   tags: ['test-only'],
   globals: { ground: 'night' },
   render: () => <Choices />,

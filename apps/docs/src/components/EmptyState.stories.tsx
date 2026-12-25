@@ -14,7 +14,7 @@ const meta = preview.meta({
 /** The title is a heading, and Tab reaches the next step. */
 async function check(canvasElement: HTMLElement): Promise<void> {
   const canvas = within(canvasElement)
-  await expect(canvasElement.querySelector('[data-slot="empty-state-media"] svg')?.getBoundingClientRect().width).toBe(48)
+  await expect(canvasElement.querySelector('[data-slot="empty-state-media"] svg')?.getBoundingClientRect().width).toBe(24)
   await expect(canvas.getByRole('heading', { name: 'No emails match this filter', level: 2 })).toBeVisible()
   await userEvent.tab()
   await expect(canvas.getByRole('button', { name: 'Clear filter' })).toHaveFocus()
@@ -56,9 +56,9 @@ export const InCard = meta.story({
   ),
 })
 
-/** The same message in a Midnight view. */
+/** The same message in the dark mode. */
 export const OnMidnight = OnPaper.extend({
-  name: 'On Midnight',
+  name: 'Dark',
   globals: { ground: 'night' },
   play: async ({ canvasElement }) => check(canvasElement),
 })

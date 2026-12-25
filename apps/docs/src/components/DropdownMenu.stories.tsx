@@ -91,11 +91,11 @@ export const OpenOnPaper = meta.story({
     await openWithKeyboard(canvasElement)
     // The shared hover fill, and full ink for the muted shortcut on it (ADR 0035).
     await waitFor(() => expect(item(/Copy link/)).toHaveFocus())
-    await expect(getComputedStyle(item(/Copy link/)).backgroundColor).toBe('rgb(234, 234, 235)')
-    await expect(getComputedStyle(screen.getByText('Ctrl C')).color).toBe('rgb(36, 36, 36)')
+    await expect(getComputedStyle(item(/Copy link/)).backgroundColor).toBe('rgb(230, 230, 230)')
+    await expect(getComputedStyle(screen.getByText('Ctrl C')).color).toBe('rgb(0, 0, 0)')
     await userEvent.keyboard('{End}')
     await waitFor(() => expect(item('Delete email')).toHaveFocus())
-    await expect(getComputedStyle(item('Delete email')).color).toBe('rgb(198, 40, 40)')
+    await expect(getComputedStyle(item('Delete email')).color).toBe('rgb(200, 30, 30)')
   },
 })
 
@@ -155,16 +155,16 @@ export const WithOptions = meta.story({
   },
 })
 
-/** The same menu in a Midnight view. */
+/** The same menu in the dark mode. */
 export const OpenOnMidnight = OpenOnPaper.extend({
-  name: 'Actions on Midnight',
+  name: 'Actions, dark',
   globals: { ground: 'night' },
   play: async ({ canvasElement }) => {
     const menu = await openWithKeyboard(canvasElement)
-    await expect(getComputedStyle(menu).boxShadow).toContain('rgb(53, 47, 75) 0px 0px 0px 1px')
+    await expect(getComputedStyle(menu).boxShadow).toContain('rgb(230, 230, 230) 0px 0px 0px 1px')
     await userEvent.keyboard('{End}')
     await waitFor(() => expect(item('Delete email')).toHaveFocus())
-    await expect(getComputedStyle(item('Delete email')).color).toBe('rgb(249, 112, 102)')
+    await expect(getComputedStyle(item('Delete email')).color).toBe('rgb(255, 122, 112)')
   },
 })
 

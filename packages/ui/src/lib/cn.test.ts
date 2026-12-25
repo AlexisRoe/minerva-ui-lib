@@ -16,12 +16,8 @@ describe('cn', () => {
     expect(cn('rounded-sm', `rounded-${name}`)).toBe(`rounded-${name}`)
   })
 
-  it('lets rounded-tool replace rounded-lg (spec 5.1)', () => {
-    expect(cn('rounded-lg rounded-tool')).toBe('rounded-tool')
-  })
-
   it.each(shadows.map((s) => s.name))('treats shadow-%s as a shadow, not a colour', (name) => {
-    expect(cn('shadow-pill', `shadow-${name}`)).toBe(`shadow-${name}`)
+    expect(cn(name === 'card' ? 'shadow-raised' : 'shadow-card', `shadow-${name}`)).toBe(`shadow-${name}`)
     expect(cn(`shadow-${name} shadow-black`)).toBe(`shadow-${name} shadow-black`)
   })
 

@@ -45,7 +45,7 @@ export function Reports(): ReactElement {
   return (
     <main className="mx-auto flex max-w-xl flex-col gap-6 p-6">
       <Logo title="Minerva" className="self-start" />
-      <h1 className="font-display text-h3 font-semibold">{t('reports.title')}</h1>
+      <h1 className="font-display text-h3 font-black">{t('reports.title')}</h1>
       {data ? (
         <ul data-compact={compact || undefined} className="flex flex-col gap-4 data-compact:gap-1">
           {data.map((subject) => (

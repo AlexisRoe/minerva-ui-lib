@@ -6,7 +6,7 @@ import { descriptionClass, popupClass, TitleCheck, TitleContext, useMarkTitle } 
 /*
  * Adapted from shadcn's base-nova Popover (shadcn 4.24.1). Base UI places it, moves focus in,
  * returns it on close, and closes on Escape or a click outside. Changes from shadcn:
- * - The edge is the hairline ring of every popup (lib/overlay.tsx), and it never grows past the screen.
+ * - The edge is the ring of every popup (lib/overlay.tsx), and it never grows past the screen.
  * - In development, a popover without a title or an `aria-label` logs an error.
  */
 
@@ -124,7 +124,7 @@ export type PopoverTitleProps = ComponentProps<typeof PopoverPrimitive.Title>
  */
 export function PopoverTitle({ className, ...props }: PopoverTitleProps): ReactElement {
   useMarkTitle()
-  return <PopoverPrimitive.Title data-slot="popover-title" className={withClassName('font-body text-body font-medium', className)} {...props} />
+  return <PopoverPrimitive.Title data-slot="popover-title" className={withClassName('font-body text-body font-bold', className)} {...props} />
 }
 
 /** Every prop of `<p>`, and `render`. */

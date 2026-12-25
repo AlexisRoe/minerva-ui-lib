@@ -6,17 +6,14 @@ const value = (name: string): string => colors.find((c) => c.name === name)?.val
 
 function Surfaces() {
   return (
-    <Page
-      title="Surfaces and elevation"
-      intro="Depth is carried three ways and they do not mix: shadow on Paper, insets inside controls, luminance steps on Midnight. Never mix the two grounds in one view."
-    >
+    <Page title="Surfaces and elevation" intro="An edge separates one surface from the next, on both grounds. A hard shadow lifts what lies above the page.">
       <Table label="Surfaces" head={['Sample', 'Ground', 'Level', 'Token', 'Value', 'Purpose']}>
         {surfaces.map((s) => (
           <tr key={`${s.ground}-${s.level}`}>
             <Cell>
               <Swatch style={{ background: value(s.color) }} />
             </Cell>
-            <Cell>{s.ground === 'paper' ? 'Paper' : 'Midnight'}</Cell>
+            <Cell>{s.ground === 'paper' ? 'Light' : 'Dark'}</Cell>
             <Cell mono>{s.level}</Cell>
             <Cell mono>--color-{s.color}</Cell>
             <Cell mono>{value(s.color)}</Cell>
@@ -32,7 +29,7 @@ function FocusRings() {
   return (
     <Page
       title="Focus rings"
-      intro="Paper: a 2px Ink outline at 2px offset. Midnight: a 2px Violet Pale line after a 2px gap. Press Tab to see the ring on the button below."
+      intro="Light: a 2px black outline at 2px offset. Dark: a 2px white line after a 2px gap. Press Tab to see the ring on the button below."
     >
       <div className="flex flex-col items-start gap-4 rounded-xl bg-card p-6 shadow-card">
         <button type="button" className="rounded-lg bg-primary px-3 py-2 text-label text-primary-foreground">

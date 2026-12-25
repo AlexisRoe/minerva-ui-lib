@@ -2,7 +2,7 @@
 
 ## What is it for?
 
-A hairline between two groups that belong to the same thing.
+A thin line between two groups that belong to the same thing.
 
 ## When should I use something else?
 
@@ -40,7 +40,7 @@ Other props go to the `<div>`. Data attribute: `data-orientation`.
 
 ## What must stay as it is, and why?
 
-- Keep the hairline colour. A stronger line reads as an edge of something people can press.
+- Keep the colour and the thickness of the line, so all lines on a page are the same.
 
 ## Keyboard and screen reader
 

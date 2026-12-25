@@ -42,6 +42,8 @@ It shows text from an email? Read the [security checklist](security-checklist.md
 **Run:** `pnpm generate`, `pnpm check:contrast`, then `pnpm build:docs && pnpm screenshots`, and look at the pictures.
 **Proof:** the output of the contrast check, and a picture before and after.
 
+Take an existing token before you add one: two names for the same value are one too many.
+
 Renaming or removing a token breaks apps. It needs `!` in the title of the pull request.
 
 ## Add an icon

@@ -43,7 +43,12 @@ export function UntrustedText(props: UntrustedTextProps): ReactElement {
   const value = typeof text === 'string' ? text : String(text ?? '')
   const short = shorten(value, maxLength)
   return (
-    <span data-slot="untrusted-text" data-truncated={short.truncated || undefined} className={cn('break-words', className)} {...rest}>
+    <span
+      data-slot="untrusted-text"
+      data-truncated={short.truncated || undefined}
+      className={cn('tracking-normal break-words normal-case', className)}
+      {...rest}
+    >
       <bdi>
         <MarkedText text={short.text} />
       </bdi>

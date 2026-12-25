@@ -1,9 +1,10 @@
 import type { ComponentProps, ReactElement } from 'react'
 import { cn } from '../lib/cn.ts'
+import { fieldNameClass } from '../lib/label.ts'
 
 /*
  * Adapted from shadcn's base-nova Label (shadcn 4.24.1). Changes from shadcn:
- * - Label type: Inter 14px at 300, like FieldLabel.
+ * - Bold capitals, like FieldLabel. Beside a checkbox, radio button or switch it is plain text.
  * - It never dims beside a disabled control, so the name stays readable (spec 5.3, "Disabled").
  * - Text can be selected, as everywhere else on the page.
  */
@@ -20,12 +21,7 @@ export type LabelProps = ComponentProps<'label'> & {
  */
 export function Label({ className, htmlFor, children, ...props }: LabelProps): ReactElement {
   return (
-    <label
-      data-slot="label"
-      htmlFor={htmlFor}
-      className={cn('flex w-fit items-center gap-2 font-body text-label font-light text-foreground', className)}
-      {...props}
-    >
+    <label data-slot="label" htmlFor={htmlFor} className={cn(fieldNameClass, 'flex w-fit items-center gap-2 text-foreground', className)} {...props}>
       {children}
     </label>
   )

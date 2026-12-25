@@ -2,7 +2,7 @@
  * WCAG 2.2 contrast for the token pairs (spec sections 5.2 and 12). No dependencies, so the
  * contrast script, the unit tests and Storybook's Foundations pages share one implementation.
  */
-import { type ContrastPair, colors, gradients, shadows, translucentBase } from './tokens.ts'
+import { type ContrastPair, colors, shadows, translucentBase } from './tokens.ts'
 
 /** A colour in numbers. */
 export interface Rgba {
@@ -108,15 +108,10 @@ function outerRing(shadowName: string): string {
 }
 
 /**
- * Opaque colours a background stands for: one, or every stop of a gradient.
- * @param ref - a colour token, or `gradient:` with the name of a gradient
+ * The opaque colours a background stands for.
+ * @param ref - a colour token
  */
 export function resolveBackground(ref: string): Rgba[] {
-  if (ref.startsWith('gradient:')) {
-    const gradient = gradients.find((g) => `gradient:${g.name}` === ref)
-    if (!gradient) throw new Error(`Unknown gradient "${ref}"`)
-    return gradient.stops.flatMap(resolveBackground)
-  }
   const color = parseColor(colorValue(ref))
   if (color.a === 1) return [color]
   const base = translucentBase[ref]
@@ -147,7 +142,7 @@ export interface PairResult {
 }
 
 /**
- * Measures a pair. One result per background colour: a gradient gives one per stop.
+ * Measures a pair. One result per background colour.
  * @param pair - the pair to measure
  */
 export function measurePair(pair: ContrastPair): PairResult[] {

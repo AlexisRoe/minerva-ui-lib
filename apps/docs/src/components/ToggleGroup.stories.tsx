@@ -133,7 +133,7 @@ export const DisabledItem = meta.story({
           Year
         </ToggleGroupItem>
       </ToggleGroup>
-      <p id="period-reason" className="font-body text-label font-light">
+      <p id="period-reason" className="font-body text-label font-normal">
         The year appears after 12 months of reports.
       </p>
     </div>
@@ -146,16 +146,16 @@ export const DisabledItem = meta.story({
   },
 })
 
-/** The same group in a Midnight view. */
-export const OnMidnight = OnPaper.extend({ name: 'On Midnight', globals: { ground: 'night' } })
+/** The same group in the dark mode. */
+export const OnMidnight = OnPaper.extend({ name: 'Dark', globals: { ground: 'night' } })
 
 /** All of them together, with the keyboard. */
 export const AllOnPaper = meta.story({
-  name: 'All on Paper',
+  name: 'All, light',
   tags: ['test-only'],
   globals: { ground: 'paper' },
   render: () => <Example />,
   play: async ({ canvasElement }) => check(canvasElement),
 })
 
-export const AllOnMidnight = AllOnPaper.extend({ name: 'All on Midnight', globals: { ground: 'night' } })
+export const AllOnMidnight = AllOnPaper.extend({ name: 'All, dark', globals: { ground: 'night' } })

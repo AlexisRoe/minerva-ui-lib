@@ -52,7 +52,7 @@ const teams = [
 | `SelectItem` | `<div>` | One option. |
 | `SelectGroup` | `<div>` | Options that belong together, in a long list. Name them with a `SelectLabel`. |
 | `SelectLabel` | `<div>` | The name of a group of options. For the name of the whole select, use `FieldLabel`. |
-| `SelectSeparator` | `<div>` | A hairline between groups. |
+| `SelectSeparator` | `<div>` | A line between groups. |
 
 Props of `Select`:
 

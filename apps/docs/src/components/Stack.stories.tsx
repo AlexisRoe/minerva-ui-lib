@@ -31,7 +31,7 @@ export const OnPaper = meta.story({
   name: 'A list and a row',
   globals: { ground: 'paper' },
   render: () => (
-    <Stack gap="2xl" className="w-72 font-body text-label font-light">
+    <Stack gap="2xl" className="w-72 font-body text-label font-normal">
       <Stack render={<ul aria-label="Reports" />}>
         <li>12 emails reported</li>
         <li>3 were suspicious</li>
@@ -65,7 +65,7 @@ export const DefaultGap = meta.story({
 export const InsideControl = meta.story({
   name: 'Gap: an icon and its words',
   render: () => (
-    <Stack direction="row" gap="sm" className="font-body text-label font-light">
+    <Stack direction="row" gap="sm" className="font-body text-label font-normal">
       <InboxIcon size={20} />
       <span>12 emails reported</span>
     </Stack>
@@ -144,7 +144,7 @@ export const Responsive = meta.story({
 
 /** It has no colour, so it is the same on both grounds. */
 export const OnMidnight = OnPaper.extend({
-  name: 'On Midnight',
+  name: 'Dark',
   tags: ['test-only'],
   globals: { ground: 'night' },
   play: async ({ canvasElement }) => check(canvasElement),

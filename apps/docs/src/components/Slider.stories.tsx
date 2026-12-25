@@ -74,7 +74,7 @@ export const Saving = meta.story({
           <SliderValue />
           <SliderControl />
         </Slider>
-        <p role="status" className="font-body text-label font-light">
+        <p role="status" className="font-body text-label font-normal">
           Saved: {saved}
         </p>
       </div>
@@ -99,7 +99,7 @@ export const Disabled = meta.story({
         <SliderValue />
         <SliderControl />
       </Slider>
-      <p className="font-body text-label font-light">Set by your organisation.</p>
+      <p className="font-body text-label font-normal">Set by your organisation.</p>
     </div>
   ),
   play: async ({ canvasElement }) => {
@@ -108,16 +108,16 @@ export const Disabled = meta.story({
   },
 })
 
-/** The same slider in a Midnight view. */
+/** The same slider in the dark mode. */
 export const OnMidnight = OnPaper.extend({
-  name: 'On Midnight',
+  name: 'Dark',
   globals: { ground: 'night' },
   play: async ({ canvasElement }) => {
     await expect(getComputedStyle(canvasElement.querySelector('[data-slot="slider-range"]') as Element).backgroundColor).toBe('rgb(255, 255, 255)')
     await userEvent.tab()
     const thumb = canvasElement.querySelector('[data-slot="slider-thumb"]') as HTMLElement
     await expect(getComputedStyle(thumb).outlineStyle).toBe('solid')
-    await expect(getComputedStyle(thumb).outlineColor).toBe('rgb(194, 146, 255)')
+    await expect(getComputedStyle(thumb).outlineColor).toBe('rgb(255, 255, 255)')
   },
 })
 

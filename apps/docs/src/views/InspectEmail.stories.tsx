@@ -1,4 +1,3 @@
-import { useGround } from 'minerva-ui-lib/app'
 import { Button } from 'minerva-ui-lib/components/button'
 import { Code } from 'minerva-ui-lib/components/code'
 import { DescriptionDetails, DescriptionItem, DescriptionList, DescriptionTerm } from 'minerva-ui-lib/components/description-list'
@@ -9,9 +8,9 @@ import { UntrustedText } from 'minerva-ui-lib/security'
 import { useState } from 'react'
 import { expect, screen, userEvent, waitFor, within } from 'storybook/test'
 import preview from '../../.storybook/preview.tsx'
-import { type Email, expectView, hostile, onMidnight, PageFrame, parcel, useUndoToast, viewParameters } from './frame.tsx'
+import { atWidth, type Email, expectView, hostile, onMidnight, PageFrame, parcel, useUndoToast, viewParameters } from './frame.tsx'
 
-const meta = preview.meta({ title: 'Views/Inspect an email', parameters: { grounds: ['night'], ...viewParameters } })
+const meta = preview.meta({ title: 'Views/Inspect an email', parameters: { grounds: ['paper', 'night'], ...viewParameters } })
 
 interface Finding {
   label: string
@@ -98,7 +97,6 @@ function Decision({ email, findings }: { email: Email; findings: Finding[] }) {
 }
 
 function View({ hostile: isHostile = false }: { hostile?: boolean }) {
-  useGround('night')
   return (
     <PageFrame current="/inspect">
       <Decision email={isHostile ? hostile : parcel} findings={isHostile ? hostileFindings : parcelFindings} />
@@ -106,13 +104,13 @@ function View({ hostile: isHostile = false }: { hostile?: boolean }) {
   )
 }
 
-export const Wide = meta.story({ name: 'At 1280px', globals: onMidnight.wide, render: () => <View />, play: () => expectView(1280) })
-export const Narrow = meta.story({ name: 'At 320px', globals: onMidnight.narrow, render: () => <View />, play: () => expectView(320) })
+export const Wide = meta.story({ name: 'At 1280px', globals: atWidth.wide, render: () => <View />, play: () => expectView(1280) })
+export const Narrow = meta.story({ name: 'At 320px', globals: atWidth.narrow, render: () => <View />, play: () => expectView(320) })
 
 /** Quarantine, then take it back. */
 export const Undo = meta.story({
   name: 'Quarantine and undo',
-  globals: onMidnight.wide,
+  globals: atWidth.wide,
   render: () => <View />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)

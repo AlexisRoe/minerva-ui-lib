@@ -13,11 +13,11 @@ async function check(canvasElement: HTMLElement): Promise<void> {
   const headings = within(canvasElement).getAllByRole('heading')
   const looks = headings.map((h) => [h.tagName, getComputedStyle(h).fontSize, getComputedStyle(h).fontWeight])
   await expect(looks).toEqual([
-    ['H1', '64px', '600'],
-    ['H1', '48px', '600'],
-    ['H2', '32px', '600'],
-    ['H3', '20px', '600'],
-    ['H4', '18px', '300'],
+    ['H1', '64px', '900'],
+    ['H1', '44px', '900'],
+    ['H2', '30px', '900'],
+    ['H3', '20px', '900'],
+    ['H4', '18px', '700'],
   ])
 }
 
@@ -33,7 +33,7 @@ export const PageTitle = meta.story({
       Reported emails
     </Heading>
   ),
-  play: async ({ canvas }) => expectLook(canvas.getByRole('heading'), ['H1', '32px', '600']),
+  play: async ({ canvas }) => expectLook(canvas.getByRole('heading'), ['H1', '30px', '900']),
 })
 
 /** The parts of a page. Without `size`, the look follows the level. */
@@ -56,7 +56,7 @@ export const Display = meta.story({
       Report easily
     </Heading>
   ),
-  play: async ({ canvas }) => expectLook(canvas.getByRole('heading'), ['H1', '64px', '600']),
+  play: async ({ canvas }) => expectLook(canvas.getByRole('heading'), ['H1', '64px', '900']),
 })
 
 /** The first headline of a website when it is too long for `display`. */
@@ -67,7 +67,7 @@ export const DisplayAlt = meta.story({
       Reported in seconds, examined with care
     </Heading>
   ),
-  play: async ({ canvas }) => expectLook(canvas.getByRole('heading'), ['H1', '57px', '600']),
+  play: async ({ canvas }) => expectLook(canvas.getByRole('heading'), ['H1', '56px', '900']),
 })
 
 /** A band of a website. */
@@ -78,7 +78,7 @@ export const BandHeadline = meta.story({
       See the risk
     </Heading>
   ),
-  play: async ({ canvas }) => expectLook(canvas.getByRole('heading'), ['H2', '48px', '600']),
+  play: async ({ canvas }) => expectLook(canvas.getByRole('heading'), ['H2', '44px', '900']),
 })
 
 /** A highlighted sentence that heads the part of a page below it. If it heads nothing, use `Text` with `size="quote"`. */
@@ -89,7 +89,7 @@ export const Quote = meta.story({
       A mistake leads to a lesson, not to blame.
     </Heading>
   ),
-  play: async ({ canvas }) => expectLook(canvas.getByRole('heading'), ['H2', '24px', '600']),
+  play: async ({ canvas }) => expectLook(canvas.getByRole('heading'), ['H2', '24px', '900']),
 })
 
 /** A small heading inside a card, when the card has more than one part. */
@@ -100,7 +100,7 @@ export const Lead = meta.story({
       Invoice from a new sender
     </Heading>
   ),
-  play: async ({ canvas }) => expectLook(canvas.getByRole('heading'), ['H3', '18px', '300']),
+  play: async ({ canvas }) => expectLook(canvas.getByRole('heading'), ['H3', '18px', '700']),
 })
 
 const Steps = () => (
@@ -131,7 +131,7 @@ export const StepDown = meta.story({
   globals: { viewport: { value: 'w320', isRotated: false } },
   render: () => <Steps />,
   play: async ({ canvasElement }) => {
-    await expectSizes(canvasElement, ['32px', '32px', '32px', '20px'])
+    await expectSizes(canvasElement, ['30px', '30px', '30px', '20px'])
     await expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(320)
   },
 })
@@ -141,19 +141,19 @@ export const StepDownTablet = StepDown.extend({
   tags: ['test-only'],
   parameters: { viewport: { options: { w700: { name: '700', styles: { width: '700px', height: '900px' } } } } },
   globals: { viewport: { value: 'w700', isRotated: false } },
-  play: async ({ canvasElement }) => expectSizes(canvasElement, ['48px', '48px', '48px', '20px']),
+  play: async ({ canvasElement }) => expectSizes(canvasElement, ['44px', '44px', '44px', '20px']),
 })
 
 export const StepDownWide = StepDown.extend({
   name: 'Full size on a desktop',
   tags: ['test-only'],
   globals: { viewport: { value: 'w1280', isRotated: false } },
-  play: async ({ canvasElement }) => expectSizes(canvasElement, ['64px', '57px', '48px', '20px']),
+  play: async ({ canvasElement }) => expectSizes(canvasElement, ['64px', '56px', '44px', '20px']),
 })
 
-/** Each level in its own size, and the largest size, in a Midnight view. */
+/** Each level in its own size, and the largest size, in the dark mode. */
 export const OnMidnight = meta.story({
-  name: 'On Midnight',
+  name: 'Dark',
   globals: { ground: 'night' },
   render: () => (
     <div className="flex flex-col gap-6">
@@ -170,7 +170,7 @@ export const OnMidnight = meta.story({
 })
 
 export const OnPaper = OnMidnight.extend({
-  name: 'On Paper',
+  name: 'Light',
   tags: ['test-only'],
   globals: { ground: 'paper' },
   play: async ({ canvasElement }) => check(canvasElement),

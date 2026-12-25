@@ -39,7 +39,7 @@ export const Filtering = meta.story({
     return (
       <div className="flex w-72 flex-col gap-4 rounded-xl bg-card p-6 shadow-card">
         <SearchField aria-label="Search the teams" value={query} onValueChange={setQuery} />
-        <p role="status" className="font-body text-label font-light">
+        <p role="status" className="font-body text-label font-normal">
           Teams found: {teams.length}
         </p>
         <ul>
@@ -65,7 +65,7 @@ export const Disabled = meta.story({
   render: () => (
     <div className="flex w-72 flex-col gap-2 rounded-xl bg-card p-6 shadow-card">
       <SearchField aria-label="Search the quarantine" defaultValue="invoice" disabled aria-describedby="search-reason" />
-      <p id="search-reason" className="font-body text-label font-light">
+      <p id="search-reason" className="font-body text-label font-normal">
         Connect a mailbox first.
       </p>
     </div>
@@ -76,9 +76,9 @@ export const Disabled = meta.story({
   },
 })
 
-/** In a toolbar there is no room for a label, so `aria-label` gives the name. The same on Paper. */
+/** In a toolbar there is no room for a label, so `aria-label` gives the name. The same on the light ground. */
 export const OnMidnight = meta.story({
-  name: 'In a toolbar, on Midnight',
+  name: 'In a toolbar, dark',
   globals: { ground: 'night' },
   render: () => (
     <div className="w-72 rounded-xl bg-card p-6 shadow-card">

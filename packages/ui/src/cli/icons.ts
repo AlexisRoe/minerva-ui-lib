@@ -36,7 +36,7 @@ export interface IconOptions {
   small?: string | undefined
   /** The folder the web server publishes, such as `public`. */
   out: string
-  /** Fill behind the icons that must be opaque, as `#F4F4F4`. */
+  /** Fill behind the icons that must be opaque, as `#FFFFFF`. */
   background: string
   /**
    * Paints the artwork white on a tile in this colour, as `#242424`, for home screens and installed
@@ -303,7 +303,7 @@ export async function icons(args: readonly string[], root: string): Promise<numb
       master: { type: 'string' },
       small: { type: 'string' },
       out: { type: 'string', default: 'public' },
-      background: { type: 'string', default: '#F4F4F4' },
+      background: { type: 'string', default: '#FFFFFF' },
       tile: { type: 'string' },
       name: { type: 'string', default: 'Minerva' },
       profile: { type: 'string', default: 'app' },
@@ -313,7 +313,7 @@ export async function icons(args: readonly string[], root: string): Promise<numb
   })
   const { master, small, background, tile, name, profile, check, force } = values
   if (!master) throw new UsageError('Pass the master file with --master.')
-  if (!/^#[0-9a-f]{6}$/i.test(background)) throw new UsageError('--background must look like #F4F4F4.')
+  if (!/^#[0-9a-f]{6}$/i.test(background)) throw new UsageError('--background must look like #FFFFFF.')
   if (tile !== undefined && !/^#[0-9a-f]{6}$/i.test(tile)) throw new UsageError('--tile must look like #242424.')
   if (profile !== 'app' && profile !== 'outlook-addin') throw new UsageError('--profile must be app or outlook-addin.')
   insideProject(root, values.out)

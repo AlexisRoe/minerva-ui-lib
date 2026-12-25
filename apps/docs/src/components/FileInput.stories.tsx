@@ -47,7 +47,7 @@ export const PickedFile = meta.story({
           <FieldLabel>Email file</FieldLabel>
           <FileInput accept=".eml,.msg" onChange={(event) => setFile(event.target.files?.[0])} />
         </Field>
-        <p role="status" className="font-body text-label font-light">
+        <p role="status" className="font-body text-label font-normal">
           {file ? <UntrustedText text={file.name} /> : 'No email yet.'}
         </p>
       </div>
@@ -115,12 +115,12 @@ export const Disabled = meta.story({
   },
 })
 
-/** The same field in a Midnight view. */
+/** The same field in the dark mode. */
 export const OnMidnight = OnPaper.extend({
-  name: 'On Midnight',
+  name: 'Dark',
   globals: { ground: 'night' },
   play: async ({ canvasElement }) => {
-    await expect(getComputedStyle(within(canvasElement).getByLabelText('Email file')).backgroundColor).toBe('rgb(21, 20, 46)')
+    await expect(getComputedStyle(within(canvasElement).getByLabelText('Email file')).backgroundColor).toBe('rgb(20, 20, 20)')
   },
 })
 

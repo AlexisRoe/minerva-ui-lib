@@ -77,8 +77,8 @@ async function play({ canvasElement }: { canvasElement: HTMLElement }): Promise<
 }
 
 /** Left with one error, so the contrast check sees it. */
-export const OnPaper = meta.story({ name: 'On Paper', globals: { ground: 'paper' }, render: () => <Contact />, play })
-export const OnMidnight = meta.story({ name: 'On Midnight', globals: { ground: 'night' }, render: () => <Contact />, play })
+export const OnPaper = meta.story({ name: 'Light', globals: { ground: 'paper' }, render: () => <Contact />, play })
+export const OnMidnight = meta.story({ name: 'Dark', globals: { ground: 'night' }, render: () => <Contact />, play })
 export const Saved = meta.story({
   name: 'Saved',
   render: () => <Contact />,

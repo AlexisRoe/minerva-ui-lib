@@ -45,7 +45,7 @@ export function SearchField({ className, ref, value, defaultValue = '', onValueC
       <Search
         aria-hidden="true"
         focusable="false"
-        strokeWidth={1.5}
+        strokeWidth={2}
         absoluteStrokeWidth
         className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
       />
@@ -69,7 +69,7 @@ export function SearchField({ className, ref, value, defaultValue = '', onValueC
           }}
           className="absolute top-1/2 right-1 flex size-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground pointer-coarse:right-0 pointer-coarse:size-11"
         >
-          <X aria-hidden="true" focusable="false" strokeWidth={1.5} absoluteStrokeWidth className="size-4" />
+          <X aria-hidden="true" focusable="false" strokeWidth={2} absoluteStrokeWidth className="size-4" />
         </button>
       ) : null}
     </div>

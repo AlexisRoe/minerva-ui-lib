@@ -62,7 +62,7 @@ export function BookingsPage({ onOpen }: { onOpen: (href: string) => void }): Re
           Bookings
         </Heading>
         <Select items={filters} value={filter} onValueChange={setFilter}>
-          <SelectTrigger aria-label="Show" className="w-32 rounded-full">
+          <SelectTrigger aria-label="Show" className="w-32">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -73,7 +73,7 @@ export function BookingsPage({ onOpen }: { onOpen: (href: string) => void }): Re
             ))}
           </SelectContent>
         </Select>
-        <IconButton aria-label="Search bookings" variant="secondary" className="rounded-full">
+        <IconButton aria-label="Search bookings" variant="secondary">
           <SearchIcon />
         </IconButton>
       </div>
@@ -82,7 +82,7 @@ export function BookingsPage({ onOpen }: { onOpen: (href: string) => void }): Re
         {shown.map((booking) => (
           <li key={booking.id} className="flex flex-col items-start gap-1.5 border-b border-border px-4 py-4">
             <Text size="label">
-              <span className="font-medium">{booking.day}</span> {booking.time}
+              <span className="font-bold">{booking.day}</span> {booking.time}
             </Text>
             {waiting(booking) && <Badge>Unconfirmed</Badge>}
             <Heading level={2} size="lead">
@@ -170,9 +170,9 @@ export function BookingPage({ id, onBack }: { id: string; onBack: () => void }):
           {cancelled ? 'Restore' : 'Cancel'}
         </Button>
       </div>
-      <dl className="w-full rounded-xl bg-muted font-body text-body font-light">
+      <dl className="w-full border-y border-border font-body text-body font-normal">
         {facts.map(({ icon, name, text }) => (
-          <div key={name} className="flex items-center gap-3 border-border px-4 py-3 not-last:border-b">
+          <div key={name} className="flex items-center gap-3 border-border py-3 not-last:border-b">
             {icon}
             <dt className="sr-only">{name}</dt>
             <dd className="min-w-0 wrap-anywhere">{text}</dd>

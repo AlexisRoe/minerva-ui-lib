@@ -15,9 +15,9 @@ import { UntrustedEmailAddress, UntrustedText } from 'minerva-ui-lib/security'
 import { useState } from 'react'
 import { expect, screen, userEvent, within } from 'storybook/test'
 import preview from '../../.storybook/preview.tsx'
-import { type Email, expectView, onPaper, PageFrame, quarantined, viewParameters } from './frame.tsx'
+import { atWidth, type Email, expectView, PageFrame, quarantined, viewParameters } from './frame.tsx'
 
-const meta = preview.meta({ title: 'Views/Quarantine list (concept)', parameters: { grounds: ['paper'], ...viewParameters } })
+const meta = preview.meta({ title: 'Views/Quarantine list (concept)', parameters: { grounds: ['paper', 'night'], ...viewParameters } })
 
 const reasons = [
   { value: 'all', label: 'All reasons' },
@@ -149,12 +149,12 @@ const listed = async (width: 320 | 1280): Promise<void> => {
   await expectView(width)
 }
 
-export const Wide = meta.story({ name: 'At 1280px', globals: onPaper.wide, render: () => <View />, play: () => listed(1280) })
-export const Narrow = meta.story({ name: 'At 320px', globals: onPaper.narrow, render: () => <View />, play: () => listed(320) })
+export const Wide = meta.story({ name: 'At 1280px', globals: atWidth.wide, render: () => <View />, play: () => listed(1280) })
+export const Narrow = meta.story({ name: 'At 320px', globals: atWidth.narrow, render: () => <View />, play: () => listed(320) })
 
 export const Filtered = meta.story({
   name: 'Filter, find nothing, clear',
-  globals: onPaper.wide,
+  globals: atWidth.wide,
   render: () => <View />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
@@ -174,13 +174,13 @@ const empty = async (width: 320 | 1280): Promise<void> => {
   await expectView(width)
 }
 const nothing = (): Promise<readonly Email[]> => Promise.resolve([])
-export const EmptyWide = meta.story({ name: 'Empty at 1280px', globals: onPaper.wide, render: () => <View load={nothing} />, play: () => empty(1280) })
-export const EmptyNarrow = meta.story({ name: 'Empty at 320px', globals: onPaper.narrow, render: () => <View load={nothing} />, play: () => empty(320) })
+export const EmptyWide = meta.story({ name: 'Empty at 1280px', globals: atWidth.wide, render: () => <View load={nothing} />, play: () => empty(1280) })
+export const EmptyNarrow = meta.story({ name: 'Empty at 320px', globals: atWidth.narrow, render: () => <View load={nothing} />, play: () => empty(320) })
 
 const loading = async (width: 320 | 1280): Promise<void> => {
   await expect(screen.getByText('Loading emails')).toBeVisible()
   await expectView(width)
 }
 const never = (): Promise<readonly Email[]> => new Promise(() => undefined)
-export const LoadingWide = meta.story({ name: 'Loading at 1280px', globals: onPaper.wide, render: () => <View load={never} />, play: () => loading(1280) })
-export const LoadingNarrow = meta.story({ name: 'Loading at 320px', globals: onPaper.narrow, render: () => <View load={never} />, play: () => loading(320) })
+export const LoadingWide = meta.story({ name: 'Loading at 1280px', globals: atWidth.wide, render: () => <View load={never} />, play: () => loading(1280) })
+export const LoadingNarrow = meta.story({ name: 'Loading at 320px', globals: atWidth.narrow, render: () => <View load={never} />, play: () => loading(320) })

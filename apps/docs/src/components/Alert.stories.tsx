@@ -10,15 +10,15 @@ const meta = preview.meta({
   parameters: { grounds: ['paper', 'night'] },
 })
 
-const variants = ['default', 'info', 'warning', 'error']
+const variants = ['default', 'info', 'success', 'warning', 'error', 'suspicious']
 
 async function check({ canvasElement }: { canvasElement: HTMLElement }): Promise<void> {
   const canvas = within(canvasElement)
   // Each variant has its own colour and its own icon.
   const alerts = variants.map((variant) => canvasElement.querySelector(`[data-variant="${variant}"]`) as HTMLElement)
   const titles = alerts.map((alert) => getComputedStyle(alert.querySelector('[data-slot="alert-title"]') as Element).color)
-  await expect(new Set(titles).size).toBe(4)
-  await expect(new Set(alerts.map((alert) => alert.querySelector('svg')?.innerHTML)).size).toBe(4)
+  await expect(new Set(titles).size).toBe(variants.length)
+  await expect(new Set(alerts.map((alert) => alert.querySelector('svg')?.innerHTML)).size).toBe(variants.length)
   // What to read keeps the full ink in all of them.
   const texts = alerts.map((alert) => getComputedStyle(alert.querySelector('[data-slot="alert-description"]') as Element).color)
   await expect(new Set(texts).size).toBe(1)
@@ -41,6 +41,17 @@ export const ErrorVariant = meta.story({
   ),
 })
 
+/** What Minerva found out about an email. The backend decides that it is suspicious, never the page. */
+export const Suspicious = meta.story({
+  name: 'Suspicious',
+  render: () => (
+    <Alert variant="suspicious" role="note">
+      <AlertTitle>This email is suspicious</AlertTitle>
+      <AlertDescription>The link leads to a page that asks for a password.</AlertDescription>
+    </Alert>
+  ),
+})
+
 /** Something still works, but needs care soon. */
 export const Warning = meta.story({
   name: 'Warning',
@@ -48,6 +59,17 @@ export const Warning = meta.story({
     <Alert variant="warning" role="note">
       <AlertTitle>The certificate runs out in seven days</AlertTitle>
       <AlertDescription>After that, no new reports arrive. Renew it in the connector settings.</AlertDescription>
+    </Alert>
+  ),
+})
+
+/** Something worked, and people want to see it on the page later too. For a short confirmation use a `Toast`. */
+export const Success = meta.story({
+  name: 'Success',
+  render: () => (
+    <Alert variant="success" role="note">
+      <AlertTitle>The mailbox is connected</AlertTitle>
+      <AlertDescription>New reports arrive from now on.</AlertDescription>
     </Alert>
   ),
 })
@@ -111,9 +133,9 @@ export const Appears = meta.story({
   },
 })
 
-/** Every variant in a Midnight view. */
+/** Every variant in the dark mode. */
 export const OnMidnight = meta.story({
-  name: 'Variants on Midnight',
+  name: 'Variants, dark',
   globals: { ground: 'night' },
   render: () => (
     <div className="flex max-w-xl flex-col gap-4 p-4">
@@ -124,6 +146,10 @@ export const OnMidnight = meta.story({
       <Alert variant="info" role="note">
         <AlertTitle>The connector was changed today</AlertTitle>
         <AlertDescription>New settings apply within an hour.</AlertDescription>
+      </Alert>
+      <Alert variant="success" role="note">
+        <AlertTitle>The mailbox is connected</AlertTitle>
+        <AlertDescription>New reports arrive from now on.</AlertDescription>
       </Alert>
       <Alert variant="warning" role="note">
         <AlertTitle>The certificate runs out in seven days</AlertTitle>
@@ -136,6 +162,10 @@ export const OnMidnight = meta.story({
           <Button variant="secondary">Try again</Button>
         </AlertAction>
       </Alert>
+      <Alert variant="suspicious" role="note">
+        <AlertTitle>This email is suspicious</AlertTitle>
+        <AlertDescription>The link leads to a page that asks for a password.</AlertDescription>
+      </Alert>
       <Alert icon={null} role="note">
         <AlertDescription>Without a title and without an icon.</AlertDescription>
       </Alert>
@@ -145,7 +175,7 @@ export const OnMidnight = meta.story({
 })
 
 export const OnPaper = OnMidnight.extend({
-  name: 'Variants on Paper',
+  name: 'Variants, light',
   tags: ['test-only'],
   globals: { ground: 'paper' },
   play: check,

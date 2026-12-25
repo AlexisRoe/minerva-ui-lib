@@ -38,7 +38,7 @@ const wide = { value: 'w1280', isRotated: false }
 
 /** At the end of every page of a website. One column for each capability, and what belongs to the whole site beside them. */
 export const OnPaper = meta.story({
-  name: 'With three columns on Paper',
+  name: 'With three columns, light',
   globals: { ground: 'paper', viewport: wide },
   render: () => (
     <div className="p-6">
@@ -90,7 +90,7 @@ export const OnPaper = meta.story({
   ),
   play: async (context) => {
     await named(context)
-    await expectMeasures(slot(context.canvasElement, 'site-footer-link'), { ink: '#111111' })
+    await expectMeasures(slot(context.canvasElement, 'site-footer-link'), { ink: '#000000' })
   },
 })
 
@@ -123,8 +123,8 @@ export const OneColumn = meta.story({
   play: named,
 })
 
-/** The same footer on Midnight. */
-export const OnMidnight = OnPaper.extend({ name: 'With three columns on Midnight', globals: { ground: 'night' }, play: named })
+/** The same footer on the dark ground. */
+export const OnMidnight = OnPaper.extend({ name: 'With three columns, dark', globals: { ground: 'night' }, play: named })
 
 /** Five columns and the language select, as the example website uses them. */
 export const FiveColumns = meta.story({
@@ -138,7 +138,7 @@ export const FiveColumns = meta.story({
   },
 })
 
-export const FiveColumnsOnMidnight = FiveColumns.extend({ name: 'With five columns on Midnight', globals: { ground: 'night' }, play: named })
+export const FiveColumnsOnMidnight = FiveColumns.extend({ name: 'With five columns, dark', globals: { ground: 'night' }, play: named })
 
 export const Narrow = meta.story({
   name: 'At 320px',

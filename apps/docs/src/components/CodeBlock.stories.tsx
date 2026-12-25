@@ -78,8 +78,8 @@ export const Long = meta.story({
   },
 })
 
-/** The same record in a Midnight view. */
-export const OnMidnight = OnPaper.extend({ name: 'On Midnight', globals: { ground: 'night' } })
+/** The same record in the dark mode. */
+export const OnMidnight = OnPaper.extend({ name: 'Dark', globals: { ground: 'night' } })
 
 /** Where everything fits, Tab passes by. A heading beside it can give the name. */
 export const Fits = meta.story({

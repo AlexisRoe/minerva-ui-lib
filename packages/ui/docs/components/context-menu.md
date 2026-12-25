@@ -46,7 +46,7 @@ import { ContextMenu, ContextMenuContent, ContextMenuItem, ContextMenuSeparator,
 | `ContextMenuCheckboxItem` | `<div>` | An option that is on or off. The menu stays open, so several can be changed. |
 | `ContextMenuRadioGroup` | `<div>` | Options of which one is chosen. The menu stays open. |
 | `ContextMenuRadioItem` | `<div>` | One option of a `ContextMenuRadioGroup`. |
-| `ContextMenuSeparator` | `<div>` | A hairline between groups. |
+| `ContextMenuSeparator` | `<div>` | A line between groups. |
 | `ContextMenuShortcut` | `<span>` | Shows a key at the end of an item. The app has to handle the key itself. |
 | `ContextMenuSub` | nothing | Holds a submenu: a `ContextMenuSubTrigger` and a `ContextMenuSubContent`. |
 | `ContextMenuSubTrigger` | `<div>` | The item that opens a submenu. |

@@ -50,10 +50,10 @@ Props of `BubbleContent`:
 
 | `variant` | For |
 | --- | --- |
-| `default` | The strongest: Ink on Paper, the reverse on Midnight. |
+| `default` | The strongest: black in the light mode, white in the dark. |
 | `muted` | A quiet grey fill, for the side that says the most. |
 | `secondary` | A stronger grey, only where `muted` cannot be seen on the surface behind it. |
-| `outline` | A hairline edge, for a suggestion to press. |
+| `outline` | A thin edge, for a suggestion to press. |
 | `ghost` | No fill and the full width, for a long answer. |
 | `destructive` | A message that could not be sent. |
 
@@ -68,7 +68,6 @@ Props of `BubbleContent`:
 - Never render an answer as HTML.
 - `destructive` never stands alone: say in words what failed. It is never a verdict on an email.
 - The side and the fill don't say who speaks. Add the name with `MessageHeader`, or as `sr-only` text.
-- Never violet. On Midnight that marks the step Minerva suggests.
 
 ## Keyboard and screen reader
 

@@ -16,7 +16,7 @@ export function TopicTile({ className, ...props }: TopicTileProps): ReactElement
     <SafeLink
       data-slot="topic-tile"
       className={cn(
-        'flex min-w-0 flex-col items-center gap-6 rounded-xl bg-card px-2 py-7 text-center text-card-foreground no-underline shadow-card',
+        'flex min-w-0 flex-col items-center gap-6 rounded-xl bg-card px-2 py-7 text-center text-card-foreground no-underline ring-1 ring-border',
         'transition-colors duration-120 hover:bg-accent',
         className,
       )}
@@ -48,7 +48,7 @@ export function TopicTileTitle({ className, ...props }: TopicTileTitleProps): Re
     <span
       data-slot="topic-tile-title"
       // 14px with 18.2px lines and normal spacing: the caption has its own voice.
-      className={cn('max-w-full font-ui text-label leading-[1.3] font-medium tracking-normal wrap-break-word', className)}
+      className={cn('max-w-full font-body text-label leading-[1.3] font-bold tracking-normal wrap-break-word', className)}
       {...props}
     />
   )

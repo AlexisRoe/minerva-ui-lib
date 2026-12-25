@@ -5,8 +5,8 @@ import { descriptionClass, titleClass } from '../lib/overlay.tsx'
 
 /*
  * Adapted from shadcn's base-nova Card (shadcn 4.24.1), with its own measures: 24px
- * padding, 16px radius, the card shadow and no border. Changes from shadcn: the title can be a real
- * heading through `render`, and the footer has a hairline without a fill.
+ * padding, square, inside an ink edge. For the one card to see first, add `shadow-raised`. Changes from shadcn: the title can be a real
+ * heading through `render`, and the footer has a line without a fill.
  */
 
 /** Every prop of `<div>`, and these. */
@@ -28,7 +28,7 @@ export function Card({ className, size = 'default', ...props }: CardProps): Reac
       data-slot="card"
       data-size={size}
       className={cn(
-        'flex flex-col gap-(--card-space) rounded-xl bg-card [--behind:var(--card)] py-(--card-space) font-body text-body font-light text-card-foreground shadow-card',
+        'flex flex-col gap-(--card-space) rounded-xl bg-card [--behind:var(--card)] py-(--card-space) font-body text-body font-normal text-card-foreground ring-1 ring-border',
         '[--card-space:--spacing(6)] data-[size=sm]:[--card-space:--spacing(4)]',
         // An image at the top or bottom reaches the edge.
         'has-[>img:first-child]:pt-0 has-[>img:last-child]:pb-0 [&>img:first-child]:rounded-t-xl [&>img:last-child]:rounded-b-xl',
@@ -112,7 +112,7 @@ export function CardContent({ className, ...props }: CardContentProps): ReactEle
 export type CardFooterProps = ComponentProps<'div'>
 
 /**
- * Actions, under a hairline.
+ * Actions, under a line.
  * @renders `<div>`
  */
 export function CardFooter({ className, ...props }: CardFooterProps): ReactElement {

@@ -37,7 +37,7 @@ export const OnPaper = meta.story({
     await expect(meter).toHaveAttribute('aria-valuetext', '86%')
     await expect(canvas.getByText('86%')).toBeVisible()
     await expect(filled(meter)).toEqual([86])
-    await expect(meter.querySelector('[data-slot=meter-indicator]')?.parentElement?.getBoundingClientRect().height).toBe(4)
+    await expect(meter.querySelector('[data-slot=meter-indicator]')?.parentElement?.getBoundingClientRect().height).toBe(8)
   },
 })
 
@@ -104,10 +104,10 @@ export const InsideButton = meta.story({
   },
 })
 
-/** The same meters in a Midnight view. */
-export const OnMidnight = OnPaper.extend({ name: 'On Midnight', globals: { ground: 'night' } })
+/** The same meters in the dark mode. */
+export const OnMidnight = OnPaper.extend({ name: 'Dark', globals: { ground: 'night' } })
 
-export const RatingOnMidnight = Rating.extend({ name: 'A rating on Midnight', tags: ['test-only'], globals: { ground: 'night' } })
+export const RatingOnMidnight = Rating.extend({ name: 'A rating, dark', tags: ['test-only'], globals: { ground: 'night' } })
 
 const cases = [
   { name: 'Empty', value: 0, bars: [0, 0, 0, 0, 0], now: '0' },

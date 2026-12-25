@@ -30,10 +30,10 @@ Nothing beyond this file is required up front. Don't read whole folders.
 - **Hostile content is data, never markup.** Use `/security` components. The frontend renders, the backend judges.
 - **Stay close to shadcn.** Where `DESIGN.md` is silent, use shadcn's names and behaviour. Name every deviation and its reason.
 - **Never invent a design value.** Use the closest token and add a row to [OPEN-QUESTIONS.md](docs/design/OPEN-QUESTIONS.md). Delete the row once it is decided.
-- **Components use semantic tokens only** (`bg-card`, `[background:var(--primary-fill)]`), never a palette colour, so they follow the ground.
+- **Components use semantic tokens only** (`bg-card`, `text-muted-foreground`), never a palette colour, so they follow the ground.
 - **Applications use the `Sidebar` layout, websites `SiteNav`** ([ADR 0034](docs/adr/0034-application-and-website-layouts.md)).
-- **Each design fact has one home** ([ADR 0033](docs/adr/0033-one-home-for-each-design-fact.md)). No values or measurements in `DESIGN.md`.
-- **Never edit generated files:** `packages/ui/css/`, `src/lib/merge-names.ts`, `src/brand/artwork.ts`. Change `src/lib/tokens.ts` and run `pnpm generate`.
+- **Each design fact has one home** ([ADR 0033](docs/adr/0033-one-home-for-each-design-fact.md)). The text of `DESIGN.md` holds no token values: they stand in its front matter, generated in Google's DESIGN.md format ([ADR 0045](docs/adr/0045-design-md-in-the-google-format.md)). Keep its section names and their order.
+- **Never edit generated files:** `packages/ui/css/`, `src/lib/merge-names.ts`, `src/brand/artwork.ts`, and the front matter of `DESIGN.md`. Change `src/lib/tokens.ts` and run `pnpm generate`.
 - **Never edit a props table** between the `props:` markers in a component page. Change the JSDoc and run `pnpm generate`.
 - **Never edit `packages/ui/assets/`** unless the owner asks. They are the owner's originals.
 - **No hard-coded English in components.** Use the `ui` i18n namespace.

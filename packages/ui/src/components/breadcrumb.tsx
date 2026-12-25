@@ -35,7 +35,7 @@ export function BreadcrumbList({ className, ...props }: BreadcrumbListProps): Re
   return (
     <ol
       data-slot="breadcrumb-list"
-      className={cn('flex flex-wrap items-center gap-1.5 font-body text-label font-light wrap-break-word text-foreground', className)}
+      className={cn('flex flex-wrap items-center gap-1.5 font-mono text-mono font-normal wrap-break-word text-foreground', className)}
       {...props}
     />
   )
@@ -84,7 +84,7 @@ export function BreadcrumbHome({ className, ...props }: BreadcrumbHomeProps): Re
   const { t } = useTranslation('ui')
   return (
     <BreadcrumbLink data-slot="breadcrumb-home" aria-label={t('breadcrumb.home')} className={cn('min-w-6 justify-center rounded-md', className)} {...props}>
-      <House aria-hidden="true" strokeWidth={1.5} absoluteStrokeWidth className="size-4" />
+      <House aria-hidden="true" strokeWidth={2} absoluteStrokeWidth className="size-4" />
     </BreadcrumbLink>
   )
 }
@@ -94,14 +94,7 @@ export function BreadcrumbHome({ className, ...props }: BreadcrumbHomeProps): Re
  * @renders `<span>`
  */
 export function BreadcrumbPage({ className, ...props }: BreadcrumbPageProps): ReactElement {
-  return (
-    <span
-      data-slot="breadcrumb-page"
-      aria-current="page"
-      className={cn('min-w-0 rounded-md bg-(--secondary-on-card) px-2 py-0.5 font-medium', className)}
-      {...props}
-    />
-  )
+  return <span data-slot="breadcrumb-page" aria-current="page" className={cn('min-w-0 font-bold', className)} {...props} />
 }
 
 /** Every prop of `<li>`. */
@@ -114,7 +107,7 @@ export type BreadcrumbSeparatorProps = ComponentProps<'li'>
 export function BreadcrumbSeparator({ className, children, ...props }: BreadcrumbSeparatorProps): ReactElement {
   return (
     <li data-slot="breadcrumb-separator" role="presentation" aria-hidden="true" className={cn('[&>svg]:size-3.5', className)} {...props}>
-      {children ?? <ChevronRight className="rtl:rotate-180" />}
+      {children ?? <ChevronRight strokeWidth={2} absoluteStrokeWidth className="rtl:rotate-180" />}
     </li>
   )
 }

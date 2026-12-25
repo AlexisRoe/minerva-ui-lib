@@ -13,22 +13,35 @@
     background-color: var(--background);
     color: var(--foreground);
     font-family: var(--font-body);
-    font-weight: 300;
+    font-weight: 400;
+    /* A device without Arial Black shows its real bold, never a smeared one. */
+    font-synthesis-weight: none;
   }
 
-  /* Focus on Paper: 2px Ink outline, 2px offset (spec 5.3). */
+  /* Lucide draws round ends and corners. Square ones match the type and the edges (ADR 0044). */
+  .lucide {
+    stroke-linecap: square;
+    stroke-linejoin: miter;
+  }
+
+  .lucide rect {
+    rx: 0;
+    ry: 0;
+  }
+
+  /* Focus on the light ground: 2px Ink outline, 2px offset (spec 5.3). */
   :focus-visible {
     outline: 2px solid var(--ring);
     outline-offset: 2px;
   }
 
-  /* Focus on Midnight: a stack of rings. The transparent outline stays for forced colours. */
+  /* Focus on the dark ground: a stack of rings. The transparent outline stays for forced colours. */
   [data-ground='night'] :focus-visible {
     outline-color: transparent;
     box-shadow: var(--focus-ring-night);
   }
 
-  /* Invalid field: a 2px ring in the error colour inside the control (spec 5.3, ADR 0023). On Midnight it joins the focus ring. */
+  /* Invalid field: a 2px ring in the error colour inside the control (spec 5.3, ADR 0023). On the dark ground it joins the focus ring. */
   [aria-invalid='true'] {
     box-shadow: inset 0 0 0 2px var(--destructive);
   }

@@ -40,9 +40,9 @@ function Variants() {
   )
 }
 
-/** Each variant on Paper, on the ground and on a white card (all three look the same there). */
+/** Each variant on the light ground, on the ground and on a white card (all three look the same there). */
 export const OnPaper = meta.story({
-  name: 'Variants on Paper',
+  name: 'Variants, light',
   tags: ['test-only'],
   globals: { ground: 'paper' },
   render: () => (
@@ -59,15 +59,14 @@ export const OnPaper = meta.story({
     // Secondary is white with an Ink border, on the ground and on a card.
     for (const button of within(canvasElement).getAllByRole('button', { name: 'View findings' })) {
       await expect(getComputedStyle(button).backgroundColor).toBe('rgb(255, 255, 255)')
-      await expect(getComputedStyle(button).boxShadow).toContain('rgb(36, 36, 36) 0px 0px 0px 1px inset')
+      await expect(getComputedStyle(button).boxShadow).toContain('rgb(0, 0, 0) 0px 0px 0px 1px inset')
       await expect(button.getBoundingClientRect().height).toBe(buttons[0]?.getBoundingClientRect().height)
     }
   },
 })
 
 /**
- * Hover lightens the fill and pressing moves the button down 1px, as in shadcn. The gradient sits
- * on its flat colour, so the hover colour fades in without passing through transparent.
+ * Hover lightens the fill and pressing moves the button down 1px, as in shadcn.
  */
 export const Hover = meta.story({
   tags: ['test-only'],
@@ -76,16 +75,15 @@ export const Hover = meta.story({
     onClick.mockClear()
     const button = within(canvasElement).getByRole('button', { name: 'Report email' })
     await expect(getComputedStyle(button).cursor).toBe('pointer')
-    // Under the gradient: Ink, not transparent. A transparent base made the label flicker.
-    await expect(getComputedStyle(button).backgroundColor).toBe('rgb(36, 36, 36)')
+    await expect(getComputedStyle(button).backgroundColor).toBe('rgb(0, 0, 0)')
     await userEvent.click(button)
     await expect(onClick).toHaveBeenCalledTimes(1)
   },
 })
 
-/** In a Midnight view the same variants are violet, white-edged and plain. You write no other code. */
+/** In the dark mode the same variants are white, white-edged and plain. You write no other code. */
 export const OnMidnight = meta.story({
-  name: 'Variants on Midnight',
+  name: 'Variants, dark',
   globals: { ground: 'night' },
   render: () => (
     <div className="flex flex-wrap items-center gap-2.5 rounded-xl bg-card p-6">
@@ -96,17 +94,17 @@ export const OnMidnight = meta.story({
   ),
   play: async ({ canvasElement }) => {
     const primary = within(canvasElement).getByRole('button', { name: 'Report email' })
-    await expect(getComputedStyle(primary).backgroundImage).toContain('rgb(99, 73, 234)')
+    await expect(getComputedStyle(primary).backgroundColor).toBe('rgb(255, 255, 255)')
     await expect(getComputedStyle(primary).boxShadow).toBe('none')
     const secondary = within(canvasElement).getByRole('button', { name: 'View findings' })
-    await expect(getComputedStyle(secondary).backgroundColor).toBe('rgb(21, 20, 46)')
+    await expect(getComputedStyle(secondary).backgroundColor).toBe('rgb(20, 20, 20)')
     await expect(getComputedStyle(secondary).boxShadow).toContain('rgb(255, 255, 255) 0px 0px 0px 1px inset')
     // Every variant shows the night focus ring (spec 6.1, rule 5).
     for (const button of within(canvasElement).getAllByRole('button')) {
       await userEvent.tab()
       await expect(button).toHaveFocus()
-      // The gap covers the inner 2px, so 2px of the line can be seen, as on Paper.
-      await expect(getComputedStyle(button).boxShadow).toContain('rgb(43, 37, 75) 0px 0px 0px 2px, rgb(194, 146, 255) 0px 0px 0px 4px')
+      // The gap covers the inner 2px, so 2px of the line can be seen, as on the light ground.
+      await expect(getComputedStyle(button).boxShadow).toContain('rgb(10, 10, 10) 0px 0px 0px 2px, rgb(255, 255, 255) 0px 0px 0px 4px')
     }
   },
 })

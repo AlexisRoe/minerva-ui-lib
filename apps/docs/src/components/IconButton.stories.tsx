@@ -127,7 +127,7 @@ export const Destructive = meta.story({
     await userEvent.click(within(canvasElement).getByRole('button', { name: 'Delete email' }))
     const dialog = await screen.findByRole('alertdialog', { name: 'Delete this email?' })
     const remove = within(dialog).getByRole('button', { name: 'Delete email' })
-    await expect(getComputedStyle(remove).backgroundColor).toBe('rgb(198, 40, 40)')
+    await expect(getComputedStyle(remove).backgroundColor).toBe('rgb(200, 30, 30)')
     // Focus starts on the harmless answer.
     await waitFor(() => expect(within(dialog).getByRole('button', { name: 'Keep email' })).toHaveFocus())
   },
@@ -140,7 +140,7 @@ export const Disabled = meta.story({
       <IconButton disabled aria-label="Copy report" aria-describedby="copy-reason">
         <CopyIcon />
       </IconButton>
-      <p id="copy-reason" className="font-body text-label font-light">
+      <p id="copy-reason" className="font-body text-label font-normal">
         You can copy the report when the check is done.
       </p>
     </div>
@@ -152,16 +152,16 @@ export const Disabled = meta.story({
   },
 })
 
-/** The same button in a Midnight view. */
-export const OnMidnight = OnPaper.extend({ name: 'On Midnight', globals: { ground: 'night' } })
+/** The same button in the dark mode. */
+export const OnMidnight = OnPaper.extend({ name: 'Dark', globals: { ground: 'night' } })
 
 /** All of them together, with the keyboard. */
 export const AllOnPaper = meta.story({
-  name: 'All on Paper',
+  name: 'All, light',
   tags: ['test-only'],
   globals: { ground: 'paper' },
   render: () => <Example />,
   play: async ({ canvasElement }) => check(canvasElement),
 })
 
-export const AllOnMidnight = AllOnPaper.extend({ name: 'All on Midnight', globals: { ground: 'night' } })
+export const AllOnMidnight = AllOnPaper.extend({ name: 'All, dark', globals: { ground: 'night' } })

@@ -49,7 +49,7 @@ export function EmptyStateMedia({ className, ...props }: EmptyStateMediaProps): 
       data-slot="empty-state-media"
       aria-hidden="true"
       className={cn(
-        'mb-2 flex shrink-0 items-center justify-center [&_svg]:size-12 [&_svg_*]:[stroke-width:1.5px] [&_svg_*]:[vector-effect:non-scaling-stroke]',
+        'mb-2 flex size-14 shrink-0 items-center justify-center ring-1 ring-border [&_svg]:size-6 [&_svg_*]:[stroke-width:2px] [&_svg_*]:[vector-effect:non-scaling-stroke]',
         className,
       )}
       {...props}

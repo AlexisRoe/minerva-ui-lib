@@ -24,7 +24,7 @@ export const OnPaper = meta.story({
   name: 'In a sentence',
   globals: { ground: 'paper' },
   render: () => (
-    <div className="flex w-72 flex-col gap-4 font-body text-body font-light">
+    <div className="flex w-72 flex-col gap-4 font-body text-body font-normal">
       <p>
         The header <Code>Reply-To</Code> names another address.
       </p>
@@ -49,9 +49,9 @@ export const FromAnEmail = meta.story({
   ),
 })
 
-/** The same values in a Midnight view, where people examine an email. */
+/** The same values in the dark mode. */
 export const OnMidnight = OnPaper.extend({
-  name: 'On Midnight',
+  name: 'Dark',
   globals: { ground: 'night' },
   play: async ({ canvasElement }) => check(canvasElement),
 })

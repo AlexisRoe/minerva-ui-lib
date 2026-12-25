@@ -63,7 +63,7 @@ export const OpenAtFirst = meta.story({
 export const Plain = meta.story({
   name: 'Plain, with a button',
   render: () => (
-    <Collapsible variant="plain" className="w-72 font-body text-body font-light">
+    <Collapsible variant="plain" className="w-72 font-body text-body font-normal">
       <CollapsibleTrigger render={<Button variant="secondary" />}>
         Technical details
         <CollapsibleArrow />
@@ -87,7 +87,7 @@ export const Raised = meta.story({
       <h2>
         <CollapsibleTrigger className="flex flex-col gap-3">
           <span className="flex w-full items-center justify-between gap-3">
-            <span className="text-lead font-medium">Payroll report</span>
+            <span className="text-lead font-bold">Payroll report</span>
             <span className="flex items-center gap-2">
               <Badge variant="secondary">Closed</Badge>
               <CollapsibleArrow />
@@ -107,7 +107,7 @@ export const Raised = meta.story({
       const element = slot(canvasElement, 'collapsible-arrow')
       return element && getComputedStyle(element).rotate
     }
-    await expectMeasures(slot(canvasElement, 'collapsible'), { radius: '16px' })
+    await expectMeasures(slot(canvasElement, 'collapsible'), { radius: '0px' })
     // The whole head is the button, up to the edges of the card.
     await expect(trigger.getBoundingClientRect().width).toBe(slot(canvasElement, 'collapsible')?.getBoundingClientRect().width)
     await expect(arrow()).toBe('none')
@@ -125,8 +125,8 @@ export const Raised = meta.story({
   },
 })
 
-/** The raised card in a Midnight view. */
-export const RaisedOnMidnight = Raised.extend({ name: 'Raised on Midnight', globals: { ground: 'night' } })
+/** The raised card in the dark mode. */
+export const RaisedOnMidnight = Raised.extend({ name: 'Raised, dark', globals: { ground: 'night' } })
 
 /** Open, disabled, and one collapsible in another: each arrow follows its own trigger only. */
 export const RaisedStates = meta.story({
@@ -172,9 +172,9 @@ export const RaisedStates = meta.story({
   },
 })
 
-/** The same card in a Midnight view. */
+/** The same card in the dark mode. */
 export const OnMidnight = OnPaper.extend({
-  name: 'Technical details on Midnight',
+  name: 'Technical details, dark',
   globals: { ground: 'night' },
   play: async ({ canvasElement }) => check(canvasElement),
 })

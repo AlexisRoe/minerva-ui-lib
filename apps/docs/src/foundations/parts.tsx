@@ -11,7 +11,6 @@ export {
   colors,
   contrastPairs,
   fonts,
-  gradients,
   radius,
   semantic,
   shadows,
@@ -19,6 +18,7 @@ export {
   surfaces,
   text,
   tracking,
+  weights,
 } from '../../../../packages/ui/src/lib/tokens.ts'
 
 /** Pairs allowed below WCAG AA. The list may be empty, so its type is written here. */
@@ -43,7 +43,7 @@ export function Table({ label, head, children }: { label: string; head: string[]
         <thead>
           <tr>
             {head.map((h) => (
-              <th key={h} scope="col" className="border-b border-border p-3 font-ui font-semibold">
+              <th key={h} scope="col" className="border-b border-border p-3 font-body font-bold">
                 {h}
               </th>
             ))}
@@ -56,7 +56,7 @@ export function Table({ label, head, children }: { label: string; head: string[]
 }
 
 export function Cell({ children, mono = false }: { children: ReactNode; mono?: boolean }): ReactNode {
-  return <td className={`border-b border-border p-3 align-top ${mono ? 'font-mono font-semibold text-caption' : ''}`}>{children}</td>
+  return <td className={`border-b border-border p-3 align-top ${mono ? 'font-mono font-bold text-caption' : ''}`}>{children}</td>
 }
 
 /** A decorative sample. The row beside it names the token. */

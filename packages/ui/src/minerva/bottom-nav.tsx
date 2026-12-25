@@ -24,7 +24,7 @@ export function BottomNav({ className, children, ...props }: BottomNavProps): Re
       aria-label={t('bottomNav.label')}
       className={cn(
         // Above the line that some phones draw at the bottom of the screen.
-        'sticky bottom-[max(--spacing(2),env(safe-area-inset-bottom))] z-40 rounded-xl bg-card [--behind:var(--card)] p-2 text-card-foreground shadow-card ring-1 ring-border',
+        'sticky bottom-[max(--spacing(2),env(safe-area-inset-bottom))] z-40 rounded-xl bg-card [--behind:var(--card)] p-2 text-card-foreground shadow-raised ring-1 ring-border',
         className,
       )}
       {...props}
@@ -53,13 +53,13 @@ export function BottomNavItem({ icon, active = false, className, children, ...pr
         data-slot="bottom-nav-item"
         aria-current={active ? 'page' : undefined}
         className={cn(
-          'group/place flex min-h-11 flex-col items-center gap-1 rounded-lg py-1 text-center font-body text-caption no-underline aria-[current]:font-medium',
+          'group/place flex min-h-11 flex-col items-center gap-1 rounded-lg py-1 text-center font-body text-caption no-underline aria-[current]:font-bold',
           'in-data-[ground=night]:focus-visible:shadow-focus-ring-night',
           className,
         )}
         {...props}
       >
-        <span className="flex h-7 w-12 items-center justify-center rounded-full transition-colors duration-120 group-hover/place:bg-(--secondary-on-card) group-aria-[current]/place:bg-(--secondary-on-card)">
+        <span className="flex h-7 w-12 items-center justify-center transition-colors duration-120 group-hover/place:bg-accent group-aria-[current]/place:bg-foreground group-aria-[current]/place:text-background">
           {icon}
         </span>
         {children}

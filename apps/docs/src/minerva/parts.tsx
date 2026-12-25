@@ -42,7 +42,7 @@ function Sections({ current, column = false }: { current: SectionName | undefine
   )
 }
 
-/** On Midnight the one primary button belongs to the suggested action, so `report` leaves this one out. */
+/** Where the page has a primary button of its own, `report` leaves this one out. */
 export function Navigation({ current, report = true }: { current?: SectionName; report?: boolean }): ReactElement {
   return (
     <SiteNav>

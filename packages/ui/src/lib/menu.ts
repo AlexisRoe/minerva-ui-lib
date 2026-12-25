@@ -1,4 +1,5 @@
 import { cn } from './cn.ts'
+import { nameClass } from './label.ts'
 import { popupClass } from './overlay.tsx'
 
 /* Shared by DropdownMenu and ContextMenu. Rows match Select's options. */
@@ -11,7 +12,7 @@ export const menuClass: string = cn(
 
 const row = cn(
   'relative flex cursor-default items-center gap-2 rounded-md py-1.5 select-none pointer-coarse:min-h-11',
-  'font-body text-body font-light -outline-offset-2 data-highlighted:bg-accent data-highlighted:[--muted-foreground:var(--accent-foreground)] data-disabled:pointer-events-none data-disabled:opacity-50 data-inset:pl-8',
+  'font-body text-label font-normal -outline-offset-2 data-highlighted:bg-accent data-highlighted:[--muted-foreground:var(--accent-foreground)] data-disabled:pointer-events-none data-disabled:opacity-50 data-inset:pl-8',
   '[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*=size-])]:size-4',
 )
 
@@ -24,8 +25,8 @@ export const menuCheckClass: string = cn(row, 'pr-8 pl-2')
 /** The place of the check mark in a chosen row. */
 export const menuIndicatorClass = 'absolute right-2 flex size-4 items-center justify-center'
 /** The name of a group of rows. */
-export const menuLabelClass = 'px-2 py-1.5 font-body text-caption font-medium text-muted-foreground data-inset:pl-8'
+export const menuLabelClass: string = `${nameClass} px-2 py-1.5 text-muted-foreground data-inset:pl-8`
 /** The line between two groups. */
 export const menuSeparatorClass = '-mx-1 my-1 h-px bg-border'
 /** The key at the end of a row. */
-export const menuShortcutClass = 'ml-auto pl-4 font-body text-caption text-muted-foreground'
+export const menuShortcutClass = 'ml-auto pl-4 font-mono text-caption text-muted-foreground'

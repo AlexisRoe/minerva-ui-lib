@@ -4,7 +4,7 @@ import { cn } from '../lib/cn.ts'
 /*
  * shadcn has no Heading; its typography page styles plain elements. The level is for the outline of
  * the page, the size for the eye, so they are set apart. The display face stops at 20px: `lead`, the
- * 18px card heading, is Inter Light (DESIGN.md, Typography).
+ * 18px card heading, is the bold of the text face. The two website sizes are in capitals (ADR 0044).
  */
 
 /** The place of a heading in the outline of the page, as in `<h1>` to `<h6>`. */
@@ -13,13 +13,13 @@ export type HeadingLevel = 1 | 2 | 3 | 4 | 5 | 6
 export type HeadingSize = 'display' | 'display-alt' | 'h2' | 'h3' | 'quote' | 'title' | 'lead'
 
 const sizes: Record<HeadingSize, string> = {
-  display: 'font-display text-display font-semibold',
-  'display-alt': 'font-display text-display-alt font-semibold',
-  h2: 'font-display text-h2 font-semibold',
-  h3: 'font-display text-h3 font-semibold',
-  quote: 'font-display text-quote font-semibold',
-  title: 'font-display text-title font-semibold',
-  lead: 'font-body text-lead font-light',
+  display: 'font-display text-display font-black uppercase',
+  'display-alt': 'font-display text-display-alt font-black uppercase',
+  h2: 'font-display text-h2 font-black',
+  h3: 'font-display text-h3 font-black',
+  quote: 'font-display text-quote font-black',
+  title: 'font-display text-title font-black',
+  lead: 'font-body text-lead font-bold',
 }
 
 /* The breakpoints are the ones the website layout changes at. Nothing goes below `h3`: the smaller sizes fit a phone as they are. */

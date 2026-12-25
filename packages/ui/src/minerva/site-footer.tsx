@@ -20,7 +20,7 @@ export function SiteFooter({ className, ...props }: SiteFooterProps): ReactEleme
   return (
     <footer
       data-slot="site-footer"
-      className={cn('grid gap-12 font-body text-label font-light text-foreground lg:grid-cols-[1fr_3fr]', className)}
+      className={cn('grid gap-12 font-body text-label font-normal text-foreground lg:grid-cols-[1fr_3fr]', className)}
       {...props}
     />
   )
@@ -82,7 +82,7 @@ export type SiteFooterTitleProps = ComponentProps<'h2'>
  * @renders `<h2>`
  */
 export function SiteFooterTitle({ className, ...props }: SiteFooterTitleProps): ReactElement {
-  return <h2 data-slot="site-footer-title" id={use(ColumnContext)} className={cn('font-medium', className)} {...props} />
+  return <h2 data-slot="site-footer-title" id={use(ColumnContext)} className={cn('font-bold', className)} {...props} />
 }
 
 /** Every prop of `<ul>`. */
@@ -109,7 +109,7 @@ export function SiteFooterLink({ className, ...props }: SiteFooterLinkProps): Re
   return (
     <SafeLink
       data-slot="site-footer-link"
-      className={cn('inline-flex min-h-6 items-center text-anchor no-underline hover:underline pointer-coarse:min-h-11', className)}
+      className={cn('inline-flex min-h-6 items-center text-foreground no-underline hover:underline pointer-coarse:min-h-11', className)}
       {...props}
     />
   )

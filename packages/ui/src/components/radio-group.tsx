@@ -5,8 +5,7 @@ import { withClassName } from '../lib/cn.ts'
 
 /*
  * Adapted from shadcn's base-nova RadioGroup (shadcn 4.24.1). As in Checkbox, the selected fill is
- * `foreground`, not `primary`: on Midnight `primary` is violet, which marks the suggested next step
- * only (DESIGN.md, Colour). The ::after box enlarges the target: 40 by 32px, and 44px
+ * `foreground`, the reversed ground (DESIGN.md, Colors). The ::after box enlarges the target: 40 by 32px, and 44px
  * on a coarse pointer (spec 6.1, rule 5). When invalid, each option shows the ring; `shadow-none`
  * keeps it off the group.
  */

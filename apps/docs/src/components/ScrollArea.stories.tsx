@@ -13,7 +13,7 @@ const weeks = Array.from({ length: 12 }, (_, i) => `Week ${i + 1}`)
 
 function Example() {
   return (
-    <div className="flex w-72 flex-col gap-6 font-body text-label font-light">
+    <div className="flex w-72 flex-col gap-6 font-body text-label font-normal">
       <ScrollArea aria-label="Senders" className="h-40 rounded-lg bg-card shadow-card">
         <ul className="flex flex-col gap-2 p-3">
           {senders.map((sender) => (
@@ -58,7 +58,7 @@ async function check(canvasElement: HTMLElement): Promise<void> {
 export const Vertical = meta.story({
   name: 'A long list',
   render: () => (
-    <ScrollArea aria-label="Senders" className="h-40 w-72 rounded-lg bg-card font-body text-label font-light shadow-card">
+    <ScrollArea aria-label="Senders" className="h-40 w-72 rounded-lg bg-card font-body text-label font-normal shadow-card">
       <ul className="flex flex-col gap-2 p-3">
         {senders.map((sender) => (
           <li key={sender}>{sender}</li>
@@ -72,7 +72,7 @@ export const Vertical = meta.story({
 export const Horizontal = meta.story({
   name: 'Sideways',
   render: () => (
-    <ScrollArea aria-label="Weeks" className="w-72 rounded-lg bg-card font-body text-label font-light shadow-card">
+    <ScrollArea aria-label="Weeks" className="w-72 rounded-lg bg-card font-body text-label font-normal shadow-card">
       <div className="flex w-max gap-4 p-3 pb-4">
         {weeks.map((week) => (
           <span key={week}>{week}</span>
@@ -86,16 +86,16 @@ export const Horizontal = meta.story({
 /** A list, a row, and a box where everything fits. */
 export const OnPaper = meta.story({
   tags: ['test-only'],
-  name: 'On Paper',
+  name: 'Light',
   globals: { ground: 'paper' },
   render: () => <Example />,
   play: async ({ canvasElement }) => check(canvasElement),
 })
 
-/** The same three boxes on Midnight. */
+/** The same three boxes on the dark ground. */
 export const OnMidnight = OnPaper.extend({
   tags: ['test-only'],
-  name: 'On Midnight',
+  name: 'Dark',
   globals: { ground: 'night' },
   play: async ({ canvasElement }) => check(canvasElement),
 })

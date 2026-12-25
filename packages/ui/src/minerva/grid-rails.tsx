@@ -2,7 +2,7 @@ import type { ComponentProps, ReactElement } from 'react'
 import { cn } from '../lib/cn.ts'
 
 /*
- * For websites (DESIGN.md, Choose the layout): the grid is drawn. Two hairline rails run along the content column, and a small
+ * For websites (DESIGN.md, Choose the layout): the grid is drawn. Two thin rails run along the content column, and a small
  * plus stands where a section rule crosses them. All of it is decoration, so it is hidden from screen
  * readers and never catches the pointer. The column is Container's.
  */
@@ -18,14 +18,14 @@ export function GridRails({ className, ...props }: GridRailsProps): ReactElement
   return (
     <div data-slot="grid-rails" {...props} aria-hidden="true" className={cn('pointer-events-none absolute inset-0', className)}>
       <div className="relative mx-auto h-full max-w-7xl">
-        <div data-slot="grid-rail" className="absolute inset-y-0 left-0 w-px bg-border" />
-        <div data-slot="grid-rail" className="absolute inset-y-0 right-0 w-px bg-border" />
+        <div data-slot="grid-rail" className="absolute inset-y-0 left-0 w-px bg-border-quiet" />
+        <div data-slot="grid-rail" className="absolute inset-y-0 right-0 w-px bg-border-quiet" />
       </div>
     </div>
   )
 }
 
-/** A plus with arms of 4px around the crossing of two hairlines. */
+/** A plus with arms of 4px around the crossing of two lines. */
 function Cross({ className }: { className: string }): ReactElement {
   return (
     <div data-slot="grid-cross" className={cn('absolute -top-1 size-[9px] text-muted-foreground', className)}>

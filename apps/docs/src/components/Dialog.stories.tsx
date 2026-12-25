@@ -21,7 +21,7 @@ async function openWithKeyboard(canvasElement: HTMLElement): Promise<HTMLElement
 
 /** Asks before a step with consequences. The title is the question, and each button says what it does. */
 export const OnPaper = meta.story({
-  name: 'Confirm on Paper',
+  name: 'Confirm, light',
   globals: { ground: 'paper' },
   render: () => (
     <Dialog>
@@ -57,16 +57,16 @@ export const OnPaper = meta.story({
   },
 })
 
-/** The same dialog, opened from a Midnight view. It follows the ground by itself. */
+/** The same dialog, opened in the dark mode. It follows the ground by itself. */
 export const OnMidnight = OnPaper.extend({
-  name: 'Confirm on Midnight',
+  name: 'Confirm, dark',
   globals: { ground: 'night' },
   play: async ({ canvasElement }) => {
     const dialog = await openWithKeyboard(canvasElement)
-    await expect(getComputedStyle(dialog).backgroundColor).toBe('rgb(21, 20, 46)')
+    await expect(getComputedStyle(dialog).backgroundColor).toBe('rgb(20, 20, 20)')
     const backdrop = document.querySelector('[data-slot="dialog-overlay"]')
     await expect(backdrop).not.toBeNull()
-    await expect(getComputedStyle(backdrop as Element).backgroundColor).toBe('rgba(0, 0, 0, 0.6)')
+    await expect(getComputedStyle(backdrop as Element).backgroundColor).toBe('rgba(0, 0, 0, 0.7)')
     await userEvent.click(within(dialog).getByRole('button', { name: 'Keep in quarantine' }))
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
   },
@@ -75,7 +75,7 @@ export const OnMidnight = OnPaper.extend({
 /** Left open, so axe and the contrast check run on the panel and backdrop (they run after play). */
 export const OpenOnPaper = OnPaper.extend({
   tags: ['test-only'],
-  name: 'Open on Paper',
+  name: 'Open, light',
   globals: { ground: 'paper' },
   play: async ({ canvasElement }) => {
     await openWithKeyboard(canvasElement)
@@ -84,7 +84,7 @@ export const OpenOnPaper = OnPaper.extend({
 
 export const OpenOnMidnight = OnPaper.extend({
   tags: ['test-only'],
-  name: 'Open on Midnight',
+  name: 'Open, dark',
   globals: { ground: 'night' },
   play: async ({ canvasElement }) => {
     await openWithKeyboard(canvasElement)
@@ -251,32 +251,32 @@ export const AlertConfirmed = meta.story({
 /** Left open, so axe and the contrast check run on it. Error red with a white label (ADR 0024). */
 export const AlertOnPaper = meta.story({
   tags: ['test-only'],
-  name: 'Alert on Paper',
+  name: 'Alert, light',
   globals: { ground: 'paper' },
   render: () => <DeleteDialog />,
   play: async ({ canvasElement }) => {
     const remove = within(await openAlert(canvasElement)).getByRole('button', { name: 'Delete email' })
-    await expect(getComputedStyle(remove).backgroundColor).toBe('rgb(198, 40, 40)')
+    await expect(getComputedStyle(remove).backgroundColor).toBe('rgb(200, 30, 30)')
     await expect(getComputedStyle(remove).color).toBe('rgb(255, 255, 255)')
   },
 })
 
-/** Night Error with a Night Card label, and the night focus ring on both buttons. */
+/** Night Error with a dark label, and the night focus ring on both buttons. */
 export const AlertOnMidnight = meta.story({
   tags: ['test-only'],
-  name: 'Alert on Midnight',
+  name: 'Alert, dark',
   globals: { ground: 'night' },
   render: () => <DeleteDialog />,
   play: async ({ canvasElement }) => {
     const dialog = await openAlert(canvasElement)
     const keep = within(dialog).getByRole('button', { name: 'Keep email' })
     const remove = within(dialog).getByRole('button', { name: 'Delete email' })
-    await expect(getComputedStyle(remove).backgroundColor).toBe('rgb(249, 112, 102)')
-    await expect(getComputedStyle(remove).color).toBe('rgb(21, 20, 46)')
+    await expect(getComputedStyle(remove).backgroundColor).toBe('rgb(255, 122, 112)')
+    await expect(getComputedStyle(remove).color).toBe('rgb(10, 10, 10)')
     await waitFor(() => expect(keep).toHaveFocus())
-    await expect(getComputedStyle(keep).boxShadow).toContain('rgb(194, 146, 255) 0px 0px 0px 4px')
+    await expect(getComputedStyle(keep).boxShadow).toContain('rgb(255, 255, 255) 0px 0px 0px 4px')
     await userEvent.tab()
-    await expect(getComputedStyle(remove).boxShadow).toContain('rgb(194, 146, 255) 0px 0px 0px 4px')
+    await expect(getComputedStyle(remove).boxShadow).toContain('rgb(255, 255, 255) 0px 0px 0px 4px')
   },
 })
 

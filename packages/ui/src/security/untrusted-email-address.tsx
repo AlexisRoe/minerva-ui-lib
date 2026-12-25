@@ -46,7 +46,7 @@ export function UntrustedEmailAddress(props: UntrustedEmailAddressProps): ReactE
     <span
       data-slot="untrusted-email-address"
       data-punycode={punycode || undefined}
-      className={cn('inline-flex max-w-full flex-col items-start gap-1.5 wrap-anywhere', className)}
+      className={cn('inline-flex max-w-full flex-col items-start gap-1.5 tracking-normal normal-case wrap-anywhere', className)}
       {...rest}
     >
       {/* Addresses read left to right. The part before @ is isolated, so it cannot move the domain. */}

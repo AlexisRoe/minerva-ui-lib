@@ -4,8 +4,7 @@ import { cn } from '../lib/cn.ts'
 
 /*
  * Adapted from shadcn's base-nova Bubble (shadcn 4.24.1). Changes from shadcn:
- * - `default` is the ground reversed, as in Badge, and not the primary fill: violet on Midnight marks
- *   the suggested next step (DESIGN.md).
+ * - `default` is the ground reversed, as in Badge, and not the primary fill (DESIGN.md, Colors).
  * - In `destructive` the words keep the full ink, as in Alert (ADR 0029).
  * - No `tinted` variant: it mixes a colour that is no token. No BubbleReactions.
  */
@@ -63,7 +62,7 @@ export function BubbleContent({ className, render, ref, ...props }: BubbleConten
     'data-slot': 'bubble-content',
     ...props,
     className: cn(
-      'w-fit max-w-full min-w-0 rounded-xl px-4 py-2 font-body text-body font-light wrap-anywhere text-foreground no-underline group-data-[align=end]/bubble:self-end',
+      'w-fit max-w-full min-w-0 rounded-xl px-4 py-2 font-body text-body font-normal wrap-anywhere text-foreground no-underline group-data-[align=end]/bubble:self-end',
       'group-data-[variant=default]/bubble:bg-foreground group-data-[variant=default]/bubble:text-background',
       'group-data-[variant=secondary]/bubble:bg-(--secondary-on-card)',
       'group-data-[variant=muted]/bubble:bg-muted',

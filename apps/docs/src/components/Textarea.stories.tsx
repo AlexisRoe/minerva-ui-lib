@@ -27,7 +27,7 @@ export const OnPaper = meta.story({
     await expect(note.tagName).toBe('TEXTAREA')
     await expect(note).toHaveAccessibleDescription('The reporter reads this in their feedback.')
     await expect(getComputedStyle(note).fontSize).toBe('16px')
-    await expect(getComputedStyle(note).borderTopLeftRadius).toBe('12px')
+    await expect(getComputedStyle(note).borderTopLeftRadius).toBe('0px')
     const before = note.offsetHeight
     await userEvent.tab()
     await expect(note).toHaveFocus()
@@ -54,7 +54,7 @@ export const Invalid = meta.story({
     const note = within(canvasElement).getByRole('textbox', { name: 'Note for the reporter' })
     await expect(note).toHaveAttribute('aria-invalid', 'true')
     await expect(note).toHaveAccessibleDescription(/Check this: Write at least one sentence/)
-    await expect(getComputedStyle(note).boxShadow).toBe('rgb(198, 40, 40) 0px 0px 0px 2px inset')
+    await expect(getComputedStyle(note).boxShadow).toBe('rgb(200, 30, 30) 0px 0px 0px 2px inset')
   },
 })
 
@@ -98,13 +98,13 @@ export const Limited = meta.story({
   },
 })
 
-/** The same field in a Midnight view. */
+/** The same field in the dark mode. */
 export const OnMidnight = OnPaper.extend({
-  name: 'On Midnight',
+  name: 'Dark',
   globals: { ground: 'night' },
   play: async ({ canvasElement }) => {
     const note = within(canvasElement).getByRole('textbox', { name: 'Note for the reporter' })
-    await expect(getComputedStyle(note).backgroundColor).toBe('rgb(21, 20, 46)')
+    await expect(getComputedStyle(note).backgroundColor).toBe('rgb(20, 20, 20)')
     await expect(getComputedStyle(note).color).toBe('rgb(255, 255, 255)')
   },
 })

@@ -1,4 +1,3 @@
-import { useGround } from 'minerva-ui-lib/app'
 import { Button } from 'minerva-ui-lib/components/button'
 import { DescriptionDetails, DescriptionItem, DescriptionList, DescriptionTerm } from 'minerva-ui-lib/components/description-list'
 import { Heading } from 'minerva-ui-lib/components/heading'
@@ -7,9 +6,9 @@ import { EmailSummaryCard } from 'minerva-ui-lib/minerva/email-summary-card'
 import { useState } from 'react'
 import { expect, screen, userEvent, within } from 'storybook/test'
 import preview from '../../.storybook/preview.tsx'
-import { expectView, onMidnight, PageFrame, parcel, useUndoToast, viewParameters } from './frame.tsx'
+import { atWidth, expectView, PageFrame, parcel, useUndoToast, viewParameters } from './frame.tsx'
 
-const meta = preview.meta({ title: 'Views/Release an email (concept)', parameters: { grounds: ['night'], ...viewParameters } })
+const meta = preview.meta({ title: 'Views/Release an email (concept)', parameters: { grounds: ['paper', 'night'], ...viewParameters } })
 
 const consequences = [
   { term: 'Goes back to', details: '12 inboxes' },
@@ -62,7 +61,6 @@ function Decision() {
 }
 
 function View() {
-  useGround('night')
   return (
     <PageFrame current="/quarantine/4711" trail={{ label: 'Quarantine', href: '/quarantine', here: 'Email 4711' }}>
       <Decision />
@@ -70,13 +68,13 @@ function View() {
   )
 }
 
-export const Wide = meta.story({ name: 'At 1280px', globals: onMidnight.wide, render: () => <View />, play: () => expectView(1280) })
-export const Narrow = meta.story({ name: 'At 320px', globals: onMidnight.narrow, render: () => <View />, play: () => expectView(320) })
+export const Wide = meta.story({ name: 'At 1280px', globals: atWidth.wide, render: () => <View />, play: () => expectView(1280) })
+export const Narrow = meta.story({ name: 'At 320px', globals: atWidth.narrow, render: () => <View />, play: () => expectView(320) })
 
 /** Left with the toast open, so axe checks it too. */
 export const Released = meta.story({
   name: 'Released, undone, released',
-  globals: onMidnight.narrow,
+  globals: atWidth.narrow,
   render: () => <View />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)

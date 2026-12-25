@@ -73,9 +73,9 @@ export const Small = meta.story({
   ),
 })
 
-/** The same card in a Midnight view. */
+/** The same card in the dark mode. */
 export const OnMidnight = OnPaper.extend({
-  name: 'On Midnight',
+  name: 'Dark',
   globals: { ground: 'night' },
   play: async ({ canvasElement }) => check(canvasElement),
 })

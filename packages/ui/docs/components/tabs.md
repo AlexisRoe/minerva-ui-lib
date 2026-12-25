@@ -53,7 +53,7 @@ Props of `TabsList`:
 
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
-| `variant` | `'default' \| 'line'` | `'default'` | `default` is a track with a raised active tab. `line` underlines the active tab. |
+| `variant` | `'default' \| 'line'` | `'default'` | `default` is a row inside an edge, with the active tab reversed. `line` underlines the active tab. |
 | `fullWidth` | `boolean` | `false` | Takes the whole width, and gives every tab the same share. For a few short labels. |
 | `activateOnFocus` | `boolean` | `false` | Opens a tab as soon as the arrow keys reach it. Otherwise Enter or Space opens it. |
 

@@ -45,7 +45,7 @@ function Fields() {
             <InputGroupButton size="icon-sm" aria-label="Dictate" className="ml-auto">
               <MicIcon />
             </InputGroupButton>
-            <InputGroupButton type="submit" variant="primary" size="icon-sm" aria-label="Send" className="rounded-full">
+            <InputGroupButton type="submit" variant="primary" size="icon-sm" aria-label="Send">
               <ArrowUpIcon />
             </InputGroupButton>
           </InputGroupAddon>
@@ -99,7 +99,7 @@ export const Question = meta.story({
             <InputGroupButton size="icon-sm" aria-label="Dictate">
               <MicIcon />
             </InputGroupButton>
-            <InputGroupButton type="submit" variant="primary" size="icon-sm" aria-label="Send" className="ml-auto rounded-full">
+            <InputGroupButton type="submit" variant="primary" size="icon-sm" aria-label="Send" className="ml-auto">
               <ArrowUpIcon />
             </InputGroupButton>
           </InputGroupAddon>
@@ -230,7 +230,7 @@ export const Invalid = meta.story({
   play: async ({ canvas, canvasElement }) => {
     const domain = canvas.getByRole('textbox', { name: 'Company domain' })
     await expect(domain).toHaveAccessibleDescription(/Check this: Enter the part before the dot/)
-    await expect(getComputedStyle(slot(canvasElement, 'input-group') as Element).boxShadow).toBe('rgb(198, 40, 40) 0px 0px 0px 2px inset')
+    await expect(getComputedStyle(slot(canvasElement, 'input-group') as Element).boxShadow).toBe('rgb(200, 30, 30) 0px 0px 0px 2px inset')
     await expect(getComputedStyle(domain).boxShadow).not.toContain('198')
   },
 })
@@ -264,16 +264,16 @@ export const Disabled = meta.story({
   },
 })
 
-/** The same field in a Midnight view. */
+/** The same field in the dark mode. */
 export const OnMidnight = OnPaper.extend({
-  name: 'On Midnight',
+  name: 'Dark',
   globals: { ground: 'night' },
   play: async ({ canvasElement }) => {
     const group = slot(canvasElement, 'input-group')
     await userEvent.tab()
     await expectMeasures(group, {
-      fill: '#15142E',
-      shadow: 'rgb(43, 37, 75) 0px 0px 0px 2px, rgb(194, 146, 255) 0px 0px 0px 4px, rgb(12, 6, 30) 0px 0px 0px 1px',
+      fill: '#141414',
+      shadow: 'rgb(10, 10, 10) 0px 0px 0px 2px, rgb(255, 255, 255) 0px 0px 0px 4px',
     })
   },
 })
@@ -289,7 +289,7 @@ export const Form = meta.story({
     const group = slot(canvasElement, 'input-group')
     const domain = canvas.getByRole('textbox', { name: 'Company domain' })
     await expect(domain).toHaveAccessibleDescription('The part before the dot.')
-    await expectMeasures(group, { radius: '12px', fill: '#FFFFFF' })
+    await expectMeasures(group, { radius: '0px', fill: '#FFFFFF' })
     // As high as a plain Input.
     await expect(group?.getBoundingClientRect().height).toBe(36)
     // One ring, around the group.
@@ -314,15 +314,15 @@ export const Form = meta.story({
   },
 })
 
-/** On Midnight the invalid ring and the focus ring show together. */
+/** On the dark ground the invalid ring and the focus ring show together. */
 export const InvalidOnMidnight = Invalid.extend({
-  name: 'Invalid on Midnight',
+  name: 'Invalid, dark',
   tags: ['test-only'],
   globals: { ground: 'night' },
   play: async ({ canvasElement }) => {
     await userEvent.tab()
     const { boxShadow } = getComputedStyle(slot(canvasElement, 'input-group') as Element)
     await expect(boxShadow).toContain('0px 0px 0px 2px inset')
-    await expect(boxShadow).toContain('rgb(43, 37, 75) 0px 0px 0px 2px')
+    await expect(boxShadow).toContain('rgb(10, 10, 10) 0px 0px 0px 2px')
   },
 })

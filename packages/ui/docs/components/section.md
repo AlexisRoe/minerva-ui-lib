@@ -30,7 +30,7 @@ import { Section } from 'minerva-ui-lib/components/section'
 
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
-| `size` | `'sm' \| 'md' \| 'lg'` | `'lg'` | The space above and below: `lg` 96px, `md` 80px where two bands belong together, and `sm` 48px, which is for the Inspect view only. |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'lg'` | The space above and below: `lg` 96px, `md` 80px where two bands belong together, and `sm` 48px for a short one. |
 
 <!-- /props -->
 
@@ -42,7 +42,7 @@ Other props go to the `<section>`. Data attribute: `data-size`.
 
 ## What must stay as it is, and why?
 
-- Never give one section another ground. Paper and Midnight are not mixed in one view.
+- On a website, one section may take the other ground, to set it apart: `<Section data-ground="night" className="bg-background text-foreground">`. In an application, never.
 - Start it with a heading and point `aria-labelledby` at it. Only then do screen readers list it as a region.
 
 ## Keyboard and screen reader

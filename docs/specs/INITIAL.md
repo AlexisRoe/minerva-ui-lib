@@ -32,7 +32,7 @@ One `pnpm add minerva-ui-lib`, followed by one explicit `init` command, gives a 
 
 ### In scope for 0.1.0
 
-- Design tokens, fonts and CSS for both grounds, Paper and Midnight
+- Design tokens, fonts and CSS for both grounds, light and dark
 - Base components built on shadcn/ui (section 6)
 - The Minerva components from `DESIGN.md`
 - A command that generates all app icons from one master file (section 6.6)
@@ -47,7 +47,7 @@ One `pnpm add minerva-ui-lib`, followed by one explicit `init` command, gives a 
 - Charts, data grids, rich text editors, server-side rendering
 - Rendering a reported email's HTML (this needs its own threat model)
 - Authentication, an API client, any business logic
-- A theme switcher: Midnight belongs to a view, it is not a dark mode
+- A theme switcher. The app decides when it asks for the dark ground (changed by [ADR 0044](../adr/0044-bold-black-and-white.md): dark is a real mode, not kept for one view)
 
 ### Success criteria
 
@@ -68,7 +68,7 @@ One `pnpm add minerva-ui-lib`, followed by one explicit `init` command, gives a 
 | D4 | **Shared-instance libraries are peer dependencies** (React, router, query, zustand, i18next, tooling) | Two copies of React or a query client break hooks and context. |
 | D5 | **An explicit `init` command, never `postinstall`** | See section 11. Install scripts are a main supply-chain attack route, and pnpm blocks them by default. |
 | D6 | **Tailwind CSS v4, compiled in the app** | The app scans the library's `dist`, so only the classes it uses reach its CSS. |
-| D7 | **Tailwind's default colours are removed** | `DESIGN.md` allows no red, amber or green. With `--color-*: initial`, `bg-red-500` produces nothing. |
+| D7 | **Tailwind's default colours are removed** | Colour belongs to states, and only our tokens carry it. With `--color-*: initial`, `bg-red-500` produces nothing. Since [ADR 0044](../adr/0044-bold-black-and-white.md) the same holds for default radii and shadows. |
 | D8 | **ESM only, no CommonJS** | Every consumer uses Vite. |
 | D9 | **Zustand: yes, as helpers only** | The library ships a store factory. It never holds application state. |
 | D10 | **Storybook for development, visual review, tests and the docs site** (section 10.1). Markdown ships in the package. | Storybook 11 reads props through the TypeScript 7.1 API. TypeDoc does not run on TypeScript 7 yet, so do not use it. |
@@ -141,7 +141,7 @@ minerva-ui-lib/
 │   │   ├── vite/  vitest/       Node-side configuration
 │   │   ├── cli/                 check, init, doctor and icons
 │   │   └── lib/                 internal helpers, not exported
-│   ├── assets/                  the owner's originals: fonts, css, icons, svg (not published)
+│   ├── assets/                  the owner's originals: fonts, logo (not published)
 │   ├── css/                     generated: styles.css, theme.css, variables.css, fonts.css
 │   ├── fonts/                   generated woff2 files and their OFL licences
 │   ├── configs/                 tsconfig and biome presets
@@ -167,7 +167,7 @@ minerva-ui-lib/
 | Import | Contents | Runs in |
 | --- | --- | --- |
 | `minerva-ui-lib/components/<name>` | Base components | browser |
-| `minerva-ui-lib/minerva/<name>` | Minerva components for Paper | browser |
+| `minerva-ui-lib/minerva/<name>` | Minerva components | browser |
 | `minerva-ui-lib/security` | `UntrustedText`, `UntrustedUrl`, `UntrustedEmailAddress`, `SafeLink`, `safeRedirectPath` | browser |
 | `minerva-ui-lib/app` | `MinervaProviders`, `AppErrorBoundary`, `useGround` | browser |
 | `minerva-ui-lib/i18n`, `/router`, `/query`, `/store` | One factory each | browser |
@@ -195,20 +195,20 @@ There is no root `.` export. Subpaths keep Node code out of browser bundles and 
 
 ## 5. Design tokens and CSS
 
-`packages/ui/src/lib/tokens.ts` is the source of every value, and `DESIGN.md` says when to use which token ([ADR 0033](../adr/0033-one-home-for-each-design-fact.md)). The supplied Tailwind theme **could not be pasted in as it was**: four parts of it break shadcn components. These adaptations apply.
+`packages/ui/src/lib/tokens.ts` is the source of every value, and `DESIGN.md` says when to use which token ([ADR 0033](../adr/0033-one-home-for-each-design-fact.md)). `DESIGN.md` follows [Google's format](https://github.com/google-labs-code/design.md) and shows the values in its front matter, generated from `tokens.ts` ([ADR 0045](../adr/0045-design-md-in-the-google-format.md)). The supplied Tailwind theme **could not be pasted in as it was**: four parts of it break shadcn components. These adaptations apply.
 
 ### 5.1 Tailwind adaptations [verified]
 
 | Problem | What happens | Required fix |
 | --- | --- | --- |
-| `--spacing-2` to `--spacing-48` inside `@theme` | They replace Tailwind's scale. `p-4` becomes 4px instead of 16px, `h-10` becomes 10px instead of 40px. `p-6` stays 24px, so the damage is uneven. | Keep the names as plain `:root` variables. **Do not put them in `@theme`.** Tailwind's own 4px scale already covers every value: 10px is `2.5`, 24px is `6`. |
+| `--spacing-2` to `--spacing-48` inside `@theme` | They replace Tailwind's scale. `p-4` becomes 4px instead of 16px, `h-10` becomes 10px instead of 40px. `p-6` stays 24px, so the damage is uneven. | **Never put a space in `@theme`.** Tailwind's own 4px scale already covers every value: 10px is `2.5`, 24px is `6`. Only the space of a band has a name, as a plain `:root` variable: `--section-sm`, `-md` and `-lg`. |
 | `--color-muted` is a text colour | shadcn uses `bg-muted` as a surface, so surfaces turn mid-grey. | Rename Minerva's text token to `--color-ink-muted`. Map shadcn's `muted` to `--color-wash`. |
-| `--leading-body` beside `--text-body` | Tailwind does not pair them. `text-body` sets the size and no line height. | Add `--text-body--line-height` for every text role, and `--text-label--letter-spacing: -0.2px` (also `lead`). |
-| `tailwind-merge` does not know the custom names | `cn('text-label text-white')` silently deletes `text-label`. `rounded-lg rounded-tool` keeps both. | Configure `extendTailwindMerge` with every custom text, radius and shadow name. Unit-test each one. |
+| `--leading-body` beside `--text-body` | Tailwind does not pair them. `text-body` sets the size and no line height. | Add `--text-body--line-height` for every text role, and `--letter-spacing` where the token has one. |
+| `tailwind-merge` does not know the custom names | `cn('text-label text-white')` silently deletes `text-label`. | Configure `extendTailwindMerge` with every custom text, radius and shadow name. Unit-test each one. |
 
 Also:
 
-- Start the theme with `--color-*: initial`, then define only Minerva's colours plus `white` and `black`. Tailwind's default radii and shadows stay, but components use only Minerva's; review catches the rest (6.1).
+- Start the theme with `--color-*: initial`, then define only Minerva's colours plus `white` and `black`. The same for `--radius-*` and `--shadow-*`, so `rounded-2xl` and `shadow-md` produce nothing and no round corner or soft shadow slips into an app ([ADR 0044](../adr/0044-bold-black-and-white.md)).
 - Write font sizes and line heights in `rem` at a 16px base, so browser text-size settings work. 64px is `4rem`. Letter spacing stays in `px`.
 - Keep the token data in one TypeScript file. Generate `theme.css` and `variables.css` from it, and fail CI if the generated files are stale.
 
@@ -217,13 +217,11 @@ Also:
 **Every listed colour pair passes WCAG 2.2 AA:** 4.5:1 for text, 3:1 for controls and focus rings. The provisional exceptions C1 to C8 are resolved: C2 to C4 on 23 December 2026, the others on 24 December 2026 ([ADR 0032](../adr/0032-colours-that-pass-aa.md)).
 
 1. **Components use semantic tokens only**, never a hex value, so a colour changes in one place.
-2. **`contrastPairs` in `tokens.ts` lists the pairs.** Add one for every new combination. `pnpm check:contrast` fails on a pair below its minimum. In Storybook, `color-contrast` is off in the a11y addon because our own check replaces it: an `afterEach` in `preview.tsx` runs axe's rule and throws on every failing pair that is not in `contrast-exceptions.json`. axe can't judge text on gradients, so the script covers those.
+2. **`contrastPairs` in `tokens.ts` lists the pairs.** Add one for every new combination. `pnpm check:contrast` fails on a pair below its minimum. In Storybook, `color-contrast` is off in the a11y addon because our own check replaces it: an `afterEach` in `preview.tsx` runs axe's rule and throws on every failing pair that is not in `contrast-exceptions.json`. The script also covers what axe can't judge.
 3. **`contrast-exceptions.json` is empty.** Never add an entry without the owner's approval. An entry whose pair passes must be removed, and the script fails until it is.
 4. **Do not claim WCAG AA conformance** because of this check alone. It says nothing about keyboard use, screen readers or pairs that are not listed.
 
 A later colour change is a minor release before 1.0, with release notes and refreshed screenshots.
-
-`--color-night-ink-dim` is for the edges of controls, never for text.
 
 ### 5.3 Gaps filled by this spec
 
@@ -231,38 +229,37 @@ A later colour change is a minor release before 1.0, with release notes and refr
 
 | Gap | Value |
 | --- | --- |
-| Focus ring on Paper | 2px Ink outline, 2px offset, on `:focus-visible` |
-| Toggle on-state and knob | Track Ink, knob white. Always pair with a written state. |
+| Focus ring | Light: 2px black outline, 2px offset. Dark: a 2px gap, then a 2px white line. On `:focus-visible` |
+| Toggle on-state and knob | The reversed ground: black track and white knob, and the reverse in the dark. Always pair with a written state. |
 | Invalid field | 2px ring in `--destructive` (red), an icon, and a red message starting with "Check this:" linked by `aria-describedby`. The label stays Ink (ADR 0023). |
-| Destructive action | A red `destructive` button, inside a `Dialog` with `variant="alert"` that names the consequence. Red means a form error, an action that cannot be undone, or something that failed (`Alert`), never an email verdict (ADRs 0024, 0031). |
+| Destructive action | A red `destructive` button, inside a `Dialog` with `variant="alert"` that names the consequence. Red means a form error, an action that cannot be undone, or something that failed (`Alert`), never an email verdict (ADRs 0024, 0031). A suspicious email is violet ([ADR 0044](../adr/0044-bold-black-and-white.md)). |
 | Disabled | The control at 50% opacity, with a written reason nearby at full contrast; the label is not dimmed. Prefer an explained, enabled control. |
 | Hover and active | As shadcn: the fill changes over 120ms, and a pressed button moves down 1px; reduced motion keeps it still (ADR 0023) |
-| Overlay backdrop | `--color-veil` on Paper, 60% black on Midnight |
+| Overlay backdrop | `--overlay`, a see-through black on both grounds |
 | Reduced motion | All transitions off under `prefers-reduced-motion` |
 | Breakpoints | Tailwind defaults. Smallest supported width 320px. |
 
 ### 5.4 Two grounds
 
+Light and dark. In code they keep their first names, `paper` and `night`. Dark is a real dark mode for every view ([ADR 0044](../adr/0044-bold-black-and-white.md)).
+
 - The ground is an attribute on `<html>`: `data-ground="paper"` (default) or `data-ground="night"`. Overlays render in portals on `body`, so they inherit it correctly.
 - shadcn's semantic variables (`--background`, `--card`, `--primary` and so on) switch by ground. Components use semantic variables only. `bg-card` follows the ground; literal white is `bg-white` (ADR 0021).
 - `useGround('night')` sets the attribute for the lifetime of a view and restores the previous value on unmount.
-- Never offer a ground on a section or card. `DESIGN.md` forbids mixing the two in one view.
-- Violet components live only in `/night`. In development they log an error when the ground is Paper.
+- An application never mixes the two in one view. A website may reverse one band or card with `data-ground="night"`.
 
 ### 5.5 Fonts
 
-- Two families, self-hosted as `woff2`: Inter and Roboto Mono. No request to a third party.
-- **Changed on 23 December 2026, owner's decision:** Inter at weight 600 replaces Cal Sans for `font-display`. The supplied Cal Sans file was static, without the GEOM and weight axes that `DESIGN.md` relied on. Leave `font-optical-sizing` at `auto`, so display sizes use Inter's display cut. See ADR 0013.
-- The owner adds the font files and `fonts.css` to `packages/ui/assets/` (section 5.6). Convert TTF to `woff2`.
+- Headlines and text use the fonts of the device: Arial Black, and Helvetica or Arial ([ADR 0044](../adr/0044-bold-black-and-white.md)). One family is self-hosted as `woff2`: Roboto Mono, for data. No request to a third party.
+- The owner adds the font files to `packages/ui/assets/` (section 5.6). Convert TTF to `woff2`.
 - Subset to `latin` and `latin-ext` with `unicode-range`. Use `font-display: swap`. Preload nothing by default.
 - Ship each font's OFL licence text beside it.
 - Budget: 200 KB total for the Latin subset.
 
 ### 5.6 Files the owner supplies
 
-The owner adds these to `packages/ui/assets/`: fonts, `fonts.css`, icons, SVGs and other CSS files such as `variables.css` and `theme.css`. In Phase 0, list what is there and what is missing.
+The owner adds these to `packages/ui/assets/`: fonts, icons and SVGs. The first CSS and token files were there too, until `tokens.ts` held their values ([ADR 0044](../adr/0044-bold-black-and-white.md)).
 
-- **CSS:** treat the files as input, not as finished output. Move their values into the token source. Do not import `theme.css` directly, because it carries the problems in 5.1. If a value differs from `tokens.ts`, report it and use `tokens.ts` until the owner decides.
 - **SVGs and icons:** clean each file at build time. Remove scripts, event handlers, `foreignObject`, external references, embedded raster data and editor metadata. Fail the build if any remain.
 - **Never edit the originals.** Write processed files elsewhere, with a script that can be run again.
 - **Origin:** record the source and licence of every font and icon in `THIRD-PARTY-NOTICES.md`, and ship it in the package.
@@ -318,7 +315,7 @@ Details that matter:
 - **Toast** suits confirmations with Undo. Never use it as the only place for an error. A toast with an action stays until dismissed.
 - **Tooltip** never holds essential information, because touch users cannot open it.
 - **Heading** refuses the display face below 20px, as `DESIGN.md` requires.
-- **Badge** has no `success`, `warning` or `danger` variant. A verdict is words.
+- **Badge** has a variant for each state: `info`, `success`, `warning`, `error` and `suspicious`. The word carries the verdict, never the colour alone, and `success` never means that an email is safe ([ADR 0044](../adr/0044-bold-black-and-white.md)).
 
 ### 6.4 Minerva components
 
@@ -336,12 +333,12 @@ Measurements live in each component's code and are tested by its stories. Its ru
 | StatCard | `/minerva` | Totals of teams. No employee name. |
 | WorkflowSteps | `/minerva` | An ordered list. States in words. |
 | BottomNav | `/minerva` | Three to five places with labels. No hard-coded routes. |
-| GridRails, SectionRule | `/minerva` | Hairlines and corner crosses, `aria-hidden` |
+| GridRails, SectionRule | `/minerva` | Lines and corner crosses, `aria-hidden` |
 | InfoFlag | `/minerva` | "New lesson" and similar notes. Never a verdict. |
 
 ### 6.5 Icons and logo
 
-- Icons: Lucide stays for good, and the owner's own icons may join it (owner's decision, 24 December 2026). 1.5px stroke, 16 or 20px, so both sets look alike. One component per icon, exported by name from `/icons`. List the ones you added in `THIRD-PARTY-NOTICES.md`. Decorative by default (`aria-hidden`), labelled when `label` is passed. Never import the whole icon set.
+- Icons: Lucide stays for good, and the owner's own icons may join it (owner's decision, 24 December 2026). 2px stroke with square ends, 16 or 20px, so both sets look alike. One component per icon, exported by name from `/icons`. List the ones you added in `THIRD-PARTY-NOTICES.md`. Decorative by default (`aria-hidden`), labelled when `label` is passed. Never import the whole icon set.
 - **The logo is final** (owner's decision, 23 December 2026, ADR 0014). The masters are in `packages/ui/assets/logo/`: the mark (`minerva-mark-*`), a simplified small mark for 32px and below (`minerva-mark-small-*`), the lockup (`minerva-lockup-*`), the wordmark, an app tile, favicons and PNG sizes. Each SVG comes in ink, white and, where useful, `currentColor`.
 - Ship `Logo` in `/brand` with the API `variant: 'full' | 'mark'`, `title`, `size`. `full` is the lockup, `mark` the mark alone. Build both from the `currentColor` SVGs, cleaned at build time (section 5.6), so the logo takes the text colour on both grounds. At 32px and below, `mark` uses the small mark (DESIGN.md, Logo). Do not draw an owl, shield or helmet.
 
@@ -361,7 +358,7 @@ pnpm exec minerva-ui-lib icons --master mark.svg --check
 | `--master` | SVG (preferred), or PNG of at least 1024px | required |
 | `--small` | Simplified drawing for 32px and below | the master |
 | `--out` | Output folder, inside the project only | `public` |
-| `--background` | Fill behind icons that must be opaque | Paper, `#F4F4F4` |
+| `--background` | Fill behind icons that must be opaque | White |
 | `--tile` | Paints a one-colour SVG white on a tile in this colour, for the home screen and installed apps ([ADR 0037](../adr/0037-app-icons-on-a-dark-tile.md)) | off |
 | `--name` | App name in the manifest | `Minerva` |
 | `--profile` | `app`, or `outlook-addin` for the extra sizes | `app` |
@@ -632,9 +629,9 @@ Storybook (`apps/docs`) is the workshop, the visual reference, the test bench an
 | --- | --- |
 | **Start** | What Minerva UI is, installing, the two grounds, writing style |
 | **Guides** | The other guides that ship with the package: adapting, forms, tokens, routing, data, stores, languages, testing, security, deployment headers |
-| **Foundations** | Colours, typography, spacing, radius, shadows, surfaces and elevation, hairline grid, focus rings, motion, icons, logo |
+| **Foundations** | Colours, typography, spacing, radius, shadows, surfaces and elevation, focus rings, motion, icons, logo |
 | **Components** | Section 6.3, one page each: variants, states, props, keyboard use, do and don't |
-| **Minerva** | Section 6.4, including the Midnight components |
+| **Minerva** | Section 6.4 |
 | **Patterns** | Form with validation, confirm and undo, loading, empty state, error state, table with row actions, navigation and page frame |
 | **Views** | The composed examples below |
 | **Security** | `UntrustedText`, `UntrustedUrl`, `UntrustedEmailAddress` and `SafeLink` with hostile sample input |
@@ -643,17 +640,17 @@ Storybook (`apps/docs`) is the workshop, the visual reference, the test bench an
 
 **Views** show how the parts fit together, in the application layout ([ADR 0034](../adr/0034-application-and-website-layouts.md)). The Outlook task pane has no layout of its own. "Examples / Website" shows the website layout:
 
-| View | Ground | Shows |
-| --- | --- | --- |
-| Report an email | Paper | One primary button, short confirmation |
-| Outlook task pane | Paper | The same flow at 320px |
-| Inspect an email | Midnight | Email frame, findings, suggested and alternative action, undo |
-| Quarantine list | Paper | Table, filters, empty and loading states |
-| Release an email | Midnight | Decision with consequences and undo |
-| Reporter feedback | Paper | Thanks, outcome, one recommendation |
-| Team overview | Paper | Calendar and team totals, no names |
-| Lesson | Paper | Topic tiles, numbered steps |
-| Connector settings | Paper | Toggles with written state, form errors |
+| View | Shows |
+| --- | --- |
+| Report an email | One primary button, short confirmation |
+| Outlook task pane | The same flow at 320px |
+| Inspect an email | Email frame, findings, suggested and alternative action, undo |
+| Quarantine list | Table, filters, empty and loading states |
+| Release an email | Decision with consequences and undo |
+| Reporter feedback | Thanks, outcome, one recommendation |
+| Team overview | Calendar and team totals, no names |
+| Lesson | Topic tiles, numbered steps |
+| Connector settings | Toggles with written state, form errors |
 
 Rules for views:
 
@@ -665,7 +662,7 @@ Rules for views:
 
 **Setup**
 
-- Toolbar: ground, language, viewport (320, 768, 1280), reduced motion. A story declares which grounds it allows, and the switch respects that, so violet never appears on Paper.
+- Toolbar: ground, language, viewport (320, 768, 1280), reduced motion. Every story works on both grounds. One that needs a fixed ground says so, and the switch respects that.
 - Addons: `docs`, `a11y`, `vitest` only. Ask before adding another.
 - `core.disableTelemetry: true`. No cloud service: screenshots stay in the repo or CI.
 - Every story is a test. Interactions go in `play` functions. The a11y addon runs with `test: 'error'`.

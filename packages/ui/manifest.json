@@ -113,7 +113,8 @@
         "One person's reports: not here. Only named roles may see individuals, and that access is logged."
       ],
       "grounds": [
-        "paper"
+        "paper",
+        "night"
       ],
       "parts": [
         {
@@ -212,9 +213,9 @@
           "props": [
             {
               "name": "variant",
-              "type": "'default' | 'info' | 'warning' | 'error'",
+              "type": "'default' | 'info' | 'success' | 'warning' | 'error' | 'suspicious'",
               "default": "'default'",
-              "description": "What kind of message it is. Never for the verdict on an email."
+              "description": "What kind of message it is. `success` is for something that worked, never for an email that looks safe. `suspicious` is for something that may be an attack, and always says so in words."
             },
             {
               "name": "icon",
@@ -257,8 +258,8 @@
     {
       "name": "Avatar",
       "import": "minerva-ui-lib/components/avatar",
-      "purpose": "A small round picture of a colleague or a team, with initials or the outline of a person when there is none.",
-      "useWhen": "A small round picture of a colleague or a team, with initials or the outline of a person when there is none.",
+      "purpose": "A small square picture of a colleague or a team, with initials or the outline of a person when there is none.",
+      "useWhen": "A small square picture of a colleague or a team, with initials or the outline of a person when there is none.",
       "useInstead": [
         "The sender of a reported email: their name and address, with `UntrustedText`. A picture makes a stranger look trustworthy."
       ],
@@ -270,7 +271,7 @@
         {
           "name": "Avatar",
           "renders": "<span>",
-          "purpose": "A small round picture of a colleague or a team, with initials behind it.",
+          "purpose": "A small square picture of a colleague or a team, with initials behind it.",
           "props": [
             {
               "name": "size",
@@ -331,9 +332,9 @@
           "props": [
             {
               "name": "variant",
-              "type": "'default' | 'secondary' | 'outline'",
+              "type": "'default' | 'secondary' | 'outline' | 'info' | 'success' | 'warning' | 'error' | 'suspicious'",
               "default": "'default'",
-              "description": "How much it stands out. It never says whether something is good or bad."
+              "description": "How much it stands out, or which state it names. A state always needs the word too, such as \"Suspicious\". `success` is for something that worked, never for an email that looks safe."
             },
             {
               "name": "render",
@@ -745,7 +746,7 @@
         {
           "name": "CardFooter",
           "renders": "<div>",
-          "purpose": "Actions, under a hairline.",
+          "purpose": "Actions, under a line.",
           "props": []
         }
       ],
@@ -1422,7 +1423,7 @@
         {
           "name": "ContextMenuSeparator",
           "renders": "<div>",
-          "purpose": "A hairline between groups.",
+          "purpose": "A line between groups.",
           "props": []
         },
         {
@@ -1510,7 +1511,7 @@
         {
           "name": "DescriptionItem",
           "renders": "<div>",
-          "purpose": "One name with its value or values, with a hairline below.",
+          "purpose": "One name with its value or values, with a line below.",
           "props": []
         },
         {
@@ -1957,7 +1958,7 @@
         {
           "name": "DropdownMenuSeparator",
           "renders": "<div>",
-          "purpose": "A hairline between groups.",
+          "purpose": "A line between groups.",
           "props": []
         },
         {
@@ -2177,7 +2178,7 @@
               "name": "variant",
               "type": "'default' | 'sunken'",
               "default": "'default'",
-              "description": "`default` is white. `sunken` is one step darker, for a pill on a white card."
+              "description": "`default` starts with a small square. `sunken` has an edge instead, for a name inside a card."
             },
             {
               "name": "render",
@@ -2404,8 +2405,8 @@
     {
       "name": "GridRails",
       "import": "minerva-ui-lib/minerva/grid-rails",
-      "purpose": "The drawn grid of a page: `GridRails` draws a hairline on both sides of the content column, and `SectionRule` a line between two sections, with a small plus where they cross.",
-      "useWhen": "The drawn grid of a page: `GridRails` draws a hairline on both sides of the content column, and `SectionRule` a line between two sections, with a small plus where they cross.",
+      "purpose": "The drawn grid of a page: `GridRails` draws a thin line on both sides of the content column, and `SectionRule` a line between two sections, with a small plus where they cross.",
+      "useWhen": "The drawn grid of a page: `GridRails` draws a thin line on both sides of the content column, and `SectionRule` a line between two sections, with a small plus where they cross.",
       "useInstead": [
         "A line inside a card or a list: `Separator`.",
         "A page of work, such as a list or a form: no rails. They belong to pages that present something."
@@ -2594,7 +2595,7 @@
               "name": "size",
               "type": "16 | 20",
               "default": "16",
-              "description": "The height and width in pixels. The stroke is 1.5px at both sizes."
+              "description": "The height and width in pixels. The stroke is 2px at both sizes."
             },
             {
               "name": "label",
@@ -2619,13 +2620,14 @@
         "A message people must read: `Alert`."
       ],
       "grounds": [
-        "paper"
+        "paper",
+        "night"
       ],
       "parts": [
         {
           "name": "InfoFlag",
           "renders": "<span>",
-          "purpose": "A small editorial note, such as \"New lesson\". Never a verdict, never a call to action. Paper only.",
+          "purpose": "A small editorial note, such as \"New lesson\". Never a verdict, never a call to action.",
           "props": []
         }
       ],
@@ -3743,7 +3745,8 @@
         "Details for the administrator: `EmailSummaryCard`."
       ],
       "grounds": [
-        "paper"
+        "paper",
+        "night"
       ],
       "parts": [
         {
@@ -3983,9 +3986,9 @@
             },
             {
               "name": "align",
-              "type": "'center' | 'start'",
-              "default": "'center'",
-              "description": "`center` for a band of a website. `start` where the content below starts at the left edge too, such as a list."
+              "type": "'start' | 'center'",
+              "default": "'start'",
+              "description": "`start` lines up with the content below. `center` is for a band that stands alone."
             },
             {
               "name": "children",
@@ -4023,7 +4026,7 @@
               "name": "size",
               "type": "'sm' | 'md' | 'lg'",
               "default": "'lg'",
-              "description": "The space above and below: `lg` 96px, `md` 80px where two bands belong together, and `sm` 48px, which is for the Inspect view only."
+              "description": "The space above and below: `lg` 96px, `md` 80px where two bands belong together, and `sm` 48px for a short one."
             }
           ]
         }
@@ -4193,7 +4196,7 @@
         {
           "name": "SelectSeparator",
           "renders": "<div>",
-          "purpose": "A hairline between groups.",
+          "purpose": "A line between groups.",
           "props": []
         }
       ],
@@ -4210,8 +4213,8 @@
     {
       "name": "Separator",
       "import": "minerva-ui-lib/components/separator",
-      "purpose": "A hairline between two groups that belong to the same thing.",
-      "useWhen": "A hairline between two groups that belong to the same thing.",
+      "purpose": "A thin line between two groups that belong to the same thing.",
+      "useWhen": "A thin line between two groups that belong to the same thing.",
       "useInstead": [
         "Space alone is often enough. Try that first.",
         "Rows of a table, or a list of details: `Table` and `DescriptionList` draw their own lines.",
@@ -4225,7 +4228,7 @@
         {
           "name": "Separator",
           "renders": "<div>",
-          "purpose": "A hairline between two groups that belong to the same thing.",
+          "purpose": "A line between two groups that belong to the same thing.",
           "props": [
             {
               "name": "orientation",
@@ -4444,7 +4447,7 @@
         {
           "name": "SidebarInset",
           "renders": "<main id=\"main\">",
-          "purpose": "The content of the page: a card with 8px of ground around it. It scrolls by itself, and the `SkipLink` leads to it.",
+          "purpose": "The content of the page, beside the line of the `Sidebar`. It scrolls by itself, and the `SkipLink` leads to it.",
           "props": []
         }
       ],
@@ -4878,7 +4881,7 @@
         {
           "name": "StatCard",
           "renders": "<div>",
-          "purpose": "One figure and what it means: a quiet frame around a white panel.",
+          "purpose": "One figure and what it means: its name above a line, the number below.",
           "props": []
         },
         {
@@ -4902,7 +4905,7 @@
         {
           "name": "StatCardContent",
           "renders": "<div>",
-          "purpose": "The white panel: a `StatCardValue` and its facts, or a drawing.",
+          "purpose": "The part below the line: a `StatCardValue` and its facts, or a drawing.",
           "props": []
         },
         {
@@ -5170,7 +5173,7 @@
               "name": "variant",
               "type": "'default' | 'line'",
               "default": "'default'",
-              "description": "`default` is a track with a raised active tab. `line` underlines the active tab."
+              "description": "`default` is a row inside an edge, with the active tab reversed. `line` underlines the active tab."
             },
             {
               "name": "fullWidth",
@@ -5236,8 +5239,8 @@
     {
       "name": "Text",
       "import": "minerva-ui-lib/components/text",
-      "purpose": "A paragraph in the design's reading style.",
-      "useWhen": "A paragraph in the design's reading style.",
+      "purpose": "A paragraph in the design's reading style, the name of a value, or the value itself.",
+      "useWhen": "A paragraph in the design's reading style, the name of a value, or the value itself.",
       "useInstead": [
         "Text that came from an email or from another person: `UntrustedText`, which shows hidden characters.",
         "A heading: `Heading`.",
@@ -5255,9 +5258,9 @@
           "props": [
             {
               "name": "size",
-              "type": "'quote' | 'lead' | 'body' | 'label' | 'caption'",
+              "type": "'name' | 'data' | 'quote' | 'lead' | 'body' | 'label' | 'caption'",
               "default": "'body'",
-              "description": "`lead` 18px, `body` 16px, `label` 14px and `caption` 12px, always at weight 300. `quote` 24px, at weight 600, for one highlighted sentence."
+              "description": "`lead` 18px, `body` 16px, `label` 14px and `caption` 12px, always at weight 400. `quote` 24px, at weight 900, for one highlighted sentence. `name` is small, bold and in capitals, for what a value or a group is called. Never put text from outside in it. `data` is Roboto Mono, for a value such as a number, a time or an identifier."
             },
             {
               "name": "render",
@@ -5637,7 +5640,7 @@
               "name": "variant",
               "type": "'default' | 'outline'",
               "default": "'default'",
-              "description": "`outline` has a hairline edge. Use it for a toggle that stands alone."
+              "description": "`outline` has a thin edge. Use it for a toggle that stands alone."
             },
             {
               "name": "pressed",
@@ -6188,7 +6191,7 @@
         "paper": "ink",
         "night": "white"
       },
-      "role": "Default ink on the ground."
+      "role": "Default ink on the ground, and the fill of everything selected."
     },
     {
       "name": "card",
@@ -6241,7 +6244,7 @@
       "class": "bg-primary, text-primary, border-primary",
       "value": {
         "paper": "ink",
-        "night": "violet"
+        "night": "white"
       },
       "role": "The one call to action per view."
     },
@@ -6252,7 +6255,7 @@
       "class": "bg-primary-foreground, text-primary-foreground, border-primary-foreground",
       "value": {
         "paper": "white",
-        "night": "white"
+        "night": "night"
       },
       "role": "Label on the primary action."
     },
@@ -6265,7 +6268,7 @@
         "paper": "card",
         "night": "night-card"
       },
-      "role": "The alternative action, inside a border in the foreground colour."
+      "role": "The alternative action, inside an edge in the foreground colour."
     },
     {
       "name": "secondary-foreground",
@@ -6306,7 +6309,7 @@
       "variable": "--accent",
       "class": "bg-accent, text-accent, border-accent",
       "value": {
-        "paper": "chip-end",
+        "paper": "quiet",
         "night": "night-bubble"
       },
       "role": "The fill of everything hovered or highlighted. Muted text turns to full ink on it."
@@ -6328,10 +6331,32 @@
       "variable": "--border",
       "class": "bg-border, text-border, border-border",
       "value": {
-        "paper": "rule",
+        "paper": "ink",
         "night": "night-border"
       },
-      "role": "Hairline rules and dividers."
+      "role": "The solid line around cards and between rows."
+    },
+    {
+      "name": "border-quiet",
+      "kind": "semantic color",
+      "variable": "--border-quiet",
+      "class": "bg-border-quiet, text-border-quiet, border-border-quiet",
+      "value": {
+        "paper": "rule",
+        "night": "night-rule"
+      },
+      "role": "The faint lines of a dense grid, such as the hours of a calendar. Decoration only."
+    },
+    {
+      "name": "raised",
+      "kind": "semantic color",
+      "variable": "--raised",
+      "class": "bg-raised, text-raised, border-raised",
+      "value": {
+        "paper": "ink",
+        "night": "night-raised"
+      },
+      "role": "The colour of the hard shadow."
     },
     {
       "name": "input",
@@ -6339,8 +6364,8 @@
       "variable": "--input",
       "class": "bg-input, text-input, border-input",
       "value": {
-        "paper": "control-edge",
-        "night": "night-ink-dim"
+        "paper": "ink",
+        "night": "night-border"
       },
       "role": "The outline of fields and unchecked controls."
     },
@@ -6351,7 +6376,7 @@
       "class": "bg-ring, text-ring, border-ring",
       "value": {
         "paper": "ink",
-        "night": "violet-pale"
+        "night": "white"
       },
       "role": "Focus outline colour."
     },
@@ -6362,7 +6387,7 @@
       "class": "bg-overlay, text-overlay, border-overlay",
       "value": {
         "paper": "veil",
-        "night": "rgba(0, 0, 0, 0.6)"
+        "night": "rgba(0, 0, 0, 0.7)"
       },
       "role": "Overlay backdrop."
     },
@@ -6384,7 +6409,7 @@
       "class": "bg-destructive-foreground, text-destructive-foreground, border-destructive-foreground",
       "value": {
         "paper": "white",
-        "night": "night-card"
+        "night": "night"
       },
       "role": "Label on the destructive button."
     },
@@ -6411,6 +6436,116 @@
       "role": "The code point on the marker chip."
     },
     {
+      "name": "info",
+      "kind": "semantic color",
+      "variable": "--info",
+      "class": "bg-info, text-info, border-info",
+      "value": {
+        "paper": "info",
+        "night": "night-info"
+      },
+      "role": "The solid fill of info."
+    },
+    {
+      "name": "info-foreground",
+      "kind": "semantic color",
+      "variable": "--info-foreground",
+      "class": "bg-info-foreground, text-info-foreground, border-info-foreground",
+      "value": {
+        "paper": "white",
+        "night": "night"
+      },
+      "role": "Ink on the info fill."
+    },
+    {
+      "name": "success",
+      "kind": "semantic color",
+      "variable": "--success",
+      "class": "bg-success, text-success, border-success",
+      "value": {
+        "paper": "success",
+        "night": "night-success"
+      },
+      "role": "The solid fill of something that worked."
+    },
+    {
+      "name": "success-foreground",
+      "kind": "semantic color",
+      "variable": "--success-foreground",
+      "class": "bg-success-foreground, text-success-foreground, border-success-foreground",
+      "value": {
+        "paper": "white",
+        "night": "night"
+      },
+      "role": "Ink on the success fill."
+    },
+    {
+      "name": "warning",
+      "kind": "semantic color",
+      "variable": "--warning",
+      "class": "bg-warning, text-warning, border-warning",
+      "value": {
+        "paper": "warning",
+        "night": "warning"
+      },
+      "role": "The solid fill of a warning."
+    },
+    {
+      "name": "warning-foreground",
+      "kind": "semantic color",
+      "variable": "--warning-foreground",
+      "class": "bg-warning-foreground, text-warning-foreground, border-warning-foreground",
+      "value": {
+        "paper": "black",
+        "night": "black"
+      },
+      "role": "Ink on the warning fill."
+    },
+    {
+      "name": "error",
+      "kind": "semantic color",
+      "variable": "--error",
+      "class": "bg-error, text-error, border-error",
+      "value": {
+        "paper": "error",
+        "night": "night-error"
+      },
+      "role": "The solid fill of a failure."
+    },
+    {
+      "name": "error-foreground",
+      "kind": "semantic color",
+      "variable": "--error-foreground",
+      "class": "bg-error-foreground, text-error-foreground, border-error-foreground",
+      "value": {
+        "paper": "white",
+        "night": "night"
+      },
+      "role": "Ink on the error fill."
+    },
+    {
+      "name": "suspicious",
+      "kind": "semantic color",
+      "variable": "--suspicious",
+      "class": "bg-suspicious, text-suspicious, border-suspicious",
+      "value": {
+        "paper": "suspicious",
+        "night": "night-suspicious"
+      },
+      "role": "The solid fill of something suspicious."
+    },
+    {
+      "name": "suspicious-foreground",
+      "kind": "semantic color",
+      "variable": "--suspicious-foreground",
+      "class": "bg-suspicious-foreground, text-suspicious-foreground, border-suspicious-foreground",
+      "value": {
+        "paper": "white",
+        "night": "night"
+      },
+      "role": "Ink on the suspicious fill."
+    },
+    {
       "name": "alert-info",
       "kind": "semantic color",
       "variable": "--alert-info",
@@ -6428,9 +6563,31 @@
       "class": "bg-alert-info-foreground, text-alert-info-foreground, border-alert-info-foreground",
       "value": {
         "paper": "info",
-        "night": "info-wash"
+        "night": "night-info"
       },
       "role": "The icon and title of an info alert."
+    },
+    {
+      "name": "alert-success",
+      "kind": "semantic color",
+      "variable": "--alert-success",
+      "class": "bg-alert-success, text-alert-success, border-alert-success",
+      "value": {
+        "paper": "success-wash",
+        "night": "night-success-wash"
+      },
+      "role": "The fill of a success alert."
+    },
+    {
+      "name": "alert-success-foreground",
+      "kind": "semantic color",
+      "variable": "--alert-success-foreground",
+      "class": "bg-alert-success-foreground, text-alert-success-foreground, border-alert-success-foreground",
+      "value": {
+        "paper": "success",
+        "night": "night-success"
+      },
+      "role": "The icon and title of a success alert."
     },
     {
       "name": "alert-warning",
@@ -6477,81 +6634,37 @@
       "role": "The icon and title of an error alert."
     },
     {
+      "name": "alert-suspicious",
+      "kind": "semantic color",
+      "variable": "--alert-suspicious",
+      "class": "bg-alert-suspicious, text-alert-suspicious, border-alert-suspicious",
+      "value": {
+        "paper": "suspicious-wash",
+        "night": "night-suspicious-wash"
+      },
+      "role": "The fill of a suspicious alert."
+    },
+    {
+      "name": "alert-suspicious-foreground",
+      "kind": "semantic color",
+      "variable": "--alert-suspicious-foreground",
+      "class": "bg-alert-suspicious-foreground, text-alert-suspicious-foreground, border-alert-suspicious-foreground",
+      "value": {
+        "paper": "suspicious",
+        "night": "night-suspicious"
+      },
+      "role": "The icon and title of a suspicious alert."
+    },
+    {
       "name": "secondary-on-card",
       "kind": "semantic color",
       "variable": "--secondary-on-card",
       "class": "bg-secondary-on-card, text-secondary-on-card, border-secondary-on-card",
       "value": {
-        "paper": "chip-end",
-        "night": "night-fill"
+        "paper": "quiet",
+        "night": "night-chip"
       },
-      "role": "The quiet fill of chips, tracks and the current entry of a menu."
-    },
-    {
-      "name": "pill-foreground",
-      "kind": "semantic color",
-      "variable": "--pill-foreground",
-      "class": "bg-pill-foreground, text-pill-foreground, border-pill-foreground",
-      "value": {
-        "paper": "black",
-        "night": "white"
-      },
-      "role": "The label of the eyebrow pill."
-    },
-    {
-      "name": "sunken",
-      "kind": "semantic color",
-      "variable": "--sunken",
-      "class": "bg-sunken, text-sunken, border-sunken",
-      "value": {
-        "paper": "card-sunken",
-        "night": "night-bubble"
-      },
-      "role": "The reporter feedback card, and the quieter eyebrow pill."
-    },
-    {
-      "name": "anchor",
-      "kind": "semantic color",
-      "variable": "--anchor",
-      "class": "bg-anchor, text-anchor, border-anchor",
-      "value": {
-        "paper": "link-ink",
-        "night": "white"
-      },
-      "role": "Links in the footer."
-    },
-    {
-      "name": "step-numeral",
-      "kind": "semantic color",
-      "variable": "--step-numeral",
-      "class": "bg-step-numeral, text-step-numeral, border-step-numeral",
-      "value": {
-        "paper": "step-ink",
-        "night": "night-ink"
-      },
-      "role": "Step numerals."
-    },
-    {
-      "name": "info-flag",
-      "kind": "semantic color",
-      "variable": "--info-flag",
-      "class": "bg-info-flag, text-info-flag, border-info-flag",
-      "value": {
-        "paper": "info-wash",
-        "night": "info-wash"
-      },
-      "role": "The chip of the info flag, on Paper only."
-    },
-    {
-      "name": "info-flag-foreground",
-      "kind": "semantic color",
-      "variable": "--info-flag-foreground",
-      "class": "bg-info-flag-foreground, text-info-flag-foreground, border-info-flag-foreground",
-      "value": {
-        "paper": "info",
-        "night": "info"
-      },
-      "role": "The words of the info flag, on Paper only."
+      "role": "The quiet fill of chips and tracks."
     },
     {
       "name": "day-reports",
@@ -6560,42 +6673,9 @@
       "class": "bg-day-reports, text-day-reports, border-day-reports",
       "value": {
         "paper": "slot",
-        "night": "slot"
+        "night": "night-chip"
       },
-      "role": "A day with reports in the activity calendar, on Paper only."
-    },
-    {
-      "name": "day-selected",
-      "kind": "semantic color",
-      "variable": "--day-selected",
-      "class": "bg-day-selected, text-day-selected, border-day-selected",
-      "value": {
-        "paper": "ink",
-        "night": "ink"
-      },
-      "role": "The selected day in the activity calendar, on Paper only."
-    },
-    {
-      "name": "weekday-ink",
-      "kind": "semantic color",
-      "variable": "--weekday-ink",
-      "class": "bg-weekday-ink, text-weekday-ink, border-weekday-ink",
-      "value": {
-        "paper": "label-dim",
-        "night": "label-dim"
-      },
-      "role": "The weekday labels in the activity calendar, on Paper only."
-    },
-    {
-      "name": "day-selected-ink",
-      "kind": "semantic color",
-      "variable": "--day-selected-ink",
-      "class": "bg-day-selected-ink, text-day-selected-ink, border-day-selected-ink",
-      "value": {
-        "paper": "white",
-        "night": "white"
-      },
-      "role": "The numeral on the selected day."
+      "role": "A day with reports in the activity calendar."
     },
     {
       "name": "toggle-track",
@@ -6617,36 +6697,14 @@
         "paper": "shadow:focus-night",
         "night": "shadow:focus-night"
       },
-      "role": "The focus ring stack on midnight."
-    },
-    {
-      "name": "primary-fill",
-      "kind": "semantic fill",
-      "variable": "--primary-fill",
-      "class": "[background:var(--primary-fill)]",
-      "value": {
-        "paper": "gradient:primary",
-        "night": "gradient:violet"
-      },
-      "role": "Primary button, as a background image."
-    },
-    {
-      "name": "primary-inset",
-      "kind": "semantic shadow",
-      "variable": "--primary-inset",
-      "class": "shadow-primary-inset",
-      "value": {
-        "paper": "shadow:inset-dark",
-        "night": "none"
-      },
-      "role": "Top light on the primary button."
+      "role": "The focus ring stack on the dark ground."
     },
     {
       "name": "display",
       "kind": "text",
       "variable": "--text-display",
       "class": "text-display",
-      "value": "64px / 70.4px, weight 600, display",
+      "value": "64px / 64px, weight 900, display",
       "role": "Display"
     },
     {
@@ -6654,7 +6712,7 @@
       "kind": "text",
       "variable": "--text-display-alt",
       "class": "text-display-alt",
-      "value": "57px / 62.7px, weight 600, display",
+      "value": "56px / 58px, weight 900, display",
       "role": "Display Alt"
     },
     {
@@ -6662,7 +6720,7 @@
       "kind": "text",
       "variable": "--text-h2",
       "class": "text-h2",
-      "value": "48px / 52.8px, weight 600, display",
+      "value": "44px / 48px, weight 900, display",
       "role": "Section Heading"
     },
     {
@@ -6670,7 +6728,7 @@
       "kind": "text",
       "variable": "--text-h3",
       "class": "text-h3",
-      "value": "32px / 38.4px, weight 600, display",
+      "value": "30px / 36px, weight 900, display",
       "role": "Subsection"
     },
     {
@@ -6678,7 +6736,7 @@
       "kind": "text",
       "variable": "--text-quote",
       "class": "text-quote",
-      "value": "24px / 31.2px, weight 600, display",
+      "value": "24px / 30px, weight 900, display",
       "role": "Pull Quote"
     },
     {
@@ -6686,7 +6744,7 @@
       "kind": "text",
       "variable": "--text-title",
       "class": "text-title",
-      "value": "20px / 30px, weight 600, display",
+      "value": "20px / 26px, weight 900, display",
       "role": "Card Title"
     },
     {
@@ -6694,7 +6752,7 @@
       "kind": "text",
       "variable": "--text-lead",
       "class": "text-lead",
-      "value": "18px / 23.4px, weight 300, body",
+      "value": "18px / 25.2px, weight 700, body",
       "role": "Card Heading"
     },
     {
@@ -6702,7 +6760,7 @@
       "kind": "text",
       "variable": "--text-body",
       "class": "text-body",
-      "value": "16px / 24px, weight 300, body",
+      "value": "16px / 24px, weight 400, body",
       "role": "Body"
     },
     {
@@ -6710,7 +6768,7 @@
       "kind": "text",
       "variable": "--text-label",
       "class": "text-label",
-      "value": "14px / 20px, weight 300, body",
+      "value": "14px / 20px, weight 400, body",
       "role": "Label"
     },
     {
@@ -6718,48 +6776,40 @@
       "kind": "text",
       "variable": "--text-caption",
       "class": "text-caption",
-      "value": "12px / 16.8px, weight 300, body",
+      "value": "12px / 16.8px, weight 400, body",
       "role": "Caption"
+    },
+    {
+      "name": "badge",
+      "kind": "text",
+      "variable": "--text-badge",
+      "class": "text-badge",
+      "value": "10px / 16px, weight 700, body",
+      "role": "Badge"
     },
     {
       "name": "mono",
       "kind": "text",
       "variable": "--text-mono",
       "class": "text-mono",
-      "value": "14px / 14px, weight 600, mono",
-      "role": "Step Numeral"
+      "value": "14px / 20px, weight 400, mono",
+      "role": "Data"
     },
     {
       "name": "display",
       "kind": "font",
       "variable": "--font-display",
       "class": "font-display",
-      "value": "'Inter', ui-sans-serif, system-ui, sans-serif",
-      "role": "Every headline, section title and lesson name, at weight 600."
+      "value": "'Arial Black', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+      "role": "Every headline, title and key figure, at weight 900."
     },
     {
       "name": "body",
       "kind": "font",
       "variable": "--font-body",
       "class": "font-body",
-      "value": "'Inter', ui-sans-serif, system-ui, sans-serif",
-      "role": "The body voice at 300: findings, recommendations, lesson text, labels."
-    },
-    {
-      "name": "ui",
-      "kind": "font",
-      "variable": "--font-ui",
-      "class": "font-ui",
-      "value": "'Inter', ui-sans-serif, system-ui, sans-serif",
-      "role": "Product-UI voice in mockups and topic-tile captions."
-    },
-    {
-      "name": "interface",
-      "kind": "font",
-      "variable": "--font-interface",
-      "class": "font-interface",
-      "value": "'Inter', ui-sans-serif, system-ui, sans-serif",
-      "role": "Data inside product screens: duration chips, calendar numerals, finding labels."
+      "value": "'Helvetica Neue', Helvetica, Arial, sans-serif",
+      "role": "Everything people read, at 400. Names and labels at 700."
     },
     {
       "name": "mono",
@@ -6767,55 +6817,87 @@
       "variable": "--font-mono",
       "class": "font-mono",
       "value": "'Roboto Mono', ui-monospace, SFMono-Regular, monospace",
-      "role": "Step numerals in numbered card sequences."
+      "role": "Data: identifiers, times, amounts and code."
     },
     {
-      "name": "xs",
-      "kind": "radius",
-      "variable": "--radius-xs",
-      "class": "rounded-xs",
-      "value": "2px",
-      "role": "Chip strip, micro-bar."
+      "name": "light",
+      "kind": "font weight",
+      "variable": "--font-weight-light",
+      "class": "font-light",
+      "value": "400",
+      "role": "The same as normal. Use normal."
+    },
+    {
+      "name": "normal",
+      "kind": "font weight",
+      "variable": "--font-weight-normal",
+      "class": "font-normal",
+      "value": "400",
+      "role": "Everything people read."
+    },
+    {
+      "name": "medium",
+      "kind": "font weight",
+      "variable": "--font-weight-medium",
+      "class": "font-medium",
+      "value": "700",
+      "role": "The same as bold. Use bold, or a voice of Text."
+    },
+    {
+      "name": "semibold",
+      "kind": "font weight",
+      "variable": "--font-weight-semibold",
+      "class": "font-semibold",
+      "value": "700",
+      "role": "The same as bold. Use bold."
+    },
+    {
+      "name": "bold",
+      "kind": "font weight",
+      "variable": "--font-weight-bold",
+      "class": "font-bold",
+      "value": "700",
+      "role": "Names, small headings and one strong word in a sentence."
+    },
+    {
+      "name": "black",
+      "kind": "font weight",
+      "variable": "--font-weight-black",
+      "class": "font-black",
+      "value": "900",
+      "role": "The headline font."
     },
     {
       "name": "sm",
       "kind": "radius",
       "variable": "--radius-sm",
       "class": "rounded-sm",
-      "value": "4px",
-      "role": "Activity day cell."
-    },
-    {
-      "name": "tool",
-      "kind": "radius",
-      "variable": "--radius-tool",
-      "class": "rounded-tool",
-      "value": "6px",
-      "role": "Toolbar tile."
+      "value": "0px",
+      "role": "Day cells, checkboxes, flags. Square, like every step up to xl."
     },
     {
       "name": "md",
       "kind": "radius",
       "variable": "--radius-md",
       "class": "rounded-md",
-      "value": "8px",
-      "role": "Icon tile, inline badge."
+      "value": "0px",
+      "role": "Options, tabs, badges."
     },
     {
       "name": "lg",
       "kind": "radius",
       "variable": "--radius-lg",
       "class": "rounded-lg",
-      "value": "12px",
-      "role": "Button, alert, sunken card."
+      "value": "0px",
+      "role": "Buttons, fields, menus, alerts."
     },
     {
       "name": "xl",
       "kind": "radius",
       "variable": "--radius-xl",
       "class": "rounded-xl",
-      "value": "16px",
-      "role": "Card, panel, dark card."
+      "value": "0px",
+      "role": "Cards and dialogs."
     },
     {
       "name": "full",
@@ -6823,71 +6905,39 @@
       "variable": "--radius-full",
       "class": "rounded-full",
       "value": "9999px",
-      "role": "Everything fully round: pills, avatars, switches, bars."
+      "role": "Radio buttons and small dots. Nothing else is round."
     },
     {
       "name": "card",
       "kind": "shadow",
       "variable": "--shadow-card",
       "class": "shadow-card",
-      "value": "rgba(36, 36, 36, 0.7) 0px 1px 5px -4px, rgba(36, 36, 36, 0.05) 0px 4px 8px 0px",
-      "role": "Card."
-    },
-    {
-      "name": "card-ring",
-      "kind": "shadow",
-      "variable": "--shadow-card-ring",
-      "class": "shadow-card-ring",
-      "value": "rgba(19, 19, 22, 0.7) 0px 1px 5px -4px, rgba(34, 42, 53, 0.08) 0px 0px 0px 1px, rgba(34, 42, 53, 0.05) 0px 4px 8px 0px",
-      "role": "Card with a ring, where a card sits on true white."
+      "value": "var(--border) 0px 0px 0px 1px",
+      "role": "The edge of a card, a menu and a quoted email."
     },
     {
       "name": "card-ring-strong",
       "kind": "shadow",
       "variable": "--shadow-card-ring-strong",
       "class": "shadow-card-ring-strong",
-      "value": "rgba(19, 19, 22, 0.7) 0px 1px 5px -4px, rgba(34, 42, 53, 0.1) 0px 0px 0px 1px, rgba(34, 42, 53, 0.05) 0px 4px 8px 0px",
-      "role": "Card with the stronger ring: the sunken feedback card."
+      "value": "var(--border) 0px 0px 0px 2px",
+      "role": "The heavy edge of a table, a dialog and the feedback card."
     },
     {
-      "name": "pill",
+      "name": "raised",
       "kind": "shadow",
-      "variable": "--shadow-pill",
-      "class": "shadow-pill",
-      "value": "rgba(34, 42, 53, 0.05) 0px 4px 8px 0px",
-      "role": "Eyebrow pill."
-    },
-    {
-      "name": "inset-dark",
-      "kind": "shadow",
-      "variable": "--shadow-inset-dark",
-      "class": "shadow-inset-dark",
-      "value": "rgba(255, 255, 255, 0.15) 0px 2px 0px 0px inset",
-      "role": "Top light on dark buttons."
-    },
-    {
-      "name": "track",
-      "kind": "shadow",
-      "variable": "--shadow-track",
-      "class": "shadow-track",
-      "value": "rgba(0, 0, 0, 0.16) 0px 1px 1.9px 0px inset",
-      "role": "Toggle track."
+      "variable": "--shadow-raised",
+      "class": "shadow-raised",
+      "value": "var(--raised) 6px 6px 0px 0px",
+      "role": "The hard shadow of dialogs, menus, toasts and the one highlighted card."
     },
     {
       "name": "focus-night",
       "kind": "shadow",
       "variable": "--shadow-focus-night",
       "class": "shadow-focus-night",
-      "value": "rgb(43, 37, 75) 0px 0px 0px 2px, rgb(194, 146, 255) 0px 0px 0px 4px, rgb(12, 6, 30) 0px 0px 0px 1px",
-      "role": "Focus ring on Midnight: a 2px gap, then a 2px line, as strong as on Paper."
-    },
-    {
-      "name": "tight",
-      "kind": "letter spacing",
-      "variable": "--tracking-tight",
-      "class": "tracking-tight",
-      "value": "-0.2px",
-      "role": "Labels, card headings and table rows."
+      "value": "rgb(10, 10, 10) 0px 0px 0px 2px, rgb(255, 255, 255) 0px 0px 0px 4px",
+      "role": "Focus ring on the dark ground: a 2px gap, then a 2px line, as strong as on the light one."
     },
     {
       "name": "normal",
@@ -6895,92 +6945,22 @@
       "variable": "--tracking-normal",
       "class": "tracking-normal",
       "value": "normal",
-      "role": "Running prose and every heading."
+      "role": "Running prose."
     },
     {
       "name": "wide",
       "kind": "letter spacing",
       "variable": "--tracking-wide",
       "class": "tracking-wide",
-      "value": "0.2px",
-      "role": "The one 20px/400 label."
-    },
-    {
-      "name": "spacing-2",
-      "kind": "spacing",
-      "variable": "--spacing-2",
-      "value": "2px",
-      "role": "2xs"
-    },
-    {
-      "name": "spacing-4",
-      "kind": "spacing",
-      "variable": "--spacing-4",
-      "value": "4px",
-      "role": "xs"
-    },
-    {
-      "name": "spacing-8",
-      "kind": "spacing",
-      "variable": "--spacing-8",
-      "value": "8px",
-      "role": "sm"
-    },
-    {
-      "name": "spacing-10",
-      "kind": "spacing",
-      "variable": "--spacing-10",
-      "value": "10px",
-      "role": "The default flex gap."
-    },
-    {
-      "name": "spacing-12",
-      "kind": "spacing",
-      "variable": "--spacing-12",
-      "value": "12px",
-      "role": "md"
-    },
-    {
-      "name": "spacing-16",
-      "kind": "spacing",
-      "variable": "--spacing-16",
-      "value": "16px",
-      "role": "lg"
-    },
-    {
-      "name": "spacing-20",
-      "kind": "spacing",
-      "variable": "--spacing-20",
-      "value": "20px",
-      "role": "xl"
-    },
-    {
-      "name": "spacing-24",
-      "kind": "spacing",
-      "variable": "--spacing-24",
-      "value": "24px",
-      "role": "2xl"
-    },
-    {
-      "name": "spacing-32",
-      "kind": "spacing",
-      "variable": "--spacing-32",
-      "value": "32px",
-      "role": "3xl"
-    },
-    {
-      "name": "spacing-48",
-      "kind": "spacing",
-      "variable": "--spacing-48",
-      "value": "48px",
-      "role": "4xl"
+      "value": "0.6px",
+      "role": "Labels in capitals: buttons, badges, field names, column headings."
     },
     {
       "name": "section-sm",
       "kind": "spacing",
       "variable": "--section-sm",
       "value": "48px",
-      "role": "Section gap, only in the Inspect view."
+      "role": "The space of a short band."
     },
     {
       "name": "section-md",
@@ -6997,129 +6977,66 @@
       "role": "The standard section gap."
     },
     {
-      "name": "card-padding",
-      "kind": "spacing",
-      "variable": "--card-padding",
-      "value": "24px",
-      "role": "Standard card padding."
-    },
-    {
-      "name": "primary",
-      "kind": "gradient",
-      "variable": "--gradient-primary",
-      "value": "ink-soft, ink",
-      "role": "The primary button."
-    },
-    {
-      "name": "violet",
-      "kind": "gradient",
-      "variable": "--gradient-violet",
-      "value": "violet, violet-light",
-      "role": "The violet CTA: the suggested next step on midnight."
-    },
-    {
-      "name": "violet-text",
-      "kind": "gradient",
-      "variable": "--gradient-violet-text",
-      "value": "violet, violet-pale",
-      "role": "Violet text on midnight."
-    },
-    {
       "name": "paper",
       "kind": "palette colour, only inside the library",
       "variable": "--color-paper",
-      "value": "#F4F4F4",
-      "role": "The light ground, painted on body. Never a card fill."
-    },
-    {
-      "name": "panel",
-      "kind": "palette colour, only inside the library",
-      "variable": "--color-panel",
-      "value": "#FCFCFC",
-      "role": "Table rows and bands."
+      "value": "#FFFFFF",
+      "role": "The light ground, painted on body."
     },
     {
       "name": "card",
       "kind": "palette colour, only inside the library",
       "variable": "--color-card",
       "value": "#FFFFFF",
-      "role": "Card fill and every eyebrow pill. The only true white."
-    },
-    {
-      "name": "card-sunken",
-      "kind": "palette colour, only inside the library",
-      "variable": "--color-card-sunken",
-      "value": "#F5F5F5",
-      "role": "Reporter feedback, going down from white."
+      "role": "Card fill. A card is told from the ground by its edge, not by its colour."
     },
     {
       "name": "wash",
       "kind": "palette colour, only inside the library",
       "variable": "--color-wash",
-      "value": "#F3F4F6",
-      "role": "Surface behind muted content. shadcn's muted maps here."
+      "value": "#F2F2F2",
+      "role": "A quiet surface, such as reporter feedback. shadcn's muted maps here."
     },
     {
       "name": "ink",
       "kind": "palette colour, only inside the library",
       "variable": "--color-ink",
-      "value": "#242424",
-      "role": "Heading and display ink; the dark end of the primary button. Not pure black."
-    },
-    {
-      "name": "ink-soft",
-      "kind": "palette colour, only inside the library",
-      "variable": "--color-ink-soft",
-      "value": "#292929",
-      "role": "Nav labels, table rows, the light end of the button gradient."
-    },
-    {
-      "name": "link-ink",
-      "kind": "palette colour, only inside the library",
-      "variable": "--color-link-ink",
-      "value": "#111111",
-      "role": "Footer and nav anchors only."
+      "value": "#000000",
+      "role": "Headlines, text, edges, the primary button and everything selected."
     },
     {
       "name": "ink-muted",
       "kind": "palette colour, only inside the library",
       "variable": "--color-ink-muted",
-      "value": "#6E6E6E",
-      "role": "Supporting sentences. The one grey allowed to carry running text. Renamed from --color-muted."
+      "value": "#555555",
+      "role": "Supporting sentences. The one grey allowed to carry running text."
     },
     {
       "name": "black",
       "kind": "palette colour, only inside the library",
       "variable": "--color-black",
       "value": "#000000",
-      "role": "The eyebrow pill's label and the inherited default ink."
+      "role": "True black. The same on both grounds."
     },
     {
       "name": "white",
       "kind": "palette colour, only inside the library",
       "variable": "--color-white",
       "value": "#FFFFFF",
-      "role": "Labels on dark fills and headings on midnight."
-    },
-    {
-      "name": "link-default",
-      "kind": "palette colour, only inside the library",
-      "variable": "--color-link-default",
-      "value": "#0000EE",
-      "role": "The browser's default anchor ink. Not a brand blue."
+      "role": "True white. The same on both grounds."
     },
     {
       "name": "rule",
       "kind": "palette colour, only inside the library",
       "variable": "--color-rule",
       "value": "rgba(20, 20, 20, 0.15)",
-      "role": "Section rules and in-card dividers, painted as a fill on 1px divs."
+      "role": "The quiet lines of a grid that would shout in ink, such as the hours of a calendar."
     },
     {
       "name": "slot",
       "kind": "palette colour, only inside the library",
       "variable": "--color-slot",
-      "value": "#E5E7EB",
+      "value": "#D9D9D9",
       "role": "The fill for a day with reports in the activity calendar. Never a surface."
     },
     {
@@ -7130,193 +7047,221 @@
       "role": "The track of a switch that is off, and of a slider and a progress bar. Dark enough to be seen, and for the knob on it."
     },
     {
-      "name": "control-edge",
-      "kind": "palette colour, only inside the library",
-      "variable": "--color-control-edge",
-      "value": "#898989",
-      "role": "The outline of fields and unchecked controls. Never text."
-    },
-    {
-      "name": "label-dim",
-      "kind": "palette colour, only inside the library",
-      "variable": "--color-label-dim",
-      "value": "#6B7280",
-      "role": "The weekday labels in the activity calendar."
-    },
-    {
       "name": "info",
       "kind": "palette colour, only inside the library",
       "variable": "--color-info",
-      "value": "#006FBF",
-      "role": "Info flags and info alerts, only on Info Wash. Never a CTA, never a verdict."
+      "value": "#0B4FD8",
+      "role": "Info badges, flags and alerts."
     },
     {
       "name": "info-wash",
       "kind": "palette colour, only inside the library",
       "variable": "--color-info-wash",
-      "value": "#EFF6FE",
-      "role": "The fill behind the info flag and the info alert; the ink of the info alert on midnight."
+      "value": "#E3ECFF",
+      "role": "The fill of an info alert."
     },
     {
-      "name": "error",
+      "name": "warning",
       "kind": "palette colour, only inside the library",
-      "variable": "--color-error",
-      "value": "#C62828",
-      "role": "Form errors only: the invalid ring, icon and message. Never a verdict."
+      "variable": "--color-warning",
+      "value": "#FFC53D",
+      "role": "The fill of a warning badge and the bar of a warning, always with black ink on it. Never text."
     },
     {
       "name": "marker",
       "kind": "palette colour, only inside the library",
       "variable": "--color-marker",
       "value": "#7A4B00",
-      "role": "The code point in a hidden-character marker, on Marker Wash. Never a verdict."
-    },
-    {
-      "name": "error-wash",
-      "kind": "palette colour, only inside the library",
-      "variable": "--color-error-wash",
-      "value": "rgba(198, 40, 40, 0.08)",
-      "role": "The fill of an error alert: Error at 8%."
+      "role": "Warning text, and the code point in a hidden-character marker, on Marker Wash."
     },
     {
       "name": "marker-wash",
       "kind": "palette colour, only inside the library",
       "variable": "--color-marker-wash",
       "value": "#FFF4D6",
-      "role": "The chip behind a hidden-character marker."
+      "role": "The fill of a warning, and the chip behind a hidden-character marker."
     },
     {
-      "name": "chip-end",
+      "name": "error",
       "kind": "palette colour, only inside the library",
-      "variable": "--color-chip-end",
-      "value": "#EAEAEB",
-      "role": "The quiet fill of chips, tracks and the current entry of a menu."
+      "variable": "--color-error",
+      "value": "#C81E1E",
+      "role": "Form errors, failures, and the action that cannot be undone."
+    },
+    {
+      "name": "error-wash",
+      "kind": "palette colour, only inside the library",
+      "variable": "--color-error-wash",
+      "value": "#FDE8E8",
+      "role": "The fill of an error alert."
+    },
+    {
+      "name": "success",
+      "kind": "palette colour, only inside the library",
+      "variable": "--color-success",
+      "value": "#14713A",
+      "role": "Something that worked. Never the verdict on an email."
+    },
+    {
+      "name": "success-wash",
+      "kind": "palette colour, only inside the library",
+      "variable": "--color-success-wash",
+      "value": "#E4F5EA",
+      "role": "The fill of a success alert."
+    },
+    {
+      "name": "suspicious",
+      "kind": "palette colour, only inside the library",
+      "variable": "--color-suspicious",
+      "value": "#6B21C8",
+      "role": "Something that may be an attack. Always beside the word."
+    },
+    {
+      "name": "suspicious-wash",
+      "kind": "palette colour, only inside the library",
+      "variable": "--color-suspicious-wash",
+      "value": "#F1E8FD",
+      "role": "The fill of a suspicious alert."
+    },
+    {
+      "name": "quiet",
+      "kind": "palette colour, only inside the library",
+      "variable": "--color-quiet",
+      "value": "#E6E6E6",
+      "role": "The fill of what is hovered, and of quiet chips and tracks."
     },
     {
       "name": "veil",
       "kind": "palette colour, only inside the library",
       "variable": "--color-veil",
-      "value": "rgba(36, 36, 36, 0.2)",
-      "role": "Overlay backdrop on Paper."
-    },
-    {
-      "name": "step-ink",
-      "kind": "palette colour, only inside the library",
-      "variable": "--color-step-ink",
-      "value": "rgba(20, 20, 20, 0.6)",
-      "role": "Roboto Mono step numerals."
+      "value": "rgba(0, 0, 0, 0.55)",
+      "role": "Overlay backdrop on the light ground."
     },
     {
       "name": "night",
       "kind": "palette colour, only inside the library",
       "variable": "--color-night",
-      "value": "#0D0C27",
-      "role": "The Inspect view's body fill."
+      "value": "#0A0A0A",
+      "role": "The dark ground."
     },
     {
       "name": "night-card",
       "kind": "palette colour, only inside the library",
       "variable": "--color-night-card",
-      "value": "#15142E",
-      "role": "The card plane on midnight."
+      "value": "#141414",
+      "role": "The card plane on the dark ground."
     },
     {
       "name": "night-bubble",
       "kind": "palette colour, only inside the library",
       "variable": "--color-night-bubble",
-      "value": "#1D1C3C",
-      "role": "Quiet panels and chips on midnight. A luminance step, not a tint change."
+      "value": "#2A2A2A",
+      "role": "Quiet panels, and the fill of what is hovered on the dark ground."
     },
     {
       "name": "night-chip",
       "kind": "palette colour, only inside the library",
       "variable": "--color-night-chip",
-      "value": "#262543",
-      "role": "Pills and chips on midnight."
+      "value": "#333333",
+      "role": "Quiet chips and tracks on the dark ground."
     },
     {
       "name": "night-border",
       "kind": "palette colour, only inside the library",
       "variable": "--color-night-border",
-      "value": "#352F4B",
-      "role": "Hairlines on Midnight."
+      "value": "#E6E6E6",
+      "role": "The solid line around cards and fields on the dark ground."
     },
     {
-      "name": "violet",
+      "name": "night-rule",
       "kind": "palette colour, only inside the library",
-      "variable": "--color-violet",
-      "value": "#6349EA",
-      "role": "The only saturated accent; the start of every violet gradient."
+      "variable": "--color-night-rule",
+      "value": "rgba(255, 255, 255, 0.2)",
+      "role": "The quiet lines of a grid on the dark ground."
     },
     {
-      "name": "violet-light",
+      "name": "night-raised",
       "kind": "palette colour, only inside the library",
-      "variable": "--color-violet-light",
-      "value": "#845CDE",
-      "role": "The CTA gradient's end stop. Never a flat fill alone."
-    },
-    {
-      "name": "night-error",
-      "kind": "palette colour, only inside the library",
-      "variable": "--color-night-error",
-      "value": "#F97066",
-      "role": "Form errors on midnight: the invalid ring, icon and message. Never a verdict."
-    },
-    {
-      "name": "night-marker",
-      "kind": "palette colour, only inside the library",
-      "variable": "--color-night-marker",
-      "value": "#FCD58A",
-      "role": "The code point in a hidden-character marker on midnight, on Night Marker Wash."
-    },
-    {
-      "name": "night-marker-wash",
-      "kind": "palette colour, only inside the library",
-      "variable": "--color-night-marker-wash",
-      "value": "#3A2E12",
-      "role": "The chip behind a hidden-character marker on midnight."
-    },
-    {
-      "name": "night-error-wash",
-      "kind": "palette colour, only inside the library",
-      "variable": "--color-night-error-wash",
-      "value": "rgba(249, 112, 102, 0.12)",
-      "role": "The fill of an error alert on midnight: Night Error at 12%."
-    },
-    {
-      "name": "night-info-wash",
-      "kind": "palette colour, only inside the library",
-      "variable": "--color-night-info-wash",
-      "value": "rgba(0, 111, 191, 0.3)",
-      "role": "The fill of an info alert on midnight: Info Blue at 30%."
-    },
-    {
-      "name": "violet-pale",
-      "kind": "palette colour, only inside the library",
-      "variable": "--color-violet-pale",
-      "value": "#C292FF",
-      "role": "The end stop of the violet text gradient."
+      "variable": "--color-night-raised",
+      "value": "#7A7A7A",
+      "role": "The hard shadow on the dark ground. Darker than the edge, so the two stay apart."
     },
     {
       "name": "night-ink",
       "kind": "palette colour, only inside the library",
       "variable": "--color-night-ink",
-      "value": "rgba(255, 255, 255, 0.7)",
-      "role": "Body copy on midnight."
+      "value": "#B3B3B3",
+      "role": "Supporting sentences on the dark ground."
     },
     {
-      "name": "night-ink-dim",
+      "name": "night-info",
       "kind": "palette colour, only inside the library",
-      "variable": "--color-night-ink-dim",
-      "value": "rgba(255, 255, 255, 0.4)",
-      "role": "The outline of fields and unchecked controls on midnight. Never text."
+      "variable": "--color-night-info",
+      "value": "#7CB0FF",
+      "role": "Info badges, flags and alerts on the dark ground."
     },
     {
-      "name": "night-fill",
+      "name": "night-info-wash",
       "kind": "palette colour, only inside the library",
-      "variable": "--color-night-fill",
-      "value": "rgba(255, 255, 255, 0.1)",
-      "role": "The quiet fill of chips, tracks and the current entry of a menu on midnight."
+      "variable": "--color-night-info-wash",
+      "value": "#12233F",
+      "role": "The fill of an info alert on the dark ground."
+    },
+    {
+      "name": "night-marker",
+      "kind": "palette colour, only inside the library",
+      "variable": "--color-night-marker",
+      "value": "#FFC53D",
+      "role": "Warning text and the hidden-character marker on the dark ground."
+    },
+    {
+      "name": "night-marker-wash",
+      "kind": "palette colour, only inside the library",
+      "variable": "--color-night-marker-wash",
+      "value": "#33270A",
+      "role": "The fill of a warning, and the chip behind a hidden-character marker, on the dark ground."
+    },
+    {
+      "name": "night-error",
+      "kind": "palette colour, only inside the library",
+      "variable": "--color-night-error",
+      "value": "#FF7A70",
+      "role": "Form errors, failures and the action that cannot be undone, on the dark ground."
+    },
+    {
+      "name": "night-error-wash",
+      "kind": "palette colour, only inside the library",
+      "variable": "--color-night-error-wash",
+      "value": "#3A1614",
+      "role": "The fill of an error alert on the dark ground."
+    },
+    {
+      "name": "night-success",
+      "kind": "palette colour, only inside the library",
+      "variable": "--color-night-success",
+      "value": "#5FD68A",
+      "role": "Something that worked, on the dark ground."
+    },
+    {
+      "name": "night-success-wash",
+      "kind": "palette colour, only inside the library",
+      "variable": "--color-night-success-wash",
+      "value": "#10301D",
+      "role": "The fill of a success alert on the dark ground."
+    },
+    {
+      "name": "night-suspicious",
+      "kind": "palette colour, only inside the library",
+      "variable": "--color-night-suspicious",
+      "value": "#C79BFF",
+      "role": "Something that may be an attack, on the dark ground."
+    },
+    {
+      "name": "night-suspicious-wash",
+      "kind": "palette colour, only inside the library",
+      "variable": "--color-night-suspicious-wash",
+      "value": "#291A3D",
+      "role": "The fill of a suspicious alert on the dark ground."
     }
   ]
 }

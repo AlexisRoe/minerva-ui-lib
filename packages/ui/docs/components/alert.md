@@ -41,7 +41,7 @@ Props of `Alert`:
 
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
-| `variant` | `'default' \| 'info' \| 'warning' \| 'error'` | `'default'` | What kind of message it is. Never for the verdict on an email. |
+| `variant` | `'default' \| 'info' \| 'success' \| 'warning' \| 'error' \| 'suspicious'` | `'default'` | What kind of message it is. `success` is for something that worked, never for an email that looks safe. `suspicious` is for something that may be an attack, and always says so in words. |
 | `icon` | `ReactNode` | | Another icon in place of the variant's own, or `null` for none. |
 | `role` | `AriaRole` | `'alert'` | How screen readers announce it. `alert` interrupts when it appears, `status` waits until the reader has finished, and `note` announces nothing, for text that is there from the start. |
 
@@ -51,10 +51,12 @@ Props of `Alert`:
 | --- | --- | --- |
 | `default` | A message without a colour | Bell |
 | `info` | Good to know, nothing to do | An i in a circle |
+| `success` | Something worked, and the message should stay | Check mark in a circle |
 | `warning` | Needs care soon | Triangle |
 | `error` | Something failed | Exclamation mark in a circle |
+| `suspicious` | An email that may be an attack | Envelope with an exclamation mark |
 
-The icon and the title take the colour, and the description keeps its ink. Data attribute: `data-variant`.
+The bar, the icon and the title take the colour, and the description keeps its ink. Data attribute: `data-variant`.
 
 ## How do I adapt it?
 
@@ -64,8 +66,8 @@ The icon and the title take the colour, and the description keeps its ink. Data 
 ## What must stay as it is, and why?
 
 - Say in the title what is wrong. The colour only helps people find it, and many cannot see the colour.
-- Never use a colour for the verdict on an email. Say it in words, such as "Suspicious" (ADR 0031).
-- There is no green alert. Success is a `Toast`.
+- `suspicious` shows a verdict of the backend. Say it in the title too, such as "This email is suspicious", and give the reason (ADR 0044). Never work it out in the page.
+- `success` is for a result people come back to, such as a connected mailbox. A short confirmation is a `Toast`. Never use it for an email that looks safe.
 - Add it to the page when the thing happens. Screen readers announce what appears, not what was already there.
 - Don't make it disappear by itself. People need time to read it.
 - Don't show raw error messages from a server. They can hold details that help an attacker.

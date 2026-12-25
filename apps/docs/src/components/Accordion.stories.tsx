@@ -76,9 +76,9 @@ export const Multiple = meta.story({
   },
 })
 
-/** The same questions in a Midnight view. */
+/** The same questions in the dark mode. */
 export const OnMidnight = OnPaper.extend({
-  name: 'Questions on Midnight',
+  name: 'Questions, dark',
   globals: { ground: 'night' },
   play: async ({ canvasElement }) => check(canvasElement),
 })

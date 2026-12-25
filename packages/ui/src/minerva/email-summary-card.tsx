@@ -2,6 +2,7 @@ import { type ComponentProps, type ReactElement, type ReactNode, useId } from 'r
 import { useTranslation } from 'react-i18next'
 import { DescriptionDetails, DescriptionItem, DescriptionList, DescriptionTerm } from '../components/description-list.tsx'
 import { cn } from '../lib/cn.ts'
+import { nameClass } from '../lib/label.ts'
 import { UntrustedEmailAddress } from '../security/untrusted-email-address.tsx'
 import { UntrustedText } from '../security/untrusted-text.tsx'
 import { UntrustedUrl } from '../security/untrusted-url.tsx'
@@ -68,13 +69,9 @@ export function EmailSummaryCard({
       <section
         data-slot="email-summary-card-email"
         aria-labelledby={label}
-        className={cn(
-          'flex min-w-0 flex-col gap-3 rounded-xl bg-card [--behind:var(--card)] p-6 text-card-foreground shadow-card-ring',
-          // The ring of the shadow cannot be seen on Midnight. The hairline there is the List Popup's.
-          'in-data-[ground=night]:shadow-card in-data-[ground=night]:ring-1 in-data-[ground=night]:ring-border',
-        )}
+        className={cn('flex min-w-0 flex-col gap-3 rounded-xl bg-card [--behind:var(--card)] p-6 text-card-foreground shadow-card')}
       >
-        <p id={label} className="font-body text-label font-light text-muted-foreground">
+        <p id={label} className={cn(nameClass, 'text-muted-foreground')}>
           {t('emailSummaryCard.label')}
         </p>
         <DescriptionList>

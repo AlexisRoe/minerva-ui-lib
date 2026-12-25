@@ -36,14 +36,14 @@ import { Heading } from 'minerva-ui-lib/components/heading'
 
 | `size` | Look | Default for |
 | --- | --- | --- |
-| `display`, `display-alt` | 64px, 57px, weight 600 | |
-| `h2` | 48px, weight 600 | level 1 |
-| `h3` | 32px, weight 600 | level 2 |
-| `quote` | 24px, weight 600, for a highlighted sentence | |
-| `title` | 20px, weight 600 | level 3 |
-| `lead` | 18px, weight 300 | levels 4 to 6 |
+| `display`, `display-alt` | 64px, 56px, in capitals | |
+| `h2` | 44px | level 1 |
+| `h3` | 30px | level 2 |
+| `quote` | 24px, for a highlighted sentence | |
+| `title` | 20px | level 3 |
+| `lead` | 18px, in the bold text font | levels 4 to 6 |
 
-Other props go to the heading. Data attribute: `data-size`.
+All but `lead` use the headline font at its heaviest. Other props go to the heading. Data attribute: `data-size`.
 
 ## How do I adapt it?
 

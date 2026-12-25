@@ -1,5 +1,5 @@
 import preview from '../../.storybook/preview.tsx'
-import { Cell, expectRows, fonts, Page, Table, text, tracking } from './parts.tsx'
+import { Cell, expectRows, fonts, Page, Table, text, tracking, weights } from './parts.tsx'
 
 const px = (n: number): string => `${n}px`
 
@@ -36,7 +36,10 @@ function Scale() {
 
 function Families() {
   return (
-    <Page title="Font families" intro="Inter and Roboto Mono, self-hosted as woff2 under the SIL Open Font License 1.1. No request to a third party.">
+    <Page
+      title="Font families"
+      intro="Arial Black and Helvetica or Arial come from the device. Roboto Mono is self-hosted as woff2 under the SIL Open Font License 1.1. No request to a third party."
+    >
       <Table label="Font tokens" head={['Sample', 'Tailwind', 'Stack', 'Weights', 'Role']}>
         {fonts.map((f) => (
           <tr key={f.name}>
@@ -49,6 +52,20 @@ function Families() {
             <Cell mono>{f.family}</Cell>
             <Cell mono>{f.weights.join(', ')}</Cell>
             <Cell>{f.role}</Cell>
+          </tr>
+        ))}
+      </Table>
+      <Table label="Weight tokens" head={['Sample', 'Tailwind', 'Value', 'Role']}>
+        {weights.map((w) => (
+          <tr key={w.name}>
+            <Cell>
+              <span className="font-body text-body" style={{ fontWeight: w.value }}>
+                Report email
+              </span>
+            </Cell>
+            <Cell mono>font-{w.name}</Cell>
+            <Cell mono>{w.value}</Cell>
+            <Cell>{w.role}</Cell>
           </tr>
         ))}
       </Table>

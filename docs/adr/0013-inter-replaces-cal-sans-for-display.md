@@ -1,6 +1,6 @@
 # 0013. Inter at weight 600 replaces Cal Sans for display type
 
-- **Status:** Accepted
+- **Status:** Accepted. The font is replaced by [0044](0044-bold-black-and-white.md)
 - **Date:** 2026-12-23
 - **Decided by:** Owner, 23 December 2026, while reviewing Phase 0 (`docs/design/OPEN-QUESTIONS.md`, OQ1)
 - **Related:** `docs/design/DESIGN.md` "Tokens — Typography", spec section 5.5, [0012](0012-keep-provisional-colours.md)

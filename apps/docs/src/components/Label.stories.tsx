@@ -22,9 +22,9 @@ export const OnPaper = meta.story({
   play: async ({ canvasElement }) => {
     const input = within(canvasElement).getByRole('textbox', { name: 'Team name' })
     const label = within(canvasElement).getByText('Team name')
-    await expect(getComputedStyle(label).fontSize).toBe('14px')
-    await expect(getComputedStyle(label).fontWeight).toBe('300')
-    await expect(getComputedStyle(label).color).toBe('rgb(36, 36, 36)')
+    await expect(getComputedStyle(label).fontSize).toBe('12px')
+    await expect(getComputedStyle(label).fontWeight).toBe('700')
+    await expect(getComputedStyle(label).color).toBe('rgb(0, 0, 0)')
     await userEvent.click(label)
     await expect(input).toHaveFocus()
     input.blur()
@@ -57,7 +57,7 @@ export const DisabledControl = meta.story({
     <div className="flex w-72 flex-col gap-2 rounded-xl bg-card p-6 shadow-card">
       <Label htmlFor="set-team">Team name</Label>
       <Input id="set-team" disabled aria-describedby="set-team-reason" />
-      <p id="set-team-reason" className="font-body text-label font-light">
+      <p id="set-team-reason" className="font-body text-label font-normal">
         Set by your organisation.
       </p>
     </div>
@@ -85,9 +85,9 @@ export const Hidden = meta.story({
   },
 })
 
-/** The same label in a Midnight view. */
+/** The same label in the dark mode. */
 export const OnMidnight = OnPaper.extend({
-  name: 'On Midnight',
+  name: 'Dark',
   globals: { ground: 'night' },
   play: async ({ canvasElement }) => {
     await expect(getComputedStyle(within(canvasElement).getByText('Team name')).color).toBe('rgb(255, 255, 255)')

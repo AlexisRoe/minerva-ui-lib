@@ -61,9 +61,9 @@ export const TextOnly = meta.story({
   },
 })
 
-/** The same popover over a card in a Midnight view. It follows the ground by itself. */
+/** The same popover over a card in the dark mode. It follows the ground by itself. */
 export const OpenOnMidnight = meta.story({
-  name: 'On a Midnight card',
+  name: 'On a dark card',
   globals: { ground: 'night' },
   render: () => (
     <div className="rounded-xl bg-card p-6">
@@ -81,8 +81,8 @@ export const OpenOnMidnight = meta.story({
   ),
   play: async ({ canvasElement }) => {
     const popover = await openWithKeyboard(canvasElement)
-    await expect(getComputedStyle(popover).backgroundColor).toBe('rgb(21, 20, 46)')
-    await expect(getComputedStyle(popover).boxShadow).toContain('rgb(53, 47, 75) 0px 0px 0px 1px')
+    await expect(getComputedStyle(popover).backgroundColor).toBe('rgb(20, 20, 20)')
+    await expect(getComputedStyle(popover).boxShadow).toContain('rgb(230, 230, 230) 0px 0px 0px 1px')
   },
 })
 

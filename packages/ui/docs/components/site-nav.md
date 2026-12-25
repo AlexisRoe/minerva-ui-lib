@@ -63,7 +63,7 @@ Props of `SiteNavMenu`:
 1. Leave out the parts you don't need.
 2. Phones have room for the logo, one action and the menu button. Use the mark alone there, and move the rest, such as sign-in, into `SiteNavMenu` (`max-lg:hidden` in the bar).
 3. In the menu, set the sections in a column: `<NavigationMenuList className="flex-col items-stretch">`.
-4. Put it inside a `Container`, so it lines up with the page.
+4. Don't put it inside a `Container`. The bar reaches both edges of the window, and its content lines up with a `Container` by itself.
 5. A site with one page links to its parts: `<NavigationMenuLink href="#findings">`, and `id="findings"` on the `Section`.
 
 ## What must stay as it is, and why?
@@ -71,7 +71,7 @@ Props of `SiteNavMenu`:
 - Always add `SiteNavMenu`. Without it, phones have no way to the sections.
 - It holds no links of its own. Your app knows its routes.
 - Put a `SkipLink` before it, so keyboard users can jump over it.
-- Only one primary button. In the Inspect view leave it out: there the violet button marks the suggested step.
+- Only one primary button. Leave it out where the page has a primary button of its own.
 - The bar can cover what receives focus while the page scrolls. Give the page `scroll-pt-24` on `<html>`.
 
 ## Keyboard and screen reader

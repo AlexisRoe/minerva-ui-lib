@@ -193,8 +193,8 @@ export const OwnWords = meta.story({
   },
 })
 
-/** The same pages in a Midnight view. */
-export const OnMidnight = OnPaper.extend({ name: 'On Midnight', globals: { ground: 'night' } })
+/** The same pages in the dark mode. */
+export const OnMidnight = OnPaper.extend({ name: 'Dark', globals: { ground: 'night' } })
 
 /** The words of the library in German, which are longer, on the smallest phone. */
 export const InGerman = OnPaper.extend({

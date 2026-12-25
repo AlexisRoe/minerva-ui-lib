@@ -1,6 +1,6 @@
 # 0033. DESIGN.md is a guideline; values and component details live elsewhere
 
-- **Status:** Accepted
+- **Status:** Accepted, changed in part by [0045](0045-design-md-in-the-google-format.md): `DESIGN.md` shows the token values again, generated from `tokens.ts`
 - **Date:** 2026-12-24
 - **Decided by:** Owner, 24 December 2026
 - **Related:** spec sections 0, 5 and 6.4, `docs/design/DESIGN.md`

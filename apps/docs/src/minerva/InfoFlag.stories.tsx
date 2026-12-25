@@ -8,7 +8,7 @@ import { expectMeasures } from '../measure.ts'
 const meta = preview.meta({
   title: 'Minerva/InfoFlag',
   component: InfoFlag,
-  parameters: { layout: 'centered', grounds: ['paper'] },
+  parameters: { layout: 'centered', grounds: ['paper', 'night'] },
 })
 
 /** To tell people that something is new to them. Two or three words are enough. */
@@ -16,7 +16,7 @@ export const OnPaper = meta.story({
   name: 'A note',
   render: () => <InfoFlag>New lesson</InfoFlag>,
   play: async ({ canvas }) => {
-    await expectMeasures(canvas.getByText('New lesson'), { fill: '#EFF6FE', ink: '#006FBF', radius: '4px' })
+    await expectMeasures(canvas.getByText('New lesson'), { fill: '#0B4FD8', ink: '#FFFFFF', radius: '0px' })
   },
 })
 

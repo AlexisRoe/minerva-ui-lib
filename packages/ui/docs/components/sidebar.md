@@ -84,7 +84,7 @@ import {
 | `SidebarMenuButton` | `<a>` | A link to a page. In the rail its label is a tooltip. The target is checked, as in `Link`. |
 | `SidebarMenuGroup` | a button and its list | An entry with a second level. It opens in place, or as a menu beside the rail. |
 | `SidebarMenuSubButton` | `<a>` | A link in the second level. It brings its own list item. |
-| `SidebarInset` | `<main id="main">` | The content of the page: a card with 8px of ground around it. It scrolls by itself, and the `SkipLink` leads to it. |
+| `SidebarInset` | `<main id="main">` | The content of the page, beside the line of the `Sidebar`. It scrolls by itself, and the `SkipLink` leads to it. |
 
 Props of `SidebarProvider`:
 

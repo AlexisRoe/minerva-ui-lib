@@ -121,9 +121,9 @@ export const Untrusted = meta.story({
   },
 })
 
-/** Every variant in a Midnight view. */
+/** Every variant in the dark mode. */
 export const OnMidnight = meta.story({
-  name: 'Variants on Midnight',
+  name: 'Variants, dark',
   globals: { ground: 'night' },
   render: () => (
     <div className="w-72 rounded-xl bg-card p-4 shadow-card">
@@ -150,21 +150,21 @@ export const OnMidnight = meta.story({
     </div>
   ),
   play: async ({ canvas }) => {
-    // Reversed, never violet: that marks the suggested step.
-    await expectMeasures(canvas.getByText('How many emails were reported this week?'), { fill: '#FFFFFF', ink: '#0D0C27' })
+    // Reversed, as everything that belongs to the reader.
+    await expectMeasures(canvas.getByText('How many emails were reported this week?'), { fill: '#FFFFFF', ink: '#0A0A0A' })
   },
 })
 
 export const OnPaper = OnMidnight.extend({
-  name: 'Variants on Paper',
+  name: 'Variants, light',
   tags: ['test-only'],
   globals: { ground: 'paper' },
   play: async ({ canvas, canvasElement }) => {
     const group = canvasElement.querySelector<HTMLElement>('[data-slot="bubble-group"]')
     const first = slot(canvasElement, 'bubble')
     await expectMeasures(group, { gap: '8px' })
-    await expectMeasures(canvas.getByText('How many emails were reported this week?'), { fill: '#242424', ink: '#F4F4F4', radius: '16px', padding: '8px 16px' })
-    await expectMeasures(canvas.getByText('Four of them were phishing.'), { ink: '#242424', type: '16px / 300 / 24px / normal' })
+    await expectMeasures(canvas.getByText('How many emails were reported this week?'), { fill: '#000000', ink: '#FFFFFF', radius: '0px', padding: '8px 16px' })
+    await expectMeasures(canvas.getByText('Four of them were phishing.'), { ink: '#000000', type: '16px / 400 / 24px / normal' })
     // At the end, and never wider than four fifths.
     await expect(first?.getBoundingClientRect().right).toBe(group?.getBoundingClientRect().right)
     await expect(first?.getBoundingClientRect().width).toBeLessThanOrEqual((group?.clientWidth ?? 0) * 0.8 + 1)

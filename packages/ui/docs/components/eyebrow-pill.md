@@ -28,7 +28,7 @@ import { EyebrowPill } from 'minerva-ui-lib/minerva/eyebrow-pill'
 
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
-| `variant` | `'default' \| 'sunken'` | `'default'` | `default` is white. `sunken` is one step darker, for a pill on a white card. |
+| `variant` | `'default' \| 'sunken'` | `'default'` | `default` starts with a small square. `sunken` has an edge instead, for a name inside a card. |
 | `render` | element or function | | Renders another element, such as a `Link`. |
 
 <!-- /props -->
@@ -38,7 +38,8 @@ Other props go to the `<span>`. Data attribute: `data-variant`.
 ## How do I adapt it?
 
 1. As a link: `<EyebrowPill render={({ ref, ...props }) => <Link {...props} href="/educate" />}>Educate</EyebrowPill>`.
-2. Centre it above the heading with the layout around it.
+2. `variant="sunken"` adds an edge, for a label that stands alone on a card.
+3. Centre it above the heading with the layout around it.
 
 ## What must stay as it is, and why?
 

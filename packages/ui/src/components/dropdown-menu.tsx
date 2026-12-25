@@ -190,7 +190,7 @@ export function DropdownMenuCheckboxItem({ className, children, inset, ...props 
     >
       {children}
       <MenuPrimitive.CheckboxItemIndicator className={menuIndicatorClass}>
-        <Check aria-hidden="true" focusable="false" strokeWidth={1.5} absoluteStrokeWidth />
+        <Check aria-hidden="true" focusable="false" strokeWidth={2} absoluteStrokeWidth />
       </MenuPrimitive.CheckboxItemIndicator>
     </MenuPrimitive.CheckboxItem>
   )
@@ -233,7 +233,7 @@ export function DropdownMenuRadioItem({ className, children, inset, ...props }: 
     >
       {children}
       <MenuPrimitive.RadioItemIndicator className={menuIndicatorClass}>
-        <Check aria-hidden="true" focusable="false" strokeWidth={1.5} absoluteStrokeWidth />
+        <Check aria-hidden="true" focusable="false" strokeWidth={2} absoluteStrokeWidth />
       </MenuPrimitive.RadioItemIndicator>
     </MenuPrimitive.RadioItem>
   )
@@ -243,7 +243,7 @@ export function DropdownMenuRadioItem({ className, children, inset, ...props }: 
 export type DropdownMenuSeparatorProps = ComponentProps<typeof MenuPrimitive.Separator>
 
 /**
- * A hairline between groups.
+ * A line between groups.
  * @renders `<div>`
  */
 export function DropdownMenuSeparator({ className, ...props }: DropdownMenuSeparatorProps): ReactElement {
@@ -288,7 +288,7 @@ export function DropdownMenuSubTrigger({ className, children, inset, ...props }:
       {...props}
     >
       {children}
-      <ChevronRight aria-hidden="true" focusable="false" strokeWidth={1.5} absoluteStrokeWidth className="ml-auto rtl:rotate-180" />
+      <ChevronRight aria-hidden="true" focusable="false" strokeWidth={2} absoluteStrokeWidth className="ml-auto rtl:rotate-180" />
     </MenuPrimitive.SubmenuTrigger>
   )
 }
