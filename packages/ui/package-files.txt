@@ -204,6 +204,8 @@ dist/minerva/feature-card.d.mts
 dist/minerva/feature-card.mjs
 dist/minerva/grid-rails.d.mts
 dist/minerva/grid-rails.mjs
+dist/minerva/icon-tile.d.mts
+dist/minerva/icon-tile.mjs
 dist/minerva/info-flag.d.mts
 dist/minerva/info-flag.mjs
 dist/minerva/reporter-feedback-card.d.mts
@@ -299,6 +301,7 @@ docs/components/file-input.md
 docs/components/grid-rails.md
 docs/components/heading.md
 docs/components/icon-button.md
+docs/components/icon-tile.md
 docs/components/icons.md
 docs/components/info-flag.md
 docs/components/input-group.md

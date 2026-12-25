@@ -61,6 +61,7 @@ Other `<svg>` props are passed on. The colour is that of the text.
 | `InboxIcon` | An inbox, or an empty list |
 | `InfoIcon` | A note |
 | `KeyRoundIcon` | The topic passwords |
+| `LaptopIcon` | A device, such as a computer or a phone |
 | `LinkIcon` | An address |
 | `ListFilterIcon` | Filters a list |
 | `MailIcon` | An email |
@@ -72,6 +73,7 @@ Other `<svg>` props are passed on. The colour is that of the text.
 | `MinusIcon` | Makes a panel small |
 | `NotebookPenIcon` | Notes |
 | `PanelLeftIcon` | Opens and collapses the sidebar |
+| `PaletteIcon` | Graphics, drawing and media |
 | `PaperclipIcon` | An attachment |
 | `PencilIcon` | Changes something |
 | `PlusIcon` | Adds something |

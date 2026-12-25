@@ -925,6 +925,7 @@
       "useWhen": "One part of a page that people can open and close, such as the technical details of an email.",
       "useInstead": [
         "Several parts under each other: `Accordion`.",
+        "A card that always shows everything: `Card`.",
         "Something that floats above the page: `Popover`.",
         "Something everybody needs to read: show it. Never hide a warning in here."
       ],
@@ -940,9 +941,9 @@
           "props": [
             {
               "name": "variant",
-              "type": "'card' | 'plain'",
+              "type": "'card' | 'raised' | 'plain'",
               "default": "'card'",
-              "description": "`card` is a card with an arrow in front of the title. `plain` has no look, for a trigger and content that bring their own."
+              "description": "`card` is a card with an arrow in front of the title. `raised` looks like `Card`: the trigger is its whole head, for a title with a summary. `plain` has no look, for a trigger and content that bring their own."
             },
             {
               "name": "open",
@@ -971,7 +972,13 @@
         {
           "name": "CollapsibleTrigger",
           "renders": "<button>",
-          "purpose": "The title, which opens and closes the content. The arrow in front of it turns. In `plain` it has no look and no arrow.",
+          "purpose": "The title, which opens and closes the content. The arrow in front of it turns. In `raised` and `plain` it has no arrow, so put a `CollapsibleArrow` in it.",
+          "props": []
+        },
+        {
+          "name": "CollapsibleArrow",
+          "renders": "<svg>",
+          "purpose": "An arrow that turns when the content opens. Put it in the trigger of `raised` and `plain`, usually at the end.",
           "props": []
         },
         {
@@ -2530,6 +2537,40 @@
       "dataAttributes": [],
       "docs": "docs/components/icon-button.md",
       "storybook": "https://minerva-ui.mnrv.cc/?path=/docs/components-iconbutton--docs"
+    },
+    {
+      "name": "IconTile",
+      "import": "minerva-ui-lib/minerva/icon-tile",
+      "purpose": "A small dark tile with an icon, beside or above the title of a card, so people find it again faster.",
+      "useWhen": "A small dark tile with an icon, beside or above the title of a card, so people find it again faster.",
+      "useInstead": [
+        "A step of a workflow: `WorkflowStepHeader`, which brings its own tile.",
+        "The number of a step: `StepNumeral`.",
+        "Something to press: `IconButton`.",
+        "A state: `Badge` with words."
+      ],
+      "grounds": [
+        "paper",
+        "night"
+      ],
+      "parts": [
+        {
+          "name": "IconTile",
+          "renders": "<span>",
+          "purpose": "A small dark tile with an icon, beside or above the title it belongs to.",
+          "props": [
+            {
+              "name": "children",
+              "type": "ReactNode",
+              "required": true,
+              "description": "One icon of 16px: `<ZapIcon />`. It is decoration, so the words beside it must say it too."
+            }
+          ]
+        }
+      ],
+      "dataAttributes": [],
+      "docs": "docs/components/icon-tile.md",
+      "storybook": "https://minerva-ui.mnrv.cc/?path=/docs/minerva-icontile--docs"
     },
     {
       "name": "Icons",
