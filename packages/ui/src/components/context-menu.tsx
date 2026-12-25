@@ -245,7 +245,7 @@ export function ContextMenuRadioItem({ className, children, inset, ...props }: C
 export type ContextMenuSeparatorProps = ComponentProps<typeof ContextMenuPrimitive.Separator>
 
 /**
- * A hairline between groups.
+ * A line between groups.
  * @renders `<div>`
  */
 export function ContextMenuSeparator({ className, ...props }: ContextMenuSeparatorProps): ReactElement {

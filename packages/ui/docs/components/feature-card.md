@@ -52,7 +52,7 @@ The card has 24px of padding, and 32px between the copy and the view.
 
 ## What must stay as it is, and why?
 
-- The title is light, like its paragraph. Size and ink make the difference, so don't make it bold.
+- Keep the title short. It is set in the headline font, so a long one weighs a lot.
 - The view shows the product: no photos, illustrations, padlocks or owls.
 - Never put an employee's name beside a result. Show teams.
 

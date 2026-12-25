@@ -3,7 +3,7 @@ import { Heading } from 'minerva-ui-lib/components/heading'
 import { Link } from 'minerva-ui-lib/components/link'
 import { ReporterFeedbackCard } from 'minerva-ui-lib/minerva/reporter-feedback-card'
 import preview from '../../.storybook/preview.tsx'
-import { expectView, onPaper, PageFrame, viewParameters } from './frame.tsx'
+import { atWidth, expectView, PageFrame, viewParameters } from './frame.tsx'
 
 const meta = preview.meta({ title: 'Views/Reporter feedback (concept)', parameters: { grounds: ['paper', 'night'], ...viewParameters } })
 
@@ -30,5 +30,5 @@ const View = () => (
   </PageFrame>
 )
 
-export const Wide = meta.story({ name: 'At 1280px', globals: onPaper.wide, render: () => <View />, play: () => expectView(1280) })
-export const Narrow = meta.story({ name: 'At 320px', globals: onPaper.narrow, render: () => <View />, play: () => expectView(320) })
+export const Wide = meta.story({ name: 'At 1280px', globals: atWidth.wide, render: () => <View />, play: () => expectView(1280) })
+export const Narrow = meta.story({ name: 'At 320px', globals: atWidth.narrow, render: () => <View />, play: () => expectView(320) })

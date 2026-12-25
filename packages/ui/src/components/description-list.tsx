@@ -3,7 +3,7 @@ import { cn } from '../lib/cn.ts'
 import { nameClass } from '../lib/label.ts'
 
 /*
- * shadcn has no DescriptionList. This one is a plain <dl> in Table's type and hairlines.
+ * shadcn has no DescriptionList. This one is a plain <dl> in Table's type and lines.
  * HTML allows a <div> around each pair, so a pair stays together.
  */
 
@@ -22,7 +22,7 @@ export function DescriptionList({ className, ...props }: DescriptionListProps): 
 export type DescriptionItemProps = ComponentProps<'div'>
 
 /**
- * One name with its value or values, with a hairline below.
+ * One name with its value or values, with a line below.
  * @renders `<div>`
  */
 export function DescriptionItem({ className, ...props }: DescriptionItemProps): ReactElement {

@@ -244,7 +244,7 @@ export const Controlled = meta.story({
   },
 })
 
-/** The same frame around a suspicious email, where the whole view is on Midnight. */
+/** The same frame around a suspicious email, on Midnight. */
 export const OnMidnight = OnPaper.extend({
   name: 'On Midnight',
   globals: at('night', 'w1280'),

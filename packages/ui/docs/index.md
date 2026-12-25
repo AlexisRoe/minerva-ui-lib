@@ -10,7 +10,7 @@ Everything you need to use the library, in the version you installed. It works o
 | --- | --- |
 | [What Minerva UI is](guides/about.md) | What is in it, and which part do I need? |
 | [Installing](guides/installing.md) | How do I set up an app, and what do I do when something is wrong? |
-| [The two grounds](guides/grounds.md) | Paper or Midnight? |
+| [The two grounds](guides/grounds.md) | Light or dark? |
 | [Adapting components](adapting.md) | A component does not quite fit. What now? |
 
 ## Build an app

@@ -83,7 +83,7 @@ export const Narrow = meta.story({
   },
 })
 
-/** The same details in a Midnight view, where people examine the email. */
+/** The same details in a Midnight view. */
 export const OnMidnight = OnPaper.extend({
   name: 'On Midnight',
   globals: { ground: 'night' },

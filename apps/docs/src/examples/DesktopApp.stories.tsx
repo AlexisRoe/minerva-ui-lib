@@ -6,7 +6,7 @@ import { App } from './App.tsx'
 
 const meta = preview.meta({ title: 'Examples/Desktop app', parameters: { grounds: ['paper', 'night'], a11y: { context: 'body' } } })
 
-const at = (value: string) => ({ ground: 'paper', viewport: { value, isRotated: false } })
+const at = (value: string) => ({ viewport: { value, isRotated: false } })
 
 export const Calendar = meta.story({
   name: 'Calendar at 1280px',

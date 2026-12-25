@@ -85,6 +85,8 @@ export function PageFrame({ current, width = 'medium', trail, children }: PageFr
 }
 
 const viewport = (value: string) => ({ viewport: { value, isRotated: false } })
+/** The width only: the toolbar decides between light and dark. */
+export const atWidth = { wide: viewport('w1280'), narrow: viewport('w320') }
 export const onPaper = { wide: { ground: 'paper', ...viewport('w1280') }, narrow: { ground: 'paper', ...viewport('w320') } }
 export const onMidnight = { wide: { ground: 'night', ...viewport('w1280') }, narrow: { ground: 'night', ...viewport('w320') } }
 

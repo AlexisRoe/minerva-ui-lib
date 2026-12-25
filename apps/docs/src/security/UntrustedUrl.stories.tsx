@@ -101,5 +101,5 @@ export const CopyRefused = meta.story({
   },
 })
 
-/** The same links in the Inspect view, which is on Midnight. */
+/** The same links on Midnight. */
 export const OnMidnight = OnPaper.extend({ name: 'Hostile links on Midnight', globals: { ground: 'night' } })

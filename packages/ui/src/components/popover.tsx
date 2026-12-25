@@ -6,7 +6,7 @@ import { descriptionClass, popupClass, TitleCheck, TitleContext, useMarkTitle } 
 /*
  * Adapted from shadcn's base-nova Popover (shadcn 4.24.1). Base UI places it, moves focus in,
  * returns it on close, and closes on Escape or a click outside. Changes from shadcn:
- * - The edge is the hairline ring of every popup (lib/overlay.tsx), and it never grows past the screen.
+ * - The edge is the ring of every popup (lib/overlay.tsx), and it never grows past the screen.
  * - In development, a popover without a title or an `aria-label` logs an error.
  */
 

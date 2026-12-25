@@ -56,7 +56,7 @@ Data attributes on a day: `data-reports`, `data-selected`. Month and weekdays fo
 
 ## How do I adapt it?
 
-1. Put it on a white card, such as a `FeatureCardView`. The weekday colour is made for white.
+1. Put it on a card, such as a `FeatureCardView`.
 2. For other months, keep `month` in your state and put two `IconButton`s above the calendar.
 
 ## What must stay as it is, and why?

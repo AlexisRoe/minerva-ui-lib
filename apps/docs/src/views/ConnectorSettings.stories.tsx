@@ -8,7 +8,7 @@ import { Text } from 'minerva-ui-lib/components/text'
 import { type FormEvent, useRef, useState } from 'react'
 import { expect, userEvent, within } from 'storybook/test'
 import preview from '../../.storybook/preview.tsx'
-import { expectView, onPaper, PageFrame, viewParameters } from './frame.tsx'
+import { atWidth, expectView, PageFrame, viewParameters } from './frame.tsx'
 
 const meta = preview.meta({ title: 'Views/Connector settings', parameters: { grounds: ['paper', 'night'], ...viewParameters } })
 
@@ -89,8 +89,8 @@ function Settings() {
   )
 }
 
-export const Wide = meta.story({ name: 'At 1280px', globals: onPaper.wide, render: () => <Settings />, play: () => expectView(1280) })
-export const Narrow = meta.story({ name: 'At 320px', globals: onPaper.narrow, render: () => <Settings />, play: () => expectView(320) })
+export const Wide = meta.story({ name: 'At 1280px', globals: atWidth.wide, render: () => <Settings />, play: () => expectView(1280) })
+export const Narrow = meta.story({ name: 'At 320px', globals: atWidth.narrow, render: () => <Settings />, play: () => expectView(320) })
 
 const invalid = (width: 320 | 1280) =>
   async function play({ canvasElement }: { canvasElement: HTMLElement }): Promise<void> {
@@ -103,12 +103,12 @@ const invalid = (width: 320 | 1280) =>
     await expect(input).toHaveAccessibleDescription(/Check this:.*Enter a full address/)
     await expectView(width)
   }
-export const Invalid = meta.story({ name: 'Form error at 1280px', globals: onPaper.wide, render: () => <Settings />, play: invalid(1280) })
-export const InvalidNarrow = meta.story({ name: 'Form error at 320px', globals: onPaper.narrow, render: () => <Settings />, play: invalid(320) })
+export const Invalid = meta.story({ name: 'Form error at 1280px', globals: atWidth.wide, render: () => <Settings />, play: invalid(1280) })
+export const InvalidNarrow = meta.story({ name: 'Form error at 320px', globals: atWidth.narrow, render: () => <Settings />, play: invalid(320) })
 
 export const Saved = meta.story({
   name: 'Saved',
-  globals: onPaper.wide,
+  globals: atWidth.wide,
   render: () => <Settings />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)

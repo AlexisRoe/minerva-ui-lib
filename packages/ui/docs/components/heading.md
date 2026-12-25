@@ -41,7 +41,7 @@ import { Heading } from 'minerva-ui-lib/components/heading'
 | `h3` | 32px, weight 600 | level 2 |
 | `quote` | 24px, weight 600, for a highlighted sentence | |
 | `title` | 20px, weight 600 | level 3 |
-| `lead` | 18px, weight 300 | levels 4 to 6 |
+| `lead` | 18px, weight 700 | levels 4 to 6 |
 
 Other props go to the heading. Data attribute: `data-size`.
 

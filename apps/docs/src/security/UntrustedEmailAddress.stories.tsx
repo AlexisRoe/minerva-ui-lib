@@ -53,5 +53,5 @@ export const Shortened = meta.story({
   },
 })
 
-/** The same addresses in the Inspect view, which is on Midnight. */
+/** The same addresses on Midnight. */
 export const OnMidnight = OnPaper.extend({ name: 'Hostile addresses on Midnight', globals: { ground: 'night' } })

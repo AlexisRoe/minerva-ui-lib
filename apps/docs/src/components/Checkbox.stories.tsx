@@ -195,7 +195,7 @@ export const Keyboard = meta.story({
   },
 })
 
-/** On Midnight the checked box is white, never violet: that marks the suggested next step. */
+/** On Midnight the checked box is white. */
 export const StatesOnMidnight = meta.story({
   name: 'States on Midnight',
   tags: ['test-only'],

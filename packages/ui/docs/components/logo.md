@@ -42,7 +42,7 @@ Other `<svg>` props are passed on. Data attribute: `data-variant`.
 
 ## What must stay as it is, and why?
 
-- It is Ink on Paper and white on Midnight, never violet, blue or a gradient.
+- It is black on Paper and white on Midnight, never in another colour.
 - Don't rotate, outline or animate it.
 - Never put it inside a reported email, and never use it to say "safe" or "suspicious". People must not read the owl as an approval.
 

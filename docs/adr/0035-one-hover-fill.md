@@ -1,6 +1,6 @@
 # 0035. One hover fill that can be seen
 
-- **Status:** Accepted
+- **Status:** Accepted. The look of the current place is replaced by [0043](0043-bold-black-and-white.md)
 - **Date:** 2026-12-24
 - **Decided by:** Owner, 24 December 2026
 - **Related:** ADR 0023 (its ghost hover is replaced here), `docs/design/OPEN-QUESTIONS.md` D5

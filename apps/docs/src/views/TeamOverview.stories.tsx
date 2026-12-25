@@ -5,7 +5,7 @@ import { ActivityCalendar } from 'minerva-ui-lib/minerva/activity-calendar'
 import { useState } from 'react'
 import { expect, userEvent, within } from 'storybook/test'
 import preview from '../../.storybook/preview.tsx'
-import { expectView, onPaper, PageFrame, viewParameters } from './frame.tsx'
+import { atWidth, expectView, PageFrame, viewParameters } from './frame.tsx'
 
 const meta = preview.meta({ title: 'Views/Team overview (concept)', parameters: { grounds: ['paper', 'night'], ...viewParameters } })
 
@@ -72,7 +72,7 @@ function View() {
 
 export const Wide = meta.story({
   name: 'At 1280px',
-  globals: onPaper.wide,
+  globals: atWidth.wide,
   render: () => <View />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
@@ -84,4 +84,4 @@ export const Wide = meta.story({
     await expectView(1280)
   },
 })
-export const Narrow = meta.story({ name: 'At 320px', globals: onPaper.narrow, render: () => <View />, play: () => expectView(320) })
+export const Narrow = meta.story({ name: 'At 320px', globals: atWidth.narrow, render: () => <View />, play: () => expectView(320) })

@@ -1,6 +1,6 @@
 # 0034. Two layouts: applications with a sidebar, websites with a top bar
 
-- **Status:** Accepted
+- **Status:** Accepted. The look of the frame is replaced by [0043](0043-bold-black-and-white.md)
 - **Date:** 2026-12-24
 - **Decided by:** Owner, 24 December 2026
 - **Related:** `docs/design/DESIGN.md` section 3, `docs/design/OPEN-QUESTIONS.md` P6-3 and P6-15

@@ -5,7 +5,7 @@ import { withClassName } from '../lib/cn.ts'
 /*
  * Adapted from shadcn's base-nova ScrollArea (shadcn 4.24.1). Change from shadcn: `aria-label` and
  * `aria-labelledby` go to the part that takes focus, so it has a name there. The thumb keeps shadcn's
- * hairline colour: wheel, touch and keyboard scroll without it.
+ * line colour: wheel, touch and keyboard scroll without it.
  */
 
 /** Every prop of `<div>`, and these. */

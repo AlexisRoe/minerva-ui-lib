@@ -5,7 +5,7 @@ import { withClassName } from '../lib/cn.ts'
 
 /*
  * Adapted from shadcn's base-nova Progress (shadcn 4.24.1). Changes from shadcn:
- * - The filled part is `foreground`, not `primary`, which is violet on Midnight (as in Slider).
+ * - The filled part is `foreground`, not `primary`, as in Slider.
  * - The track is as dark as Switch's, because a paler one can hardly be seen on a card.
  * - Without a value, screen readers hear the `ui` string, not Base UI's English one, and the bar
  *   pulses. Under reduced motion it stands still at half strength, so it never looks finished.

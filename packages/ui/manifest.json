@@ -113,7 +113,8 @@
         "One person's reports: not here. Only named roles may see individuals, and that access is logged."
       ],
       "grounds": [
-        "paper"
+        "paper",
+        "night"
       ],
       "parts": [
         {
@@ -745,7 +746,7 @@
         {
           "name": "CardFooter",
           "renders": "<div>",
-          "purpose": "Actions, under a hairline.",
+          "purpose": "Actions, under a line.",
           "props": []
         }
       ],
@@ -1422,7 +1423,7 @@
         {
           "name": "ContextMenuSeparator",
           "renders": "<div>",
-          "purpose": "A hairline between groups.",
+          "purpose": "A line between groups.",
           "props": []
         },
         {
@@ -1510,7 +1511,7 @@
         {
           "name": "DescriptionItem",
           "renders": "<div>",
-          "purpose": "One name with its value or values, with a hairline below.",
+          "purpose": "One name with its value or values, with a line below.",
           "props": []
         },
         {
@@ -1957,7 +1958,7 @@
         {
           "name": "DropdownMenuSeparator",
           "renders": "<div>",
-          "purpose": "A hairline between groups.",
+          "purpose": "A line between groups.",
           "props": []
         },
         {
@@ -2594,7 +2595,7 @@
               "name": "size",
               "type": "16 | 20",
               "default": "16",
-              "description": "The height and width in pixels. The stroke is 1.5px at both sizes."
+              "description": "The height and width in pixels. The stroke is 2px at both sizes."
             },
             {
               "name": "label",
@@ -2619,7 +2620,8 @@
         "A message people must read: `Alert`."
       ],
       "grounds": [
-        "paper"
+        "paper",
+        "night"
       ],
       "parts": [
         {
@@ -3743,7 +3745,8 @@
         "Details for the administrator: `EmailSummaryCard`."
       ],
       "grounds": [
-        "paper"
+        "paper",
+        "night"
       ],
       "parts": [
         {
@@ -4193,7 +4196,7 @@
         {
           "name": "SelectSeparator",
           "renders": "<div>",
-          "purpose": "A hairline between groups.",
+          "purpose": "A line between groups.",
           "props": []
         }
       ],
@@ -4225,7 +4228,7 @@
         {
           "name": "Separator",
           "renders": "<div>",
-          "purpose": "A hairline between two groups that belong to the same thing.",
+          "purpose": "A line between two groups that belong to the same thing.",
           "props": [
             {
               "name": "orientation",
@@ -5637,7 +5640,7 @@
               "name": "variant",
               "type": "'default' | 'outline'",
               "default": "'default'",
-              "description": "`outline` has a hairline edge. Use it for a toggle that stands alone."
+              "description": "`outline` has a thin edge. Use it for a toggle that stands alone."
             },
             {
               "name": "pressed",

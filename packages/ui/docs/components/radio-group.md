@@ -73,7 +73,7 @@ Props of `RadioGroupItem`:
 
 States as data attributes on each item: `data-checked`, `data-unchecked`, `data-disabled`, and `data-invalid` inside a `Field`.
 
-The selected option is Ink on Paper and white on Midnight, never violet.
+The selected option is black on Paper and white on Midnight.
 
 ## How do I adapt it?
 

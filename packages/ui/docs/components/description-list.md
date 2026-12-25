@@ -38,7 +38,7 @@ import { DescriptionDetails, DescriptionItem, DescriptionList, DescriptionTerm }
 | Part | Renders | What it is for |
 | --- | --- | --- |
 | `DescriptionList` | `<dl>` | The details of one thing, as names and values. |
-| `DescriptionItem` | `<div>` | One name with its value or values, with a hairline below. |
+| `DescriptionItem` | `<div>` | One name with its value or values, with a line below. |
 | `DescriptionTerm` | `<dt>` | The name. |
 | `DescriptionDetails` | `<dd>` | The value. Use more than one for several values. Long addresses break instead of running out of the list. |
 

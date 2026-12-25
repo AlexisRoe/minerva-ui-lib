@@ -39,7 +39,7 @@ Always inside a `Field`, so it has a label:
 
 Every other prop of `<textarea>` works too. Inside a `Field` it takes the field's `data-invalid`, `data-disabled`, `data-touched`, `data-dirty`, `data-filled` and `data-focused`.
 
-It looks like `Input`: 16px text and a 12px radius. It is at least 64 pixels high and grows with its text in browsers that support `field-sizing`; elsewhere it scrolls.
+It looks like `Input`: 16px text and square corners. It is at least 64 pixels high and grows with its text in browsers that support `field-sizing`; elsewhere it scrolls.
 
 ## How do I adapt it?
 

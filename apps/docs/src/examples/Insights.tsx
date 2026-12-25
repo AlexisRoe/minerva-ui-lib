@@ -17,9 +17,8 @@ function Gauge({ value, unit, share }: { value: string; unit: string; share: num
           y1="12"
           y2="32"
           strokeWidth="9"
-          strokeLinecap="round"
           transform={`rotate(${angle} 100 100)`}
-          className={on ? 'stroke-foreground' : 'stroke-border'}
+          className={on ? 'stroke-foreground' : 'stroke-border-quiet'}
         />
       ))}
       <text x="100" y="108" textAnchor="middle" className="fill-foreground font-display text-h3 font-black">

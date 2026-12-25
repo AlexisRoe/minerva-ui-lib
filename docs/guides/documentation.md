@@ -50,7 +50,7 @@ A story answers "when do I use this?" for one variant.
 - "Show code" shows what `render` returns, so write the JSX there and not in a helper such as `<Variants />`.
 - Real words from Minerva's world, invented people, `example.com`.
 - A story that only tests something gets `tags: ['test-only']`. It stays off the page and still runs.
-- One Midnight example per page is enough, as the last of the variants. If it is the same example, use `OnPaper.extend({ globals: { ground: 'night' } })`.
+- One dark (Midnight) example per page is enough, as the last of the variants. If it is the same example, use `OnPaper.extend({ globals: { ground: 'night' } })`.
 - Never rename the export of a story. It is part of its address, and tests use it.
 
 ## The switches in Storybook

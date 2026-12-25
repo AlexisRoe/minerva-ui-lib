@@ -8,7 +8,7 @@ import { codePointLabel, type HiddenName, tokenize } from './characters.ts'
  */
 
 /*
- * An amber chip in the finding-label face (Inter 500), so it does not read as part of the text, also
+ * An amber chip in bold, so it does not read as part of the text, also
  * without colour (ADR 0025).
  */
 

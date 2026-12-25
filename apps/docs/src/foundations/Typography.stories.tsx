@@ -36,7 +36,10 @@ function Scale() {
 
 function Families() {
   return (
-    <Page title="Font families" intro="Inter and Roboto Mono, self-hosted as woff2 under the SIL Open Font License 1.1. No request to a third party.">
+    <Page
+      title="Font families"
+      intro="Arial Black and Helvetica or Arial come from the device. Roboto Mono is self-hosted as woff2 under the SIL Open Font License 1.1. No request to a third party."
+    >
       <Table label="Font tokens" head={['Sample', 'Tailwind', 'Stack', 'Weights', 'Role']}>
         {fonts.map((f) => (
           <tr key={f.name}>

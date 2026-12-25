@@ -10,7 +10,7 @@ import { GridRails, SectionRule } from 'minerva-ui-lib/minerva/grid-rails'
 import { expect, userEvent } from 'storybook/test'
 import preview from '../../.storybook/preview.tsx'
 import { Footer, Navigation } from '../minerva/parts.tsx'
-import { expectView, onMidnight, onPaper } from '../views/frame.tsx'
+import { atWidth, expectView, onMidnight } from '../views/frame.tsx'
 
 const meta = preview.meta({ title: 'Patterns/Navigation and page frame', parameters: { grounds: ['paper', 'night'] } })
 
@@ -64,7 +64,7 @@ const Page = ({ report }: { report: boolean }) => (
 
 export const OnPaper = meta.story({
   name: 'On Paper',
-  globals: onPaper.wide,
+  globals: atWidth.wide,
   render: () => <Page report />,
   play: async ({ canvas }) => {
     await userEvent.tab()
@@ -74,5 +74,5 @@ export const OnPaper = meta.story({
     await expectView(1280)
   },
 })
-export const Narrow = meta.story({ name: 'At 320px', globals: onPaper.narrow, render: () => <Page report />, play: () => expectView(320) })
+export const Narrow = meta.story({ name: 'At 320px', globals: atWidth.narrow, render: () => <Page report />, play: () => expectView(320) })
 export const OnMidnight = meta.story({ name: 'On Midnight', globals: onMidnight.wide, render: () => <Page report={false} />, play: () => expectView(1280) })

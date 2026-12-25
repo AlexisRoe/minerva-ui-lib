@@ -6,7 +6,7 @@ import { descriptionClass, titleClass } from '../lib/overlay.tsx'
 /*
  * Adapted from shadcn's base-nova Card (shadcn 4.24.1), with its own measures: 24px
  * padding, square, inside an ink edge. For the one card to see first, add `shadow-raised`. Changes from shadcn: the title can be a real
- * heading through `render`, and the footer has a hairline without a fill.
+ * heading through `render`, and the footer has a line without a fill.
  */
 
 /** Every prop of `<div>`, and these. */
@@ -112,7 +112,7 @@ export function CardContent({ className, ...props }: CardContentProps): ReactEle
 export type CardFooterProps = ComponentProps<'div'>
 
 /**
- * Actions, under a hairline.
+ * Actions, under a line.
  * @renders `<div>`
  */
 export function CardFooter({ className, ...props }: CardFooterProps): ReactElement {

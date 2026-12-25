@@ -15,7 +15,7 @@ pnpm install
 pnpm dev
 ```
 
-Open the address it prints. You see "Report an email" on a light grey page, with a dark button.
+Open the address it prints. You see "Report an email" on a white page, with a black button.
 
 - **Always write the full name.** `minerva-ui`, without `-lib`, is someone else's package. `minerva-ui-lib` has no install scripts. If it ever asks to run one, stop and report it.
 - **`init` writes** the settings for Vite, Vitest, TypeScript, Biome and pnpm, an example page with a test, and the icons. It adds the packages your app needs, in the versions this release was tested with. It uses no network.

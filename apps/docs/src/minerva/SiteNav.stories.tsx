@@ -90,7 +90,7 @@ export const OnPaper = meta.story({
   },
 })
 
-/** Without the primary button, which on Midnight belongs to the suggested step. */
+/** Without the primary button, for a page that has one of its own. */
 export const OnMidnight = meta.story({
   name: 'On Midnight',
   tags: ['test-only'],

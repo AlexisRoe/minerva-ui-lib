@@ -7,7 +7,7 @@ import { cn } from '../lib/cn.ts'
 /** Every prop of `<svg>` except those that would change its size, stroke or name, and these. */
 export type IconProps = Omit<LucideProps, 'size' | 'width' | 'height' | 'strokeWidth' | 'absoluteStrokeWidth' | 'children' | 'aria-label' | 'aria-hidden'> & {
   /**
-   * The height and width in pixels. The stroke is 1.5px at both sizes.
+   * The height and width in pixels. The stroke is 2px at both sizes.
    * @default 16
    */
   size?: 16 | 20 | undefined

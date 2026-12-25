@@ -63,7 +63,7 @@ Props of `SliderControl`:
 
 States as data attributes: `data-dragging`, `data-disabled`. Horizontal only.
 
-The filled part is Ink on Paper and white on Midnight, never violet.
+The filled part is black on Paper and white on Midnight.
 
 ## How do I adapt it?
 
@@ -74,7 +74,6 @@ The filled part is Ink on Paper and white on Midnight, never violet.
 
 - Show the number with `SliderValue`. The position alone is hard to read.
 - A range needs `getAriaLabel`, or screen readers cannot tell the two thumbs apart.
-- Never violet. On Midnight that marks the step Minerva suggests.
 
 ## Keyboard and screen reader
 

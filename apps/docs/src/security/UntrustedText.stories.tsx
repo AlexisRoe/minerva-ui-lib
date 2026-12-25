@@ -84,7 +84,7 @@ export const RightToLeft = meta.story({
   },
 })
 
-/** The same text in the Inspect view, which is on Midnight. */
+/** The same text on Midnight. */
 export const OnMidnight = OnPaper.extend({
   name: 'Hostile text on Midnight',
   globals: { ground: 'night' },

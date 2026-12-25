@@ -69,7 +69,6 @@ States: `data-indeterminate`, `data-progressing`, `data-complete`.
 - Show true progress. If you don't know it, use `null` and not a bar that creeps on its own.
 - Say in words when it is done or has failed. The bar only stops.
 - The track stays darker than a divider, so people see where the bar ends.
-- Never violet. On Midnight that marks the step Minerva suggests.
 
 ## Keyboard and screen reader
 

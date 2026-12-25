@@ -38,7 +38,8 @@ Other props go to the `<span>`. Data attribute: `data-variant`.
 ## How do I adapt it?
 
 1. As a link: `<EyebrowPill render={({ ref, ...props }) => <Link {...props} href="/educate" />}>Educate</EyebrowPill>`.
-2. Centre it above the heading with the layout around it.
+2. `variant="sunken"` adds an edge, for a label that stands alone on a card.
+3. Centre it above the heading with the layout around it.
 
 ## What must stay as it is, and why?
 

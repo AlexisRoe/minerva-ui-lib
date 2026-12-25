@@ -5,7 +5,7 @@ import { InfoFlag } from 'minerva-ui-lib/minerva/info-flag'
 import { StepNumeral } from 'minerva-ui-lib/minerva/step-numeral'
 import { TopicTile, TopicTileIcon, TopicTileTitle } from 'minerva-ui-lib/minerva/topic-tile'
 import preview from '../../.storybook/preview.tsx'
-import { expectView, onPaper, PageFrame, viewParameters } from './frame.tsx'
+import { atWidth, expectView, PageFrame, viewParameters } from './frame.tsx'
 
 const meta = preview.meta({ title: 'Views/Lesson (concept)', parameters: { grounds: ['paper', 'night'], ...viewParameters } })
 
@@ -69,5 +69,5 @@ const View = () => (
   </PageFrame>
 )
 
-export const Wide = meta.story({ name: 'At 1280px', globals: onPaper.wide, render: () => <View />, play: () => expectView(1280) })
-export const Narrow = meta.story({ name: 'At 320px', globals: onPaper.narrow, render: () => <View />, play: () => expectView(320) })
+export const Wide = meta.story({ name: 'At 1280px', globals: atWidth.wide, render: () => <View />, play: () => expectView(1280) })
+export const Narrow = meta.story({ name: 'At 320px', globals: atWidth.narrow, render: () => <View />, play: () => expectView(320) })

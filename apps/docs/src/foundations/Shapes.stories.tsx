@@ -29,7 +29,7 @@ function Spacing() {
 
 function Radius() {
   return (
-    <Page title="Radius" intro="The larger the thing, the larger the radius. Everything fully round uses full.">
+    <Page title="Radius" intro="Corners are square. The names stay, so a class still says what the thing is. Only radio buttons and dots use full.">
       <Table label="Radius tokens" head={['Sample', 'Tailwind', 'CSS variable', 'Value', 'Element']}>
         {radius.map((r) => (
           <tr key={r.name}>
@@ -49,7 +49,7 @@ function Radius() {
 
 function Shadows() {
   return (
-    <Page title="Shadows" intro="On Paper, depth is shadow. On Midnight, depth is luminance; the one real shadow there is the focus ring.">
+    <Page title="Shadows" intro="The first ones are edges, drawn as a shadow so they take no room. raised is the hard shadow of what lies above the page.">
       <Table label="Shadow tokens" head={['Sample', 'Tailwind', 'CSS variable', 'Value', 'Role']}>
         {shadows.map((s) => (
           <tr key={s.name}>

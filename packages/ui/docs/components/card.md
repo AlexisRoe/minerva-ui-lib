@@ -40,7 +40,7 @@ import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader,
 | `CardDescription` | `<div>` | One or two supporting sentences. |
 | `CardAction` | `<div>` | A control at the top right of the header. |
 | `CardContent` | `<div>` | The body. |
-| `CardFooter` | `<div>` | Actions, under a hairline. |
+| `CardFooter` | `<div>` | Actions, under a line. |
 
 Props of `Card`:
 
@@ -65,7 +65,7 @@ Props of `CardTitle`:
 ## What must stay as it is, and why?
 
 - Give the title the heading level that fits the page, so people can find it by heading.
-- Don't put a card in a card. Use a hairline or space.
+- Don't put a card in a card. Use a line or space.
 - Text from an email goes through `UntrustedText`, and Minerva's own buttons stay outside the quoted email.
 
 ## Keyboard and screen reader

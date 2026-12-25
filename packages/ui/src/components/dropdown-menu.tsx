@@ -243,7 +243,7 @@ export function DropdownMenuRadioItem({ className, children, inset, ...props }: 
 export type DropdownMenuSeparatorProps = ComponentProps<typeof MenuPrimitive.Separator>
 
 /**
- * A hairline between groups.
+ * A line between groups.
  * @renders `<div>`
  */
 export function DropdownMenuSeparator({ className, ...props }: DropdownMenuSeparatorProps): ReactElement {

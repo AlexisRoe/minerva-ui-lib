@@ -53,8 +53,9 @@ Props of `Alert`:
 | `info` | Good to know, nothing to do | An i in a circle |
 | `warning` | Needs care soon | Triangle |
 | `error` | Something failed | Exclamation mark in a circle |
+| `suspicious` | An email that may be an attack | Envelope with an exclamation mark |
 
-The icon and the title take the colour, and the description keeps its ink. Data attribute: `data-variant`.
+The bar, the icon and the title take the colour, and the description keeps its ink. Data attribute: `data-variant`.
 
 ## How do I adapt it?
 
@@ -64,7 +65,7 @@ The icon and the title take the colour, and the description keeps its ink. Data 
 ## What must stay as it is, and why?
 
 - Say in the title what is wrong. The colour only helps people find it, and many cannot see the colour.
-- Never use a colour for the verdict on an email. Say it in words, such as "Suspicious" (ADR 0031).
+- `suspicious` shows a verdict of the backend. Say it in the title too, such as "This email is suspicious", and give the reason (ADR 0043). Never work it out in the page.
 - There is no green alert. Success is a `Toast`.
 - Add it to the page when the thing happens. Screen readers announce what appears, not what was already there.
 - Don't make it disappear by itself. People need time to read it.

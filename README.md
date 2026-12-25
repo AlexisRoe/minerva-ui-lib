@@ -28,20 +28,20 @@ Minerva helps companies deal with suspicious emails. Its interfaces show content
 
 All names, addresses and figures are invented.
 
-| Application on Paper, the default ground | Inspecting an email on Midnight |
+| Application in the light mode | Inspecting an email in the dark mode |
 | --- | --- |
 | ![Week calendar with a sidebar on the left and an assistant panel on the right](docs/screenshots/application.png) | ![Dark screen with a quoted email on the left, and findings with two buttons on the right](docs/screenshots/inspect-email.png) |
 
 | Website | Phone |
 | --- | --- |
-| ![Product page with a floating navigation bar and a large headline](docs/screenshots/website.png) | <img src="docs/screenshots/phone.png" alt="The week calendar at 320 pixels, showing one day" width="240"> |
+| ![Product page with a navigation bar and a large headline](docs/screenshots/website.png) | <img src="docs/screenshots/phone.png" alt="The week calendar at 320 pixels, showing one day" width="240"> |
 
 ## Features
 
 - **Components for whole applications.** Forms, overlays, navigation, tables and feedback, close to [shadcn/ui](https://ui.shadcn.com) in names and behaviour, plus parts made for Minerva.
 - **Safe display of hostile content.** `UntrustedText`, `UntrustedUrl` and `UntrustedEmailAddress` show text from an email as text, and make hidden characters visible. `SafeLink` refuses dangerous links.
 - **Works under a strict Content-Security-Policy.** No `unsafe-inline` and no `unsafe-eval`. CI proves it in Chromium, Firefox and WebKit.
-- **Two grounds.** Paper for everyday work, Midnight for examining a suspicious email. Components follow by themselves.
+- **Light and dark.** Every component works on both grounds and follows by itself.
 - **Accessible by default.** Keyboard use, focus, names and contrast (WCAG 2.2 AA) are tested for every component.
 - **App foundation.** Providers, routing, translations, server state and stores, each from one factory with safe defaults.
 - **Shared configuration** for Vite, Vitest, TypeScript, Biome and security headers.
@@ -130,7 +130,7 @@ More in [Architecture](docs/architecture.md).
 | For | Used |
 | --- | --- |
 | Interface | [React 19](https://react.dev), [Base UI](https://base-ui.com), [shadcn/ui](https://ui.shadcn.com) as the starting point, [Lucide](https://lucide.dev) icons |
-| Styling | [Tailwind CSS 4](https://tailwindcss.com), Inter and Roboto Mono, delivered with the package |
+| Styling | [Tailwind CSS 4](https://tailwindcss.com), the fonts of the device, and Roboto Mono delivered with the package |
 | App foundation | [React Router](https://reactrouter.com), [TanStack Query](https://tanstack.com/query), [Zustand](https://zustand.docs.pmnd.rs), [i18next](https://www.i18next.com) |
 | Build | [TypeScript 7](https://www.typescriptlang.org), [tsdown](https://tsdown.dev), [Vite](https://vite.dev), [pnpm](https://pnpm.io) |
 | Quality | [Vitest](https://vitest.dev), [Playwright](https://playwright.dev), [axe](https://github.com/dequelabs/axe-core), [Biome](https://biomejs.dev), CodeQL, zizmor |

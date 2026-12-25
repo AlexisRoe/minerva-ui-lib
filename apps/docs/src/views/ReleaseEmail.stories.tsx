@@ -6,7 +6,7 @@ import { EmailSummaryCard } from 'minerva-ui-lib/minerva/email-summary-card'
 import { useState } from 'react'
 import { expect, screen, userEvent, within } from 'storybook/test'
 import preview from '../../.storybook/preview.tsx'
-import { expectView, onMidnight, PageFrame, parcel, useUndoToast, viewParameters } from './frame.tsx'
+import { atWidth, expectView, PageFrame, parcel, useUndoToast, viewParameters } from './frame.tsx'
 
 const meta = preview.meta({ title: 'Views/Release an email (concept)', parameters: { grounds: ['paper', 'night'], ...viewParameters } })
 
@@ -68,13 +68,13 @@ function View() {
   )
 }
 
-export const Wide = meta.story({ name: 'At 1280px', globals: onMidnight.wide, render: () => <View />, play: () => expectView(1280) })
-export const Narrow = meta.story({ name: 'At 320px', globals: onMidnight.narrow, render: () => <View />, play: () => expectView(320) })
+export const Wide = meta.story({ name: 'At 1280px', globals: atWidth.wide, render: () => <View />, play: () => expectView(1280) })
+export const Narrow = meta.story({ name: 'At 320px', globals: atWidth.narrow, render: () => <View />, play: () => expectView(320) })
 
 /** Left with the toast open, so axe checks it too. */
 export const Released = meta.story({
   name: 'Released, undone, released',
-  globals: onMidnight.narrow,
+  globals: atWidth.narrow,
   render: () => <View />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)

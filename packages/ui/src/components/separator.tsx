@@ -3,7 +3,7 @@ import type { ComponentProps, ReactElement } from 'react'
 import { withClassName } from '../lib/cn.ts'
 
 /*
- * Adapted from shadcn's base-nova Separator (shadcn 4.24.1): a 1px fill in the hairline colour, as
+ * Adapted from shadcn's base-nova Separator (shadcn 4.24.1): a 1px fill in the edge colour, as
  * DESIGN.md draws its rules. No changes in behaviour.
  */
 
@@ -18,7 +18,7 @@ export type SeparatorProps = ComponentProps<typeof SeparatorPrimitive> & {
 }
 
 /**
- * A hairline between two groups that belong to the same thing.
+ * A line between two groups that belong to the same thing.
  * @renders `<div>`
  */
 export function Separator({ className, orientation = 'horizontal', ...props }: SeparatorProps): ReactElement {

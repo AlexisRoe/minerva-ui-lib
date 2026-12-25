@@ -1,6 +1,6 @@
 # 0031. Alerts in four colours, alert dialogs as a variant, and four parts removed
 
-- **Status:** Accepted
+- **Status:** Accepted. "No colour for a verdict" is replaced by [0043](0043-bold-black-and-white.md)
 - **Date:** 2026-12-23
 - **Decided by:** Owner, 23 December 2026, in the design review after Phase 6
 - **Related:** spec sections 5.3, 6.2, 6.3 and 6.4. Replaces parts of [0022](0022-info-blue-only-on-info-wash.md), [0025](0025-amber-hidden-character-marker.md) and [0029](0029-red-alert-for-failures.md)

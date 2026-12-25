@@ -49,7 +49,7 @@ export const FromAnEmail = meta.story({
   ),
 })
 
-/** The same values in a Midnight view, where people examine an email. */
+/** The same values in a Midnight view. */
 export const OnMidnight = OnPaper.extend({
   name: 'On Midnight',
   globals: { ground: 'night' },

@@ -143,7 +143,7 @@ export const Keyboard = meta.story({
   },
 })
 
-/** On Midnight the track is white when on, and the knob Night Card (P4-2). */
+/** On Midnight the track is white when on, and the knob dark. */
 export const KeyboardOnMidnight = meta.story({
   name: 'Keyboard on Midnight',
   tags: ['test-only'],

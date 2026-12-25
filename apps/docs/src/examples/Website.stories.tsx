@@ -16,7 +16,7 @@ import type { ReactElement, ReactNode } from 'react'
 import { expect } from 'storybook/test'
 import preview from '../../.storybook/preview.tsx'
 import { Footer, Navigation, type SectionName } from '../minerva/parts.tsx'
-import { expectView, onPaper, parcel } from '../views/frame.tsx'
+import { atWidth, expectView, parcel } from '../views/frame.tsx'
 
 /* The website layout (DESIGN.md, Choose the layout): pages people read. For tools, see Desktop app. */
 const meta = preview.meta({ title: 'Examples/Website', parameters: { grounds: ['paper', 'night'], a11y: { context: 'body' } } })
@@ -178,12 +178,12 @@ const website = (width: 320 | 1280) => async (): Promise<void> => {
   await expectView(width)
 }
 
-export const Product = meta.story({ name: 'Product page', globals: onPaper.wide, render: () => <ProductPage />, play: website(1280) })
-export const ProductNarrow = meta.story({ name: 'Product page at 320px', globals: onPaper.narrow, render: () => <ProductPage />, play: website(320) })
-export const Documentation = meta.story({ name: 'Documentation page', globals: onPaper.wide, render: () => <DocumentationPage />, play: website(1280) })
+export const Product = meta.story({ name: 'Product page', globals: atWidth.wide, render: () => <ProductPage />, play: website(1280) })
+export const ProductNarrow = meta.story({ name: 'Product page at 320px', globals: atWidth.narrow, render: () => <ProductPage />, play: website(320) })
+export const Documentation = meta.story({ name: 'Documentation page', globals: atWidth.wide, render: () => <DocumentationPage />, play: website(1280) })
 export const DocumentationNarrow = meta.story({
   name: 'Documentation page at 320px',
-  globals: onPaper.narrow,
+  globals: atWidth.narrow,
   render: () => <DocumentationPage />,
   play: website(320),
 })

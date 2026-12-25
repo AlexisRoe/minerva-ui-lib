@@ -36,7 +36,7 @@ export const toggleVariants: (props?: { variant?: ToggleVariant | undefined }) =
 /** Every prop of `<button>`, and these. */
 export type ToggleProps = ComponentProps<typeof TogglePrimitive> & {
   /**
-   * `outline` has a hairline edge. Use it for a toggle that stands alone.
+   * `outline` has a thin edge. Use it for a toggle that stands alone.
    * @default 'default'
    */
   variant?: ToggleVariant | undefined

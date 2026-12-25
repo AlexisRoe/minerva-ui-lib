@@ -1,6 +1,6 @@
 # Minerva design guidelines
 
-> Paper-grey calm, black ink, and one midnight room where suspicious email is examined
+> Black on white, square and ruled. Strong type leads, and colour appears only when something has a state
 
 How to design Minerva applications, websites and components. This document says **which** part to use, **when** and **why**. It holds no colour values and no measurements of single components, because those have one home each:
 
@@ -17,11 +17,11 @@ If two of them disagree, report it. Don't pick one silently.
 
 ## 1. Character
 
-Minerva serves people who are not security specialists: employees who report something in seconds, and IT administrators who need to reach a sound verdict. The interface is calm, plain and exact.
+Minerva serves people who are not security specialists: employees who report something in seconds, and IT administrators who need to reach a sound verdict. The interface is bold, plain and exact ([ADR 0043](../adr/0043-bold-black-and-white.md)).
 
-- **Quiet surfaces.** Paper-grey ground, white cards, near-black ink. Colour is rare, so it is noticed when it appears.
-- **Size before weight.** A few strong headlines, and light text for everything that explains.
-- **Little depth.** A soft shadow or a hairline, never both for effect.
+- **Black and white.** White ground, black ink, black edges, and the reverse in the dark. Colour belongs to states, so it is noticed when it appears.
+- **Type leads.** A few very heavy headlines, small bold capitals for names, and regular text for everything that explains.
+- **Lines, not shadows.** Square corners and solid edges order the page. A hard shadow lifts the one thing that lies above the rest.
 - **Goddess in behaviour, not in pictures.** Watchful, prepared, restrained. No mythological decoration, and nothing that frightens people.
 
 ## 2. Principles as design decisions
@@ -47,10 +47,10 @@ There are two layouts. Decide this first, because it settles navigation, density
 | | Application (default) | Website |
 | --- | --- | --- |
 | For | Every Minerva tool | Documentation, product and advertising pages |
-| Navigation | `Sidebar` at the left, on the ground | `SiteNav`, a floating bar at the top |
+| Navigation | `Sidebar` at the left, on the ground | `SiteNav`, a bar over the full width at the top |
 | On a phone | Logo and menu button at the top, navigation in a drawer | The same bar, sections in a drawer |
-| Content | One card that fills the window and scrolls by itself | Bands over the full width, then `SiteFooter` |
-| Density | Compact: lists, tables, hairlines | Spacious: one idea for each band |
+| Content | One area that fills the window beside the navigation and scrolls by itself | Bands over the full width, then `SiteFooter` |
+| Density | Compact: lists, tables, lines | Spacious: one idea for each band |
 | Leave out | Hero, `EyebrowPill`, `GridRails`, `SiteFooter` | `Sidebar`, `BottomNav` |
 | See in Storybook | **Examples / Desktop app**, **Desktop app on a phone**, every page under **Views** | **Examples / Website** |
 
@@ -67,12 +67,12 @@ Don't mix the two in one product area. A website may link into an application; t
 │ Insights │                          │    │ │           │ │
 │ Settings │                          │    │ └───────────┘ │
 └──────────┴──────────────────────────┘    └───────────────┘
-  ground     one card                         phone
+  navigation content                          phone
 ```
 
-- **Frame.** The navigation stands on the ground without a surface of its own. The content is one card with a narrow margin of ground around it.
+- **Frame.** One line separates the navigation from the content. Both reach the edges of the window.
 - **Navigation.** Every place has an icon and a label. Two levels at most; a third belongs on the page as `Tabs`. Settings stand at the bottom. The sidebar is open on wide windows, a rail of icons on medium ones and a drawer on phones.
-- **Inside the card.** The content already lies on a card, so don't fill it with more shadowed cards. Separate things with space, hairlines and quiet fills. `StatCard` is made for this place. White tiles, such as `TopicTile`, stand on a quiet frame. A quoted email keeps its own card, because the edge is what marks it as foreign.
+- **Inside the content.** Separate things with space and lines before you reach for a card. `StatCard` is made for this place. A quoted email keeps its own card, because the edge is what marks it as foreign.
 - **Page title.** One `h1`, in the `h3` or `title` size. Large headlines belong to websites.
 - **Width follows the task:**
 
@@ -80,10 +80,10 @@ Don't mix the two in one product area. A website may link into an application; t
   | --- | --- |
   | Read, answer, go through a short list | One narrow column, centred |
   | Compare figures or settings | A medium column with a grid |
-  | Calendar, wide table | The whole card |
+  | Calendar, wide table | The whole area |
 
 - **Actions.** One primary action for each page, near the title or the thing it changes. Filters and search stand beside the title.
-- **Side panel.** A second panel, such as an assistant or details, stands beside the content on wide windows, separated by a hairline. Where there is no room it becomes a `Drawer`.
+- **Side panel.** A second panel, such as an assistant or details, stands beside the content on wide windows, separated by a line. Where there is no room it becomes a `Drawer`.
 - **Going deeper.** A page below another one starts with a `Breadcrumb`.
 - **Phones.** Same app, same order, one column. Main actions may take the full width. Tables use short headings or become lists. Design for 320px first.
 - **Phone-only apps** with three to five places may use `BottomNav` instead of the drawer. Never use both.
@@ -92,17 +92,19 @@ The Outlook task pane has neither layout: Outlook brings its own frame. Show the
 
 ### Website
 
-- **Frame.** A `Container` holds the content column. `GridRails` and `SectionRule` draw the grid with hairlines.
-- **Rhythm.** Bands with the large section spacing, the medium one where two bands belong together.
+- **Frame.** A `Container` holds the content column. `GridRails` and `SectionRule` draw the grid with lines.
+- **Rhythm.** Bands with the large section spacing, the medium one where two bands belong together. One band may be reversed, see [Choose the ground](#4-choose-the-ground).
 - **Section.** `SectionHeader` (`EyebrowPill`, headline, one supporting sentence), then a grid of `FeatureCard`.
 - **Headlines** use the `h2` size and larger. On phones they step down (`stepDown`).
 - **Action.** One primary button in the bar, the same on every page.
 
 ## 4. Choose the ground
 
-The ground is a separate choice from the layout. It belongs to a whole view and is never mixed within one.
+There are two: Paper is the light mode, Midnight the dark mode. The person or the system decides, not the content of the page. It belongs to a whole view.
 
-What each one is for, and how a view asks for it: [The two grounds](../../packages/ui/docs/guides/grounds.md). Components follow the ground by themselves as long as they use semantic tokens.
+A website may reverse one band or one card with `data-ground="night"`, to set it apart. An application never does.
+
+How a view asks for its ground: [The two grounds](../../packages/ui/docs/guides/grounds.md). Components follow the ground by themselves as long as they use semantic tokens.
 
 ## 5. Colour
 
@@ -116,22 +118,26 @@ Use semantic tokens (`bg-card`, `text-muted-foreground`), never a palette colour
 | Text | `foreground` | Everything people need |
 | Supporting text | `muted-foreground` | One or two explaining sentences, placeholders. Never something people must act on. |
 | Primary action | `primary` with `primary-fill` | The one call to action |
-| Dividers | `border` | Decoration only. It is too faint to mark a control. |
+| Edges and dividers | `border` | Around cards and tables, and between rows |
+| Quiet lines | `border-quiet` | Many lines close together, such as the hours of a calendar. Too faint to mark a control. |
 | Control edges | `input` | Fields and unchecked controls |
-| On, checked, selected | `foreground` | The reversed ground. Never violet. |
+| On, checked, selected | `foreground` | The reversed ground |
+| Hard shadow | `raised` | Through `shadow-raised`, for what lies above the page |
+| State | `info`, `warning`, `error`, `suspicious` | The solid fill of a badge. Each has a `-foreground` for the words on it. |
 
 ### What a colour means
 
 | Colour | Means | Never |
 | --- | --- | --- |
-| Violet | The step Minerva suggests. Midnight only. | A selected state, a decoration, anything on Paper |
-| Red | A form error, an action that cannot be undone, something that failed | A verdict |
-| Amber | A hidden character, or a warning | A verdict |
-| Blue | Good to know, always on its own wash | An action, a verdict |
+| Black and white | Everything without a state: actions, selection, structure | |
+| Blue, `info` | Good to know, or in progress | An action |
+| Amber, `warning` | Waiting, needs care soon, or a hidden character | |
+| Red, `error` | Something failed, a form error, an action that cannot be undone | A verdict |
+| Violet, `suspicious` | An email that may be an attack | A decoration, a selected state, an action |
 
-There is no green. **A verdict is always words**, such as "Suspicious" or "Safe to release", with the reason beside it.
+There is no green, so nothing looks safer than it is. "Safe to release" is a sentence.
 
-The violet text gradient is for a few words of a headline at the `quote` size or larger. Its darker end is too faint for small text.
+**The words carry the verdict, the colour helps to find it.** A coloured badge always says its state, such as "Suspicious", and the reason stands beside it. The backend decides the state; the page never works it out from the content of an email.
 
 ## 6. Accessibility
 
@@ -149,11 +155,14 @@ Passing the contrast check does not make an application conform to WCAG. That al
 
 ## 7. Typography
 
-Inter for everything, Roboto Mono for technical values and step numerals. The system has two voices, and a small step between them:
+The fonts of the device: Arial Black for headlines, Helvetica or Arial for text. Roboto Mono, delivered with the library, is for technical values. Four voices:
 
-- **It states:** semibold, in the display sizes. Headlines, titles, figures.
-- **It names:** medium, from `caption` to `body`. Small titles, such as those of an alert, a toast or an accordion; names, column headings and captions; the current place.
-- **It explains:** light. Paragraphs, labels, buttons, navigation.
+- **It states:** Arial Black, in the display sizes. Headlines, titles, figures. The largest sizes of websites are in capitals.
+- **It names:** small bold capitals. Buttons, field labels, column headings, badges, the word above a headline.
+- **It explains:** regular. Paragraphs, options, navigation, table cells.
+- **It proves:** Roboto Mono. Numbers, times, addresses, technical results.
+
+**Never set a text from outside in capitals.** They hide look-alikes, such as I and l. The parts of `/security` keep their own letters wherever they stand. Don't undo it.
 
 | Size | For |
 | --- | --- |
@@ -161,13 +170,13 @@ Inter for everything, Roboto Mono for technical values and step numerals. The sy
 | `h3` | The title of an application page, a key figure |
 | `quote` | One highlighted sentence. A `Heading` only if it heads the part below it, otherwise a `Text` |
 | `title` | The title of a compact page, a dialog or a card |
-| `lead` | A small heading inside a card, always light |
+| `lead` | One sentence under a headline, or a small heading inside a card |
 | `body` | Anything longer than two lines |
 | `label` | Controls, tables, navigation |
 | `caption` | Short additions. Never essential information. |
 
 - Don't set the display style below the `title` size.
-- Never set running text in medium or semibold. If everything is heavy, nothing is named.
+- Never set running text in bold or in capitals. If everything is heavy, nothing is named.
 - Leave letter spacing to the size token.
 - Choose a heading level by the outline of the page, then a size by its look.
 
@@ -175,17 +184,13 @@ Inter for everything, Roboto Mono for technical values and step numerals. The sy
 
 **Space.** Steps of 4px, plus 10px as the default gap between small things. Less space inside a group than around it. Use `Stack` for gaps.
 
-**Radius.** The larger the thing, the larger the radius. A shape inside another one has the smaller radius: the outer radius minus the gap, so the corners run parallel.
+**Shape.** Every corner is square. Only what is a circle by nature is round: radio buttons and small dots. The radius tokens keep their names (`sm` to `xl`) and are all zero, so take the one that fits the thing.
 
-| Token | For |
-| --- | --- |
-| `sm` | Calendar cells, flags, checkboxes |
-| `md` | Things inside controls: options, tabs, badges |
-| `lg` | Controls, menus, alerts |
-| `xl` | Cards, dialogs, the content of an application |
-| `full` | Pills, dots, bars |
+**Edges.** A thin line around cards, fields and buttons. A heavy one around a table, a dialog and a drawer. Edges are drawn as a ring or a shadow, not as a border on the card, so they take no room.
 
-**Depth.** On Paper a card has the card shadow. Menus and popovers add a hairline ring, because they lie on other cards. On Midnight shadows hardly show, so each level is one step lighter. Edges are drawn as a ring, not as a border on the card.
+**Depth.** There are no soft shadows. `shadow-raised` is hard and stands to the lower right. It is for what lies above the page: dialogs, menus, toasts, an open card, and at most one highlighted card in a view. In the dark it is grey, so it stays apart from the edge.
+
+**Icons.** Lucide, with a heavy stroke, square ends and sharp corners. The base styles do this for every icon.
 
 ## 9. Interaction and motion
 
@@ -193,7 +198,7 @@ Inter for everything, Roboto Mono for technical values and step numerals. The sy
 | --- | --- |
 | Hover | One visible step in the fill: `accent`, the same for every quiet control, row and option. Muted text turns to full ink on it. Never the only sign that something can be pressed. |
 | Pressed | The button moves down slightly |
-| Current place | The fill of hover and a heavier label |
+| Current place | The reversed ground and a bold label |
 | Selected row | The fill of hover and a checked checkbox |
 | On, chosen | The reversed ground |
 | Disabled | Dimmed, with the reason beside it in full contrast. Prefer an enabled control that explains. |

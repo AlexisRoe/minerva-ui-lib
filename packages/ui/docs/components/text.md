@@ -43,7 +43,7 @@ Other props go to the `<p>`. Data attribute: `data-size`.
 
 ## What must stay as it is, and why?
 
-- Keep `body` for anything longer than two lines. Small light text is tiring to read.
+- Keep `body` for anything longer than two lines. Small text is tiring to read.
 - Highlight one sentence in a view, not more. If everything stands out, nothing does.
 - Don't use grey for something people have to act on. It reads as less important.
 

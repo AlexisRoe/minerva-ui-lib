@@ -94,7 +94,7 @@ export const ReadOnly = meta.story({
   },
 })
 
-/** The same email in the Inspect view, which is on Midnight. */
+/** The same email on Midnight. */
 export const OnMidnight = OnPaper.extend({
   name: 'With actions on Midnight',
   globals: { ground: 'night' },
