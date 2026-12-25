@@ -1,6 +1,7 @@
 import { useCopyToClipboard } from 'minerva-ui-lib/hooks/use-copy-to-clipboard'
 import { useDownload } from 'minerva-ui-lib/hooks/use-download'
 import { navigate, scrollToTop, useHashRoute } from 'minerva-ui-lib/hooks/use-hash-route'
+import { useMediaQuery } from 'minerva-ui-lib/hooks/use-media-query'
 import { type NetworkState, useNetworkState } from 'minerva-ui-lib/hooks/use-network-state'
 import { useOrientation } from 'minerva-ui-lib/hooks/use-orientation'
 import { usePreferredLanguage } from 'minerva-ui-lib/hooks/use-preferred-language'
@@ -342,5 +343,45 @@ describe('useVisibilityChange', () => {
     pretend(document, 'visibilityState', 'hidden')
     act(() => document.dispatchEvent(new Event('visibilitychange')))
     expect(result.current).toBe(false)
+  })
+})
+
+describe('useMediaQuery', () => {
+  /** A window whose answer the test changes. */
+  function pretendWindow(matches: boolean): (next: boolean) => void {
+    const list = Object.assign(new EventTarget(), { matches })
+    vi.spyOn(window, 'matchMedia').mockReturnValue(list as unknown as MediaQueryList)
+    return (next) => {
+      list.matches = next
+      list.dispatchEvent(new Event('change'))
+    }
+  }
+
+  it('says whether the window matches', () => {
+    expect(renderHook(() => useMediaQuery('(min-width: 1px)')).result.current).toBe(true)
+    expect(renderHook(() => useMediaQuery('(max-width: 1px)')).result.current).toBe(false)
+  })
+
+  it('follows a change', () => {
+    const change = pretendWindow(false)
+    const { result } = renderHook(() => useMediaQuery('(min-width: 48rem)'))
+    act(() => change(true))
+    expect(result.current).toBe(true)
+    act(() => change(false))
+    expect(result.current).toBe(false)
+  })
+
+  it('follows another query', () => {
+    const { result, rerender } = renderHook((query: string) => useMediaQuery(query), '(min-width: 1px)')
+    rerender('(max-width: 1px)')
+    expect(result.current).toBe(false)
+  })
+
+  it('gives `initial` in a browser without matchMedia, and does not throw', () => {
+    pretend(window, 'matchMedia', undefined)
+    expect(renderHook(() => useMediaQuery('(min-width: 1px)', false)).result.current).toBe(false)
+    expect(renderHook(() => useMediaQuery('(max-width: 1px)', true)).result.current).toBe(true)
+    // What Sidebar relies on: the wide layout.
+    expect(renderHook(() => useMediaQuery('(max-width: 1px)')).result.current).toBe(true)
   })
 })

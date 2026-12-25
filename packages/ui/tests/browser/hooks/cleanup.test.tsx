@@ -5,16 +5,19 @@
 import { useDebounce } from 'minerva-ui-lib/hooks/use-debounce'
 import { useEventListener } from 'minerva-ui-lib/hooks/use-event-listener'
 import { useHashRoute } from 'minerva-ui-lib/hooks/use-hash-route'
+import { useInitialLoading } from 'minerva-ui-lib/hooks/use-initial-loading'
 import { useIntersectionObserver } from 'minerva-ui-lib/hooks/use-intersection-observer'
 import { useInterval } from 'minerva-ui-lib/hooks/use-interval'
 import { useKeyPress } from 'minerva-ui-lib/hooks/use-key-press'
 import { useLockBodyScroll } from 'minerva-ui-lib/hooks/use-lock-body-scroll'
 import { useMeasure } from 'minerva-ui-lib/hooks/use-measure'
+import { useMediaQuery } from 'minerva-ui-lib/hooks/use-media-query'
 import { useNetworkState } from 'minerva-ui-lib/hooks/use-network-state'
 import { useNow } from 'minerva-ui-lib/hooks/use-now'
 import { useOrientation } from 'minerva-ui-lib/hooks/use-orientation'
 import { usePageLeave } from 'minerva-ui-lib/hooks/use-page-leave'
 import { usePreferredLanguage } from 'minerva-ui-lib/hooks/use-preferred-language'
+import { useSystemGround } from 'minerva-ui-lib/hooks/use-system-ground'
 import { useThrottle } from 'minerva-ui-lib/hooks/use-throttle'
 import { useTimeout } from 'minerva-ui-lib/hooks/use-timeout'
 import { useVisibilityChange } from 'minerva-ui-lib/hooks/use-visibility-change'
@@ -69,15 +72,18 @@ const hooks: Record<string, () => Ref<HTMLDivElement> | undefined> = {
   useDebounce: () => void useDebounce('a', 100),
   useEventListener: () => void useEventListener('resize', nothing, window, true),
   useHashRoute: () => void useHashRoute(),
+  useInitialLoading: () => void useInitialLoading({ ready: false, minimumMs: 100 }),
   useIntersectionObserver: () => useIntersectionObserver<HTMLDivElement>()[0],
   useInterval: () => void useInterval(nothing, 100),
   useKeyPress: () => void useKeyPress('Shift'),
   useMeasure: () => useMeasure<HTMLDivElement>()[0],
+  useMediaQuery: () => void useMediaQuery('(min-width: 1px)'),
   useNetworkState: () => void useNetworkState(),
   useNow: () => void useNow(100),
   useOrientation: () => void useOrientation(),
   usePageLeave: () => void usePageLeave(nothing),
   usePreferredLanguage: () => void usePreferredLanguage(),
+  useSystemGround: () => void useSystemGround(),
   useThrottle: () => void useThrottle('a', 100),
   useTimeout: () => void useTimeout(nothing, 100),
   useVisibilityChange: () => void useVisibilityChange(),
