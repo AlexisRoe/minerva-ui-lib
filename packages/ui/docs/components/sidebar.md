@@ -183,3 +183,4 @@ function Brand() {
 - Tab goes through the entries. Enter opens a second level, in place or as a menu. In the menu the arrow keys move and Escape closes.
 - The drawer traps focus. Escape closes it and returns focus to the menu button. After a link, focus is left to the new page.
 - There is no keyboard shortcut for the sidebar.
+- In a contrast theme, the current entry has the highlight colour of the theme. On paper the sidebar is left out and the content is printed whole.

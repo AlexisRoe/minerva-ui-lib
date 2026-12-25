@@ -93,3 +93,4 @@ States: `data-active` on the active tab, `data-disabled`, `data-orientation`.
 - Tab moves to the active tab, and Tab again to its view.
 - The arrow keys, Home and End move between tabs. Enter or Space opens one.
 - Screen readers announce each tab with its position and whether it is selected.
+- In a contrast theme, the active tab has the highlight colour of the theme.

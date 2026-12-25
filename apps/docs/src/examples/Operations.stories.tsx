@@ -168,17 +168,17 @@ function Log(): ReactElement {
           <Pagination className="w-auto">
             <PaginationContent>
               <PaginationItem>
-                <PaginationPrevious href="?page=0" />
+                <PaginationPrevious href="/reports?page=0" />
               </PaginationItem>
               {[1, 2, 3].map((page) => (
                 <PaginationItem key={page}>
-                  <PaginationLink href={`?page=${page}`} isActive={page === 1}>
+                  <PaginationLink href={`/reports?page=${page}`} isActive={page === 1}>
                     {page}
                   </PaginationLink>
                 </PaginationItem>
               ))}
               <PaginationItem>
-                <PaginationNext href="?page=2" />
+                <PaginationNext href="/reports?page=2" />
               </PaginationItem>
             </PaginationContent>
           </Pagination>

@@ -32,6 +32,8 @@ export const buttonVariants: (props?: { variant?: ButtonVariant | undefined }) =
     // it, so the button sets it itself.
     'in-data-[ground=night]:focus-visible:shadow-focus-ring-night',
     'data-disabled:pointer-events-none data-disabled:opacity-50',
+    // A contrast theme takes the fill away, so there every button has a border.
+    'forced-colors:border forced-colors:border-[ButtonBorder]',
     '[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*=size-])]:size-4',
   ],
   {

@@ -23,6 +23,7 @@ They fail first. Then build until they pass. A bug starts with a test that shows
 | A function, a rule, a script | Unit test in Node | `*.test.ts` beside the file, or `tests/` | `pnpm test --project unit` |
 | A component | A story with a `play` function. axe runs on every story. | `apps/docs/src/` | `pnpm test --project storybook` |
 | Providers, router, stores | Integration test in Chromium | `packages/ui/tests/browser/` | `pnpm test --project browser` |
+| Contrast themes and printing | `media.test.tsx`, which sets both in Chromium | `packages/ui/tests/browser/` | `pnpm test --project browser` |
 | What an app gets: exports, presets, CSP, size | End-to-end, in a real app | `apps/consumer` | `pnpm build && pnpm check:consumer` |
 | `init`, its templates, `doctor` | Unit test, and a new app in an empty folder | `packages/ui/src/cli/` | `pnpm build && pnpm check:init` |
 | Colours | Contrast check | `contrastPairs` in `tokens.ts` | `pnpm check:contrast` |

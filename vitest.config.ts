@@ -1,12 +1,8 @@
-import { fileURLToPath } from 'node:url'
-import { playwright } from '@vitest/browser-playwright'
 import { defineConfig } from 'vitest/config'
-
-const src = fileURLToPath(new URL('./packages/ui/src/', import.meta.url))
 
 // Three projects: "unit" in Node; "browser", the app foundation in Chromium with the setup that
 // `minerva-ui-lib/vitest` gives apps; and "storybook", where every story runs in Chromium with axe
-// (spec sections 9, 10.1 and 12). The storybook project lives in apps/docs with its dependencies.
+// (spec sections 9, 10.1 and 12). The last two live beside the dependencies they need.
 export default defineConfig({
   test: {
     projects: [
@@ -19,23 +15,7 @@ export default defineConfig({
           exclude: ['**/node_modules/**', 'packages/ui/tests/fixtures/**'],
         },
       },
-      {
-        root: './packages/ui',
-        // Tests import the public paths, as an app does. Here they resolve to the source, not dist.
-        resolve: {
-          alias: [
-            { find: /^minerva-ui-lib\/((?:components|minerva|night)\/[\w-]+)$/, replacement: `${src}$1.tsx` },
-            { find: /^minerva-ui-lib\/(app|brand|icons|router)$/, replacement: `${src}$1/index.tsx` },
-            { find: /^minerva-ui-lib\/(i18n|query|store)$/, replacement: `${src}$1/index.ts` },
-          ],
-        },
-        test: {
-          name: 'browser',
-          include: ['tests/browser/**/*.test.tsx'],
-          setupFiles: [`${src}vitest/setup.ts`],
-          browser: { enabled: true, headless: true, provider: playwright({}), instances: [{ browser: 'chromium' }] },
-        },
-      },
+      'packages/ui/vitest.config.ts',
       'apps/docs/vitest.config.ts',
     ],
     // `pnpm test:coverage`: line coverage of the unit and browser tests (spec section 12).

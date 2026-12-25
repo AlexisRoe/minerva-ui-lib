@@ -66,3 +66,4 @@ The checked box is black in the light mode and white in the dark.
 - Tab moves to the checkbox, Space changes it.
 - Clicking the label changes it too.
 - Screen readers say the label and "checked", "not checked" or "mixed".
+- In a contrast theme, a checked or mixed box has the highlight colour of the theme.

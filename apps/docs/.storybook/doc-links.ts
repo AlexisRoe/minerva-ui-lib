@@ -11,6 +11,7 @@ export const GUIDES: Readonly<Record<string, string>> = {
   'server-state': 'Guides/Data from the server',
   stores: 'Guides/Stores and sign-out',
   i18n: 'Guides/Texts and languages',
+  'contrast-and-print': 'Guides/Contrast themes and printing',
   testing: 'Guides/Testing',
   security: 'Guides/Security',
   'deployment-headers': 'Guides/Deployment headers',

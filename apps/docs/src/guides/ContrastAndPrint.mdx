@@ -1,0 +1,9 @@
+import { Markdown, Meta } from '@storybook/addon-docs/blocks'
+import doc from '../../../../packages/ui/docs/guides/contrast-and-print.md?raw'
+import { withStorybookLinks } from '../../.storybook/doc-links.ts'
+
+<Meta title="Guides/Contrast themes and printing" />
+
+{/* One source for people and agents: this page renders the guide that ships with the package. */}
+
+<Markdown>{withStorybookLinks(doc)}</Markdown>
