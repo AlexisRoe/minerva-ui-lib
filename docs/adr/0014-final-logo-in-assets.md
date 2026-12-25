@@ -1,6 +1,6 @@
 # 0014. The logo is final and lives in packages/ui/assets/logo
 
-- **Status:** Accepted
+- **Status:** Accepted. The colour is changed by [0044](0044-bold-black-and-white.md)
 - **Date:** 2026-12-23
 - **Decided by:** Owner, 23 December 2026, while reviewing Phase 0 (`docs/design/OPEN-QUESTIONS.md`, OQ2)
 - **Related:** spec sections 5.6, 6.5 and 6.6, [0013](0013-inter-replaces-cal-sans-for-display.md)
