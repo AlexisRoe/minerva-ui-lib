@@ -47,7 +47,7 @@ describe('drawing', () => {
     for (const [name, size] of Object.entries({ ...sizes, ...outlook })) {
       expect(await sharp(file(`public/${name}.png`)).metadata(), name).toMatchObject({ width: size, height: size })
     }
-    for (const name of ['apple-touch-icon', 'icons/maskable-512']) expect(await pixel(`public/${name}.png`, 0, 0)).toEqual([0xf4, 0xf4, 0xf4, 255])
+    for (const name of ['apple-touch-icon', 'icons/maskable-512']) expect(await pixel(`public/${name}.png`, 0, 0)).toEqual([0xff, 0xff, 0xff, 255])
     expect((await pixel('public/icons/icon-512.png', 0, 0))[3]).toBe(0)
     expect(JSON.parse(file('public/site.webmanifest').toString())).toMatchObject({ name: 'Inspect', display: 'browser' })
   })

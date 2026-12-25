@@ -1,7 +1,7 @@
 {
   "generator": 2,
   "out": "templates/public",
-  "input": "6e2d0ee724ba7c4cf433f21b8cdb0b9e5b786e43e0a930a4487d9f4d7d69ab1b",
+  "input": "1f1f4396e5d1760068290cbcc6157437b02b12a05f4434fd9409ea233d1c1bec",
   "files": {
     "favicon.svg": "79c03d6b972774c9330822f07ceeb7cf878e5155562afd5abc88fb4a374040da",
     "favicon.ico": "e2a8e33aab37e2d50607b9fa5df6040bdbf4f5f4f4e6a3364bfddeac8c2b197b",
@@ -9,7 +9,7 @@
     "icons/icon-192.png": "fb5a4e8bb4e5ea5c8c3acaaac22193b85a8b1795b0e83dba367541e1bf21bcd7",
     "icons/icon-512.png": "c2cef542332ddc5c582a4da5d6f6f6fe79092ad7ac9d8529988266493af6cd00",
     "icons/maskable-512.png": "a9dc1b0b4064c43a9f6f2a31b0cabf6051cdd5d2e2fe19cf70ed1312d05a3117",
-    "site.webmanifest": "bf429bd17618aae7026fddbf6ecfcc4d511856771d18a7ac6e77d131c899e060",
+    "site.webmanifest": "b196bc1c84556b283d8a3976f6319596f27110ecad9a6ad5514c06cce89851b4",
     "icons/outlook-16.png": "ccce96e2e657e7410691ff363714ff4849d2dccbedb7c21c5aadcec63298dd3c",
     "icons/outlook-20.png": "18897a8a100d3723ffe93435a345f100b32e9439715b6c8d15507c9ff1889e77",
     "icons/outlook-24.png": "96c097f7e67f6dbb78e7573d956f2448e0da83fac794ad200d959c3e7e7a7a25",
