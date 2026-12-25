@@ -26,6 +26,7 @@ const SELF_CONTAINED_POLICY = [
   "connect-src 'self'",
   "worker-src 'none'",
   "manifest-src 'self'",
+  "object-src 'none'",
   "base-uri 'none'",
   "form-action 'none'",
   "frame-ancestors 'none'",
