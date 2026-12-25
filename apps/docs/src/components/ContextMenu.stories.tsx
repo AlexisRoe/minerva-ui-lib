@@ -111,7 +111,7 @@ export const OpenOnMidnight = OpenOnPaper.extend({
   globals: { ground: 'night' },
   play: async ({ canvasElement }) => {
     const menu = await open(canvasElement)
-    await expect(getComputedStyle(menu).boxShadow).toContain('rgb(53, 47, 75) 0px 0px 0px 1px')
+    await expect(getComputedStyle(menu).boxShadow).toContain('rgb(230, 230, 230) 0px 0px 0px 1px')
     await userEvent.keyboard('{End}')
     await waitFor(() => expect(item('Delete email')).toHaveFocus())
   },

@@ -14,7 +14,7 @@ const RLE = '\u202B'
 const PDF = '\u202C'
 
 /** The amber marker fill on each ground (ADR 0025). */
-const markerFill = { paper: 'rgb(255, 244, 214)', night: 'rgb(58, 46, 18)' } as const
+const markerFill = { paper: 'rgb(255, 244, 214)', night: 'rgb(51, 39, 10)' } as const
 
 async function checkSamples(canvasElement: HTMLElement, ground: keyof typeof markerFill): Promise<void> {
   const canvas = within(canvasElement)

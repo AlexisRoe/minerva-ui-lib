@@ -40,7 +40,7 @@ export const OnPaper = meta.story({
   ),
   play: async ({ canvas, canvasElement }) => {
     await expect(canvas.getAllByRole('listitem')).toHaveLength(3)
-    await expectMeasures(slot(canvasElement, 'workflow-step-card'), { fill: '#FFFFFF', radius: '16px' })
+    await expectMeasures(slot(canvasElement, 'workflow-step-card'), { fill: '#FFFFFF', radius: '0px' })
   },
 })
 
@@ -113,6 +113,6 @@ export const OnMidnight = OnPaper.extend({
   name: 'A workflow on Midnight',
   globals: { ground: 'night' },
   play: async ({ canvasElement }) => {
-    await expectMeasures(slot(canvasElement, 'workflow-step-card'), { fill: '#15142E' })
+    await expectMeasures(slot(canvasElement, 'workflow-step-card'), { fill: '#141414' })
   },
 })

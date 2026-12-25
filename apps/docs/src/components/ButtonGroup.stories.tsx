@@ -29,15 +29,15 @@ function Example() {
   )
 }
 
-/** Named groups, round only at their outer corners, and Tab stops at every button. */
+/** Named groups, square at every corner, and Tab stops at every button. */
 async function check(canvasElement: HTMLElement): Promise<void> {
   const canvas = within(canvasElement)
   await expect(canvas.getByRole('group', { name: 'Email' })).toBeVisible()
   const corners = (name: string) => getComputedStyle(canvas.getByRole('button', { name })).borderRadius
-  await expect(corners('Previous')).toBe('12px 0px 0px 12px')
-  await expect(corners('Next')).toBe('0px 12px 12px 0px')
-  await expect(corners('Larger')).toBe('12px 12px 0px 0px')
-  await expect(corners('Smaller')).toBe('0px 0px 12px 12px')
+  await expect(corners('Previous')).toBe('0px')
+  await expect(corners('Next')).toBe('0px')
+  await expect(corners('Larger')).toBe('0px')
+  await expect(corners('Smaller')).toBe('0px')
   // Secondary buttons share one border. Theirs lie on each other, and nothing else adds to the line.
   const box = (name: string) => canvas.getByRole('button', { name }).getBoundingClientRect()
   await expect(box('Previous').right - box('Next').left).toBeCloseTo(1, 1)
@@ -88,8 +88,8 @@ export const WithMenu = meta.story({
     const main = canvas.getByRole('button', { name: 'Release email' })
     const more = canvas.getByRole('button', { name: 'More ways to release' })
     // Joined into one shape, and equally high.
-    await expect(getComputedStyle(main).borderRadius).toBe('12px 0px 0px 12px')
-    await expect(getComputedStyle(more).borderRadius).toBe('0px 12px 12px 0px')
+    await expect(getComputedStyle(main).borderRadius).toBe('0px')
+    await expect(getComputedStyle(more).borderRadius).toBe('0px')
     await expect(more.getBoundingClientRect().height).toBe(main.getBoundingClientRect().height)
     await userEvent.tab()
     await userEvent.tab()

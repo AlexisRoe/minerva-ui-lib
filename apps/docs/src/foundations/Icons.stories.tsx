@@ -19,7 +19,7 @@ export const Searchable = meta.story({
     const [query, setQuery] = useState('')
     const found = all.filter(([name]) => name.toLowerCase().includes(query.trim().toLowerCase()))
     return (
-      <Page title="Icons" intro="Every icon, at 20 and 16px with a 1.5px stroke. Import one by its name from minerva-ui-lib/icons.">
+      <Page title="Icons" intro="Every icon, at 20 and 16px with a 2px stroke. Import one by its name from minerva-ui-lib/icons.">
         <SearchField aria-label="Search icons" value={query} onValueChange={setQuery} className="max-w-sm" />
         <p role="status" className="text-label">
           {found.length === 1 ? '1 icon' : `${found.length} icons`}
@@ -49,8 +49,8 @@ export const Searchable = meta.story({
     await expect(canvas.getAllByRole('listitem')).toHaveLength(all.length)
     for (const svg of canvasElement.querySelectorAll('li svg')) {
       await expect(svg).toHaveAttribute('aria-hidden', 'true')
-      // The stroke is 1.5px at both sizes: the drawing is 24 units wide.
-      await expect((Number(svg.getAttribute('stroke-width')) * svg.getBoundingClientRect().width) / 24).toBeCloseTo(1.5)
+      // The stroke is 2px at both sizes: the drawing is 24 units wide.
+      await expect((Number(svg.getAttribute('stroke-width')) * svg.getBoundingClientRect().width) / 24).toBeCloseTo(2)
     }
     await userEvent.type(canvas.getByRole('searchbox'), 'mail')
     await expect(canvas.getByRole('status')).toHaveTextContent('3 icons')

@@ -27,10 +27,9 @@ export const OnPaper = meta.story({
   play: async ({ canvas, canvasElement }) => {
     await expect(canvas.getByRole('heading', { level: 2, name: 'Reported emails' })).toBeVisible()
     await expect(canvas.getAllByRole('listitem')).toHaveLength(2)
-    await expectMeasures(slot(canvasElement, 'stat-card'), { padding: '4px', radius: '16px' })
-    // Light, so the figure is what people see first.
-    await expectMeasures(slot(canvasElement, 'stat-card-title'), { type: '18px / 300 / 23.4px / -0.2px' })
-    await expectMeasures(slot(canvasElement, 'stat-card-content'), { padding: '20px', radius: '12px', gap: '16px', fill: '#FFFFFF' })
+    await expectMeasures(slot(canvasElement, 'stat-card'), { fill: '#FFFFFF', padding: '0px', radius: '0px' })
+    await expectMeasures(slot(canvasElement, 'stat-card-title'), { type: '12px / 700 / 20px / 0.6px' })
+    await expectMeasures(slot(canvasElement, 'stat-card-content'), { padding: '20px', radius: '0px', gap: '16px' })
   },
 })
 
@@ -105,7 +104,7 @@ export const OnMidnight = OnPaper.extend({
   name: 'A figure and its facts on Midnight',
   globals: { ground: 'night' },
   play: async ({ canvasElement }) => {
-    await expectMeasures(slot(canvasElement, 'stat-card-content'), { fill: '#15142E' })
+    await expectMeasures(slot(canvasElement, 'stat-card'), { fill: '#141414' })
   },
 })
 

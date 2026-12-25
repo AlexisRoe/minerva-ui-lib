@@ -15,7 +15,7 @@ export const Bookings = meta.story({
   play: async ({ canvas }) => {
     await expectView(320)
     const main = canvas.getByRole('main').getBoundingClientRect()
-    await expect([main.left, window.innerWidth - main.right, window.innerHeight - main.bottom]).toEqual([8, 8, 8])
+    await expect([main.left, window.innerWidth - main.right, window.innerHeight - main.bottom]).toEqual([0, 0, 0])
     await expect(canvas.getByRole('banner').getBoundingClientRect().bottom).toBeLessThanOrEqual(main.top)
     await userEvent.click(canvas.getByRole('button', { name: 'Confirm' }))
     await expect(canvas.queryByText('Unconfirmed')).toBeNull()

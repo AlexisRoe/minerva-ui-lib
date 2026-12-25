@@ -34,9 +34,9 @@ export const OnPaper = meta.story({
   ),
   play: async ({ canvas, canvasElement }) => {
     await expect(canvas.getByRole('radiogroup', { name: 'Thu 22' })).toBeVisible()
-    const look = { radius: '12px', padding: '8px 10px', type: '14px / 300 / 20px / -0.2px' }
-    await expectMeasures(canvas.getByRole('radio', { name: '10:00am' }), { ...look, fill: '#242424', ink: '#F4F4F4' })
-    await expectMeasures(canvas.getByRole('radio', { name: '9:00am' }), { ...look, fill: '#FFFFFF', ink: '#242424' })
+    const look = { radius: '0px', padding: '8px 10px', type: '14px / 700 / 20px / normal' }
+    await expectMeasures(canvas.getByRole('radio', { name: '10:00am' }), { ...look, fill: '#000000', ink: '#FFFFFF' })
+    await expectMeasures(canvas.getByRole('radio', { name: '9:00am' }), { ...look, fill: '#FFFFFF', ink: '#000000' })
     const full = canvas.getByRole('radio', { name: '9:30am full' })
     await expect(full).toHaveAttribute('aria-disabled', 'true')
     await expect(getComputedStyle(full).textDecorationLine).toBe('line-through')

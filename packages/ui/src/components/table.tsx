@@ -167,7 +167,7 @@ export function TableHead({ className, scope = 'col', short, children, ...props 
     <th
       data-slot="table-head"
       scope={scope}
-      className={cn(nameClass, 'h-11 px-3 text-start align-middle whitespace-nowrap has-[[role=checkbox]]:w-px', className)}
+      className={cn(nameClass, 'h-11 text-start align-middle whitespace-nowrap has-[[role=checkbox]]:w-px', fixed ? 'px-2' : 'px-3', className)}
       {...props}
     >
       {words ? (
@@ -178,7 +178,7 @@ export function TableHead({ className, scope = 'col', short, children, ...props 
         children
       )}
       {words && short !== undefined && (
-        <span aria-hidden="true" title={children} className="hidden truncate @max-md:block">
+        <span aria-hidden="true" title={children} className="hidden truncate tracking-normal @max-md:block">
           {short}
         </span>
       )}
@@ -194,7 +194,8 @@ export type TableCellProps = ComponentProps<'td'>
  * @renders `<td>`
  */
 export function TableCell({ className, ...props }: TableCellProps): ReactElement {
-  return <td data-slot="table-cell" className={cn('px-3 py-2.5 align-middle has-[[role=checkbox]]:w-px', className)} {...props} />
+  const fixed = use(LayoutContext) === 'fixed'
+  return <td data-slot="table-cell" className={cn('py-2.5 align-middle has-[[role=checkbox]]:w-px', fixed ? 'px-2' : 'px-3', className)} {...props} />
 }
 
 /** Every prop of `<caption>`. */

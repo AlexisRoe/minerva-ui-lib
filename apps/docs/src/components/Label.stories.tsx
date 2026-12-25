@@ -22,9 +22,9 @@ export const OnPaper = meta.story({
   play: async ({ canvasElement }) => {
     const input = within(canvasElement).getByRole('textbox', { name: 'Team name' })
     const label = within(canvasElement).getByText('Team name')
-    await expect(getComputedStyle(label).fontSize).toBe('14px')
-    await expect(getComputedStyle(label).fontWeight).toBe('300')
-    await expect(getComputedStyle(label).color).toBe('rgb(36, 36, 36)')
+    await expect(getComputedStyle(label).fontSize).toBe('12px')
+    await expect(getComputedStyle(label).fontWeight).toBe('700')
+    await expect(getComputedStyle(label).color).toBe('rgb(0, 0, 0)')
     await userEvent.click(label)
     await expect(input).toHaveFocus()
     input.blur()

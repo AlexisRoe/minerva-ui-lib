@@ -139,7 +139,7 @@ export const Invalid = meta.story({
     const box = within(canvasElement).getByRole('checkbox', { name: 'I checked the sender' })
     await expect(box).toHaveAttribute('aria-invalid', 'true')
     await expect(box).toHaveAccessibleDescription(/Check this: Confirm/)
-    await expect(getComputedStyle(box).boxShadow).toBe('rgb(198, 40, 40) 0px 0px 0px 2px inset')
+    await expect(getComputedStyle(box).boxShadow).toBe('rgb(200, 30, 30) 0px 0px 0px 2px inset')
   },
 })
 
@@ -189,7 +189,7 @@ export const Keyboard = meta.story({
     await expect(notify).toHaveAttribute('aria-checked', 'true')
     // The state is a mark, not colour alone.
     await expect(notify.querySelector('svg')).toBeVisible()
-    await expect(getComputedStyle(canvas.getByRole('checkbox', { name: 'Keep a copy' })).backgroundColor).toBe('rgb(36, 36, 36)')
+    await expect(getComputedStyle(canvas.getByRole('checkbox', { name: 'Keep a copy' })).backgroundColor).toBe('rgb(0, 0, 0)')
     // The target is larger than the box (spec 6.1, rule 5).
     await expect(Number.parseFloat(getComputedStyle(notify, '::after').height)).toBeGreaterThanOrEqual(24)
   },

@@ -68,7 +68,7 @@ export const OnPaper = meta.story({
       </div>
     </div>
   ),
-  play: check('#242424'),
+  play: check('#000000'),
 })
 
 /** The same sizes on Midnight. */

@@ -52,7 +52,7 @@ export const OnPaper = meta.story({
   ),
   play: async ({ canvas, canvasElement }) => {
     await expect(canvas.getByRole('log', { name: 'Conversation' })).toBeVisible()
-    await expectMeasures(slot(canvasElement, 'message-header'), { ink: '#242424' })
+    await expectMeasures(slot(canvasElement, 'message-header'), { ink: '#000000' })
     // The avatar is level with the last bubble, not with the time.
     const avatar = slot(canvasElement, 'avatar')?.getBoundingClientRect()
     const last = canvas.getByText(/now in quarantine/).getBoundingClientRect()

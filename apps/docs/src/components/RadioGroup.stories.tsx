@@ -50,7 +50,7 @@ export const OnPaper = meta.story({
     await userEvent.tab()
     await expect(radio('Every week')).toHaveFocus()
     await expect(getComputedStyle(radio('Every week')).outlineWidth).toBe('2px')
-    await expect(getComputedStyle(radio('Every week')).backgroundColor).toBe('rgb(36, 36, 36)')
+    await expect(getComputedStyle(radio('Every week')).backgroundColor).toBe('rgb(0, 0, 0)')
     await userEvent.keyboard('{ArrowDown}')
     await expect(radio('Never')).toHaveFocus()
     await expect(radio('Never')).toHaveAttribute('aria-checked', 'true')
@@ -132,8 +132,8 @@ export const Invalid = meta.story({
   play: async ({ canvasElement }) => {
     await expect(within(canvasElement).getByRole('radiogroup', { name: 'Send a summary' })).toHaveAccessibleDescription(/Check this: Choose how often/)
     // The ring is on each option, not around the group.
-    await expect(getComputedStyle(within(canvasElement).getByRole('radiogroup')).boxShadow).not.toContain('rgb(198, 40, 40)')
-    await expect(getComputedStyle(within(canvasElement).getByRole('radio', { name: 'Never' })).boxShadow).toContain('rgb(198, 40, 40)')
+    await expect(getComputedStyle(within(canvasElement).getByRole('radiogroup')).boxShadow).not.toContain('rgb(200, 30, 30)')
+    await expect(getComputedStyle(within(canvasElement).getByRole('radio', { name: 'Never' })).boxShadow).toContain('rgb(200, 30, 30)')
   },
 })
 

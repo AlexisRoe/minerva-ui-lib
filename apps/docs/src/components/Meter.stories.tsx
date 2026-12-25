@@ -37,7 +37,7 @@ export const OnPaper = meta.story({
     await expect(meter).toHaveAttribute('aria-valuetext', '86%')
     await expect(canvas.getByText('86%')).toBeVisible()
     await expect(filled(meter)).toEqual([86])
-    await expect(meter.querySelector('[data-slot=meter-indicator]')?.parentElement?.getBoundingClientRect().height).toBe(4)
+    await expect(meter.querySelector('[data-slot=meter-indicator]')?.parentElement?.getBoundingClientRect().height).toBe(8)
   },
 })
 

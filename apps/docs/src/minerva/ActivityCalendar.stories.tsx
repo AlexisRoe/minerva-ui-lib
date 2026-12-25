@@ -28,13 +28,13 @@ export const Selected = meta.story({
     )
   },
   play: async ({ canvas, canvasElement }) => {
-    const cell = { padding: '4px', radius: '4px', type: '14px / 500 / 16px / normal', ink: '#242424' }
+    const cell = { padding: '4px', radius: '0px', type: '14px / 700 / 16px / normal', ink: '#000000' }
     await expectMeasures(canvas.getByRole('button', { name: 'December 2: no reports' }), { ...cell, fill: 'transparent' })
-    await expectMeasures(canvas.getByRole('button', { name: 'December 8: 1 report' }), { ...cell, fill: '#E5E7EB' })
-    await expectMeasures(canvas.getByRole('button', { name: 'December 17: 12 reports' }), { ...cell, fill: '#242424', ink: '#FFFFFF' })
+    await expectMeasures(canvas.getByRole('button', { name: 'December 8: 1 report' }), { ...cell, fill: '#D9D9D9' })
+    await expectMeasures(canvas.getByRole('button', { name: 'December 17: 12 reports' }), { ...cell, fill: '#000000', ink: '#FFFFFF' })
     const weekdays = canvasElement.querySelectorAll('[data-slot="activity-weekday"]')
-    await expectMeasures(weekdays[0] ?? null, { ink: '#6B7280' })
-    await expectMeasures(weekdays[6] ?? null, { ink: '#6B7280' })
+    await expectMeasures(weekdays[0] ?? null, { ink: '#555555' })
+    await expectMeasures(weekdays[6] ?? null, { ink: '#555555' })
   },
 })
 

@@ -117,7 +117,7 @@ export const OnMidnight = OnPaper.extend({
     await userEvent.tab()
     const thumb = canvasElement.querySelector('[data-slot="slider-thumb"]') as HTMLElement
     await expect(getComputedStyle(thumb).outlineStyle).toBe('solid')
-    await expect(getComputedStyle(thumb).outlineColor).toBe('rgb(194, 146, 255)')
+    await expect(getComputedStyle(thumb).outlineColor).toBe('rgb(255, 255, 255)')
   },
 })
 

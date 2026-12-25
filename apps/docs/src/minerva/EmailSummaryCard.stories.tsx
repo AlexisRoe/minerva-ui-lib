@@ -45,8 +45,8 @@ export const OnPaper = meta.story({
     await expectMeasures(slot(canvasElement, 'email-summary-card-email'), {
       fill: '#FFFFFF',
       padding: '24px',
-      radius: '16px',
-      shadow: 'rgba(19, 19, 22, 0.7) 0px 1px 5px -4px, rgba(34, 42, 53, 0.08) 0px 0px 0px 1px, rgba(34, 42, 53, 0.05) 0px 4px 8px 0px',
+      radius: '0px',
+      shadow: 'rgb(0, 0, 0) 0px 0px 0px 1px',
     })
     await outside(canvasElement)
   },
@@ -99,7 +99,7 @@ export const OnMidnight = OnPaper.extend({
   name: 'With actions on Midnight',
   globals: { ground: 'night' },
   play: async ({ canvasElement }) => {
-    await expectMeasures(slot(canvasElement, 'email-summary-card-email'), { fill: '#15142E', padding: '24px', radius: '16px' })
+    await expectMeasures(slot(canvasElement, 'email-summary-card-email'), { fill: '#141414', padding: '24px', radius: '0px' })
     await outside(canvasElement)
   },
 })

@@ -123,7 +123,7 @@ export const Keyboard = meta.story({
     const addon = canvas.getByRole('switch', { name: 'Outlook add-on' })
     await expect(addon).toHaveAttribute('aria-checked', 'false')
     await expect(getComputedStyle(addon).backgroundColor).toBe('rgb(137, 137, 137)')
-    await expect(getComputedStyle(addon).borderTopLeftRadius).toBe('9999px')
+    await expect(getComputedStyle(addon).borderTopLeftRadius).toBe('0px')
     await userEvent.tab()
     await expect(addon).toHaveFocus()
     await expect(getComputedStyle(addon).outlineWidth).toBe('2px')
@@ -136,7 +136,7 @@ export const Keyboard = meta.story({
     await expect(canvas.queryByText('Off')).toBeNull()
     // On: an Ink track and a white knob (spec 5.3).
     const summary = canvas.getByRole('switch', { name: 'Weekly summary' })
-    await expect(getComputedStyle(summary).backgroundColor).toBe('rgb(36, 36, 36)')
+    await expect(getComputedStyle(summary).backgroundColor).toBe('rgb(0, 0, 0)')
     await expect(getComputedStyle(summary.querySelector('[data-slot="switch-thumb"]') as Element).backgroundColor).toBe('rgb(255, 255, 255)')
     // The target is at least 24px high (spec 6.1, rule 5).
     await expect(Number.parseFloat(getComputedStyle(summary, '::after').height)).toBeGreaterThanOrEqual(24)
@@ -152,12 +152,12 @@ export const KeyboardOnMidnight = meta.story({
   play: async ({ canvasElement }) => {
     const summary = within(canvasElement).getByRole('switch', { name: 'Weekly summary' })
     await expect(getComputedStyle(summary).backgroundColor).toBe('rgb(255, 255, 255)')
-    await expect(getComputedStyle(summary.querySelector('[data-slot="switch-thumb"]') as Element).backgroundColor).toBe('rgb(21, 20, 46)')
-    // The night focus ring is not hidden by the track's shadow.
-    await expect(getComputedStyle(summary).boxShadow).toContain('inset')
+    await expect(getComputedStyle(summary.querySelector('[data-slot="switch-thumb"]') as Element).backgroundColor).toBe('rgb(20, 20, 20)')
+    // The focus ring is a shadow on this ground, and nothing else draws one here.
+    await expect(getComputedStyle(summary).boxShadow).toBe('none')
     await userEvent.tab()
     await userEvent.tab()
     await expect(summary).toHaveFocus()
-    await expect(getComputedStyle(summary).boxShadow).toContain('rgb(194, 146, 255) 0px 0px 0px 4px')
+    await expect(getComputedStyle(summary).boxShadow).toContain('rgb(255, 255, 255) 0px 0px 0px 4px')
   },
 })

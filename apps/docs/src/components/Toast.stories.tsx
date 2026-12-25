@@ -208,12 +208,12 @@ export const OnMidnight = meta.story({
     await press(canvasElement, 'Copy link')
     const copied = await screen.findByRole('dialog', { name: 'Link copied' })
     await waitFor(() => expect(copied).toBeVisible())
-    await expect(getComputedStyle(copied).backgroundColor).toBe('rgb(21, 20, 46)')
+    await expect(getComputedStyle(copied).backgroundColor).toBe('rgb(20, 20, 20)')
     await userEvent.keyboard('{F6}')
     await userEvent.tab()
     await expect(copied).toHaveFocus()
     // Focus opens the stack, like hover.
     await expect(copied).toHaveAttribute('data-expanded')
-    await expect(getComputedStyle(copied).boxShadow).toContain('rgb(194, 146, 255) 0px 0px 0px 4px')
+    await expect(getComputedStyle(copied).boxShadow).toContain('rgb(255, 255, 255) 0px 0px 0px 4px')
   },
 })

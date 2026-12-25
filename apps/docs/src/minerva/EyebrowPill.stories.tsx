@@ -11,8 +11,6 @@ const meta = preview.meta({
   parameters: { layout: 'centered', grounds: ['paper', 'night'] },
 })
 
-const shadow = 'rgba(34, 42, 53, 0.05) 0px 4px 8px 0px'
-
 /** Above the heading of a section, to say which part of Minerva it is about. */
 export const OnPaper = meta.story({
   name: 'Above a heading on Paper',
@@ -24,7 +22,13 @@ export const OnPaper = meta.story({
     </div>
   ),
   play: async ({ canvas }) => {
-    await expectMeasures(canvas.getByText('Educate'), { fill: '#FFFFFF', ink: '#000000', padding: '4px 8px', radius: '9999px', shadow })
+    await expectMeasures(canvas.getByText('Educate'), {
+      fill: 'transparent',
+      ink: '#000000',
+      padding: '0px',
+      radius: '0px',
+      type: '12px / 700 / 20px / 0.6px',
+    })
   },
 })
 
@@ -38,7 +42,7 @@ export const Sunken = meta.story({
     </div>
   ),
   play: async ({ canvas }) => {
-    await expectMeasures(canvas.getByText('Report'), { fill: '#F5F5F5', ink: '#000000', padding: '4px 12px', gap: '4px', radius: '9999px', shadow })
+    await expectMeasures(canvas.getByText('Report'), { ink: '#000000', padding: '2px 8px', gap: '4px', radius: '0px' })
   },
 })
 

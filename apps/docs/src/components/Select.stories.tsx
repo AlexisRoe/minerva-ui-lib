@@ -63,7 +63,7 @@ export const OnPaper = meta.story({
     const finance = screen.getByRole('option', { name: 'Finance' })
     await waitFor(() => expect(finance).toHaveFocus())
     await expect(getComputedStyle(finance).outlineStyle).toBe('solid')
-    await expect(getComputedStyle(finance).backgroundColor).toBe('rgb(234, 234, 235)')
+    await expect(getComputedStyle(finance).backgroundColor).toBe('rgb(230, 230, 230)')
     await userEvent.keyboard('{ArrowDown}')
     await waitFor(() => expect(screen.getByRole('option', { name: 'Sales' })).toHaveFocus())
     await userEvent.keyboard('{Enter}')
@@ -166,7 +166,7 @@ export const Invalid = meta.story({
     const trigger = within(canvasElement).getByRole('combobox', { name: 'Team' })
     await expect(trigger).toHaveAttribute('aria-invalid', 'true')
     await expect(trigger).toHaveAccessibleDescription(/Check this: Choose a team/)
-    await expect(getComputedStyle(trigger).boxShadow).toBe('rgb(198, 40, 40) 0px 0px 0px 2px inset')
+    await expect(getComputedStyle(trigger).boxShadow).toBe('rgb(200, 30, 30) 0px 0px 0px 2px inset')
   },
 })
 
@@ -209,10 +209,10 @@ export const OpenOnMidnight = OpenOnPaper.extend({
   play: async ({ canvasElement }) => {
     await openGrouped(canvasElement)
     const popup = document.querySelector('[data-slot="select-content"]') as HTMLElement
-    await expect(getComputedStyle(popup).backgroundColor).toBe('rgb(21, 20, 46)')
+    await expect(getComputedStyle(popup).backgroundColor).toBe('rgb(20, 20, 20)')
     // The focused option shows the night ring.
     const all = screen.getByRole('option', { name: 'All teams' })
     await waitFor(() => expect(all).toHaveFocus())
-    await expect(getComputedStyle(all).boxShadow).toContain('rgb(194, 146, 255) 0px 0px 0px 4px')
+    await expect(getComputedStyle(all).boxShadow).toContain('rgb(255, 255, 255) 0px 0px 0px 4px')
   },
 })

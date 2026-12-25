@@ -107,7 +107,7 @@ export const Raised = meta.story({
       const element = slot(canvasElement, 'collapsible-arrow')
       return element && getComputedStyle(element).rotate
     }
-    await expectMeasures(slot(canvasElement, 'collapsible'), { radius: '16px' })
+    await expectMeasures(slot(canvasElement, 'collapsible'), { radius: '0px' })
     // The whole head is the button, up to the edges of the card.
     await expect(trigger.getBoundingClientRect().width).toBe(slot(canvasElement, 'collapsible')?.getBoundingClientRect().width)
     await expect(arrow()).toBe('none')

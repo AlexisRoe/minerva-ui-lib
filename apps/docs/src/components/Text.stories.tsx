@@ -13,7 +13,7 @@ async function check(canvasElement: HTMLElement): Promise<void> {
   const canvas = within(canvasElement)
   const texts = [/^Your team/, /^Three of/, /^Last report/, /^Times are/].map((text) => canvas.getByText(text))
   await expect(texts.map((t) => getComputedStyle(t).fontSize)).toEqual(['18px', '16px', '14px', '12px'])
-  await expect(new Set(texts.map((t) => getComputedStyle(t).fontWeight))).toEqual(new Set(['300']))
+  await expect(new Set(texts.map((t) => getComputedStyle(t).fontWeight))).toEqual(new Set(['400']))
   await expect(texts.at(-1)?.tagName).toBe('SPAN')
 }
 
@@ -57,7 +57,7 @@ export const Quote = meta.story({
   ),
   play: async ({ canvas }) => {
     const { fontSize, fontWeight } = getComputedStyle(canvas.getByText(/^A mistake/))
-    await expect([fontSize, fontWeight]).toEqual(['24px', '600'])
+    await expect([fontSize, fontWeight]).toEqual(['24px', '900'])
     await expect(canvas.queryByRole('heading')).toBeNull()
   },
 })

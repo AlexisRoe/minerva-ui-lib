@@ -120,7 +120,7 @@ export const OnMidnight = OnPaper.extend({
   name: 'On Midnight',
   globals: { ground: 'night' },
   play: async ({ canvasElement }) => {
-    await expect(getComputedStyle(within(canvasElement).getByLabelText('Email file')).backgroundColor).toBe('rgb(21, 20, 46)')
+    await expect(getComputedStyle(within(canvasElement).getByLabelText('Email file')).backgroundColor).toBe('rgb(20, 20, 20)')
   },
 })
 

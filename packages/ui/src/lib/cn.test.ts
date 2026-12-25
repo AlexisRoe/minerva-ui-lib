@@ -21,7 +21,7 @@ describe('cn', () => {
   })
 
   it.each(shadows.map((s) => s.name))('treats shadow-%s as a shadow, not a colour', (name) => {
-    expect(cn('shadow-pill', `shadow-${name}`)).toBe(`shadow-${name}`)
+    expect(cn(name === 'card' ? 'shadow-raised' : 'shadow-card', `shadow-${name}`)).toBe(`shadow-${name}`)
     expect(cn(`shadow-${name} shadow-black`)).toBe(`shadow-${name} shadow-black`)
   })
 

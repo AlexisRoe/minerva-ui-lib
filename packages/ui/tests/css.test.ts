@@ -40,15 +40,15 @@ describe('styles.css under Tailwind', () => {
     for (const s of spacing) expect(css).not.toMatch(new RegExp(`--spacing-${s.name}\\s*:`))
   })
 
-  it('pairs every text role with its line height, and labels with -0.2px', () => {
+  it('pairs every text role with its line height, and headlines with their spacing', () => {
     const css = build(text.map((t) => `text-${t.name}`))
     for (const t of text) {
       const body = rule(css, `text-${t.name}`)
       expect(body, t.name).toContain(`font-size: var(--text-${t.name})`)
       expect(body, t.name).toContain(`--text-${t.name}--line-height`)
     }
-    expect(rule(css, 'text-label')).toContain('--text-label--letter-spacing')
-    expect(rule(css, 'text-lead')).toContain('--text-lead--letter-spacing')
+    expect(rule(css, 'text-display')).toContain('--text-display--letter-spacing')
+    expect(rule(css, 'text-title')).toContain('--text-title--letter-spacing')
   })
 
   it('writes font sizes in rem: 64px is 4rem', () => {
@@ -73,7 +73,7 @@ describe('styles.css under Tailwind', () => {
     const css = build(['bg-muted', 'bg-card', 'text-muted-foreground'])
     expect(rule(css, 'bg-muted')).toContain('background-color: var(--muted)')
     expect(rule(css, 'bg-card')).toContain('background-color: var(--card)')
-    expect(css).toMatch(/:root,\s*\[data-ground='paper'\]\s*\{[^}]*--muted:\s*#F3F4F6/)
-    expect(css).toMatch(/\[data-ground='night'\]\s*\{[^}]*--card:\s*#15142E/)
+    expect(css).toMatch(/:root,\s*\[data-ground='paper'\]\s*\{[^}]*--muted:\s*#F2F2F2/)
+    expect(css).toMatch(/\[data-ground='night'\]\s*\{[^}]*--card:\s*#141414/)
   })
 })

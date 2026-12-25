@@ -10,15 +10,15 @@ const meta = preview.meta({
   parameters: { grounds: ['paper', 'night'] },
 })
 
-const variants = ['default', 'info', 'warning', 'error']
+const variants = ['default', 'info', 'warning', 'error', 'suspicious']
 
 async function check({ canvasElement }: { canvasElement: HTMLElement }): Promise<void> {
   const canvas = within(canvasElement)
   // Each variant has its own colour and its own icon.
   const alerts = variants.map((variant) => canvasElement.querySelector(`[data-variant="${variant}"]`) as HTMLElement)
   const titles = alerts.map((alert) => getComputedStyle(alert.querySelector('[data-slot="alert-title"]') as Element).color)
-  await expect(new Set(titles).size).toBe(4)
-  await expect(new Set(alerts.map((alert) => alert.querySelector('svg')?.innerHTML)).size).toBe(4)
+  await expect(new Set(titles).size).toBe(variants.length)
+  await expect(new Set(alerts.map((alert) => alert.querySelector('svg')?.innerHTML)).size).toBe(variants.length)
   // What to read keeps the full ink in all of them.
   const texts = alerts.map((alert) => getComputedStyle(alert.querySelector('[data-slot="alert-description"]') as Element).color)
   await expect(new Set(texts).size).toBe(1)
@@ -37,6 +37,17 @@ export const ErrorVariant = meta.story({
       <AlertAction>
         <Button variant="secondary">Try again</Button>
       </AlertAction>
+    </Alert>
+  ),
+})
+
+/** What Minerva found out about an email. The backend decides that it is suspicious, never the page. */
+export const Suspicious = meta.story({
+  name: 'Suspicious',
+  render: () => (
+    <Alert variant="suspicious" role="note">
+      <AlertTitle>This email is suspicious</AlertTitle>
+      <AlertDescription>The link leads to a page that asks for a password.</AlertDescription>
     </Alert>
   ),
 })
@@ -135,6 +146,10 @@ export const OnMidnight = meta.story({
         <AlertAction>
           <Button variant="secondary">Try again</Button>
         </AlertAction>
+      </Alert>
+      <Alert variant="suspicious" role="note">
+        <AlertTitle>This email is suspicious</AlertTitle>
+        <AlertDescription>The link leads to a page that asks for a password.</AlertDescription>
       </Alert>
       <Alert icon={null} role="note">
         <AlertDescription>Without a title and without an icon.</AlertDescription>

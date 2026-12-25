@@ -122,10 +122,10 @@ export const OnPaper = meta.story({
   ),
   play: async ({ canvas, canvasElement }) => {
     const sidebar = () => slot(canvasElement, 'sidebar') as HTMLElement
-    await expect(sidebar().clientWidth).toBe(240)
-    await expectMeasures(canvas.getByRole('main'), { fill: '#FFFFFF', radius: '16px' })
+    await expect(sidebar().getBoundingClientRect().width).toBe(240)
+    await expectMeasures(canvas.getByRole('main'), { fill: '#FFFFFF', radius: '0px' })
     const main = canvas.getByRole('main').getBoundingClientRect()
-    await expect([main.top, window.innerWidth - main.right, window.innerHeight - main.bottom]).toEqual([8, 8, 8])
+    await expect([main.top, window.innerWidth - main.right, window.innerHeight - main.bottom]).toEqual([0, 0, 0])
     // The second level is open, because the page is in it.
     await expect(canvas.getByRole('link', { name: 'Teams' })).toHaveAttribute('aria-current', 'page')
     const group = canvas.getByRole('button', { name: 'Insights' })
@@ -134,11 +134,11 @@ export const OnPaper = meta.story({
     await waitFor(() => expect(canvas.queryByRole('link', { name: 'Teams' })).toBeNull())
     await userEvent.click(group)
     await userEvent.click(canvas.getByRole('button', { name: 'Collapse the sidebar' }))
-    await waitFor(() => expect(sidebar().clientWidth).toBe(64))
+    await waitFor(() => expect(sidebar().getBoundingClientRect().width).toBe(64))
     // The button keeps the focus and has a new name.
     await expect(canvas.getByRole('button', { name: 'Open the sidebar' })).toHaveFocus()
     await userEvent.keyboard('{Enter}')
-    await waitFor(() => expect(sidebar().clientWidth).toBe(240))
+    await waitFor(() => expect(sidebar().getBoundingClientRect().width).toBe(240))
   },
 })
 
@@ -185,9 +185,9 @@ export const Collapsed = meta.story({
     </SidebarProvider>
   ),
   play: async ({ canvas, canvasElement }) => {
-    await expect(slot(canvasElement, 'sidebar')?.clientWidth).toBe(64)
+    await expect(slot(canvasElement, 'sidebar')?.getBoundingClientRect().width).toBe(64)
     await userEvent.click(canvas.getByRole('button', { name: 'Open the sidebar' }))
-    await waitFor(() => expect(slot(canvasElement, 'sidebar')?.clientWidth).toBe(240))
+    await waitFor(() => expect(slot(canvasElement, 'sidebar')?.getBoundingClientRect().width).toBe(240))
   },
 })
 
@@ -240,7 +240,7 @@ export const Controlled = meta.story({
     await expect(canvas.getByText('The sidebar is open.')).toBeVisible()
     await userEvent.click(canvas.getByRole('button', { name: 'Collapse the sidebar' }))
     await expect(await canvas.findByText('The sidebar is a rail.')).toBeVisible()
-    await waitFor(() => expect(slot(canvasElement, 'sidebar')?.clientWidth).toBe(64))
+    await waitFor(() => expect(slot(canvasElement, 'sidebar')?.getBoundingClientRect().width).toBe(64))
   },
 })
 
@@ -249,7 +249,7 @@ export const OnMidnight = OnPaper.extend({
   name: 'On Midnight',
   globals: at('night', 'w1280'),
   play: async ({ canvas }) => {
-    await expectMeasures(canvas.getByRole('main'), { fill: '#15142E' })
+    await expectMeasures(canvas.getByRole('main'), { fill: '#141414' })
   },
 })
 
@@ -283,7 +283,7 @@ export const Rail = OnPaper.extend({
   name: 'As a rail',
   globals: at('paper', 'w768'),
   play: async ({ canvas, canvasElement }) => {
-    await expect(slot(canvasElement, 'sidebar')?.clientWidth).toBe(64)
+    await expect(slot(canvasElement, 'sidebar')?.getBoundingClientRect().width).toBe(64)
     // The icons keep their names, and show them.
     canvas.getByRole('link', { name: 'Calendar' }).focus()
     await waitFor(() => expect(slot(document.body, 'tooltip-content')).toHaveTextContent('Calendar'))
@@ -292,7 +292,7 @@ export const Rail = OnPaper.extend({
     const teams = await screen.findByRole('menuitem', { name: 'Teams' })
     await expect(teams).toHaveAttribute('aria-current', 'page')
     await expect(teams).toHaveAttribute('href', '/insights/teams')
-    await expect(getComputedStyle(teams).fontWeight).toBe('500')
+    await expect(getComputedStyle(teams).fontWeight).toBe('700')
     await userEvent.keyboard('{Escape}')
     await waitFor(() => expect(canvas.getByRole('button', { name: 'Insights' })).toHaveFocus())
     // axe runs after this. It must not meet a menu that is still closing.

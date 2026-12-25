@@ -43,11 +43,11 @@ export const OnPaper = meta.story({
     await expectMeasures(slot(canvasElement, 'topic-tile'), {
       fill: '#FFFFFF',
       padding: '28px 8px',
-      radius: '16px',
+      radius: '0px',
       gap: '24px',
-      shadow: 'rgba(36, 36, 36, 0.7) 0px 1px 5px -4px, rgba(36, 36, 36, 0.05) 0px 4px 8px 0px',
+      shadow: 'rgb(0, 0, 0) 0px 0px 0px 1px',
     })
-    await expectMeasures(slot(canvasElement, 'topic-tile-title'), { type: '14px / 500 / 18.2px / normal', ink: '#242424', family: 'Inter' })
+    await expectMeasures(slot(canvasElement, 'topic-tile-title'), { type: '14px / 700 / 18.2px / normal', ink: '#000000', family: 'Helvetica Neue' })
     await expect(slot(canvasElement, 'topic-tile-icon')?.getBoundingClientRect().height).toBe(20)
     // Each tile is one link, named by its title.
     for (const { name } of topics) {
@@ -120,7 +120,7 @@ export const OnMidnight = OnPaper.extend({
   name: 'A grid of topics on Midnight',
   globals: { ground: 'night' },
   play: async ({ canvas, canvasElement }) => {
-    await expectMeasures(slot(canvasElement, 'topic-tile'), { fill: '#15142E' })
+    await expectMeasures(slot(canvasElement, 'topic-tile'), { fill: '#141414' })
     await expect(canvas.getAllByRole('link')).toHaveLength(topics.length)
   },
 })

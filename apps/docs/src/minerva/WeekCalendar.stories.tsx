@@ -59,7 +59,7 @@ export const OnPaper = meta.story({
 
     const current = meeting(canvasElement, 'Design review')
     await expect(current).toHaveTextContent(/10.AM to 11.AM, now/)
-    await expectMeasures(current.firstElementChild, { fill: '#242424', ink: '#F4F4F4', radius: '8px', padding: '4px 8px', type: '14px / 300 / 20px / -0.2px' })
+    await expectMeasures(current.firstElementChild, { fill: '#000000', ink: '#FFFFFF', radius: '0px', padding: '4px 8px', type: '14px / 400 / 20px / normal' })
     await expect(meeting(canvasElement, 'Standup')).toHaveTextContent(/9.AM to 9:30.AM/)
     // An hour is 52px. The line stands at 10:20, and half an hour is no smaller than a 24px target.
     const grid = slot(canvasElement, 'week-calendar-day')?.getBoundingClientRect()

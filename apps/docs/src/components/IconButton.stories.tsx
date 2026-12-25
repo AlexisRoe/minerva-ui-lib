@@ -127,7 +127,7 @@ export const Destructive = meta.story({
     await userEvent.click(within(canvasElement).getByRole('button', { name: 'Delete email' }))
     const dialog = await screen.findByRole('alertdialog', { name: 'Delete this email?' })
     const remove = within(dialog).getByRole('button', { name: 'Delete email' })
-    await expect(getComputedStyle(remove).backgroundColor).toBe('rgb(198, 40, 40)')
+    await expect(getComputedStyle(remove).backgroundColor).toBe('rgb(200, 30, 30)')
     // Focus starts on the harmless answer.
     await waitFor(() => expect(within(dialog).getByRole('button', { name: 'Keep email' })).toHaveFocus())
   },

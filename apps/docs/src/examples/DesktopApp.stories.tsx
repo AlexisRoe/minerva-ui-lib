@@ -49,10 +49,10 @@ export const InsightsPage = meta.story({
     await expect(canvas.getByRole('tab', { name: 'Meetings' })).toHaveAttribute('aria-selected', 'true')
     await userEvent.click(canvas.getByRole('tab', { name: 'Your usage' }))
     await expect(nav.getByRole('link', { name: 'Your usage' })).toHaveAttribute('aria-current', 'page')
-    // 8px around the content.
+    // The content reaches the edges of the window.
     const main = canvas.getByRole('main').getBoundingClientRect()
-    await expect([main.top, window.innerWidth - main.right, window.innerHeight - main.bottom]).toEqual([8, 8, 8])
-    await expect(slot(canvasElement, 'sidebar')?.clientWidth).toBe(240)
+    await expect([main.top, window.innerWidth - main.right, window.innerHeight - main.bottom]).toEqual([0, 0, 0])
+    await expect(slot(canvasElement, 'sidebar')?.getBoundingClientRect().width).toBe(240)
     await expectView(1280)
   },
 })
@@ -63,7 +63,7 @@ export const Rail = meta.story({
   render: () => <App start="/insights/usage" />,
   play: async ({ canvas, canvasElement }) => {
     // Between a phone and a desktop it starts as a rail.
-    await expect(slot(canvasElement, 'sidebar')?.clientWidth).toBe(64)
+    await expect(slot(canvasElement, 'sidebar')?.getBoundingClientRect().width).toBe(64)
     canvas.getByRole('button', { name: 'Insights' }).focus()
     await userEvent.keyboard('{Enter}')
     await userEvent.click(await screen.findByRole('menuitem', { name: 'Teams' }))

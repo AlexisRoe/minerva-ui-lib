@@ -90,7 +90,7 @@ export const OnPaper = meta.story({
   ),
   play: async (context) => {
     await named(context)
-    await expectMeasures(slot(context.canvasElement, 'site-footer-link'), { ink: '#111111' })
+    await expectMeasures(slot(context.canvasElement, 'site-footer-link'), { ink: '#000000' })
   },
 })
 

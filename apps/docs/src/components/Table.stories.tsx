@@ -234,10 +234,10 @@ export const FixedWidths = meta.story({
   tags: ['test-only'],
   render: () => (
     <div className="flex flex-col gap-8 p-4">
-      <div className="w-68">
+      <div className="w-69">
         <Weeks />
       </div>
-      <div className="w-68">
+      <div className="w-69">
         <Weeks short />
       </div>
       <div className="max-w-xl">

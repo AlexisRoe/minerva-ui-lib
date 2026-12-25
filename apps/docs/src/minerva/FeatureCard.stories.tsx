@@ -29,14 +29,14 @@ export const OnPaper = meta.story({
     await expectMeasures(slot(canvasElement, 'feature-card'), {
       fill: '#FFFFFF',
       padding: '24px',
-      radius: '16px',
+      radius: '0px',
       gap: '32px',
-      shadow: 'rgba(36, 36, 36, 0.7) 0px 1px 5px -4px, rgba(36, 36, 36, 0.05) 0px 4px 8px 0px',
+      shadow: 'rgb(0, 0, 0) 0px 0px 0px 1px',
     })
     const title = canvas.getByRole('heading', { level: 2, name: 'Report in seconds' })
     await expect(title).toBeVisible()
-    await expectMeasures(title, { type: '18px / 300 / 23.4px / -0.2px', ink: '#242424' })
-    await expectMeasures(slot(canvasElement, 'feature-card-description'), { type: '16px / 300 / 24px / normal', ink: '#6E6E6E' })
+    await expectMeasures(title, { type: '20px / 900 / 26px / -0.3px', ink: '#000000' })
+    await expectMeasures(slot(canvasElement, 'feature-card-description'), { type: '16px / 400 / 24px / normal', ink: '#555555' })
   },
 })
 
@@ -83,6 +83,6 @@ export const OnMidnight = OnPaper.extend({
   name: 'With a product view on Midnight',
   globals: { ground: 'night' },
   play: async ({ canvasElement }) => {
-    await expectMeasures(slot(canvasElement, 'feature-card'), { fill: '#15142E', padding: '24px', radius: '16px' })
+    await expectMeasures(slot(canvasElement, 'feature-card'), { fill: '#141414', padding: '24px', radius: '0px' })
   },
 })

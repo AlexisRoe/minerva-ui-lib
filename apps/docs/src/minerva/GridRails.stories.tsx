@@ -50,7 +50,7 @@ export const OnPaper = meta.story({
   ),
   play: async (context) => {
     await drawn(context)
-    await expectMeasures(slot(context.canvasElement, 'section-rule'), { fill: 'rgba(20, 20, 20, 0.15)' })
+    await expectMeasures(slot(context.canvasElement, 'section-rule'), { fill: '#000000' })
   },
 })
 

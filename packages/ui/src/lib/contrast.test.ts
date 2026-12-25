@@ -50,7 +50,7 @@ describe('checkContrast', () => {
   })
 
   it('fails on a listed pair that now passes', () => {
-    const passing: ContrastException = { ...listed, foreground: '#242424', ratio: 15.52 }
+    const passing: ContrastException = { ...listed, foreground: '#000000', ratio: 21 }
     expect(checkContrast([passing]).problems.join('\n')).toMatch(/C9 .* now passes/)
   })
 

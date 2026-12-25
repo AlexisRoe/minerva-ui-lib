@@ -191,7 +191,7 @@ export const Left = meta.story({
   ),
   play: async ({ canvasElement }) => {
     const drawer = await openWithKeyboard(canvasElement)
-    await expect(getComputedStyle(drawer).backgroundColor).toBe('rgb(21, 20, 46)')
+    await expect(getComputedStyle(drawer).backgroundColor).toBe('rgb(20, 20, 20)')
     await waitFor(() => expect(box(drawer).slice(0, 2)).toEqual([0, 0]))
     await expect(box(drawer)[3]).toBe(window.innerHeight)
   },

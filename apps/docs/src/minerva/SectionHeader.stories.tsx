@@ -27,7 +27,7 @@ export const OnPaper = meta.story({
   ),
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('region', { name: 'See the risk, not the person' })).toBeVisible()
-    await expect(size(canvas.getByRole('heading', { level: 2 }))).toBe('48px')
+    await expect(size(canvas.getByRole('heading', { level: 2 }))).toBe('44px')
     await expect(canvas.getByText('Report')).toBeVisible()
     await expect(canvas.getByText('Every report helps, also the harmless ones.')).toBeVisible()
   },
@@ -57,7 +57,7 @@ export const PartOfASection = meta.story({
     </Container>
   ),
   play: async ({ canvas, canvasElement }) => {
-    await expect(size(canvas.getByRole('heading', { level: 3 }))).toBe('32px')
+    await expect(size(canvas.getByRole('heading', { level: 3 }))).toBe('30px')
     // Nothing empty is left where the other lines would be.
     await expect(canvasElement.querySelector('[data-slot=section-header]')?.children).toHaveLength(1)
   },
@@ -71,7 +71,7 @@ export const Narrow = OnPaper.extend({
   tags: ['test-only'],
   globals: { viewport: { value: 'w320', isRotated: false } },
   play: async ({ canvas }) => {
-    await expect(size(canvas.getByRole('heading', { level: 2 }))).toBe('32px')
+    await expect(size(canvas.getByRole('heading', { level: 2 }))).toBe('30px')
     await expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(320)
   },
 })
