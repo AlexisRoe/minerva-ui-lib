@@ -333,6 +333,10 @@
       "types": "./dist/minerva/workflow-steps.d.mts",
       "default": "./dist/minerva/workflow-steps.mjs"
     },
+    "./hooks/use-build-info": {
+      "types": "./dist/hooks/use-build-info.d.mts",
+      "default": "./dist/hooks/use-build-info.mjs"
+    },
     "./hooks/use-copy-to-clipboard": {
       "types": "./dist/hooks/use-copy-to-clipboard.d.mts",
       "default": "./dist/hooks/use-copy-to-clipboard.mjs"
@@ -361,6 +365,10 @@
       "types": "./dist/hooks/use-history-state.d.mts",
       "default": "./dist/hooks/use-history-state.mjs"
     },
+    "./hooks/use-initial-loading": {
+      "types": "./dist/hooks/use-initial-loading.d.mts",
+      "default": "./dist/hooks/use-initial-loading.mjs"
+    },
     "./hooks/use-intersection-observer": {
       "types": "./dist/hooks/use-intersection-observer.d.mts",
       "default": "./dist/hooks/use-intersection-observer.mjs"
@@ -377,6 +385,10 @@
       "types": "./dist/hooks/use-key-press.d.mts",
       "default": "./dist/hooks/use-key-press.mjs"
     },
+    "./hooks/use-language": {
+      "types": "./dist/hooks/use-language.d.mts",
+      "default": "./dist/hooks/use-language.mjs"
+    },
     "./hooks/use-lock-body-scroll": {
       "types": "./dist/hooks/use-lock-body-scroll.d.mts",
       "default": "./dist/hooks/use-lock-body-scroll.mjs"
@@ -384,6 +396,10 @@
     "./hooks/use-measure": {
       "types": "./dist/hooks/use-measure.d.mts",
       "default": "./dist/hooks/use-measure.mjs"
+    },
+    "./hooks/use-media-query": {
+      "types": "./dist/hooks/use-media-query.d.mts",
+      "default": "./dist/hooks/use-media-query.mjs"
     },
     "./hooks/use-network-state": {
       "types": "./dist/hooks/use-network-state.d.mts",
@@ -408,6 +424,10 @@
     "./hooks/use-previous": {
       "types": "./dist/hooks/use-previous.d.mts",
       "default": "./dist/hooks/use-previous.mjs"
+    },
+    "./hooks/use-system-ground": {
+      "types": "./dist/hooks/use-system-ground.d.mts",
+      "default": "./dist/hooks/use-system-ground.mjs"
     },
     "./hooks/use-throttle": {
       "types": "./dist/hooks/use-throttle.d.mts",

@@ -3,39 +3,51 @@ import { useBuildInfo } from 'minerva-ui-lib/hooks/use-build-info'
 import { useInitialLoading } from 'minerva-ui-lib/hooks/use-initial-loading'
 import { useLanguage } from 'minerva-ui-lib/hooks/use-language'
 import { useSystemGround } from 'minerva-ui-lib/hooks/use-system-ground'
-import { createI18n, type I18n } from 'minerva-ui-lib/i18n'
+import { type CreateI18nOptions, createI18n, type I18n } from 'minerva-ui-lib/i18n'
 import { act, type ReactElement } from 'react'
 import { I18nextProvider, useTranslation } from 'react-i18next'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { cdp } from 'vitest/browser'
-import { mount, renderHook } from './render-hook.tsx'
+import { mount, renderHook, withoutAct } from './render-hook.tsx'
 
 interface Emulation {
   send: (method: 'Emulation.setEmulatedMedia', params: { features: { name: string; value: string }[] }) => Promise<unknown>
 }
-/** Sets what the system asks for, in Chromium itself. */
-const system = async (name: 'prefers-color-scheme' | 'prefers-reduced-motion', value: string): Promise<void> => {
-  await act(async () => {
-    await (cdp() as unknown as Emulation).send('Emulation.setEmulatedMedia', { features: [{ name, value }] })
-    // The page hears about the change with the next picture.
-    await new Promise((resolve) => requestAnimationFrame(() => setTimeout(resolve)))
+/** Sets what the system asks for, in Chromium itself, and waits until the page has heard of it. */
+const system = (...features: [name: 'prefers-color-scheme' | 'prefers-reduced-motion', value: string][]): Promise<void> =>
+  withoutAct(async () => {
+    await (cdp() as unknown as Emulation).send('Emulation.setEmulatedMedia', { features: features.map(([name, value]) => ({ name, value })) })
+    // The browser tells the page with the next frame, and React answers after it.
+    for (let frame = 0; frame < 3; frame++) await new Promise((resolve) => requestAnimationFrame(resolve))
   })
-}
 
 afterEach(async () => {
   vi.useRealTimers()
-  await (cdp() as unknown as Emulation).send('Emulation.setEmulatedMedia', { features: [] })
-  delete document.documentElement.dataset.ground
+  await system()
 })
+
+let current: ReturnType<typeof useLanguage>
+
+function Greeting(): ReactElement {
+  current = useLanguage()
+  return <p id="greeting">{useTranslation().t('hello')}</p>
+}
+
+function App(): null {
+  useSystemGround()
+  return null
+}
+
+function Inspect(): null {
+  useGround('night')
+  return null
+}
 
 describe('useLanguage', () => {
   const texts = (hello: string) => ({ app: { hello } })
-  let current: ReturnType<typeof useLanguage>
-
-  function Greeting(): ReactElement {
-    current = useLanguage()
-    return <p id="greeting">{useTranslation().t('hello')}</p>
-  }
+  /** An app whose languages all have the text of the example, unless a test brings its own. */
+  const app = (options: Pick<CreateI18nOptions, 'languages' | 'resources'>, language: string): I18n =>
+    createI18n({ resources: Object.fromEntries(options.languages.map((code) => [code, texts('Hello')])), ...options, fallback: 'en', language })
   const show = (i18n: I18n): void =>
     void mount(
       <I18nextProvider i18n={i18n}>
@@ -50,7 +62,7 @@ describe('useLanguage', () => {
   })
 
   it("lists exactly the app's languages, in its order, each by its own name", () => {
-    show(createI18n({ languages: ['es', 'en', 'de'], fallback: 'en', language: 'de' }))
+    show(app({ languages: ['es', 'en', 'de'] }, 'de'))
     expect(current.language).toBe('de')
     expect(current.options).toEqual([
       { code: 'es', nativeName: 'Español' },
@@ -60,12 +72,12 @@ describe('useLanguage', () => {
   })
 
   it('shows the code of a language the browser has no name for', () => {
-    show(createI18n({ languages: ['en', 'not_a_language'], fallback: 'en', language: 'en' }))
+    show(app({ languages: ['en', 'not_a_language'] }, 'en'))
     expect(current.options[1]).toEqual({ code: 'not_a_language', nativeName: 'not_a_language' })
   })
 
   it('switches the texts and the language of the page', async () => {
-    show(createI18n({ languages: ['en', 'de'], fallback: 'en', language: 'en', resources: { en: texts('Hello'), de: texts('Hallo') } }))
+    show(app({ languages: ['en', 'de'], resources: { en: texts('Hello'), de: texts('Hallo') } }, 'en'))
     expect([greeting(), document.documentElement.lang]).toEqual(['Hello', 'en'])
     const { options, setLanguage } = current
     await act(() => setLanguage('de'))
@@ -76,11 +88,13 @@ describe('useLanguage', () => {
   })
 
   it('stays in the old language until one that is loaded on demand has arrived', async () => {
-    let arrive = (_: ReturnType<typeof texts>): void => undefined
-    const de = () => new Promise<ReturnType<typeof texts>>((resolve) => void (arrive = resolve))
-    show(createI18n({ languages: ['en', 'de'], fallback: 'en', language: 'en', resources: { en: texts('Hello'), de } }))
+    const { promise, resolve: arrive } = Promise.withResolvers<ReturnType<typeof texts>>()
+    const de = () => promise
+    show(app({ languages: ['en', 'de'], resources: { en: texts('Hello'), de } }, 'en'))
     let changed = Promise.resolve()
-    act(() => void (changed = current.setLanguage('de')))
+    act(() => {
+      changed = current.setLanguage('de')
+    })
     expect([greeting(), document.documentElement.lang, current.language]).toEqual(['Hello', 'en', 'en'])
     await act(async () => {
       arrive(texts('Hallo'))
@@ -90,27 +104,27 @@ describe('useLanguage', () => {
   })
 
   it('follows a change made elsewhere', async () => {
-    const i18n = createI18n({ languages: ['en', 'de'], fallback: 'en', language: 'en' })
+    const i18n = app({ languages: ['en', 'de'] }, 'en')
     show(i18n)
     await act(async () => void (await i18n.changeLanguage('de')))
     expect(current.language).toBe('de')
   })
 
   it('shows the fallback for a language the app does not have', async () => {
-    show(createI18n({ languages: ['en', 'de'], fallback: 'en', language: 'de' }))
+    show(app({ languages: ['en', 'de'] }, 'de'))
     await act(() => current.setLanguage('fr'))
     expect([document.documentElement.lang, current.language]).toEqual(['en', 'en'])
   })
 
   it("writes nothing to the browser's storage", async () => {
-    show(createI18n({ languages: ['en', 'de'], fallback: 'en', language: 'en' }))
+    show(app({ languages: ['en', 'de'] }, 'en'))
     const cookies = document.cookie
     await act(() => current.setLanguage('de'))
     expect([window.localStorage.length, window.sessionStorage.length, document.cookie]).toEqual([0, 0, cookies])
   })
 
   it('stops listening when the component goes away', () => {
-    const i18n = createI18n({ languages: ['en'], fallback: 'en' })
+    const i18n = app({ languages: ['en'] }, 'en')
     const off = vi.spyOn(i18n, 'off')
     const { show: replace } = mount(
       <I18nextProvider i18n={i18n}>
@@ -133,7 +147,7 @@ describe('useInitialLoading', () => {
   const wait = (ms: number): void => act(() => void vi.advanceTimersByTime(ms))
 
   beforeEach(async () => {
-    await system('prefers-reduced-motion', 'no-preference')
+    await system(['prefers-reduced-motion', 'no-preference'])
     vi.useFakeTimers()
   })
 
@@ -181,7 +195,7 @@ describe('useInitialLoading', () => {
 
   it('skips the fade with reduced motion', async () => {
     vi.useRealTimers()
-    await system('prefers-reduced-motion', 'reduce')
+    await system(['prefers-reduced-motion', 'reduce'])
     vi.useFakeTimers()
     const { result, results } = load({ ...start, ready: true })
     wait(1500)
@@ -214,18 +228,19 @@ describe('useBuildInfo', () => {
 })
 
 describe('useSystemGround', () => {
+  beforeEach(() => void delete document.documentElement.dataset.ground)
   const ground = (): string | undefined => document.documentElement.dataset.ground
 
   it.each([
     ['dark', 'night', 'light', 'paper'],
     ['light', 'paper', 'dark', 'night'],
   ])('starts in the %s mode of the system and follows a change', async (first, firstGround, second, secondGround) => {
-    await system('prefers-color-scheme', first)
+    await system(['prefers-color-scheme', first])
     document.documentElement.dataset.ground = 'system'
     const { result, results, unmount } = renderHook(() => useSystemGround())
     expect(results).not.toContain(secondGround)
     expect([result.current, ground()]).toEqual([firstGround, firstGround])
-    await system('prefers-color-scheme', second)
+    await system(['prefers-color-scheme', second])
     expect([result.current, ground()]).toEqual([secondGround, secondGround])
     unmount()
     expect(ground()).toBe('system')
@@ -239,15 +254,7 @@ describe('useSystemGround', () => {
   })
 
   it('gives way to the ground of a view, and comes back after it', async () => {
-    await system('prefers-color-scheme', 'light')
-    function App(): null {
-      useSystemGround()
-      return null
-    }
-    function Inspect(): null {
-      useGround('night')
-      return null
-    }
+    await system(['prefers-color-scheme', 'light'])
     const { show } = mount([<App key="app" />])
     show([<App key="app" />, <Inspect key="view" />])
     expect(ground()).toBe('night')
@@ -267,7 +274,7 @@ describe('useSystemGround', () => {
   it("writes nothing to the browser's storage", async () => {
     window.localStorage.clear()
     window.sessionStorage.clear()
-    await system('prefers-color-scheme', 'dark')
+    await system(['prefers-color-scheme', 'dark'])
     renderHook(() => useSystemGround())
     expect([window.localStorage.length, window.sessionStorage.length]).toEqual([0, 0])
   })

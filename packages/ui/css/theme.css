@@ -263,3 +263,59 @@
   --toggle-track: #898989;
   --focus-ring-night: rgb(10, 10, 10) 0px 0px 0px 2px, rgb(255, 255, 255) 0px 0px 0px 4px;
 }
+
+/* Before the app has started, a page with data-ground="system" follows the system (ADR 0053). useSystemGround then takes over. */
+@media (prefers-color-scheme: dark) {
+  [data-ground='system'] {
+    color-scheme: dark;
+    --background: #0A0A0A;
+    --behind: #0A0A0A;
+    --foreground: #FFFFFF;
+    --card: #141414;
+    --card-foreground: #FFFFFF;
+    --popover: #141414;
+    --popover-foreground: #FFFFFF;
+    --primary: #FFFFFF;
+    --primary-foreground: #0A0A0A;
+    --secondary: #141414;
+    --secondary-foreground: #FFFFFF;
+    --muted: #2A2A2A;
+    --muted-foreground: #B3B3B3;
+    --accent: #2A2A2A;
+    --accent-foreground: #FFFFFF;
+    --border: #E6E6E6;
+    --border-quiet: rgba(255, 255, 255, 0.2);
+    --raised: #7A7A7A;
+    --input: #E6E6E6;
+    --ring: #FFFFFF;
+    --overlay: rgba(0, 0, 0, 0.7);
+    --destructive: #FF7A70;
+    --destructive-foreground: #0A0A0A;
+    --marker: #33270A;
+    --marker-foreground: #FFC53D;
+    --info: #7CB0FF;
+    --info-foreground: #0A0A0A;
+    --success: #5FD68A;
+    --success-foreground: #0A0A0A;
+    --warning: #FFC53D;
+    --warning-foreground: #000000;
+    --error: #FF7A70;
+    --error-foreground: #0A0A0A;
+    --suspicious: #C79BFF;
+    --suspicious-foreground: #0A0A0A;
+    --alert-info: #12233F;
+    --alert-info-foreground: #7CB0FF;
+    --alert-success: #10301D;
+    --alert-success-foreground: #5FD68A;
+    --alert-warning: #33270A;
+    --alert-warning-foreground: #FFC53D;
+    --alert-error: #3A1614;
+    --alert-error-foreground: #FF7A70;
+    --alert-suspicious: #291A3D;
+    --alert-suspicious-foreground: #C79BFF;
+    --secondary-on-card: #333333;
+    --day-reports: #333333;
+    --toggle-track: #898989;
+    --focus-ring-night: rgb(10, 10, 10) 0px 0px 0px 2px, rgb(255, 255, 255) 0px 0px 0px 4px;
+  }
+}

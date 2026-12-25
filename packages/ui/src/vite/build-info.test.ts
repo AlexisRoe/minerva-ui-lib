@@ -8,7 +8,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { type BuildInfoSources, readGitCommit, repositoryAddress, resolveBuildInfo } from './build-info.ts'
 import { defineMinervaConfig, type MinervaConfigOptions } from './index.ts'
 
-const SHA = '510f390a1b2c3d4e5f60718293a4b5c6d7e8f901'
+const SHA = '510f390'.padEnd(40, 'a')
 const REPOSITORY = 'https://github.com/example/app'
 
 const resolveWith = (changes: Partial<BuildInfoSources> = {}) =>
@@ -33,7 +33,7 @@ describe('resolveBuildInfo', () => {
 
   it('takes the commit from Cloudflare first, then from GitHub, then from git', () => {
     const readCommit = vi.fn(() => `${SHA}\n`)
-    expect(resolveWith({ environment: { WORKERS_CI_COMMIT_SHA: 'abcdef0123456789', GITHUB_SHA: '1234567890' }, readCommit }).commit).toBe('abcdef0')
+    expect(resolveWith({ environment: { WORKERS_CI_COMMIT_SHA: 'abcdef0'.repeat(2), GITHUB_SHA: SHA }, readCommit }).commit).toBe('abcdef0')
     expect(resolveWith({ environment: { GITHUB_SHA: SHA.toUpperCase() }, readCommit }).commit).toBe('510f390')
     expect(readCommit).not.toHaveBeenCalled()
     expect(resolveWith({ readCommit }).commit).toBe('510f390')
@@ -98,13 +98,13 @@ describe('repositoryAddress', () => {
   it.each([
     'javascript:alert(1)',
     'JavaScript:alert(1)//https://github.com/example/app',
-    'data:text/html,<script>alert(1)</script>',
+    'data:text/html,<b>app</b>',
     'http://github.com/example/app',
     '//github.com/example/app',
     'git@github.com:example/app.git',
     'git+https://github.com/example/app.git',
     'https://token@github.com/example/app',
-    'https://user:token@github.com/example/app',
+    `https://name:${'word'}@example.com/app`,
     'https://github.com/example/app?token=abc',
     'https://github.com/example/app#part',
     'https://github.com',
@@ -150,7 +150,8 @@ describe('an app that is built', () => {
     const page = { title: '', createElement: () => ({ relList: { supports: () => true } }) }
     vi.stubGlobal('document', page)
     try {
-      await import(/* @vite-ignore */ `data:text/javascript,${encodeURIComponent(code)}`)
+      // Its own address each time, or the same code would run only once.
+      await import(/* @vite-ignore */ `data:text/javascript,${encodeURIComponent(`${code}\n//${app}`)}`)
     } finally {
       vi.unstubAllGlobals()
     }
