@@ -31,6 +31,10 @@ If Playwright's Firefox does not start on your macOS, leave it out locally: `CSP
 - **npm, for staging only:** `NPM_VERSION` and `NPM_SHA512` in `release.yml`. `npm view npm@<version> dist.integrity` shows the checksum in base64. Older than three days, 11.15.0 or newer.
 - **pnpm:** `packageManager` in the root, `apps/consumer` and `tools/fonts`.
 
+## Update gitleaks
+
+It scans every commit for secrets. Dependabot does not see it, because `security.yml` downloads it. Change `VERSION` and `SHA256` there. The checksum of `linux_x64.tar.gz` is in `checksums.txt` of the [release](https://github.com/gitleaks/gitleaks/releases).
+
 ## Change a token, the logo or the fonts
 
 | Change | Edit | Then run |
@@ -58,5 +62,6 @@ Tags are never moved or deleted. Release the next patch version, as described in
 | --- | --- | --- |
 | Dependencies | A new advisory | Update the package. If there is no fix, the owner decides, with an ADR and an end date |
 | Workflows | A newer rule in zizmor's data | Fix the workflow. Don't silence the rule |
+| Secrets in the commits | A key was committed. Removing it later does not help, because the commit stays public | **Make the key invalid first**, where it was issued. Then tell the owner, who decides about the commit. If it is an invented key, put it together when the test runs, as `biome-preset.test.ts` does |
 | Stories in Firefox and WebKit | A change since last night that only Chromium was tested with | `gh run list --workflow stories.yml` shows the first red night. Fix the component, not the test |
 | CSP or browser tests | A new browser version | Run it locally with the same Playwright version |

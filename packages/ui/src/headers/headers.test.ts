@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { assertSafeSource, contentSecurityPolicy, securityHeaders, toCaddyfile, toJson, toNginx } from './index.ts'
+import { assertSafeSource, contentSecurityPolicy, securityHeaders, toCaddyfile, toCloudflare, toJson, toNginx } from './index.ts'
 
 // Spec section 8.3, word for word apart from the separators.
 const SPEC_POLICY = [
@@ -26,6 +26,7 @@ const SELF_CONTAINED_POLICY = [
   "connect-src 'self'",
   "worker-src 'none'",
   "manifest-src 'self'",
+  "object-src 'none'",
   "base-uri 'none'",
   "form-action 'none'",
   "frame-ancestors 'none'",
@@ -264,5 +265,81 @@ describe('deploy files', () => {
     const caddy = toCaddyfile(headers)
     expect(caddy).toContain('(minerva_security_headers) {')
     expect(caddy).toContain(`\t\tX-Frame-Options "DENY"`)
+  })
+})
+
+describe('toCloudflare', () => {
+  const headers = { 'Content-Security-Policy': "default-src 'none'", 'X-Frame-Options': 'DENY' }
+  const manyRules = (count: number) => Object.fromEntries(Array.from({ length: count }, (_, i) => [`/page-${i}`, { 'X-Page': `${i}` }]))
+
+  it('writes the security headers for every path, then the rules of the app', () => {
+    const file = toCloudflare(headers, {
+      '/index.html': { 'Cache-Control': 'no-cache' },
+      '/*': { 'Accept-CH': 'Sec-CH-UA-Model' },
+      '/css-probe/*': { 'Cache-Control': 'no-store' },
+    })
+    expect(file).toBe(`# Headers from minerva-ui-lib. Written by the build, so change them there.
+/*
+  Content-Security-Policy: default-src 'none'
+  X-Frame-Options: DENY
+  Accept-CH: Sec-CH-UA-Model
+
+/index.html
+  Cache-Control: no-cache
+
+/css-probe/*
+  Cache-Control: no-store
+`)
+  })
+
+  it('works without rules, and leaves out a rule without headers', () => {
+    const file = toCloudflare(securityHeaders({ profile: 'self-contained' }), { '/empty': {} })
+    expect(file.split('\n').filter((line) => line.startsWith('/'))).toEqual(['/*'])
+    expect(file).toContain(`\n  Content-Security-Policy: ${SELF_CONTAINED_POLICY}\n`)
+  })
+
+  it.each(['/*', '/index.html'])('refuses to repeat a security header for %s, in any case', (path) => {
+    for (const name of ['X-Frame-Options', 'x-frame-options', 'CONTENT-SECURITY-POLICY']) {
+      expect(() => toCloudflare(headers, { [path]: { [name]: 'x' } })).toThrow(`the Cloudflare rule "${path}" repeats the security header ${name}`)
+    }
+  })
+
+  it('refuses the same header twice in one rule', () => {
+    expect(() => toCloudflare(headers, { '/a': { 'Cache-Control': 'no-store', 'cache-control': 'no-cache' } })).toThrow(/has the header cache-control twice/)
+  })
+
+  it.each(['! X-Frame-Options', '!X-Frame-Options', '', 'X Y', 'X:Y', 'X\nY', ' X', '# X', 'X-\u00dc'])('refuses the header name %j', (name) => {
+    expect(() => toCloudflare(headers, { '/a': { [name]: 'x' } })).toThrow(/is not a header name/)
+  })
+
+  it.each(['', ' ', 'a\nb', 'a\r\n/evil\r\n  X: y', 'a\rb', 'a\u0000', 'a\u2028b', '\u202ea'])('refuses the value %j', (value) => {
+    expect(() => toCloudflare(headers, { '/a': { 'X-Test': value } })).toThrow(/needs a value of plain characters on one line/)
+    expect(() => toCloudflare({ 'X-Test': value })).toThrow(/needs a value of plain characters on one line/)
+  })
+
+  it.each([
+    ['', /starts with \//],
+    ['index.html', /starts with \//],
+    ['https://example.com/*', /starts with \//],
+    ['# comment', /starts with \//],
+    [' /a', /starts with \//],
+    ['/a b', /cannot have/],
+    ['/a\n  X-Evil: 1', /cannot have/],
+    ['/a#b', /cannot have/],
+    ['/*/a/*', /more than one \*/],
+  ])('refuses the path %j', (path, message) => {
+    expect(() => toCloudflare(headers, { [path]: { 'X-Test': 'x' } })).toThrow(message)
+  })
+
+  it('allows a line of 2,000 characters and refuses 2,001', () => {
+    const room = 2000 - '  X-Test: '.length
+    expect(() => toCloudflare(headers, { '/a': { 'X-Test': 'x'.repeat(room) } })).not.toThrow()
+    expect(() => toCloudflare(headers, { '/a': { 'X-Test': 'x'.repeat(room + 1) } })).toThrow(/a line of 2001 characters. Cloudflare allows 2000/)
+    expect(() => toCloudflare({ 'X-Test': 'x'.repeat(room + 1) })).toThrow(/a line of 2001 characters/)
+  })
+
+  it('allows 100 rules, the one for the security headers included, and refuses 101', () => {
+    expect(() => toCloudflare(headers, { ...manyRules(99), '/*': { 'X-Test': 'x' } })).not.toThrow()
+    expect(() => toCloudflare(headers, manyRules(100))).toThrow(/101 Cloudflare rules.*Cloudflare allows 100/)
   })
 })

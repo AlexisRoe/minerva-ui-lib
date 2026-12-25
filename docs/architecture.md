@@ -18,7 +18,7 @@ flowchart TB
   ui -->|source| docs
   ui -->|packed tarball| consumer
   docs -->|built by Cloudflare from main| site["minerva-ui.mnrv.cc"]
-  ui -.->|planned| npm["npm"] -.-> apps["Minerva apps"]
+  ui -->|release| npm["npm"] --> apps["Minerva apps"]
 ```
 
 `apps/consumer` is **not** in the pnpm workspace. It has its own lockfile, so it cannot reach the source by accident.
@@ -94,7 +94,7 @@ One source for everyone ([ADR 0010](adr/0010-storybook-and-markdown-docs.md)): S
 | --- | --- |
 | While you work | `pnpm dev`, single tests |
 | Before you push | `pnpm verify` |
-| Pull request | `ci.yml`: the same as `verify`. `security.yml`: CodeQL, vulnerabilities, new dependencies, workflows. `pr-checks.yml`: title and description |
+| Pull request | `ci.yml`: the same as `verify`. `security.yml`: CodeQL, vulnerabilities, new dependencies, secrets in the commits, workflows. `pr-checks.yml`: title and description |
 | Every night | `security.yml` again, because new vulnerabilities appear without a change here. `cli.yml`: the CLI on macOS and Windows. `stories.yml`: every story in Firefox and WebKit |
 | After a merge | Cloudflare builds and publishes Storybook |
 | A tag `vX.Y.Z` | `release.yml` runs every check, publishes `docs/releases/vX.Y.Z.md` as the GitHub release with the tarball, and stages it on npm |

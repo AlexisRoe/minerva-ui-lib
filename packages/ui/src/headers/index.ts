@@ -1,7 +1,8 @@
 /*
  * The single source of Minerva's security headers (spec sections 8.3 and 8.4). Vite's dev and
  * preview servers use them through minerva-ui-lib/vite; a built app is static files, so the build
- * also writes them for the web server as JSON, an nginx snippet and a Caddyfile snippet.
+ * also writes them for the web server as JSON, an nginx snippet and a Caddyfile snippet, or as a
+ * `_headers` file for Cloudflare.
  *
  * Plain functions without Node APIs. Every option that widens the policy is validated: the
  * configuration throws on `*`, `unsafe-*` and plain `http:` outside localhost. The profile
@@ -17,6 +18,12 @@ export type HeaderProfile = 'app' | 'self-contained' | 'outlook-addin'
 
 /** `development` is Vite's dev server, `preview` its preview server, `production` the web server. */
 export type HeaderMode = 'development' | 'preview' | 'production'
+
+/**
+ * Headers for single paths on Cloudflare: a path such as `/reports` or `/images/*`, and the
+ * headers it gets on top of the security headers.
+ */
+export type CloudflareRules = Readonly<Record<string, Readonly<Record<string, string>>>>
 
 /** What the headers allow beyond the strict default. Every origin you add is checked. */
 export interface SecurityHeaderOptions {
@@ -192,6 +199,8 @@ export function contentSecurityPolicy(options: SecurityHeaderOptions = {}): stri
     // Without this directive, workers fall back to script-src.
     ...(selfContained ? [['worker-src', ["'none'"]] satisfies [string, string[]]] : []),
     ['manifest-src', ["'self'"]],
+    // Falls back to default-src as well. Named, so that nobody has to know that.
+    ...(selfContained ? [['object-src', ["'none'"]] satisfies [string, string[]]] : []),
     ['base-uri', ["'none'"]],
     ['form-action', [selfContained ? "'none'" : "'self'"]],
     ['frame-ancestors', addin ? [...OUTLOOK_FRAME_ANCESTORS, ...ancestors] : ancestors.length > 0 ? ancestors : ["'none'"]],
@@ -256,4 +265,67 @@ export function toNginx(headers: Readonly<Record<string, string>>): string {
 export function toCaddyfile(headers: Readonly<Record<string, string>>): string {
   const lines = Object.entries(headers).map(([name, value]) => `\t\t${name} "${value}"`)
   return `# Security headers from minerva-ui-lib. Use: import minerva_security_headers\n(minerva_security_headers) {\n\theader {\n${lines.join('\n')}\n\t}\n}\n`
+}
+
+// Cloudflare's limits for a _headers file. It would drop what goes beyond them.
+const CLOUDFLARE_MAX_RULES = 100
+const CLOUDFLARE_MAX_LINE = 2000
+
+function assertCloudflarePath(path: string): void {
+  const fail: (why: string) => never = (why) => {
+    throw new Error(`minerva-ui-lib/headers: the Cloudflare rule ${JSON.stringify(path)} ${why} See docs/guides/cloudflare.md.`)
+  }
+  if (!path.startsWith('/')) fail('must be a path that starts with /.')
+  if (!/^[A-Za-z0-9\-._~!$&'()+,;=:@%/*]+$/.test(path)) fail('has a character that a path cannot have, such as a space or a line break.')
+  if (path.split('*').length > 2) fail('has more than one *. Cloudflare allows one.')
+}
+
+function cloudflareLine(name: string, value: string): string {
+  const fail: (why: string) => never = (why) => {
+    throw new Error(`minerva-ui-lib/headers: the Cloudflare header ${JSON.stringify(name)} ${why} See docs/guides/cloudflare.md.`)
+  }
+  // Also refuses `! Name`, with which Cloudflare removes a header.
+  if (!/^[A-Za-z0-9-]+$/.test(name)) fail('is not a header name. Use letters, digits and hyphens.')
+  if (!/^[\x20-\x7e]+$/.test(value) || value.trim() === '') fail('needs a value of plain characters on one line.')
+  const line = `  ${name}: ${value}`
+  if (line.length > CLOUDFLARE_MAX_LINE) fail(`makes a line of ${line.length} characters. Cloudflare allows ${CLOUDFLARE_MAX_LINE}.`)
+  return line
+}
+
+/**
+ * The headers for Cloudflare, as a `_headers` file for the folder with the built files. Every path
+ * gets the security headers. Throws when a rule repeats one of them, because Cloudflare would join
+ * both values, and when a rule breaks the format or a limit of Cloudflare.
+ * @param headers - from `securityHeaders`
+ * @param rules - what single paths get as well, such as `{ '/reports/*': { 'Cache-Control': 'no-store' } }`
+ */
+export function toCloudflare(headers: Readonly<Record<string, string>>, rules: CloudflareRules = {}): string {
+  const security = new Set(Object.keys(headers).map((name) => name.toLowerCase()))
+  const everywhere = Object.entries(headers).map(([name, value]) => cloudflareLine(name, value))
+  const blocks: string[] = []
+  for (const [path, extra] of Object.entries(rules)) {
+    assertCloudflarePath(path)
+    const seen = new Set<string>()
+    const lines: string[] = []
+    for (const [name, value] of Object.entries(extra)) {
+      const key = name.toLowerCase()
+      if (security.has(key))
+        throw new Error(
+          `minerva-ui-lib/headers: the Cloudflare rule "${path}" repeats the security header ${name}. ` +
+            'Change it with the profile and its options instead. See docs/guides/cloudflare.md.',
+        )
+      if (seen.has(key)) throw new Error(`minerva-ui-lib/headers: the Cloudflare rule "${path}" has the header ${name} twice. See docs/guides/cloudflare.md.`)
+      seen.add(key)
+      lines.push(cloudflareLine(name, value))
+    }
+    if (path === '/*') everywhere.push(...lines)
+    else if (lines.length > 0) blocks.push([path, ...lines].join('\n'))
+  }
+  const count = blocks.length + 1
+  if (count > CLOUDFLARE_MAX_RULES)
+    throw new Error(
+      `minerva-ui-lib/headers: ${count} Cloudflare rules, the one for the security headers included. Cloudflare allows ${CLOUDFLARE_MAX_RULES}. ` +
+        'See docs/guides/cloudflare.md.',
+    )
+  return `# Headers from minerva-ui-lib. Written by the build, so change them there.\n${[['/*', ...everywhere].join('\n'), ...blocks].join('\n\n')}\n`
 }

@@ -46,6 +46,8 @@ navigate(safeRedirectPath(searchParams.get('next'), '/'))
 
 Everything in the browser is public. Vite puts every variable that starts with `VITE_` into the JavaScript, so the build stops when such a name contains `SECRET`, `TOKEN`, `PASSWORD` or `PRIVATE`. Keep the value on the server.
 
+The Biome preset reports keys and tokens in the code: every known format, such as those of GitHub, AWS and npm, and other text that looks very random. It needs Biome 2.6.2 or newer. It does not look at tests and fixtures (`*.test.*`, `*.spec.*`, `fixtures/`, `test/`), so **use invented keys there**. A key that was in the code once is no longer secret, also after you removed it: make it invalid where it was issued.
+
 ## Cookies and sign-in
 
 - Give session cookies a name that starts with `__Host-`, with `Secure`, `HttpOnly`, `SameSite` and `Path=/`.

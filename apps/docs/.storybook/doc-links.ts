@@ -14,6 +14,7 @@ export const GUIDES: Readonly<Record<string, string>> = {
   testing: 'Guides/Testing',
   security: 'Guides/Security',
   'deployment-headers': 'Guides/Deployment headers',
+  cloudflare: 'Guides/Cloudflare',
   // The overview is Storybook's own sidebar.
   index: 'Start/What Minerva UI is',
 }

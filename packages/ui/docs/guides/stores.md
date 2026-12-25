@@ -43,7 +43,26 @@ export const useTableSettings = createAppStore<TableSettings>('table', () => ({ 
 ```
 
 - **Never store tokens, email content, or anything about a named employee.** Browser storage outlives the session, and every script on the page can read it.
-- Raise `version` when a key changes its meaning. What an older version stored is then ignored.
+- Raise `version` when a key changes its meaning. What another version stored is then deleted.
+- **Check what comes back.** Anyone at the computer can change it, and an older release may have stored something else. `validate` returns the values to keep, or `undefined` to start fresh:
+
+```ts
+interface TableSettings {
+  density: 'normal' | 'compact'
+  search: string
+}
+
+function validSettings(stored: unknown): Partial<TableSettings> | undefined {
+  const density = (stored as { density?: unknown }).density
+  return density === 'normal' || density === 'compact' ? { density } : undefined
+}
+
+export const useTableSettings = createAppStore<TableSettings>('table', () => ({ density: 'normal', search: '' }), {
+  persist: { keys: ['density'], version: 1, validate: validSettings },
+})
+```
+
+If the browser's storage is full or blocked, the change still applies and nothing fails. It is gone after a reload.
 
 ## Sign-out
 

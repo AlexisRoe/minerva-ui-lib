@@ -10,9 +10,9 @@
  */
 import { createHash } from 'node:crypto'
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { toCloudflare } from '../../../packages/ui/src/headers/index.ts'
 
 const OUT = new URL('../storybook-static/', import.meta.url)
-const MAX_LINE = 2000
 
 /**
  * Inline scripts: <script> elements without src. Their text is what the browser hashes. Like the
@@ -57,21 +57,17 @@ export function storybookPolicy(hashes: readonly string[]): string {
 }
 
 export function headersFile(policy: string): string {
-  const lines = [
-    '/*',
-    `  Content-Security-Policy: ${policy}`,
-    '  X-Content-Type-Options: nosniff',
-    '  Referrer-Policy: no-referrer',
-    '  Cross-Origin-Opener-Policy: same-origin',
-    '  Strict-Transport-Security: max-age=63072000',
-    '  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()',
-    // No long Cache-Control for /assets/*: Cloudflare would send it with a 404 too, and Chrome then
-    // keeps a file that was missing during a deploy as missing for a year (spec 10.2). Cloudflare's
-    // default asks again each time and downloads only what changed.
-  ]
-  const long = lines.find((l) => l.length > MAX_LINE)
-  if (long) throw new Error(`A _headers line has ${long.length} characters; Cloudflare allows ${MAX_LINE}. Too many inline scripts?`)
-  return `${lines.join('\n')}\n`
+  // No long Cache-Control for /assets/*: Cloudflare would send it with a 404 too, and Chrome then
+  // keeps a file that was missing during a deploy as missing for a year (spec 10.2). Cloudflare's
+  // default asks again each time and downloads only what changed.
+  return toCloudflare({
+    'Content-Security-Policy': policy,
+    'X-Content-Type-Options': 'nosniff',
+    'Referrer-Policy': 'no-referrer',
+    'Cross-Origin-Opener-Policy': 'same-origin',
+    'Strict-Transport-Security': 'max-age=63072000',
+    'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=(), usb=()',
+  })
 }
 
 function main(): void {

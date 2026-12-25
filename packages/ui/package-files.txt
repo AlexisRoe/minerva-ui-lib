@@ -4,6 +4,7 @@ THIRD-PARTY-NOTICES.md
 bin/check-prerequisites.cjs
 bin/minerva-ui-lib.cjs
 configs/biome-preset.json
+configs/known-secrets.grit
 configs/tsconfig/app.json
 configs/tsconfig/node.json
 css/fonts.css
@@ -354,6 +355,7 @@ docs/components/untrusted-url.md
 docs/components/week-calendar.md
 docs/components/workflow-steps.md
 docs/guides/about.md
+docs/guides/cloudflare.md
 docs/guides/deployment-headers.md
 docs/guides/forms.md
 docs/guides/grounds.md

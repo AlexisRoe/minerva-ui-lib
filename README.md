@@ -10,7 +10,7 @@ Minerva helps companies deal with suspicious emails. Its interfaces show content
 
 **See every component live: [minerva-ui.mnrv.cc](https://minerva-ui.mnrv.cc)**
 
-> **Status:** `0.1.0` is the first version. Until `1.0.0`, a new minor version may need changes in your app. Its [release notes](docs/releases/README.md) say which.
+> **Status:** on [npm](https://www.npmjs.com/package/minerva-ui-lib), and not at `1.0.0` yet. Until then, a new minor version may need changes in your app. The [release notes](docs/releases/README.md) say which.
 
 ## Contents
 
@@ -117,7 +117,7 @@ flowchart LR
   markdown --> docs
   ui -->|packed tarball| consumer["apps/consumer<br/>test app under the full CSP"]
   docs -->|Cloudflare| site["minerva-ui.mnrv.cc"]
-  ui -.->|planned| npm["npm"]
+  ui -->|release| npm["npm"]
 ```
 
 | Folder | Holds |
@@ -138,7 +138,7 @@ More in [Architecture](docs/architecture.md).
 | Styling | [Tailwind CSS 4](https://tailwindcss.com), the fonts of the device, and Roboto Mono delivered with the package |
 | App foundation | [React Router](https://reactrouter.com), [TanStack Query](https://tanstack.com/query), [Zustand](https://zustand.docs.pmnd.rs), [i18next](https://www.i18next.com) |
 | Build | [TypeScript 7](https://www.typescriptlang.org), [tsdown](https://tsdown.dev), [Vite](https://vite.dev), [pnpm](https://pnpm.io) |
-| Quality | [Vitest](https://vitest.dev), [Playwright](https://playwright.dev), [axe](https://github.com/dequelabs/axe-core), [Biome](https://biomejs.dev), CodeQL, zizmor |
+| Quality | [Vitest](https://vitest.dev), [Playwright](https://playwright.dev), [axe](https://github.com/dequelabs/axe-core), [Biome](https://biomejs.dev), CodeQL, zizmor, [gitleaks](https://github.com/gitleaks/gitleaks) |
 | Documentation | [Storybook](https://storybook.js.org) |
 
 ## Documentation
