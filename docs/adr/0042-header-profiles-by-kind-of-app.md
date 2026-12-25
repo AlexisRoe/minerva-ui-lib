@@ -3,7 +3,7 @@
 - **Status:** Accepted
 - **Date:** 2026-12-25
 - **Decided by:** Owner, 25 December 2026: "As strict as possible without losing a function. Different headers for different kinds of apps are fine"
-- **Related:** [Spec 0003](../specs/0003-library-header-profiles.md), [ADR 0005](0005-explicit-init-never-postinstall.md)
+- **Related:** [Spec 0003](../specs/0003-library-header-profiles.md)
 
 ## Context
 
