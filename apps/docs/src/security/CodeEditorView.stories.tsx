@@ -1,5 +1,4 @@
 import { Button } from 'minerva-ui-lib/components/button'
-import { Text } from 'minerva-ui-lib/components/text'
 import { CodeEditorView } from 'minerva-ui-lib/security'
 import { type ReactElement, useState } from 'react'
 import { expect, userEvent, waitFor, within } from 'storybook/test'
@@ -124,9 +123,9 @@ export const LongText = meta.story({
     const field = canvas.getByRole('searchbox', { name: 'Search all 10,000 lines' })
     await expect(canvas.getAllByRole('listitem').length).toBeLessThan(150)
     await userEvent.type(field, 'message 450')
-    await waitFor(() => expect(canvas.getByText('1 of 11 lines: line 450.')).toBeVisible())
+    await waitFor(() => expect(canvas.getByText('Line 450, 1 of 11')).toBeVisible())
     await userEvent.keyboard('{Enter}{Enter}')
-    await waitFor(() => expect(canvas.getByText('3 of 11 lines: line 4501.')).toBeVisible())
+    await waitFor(() => expect(canvas.getByText('Line 4501, 3 of 11')).toBeVisible())
     await waitFor(() => expect(lineOf(canvasElement, 4501)).toBeVisible())
     await expect(lineOf(canvasElement, 4501)).toHaveAttribute('aria-current', 'true')
     // Tab: clear the field, two arrows, then the lines, which scroll with the keyboard.
@@ -144,8 +143,8 @@ export const LongLine = meta.story({
   name: 'A very long line',
   render: () => <CodeEditorView title="Signature" lines={[signature, 'To: post@example.org']} />,
   play: async ({ canvas }) => {
-    await expect(canvas.getByText(/^\d+ more characters$/)).toBeVisible()
-    canvas.getByRole('button', { name: 'Show more of line 1' }).focus()
+    await expect(canvas.getByText(/^Characters not shown: \d+$/)).toBeVisible()
+    canvas.getByRole('button', { name: 'Show more (1)' }).focus()
     await userEvent.keyboard('{Enter}')
     await expect(canvas.queryByRole('button')).toBeNull()
     await expect(canvas.getAllByRole('listitem')[0]).toHaveTextContent(signature)
@@ -195,21 +194,6 @@ export const SourceCode = meta.story({
     // The page itself never gets wider.
     await expect(canvasElement.scrollWidth).toBeLessThanOrEqual(canvasElement.clientWidth)
     await expect(canvas.getByRole('region')).toBeVisible()
-  },
-})
-
-/** Only if people have to pass the exact text on. The copy holds working addresses, and the view says so. */
-export const WithCopyButton = meta.story({
-  name: 'With a copy button',
-  render: () => (
-    <div className="flex flex-col gap-3">
-      <Text>Send this to the provider of the mail server.</Text>
-      <CodeEditorView title="Header of the email" text={header} maxLines={4} copyable />
-    </div>
-  ),
-  play: async ({ canvas }) => {
-    await expect(canvas.getByRole('button', { name: 'Copy all lines' })).toBeEnabled()
-    await expect(canvas.getByText('The copy holds working addresses and hidden characters.')).toBeVisible()
   },
 })
 

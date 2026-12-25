@@ -1,4 +1,4 @@
-import { ChevronDown, ChevronUp, Copy } from 'lucide-react'
+import { ChevronDown, ChevronUp } from 'lucide-react'
 import {
   type ComponentProps,
   type KeyboardEvent,
@@ -19,7 +19,6 @@ import { Button } from '../components/button.tsx'
 import { Heading, type HeadingLevel } from '../components/heading.tsx'
 import { IconButton } from '../components/icon-button.tsx'
 import { SearchField } from '../components/search-field.tsx'
-import { useCopyToClipboard } from '../hooks/use-copy-to-clipboard.ts'
 import { cn } from '../lib/cn.ts'
 import { shallowEqual } from '../lib/shallow-equal.ts'
 import { useLineCopy } from './line-copy.ts'
@@ -91,11 +90,6 @@ export type CodeEditorViewProps = Omit<ComponentProps<'section'>, 'title' | 'chi
     maxLines?: number | undefined
     /** The number of a line to bring into view, such as the first one of the chosen finding. It scrolls each time the number changes. */
     scrollToLine?: number | undefined
-    /**
-     * Shows a button that copies the exact text, with a warning. The copy holds working addresses.
-     * @default false
-     */
-    copyable?: boolean | undefined
   }
 
 /** One line: its number, then its text. */
@@ -168,12 +162,7 @@ const Line = memo(function Line({
         {missing > 0 && (
           <span className="font-body whitespace-normal select-none">
             <span aria-hidden="true">…</span> <span className="text-caption">{t('security.code.missing', { count: missing })}</span>{' '}
-            <Button
-              variant="ghost"
-              className="px-2 py-0.5 print:hidden"
-              aria-label={t('security.code.moreOfLine', { line: number })}
-              onClick={() => onMore(index)}
-            >
+            <Button variant="ghost" className="px-2 py-0.5 print:hidden" aria-label={`${t('security.code.more')} (${number})`} onClick={() => onMore(index)}>
               {t('security.code.more')}
             </Button>
           </span>
@@ -196,19 +185,18 @@ function Search({
   lines: readonly string[]
   /** The number of the first line. */
   firstLine: number
-  /** Shows a line, and tells whether the words in it can be seen. `undefined` if there is none. */
-  onFind: (found: { index: number; words: string } | undefined) => boolean
+  /** Shows a line with the words. `undefined` if there is none. */
+  onFind: (found: { index: number; words: string } | undefined) => void
 }): ReactElement {
   const { t } = useTranslation('ui')
   const [words, setWords] = useState('')
   const [found, setFound] = useState<readonly number[]>([])
   const [at, setAt] = useState(0)
-  const [seen, setSeen] = useState(true)
 
   const show = (list: readonly number[], next: number, wanted: string): void => {
     const index = list[next]
     setAt(next)
-    setSeen(onFind(index === undefined ? undefined : { index, words: wanted }))
+    onFind(index === undefined ? undefined : { index, words: wanted })
   }
   const change = (next: string): void => {
     const list = findLines(lines, next)
@@ -240,16 +228,15 @@ function Search({
         onKeyDown={onKeyDown}
         className="max-w-sm grow basis-60"
       />
-      <IconButton aria-label={t('security.code.previous')} disabled={found.length < 2} onClick={() => step(-1)}>
+      <IconButton aria-label={t('pagination.previous')} disabled={found.length < 2} onClick={() => step(-1)}>
         <ChevronUp aria-hidden="true" focusable="false" strokeWidth={2} absoluteStrokeWidth />
       </IconButton>
-      <IconButton aria-label={t('security.code.next')} disabled={found.length < 2} onClick={() => step(1)}>
+      <IconButton aria-label={t('pagination.next')} disabled={found.length < 2} onClick={() => step(1)}>
         <ChevronDown aria-hidden="true" focusable="false" strokeWidth={2} absoluteStrokeWidth />
       </IconButton>
       <p role="status" className="min-h-5 grow basis-40 font-body text-label">
         {words !== '' && index === undefined && t('security.code.notFound')}
-        {index !== undefined && t('security.code.found', { at: at + 1, count: found.length, line: firstLine + index })}
-        {index !== undefined && !seen && ` ${t('security.code.deeper')}`}
+        {index !== undefined && t('security.code.found', { at: at + 1, of: found.length, line: firstLine + index })}
       </p>
     </search>
   )
@@ -258,8 +245,6 @@ function Search({
 type LinesProps = Pick<CodeEditorViewProps, 'markedLines' | 'markLabel' | 'maxLines' | 'scrollToLine'> & {
   /** The lines to show. */
   lines: readonly string[]
-  /** The exact text, for the copy button. `undefined` without one. */
-  exact: string | undefined
   /** How many lines the text has, shown or not. */
   total: number
   /** The number of the first line. */
@@ -286,14 +271,13 @@ function useScrolls(box: RefObject<HTMLElement | null>, list: RefObject<HTMLElem
 }
 
 /** Everything below the title. A new text starts it afresh. */
-function Lines({ lines, exact, total, first, wrap, titleId, markedLines, markLabel, maxLines, scrollToLine }: LinesProps): ReactElement {
+function Lines({ lines, total, first, wrap, titleId, markedLines, markLabel, maxLines, scrollToLine }: LinesProps): ReactElement {
   const { t } = useTranslation('ui')
   const listId = useId()
   const long = useMemo(() => isLong(lines), [lines])
   const [opened, setOpened] = useState<ReadonlyMap<number, number>>(new Map())
   const [current, setCurrent] = useState<number>()
-  const [note, setNote] = useState<'copied' | 'partly' | 'failed'>()
-  const [, copy] = useCopyToClipboard()
+  const [note, setNote] = useState<'copied' | 'partly'>()
 
   const lengths = useMemo(() => lines.map((line, index) => Math.min(line.length, opened.get(index) ?? LINE_START)), [lines, opened])
   const box = useRef<HTMLDivElement>(null)
@@ -327,21 +311,19 @@ function Lines({ lines, exact, total, first, wrap, titleId, markedLines, markLab
     text.focus({ preventScroll: true })
   }, [])
 
-  const onFind = (found: { index: number; words: string } | undefined): boolean => {
+  const onFind = (found: { index: number; words: string } | undefined): void => {
     setCurrent(found?.index)
-    if (!found) return true
+    if (!found) return
     const { index, words } = found
     const line = lines[index] ?? ''
     const offset = line.toLowerCase().indexOf(words.toLowerCase())
     const end = offset + words.length
     const target: LineTarget = { index, offset }
-    const seen = end <= Math.max(SEARCH_OPENS, opened.get(index) ?? 0)
-    if (seen && end > (opened.get(index) ?? LINE_START)) {
+    if (end <= SEARCH_OPENS && end > (opened.get(index) ?? LINE_START)) {
       const most = LINE_START + Math.ceil((end - LINE_START) / LINE_STEP) * LINE_STEP
       flushSync(() => setOpened((now) => new Map(now).set(index, most)))
     }
     goTo(target)
-    return seen
   }
 
   const marks = useMemo(() => new Set(markedLines), [markedLines])
@@ -349,7 +331,7 @@ function Lines({ lines, exact, total, first, wrap, titleId, markedLines, markLab
   const gutter = GUTTERS[Math.min(Math.max(String(first + lines.length - 1).length - 3, 0), GUTTERS.length - 1)] ?? GUTTERS[0]
   const focusable = scrolls ? { role: 'group', tabIndex: 0, 'aria-labelledby': titleId } : {}
 
-  if (lines.length === 0) return <p className="px-5 py-4 font-body text-label text-muted-foreground">{t('security.code.empty')}</p>
+  if (lines.length === 0) return <p className="px-5 py-4 font-body text-label text-muted-foreground">{t('security.code.part', { shown: 0, total })}</p>
   return (
     <>
       {long && <Search id={listId} lines={lines} firstLine={first} onFind={onFind} />}
@@ -392,24 +374,16 @@ function Lines({ lines, exact, total, first, wrap, titleId, markedLines, markLab
         </ol>
       </div>
       {total > lines.length && (
-        <p className="border-t border-border px-5 py-3 font-body text-label print:hidden">{t('security.code.tooLong', { shown: lines.length, total })}</p>
+        <p className="border-t border-border px-5 py-3 font-body text-label print:hidden">{t('security.code.part', { shown: lines.length, total })}</p>
       )}
       {total > rows.length && (
-        <p className="hidden border-t border-border px-5 py-3 font-body text-label print:block">{t('security.code.printed', { shown: rows.length, total })}</p>
-      )}
-      {exact !== undefined && (
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-border px-5 py-3 print:hidden">
-          <Button variant="secondary" onClick={() => copy(exact).then(setNote)}>
-            <Copy aria-hidden="true" focusable="false" strokeWidth={2} absoluteStrokeWidth />
-            {t('security.code.copy')}
-          </Button>
-          <p className="min-w-0 font-body text-label">{t('security.code.copyHolds')}</p>
-        </div>
+        <p className="hidden border-t border-border px-5 py-3 font-body text-label print:block">{t('security.code.part', { shown: rows.length, total })}</p>
       )}
       <div role="status" className="font-body text-label print:hidden">
         {note && (
           <p className="border-t border-border px-5 py-3">
-            {t(note === 'copied' ? 'security.code.copied' : note === 'partly' ? 'security.code.copiedPartly' : 'security.code.copyFailed')}
+            {t('security.code.copied')}
+            {note === 'partly' && ` ${t('security.code.copiedPartly')}`}
           </p>
         )}
       </div>
@@ -437,7 +411,6 @@ export function CodeEditorView(props: CodeEditorViewProps): ReactElement {
     firstLine = 1,
     maxLines,
     scrollToLine,
-    copyable = false,
     className,
     children: _children,
     dangerouslySetInnerHTML: _html,
@@ -473,7 +446,6 @@ export function CodeEditorView(props: CodeEditorViewProps): ReactElement {
       <Lines
         key={kept.version}
         lines={shown}
-        exact={copyable ? (Array.isArray(lines) ? all.join('\n') : toText(text)) : undefined}
         total={all.length}
         first={first}
         wrap={wrap}

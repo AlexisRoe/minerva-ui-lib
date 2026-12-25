@@ -77,7 +77,7 @@ it('prints 10,000 lines at most, and says so', async () => {
   // Hidden on the screen.
   expect(
     page
-      .getByText(/lines are printed/)
+      .getByText(/^Lines: \d+ of 10,050$/)
       .element()
       .checkVisibility(),
   ).toBe(false)
@@ -85,5 +85,5 @@ it('prints 10,000 lines at most, and says so', async () => {
   window.dispatchEvent(new Event('beforeprint'))
   await emulate('print', false)
   expect(list.children).toHaveLength(10_000)
-  await expect.element(page.getByText('Only 10,000 of 10,050 lines are printed.')).toBeVisible()
+  await expect.element(page.getByText('Lines: 10,000 of 10,050')).toBeVisible()
 })

@@ -39,7 +39,6 @@ import { CodeEditorView } from 'minerva-ui-lib/security'
 | `firstLine` | `number` | `1` | The number of the first line, for a part of a longer text. |
 | `maxLines` | `number` | | How many lines high the view gets before it scrolls in its own box. Left out, a text has its full height, and a long one is 20 lines high. Nothing is cut off. |
 | `scrollToLine` | `number` | | The number of a line to bring into view, such as the first one of the chosen finding. It scrolls each time the number changes. |
-| `copyable` | `boolean` | `false` | Shows a button that copies the exact text, with a warning. The copy holds working addresses. |
 
 <!-- /props -->
 
@@ -49,7 +48,7 @@ import { CodeEditorView } from 'minerva-ui-lib/security'
 - **Numbers** in `markedLines` and `scrollToLine` are those people see. With `firstLine={41}`, the second line is 42. While you develop, the console names marks that are outside the text.
 - **Long lines:** 300 characters are shown. After them stand how many are missing, and "Show more", which adds 5,000.
 - **Long texts:** from 500 lines on, or with more than 30,000 characters to show, the view scrolls in its own box and gets a search field. A hidden character counts as five. See below.
-- **More than 200,000 lines:** the first 200,000 are shown, and a sentence says so. Show such a file in parts, with `firstLine`.
+- **More than 200,000 lines:** the first 200,000 are shown, and the end says how many of how many. Show such a file in parts, with `firstLine`.
 
 State attributes: `data-marked` and `data-line` on a line, `aria-current` on the line the search is at.
 
@@ -57,16 +56,16 @@ State attributes: `data-marked` and `data-line` on a line, `aria-current` on the
 
 Only the lines in view are in the page, so 10,000 lines open at once. This has consequences:
 
-- **The search of the browser misses lines.** The view's own field finds all of them. Enter goes to the next line, Shift and Enter to the one before. It looks for exactly these words, whatever the case, and never reads them as a pattern. A hidden character inside a word counts as a character.
-- **On paper** nothing scrolls: 10,000 lines are printed at most, and a sentence says so if there are more. The rest of a long line is printed only if it was opened.
+- **The search of the browser misses lines.** The view's own field finds all of them. Enter goes to the next line, Shift and Enter to the one before. It looks for exactly these words, whatever the case, and never reads them as a pattern. It opens a long line as far as the words are, up to 50,000 characters. Beyond that it goes to the line, and you open it. A hidden character inside a word counts as a character.
+- **On paper** nothing scrolls: 10,000 lines are printed at most, and the end says how many of how many. The rest of a long line is printed only if it was opened.
 - **Another text starts afresh:** at the top, with nothing opened. The same lines in a new list change nothing.
 
 ### Copying
 
 - A selection is copied without the numbers, with all lines between its ends, also those not in the page. Ctrl+A or Cmd+A in the box of a long text selects all its lines.
 - Hidden characters are copied as people see them, such as `[U+202E]`, so that they do no harm where they are pasted.
-- **`copyable`** adds a button. It copies the exact text, with hidden characters. Leave it out, unless people have to pass on evidence.
-- Each copy says that the addresses in it work.
+- After each copy a sentence says that the addresses in it work. If a selection starts outside the lines, a long text adds that only the lines in view were copied.
+- There is no button to copy: it would make it too easy to pass on working addresses.
 
 ## How do I adapt it?
 
@@ -85,7 +84,7 @@ Only the lines in view are in the page, so 10,000 lines open at once. This has c
 
 - **Every line goes through `UntrustedText`.** You cannot switch it off. Markup stays text, a tab or a zero-width space becomes a marker, and right-to-left letters cannot move the text around them.
 - **It never works out which lines are evidence.** Your backend does. A mark is a grey ground and a reversed number, without a colour that reads as a verdict.
-- **Nothing is cut off silently.** Whatever is missing, a sentence says how much.
+- **Nothing is cut off silently.** Whatever is missing, the view says how much.
 - `title` and `markLabel` are your own words, never text from an email.
 - No coloured syntax: that would need a parser that reads hostile text.
 - Keep your own buttons outside. Nothing in the lines can be pressed, except "Show more".
@@ -95,5 +94,5 @@ Only the lines in view are in the page, so 10,000 lines open at once. This has c
 - The view is a region with the name `title`, and the lines are a list. Each line is read as number, mark, then text: "4, evidence, Authentication-Results …".
 - In a long text, screen readers also hear the place of a line, such as "4501 of 10000".
 - A box that scrolls is a stop for Tab. The arrow keys, Page Up, Page Down, Home and End scroll it. A text that fits takes no focus.
-- The search says what it found, such as "2 of 11 lines: line 4500."
+- The search says what it found, such as "Line 4500, 2 of 11".
 - After "Show more" the focus stays at the button, or goes to the line when nothing is missing.

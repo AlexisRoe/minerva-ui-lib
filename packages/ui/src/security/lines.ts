@@ -2,7 +2,7 @@ import { codePointLabel, tokenize } from './characters.ts'
 
 /* Internal to /security: the lines of a hostile text as plain values, without React and without the page. */
 
-/** From here on only the lines in view are in the page. Behaviour defaults, measured in the pull request of #112. */
+/** From here on only the lines in view are in the page. Behaviour defaults, ADR 0052. */
 const LONG_LINES = 500
 const LONG_CHARACTERS = 30_000
 /** Characters of a line at first, as in `UntrustedText`. */

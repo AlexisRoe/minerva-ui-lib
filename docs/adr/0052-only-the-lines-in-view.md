@@ -25,8 +25,8 @@ We will use **D**, from 500 lines on, or with more than 30,000 characters shown,
 1. The height of a line is guessed from its length, and measured once it is in the page. Missing lines are a margin above the next one, set through the DOM. When a height turns out different, the line people read stays in its place.
 2. **Search:** a field of its own, with plain text and never a pattern, which could keep the browser busy for ever.
 3. **Copy:** a selection is copied from the lines themselves. Its two ends stay in the page wherever people scroll. Hidden characters are copied as their code.
-4. **Print:** before printing, up to 10,000 lines are put into the page. If there are more, a sentence says so.
-5. More than 200,000 lines are not shown, and a sentence says so: browsers cannot draw a box of any height.
+4. **Print:** before printing, up to 10,000 lines are put into the page. If there are more, the end says how many of how many.
+5. More than 200,000 lines are not shown, and the end says so: browsers cannot draw a box of any height.
 
 ## Consequences
 

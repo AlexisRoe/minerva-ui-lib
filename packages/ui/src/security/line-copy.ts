@@ -145,7 +145,7 @@ export function useLineCopy(options: LineCopyOptions): readonly number[] {
       const text = selectedText(list.current, lines)
       if (text === undefined || text === '') return
       if (text === 'partly') {
-        if (newest.current.long) report('partly')
+        report(newest.current.long ? 'partly' : 'copied')
         return
       }
       event.clipboardData?.setData('text/plain', text)

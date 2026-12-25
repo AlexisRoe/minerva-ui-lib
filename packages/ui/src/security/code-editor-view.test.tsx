@@ -185,8 +185,8 @@ describe('CodeEditorView', () => {
 
   it('says how much of a long line is missing, and offers it', () => {
     const html = view({ lines: ['a'.repeat(1500)] })
-    expect(html).toContain('1,200 more characters')
-    expect(html).toMatch(/<button[^>]*aria-label="Show more of line 1"/)
+    expect(html).toContain('Characters not shown: 1,200')
+    expect(html).toMatch(/<button[^>]*aria-label="Show more \(1\)"/)
     expect(html).not.toContain('a'.repeat(301))
   })
 
@@ -206,18 +206,15 @@ describe('CodeEditorView', () => {
 
   it.each([
     ['a number', { text: 42 }, '42'],
-    ['nothing', { text: null }, 'This text is empty.'],
-    ['an empty text', { text: '' }, 'This text is empty.'],
+    ['nothing', { text: null }, 'Lines: 0 of 0'],
+    ['an empty text', { text: '' }, 'Lines: 0 of 0'],
     ['a list with a hole', { lines: ['a', undefined] }, '>2<'],
   ])('survives %s in place of a text', (_name, props, expected) => {
     expect(view(props as unknown as Partial<CodeEditorViewProps>)).toContain(expected)
   })
 
-  it('offers no copy button by itself, and says what the copy holds when it does', () => {
-    expect(view({ lines: ['a'] })).not.toContain('Copy')
-    const html = view({ lines: ['a'], copyable: true })
-    expect(html).toContain('Copy all lines')
-    expect(html).toContain('The copy holds working addresses and hidden characters.')
+  it('offers no button to copy, because the copy holds working addresses', () => {
+    expect(view({ lines: ['a'] })).not.toContain('<button')
   })
 
   it('has a search field only for a long text, and puts few lines in the page', () => {
@@ -235,6 +232,6 @@ describe('CodeEditorView', () => {
 
   it('says so when a text is too long to show', () => {
     const html = view({ lines: Array.from({ length: 200_001 }, () => 'a') })
-    expect(html).toContain('Only the first 200,000 of 200,001 lines are shown.')
+    expect(html).toContain('Lines: 200,000 of 200,001')
   })
 })

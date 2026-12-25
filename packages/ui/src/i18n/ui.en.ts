@@ -135,31 +135,20 @@ export const uiEn = {
     code: {
       /** After the number of a marked line, for screen readers. */
       mark: 'evidence',
-      empty: 'This text is empty.',
       /** After the start of a long line, before the button that shows more of it. */
-      missing_one: '{{count, number}} more character',
-      missing_other: '{{count, number}} more characters',
+      missing: 'Characters not shown: {{count, number}}',
       more: 'Show more',
-      /** The same button for screen readers. It starts with the words people see. */
-      moreOfLine: 'Show more of line {{line}}',
       /** The search field of a long text. The search of the browser would miss lines. */
       search: 'Search all {{lines, number}} lines',
-      previous: 'Previous line found',
-      next: 'Next line found',
-      found_one: '{{at, number}} of {{count, number}} line: line {{line}}.',
-      found_other: '{{at, number}} of {{count, number}} lines: line {{line}}.',
-      notFound: 'Not found.',
-      /** After `found`, for a line that is too long to open by itself. */
-      deeper: 'The words are in the part of the line that is not shown yet.',
-      copy: 'Copy all lines',
-      /** Beside the copy button. */
-      copyHolds: 'The copy holds working addresses and hidden characters.',
-      copied: 'Copied. The addresses in it work, so do not open them.',
-      copiedPartly: 'Only the lines in view were copied. Select inside the text to copy more.',
-      copyFailed: 'Could not copy. Select the lines and copy them by hand.',
-      tooLong: 'Only the first {{shown, number}} of {{total, number}} lines are shown.',
-      /** On paper only. */
-      printed: 'Only {{shown, number}} of {{total, number}} lines are printed.',
+      /** What the search is at: the number of the line, then which one of all it found. */
+      found: 'Line {{line}}, {{at, number}} of {{of, number}}',
+      notFound: 'Not found',
+      /** After people copied lines: the addresses in them still open. */
+      copied: 'Copied, with working addresses.',
+      /** After `copied`, if lines out of view may be missing. */
+      copiedPartly: 'Only the lines in view.',
+      /** How many lines are here, where some are missing: on paper, in a text too long to show, or in an empty one. */
+      part: 'Lines: {{shown, number}} of {{total, number}}',
     },
     hidden: {
       /** Read by screen readers and shown on hover for each marker in untrusted text. */

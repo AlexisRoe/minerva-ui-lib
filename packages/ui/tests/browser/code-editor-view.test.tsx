@@ -147,18 +147,18 @@ describe('the search field', () => {
     const field = page.getByRole('searchbox', { name: 'Search all 10,000 lines' })
     await userEvent.fill(field, 'ENTRY 99')
     // 99, 990 to 999, and 9900 to 9999.
-    await expect.element(page.getByText('1 of 111 lines: line 99.')).toBeVisible()
+    await expect.element(page.getByText('Line 99, 1 of 111')).toBeVisible()
     await expect.poll(() => row(99) !== null && inView(99)).toBe(true)
     expect(row(99)?.getAttribute('aria-current')).toBe('true')
     await userEvent.keyboard('{Enter}')
-    await expect.element(page.getByText('2 of 111 lines: line 990.')).toBeVisible()
+    await expect.element(page.getByText('Line 990, 2 of 111')).toBeVisible()
     await expect.poll(() => row(990) !== null && inView(990)).toBe(true)
     await userEvent.keyboard('{Shift>}{Enter}{Enter}{/Shift}')
-    await expect.element(page.getByText('111 of 111 lines: line 9999.')).toBeVisible()
-    await userEvent.click(page.getByRole('button', { name: 'Next line found' }))
-    await expect.element(page.getByText('1 of 111 lines: line 99.')).toBeVisible()
+    await expect.element(page.getByText('Line 9999, 111 of 111')).toBeVisible()
+    await userEvent.click(page.getByRole('button', { name: 'Next' }))
+    await expect.element(page.getByText('Line 99, 1 of 111')).toBeVisible()
     await userEvent.fill(field, 'zebra')
-    await expect.element(page.getByText('Not found.')).toBeVisible()
+    await expect.element(page.getByText('Not found')).toBeVisible()
   })
 
   it('opens a long line as far as the words are', async () => {
@@ -167,26 +167,27 @@ describe('the search field', () => {
     show({ lines })
     await userEvent.fill(page.getByRole('searchbox'), 'needle')
     await expect.poll(() => row(8001)?.textContent ?? '').toContain('needle')
-    await expect.element(page.getByText('1 of 1 line: line 8001.')).toBeVisible()
+    await expect.element(page.getByText('Line 8001, 1 of 1')).toBeVisible()
   })
 
-  it('says so when the words are too far inside a line', async () => {
+  it('goes to the line, but does not open it, when the words are very far inside', async () => {
     const lines = [...long]
     lines[4] = `${'x'.repeat(200_000)} needle`
     show({ lines })
     await userEvent.fill(page.getByRole('searchbox'), 'needle')
-    await expect.element(page.getByText(/The words are in the part of the line that is not shown yet\./)).toBeVisible()
+    await expect.element(page.getByText('Line 5, 1 of 1')).toBeVisible()
     expect(row(5)?.textContent).not.toContain('needle')
+    expect(row(5)?.textContent).toContain('Characters not shown: 199,')
   })
 })
 
 describe('a long line', () => {
   it('opens in steps until nothing is missing, and does not lose the focus', async () => {
     show({ lines: [`${'a'.repeat(6000)}END`] })
-    const more = page.getByRole('button', { name: 'Show more of line 1' })
-    await expect.element(page.getByText('5,703 more characters')).toBeVisible()
+    const more = page.getByRole('button', { name: 'Show more (1)' })
+    await expect.element(page.getByText('Characters not shown: 5,703')).toBeVisible()
     await userEvent.click(more)
-    await expect.element(page.getByText('703 more characters', { exact: true })).toBeVisible()
+    await expect.element(page.getByText('Characters not shown: 703')).toBeVisible()
     await expect.element(more).toHaveFocus()
     await userEvent.keyboard('{Enter}')
     await expect.element(more).not.toBeInTheDocument()
@@ -201,7 +202,7 @@ describe('copying', () => {
     await frames()
     select(textOf(1), 0, textOf(3), textOf(3).childNodes.length)
     expect(copied()).toBe('From: a@example.com\n  folded\nTo: b@example.org')
-    await expect.element(page.getByText('Copied. The addresses in it work, so do not open them.')).toBeVisible()
+    await expect.element(page.getByText('Copied, with working addresses.')).toBeVisible()
   })
 
   it('takes a part of a line exactly, with hidden characters as people see them', async () => {
@@ -247,24 +248,15 @@ describe('copying', () => {
     await frames()
     document.getSelection()?.selectAllChildren(document.body)
     expect(copied()).toBeNull()
-    await expect.element(page.getByText('Only the lines in view were copied. Select inside the text to copy more.')).toBeVisible()
+    await expect.element(page.getByText('Copied, with working addresses. Only the lines in view.')).toBeVisible()
   })
 
-  it('copies the exact text with the button, and says what it holds', async () => {
-    const written: string[] = []
-    const own = Object.getOwnPropertyDescriptor(navigator, 'clipboard')
-    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async (text: string) => written.push(text) } })
-    try {
-      const text = `Subject: a${RLO}b\r\nTo: c\r\n`
-      show({ text, copyable: true })
-      await expect.element(page.getByText('The copy holds working addresses and hidden characters.')).toBeVisible()
-      await userEvent.click(page.getByRole('button', { name: 'Copy all lines' }))
-      await expect.element(page.getByText('Copied. The addresses in it work, so do not open them.')).toBeVisible()
-      expect(written).toEqual([text])
-    } finally {
-      if (own) Object.defineProperty(navigator, 'clipboard', own)
-      else Reflect.deleteProperty(navigator, 'clipboard')
-    }
+  it('says that addresses work when a copy of the page has the lines too', async () => {
+    show({ lines: ['a', 'b'] })
+    await frames()
+    document.getSelection()?.selectAllChildren(document.body)
+    expect(copied()).toBeNull()
+    await expect.element(page.getByText('Copied, with working addresses.')).toBeVisible()
   })
 })
 
