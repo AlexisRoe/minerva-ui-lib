@@ -73,6 +73,10 @@ try {
       await visit(browser, storyPath('components-alert', 'on-paper'), (page) => page.getByRole('alert').waitFor())
       await visit(browser, storyPath('components-progress', 'on-paper'), (page) => page.getByRole('progressbar').first().waitFor())
       await visit(browser, storyPath('components-meter', 'rating'), (page) => page.getByRole('meter').waitFor())
+      // Charts place everything by attributes, because the policy blocks inline styles.
+      for (const story of ['six-datasets', 'bars-side-by-side', 'kinds', 'in-table', 'in-card']) {
+        await visit(browser, storyPath('components-chart', story), (page) => page.locator('[data-slot=chart-figure], [data-slot=sparkline]').first().waitFor())
+      }
       await visit(browser, storyPath('components-spinner', 'on-paper'), (page) => page.getByRole('status').first().waitFor())
       await visit(browser, storyPath('components-skeleton', 'on-paper'), (page) => page.getByRole('status').waitFor())
       await visit(browser, storyPath('components-separator', 'on-paper'), (page) => page.getByRole('separator').first().waitFor())

@@ -9,6 +9,7 @@ The three to five main places of an app made only for phones, at the bottom, in 
 - An app for desktop and phone, more places, or a second level: `Sidebar`. It becomes a drawer on phones.
 - A website: `SiteNav`.
 - Views of the same thing: `Tabs`.
+- Actions for selected rows or unsaved changes: `ActionBar`. It stands above this bar by itself.
 
 ## How do I import it?
 

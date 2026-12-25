@@ -25,6 +25,10 @@
       "types": "./dist/components/accordion.d.mts",
       "default": "./dist/components/accordion.mjs"
     },
+    "./components/action-bar": {
+      "types": "./dist/components/action-bar.d.mts",
+      "default": "./dist/components/action-bar.mjs"
+    },
     "./components/alert": {
       "types": "./dist/components/alert.d.mts",
       "default": "./dist/components/alert.mjs"
@@ -56,6 +60,10 @@
     "./components/card": {
       "types": "./dist/components/card.d.mts",
       "default": "./dist/components/card.mjs"
+    },
+    "./components/chart": {
+      "types": "./dist/components/chart.d.mts",
+      "default": "./dist/components/chart.mjs"
     },
     "./components/checkbox": {
       "types": "./dist/components/checkbox.d.mts",

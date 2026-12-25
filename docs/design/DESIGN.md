@@ -268,6 +268,15 @@ No email looks safer than it is: "Safe to release" is a sentence without a colou
 
 **The words carry the verdict, the colour helps to find it.** A coloured badge always says its state, such as "Suspicious", and the reason stands beside it. The backend decides the state; the page never works it out from the content of an email.
 
+### Colour in charts
+
+A chart is the one place where these colours also tell things apart that have no state ([ADR 0047](../adr/0047-colours-tell-datasets-apart.md)).
+
+- **One dataset is always black.** An earlier period to compare with is grey. A goal is a dashed line.
+- **Two to six datasets** take the colours in a fixed order. Each also has its own mark and its name, because many people cannot tell some of these colours apart.
+- **A chart about states** uses the colour of each state, and no other colours.
+- **More than six** are a table, or one small drawing for each kind.
+
 ### Choose the ground
 
 There are two, light and dark. In code they are called `paper` and `night`. The person or the system decides, not the content of the page. It belongs to a whole view.
@@ -422,6 +431,7 @@ Every component has a page with its variants, rules and states in [`packages/ui/
 | --- | --- | --- |
 | Do something | `Button`: one `primary`, others `secondary` or `ghost` | A link that looks like a button |
 | Go somewhere | `Link` | `Button` |
+| Act on the selected rows, or save a long form | `ActionBar` at the end of the content | Buttons far above, or a `Toast` |
 | Take something back | Do it at once, then `Toast` with Undo | A confirmation before every step |
 | Do something that cannot be undone | `Dialog` with `variant="alert"` and a `destructive` button | A red button on the page |
 | See details without leaving the page | `Drawer` for much, `Popover` for little | `Tooltip` |
@@ -436,6 +446,7 @@ Every component has a page with its variants, rules and states in [`packages/ui/
 | Learn where to look in an address | `CompareCard` | Colours or bold words in a sentence |
 | Understand one figure | `StatCard` | `FeatureCard` |
 | Take in two to four figures before they read on | `MetricsRow` | A row of cards |
+| See how figures change, or compare them | `LineChart`, `BarChart` or `SmallMultiples` in a `ChartFigure`, `Bar` in a table | A chart package, a pie |
 | Learn that something went wrong | `Alert` in the page, `Field` error at a field | `Toast` |
 | See that there is nothing | `EmptyState`: say what is true, offer one next step | An empty page |
 | Read anything from an email | `UntrustedText`, `UntrustedUrl`, `UntrustedEmailAddress`, `EmailSummaryCard` | Plain text or HTML |
