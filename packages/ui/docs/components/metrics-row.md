@@ -10,6 +10,7 @@ Two to four key figures at the start of a report or a result page: figures side 
 - More than four figures, or the same figure for many teams: `Table`.
 - Facts that are not figures, such as a sender or a date: `DescriptionList`.
 - How far something is on a scale: `Meter`.
+- One figure between things people can picture: `MetricsComparison`.
 
 ## How do I import it?
 

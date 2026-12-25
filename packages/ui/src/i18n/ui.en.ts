@@ -94,6 +94,16 @@ export const uiEn = {
     /** Starts every error message (spec 5.3, "Invalid field"). */
     errorPrefix: 'Check this:',
   },
+  metricsBar: {
+    /** What screen readers call the list. */
+    order: 'From the smallest to the largest',
+    /** Before a figure. */
+    named: '{{name}}:',
+    /** In place of a figure that is no number. */
+    noValue: 'no value',
+    /** Below a log scale. */
+    log: 'Each step is ten times the one before.',
+  },
   navigationMenu: {
     /** What screen readers call the navigation, unless the app names it. */
     label: 'Main',

@@ -74,6 +74,12 @@ export const uiEs: UiStrings & { readonly activityCalendar: { readonly reports_m
   field: {
     errorPrefix: 'Revisa esto:',
   },
+  metricsBar: {
+    order: 'Del valor más pequeño al más grande',
+    named: '{{name}}:',
+    noValue: 'sin valor',
+    log: 'Cada paso es diez veces el anterior.',
+  },
   navigationMenu: {
     label: 'Principal',
   },

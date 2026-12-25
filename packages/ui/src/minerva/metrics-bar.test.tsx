@@ -14,7 +14,7 @@ const markup = (element: ReactElement, language = 'en'): string =>
   renderToStaticMarkup(<I18nextProvider i18n={createI18n({ languages: [language], fallback: language, language })}>{element}</I18nextProvider>)
 /** The text of each row. */
 const rows = (html: string): string[] =>
-  [...html.matchAll(/<li.*?<\/li>/g)].map(([row]) =>
+  [...html.matchAll(/<li[ >].*?<\/li>/g)].map(([row]) =>
     row
       .replaceAll(/<[^>]*>/g, ' ')
       .replaceAll(/\s+/g, ' ')
@@ -66,7 +66,9 @@ describe.each([
   })
 
   it.each([0, -1])('refuses the value %d and names it', (value) => {
-    expect(() => markup(<Form value={value} label="You" landmarks={landmarks} scale="log" />)).toThrow(`"You" is ${value}, but a log scale has only values above zero.`)
+    expect(() => markup(<Form value={value} label="You" landmarks={landmarks} scale="log" />)).toThrow(
+      `"You" is ${value}, but a log scale has only values above zero.`,
+    )
   })
 })
 
@@ -74,7 +76,12 @@ it('fills the line up to the value', () => {
   const width = (value: number, given: readonly Landmark[]): string | undefined =>
     /data-slot="metrics-bar-fill"[^>]* width="([^"]*)"/.exec(markup(<MetricsBar value={value} label="You" landmarks={given} />))?.[1]
   expect(width(40, [{ name: 'All', value: 80 }])).toBe('50%')
-  expect(width(0, [{ name: 'Cold', value: -20 }, { name: 'Warm', value: 20 }])).toBe('50%')
+  expect(
+    width(0, [
+      { name: 'Cold', value: -20 },
+      { name: 'Warm', value: 20 },
+    ]),
+  ).toBe('50%')
   expect(width(Number.NaN, [{ name: 'All', value: 80 }])).toBeUndefined()
 })
 

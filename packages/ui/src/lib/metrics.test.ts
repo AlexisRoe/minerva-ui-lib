@@ -86,7 +86,13 @@ it.each(['linear', 'log'] as const)('has no place for what is not a number, on a
 
 describe('names on the scale', () => {
   it('stand in the middle of their mark, and beside it at the edges', () => {
-    expect(nameBoxes([{ place: 0, width: 10 }, { place: 50, width: 10 }, { place: 98, width: 10 }])).toEqual([
+    expect(
+      nameBoxes([
+        { place: 0, width: 10 },
+        { place: 50, width: 10 },
+        { place: 98, width: 10 },
+      ]),
+    ).toEqual([
       { line: 1, start: 0, width: 10, align: 'start', led: true },
       { line: 1, start: 45, width: 10, align: 'center', led: true },
       { line: 1, start: 88, width: 10, align: 'end', led: true },
