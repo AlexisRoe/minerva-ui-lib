@@ -1,11 +1,29 @@
 import { randomBytes } from 'node:crypto'
-import { mkdirSync, writeFileSync } from 'node:fs'
+import { appendFileSync, closeSync, existsSync, mkdirSync, openSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { loadEnv, mergeConfig, type Plugin, type PluginOption, type UserConfig } from 'vite'
-import { type HeaderProfile, type SecurityHeaderOptions, securityHeaders, toCaddyfile, toJson, toNginx } from '../headers/index.ts'
+import {
+  type CloudflareRules,
+  type HeaderProfile,
+  type SecurityHeaderOptions,
+  securityHeaders,
+  toCaddyfile,
+  toCloudflare,
+  toJson,
+  toNginx,
+} from '../headers/index.ts'
 import { DEDUPE } from '../lib/dedupe.ts'
+
+/** What an app on Cloudflare may add to its headers. */
+export interface CloudflareOptions {
+  /**
+   * Headers for single paths, on top of the security headers: `{ '/reports/*': { 'Cache-Control': 'no-store' } }`.
+   * A rule cannot repeat a security header.
+   */
+  rules?: CloudflareRules | undefined
+}
 
 /** What an app may change about the build and its security headers. */
 export interface MinervaConfigOptions {
@@ -26,6 +44,12 @@ export interface MinervaConfigOptions {
    * `self-contained` allows none and `app` allows any name. Not with `outlook-addin`.
    */
   trustedTypes?: readonly string[] | undefined
+  /**
+   * For an app that Cloudflare serves as static files. The build then writes `_headers` into the
+   * build folder, and an `.assetsignore` that keeps source maps from being published. `{}` is
+   * enough. Left out, the build writes neither.
+   */
+  cloudflare?: CloudflareOptions | undefined
   /** Merged last. A warning names any setting that weakens a security header or inlines assets. */
   overrides?: UserConfig | undefined
 }
@@ -33,6 +57,9 @@ export interface MinervaConfigOptions {
 const SECRET_WORDS = ['SECRET', 'TOKEN', 'PASSWORD', 'PRIVATE']
 const DEFAULT_PORT = 5173
 const DEPLOY_DIR = 'dist-headers'
+const SOURCE_MAPS = '*.map'
+// Longer than this, and a browser that met a missing file stays broken for the rest of the visit.
+const LONG_LIFETIME_SECONDS = 3600
 
 /**
  * Variable names that would put a secret into the bundle: everything with the prefix ships.
@@ -69,6 +96,39 @@ export function findWeakeningOverrides(overrides: UserConfig | undefined, profil
   return found
 }
 
+/**
+ * Paths of rules that let browsers keep build files for long. Cloudflare sends such a header also
+ * when a file is missing, for example during a deploy, and the browser then keeps the wrong answer.
+ * @param rules - the app's rules for Cloudflare
+ * @param assetsDir - the folder of the build files, as in Vite's `build.assetsDir`
+ */
+export function findLongLivedAssetRules(rules: CloudflareRules | undefined, assetsDir = 'assets'): string[] {
+  const assets = `/${assetsDir}/`
+  return Object.entries(rules ?? {})
+    .filter(([path]) => path.startsWith(assets) || (path.includes('*') && assets.startsWith(path.slice(0, path.indexOf('*')))))
+    .filter(([, headers]) =>
+      Object.entries(headers).some(([name, value]) => {
+        if (name.toLowerCase() !== 'cache-control') return false
+        const ages = [...value.matchAll(/max-?age\s*=\s*"?(\d+)/gi)].map((match) => Number(match[1]))
+        return /\bimmutable\b/i.test(value) || ages.some((age) => age > LONG_LIFETIME_SECONDS)
+      }),
+    )
+    .map(([path]) => path)
+}
+
+/** Keeps source maps out of the upload, and leaves what the app ignores itself. */
+function ignoreSourceMaps(file: string): void {
+  // Read and extend through one handle, so the file cannot change between the two.
+  const handle = openSync(file, 'a+')
+  try {
+    const existing = readFileSync(handle, 'utf8')
+    if (existing.split(/\r?\n/).includes(SOURCE_MAPS)) return
+    appendFileSync(handle, `${existing === '' || existing.endsWith('\n') ? '' : '\n'}${SOURCE_MAPS}\n`)
+  } finally {
+    closeSync(handle)
+  }
+}
+
 function securityPlugin(options: MinervaConfigOptions): Plugin {
   const base: SecurityHeaderOptions = {
     profile: options.profile,
@@ -77,9 +137,12 @@ function securityPlugin(options: MinervaConfigOptions): Plugin {
     frameAncestors: options.frameAncestors,
     trustedTypes: options.trustedTypes,
   }
-  // Validate at once, so a bad origin fails before any server starts.
-  securityHeaders(base)
+  const { cloudflare } = options
+  // Validate at once, so a bad origin or rule fails before any server starts.
+  const production = securityHeaders({ ...base, mode: 'production' })
+  const cloudflareFile = cloudflare ? toCloudflare(production, cloudflare.rules) : undefined
   let root = process.cwd()
+  let outDir = 'dist'
 
   return {
     name: 'minerva:security',
@@ -108,22 +171,40 @@ function securityPlugin(options: MinervaConfigOptions): Plugin {
     },
     configResolved(config) {
       root = config.root
+      outDir = resolve(root, config.build.outDir)
+      if (cloudflareFile === undefined || config.command !== 'build') return
+      if (config.publicDir && existsSync(resolve(config.publicDir, '_headers'))) {
+        throw new Error(
+          'minerva-ui-lib/vite: public/_headers exists, and the option `cloudflare` writes the same file. ' +
+            'Move its rules to `cloudflare.rules` and delete it. See docs/guides/cloudflare.md.',
+        )
+      }
+      for (const path of findLongLivedAssetRules(cloudflare?.rules, config.build.assetsDir)) {
+        config.logger.warn(
+          `minerva-ui-lib/vite: the Cloudflare rule "${path}" lets browsers keep build files for long. Cloudflare sends it also when a file is missing, ` +
+            'for example during a deploy, and the browser then keeps the missing file. Leave the rule out. See docs/guides/cloudflare.md.',
+        )
+      }
     },
     closeBundle() {
       // A built app is static files: the web server sends these (spec 8.4). Outside the public folder.
-      const headers = securityHeaders({ ...base, mode: 'production' })
       const dir = resolve(root, DEPLOY_DIR)
       mkdirSync(dir, { recursive: true })
-      writeFileSync(resolve(dir, 'security-headers.json'), toJson(headers))
-      writeFileSync(resolve(dir, 'nginx.conf'), toNginx(headers))
-      writeFileSync(resolve(dir, 'Caddyfile'), toCaddyfile(headers))
+      writeFileSync(resolve(dir, 'security-headers.json'), toJson(production))
+      writeFileSync(resolve(dir, 'nginx.conf'), toNginx(production))
+      writeFileSync(resolve(dir, 'Caddyfile'), toCaddyfile(production))
+      if (cloudflareFile === undefined) return
+      // Cloudflare reads these two from the folder it publishes, and does not publish them.
+      mkdirSync(outDir, { recursive: true })
+      writeFileSync(resolve(outDir, '_headers'), cloudflareFile)
+      ignoreSourceMaps(resolve(outDir, '.assetsignore'))
     },
   }
 }
 
 /**
  * The Vite configuration for a Minerva app: React, Tailwind, the security headers
- * for dev and preview, deploy header files on build, no inlined assets, hidden source maps, one
+ * for dev and preview, deploy header files on build (for Cloudflare too, with `cloudflare`), no inlined assets, hidden source maps, one
  * copy of each shared library, and a build that fails on secrets in `VITE_` variables.
  * @param options - extra origins, and the app's own Vite settings
  */

@@ -352,6 +352,7 @@ docs/components/untrusted-url.md
 docs/components/week-calendar.md
 docs/components/workflow-steps.md
 docs/guides/about.md
+docs/guides/cloudflare.md
 docs/guides/deployment-headers.md
 docs/guides/forms.md
 docs/guides/grounds.md

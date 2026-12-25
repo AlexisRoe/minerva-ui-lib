@@ -32,6 +32,7 @@ Everything you need to use the library, in the version you installed. It works o
 | --- | --- |
 | [Security](guides/security.md) | What does the library protect, and what is up to me? |
 | [Deployment headers](guides/deployment-headers.md) | How does my web server send the security headers? |
+| [Cloudflare](guides/cloudflare.md) | How do I serve an app from Cloudflare? |
 
 ## Look something up
 
