@@ -100,7 +100,7 @@ describe('analyseUrl on hidden characters it leaves out', () => {
   const DROPPED_ANYWHERE = ['\t', '\n', '\r']
   const ZWSP = '\u200B'
   /** Two Hindi letters held together by a joiner that the domain keeps. */
-  const JOINED = ['\u0915\u094D', '\u0937'].join('\u200D')
+  const JOINED = String.fromCodePoint(0x915, 0x94d, 0x200d, 0x937)
 
   it.each([...DROPPED_IN_A_HOST, ...DROPPED_ANYWHERE])('reports %j in the domain, and shows the domain as before', (char) => {
     for (const input of [
@@ -109,18 +109,18 @@ describe('analyseUrl on hidden characters it leaves out', () => {
       `https://example.com${char}/`,
       `https://a@exam${char}ple.com:8443/`,
       `HTTPS:\\\\exam${char}ple.com/`,
-      `exam${char}ple.com`,
     ]) {
       const { parts, hiddenLeftOut } = analyseUrl(input)
-      // A line break is white space, so this one is no address without a scheme, and shown with a marker.
-      if (!parts) {
-        expect(DROPPED_ANYWHERE).toContain(char)
-        expect(input).toBe(`exam${char}ple.com`)
-        continue
-      }
-      expect(parts.host).toBe('example.com')
+      expect(parts?.host).toBe('example.com')
       expect(hiddenLeftOut).toBe(true)
     }
+  })
+
+  it.each(DROPPED_IN_A_HOST)('reports %j in a domain without a scheme, or leaves the text to its markers', (char) => {
+    const { parts, hiddenLeftOut } = analyseUrl(`exam${char}ple.com`)
+    // JavaScript takes U+FEFF for white space, so there it is no address.
+    expect(parts?.host).toBe(char === '\uFEFF' ? undefined : 'example.com')
+    expect(hiddenLeftOut).toBe(char !== '\uFEFF')
   })
 
   it.each(DROPPED_ANYWHERE)('reports %j wherever it stands', (char) => {
@@ -158,7 +158,7 @@ describe('analyseUrl on hidden characters it leaves out', () => {
     ['one without a scheme', 'example.com/login'],
     ['one the browser rewrites', 'HTTPS:\\\\user@EXAMPLE.com:443\\a'],
     ['an international one', 'https://m\u00FCnchen.example/stra\u00DFe'],
-    ['an ideographic full stop', 'https://\u4F8B\u3002example/'],
+    ['an ideographic full stop', `https://m\u00FCnchen${'\u3002'}example/`],
     ['a joiner that a domain needs, kept in its coded form', `https://${JOINED}.com/`],
     ['a blank letter kept in the coded form', 'https://exam\u2800ple.com/'],
     ['an emoji with its variation selector', 'https://\u2764\uFE0F.example/'],

@@ -138,6 +138,7 @@ export const uiDe: UiStrings = {
     truncated: 'Gekürzt: {{shown}} von {{total}} Zeichen.',
     url: {
       punycode: 'Internationale Adresse in ihrer codierten Form (Punycode).',
+      hiddenLeftOut: 'Diese Adresse enthielt versteckte Zeichen. Sie sind hier weggelassen.',
       copy: 'Adresse kopieren',
       copied: 'In einer Form kopiert, die sich nicht als Link öffnet.',
       copyFailed: 'Kopieren nicht möglich. Markiere die Adresse und kopiere sie von Hand.',
