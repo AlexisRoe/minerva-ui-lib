@@ -61,6 +61,8 @@ dist/components/button.d.mts
 dist/components/button.mjs
 dist/components/card.d.mts
 dist/components/card.mjs
+dist/components/chart.d.mts
+dist/components/chart.mjs
 dist/components/checkbox.d.mts
 dist/components/checkbox.mjs
 dist/components/code-block.d.mts
@@ -171,6 +173,8 @@ dist/icons/icon.d.mts
 dist/icons/icon.mjs
 dist/icons/index.d.mts
 dist/icons/index.mjs
+dist/lib/chart.d.mts
+dist/lib/chart.mjs
 dist/lib/client-state.d.mts
 dist/lib/client-state.mjs
 dist/lib/close-button.d.mts
@@ -293,6 +297,7 @@ docs/components/bubble.md
 docs/components/button-group.md
 docs/components/button.md
 docs/components/card.md
+docs/components/chart.md
 docs/components/checkbox.md
 docs/components/code-block.md
 docs/components/code.md

@@ -26,6 +26,31 @@ export const uiDe: UiStrings = {
     label: 'Brotkrumen-Navigation',
     more: 'Weitere Ebenen',
   },
+  chart: {
+    loading: 'Diagramm wird geladen',
+    empty: {
+      title: 'Noch keine Zahlen',
+      reason: 'Das Diagramm beginnt mit der ersten Zahl.',
+    },
+    private: {
+      title: 'Zum Schutz der Privatsphäre ausgeblendet',
+      reason: 'Diese Gruppe ist so klein, dass eine Zahl auf eine einzelne Person hinweisen könnte.',
+    },
+    failed: {
+      title: 'Das Diagramm konnte nicht geladen werden',
+      reason: 'Versuche es in ein paar Minuten noch einmal.',
+      retry: 'Noch einmal versuchen',
+    },
+    numbers: 'Zahlen anzeigen',
+    tooMany: 'Ein Diagramm kann höchstens {{most}} Datenreihen zeigen, und das hier sind {{count}}. Deshalb stehen hier die Zahlen.',
+    noValue: 'kein Wert',
+    sentence: '{{point}}: {{values}}.',
+    value: '{{name}} {{value}}',
+    named: '{{name}}:',
+    goal: 'Ziel: {{value}}',
+    goalSentence: 'Das Ziel ist {{value}}.',
+    point: 'Punkt {{number}}',
+  },
   combobox: {
     clear: 'Leeren',
     open: 'Optionen anzeigen',

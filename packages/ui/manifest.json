@@ -822,6 +822,232 @@
       "storybook": "https://minerva-ui.mnrv.cc/?path=/docs/components-card--docs"
     },
     {
+      "name": "Chart",
+      "import": "minerva-ui-lib/components/chart",
+      "purpose": "Shows how figures change or compare, and says what they mean.",
+      "useWhen": "Shows how figures change or compare, and says what they mean. Every chart stands in a `ChartFigure` and reads from top to bottom: the message, what is counted, the drawing, the chosen point as a sentence, and the same figures as a table.",
+      "useInstead": [
+        "| You want to show | Take | | --- | --- | | Change over time, for one to six datasets | `LineChart` | | A few points side by side | `BarChart` | | Many kinds, each with its own course | `SmallMultiples` | | One figure for each row of a table or a list | `Bar` | | Only the direction, beside a key figure | `Sparkline` | | One figure | `StatCard` | | A part of a fixed scale, such as a full mailbox | `Meter` | | Exact values that people look up | `Table` | | Parts of a whole | `Bar` in a list, never a pie | A chart shows teams, never one person."
+      ],
+      "grounds": [
+        "paper",
+        "night"
+      ],
+      "parts": [
+        {
+          "name": "ChartFigure",
+          "renders": "<figure> with a heading",
+          "purpose": "The frame of every chart: the message, what is counted, then the drawing.",
+          "props": [
+            {
+              "name": "title",
+              "type": "string",
+              "required": true,
+              "description": "The message as a sentence, such as \"Twice as many people report as a year ago\". While it loads, the topic."
+            },
+            {
+              "name": "subtitle",
+              "type": "string",
+              "required": true,
+              "description": "One line on what is counted, for whom and when."
+            },
+            {
+              "name": "level",
+              "type": "2 | 3 | 4",
+              "default": "2",
+              "description": "The level of the headline in the outline of the page."
+            },
+            {
+              "name": "status",
+              "type": "'ready' | 'loading' | 'empty' | 'private' | 'failed'",
+              "default": "'ready'",
+              "description": "`loading`, `empty` for no figures yet, `private` for a group so small that a figure could point to one person, and `failed`. Each shows a sentence in place of the children. For `private`, your server must leave the figures out."
+            },
+            {
+              "name": "reason",
+              "type": "string",
+              "description": "Your own sentence for `empty`, `private` or `failed`, such as what happens next."
+            },
+            {
+              "name": "onRetry",
+              "type": "() => void",
+              "description": "Loads the figures again. With `failed` it shows the button \"Try again\"."
+            },
+            {
+              "name": "children",
+              "type": "ReactNode",
+              "description": "A `LineChart`, a `BarChart`, `SmallMultiples`, or your own list or table with a `Bar` in it."
+            }
+          ]
+        },
+        {
+          "name": "LineChart",
+          "renders": "<div> with an <svg>, a slider and a table",
+          "purpose": "How figures change over time, with an optional goal. Belongs inside a `ChartFigure`.",
+          "props": [
+            {
+              "name": "points",
+              "type": "readonly string[]",
+              "required": true,
+              "description": "What the figures belong to, in order. A month as `2026-12` or a day as `2026-12-25` is written in the language of the page. Everything else, such as the name of a team, stays as it is."
+            },
+            {
+              "name": "pointName",
+              "type": "string",
+              "required": true,
+              "description": "What one point is, such as \"Month\". It heads the first column of the table."
+            },
+            {
+              "name": "format",
+              "type": "Intl.NumberFormatOptions",
+              "description": "How the figures read. The options of `Intl.NumberFormat`, such as a unit or a percentage."
+            },
+            {
+              "name": "numbersOpen",
+              "type": "boolean",
+              "description": "Whether the table is open at first. Open it for a report on paper, because closed parts print closed."
+            },
+            {
+              "name": "datasets",
+              "type": "ChartDatasets",
+              "required": true,
+              "description": "One to six rows of figures. If more arrive, the table takes the place of the drawing and says why."
+            },
+            {
+              "name": "goal",
+              "type": "number",
+              "description": "A figure to reach, drawn as a dashed line."
+            },
+            {
+              "name": "sentence",
+              "type": "(index: number) => string",
+              "description": "Writes one point as your own sentence, such as \"December: 36 of 100 people\". Left out, the library writes one."
+            }
+          ]
+        },
+        {
+          "name": "BarChart",
+          "renders": "<div> with an <svg>, a slider and a table",
+          "purpose": "Compares figures for a few points, for one dataset or several side by side. Belongs inside a `ChartFigure`.",
+          "props": [
+            {
+              "name": "points",
+              "type": "readonly string[]",
+              "required": true,
+              "description": "What the figures belong to, in order. A month as `2026-12` or a day as `2026-12-25` is written in the language of the page. Everything else, such as the name of a team, stays as it is."
+            },
+            {
+              "name": "pointName",
+              "type": "string",
+              "required": true,
+              "description": "What one point is, such as \"Month\". It heads the first column of the table."
+            },
+            {
+              "name": "format",
+              "type": "Intl.NumberFormatOptions",
+              "description": "How the figures read. The options of `Intl.NumberFormat`, such as a unit or a percentage."
+            },
+            {
+              "name": "numbersOpen",
+              "type": "boolean",
+              "description": "Whether the table is open at first. Open it for a report on paper, because closed parts print closed."
+            },
+            {
+              "name": "datasets",
+              "type": "ChartDatasets",
+              "required": true,
+              "description": "One to six rows of figures. If more arrive, the table takes the place of the drawing and says why."
+            },
+            {
+              "name": "sentence",
+              "type": "(index: number) => string",
+              "description": "Writes one point as your own sentence, such as \"December: 36 of 100 people\". Left out, the library writes one."
+            }
+          ]
+        },
+        {
+          "name": "SmallMultiples",
+          "renders": "<div> with a list of <svg>s, their sliders and one table",
+          "purpose": "One small bar chart for each kind, all on one scale, so no colours and no key are needed. Choosing a point in one chooses it in all. Belongs inside a `ChartFigure`.",
+          "props": [
+            {
+              "name": "points",
+              "type": "readonly string[]",
+              "required": true,
+              "description": "What the figures belong to, in order. A month as `2026-12` or a day as `2026-12-25` is written in the language of the page. Everything else, such as the name of a team, stays as it is."
+            },
+            {
+              "name": "pointName",
+              "type": "string",
+              "required": true,
+              "description": "What one point is, such as \"Month\". It heads the first column of the table."
+            },
+            {
+              "name": "format",
+              "type": "Intl.NumberFormatOptions",
+              "description": "How the figures read. The options of `Intl.NumberFormat`, such as a unit or a percentage."
+            },
+            {
+              "name": "numbersOpen",
+              "type": "boolean",
+              "description": "Whether the table is open at first. Open it for a report on paper, because closed parts print closed."
+            },
+            {
+              "name": "datasets",
+              "type": "readonly ChartDataset[]",
+              "required": true,
+              "description": "As many kinds as you like: each has its own drawing and needs no colour. `earlier` and `state` do nothing here."
+            }
+          ]
+        },
+        {
+          "name": "Bar",
+          "renders": "<svg>",
+          "purpose": "One bar for a table cell or a list. Screen readers skip it, so the figure stands beside it as text.",
+          "props": [
+            {
+              "name": "value",
+              "type": "number",
+              "required": true,
+              "description": "How long the bar is, from 0 to `max`. A figure outside is drawn at the nearest end."
+            },
+            {
+              "name": "max",
+              "type": "number",
+              "default": "100",
+              "description": "The figure of a full bar. Use the same for every bar that people compare."
+            },
+            {
+              "name": "mark",
+              "type": "number",
+              "description": "Another figure to compare with, such as the whole company, drawn as an upright line. Say in words what it is."
+            }
+          ]
+        },
+        {
+          "name": "Sparkline",
+          "renders": "<svg>",
+          "purpose": "A small line without axes, for a card or a table row. Screen readers skip it, so say beside it what it shows.",
+          "props": [
+            {
+              "name": "values",
+              "type": "readonly (number | null)[]",
+              "required": true,
+              "description": "The figures, in order. `null` is a gap. The scale starts at zero."
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "description": "The height, such as `h-16`. It is as wide as its place."
+            }
+          ]
+        }
+      ],
+      "dataAttributes": [],
+      "docs": "docs/components/chart.md",
+      "storybook": "https://minerva-ui.mnrv.cc/?path=/docs/components-chart--docs"
+    },
+    {
       "name": "Checkbox",
       "import": "minerva-ui-lib/components/checkbox",
       "purpose": "A yes-or-no choice in a form that takes effect when the form is saved, or several choices from a short list.",
