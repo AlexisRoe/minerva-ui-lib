@@ -1,9 +1,10 @@
+import { Badge } from 'minerva-ui-lib/components/badge'
 import { Button } from 'minerva-ui-lib/components/button'
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from 'minerva-ui-lib/components/collapsible'
+import { Collapsible, CollapsibleArrow, CollapsibleContent, CollapsibleTrigger } from 'minerva-ui-lib/components/collapsible'
 import { Link } from 'minerva-ui-lib/components/link'
-import { ChevronDownIcon } from 'minerva-ui-lib/icons'
 import { expect, userEvent, waitFor, within } from 'storybook/test'
 import preview from '../../.storybook/preview.tsx'
+import { expectMeasures, slot } from '../measure.ts'
 
 const meta = preview.meta({
   title: 'Components/Collapsible',
@@ -65,7 +66,7 @@ export const Plain = meta.story({
     <Collapsible variant="plain" className="w-72 font-body text-body font-light">
       <CollapsibleTrigger render={<Button variant="secondary" />}>
         Technical details
-        <ChevronDownIcon className="transition-[rotate] duration-200 in-data-panel-open:rotate-180" />
+        <CollapsibleArrow />
       </CollapsibleTrigger>
       <CollapsibleContent className="pt-3">The sender's server is not on the list of allowed servers.</CollapsibleContent>
     </Collapsible>
@@ -74,6 +75,100 @@ export const Plain = meta.story({
     const trigger = within(canvasElement).getByRole('button', { name: 'Technical details' })
     await userEvent.click(trigger)
     await expect(trigger).toHaveAttribute('aria-expanded', 'true')
+  },
+})
+
+/** For a grid of cards with a summary each. The whole head of the card opens it, and the arrow turns. */
+export const Raised = meta.story({
+  name: 'Raised, with a summary',
+  globals: { ground: 'paper' },
+  render: () => (
+    <Collapsible variant="raised" className="w-72">
+      <h2>
+        <CollapsibleTrigger className="flex flex-col gap-3">
+          <span className="flex w-full items-center justify-between gap-3">
+            <span className="text-lead font-medium">Payroll report</span>
+            <span className="flex items-center gap-2">
+              <Badge variant="secondary">Closed</Badge>
+              <CollapsibleArrow />
+            </span>
+          </span>
+          <span>Reported by 12 people</span>
+        </CollapsibleTrigger>
+      </h2>
+      <CollapsibleContent>
+        It asked for a password. <Link href="/help/passwords">About passwords</Link>
+      </CollapsibleContent>
+    </Collapsible>
+  ),
+  play: async ({ canvas, canvasElement }) => {
+    const trigger = canvas.getByRole('button', { name: /Payroll report/ })
+    const arrow = () => {
+      const element = slot(canvasElement, 'collapsible-arrow')
+      return element && getComputedStyle(element).rotate
+    }
+    await expectMeasures(slot(canvasElement, 'collapsible'), { radius: '16px' })
+    // The whole head is the button, up to the edges of the card.
+    await expect(trigger.getBoundingClientRect().width).toBe(slot(canvasElement, 'collapsible')?.getBoundingClientRect().width)
+    await expect(arrow()).toBe('none')
+    await userEvent.tab()
+    await expect(trigger).toHaveFocus()
+    await userEvent.keyboard('{Enter}')
+    await expect(trigger).toHaveAttribute('aria-expanded', 'true')
+    await waitFor(() => expect(arrow()).toBe('180deg'))
+    const link = await canvas.findByRole('link', { name: 'About passwords' })
+    await userEvent.tab()
+    await expect(link).toHaveFocus()
+    await userEvent.click(trigger)
+    await waitFor(() => expect(canvas.queryByRole('link')).toBeNull())
+    await expect(trigger).toHaveAttribute('aria-expanded', 'false')
+  },
+})
+
+/** The raised card in a Midnight view. */
+export const RaisedOnMidnight = Raised.extend({ name: 'Raised on Midnight', globals: { ground: 'night' } })
+
+/** Open, disabled, and one collapsible in another: each arrow follows its own trigger only. */
+export const RaisedStates = meta.story({
+  tags: ['test-only'],
+  name: 'Raised: open, nested and disabled',
+  globals: { viewport: { value: 'w320', isRotated: false } },
+  render: () => (
+    <div className="flex w-72 flex-col gap-4">
+      <Collapsible variant="raised" defaultOpen>
+        <CollapsibleTrigger className="flex items-center justify-between gap-3">
+          Outer <CollapsibleArrow />
+        </CollapsibleTrigger>
+        <CollapsibleContent>
+          <Collapsible variant="plain">
+            <CollapsibleTrigger render={<Button variant="secondary" />}>
+              Inner <CollapsibleArrow />
+            </CollapsibleTrigger>
+            <CollapsibleContent>All data</CollapsibleContent>
+          </Collapsible>
+        </CollapsibleContent>
+      </Collapsible>
+      <Collapsible variant="raised" disabled>
+        <CollapsibleTrigger className="flex items-center justify-between gap-3">
+          Not available <CollapsibleArrow />
+        </CollapsibleTrigger>
+        <CollapsibleContent>Never shown</CollapsibleContent>
+      </Collapsible>
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    const turned = (name: string) => {
+      const arrow = canvas.getByRole('button', { name }).querySelector('[data-slot=collapsible-arrow]')
+      return arrow && getComputedStyle(arrow).rotate
+    }
+    await expect(turned('Outer')).toBe('180deg')
+    await expect(turned('Inner')).toBe('none')
+    await userEvent.click(canvas.getByRole('button', { name: 'Inner' }))
+    await waitFor(() => expect(turned('Inner')).toBe('180deg'))
+    canvas.getByRole('button', { name: 'Not available' }).focus()
+    await userEvent.keyboard('{Enter}')
+    await expect(canvas.queryByText('Never shown')).toBeNull()
+    await expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(320)
   },
 })
 
