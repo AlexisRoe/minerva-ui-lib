@@ -74,7 +74,7 @@ SOFTWARE.
 | --- | --- | --- |
 | `react-day-picker` | Copyright (c) 2014-2026 Giampaolo Bellavite <io@gpbl.dev> and contributors | https://github.com/gpbl/react-day-picker |
 | `date-fns` | Copyright (c) 2021 Sasha Koss and Lesha Koss https://kossnocorp.mit-license.org | https://github.com/date-fns/date-fns |
-| `@date-fns/tz` | Copyright © 2024 Sasha Koss | https://github.com/date-fns/tz |
+| `@date-fns/tz` | Copyright © 2024 Sasha Koss | https://github.com/date-fns/date-fns |
 
 ```
 MIT License
