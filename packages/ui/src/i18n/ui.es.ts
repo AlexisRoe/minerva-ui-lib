@@ -28,6 +28,31 @@ export const uiEs: UiStrings & { readonly activityCalendar: { readonly reports_m
     label: 'Ruta de navegación',
     more: 'Más niveles',
   },
+  chart: {
+    loading: 'Cargando el gráfico',
+    empty: {
+      title: 'Todavía no hay cifras',
+      reason: 'El gráfico empieza con la primera.',
+    },
+    private: {
+      title: 'Oculto por privacidad',
+      reason: 'Este grupo es tan pequeño que una cifra podría señalar a una persona.',
+    },
+    failed: {
+      title: 'No se pudo cargar el gráfico',
+      reason: 'Inténtalo de nuevo en unos minutos.',
+      retry: 'Intentar de nuevo',
+    },
+    numbers: 'Mostrar las cifras',
+    tooMany: 'Un gráfico puede mostrar {{most}} series como máximo, y estas son {{count}}. Por eso aquí están las cifras.',
+    noValue: 'sin valor',
+    sentence: '{{point}}: {{values}}.',
+    value: '{{name}} {{value}}',
+    named: '{{name}}:',
+    goal: 'Objetivo: {{value}}',
+    goalSentence: 'El objetivo es {{value}}.',
+    point: 'Punto {{number}}',
+  },
   combobox: {
     clear: 'Borrar',
     open: 'Mostrar opciones',

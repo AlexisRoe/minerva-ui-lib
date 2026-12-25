@@ -33,6 +33,41 @@ export const uiEn = {
     /** The three dots that stand for levels left out. */
     more: 'More levels',
   },
+  chart: {
+    /** While the figures are on their way. */
+    loading: 'Loading the chart',
+    /** There is nothing to count so far. */
+    empty: {
+      title: 'No figures yet',
+      reason: 'The chart starts with the first one.',
+    },
+    /** The server left the figures out, because the group is too small. */
+    private: {
+      title: 'Hidden for privacy',
+      reason: 'This group is so small that a figure could point to one person.',
+    },
+    failed: {
+      title: 'The chart could not be loaded',
+      reason: 'Try again in a few minutes.',
+      retry: 'Try again',
+    },
+    /** The button that opens the table below a chart. */
+    numbers: 'Show the numbers',
+    /** Above the table that takes the place of a chart with too many datasets. */
+    tooMany: 'A chart can show {{most}} datasets at most, and these are {{count}}. So here are the numbers instead.',
+    /** In place of a figure that nobody counted. */
+    noValue: 'no value',
+    /** One point in words. The values are a list of `value`, or one number. */
+    sentence: '{{point}}: {{values}}.',
+    value: '{{name}} {{value}}',
+    /** The name at the end of a line. The number follows it. */
+    named: '{{name}}:',
+    /** At the dashed line. */
+    goal: 'Goal: {{value}}',
+    goalSentence: 'The goal is {{value}}.',
+    /** A point that came without a name. */
+    point: 'Point {{number}}',
+  },
   combobox: {
     /** The button that empties the field. */
     clear: 'Clear',

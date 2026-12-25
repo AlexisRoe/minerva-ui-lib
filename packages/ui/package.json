@@ -57,6 +57,10 @@
       "types": "./dist/components/card.d.mts",
       "default": "./dist/components/card.mjs"
     },
+    "./components/chart": {
+      "types": "./dist/components/chart.d.mts",
+      "default": "./dist/components/chart.mjs"
+    },
     "./components/checkbox": {
       "types": "./dist/components/checkbox.d.mts",
       "default": "./dist/components/checkbox.mjs"
