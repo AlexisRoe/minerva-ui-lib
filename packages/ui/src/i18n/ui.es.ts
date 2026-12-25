@@ -57,6 +57,10 @@ export const uiEs: UiStrings & { readonly activityCalendar: { readonly reports_m
     clear: 'Borrar',
     open: 'Mostrar opciones',
   },
+  copyButton: {
+    copied: 'Copiado.',
+    failed: 'No se ha copiado. Selecciona el texto y cópialo.',
+  },
   emailSummaryCard: {
     label: 'Correo notificado',
     subject: 'Asunto',

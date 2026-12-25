@@ -74,6 +74,12 @@ export const uiEn = {
     /** The button that opens the list. */
     open: 'Show options',
   },
+  copyButton: {
+    /** Beside the button, and read aloud. */
+    copied: 'Copied.',
+    /** The browser refused. Says how to go on. */
+    failed: 'Not copied. Select the text and copy it.',
+  },
   emailSummaryCard: {
     /** Says that what follows is quoted, and not Minerva speaking. */
     label: 'Reported email',

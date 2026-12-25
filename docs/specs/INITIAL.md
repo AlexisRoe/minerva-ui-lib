@@ -298,7 +298,7 @@ Two points differ from the original, because the platform moved on: `ref` is a n
 
 | Group | Components |
 | --- | --- |
-| Actions | Button (`primary`, `secondary`, `ghost`), IconButton (requires a label), ButtonGroup, Toggle, ToggleGroup |
+| Actions | Button (`primary`, `secondary`, `ghost`), IconButton (requires a label), CopyButton, ButtonGroup, Toggle, ToggleGroup |
 | Forms | Field, Label, Input, InputGroup, Textarea, Select, Combobox, Checkbox, RadioGroup, Switch, Slider, NumberField, SearchField, FileInput |
 | Overlays | Dialog (default and alert), Drawer (all four sides), Popover, Tooltip, DropdownMenu, ContextMenu, Toast |
 | Navigation | Link, Breadcrumb, Tabs, Pagination, NavigationMenu, Sidebar, SkipLink |

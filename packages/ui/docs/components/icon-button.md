@@ -9,6 +9,7 @@ An action shown only as an icon, where the icon is well known and there is no ro
 - Almost always: `Button`, with words. Few icons are understood by everyone.
 - An important or dangerous action: `Button`. It must be named on the screen.
 - Something that stays on or off: `Toggle`.
+- Copying something: `CopyButton` with `iconOnly`, which also says whether it worked.
 
 ## How do I import it?
 

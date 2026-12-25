@@ -32,16 +32,24 @@ import { CodeBlock } from 'minerva-ui-lib/components/code-block'
 | `aria-labelledby` | `string` | | The id of the text that names the lines, instead of `aria-label`. |
 | `children` | `ReactNode` | | The lines, as text. For lines from an email, put each one in an `UntrustedText`. |
 | `wrap` | `boolean` | `false` | Breaks long lines instead of scrolling sideways. For text that people check, where nothing may be hidden at the edge. |
+| `action` | `ReactNode` | | Stands below the lines, outside the grey box: a `CopyButton` for the same text. Not for lines from an email, because it would copy working addresses. |
 | `className` | string or function of state | | Layout only, such as a height: `h-48`. |
 
 <!-- /props -->
 
-Every other `ScrollArea` prop works too. Data attribute: `data-wrap`. It has no colours for syntax and no copy button.
+Every other `ScrollArea` prop works too. Data attribute: `data-wrap`. It has no colours for syntax.
 
 ## How do I adapt it?
 
 1. Show everything without scrolling sideways: `wrap`.
 2. Limit the height: `className="h-48"`. Choose one that cuts through a line, so people see that there is more.
+3. Let people copy the lines: give `action` a [`CopyButton`](copy-button.md) with the same text. It stands below the box, and `className` stays with the box.
+
+   ```tsx
+   <CodeBlock aria-label="Public key" wrap action={<CopyButton value={key}>Copy key</CopyButton>}>
+     {key}
+   </CodeBlock>
+   ```
 
 ## What must stay as it is, and why?
 

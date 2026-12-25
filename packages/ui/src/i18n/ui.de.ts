@@ -55,6 +55,10 @@ export const uiDe: UiStrings = {
     clear: 'Leeren',
     open: 'Optionen anzeigen',
   },
+  copyButton: {
+    copied: 'Kopiert.',
+    failed: 'Nicht kopiert. Markiere den Text und kopiere ihn.',
+  },
   emailSummaryCard: {
     label: 'Gemeldete E-Mail',
     subject: 'Betreff',

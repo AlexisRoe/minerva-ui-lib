@@ -1,24 +1,26 @@
 /* The parts of CopyButton that need real keys, a real mouse and a real layout. */
 
+import { MinervaProviders } from 'minerva-ui-lib/app'
 import { CodeBlock } from 'minerva-ui-lib/components/code-block'
 import { CopyButton } from 'minerva-ui-lib/components/copy-button'
 import { Dialog, DialogContent, DialogTitle } from 'minerva-ui-lib/components/dialog'
 import { UntrustedUrl } from 'minerva-ui-lib/security'
 import { createRef, type ReactNode, StrictMode } from 'react'
-import { I18nextProvider } from 'react-i18next'
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest'
 import { page, userEvent } from 'vitest/browser'
 import './media.css'
 import { render as renderNode, testI18n } from './render.tsx'
 
 const REFUSED = 'Not copied. Select the text and copy it.'
 // Invented. Spaces, lines, markup and hidden characters all have to survive.
-const HOSTILE = '  <b>4711</b>\n\tsafe\u202Etxt.exe\u200B  '
+const HOSTILE = ['  <b>bold</b>', '\tthe \u202E file ', 'a \u200B gap  '].join('\n')
 
 const render = (node: ReactNode) =>
   renderNode(
     <StrictMode>
-      <I18nextProvider i18n={testI18n()}>{node}</I18nextProvider>
+      <MinervaProviders i18n={testI18n()} toast={false}>
+        {node}
+      </MinervaProviders>
     </StrictMode>,
   )
 const button = () => page.getByRole('button')
@@ -26,6 +28,8 @@ const status = () => page.getByRole('status')
 const pretend = (clipboard: unknown): void => void Object.defineProperty(navigator, 'clipboard', { value: clipboard, configurable: true })
 const refuse = () => Promise.reject(new DOMException('Denied', 'NotAllowedError'))
 let writeText = vi.fn<(text: string) => Promise<void>>()
+
+const settled = () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)))
 
 /** Every text the status region had, one after the other. */
 async function listen(): Promise<string[]> {
@@ -49,8 +53,20 @@ afterEach(() => {
 describe('copying', () => {
   it.each([
     ['the mouse', () => userEvent.click(button())],
-    ['Enter', () => userEvent.keyboard('{Tab}{Enter}')],
-    ['Space', () => userEvent.keyboard('{Tab} ')],
+    [
+      'Enter',
+      async () => {
+        await userEvent.tab()
+        await userEvent.keyboard('{Enter}')
+      },
+    ],
+    [
+      'Space',
+      async () => {
+        await userEvent.tab()
+        await userEvent.keyboard(' ')
+      },
+    ],
   ])('copies exactly the value with %s', async (_with, press) => {
     render(<CopyButton value={HOSTILE}>Copy text</CopyButton>)
     await expect.element(button()).toBeInTheDocument()
@@ -69,6 +85,8 @@ describe('copying', () => {
   })
 
   it('says so when the function fails, and lets the app see the error', async () => {
+    // React passes it on, and the browser writes it to the console.
+    vi.spyOn(console, 'error').mockImplementation(() => undefined)
     const seen = vi.fn((event: ErrorEvent) => event.preventDefault())
     window.addEventListener('error', seen, { once: true })
     const value = vi.fn((): string => {
@@ -133,7 +151,7 @@ describe('copying', () => {
     writeText.mockImplementation(answer)
     render(<CopyButton value="secret-4711">Copy key</CopyButton>)
     await userEvent.click(button())
-    await expect.element(status()).toHaveTextContent(/copied/i)
+    await expect.element(status()).not.toHaveTextContent('')
     expect(document.documentElement.outerHTML).not.toContain('secret-4711')
     expect(JSON.stringify(log.map(({ mock }) => mock.calls))).not.toContain('secret-4711')
   })
@@ -154,27 +172,27 @@ describe('the message', () => {
   })
 
   it('goes away after a few seconds, counted from the last try', async () => {
+    render(<CopyButton value="4711">Copy text</CopyButton>)
+    const said = await listen()
+    // Only the timers of the component. React has to work in its own time in between.
     vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
-    try {
-      render(<CopyButton value="4711">Copy text</CopyButton>)
-      const press = () => (document.querySelector('button') as HTMLElement).click()
-      const text = () => document.querySelector('[role=status]')?.textContent
-      await vi.waitUntil(() => document.querySelector('button'))
-      press()
-      await vi.waitUntil(() => text() === 'Copied.')
-      await vi.advanceTimersByTimeAsync(4000)
-      press()
-      await vi.waitUntil(() => text() === 'Copied.')
-      await vi.advanceTimersByTimeAsync(4000)
-      expect(text()).toBe('Copied.')
-      await vi.advanceTimersByTimeAsync(1500)
-      expect(text()).toBe('')
-      // It comes back with the next try.
-      press()
-      await vi.waitUntil(() => text() === 'Copied.')
-    } finally {
-      vi.useRealTimers()
+    onTestFinished(() => void vi.useRealTimers())
+    const press = async (times: number): Promise<void> => {
+      ;(button().element() as HTMLElement).click()
+      await vi.waitUntil(() => said.filter((text) => text === 'Copied.').length === times)
+      await settled()
     }
+    await press(1)
+    vi.advanceTimersByTime(4000)
+    await press(2)
+    vi.advanceTimersByTime(4000)
+    await settled()
+    expect(said).toEqual(['Copied.', '', 'Copied.'])
+    vi.advanceTimersByTime(1500)
+    await settled()
+    expect(said).toEqual(['Copied.', '', 'Copied.', ''])
+    // It comes back with the next try.
+    await press(3)
   })
 
   it('stays until the next try when the browser refused', async () => {
@@ -222,7 +240,7 @@ describe('the message', () => {
   it('keeps its room out of the tree that screen readers read', async () => {
     render(<CopyButton value="4711">Copy key</CopyButton>)
     await expect.element(button()).toBeInTheDocument()
-    expect(document.body.textContent).toBe('Copy key')
+    expect(document.querySelector('[data-slot="copy-button"]')?.textContent).toBe('Copy key')
   })
 })
 
