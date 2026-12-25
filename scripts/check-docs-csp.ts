@@ -77,6 +77,9 @@ try {
       for (const story of ['six-datasets', 'bars-side-by-side', 'kinds', 'in-table', 'in-card']) {
         await visit(browser, storyPath('components-chart', story), (page) => page.locator('[data-slot=chart-figure], [data-slot=sparkline]').first().waitFor())
       }
+      for (const story of ['comparison', 'scale', 'crowded']) {
+        await visit(browser, storyPath('minerva-metricsbar', story), (page) => page.locator('[data-slot=metrics-bar-fill]').waitFor())
+      }
       await visit(browser, storyPath('components-spinner', 'on-paper'), (page) => page.getByRole('status').first().waitFor())
       await visit(browser, storyPath('components-skeleton', 'on-paper'), (page) => page.getByRole('status').waitFor())
       await visit(browser, storyPath('components-separator', 'on-paper'), (page) => page.getByRole('separator').first().waitFor())

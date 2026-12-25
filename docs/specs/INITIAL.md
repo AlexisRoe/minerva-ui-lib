@@ -333,6 +333,7 @@ Measurements live in each component's code and are tested by its stories. Its ru
 | StatCard | `/minerva` | Totals of teams. No employee name. |
 | Insights | `/minerva` | One to four figures, each with an optional trend line and its words. No verdict. Totals of teams, no employee name. |
 | MetricsRow | `/minerva` | Two to four figures, as a `<dl>`. Totals of teams, no employee name. |
+| MetricsBar, MetricsList, MetricsComparison | `/minerva` | One value between landmarks. The list carries the information, the scale is hidden from screen readers. |
 | WorkflowSteps | `/minerva` | An ordered list. States in words. |
 | BottomNav | `/minerva` | Three to five places with labels. No hard-coded routes. |
 | GridRails, SectionRule | `/minerva` | Lines and corner crosses, `aria-hidden` |
