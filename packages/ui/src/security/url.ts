@@ -5,6 +5,7 @@
  * the platform's URL parser, so the host shown is the one a browser would resolve, after
  * backslashes, case, dot segments and numeric IP forms are normalised.
  */
+import { hiddenCharacters } from './characters.ts'
 
 /** Schemes whose host the URL parser normalises and encodes as Punycode. */
 const HOST_SCHEMES: ReadonlySet<string> = /* @__PURE__ */ new Set(['http:', 'https:', 'ws:', 'wss:', 'ftp:'])
@@ -43,6 +44,8 @@ export interface UrlAnalysis {
   parts: UrlParts | undefined
   /** Whether the host has a non-ASCII label, now shown in Punycode. */
   punycode: boolean
+  /** Whether the address held characters nobody sees that `parts` and `defanged` leave out. White space around it does not count. */
+  hiddenLeftOut: boolean
   /** The address as `hxxps://example[.]com/path`, safe to paste into a ticket or chat. Undefined without `parts`. */
   defanged: string | undefined
 }
@@ -67,13 +70,48 @@ function defangScheme(scheme: string): string {
   return scheme.replace(/^http/i, 'hxxp').replace(/^ftp/i, 'fxp').replace(/^ws/i, 'wxs')
 }
 
+/** Whether a host means the same to the browser, such as `example.com` with and without a soft hyphen. */
+function isSameHost(host: string, hostname: string): boolean {
+  try {
+    return new URL(`http://${host}`).hostname === hostname
+  } catch {
+    return false
+  }
+}
+
+/** Any hidden character in the form the URL parser gives it outside the host. */
+const ENCODED = '%E2%80%8B'
+
+/**
+ * Whether the URL parser dropped a hidden character without a trace. What it keeps in a coded form,
+ * such as `%E2%80%8B` in the path or a joiner in Punycode, is not left out.
+ */
+function leavesOutHidden(input: string, { url, hadScheme }: { url: URL; hadScheme: boolean }): boolean {
+  // Around the address: `trim` takes U+FEFF for white space, and the parser drops control characters.
+  const text = input.trim()
+  const start = input.slice(0, input.length - input.trimStart().length)
+  const end = input.slice(input.trimEnd().length)
+  if (`${start}${end}`.includes('\uFEFF') || text.charAt(0) < ' ' || text.charAt(text.length - 1) < ' ') return true
+  // Anywhere inside: the parser drops these three.
+  if (/[\t\n\r]/.test(text)) return true
+  if (hiddenCharacters(text).length === 0 && !text.includes('%')) return false
+
+  const [, authority = '', rest = ''] = /^[\\/]*([^\\/?#]*)(.*)$/su.exec(hadScheme ? text.slice(text.indexOf(':') + 1) : text) ?? []
+  // In the host: the parser reads encoded characters too. It refuses a broken encoding, so this one can be decoded.
+  const host = decodeURIComponent(authority.slice(authority.lastIndexOf('@') + 1))
+  if ([...new Set(hiddenCharacters(host))].some((char) => isSameHost(host.replaceAll(char, ''), url.hostname))) return true
+  // In the path: everything is kept, except in a folder that `..` takes back.
+  const encoded = [...new Set(hiddenCharacters(rest))].reduce((path, char) => path.replaceAll(char, ENCODED), rest)
+  return encoded.split(ENCODED).length > new URL(`http://host${encoded}`).href.split(ENCODED).length
+}
+
 /**
  * Finds out where an address would really lead, for people who have to judge it.
  * @param input - the address as it arrived
  */
 export function analyseUrl(input: string): UrlAnalysis {
   const parsed = parse(input.trim())
-  if (!parsed) return { parts: undefined, punycode: false, defanged: undefined }
+  if (!parsed) return { parts: undefined, punycode: false, hiddenLeftOut: false, defanged: undefined }
 
   const { url, hadScheme } = parsed
   const userinfo = url.password ? `${url.username}:${url.password}` : url.username
@@ -95,5 +133,5 @@ export function analyseUrl(input: string): UrlAnalysis {
     parts.rest,
   ].join('')
 
-  return { parts, punycode, defanged }
+  return { parts, punycode, hiddenLeftOut: leavesOutHidden(input, parsed), defanged }
 }

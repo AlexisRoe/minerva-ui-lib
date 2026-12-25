@@ -406,6 +406,36 @@ describe('UntrustedUrl', () => {
     expect(html).not.toContain('<script')
   })
 
+  const HIDDEN_NOTE = 'This address contained hidden characters. They are left out here.'
+
+  it('says that hidden characters were left out, after the address and before the button', () => {
+    const html = render(<UntrustedUrl url={'https://exam\u200Bple.com/login'} />)
+    expect(host(html)).toBe('example.com')
+    expect(html).not.toMatch(INVISIBLE)
+    expect(html).toMatch(new RegExp(`</bdi>.*${HIDDEN_NOTE}.*Copy address`, 's'))
+  })
+
+  it('says both about a look-alike with a hidden character', () => {
+    const html = render(<UntrustedUrl url={'https://p\u0430y\u00ADpal.com/'} />)
+    expect(host(html)).toBe('xn--pypal-4ve.com')
+    expect(html).toMatch(new RegExp(`Punycode.*${HIDDEN_NOTE}`, 's'))
+  })
+
+  it.each([
+    ['an ordinary address', ' https://example.com/ '],
+    ['a hidden character in the path, shown in its coded form', 'https://example.com/a\u200Bb'],
+    ['text that is not an address, shown with a marker', `javascript:${PAYLOAD}\u200B`],
+  ])('says nothing about hidden characters left out for %s', (_name, url) => {
+    expect(render(<UntrustedUrl url={url} />)).not.toContain('left out')
+  })
+
+  it('reads a long address full of hidden characters in linear time', () => {
+    const start = performance.now()
+    render(<UntrustedUrl url={`https://${'@'.repeat(50_000)}exam\u2800ple.com/${'a\u200B/../'.repeat(20_000)}`} />)
+    render(<UntrustedUrl url={`https://${'a\u200B.'.repeat(20_000)}example.com/`} />)
+    expect(performance.now() - start).toBeLessThan(2000)
+  })
+
   it('reads a long run of dots and punctuation in linear time (CodeQL js/polynomial-redos)', () => {
     const start = performance.now()
     render(<UntrustedUrl url={`${'!.'.repeat(50_000)}@`} />)

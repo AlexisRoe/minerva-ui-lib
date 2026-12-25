@@ -187,6 +187,7 @@ export const uiEn = {
     truncated: 'Shortened: showing {{shown}} of {{total}} characters.',
     url: {
       punycode: 'International address, shown in its coded form (Punycode).',
+      hiddenLeftOut: 'This address contained hidden characters. They are left out here.',
       copy: 'Copy address',
       copied: 'Copied in a form that does not open as a link.',
       copyFailed: 'Could not copy. Select the address and copy it by hand.',
