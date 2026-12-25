@@ -89,7 +89,7 @@ function App() {
 ```
 
 - `data-ground="system"` gives the page the colours of the system as soon as the stylesheet is there. The hook then replaces it with `paper` or `night`.
-- The `meta` line is for the moment before the stylesheet. The browser itself then shows a dark empty page.
+- The `meta` line is for a page whose stylesheet doesn't arrive. The browser then shows a dark empty page instead of a white one.
 - **Don't use one without the hook.** The focus ring of the dark ground, for example, needs `night`.
 
 The colour of the browser's own bar needs no hook either:
