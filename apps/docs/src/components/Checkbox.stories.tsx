@@ -64,7 +64,7 @@ export const Several = meta.story({
   name: 'Several choices',
   render: () => (
     <fieldset className="flex w-72 flex-col gap-3 rounded-xl bg-card p-6 shadow-card">
-      <legend className="contents font-body text-label font-light">Who gets the summary?</legend>
+      <legend className="contents font-body text-label font-normal">Who gets the summary?</legend>
       <Field name="administrators">
         <FieldLabel className="flex items-center gap-2">
           <Checkbox defaultChecked />

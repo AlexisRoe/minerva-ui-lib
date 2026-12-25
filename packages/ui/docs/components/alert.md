@@ -41,7 +41,7 @@ Props of `Alert`:
 
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
-| `variant` | `'default' \| 'info' \| 'warning' \| 'error'` | `'default'` | What kind of message it is. Never for the verdict on an email. |
+| `variant` | `'default' \| 'info' \| 'warning' \| 'error' \| 'suspicious'` | `'default'` | What kind of message it is. `suspicious` is for something that may be an attack, and always says so in words. |
 | `icon` | `ReactNode` | | Another icon in place of the variant's own, or `null` for none. |
 | `role` | `AriaRole` | `'alert'` | How screen readers announce it. `alert` interrupts when it appears, `status` waits until the reader has finished, and `note` announces nothing, for text that is there from the start. |
 

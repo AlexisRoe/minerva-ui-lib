@@ -28,7 +28,7 @@ import { Text } from 'minerva-ui-lib/components/text'
 
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
-| `size` | `'quote' \| 'lead' \| 'body' \| 'label' \| 'caption'` | `'body'` | `lead` 18px, `body` 16px, `label` 14px and `caption` 12px, always at weight 300. `quote` 24px, at weight 600, for one highlighted sentence. |
+| `size` | `'quote' \| 'lead' \| 'body' \| 'label' \| 'caption'` | `'body'` | `lead` 18px, `body` 16px, `label` 14px and `caption` 12px, always at weight 400. `quote` 24px, at weight 900, for one highlighted sentence. |
 | `render` | element or function | | Renders another element, such as `<span>`. |
 
 <!-- /props -->

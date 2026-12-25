@@ -53,7 +53,7 @@ export function ActivityDayCell({ date, reports, selected = false, onSelect, cla
         if (!event.defaultPrevented) onSelect?.(date)
       },
       className: cn(
-        'flex min-h-11 w-full min-w-6 flex-col items-center rounded-sm p-1 font-interface text-label leading-4 font-medium tracking-normal text-foreground',
+        'flex min-h-11 w-full min-w-6 flex-col items-center rounded-sm p-1 font-interface text-label leading-4 font-bold tracking-normal text-foreground',
         'data-reports:bg-day-reports data-selected:bg-day-selected data-selected:text-day-selected-ink',
         onSelect && 'cursor-pointer',
         className,
@@ -63,7 +63,7 @@ export function ActivityDayCell({ date, reports, selected = false, onSelect, cla
           <span className="sr-only">{t('activityCalendar.day', { date: long, reports: t('activityCalendar.reports', { count: reports }) })}</span>
           <span aria-hidden="true">{day.getUTCDate()}</span>
           {reports > 0 && (
-            <span aria-hidden="true" data-slot="activity-day-cell-count" className="font-body text-caption font-light">
+            <span aria-hidden="true" data-slot="activity-day-cell-count" className="font-body text-caption font-normal">
               {reports}
             </span>
           )}
@@ -137,7 +137,7 @@ export function ActivityCalendar({ month, totals, selected, onSelectedChange, we
   return (
     <div data-slot="activity-calendar" className={cn('flex min-w-0 flex-col gap-3 text-foreground', className)} {...props}>
       <table className="w-full table-fixed border-separate border-spacing-0.5">
-        <caption className="pb-3 text-left font-body text-label font-light">{format({ month: 'long', year: 'numeric' }).format(parse(`${month}-01`))}</caption>
+        <caption className="pb-3 text-left font-body text-label font-normal">{format({ month: 'long', year: 'numeric' }).format(parse(`${month}-01`))}</caption>
         <thead>
           <tr>
             {Array.from({ length: 7 }, (_, column) => {
@@ -148,7 +148,7 @@ export function ActivityCalendar({ month, totals, selected, onSelectedChange, we
                   key={day.getTime()}
                   scope="col"
                   data-slot="activity-weekday"
-                  className="pb-1 font-interface text-label font-light tracking-normal text-weekday-ink"
+                  className="pb-1 font-interface text-label font-normal tracking-normal text-weekday-ink"
                 >
                   <span className="sr-only">{format({ weekday: 'long' }).format(day)}</span>
                   <span aria-hidden="true">{format({ weekday: 'short' }).format(day)}</span>
@@ -186,7 +186,7 @@ export function ActivityCalendar({ month, totals, selected, onSelectedChange, we
           ))}
         </tbody>
       </table>
-      <p data-slot="activity-calendar-summary" role="status" className="font-body text-label font-light">
+      <p data-slot="activity-calendar-summary" role="status" className="font-body text-label font-normal">
         {summary}
       </p>
     </div>

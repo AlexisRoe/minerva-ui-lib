@@ -66,7 +66,7 @@ async function check(canvasElement: HTMLElement): Promise<void> {
 export const WithName = meta.story({
   name: 'Beside a name',
   render: () => (
-    <div className="flex items-center gap-2.5 font-body text-label font-light">
+    <div className="flex items-center gap-2.5 font-body text-label font-normal">
       <Avatar>
         <AvatarImage src={picture} alt="" />
         <AvatarFallback aria-hidden="true">AM</AvatarFallback>
@@ -93,7 +93,7 @@ export const Initials = meta.story({
 export const NoInitials = meta.story({
   name: 'Without initials',
   render: () => (
-    <div className="flex items-center gap-2.5 font-body text-label font-light">
+    <div className="flex items-center gap-2.5 font-body text-label font-normal">
       <Avatar>
         <AvatarFallback />
       </Avatar>
@@ -124,7 +124,7 @@ export const Sizes = meta.story({
 export const SeveralPeople = meta.story({
   name: 'Group',
   render: () => (
-    <div className="flex items-center gap-2.5 font-body text-label font-light">
+    <div className="flex items-center gap-2.5 font-body text-label font-normal">
       <AvatarGroup aria-hidden="true">
         <Avatar>
           <AvatarFallback>AM</AvatarFallback>

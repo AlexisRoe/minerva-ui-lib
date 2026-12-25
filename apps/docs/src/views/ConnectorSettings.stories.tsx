@@ -10,7 +10,7 @@ import { expect, userEvent, within } from 'storybook/test'
 import preview from '../../.storybook/preview.tsx'
 import { expectView, onPaper, PageFrame, viewParameters } from './frame.tsx'
 
-const meta = preview.meta({ title: 'Views/Connector settings', parameters: { grounds: ['paper'], ...viewParameters } })
+const meta = preview.meta({ title: 'Views/Connector settings', parameters: { grounds: ['paper', 'night'], ...viewParameters } })
 
 function Setting({ label, description, initial }: { label: string; description: string; initial: boolean }) {
   const [on, setOn] = useState(initial)

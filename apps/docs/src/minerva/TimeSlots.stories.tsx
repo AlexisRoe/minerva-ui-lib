@@ -16,7 +16,7 @@ export const OnPaper = meta.story({
   globals: { ground: 'paper' },
   render: () => (
     <form className="flex max-w-72 flex-col gap-2">
-      <p id="times-day" className="font-body text-label font-medium">
+      <p id="times-day" className="font-body text-label font-bold">
         Thu 22
       </p>
       <TimeSlots

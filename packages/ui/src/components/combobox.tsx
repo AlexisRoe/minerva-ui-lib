@@ -3,6 +3,7 @@ import { Check, ChevronDown, X } from 'lucide-react'
 import type { ComponentProps, ReactElement } from 'react'
 import { useTranslation } from 'react-i18next'
 import { cn, withClassName } from '../lib/cn.ts'
+import { nameClass } from '../lib/label.ts'
 
 /*
  * Adapted from shadcn's base-nova Combobox (shadcn 4.24.1). Changes from shadcn:
@@ -83,7 +84,7 @@ export function ComboboxInput({ className, showClear = false, ...props }: Combob
         className={cn(
           'w-full min-w-0 rounded-lg border border-input bg-card py-1.25 pl-3',
           showClear ? 'pr-18 pointer-coarse:pr-24' : 'pr-10 pointer-coarse:pr-12',
-          'font-body text-body font-light text-card-foreground placeholder:text-muted-foreground',
+          'font-body text-body font-normal text-card-foreground placeholder:text-muted-foreground',
           'min-h-6 pointer-coarse:min-h-11 data-disabled:opacity-50',
         )}
         {...props}
@@ -91,7 +92,7 @@ export function ComboboxInput({ className, showClear = false, ...props }: Combob
       <span className="absolute inset-y-0 right-1 flex items-center">
         {showClear ? (
           <ComboboxPrimitive.Clear data-slot="combobox-clear" aria-label={t('combobox.clear')} className={iconButton}>
-            <X aria-hidden="true" focusable="false" strokeWidth={1.5} absoluteStrokeWidth className="size-4" />
+            <X aria-hidden="true" focusable="false" strokeWidth={2} absoluteStrokeWidth className="size-4" />
           </ComboboxPrimitive.Clear>
         ) : null}
         {/* Inside a Field, Base UI gives this button the field's label and invalid state. It has its own
@@ -102,7 +103,7 @@ export function ComboboxInput({ className, showClear = false, ...props }: Combob
           aria-labelledby={undefined}
           className={cn(iconButton, 'not-focus-visible:shadow-none')}
         >
-          <ChevronDown aria-hidden="true" focusable="false" strokeWidth={1.5} absoluteStrokeWidth className="size-4" />
+          <ChevronDown aria-hidden="true" focusable="false" strokeWidth={2} absoluteStrokeWidth className="size-4" />
         </ComboboxPrimitive.Trigger>
       </span>
     </ComboboxPrimitive.InputGroup>
@@ -141,7 +142,7 @@ export function ComboboxContent({
           className={withClassName(
             cn(
               'w-(--anchor-width) max-w-(--available-width) origin-(--transform-origin) overflow-hidden',
-              'rounded-lg bg-popover [--behind:var(--popover)] text-popover-foreground shadow-card ring-1 ring-border',
+              'rounded-lg bg-popover [--behind:var(--popover)] text-popover-foreground shadow-raised ring-1 ring-border',
               'transition-[opacity,scale] duration-120 data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0',
             ),
             className,
@@ -192,7 +193,7 @@ export function ComboboxItem({ className, children, ...props }: ComboboxItemProp
       className={withClassName(
         cn(
           'relative flex w-full cursor-default items-center gap-2 rounded-md py-1.5 pr-8 pl-2 select-none pointer-coarse:min-h-11',
-          'font-body text-body font-light data-disabled:pointer-events-none data-disabled:opacity-50',
+          'font-body text-body font-normal data-disabled:pointer-events-none data-disabled:opacity-50',
           'outline-ring data-highlighted:bg-accent data-highlighted:[--muted-foreground:var(--accent-foreground)] data-highlighted:outline-2 data-highlighted:-outline-offset-2',
         ),
         className,
@@ -201,7 +202,7 @@ export function ComboboxItem({ className, children, ...props }: ComboboxItemProp
     >
       <span className="min-w-0 flex-1">{children}</span>
       <ComboboxPrimitive.ItemIndicator className="absolute right-2 flex size-4 items-center justify-center">
-        <Check aria-hidden="true" focusable="false" strokeWidth={1.5} absoluteStrokeWidth className="size-4" />
+        <Check aria-hidden="true" focusable="false" strokeWidth={2} absoluteStrokeWidth className="size-4" />
       </ComboboxPrimitive.ItemIndicator>
     </ComboboxPrimitive.Item>
   )
@@ -218,7 +219,7 @@ export function ComboboxEmpty({ className, ...props }: ComboboxEmptyProps): Reac
   return (
     <ComboboxPrimitive.Empty
       data-slot="combobox-empty"
-      className={withClassName('px-3 py-2 font-body text-label font-light text-muted-foreground empty:p-0', className)}
+      className={withClassName('px-3 py-2 font-body text-label font-normal text-muted-foreground empty:p-0', className)}
       {...props}
     />
   )
@@ -249,7 +250,7 @@ export function ComboboxLabel({ className, ...props }: ComboboxLabelProps): Reac
   return (
     <ComboboxPrimitive.GroupLabel
       data-slot="combobox-label"
-      className={withClassName('px-2 py-1.5 font-body text-caption font-light text-muted-foreground', className)}
+      className={withClassName(`${nameClass} px-2 py-1.5 text-muted-foreground`, className)}
       {...props}
     />
   )

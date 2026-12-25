@@ -28,7 +28,7 @@ import { EyebrowPill } from 'minerva-ui-lib/minerva/eyebrow-pill'
 
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
-| `variant` | `'default' \| 'sunken'` | `'default'` | `default` is white. `sunken` is one step darker, for a pill on a white card. |
+| `variant` | `'default' \| 'sunken'` | `'default'` | `default` starts with a small square. `sunken` has an edge instead, for a name inside a card. |
 | `render` | element or function | | Renders another element, such as a `Link`. |
 
 <!-- /props -->

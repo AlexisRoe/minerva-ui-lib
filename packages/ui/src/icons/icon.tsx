@@ -34,7 +34,7 @@ export function Icon({
       data-slot="icon"
       {...props}
       size={size}
-      strokeWidth={1.5}
+      strokeWidth={2}
       absoluteStrokeWidth
       focusable="false"
       {...(label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': true })}

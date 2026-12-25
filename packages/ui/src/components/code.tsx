@@ -17,7 +17,10 @@ export function Code({ className, ...props }: CodeProps): ReactElement {
   return (
     <code
       data-slot="code"
-      className={cn('wrap-anywhere rounded-sm bg-(--secondary-on-card) box-decoration-clone px-1 py-0.5 font-mono text-mono font-semibold', className)}
+      className={cn(
+        'wrap-anywhere rounded-sm bg-(--secondary-on-card) box-decoration-clone px-1 py-0.5 font-mono tracking-normal normal-case text-mono font-normal',
+        className,
+      )}
       {...props}
     />
   )

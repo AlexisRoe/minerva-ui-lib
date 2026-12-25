@@ -22,7 +22,7 @@ export function CloseButton(props: CloseButtonProps): ReactElement {
   return (
     // Without the providers it shows the key, as every other missing translation does.
     <IconButton aria-label={label ?? 'overlay.close'} {...props}>
-      <X aria-hidden="true" strokeWidth={1.5} absoluteStrokeWidth />
+      <X aria-hidden="true" strokeWidth={2} absoluteStrokeWidth />
     </IconButton>
   )
 }

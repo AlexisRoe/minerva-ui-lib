@@ -65,10 +65,8 @@ export function PaginationLink({ className, isActive = false, ...props }: Pagina
       data-active={isActive ? '' : undefined}
       aria-current={isActive ? 'page' : undefined}
       className={cn(
-        buttonVariants({ variant: isActive ? 'secondary' : 'ghost' }),
+        buttonVariants({ variant: isActive ? 'primary' : 'secondary' }),
         'min-w-9 px-2 tabular-nums no-underline pointer-coarse:min-w-11',
-        // The outline and the heavier numeral mark the page without relying on the fill.
-        isActive && 'font-medium ring-1 ring-border',
         className,
       )}
       {...props}
@@ -93,7 +91,7 @@ export function PaginationPrevious({ className, text, ...props }: PaginationStep
   const { t } = useTranslation('ui')
   return (
     <PaginationLink aria-label={t('pagination.previousPage')} rel="prev" className={cn('sm:pr-3', className)} {...props}>
-      <ChevronLeft aria-hidden="true" className="rtl:rotate-180" />
+      <ChevronLeft strokeWidth={2} absoluteStrokeWidth aria-hidden="true" className="rtl:rotate-180" />
       <span className="hidden sm:block">{text ?? t('pagination.previous')}</span>
     </PaginationLink>
   )
@@ -108,7 +106,7 @@ export function PaginationNext({ className, text, ...props }: PaginationStepProp
   return (
     <PaginationLink aria-label={t('pagination.nextPage')} rel="next" className={cn('sm:pl-3', className)} {...props}>
       <span className="hidden sm:block">{text ?? t('pagination.next')}</span>
-      <ChevronRight aria-hidden="true" className="rtl:rotate-180" />
+      <ChevronRight strokeWidth={2} absoluteStrokeWidth aria-hidden="true" className="rtl:rotate-180" />
     </PaginationLink>
   )
 }

@@ -1,4 +1,3 @@
-import { useGround } from 'minerva-ui-lib/app'
 import { Button } from 'minerva-ui-lib/components/button'
 import { Code } from 'minerva-ui-lib/components/code'
 import { DescriptionDetails, DescriptionItem, DescriptionList, DescriptionTerm } from 'minerva-ui-lib/components/description-list'
@@ -11,7 +10,7 @@ import { expect, screen, userEvent, waitFor, within } from 'storybook/test'
 import preview from '../../.storybook/preview.tsx'
 import { type Email, expectView, hostile, onMidnight, PageFrame, parcel, useUndoToast, viewParameters } from './frame.tsx'
 
-const meta = preview.meta({ title: 'Views/Inspect an email', parameters: { grounds: ['night'], ...viewParameters } })
+const meta = preview.meta({ title: 'Views/Inspect an email', parameters: { grounds: ['paper', 'night'], ...viewParameters } })
 
 interface Finding {
   label: string
@@ -98,7 +97,6 @@ function Decision({ email, findings }: { email: Email; findings: Finding[] }) {
 }
 
 function View({ hostile: isHostile = false }: { hostile?: boolean }) {
-  useGround('night')
   return (
     <PageFrame current="/inspect">
       <Decision email={isHostile ? hostile : parcel} findings={isHostile ? hostileFindings : parcelFindings} />

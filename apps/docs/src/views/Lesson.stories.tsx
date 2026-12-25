@@ -7,7 +7,7 @@ import { TopicTile, TopicTileIcon, TopicTileTitle } from 'minerva-ui-lib/minerva
 import preview from '../../.storybook/preview.tsx'
 import { expectView, onPaper, PageFrame, viewParameters } from './frame.tsx'
 
-const meta = preview.meta({ title: 'Views/Lesson (concept)', parameters: { grounds: ['paper'], ...viewParameters } })
+const meta = preview.meta({ title: 'Views/Lesson (concept)', parameters: { grounds: ['paper', 'night'], ...viewParameters } })
 
 const steps = [
   { title: 'Read the address, not the name', text: 'Anyone can choose a display name. The address behind it shows where the email comes from.' },

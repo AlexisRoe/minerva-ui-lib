@@ -8,10 +8,9 @@ export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'destructive'
 
 /*
  * Adapted from shadcn's base-nova Button (shadcn 4.24.1). Every colour, radius and shadow is a
- * Minerva token. Fills are semantic variables, so the same variant is the Ink button on Paper and
- * the violet CTA on Midnight (DESIGN.md, Colour). Focus comes from the base layer in
+ * Minerva token. Fills are semantic variables, so the same variant is black on the light ground and
+ * white on the dark one. Labels are bold capitals (ADR 0043). Focus comes from the base layer in
  * styles.css; never set outline-none here.
- *
  */
 
 /**
@@ -21,16 +20,16 @@ export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'destructive'
  */
 export const buttonVariants: (props?: { variant?: ButtonVariant | undefined }) => string = cva(
   [
-    'inline-flex shrink-0 items-center justify-center gap-2 rounded-lg px-3 py-2 whitespace-nowrap select-none',
-    'font-body text-label font-light',
+    'inline-flex shrink-0 items-center justify-center gap-2 rounded-lg px-4 py-2 whitespace-nowrap select-none',
+    'font-body text-caption leading-5 font-bold tracking-wide uppercase no-underline',
     // shadcn's interaction: the fill changes on hover, and the button moves down 1px while pressed.
     // Each fill sits on its flat colour, so the hover colour fades in without passing through
     // transparent. Reduced motion keeps the button still.
     'cursor-pointer transition-[color,background-color,translate] duration-120 active:not-aria-[haspopup]:translate-y-px motion-reduce:active:translate-y-0',
     // 24px is the minimum target; main touch actions get 44px on a coarse pointer (spec 6.1, rule 5).
     'min-h-6 pointer-coarse:min-h-11',
-    // The night focus ring is a box shadow in the base layer. The fill's inset shadow would replace
-    // it, so the button sets the ring itself.
+    // The dark focus ring is a box shadow in the base layer. The ring of `secondary` would replace
+    // it, so the button sets it itself.
     'in-data-[ground=night]:focus-visible:shadow-focus-ring-night',
     'data-disabled:pointer-events-none data-disabled:opacity-50',
     '[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*=size-])]:size-4',
@@ -38,13 +37,10 @@ export const buttonVariants: (props?: { variant?: ButtonVariant | undefined }) =
   {
     variants: {
       variant: {
-        // shadcn: hover:bg-primary/80. The gradient gives way to the flat colour at 80%.
-        primary: 'bg-primary [background-image:var(--primary-fill)] text-primary-foreground shadow-primary-inset hover:bg-primary/80 hover:bg-none',
-        // White with an Ink border on Paper, Night Card with a white one on Midnight, where a
-        // white button would outshine the violet one. The border is an
-        // inset ring, so the button is as high as the others. shadcn: mixed with 5% of the ink on hover.
-        secondary:
-          'bg-secondary text-secondary-foreground ring-1 ring-foreground ring-inset hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)]',
+        // shadcn: hover:bg-primary/80.
+        primary: 'bg-primary text-primary-foreground hover:bg-primary/80',
+        // The border is an inset ring, so the button is as high as the others.
+        secondary: 'bg-secondary text-secondary-foreground ring-1 ring-foreground ring-inset hover:bg-accent',
         // A flat red with a label that reads on each ground (ADR 0024). Hover mixes in the ink, not
         // transparency: at 80% the label would lose contrast.
         destructive: 'bg-destructive text-destructive-foreground hover:bg-[color-mix(in_oklab,var(--destructive),var(--foreground)_10%)]',

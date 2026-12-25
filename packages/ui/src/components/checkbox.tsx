@@ -67,8 +67,8 @@ export function Checkbox({ className, ...props }: CheckboxProps): ReactElement {
   return (
     <CheckboxPrimitive.Root data-slot="checkbox" className={withClassName(checkboxClasses, className)} {...props}>
       <CheckboxPrimitive.Indicator data-slot="checkbox-indicator" className="grid place-content-center">
-        <Check aria-hidden="true" focusable="false" strokeWidth={1.5} absoluteStrokeWidth className="size-3.5 group-data-indeterminate/checkbox:hidden" />
-        <Minus aria-hidden="true" focusable="false" strokeWidth={1.5} absoluteStrokeWidth className="hidden size-3.5 group-data-indeterminate/checkbox:block" />
+        <Check aria-hidden="true" focusable="false" strokeWidth={2} absoluteStrokeWidth className="size-3.5 group-data-indeterminate/checkbox:hidden" />
+        <Minus aria-hidden="true" focusable="false" strokeWidth={2} absoluteStrokeWidth className="hidden size-3.5 group-data-indeterminate/checkbox:block" />
       </CheckboxPrimitive.Indicator>
     </CheckboxPrimitive.Root>
   )

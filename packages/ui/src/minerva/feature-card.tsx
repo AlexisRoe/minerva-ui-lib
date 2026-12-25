@@ -4,8 +4,8 @@ import { cn } from '../lib/cn.ts'
 import { descriptionClass } from '../lib/overlay.tsx'
 
 /*
- * 32px between the copy and the product view, and a heading that differs
- * from its paragraph by ink and not by weight. For a card with actions, use Card.
+ * 32px between the copy and the product view, and a heading in the
+ * display style. For a card with actions, use Card.
  */
 
 /** Every prop of `<div>`. */
@@ -19,7 +19,7 @@ export function FeatureCard({ className, ...props }: FeatureCardProps): ReactEle
   return (
     <div
       data-slot="feature-card"
-      className={cn('flex min-w-0 flex-col gap-8 rounded-xl bg-card [--behind:var(--card)] p-6 text-card-foreground shadow-card', className)}
+      className={cn('flex min-w-0 flex-col gap-8 rounded-xl bg-card [--behind:var(--card)] p-6 text-card-foreground ring-1 ring-border', className)}
       {...props}
     />
   )
@@ -44,7 +44,7 @@ export type FeatureCardTitleProps = useRender.ComponentProps<'div'>
  * @renders `<div>`
  */
 export function FeatureCardTitle({ className, render, ref, ...props }: FeatureCardTitleProps): ReactElement | null {
-  const titleProps = { 'data-slot': 'feature-card-title', ...props, className: cn('font-body text-lead font-light', className) }
+  const titleProps = { 'data-slot': 'feature-card-title', ...props, className: cn('font-display text-title font-black', className) }
   return useRender({ defaultTagName: 'div', render, ref, props: titleProps })
 }
 

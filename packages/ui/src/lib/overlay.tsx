@@ -14,28 +14,28 @@ export const backdropClass: string = cn('fixed inset-0 z-50 bg-overlay', fade)
 /** A panel in the middle of the window. */
 export const panelClass: string = cn(
   'fixed top-1/2 left-1/2 z-50 grid w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 gap-4',
-  'rounded-xl bg-popover [--behind:var(--popover)] p-6 text-popover-foreground shadow-card',
+  'rounded-xl bg-popover [--behind:var(--popover)] p-6 text-popover-foreground shadow-raised ring-2 ring-border',
   fadeAndZoom,
 )
 
 /** A small panel next to what opened it. */
 export const popupClass: string = cn(
-  'origin-(--transform-origin) rounded-lg bg-popover [--behind:var(--popover)] text-popover-foreground shadow-card ring-1 ring-border',
+  'origin-(--transform-origin) rounded-lg bg-popover [--behind:var(--popover)] text-popover-foreground shadow-raised ring-1 ring-border',
   fadeAndZoom,
 )
 
 /** Title and description of a panel. */
 export const headerClass = 'flex flex-col gap-2'
-/** The actions of a panel. The last one is the main one. */
-export const footerClass = 'flex flex-col-reverse gap-2.5 sm:flex-row sm:justify-end'
+/** The actions of a panel, under a line. The last one is the main one. */
+export const footerClass = '-mx-6 mt-2 flex flex-col-reverse gap-2.5 border-t border-border px-6 pt-6 sm:flex-row sm:justify-end'
 /** The title of a panel. */
-export const titleClass = 'font-display text-title font-semibold'
+export const titleClass = 'font-display text-title font-black wrap-break-word'
 /** Around a title, so a long one ends before the close button in the corner. */
 export const beforeClose = 'in-data-[close-button]:pr-10'
 /** The close button, in the top right corner. It comes last, so focus starts on the content. */
 export const closeClass = 'absolute top-4 right-4 z-10'
 /** The sentence below the title. */
-export const descriptionClass = 'font-body text-body font-light text-muted-foreground'
+export const descriptionClass = 'font-body text-body font-normal text-muted-foreground'
 
 /** Set by the title part, read after the content has rendered. */
 export const TitleContext: Context<RefObject<boolean> | null> = createContext<RefObject<boolean> | null>(null)

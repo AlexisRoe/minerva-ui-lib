@@ -28,7 +28,7 @@ function Question({ children }: { children: ReactNode }): ReactElement {
 export function Lookup({ title, children }: { title: string; children: ReactNode }): ReactElement {
   return (
     <Collapsible variant="plain" className="flex flex-col gap-1">
-      <CollapsibleTrigger className="group/lookup flex min-h-6 w-fit cursor-pointer items-center gap-2 font-body text-label font-light pointer-coarse:min-h-11">
+      <CollapsibleTrigger className="group/lookup flex min-h-6 w-fit cursor-pointer items-center gap-2 font-body text-label font-normal pointer-coarse:min-h-11">
         <CircleCheckIcon />
         {title}
         <ChevronRightIcon className="transition-[rotate] duration-200 group-data-panel-open/lookup:rotate-90" />

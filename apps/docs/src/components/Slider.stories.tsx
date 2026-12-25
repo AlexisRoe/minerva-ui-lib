@@ -74,7 +74,7 @@ export const Saving = meta.story({
           <SliderValue />
           <SliderControl />
         </Slider>
-        <p role="status" className="font-body text-label font-light">
+        <p role="status" className="font-body text-label font-normal">
           Saved: {saved}
         </p>
       </div>
@@ -99,7 +99,7 @@ export const Disabled = meta.story({
         <SliderValue />
         <SliderControl />
       </Slider>
-      <p className="font-body text-label font-light">Set by your organisation.</p>
+      <p className="font-body text-label font-normal">Set by your organisation.</p>
     </div>
   ),
   play: async ({ canvasElement }) => {

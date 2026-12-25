@@ -124,7 +124,7 @@ export const Disabled = meta.story({
         <ButtonGroupSeparator />
         <Button variant="secondary">Next</Button>
       </ButtonGroup>
-      <p id="email-reason" className="font-body text-label font-light">
+      <p id="email-reason" className="font-body text-label font-normal">
         This is the only reported email.
       </p>
     </div>

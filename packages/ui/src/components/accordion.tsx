@@ -54,7 +54,7 @@ export type AccordionItemProps = ComponentProps<typeof AccordionPrimitive.Item> 
  * @renders `<div>`
  */
 export function AccordionItem({ className, ...props }: AccordionItemProps): ReactElement {
-  return <AccordionPrimitive.Item data-slot="accordion-item" className={withClassName('border-border not-last:border-b', className)} {...props} />
+  return <AccordionPrimitive.Item data-slot="accordion-item" className={withClassName('border-b border-border', className)} {...props} />
 }
 
 /** Every prop of `<button>`, and `level`. */
@@ -78,8 +78,8 @@ export function AccordionTrigger({ className, children, level = 3, ...props }: A
         data-slot="accordion-trigger"
         className={withClassName(
           cn(
-            'group flex flex-1 cursor-pointer items-start justify-between gap-4 rounded-md py-2.5 text-start pointer-coarse:min-h-11',
-            'font-body text-label font-medium text-foreground hover:underline',
+            'group flex flex-1 cursor-pointer items-start justify-between gap-4 rounded-md py-3 text-start pointer-coarse:min-h-11',
+            'font-body text-body font-bold text-foreground hover:underline',
             'data-disabled:pointer-events-none data-disabled:opacity-50',
           ),
           className,
@@ -87,7 +87,12 @@ export function AccordionTrigger({ className, children, level = 3, ...props }: A
         {...props}
       >
         {children}
-        <ChevronDown aria-hidden="true" className="my-0.5 size-4 shrink-0 transition-[rotate] duration-200 group-data-panel-open:rotate-180" />
+        <ChevronDown
+          strokeWidth={2}
+          absoluteStrokeWidth
+          aria-hidden="true"
+          className="my-1 size-4 shrink-0 transition-[rotate] duration-200 group-data-panel-open:rotate-180"
+        />
       </AccordionPrimitive.Trigger>
     </AccordionPrimitive.Header>
   )
@@ -107,7 +112,7 @@ export function AccordionContent({ className, children, ...props }: AccordionCon
   return (
     <AccordionPrimitive.Panel
       data-slot="accordion-content"
-      className="-mx-1 h-(--accordion-panel-height) overflow-hidden font-body text-label font-light transition-[height] duration-200 data-ending-style:h-0 data-starting-style:h-0"
+      className="-mx-1 h-(--accordion-panel-height) overflow-hidden font-body text-label font-normal transition-[height] duration-200 data-ending-style:h-0 data-starting-style:h-0"
       {...props}
     >
       <div className={cn('px-1 pt-1 pb-4', className)}>{children}</div>

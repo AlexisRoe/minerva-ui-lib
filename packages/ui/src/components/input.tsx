@@ -9,7 +9,7 @@ import { withClassName } from '../lib/cn.ts'
  */
 const inputClasses = [
   'w-full min-w-0 rounded-lg border border-input bg-card px-3 py-1.25',
-  'font-body text-body font-light text-card-foreground placeholder:text-muted-foreground',
+  'font-body text-body font-normal text-card-foreground placeholder:text-muted-foreground',
   'min-h-6 pointer-coarse:min-h-11',
   'data-disabled:opacity-50',
 ].join(' ')

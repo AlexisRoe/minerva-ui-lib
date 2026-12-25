@@ -29,7 +29,7 @@ function HiddenMarker({
       data-slot="untrusted-marker"
       data-name={name}
       title={label}
-      className="mx-px inline-block rounded-md bg-marker px-1 align-baseline font-interface text-caption font-medium text-marker-foreground"
+      className="mx-px inline-block rounded-md bg-marker px-1 align-baseline font-interface text-caption font-bold text-marker-foreground"
     >
       <span aria-hidden="true">{codePointLabel(char)}</span>
       <span className="sr-only">{label}</span>

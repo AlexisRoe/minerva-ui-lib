@@ -131,7 +131,7 @@ export const Complete = meta.story({
         <ProgressLabel>Checking the attachment</ProgressLabel>
         <ProgressValue />
       </Progress>
-      <p role="status" className="font-body text-label font-light">
+      <p role="status" className="font-body text-label font-normal">
         Done. The findings are below.
       </p>
     </div>

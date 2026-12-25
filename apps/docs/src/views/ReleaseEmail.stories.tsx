@@ -1,4 +1,3 @@
-import { useGround } from 'minerva-ui-lib/app'
 import { Button } from 'minerva-ui-lib/components/button'
 import { DescriptionDetails, DescriptionItem, DescriptionList, DescriptionTerm } from 'minerva-ui-lib/components/description-list'
 import { Heading } from 'minerva-ui-lib/components/heading'
@@ -9,7 +8,7 @@ import { expect, screen, userEvent, within } from 'storybook/test'
 import preview from '../../.storybook/preview.tsx'
 import { expectView, onMidnight, PageFrame, parcel, useUndoToast, viewParameters } from './frame.tsx'
 
-const meta = preview.meta({ title: 'Views/Release an email (concept)', parameters: { grounds: ['night'], ...viewParameters } })
+const meta = preview.meta({ title: 'Views/Release an email (concept)', parameters: { grounds: ['paper', 'night'], ...viewParameters } })
 
 const consequences = [
   { term: 'Goes back to', details: '12 inboxes' },
@@ -62,7 +61,6 @@ function Decision() {
 }
 
 function View() {
-  useGround('night')
   return (
     <PageFrame current="/quarantine/4711" trail={{ label: 'Quarantine', href: '/quarantine', here: 'Email 4711' }}>
       <Decision />

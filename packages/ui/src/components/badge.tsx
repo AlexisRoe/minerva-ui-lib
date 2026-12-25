@@ -3,24 +3,29 @@ import type { ReactElement } from 'react'
 import { cn } from '../lib/cn.ts'
 
 /*
- * Adapted from shadcn's base-nova Badge (shadcn 4.24.1). There is no `success`, `warning` or
- * `danger` variant, and no red one: a verdict is words (spec 6.3). `default` is the ground reversed
- * and not the primary fill, because violet on Midnight marks the suggested next step.
+ * Adapted from shadcn's base-nova Badge (shadcn 4.24.1). Changes from shadcn (ADR 0043):
+ * - Four variants for a state, each a solid colour inside an ink edge. The words carry the meaning,
+ *   the colour only helps to find it. There is no `success`.
+ * - Bold capitals. `UntrustedText` inside a badge keeps its own letters.
  */
 
-/** How much a badge stands out. */
-export type BadgeVariant = 'default' | 'secondary' | 'outline'
+/** How much a badge stands out, or the state it names. */
+export type BadgeVariant = 'default' | 'secondary' | 'outline' | 'info' | 'warning' | 'error' | 'suspicious'
 
 const variants: Record<BadgeVariant, string> = {
-  default: 'bg-foreground text-background',
-  secondary: 'bg-(--secondary-on-card) text-foreground',
-  outline: 'text-foreground ring-1 ring-border ring-inset',
+  default: 'bg-foreground text-background ring-foreground',
+  secondary: 'bg-(--secondary-on-card) text-foreground ring-transparent',
+  outline: 'text-foreground ring-border',
+  info: 'bg-info text-info-foreground ring-border',
+  warning: 'bg-warning text-warning-foreground ring-border',
+  error: 'bg-error text-error-foreground ring-border',
+  suspicious: 'bg-suspicious text-suspicious-foreground ring-border',
 }
 
 /** Every prop of `<span>`, and these. */
 export type BadgeProps = useRender.ComponentProps<'span'> & {
   /**
-   * How much it stands out. It never says whether something is good or bad.
+   * How much it stands out, or which state it names. A state always needs the word too, such as "Suspicious".
    * @default 'default'
    */
   variant?: BadgeVariant | undefined
@@ -38,7 +43,7 @@ export function Badge({ className, variant = 'default', render, ref, ...props }:
     'data-variant': variant,
     ...props,
     className: cn(
-      'inline-flex w-fit shrink-0 items-center justify-center gap-1 rounded-md px-2 py-0.5 font-body text-caption font-medium whitespace-nowrap',
+      'inline-flex w-fit shrink-0 items-center justify-center gap-1 rounded-md px-2 py-0.5 font-body text-caption font-bold tracking-wide whitespace-nowrap uppercase ring-1 ring-inset',
       '[&>svg]:pointer-events-none [&>svg]:size-3',
       variants[variant],
       className,

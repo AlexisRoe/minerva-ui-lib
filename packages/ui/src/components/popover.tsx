@@ -124,7 +124,7 @@ export type PopoverTitleProps = ComponentProps<typeof PopoverPrimitive.Title>
  */
 export function PopoverTitle({ className, ...props }: PopoverTitleProps): ReactElement {
   useMarkTitle()
-  return <PopoverPrimitive.Title data-slot="popover-title" className={withClassName('font-body text-body font-medium', className)} {...props} />
+  return <PopoverPrimitive.Title data-slot="popover-title" className={withClassName('font-body text-body font-bold', className)} {...props} />
 }
 
 /** Every prop of `<p>`, and `render`. */

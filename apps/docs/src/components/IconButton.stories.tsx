@@ -140,7 +140,7 @@ export const Disabled = meta.story({
       <IconButton disabled aria-label="Copy report" aria-describedby="copy-reason">
         <CopyIcon />
       </IconButton>
-      <p id="copy-reason" className="font-body text-label font-light">
+      <p id="copy-reason" className="font-body text-label font-normal">
         You can copy the report when the check is done.
       </p>
     </div>

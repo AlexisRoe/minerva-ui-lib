@@ -1,6 +1,7 @@
 import { type ComponentProps, createContext, type ReactElement, use, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { cn } from '../lib/cn.ts'
+import { nameClass } from '../lib/label.ts'
 
 /*
  * Adapted from shadcn's base-nova Table (shadcn 4.24.1). Markup and style only (spec 6.3): sorting
@@ -9,6 +10,7 @@ import { cn } from '../lib/cn.ts'
  * - Cells wrap, because an email subject can be long. Headings stay on one line.
  * - `layout="fixed"` keeps the widths you give, cuts headings with "…", and shows their `short` form
  *   where the table is narrow.
+ * - A heavy edge around the table, and a line between rows (ADR 0043).
  * - `scope="col"` is set, and a selected row is marked with `data-selected`.
  */
 
@@ -55,13 +57,13 @@ export function Table({ className, layout = 'auto', ...props }: TableProps): Rea
       <div
         ref={box}
         data-slot="table-container"
-        className={cn('relative w-full overflow-x-auto rounded-md', layout === 'fixed' && '@container')}
+        className={cn('relative w-full overflow-x-auto rounded-md border-2 border-border bg-card [--behind:var(--card)]', layout === 'fixed' && '@container')}
         {...focusable}
       >
         <table
           data-slot="table"
           className={cn(
-            'w-full caption-bottom border-collapse font-body text-label font-light text-foreground',
+            'w-full caption-bottom border-collapse font-body text-label font-normal text-foreground',
             layout === 'fixed' && 'table-fixed wrap-break-word',
             className,
           )}
@@ -112,7 +114,7 @@ export type TableFooterProps = ComponentProps<'tfoot'>
  * @renders `<tfoot>`
  */
 export function TableFooter({ className, ...props }: TableFooterProps): ReactElement {
-  return <tfoot data-slot="table-footer" className={cn('border-t border-border font-medium [&_tr:last-child]:border-0', className)} {...props} />
+  return <tfoot data-slot="table-footer" className={cn('border-t border-border font-bold [&_tr:last-child]:border-0', className)} {...props} />
 }
 
 /** Every prop of `<tr>`, and these. */
@@ -165,7 +167,7 @@ export function TableHead({ className, scope = 'col', short, children, ...props 
     <th
       data-slot="table-head"
       scope={scope}
-      className={cn('h-10 px-2 text-start align-middle font-medium whitespace-nowrap has-[[role=checkbox]]:w-px', className)}
+      className={cn(nameClass, 'h-11 px-3 text-start align-middle whitespace-nowrap has-[[role=checkbox]]:w-px', className)}
       {...props}
     >
       {words ? (
@@ -192,7 +194,7 @@ export type TableCellProps = ComponentProps<'td'>
  * @renders `<td>`
  */
 export function TableCell({ className, ...props }: TableCellProps): ReactElement {
-  return <td data-slot="table-cell" className={cn('p-2 align-middle has-[[role=checkbox]]:w-px', className)} {...props} />
+  return <td data-slot="table-cell" className={cn('px-3 py-2.5 align-middle has-[[role=checkbox]]:w-px', className)} {...props} />
 }
 
 /** Every prop of `<caption>`. */
@@ -203,5 +205,5 @@ export type TableCaptionProps = ComponentProps<'caption'>
  * @renders `<caption>`
  */
 export function TableCaption({ className, ...props }: TableCaptionProps): ReactElement {
-  return <caption data-slot="table-caption" className={cn('mt-4 text-muted-foreground', className)} {...props} />
+  return <caption data-slot="table-caption" className={cn('border-t border-border px-3 py-3 text-start text-muted-foreground', className)} {...props} />
 }

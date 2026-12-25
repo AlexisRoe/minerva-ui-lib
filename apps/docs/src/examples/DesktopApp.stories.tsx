@@ -4,7 +4,7 @@ import { slot } from '../measure.ts'
 import { expectView } from '../views/frame.tsx'
 import { App } from './App.tsx'
 
-const meta = preview.meta({ title: 'Examples/Desktop app', parameters: { grounds: ['paper'], a11y: { context: 'body' } } })
+const meta = preview.meta({ title: 'Examples/Desktop app', parameters: { grounds: ['paper', 'night'], a11y: { context: 'body' } } })
 
 const at = (value: string) => ({ ground: 'paper', viewport: { value, isRotated: false } })
 

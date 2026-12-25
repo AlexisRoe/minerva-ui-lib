@@ -27,7 +27,7 @@ export const OnPaper = meta.story({
   name: 'The content of a page',
   globals: { ground: 'paper' },
   render: () => (
-    <Container render={<main />} className="py-4 font-body text-body font-light">
+    <Container render={<main />} className="py-4 font-body text-body font-normal">
       <p className="rounded-xl bg-card p-6 shadow-card">The content column is centred and at most 1280px wide.</p>
     </Container>
   ),

@@ -28,7 +28,7 @@ import { InfoFlag } from 'minerva-ui-lib/minerva/info-flag'
 
 | Part | Renders | What it is for |
 | --- | --- | --- |
-| `InfoFlag` | `<span>` | A small editorial note, such as "New lesson". Never a verdict, never a call to action. Paper only. |
+| `InfoFlag` | `<span>` | A small editorial note, such as "New lesson". Never a verdict, never a call to action. |
 
 <!-- /props -->
 

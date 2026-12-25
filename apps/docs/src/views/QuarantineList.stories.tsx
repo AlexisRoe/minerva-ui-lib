@@ -17,7 +17,7 @@ import { expect, screen, userEvent, within } from 'storybook/test'
 import preview from '../../.storybook/preview.tsx'
 import { type Email, expectView, onPaper, PageFrame, quarantined, viewParameters } from './frame.tsx'
 
-const meta = preview.meta({ title: 'Views/Quarantine list (concept)', parameters: { grounds: ['paper'], ...viewParameters } })
+const meta = preview.meta({ title: 'Views/Quarantine list (concept)', parameters: { grounds: ['paper', 'night'], ...viewParameters } })
 
 const reasons = [
   { value: 'all', label: 'All reasons' },

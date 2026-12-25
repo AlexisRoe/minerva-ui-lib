@@ -50,7 +50,7 @@ function EventType(): ReactElement {
       <section aria-labelledby="event" className="flex flex-wrap items-center gap-4 rounded-xl bg-card p-4 text-card-foreground shadow-card ring-1 ring-border">
         <div className="mr-auto flex flex-col items-start gap-1.5">
           <div className="flex flex-wrap items-baseline gap-x-2">
-            <Heading level={2} size="lead" id="event" className="text-label font-semibold">
+            <Heading level={2} size="lead" id="event" className="text-label font-bold">
               Intro call
             </Heading>
             <Text size="label">/acme/intro</Text>
@@ -60,7 +60,7 @@ function EventType(): ReactElement {
             30m
           </Badge>
         </div>
-        <span className="flex items-center gap-2 font-body text-label font-light">
+        <span className="flex items-center gap-2 font-body text-label font-normal">
           <span aria-hidden="true">{on ? 'On' : 'Off'}</span>
           <Switch aria-label="Take bookings for Intro call" checked={on} onCheckedChange={setOn} />
         </span>
@@ -89,7 +89,7 @@ function EventType(): ReactElement {
           <AvatarFallback>LB</AvatarFallback>
         </Avatar>
         <Text size="label" id="day" className="mr-2">
-          <span className="font-semibold">Thu</span> 22
+          <span className="font-bold">Thu</span> 22
         </Text>
         <TimeSlots aria-labelledby="day" value={time} onValueChange={setTime} slots={times} />
       </div>

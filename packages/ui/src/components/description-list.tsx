@@ -1,5 +1,6 @@
 import type { ComponentProps, ReactElement } from 'react'
 import { cn } from '../lib/cn.ts'
+import { nameClass } from '../lib/label.ts'
 
 /*
  * shadcn has no DescriptionList. This one is a plain <dl> in Table's type and hairlines.
@@ -14,7 +15,7 @@ export type DescriptionListProps = ComponentProps<'dl'>
  * @renders `<dl>`
  */
 export function DescriptionList({ className, ...props }: DescriptionListProps): ReactElement {
-  return <dl data-slot="description-list" className={cn('@container w-full font-body text-label font-light text-foreground', className)} {...props} />
+  return <dl data-slot="description-list" className={cn('@container w-full font-body text-label font-normal text-foreground', className)} {...props} />
 }
 
 /** Every prop of `<div>`. */
@@ -42,7 +43,7 @@ export type DescriptionTermProps = ComponentProps<'dt'>
  * @renders `<dt>`
  */
 export function DescriptionTerm({ className, ...props }: DescriptionTermProps): ReactElement {
-  return <dt data-slot="description-term" className={cn('font-medium', className)} {...props} />
+  return <dt data-slot="description-term" className={cn(nameClass, className)} {...props} />
 }
 
 /** Every prop of `<dd>`. */

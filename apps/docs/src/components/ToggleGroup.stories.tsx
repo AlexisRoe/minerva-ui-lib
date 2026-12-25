@@ -133,7 +133,7 @@ export const DisabledItem = meta.story({
           Year
         </ToggleGroupItem>
       </ToggleGroup>
-      <p id="period-reason" className="font-body text-label font-light">
+      <p id="period-reason" className="font-body text-label font-normal">
         The year appears after 12 months of reports.
       </p>
     </div>

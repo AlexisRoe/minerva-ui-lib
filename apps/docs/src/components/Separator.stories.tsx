@@ -35,7 +35,7 @@ export const Horizontal = meta.story({
 export const Vertical = meta.story({
   name: 'Side by side',
   render: () => (
-    <div className="flex gap-4 font-body text-label font-light">
+    <div className="flex gap-4 font-body text-label font-normal">
       <span>In quarantine</span>
       <Separator orientation="vertical" />
       <span>4 reports</span>
@@ -48,7 +48,7 @@ export const OnMidnight = meta.story({
   name: 'On Midnight',
   globals: { ground: 'night' },
   render: () => (
-    <div className="flex w-72 flex-col gap-4 font-body text-label font-light">
+    <div className="flex w-72 flex-col gap-4 font-body text-label font-normal">
       <p>Reported by Finance</p>
       <Separator />
       <div className="flex gap-4">

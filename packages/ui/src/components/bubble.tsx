@@ -63,7 +63,7 @@ export function BubbleContent({ className, render, ref, ...props }: BubbleConten
     'data-slot': 'bubble-content',
     ...props,
     className: cn(
-      'w-fit max-w-full min-w-0 rounded-xl px-4 py-2 font-body text-body font-light wrap-anywhere text-foreground no-underline group-data-[align=end]/bubble:self-end',
+      'w-fit max-w-full min-w-0 rounded-xl px-4 py-2 font-body text-body font-normal wrap-anywhere text-foreground no-underline group-data-[align=end]/bubble:self-end',
       'group-data-[variant=default]/bubble:bg-foreground group-data-[variant=default]/bubble:text-background',
       'group-data-[variant=secondary]/bubble:bg-(--secondary-on-card)',
       'group-data-[variant=muted]/bubble:bg-muted',

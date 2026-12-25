@@ -7,7 +7,7 @@ import { expect, userEvent, within } from 'storybook/test'
 import preview from '../../.storybook/preview.tsx'
 import { expectView, onPaper, PageFrame, viewParameters } from './frame.tsx'
 
-const meta = preview.meta({ title: 'Views/Team overview (concept)', parameters: { grounds: ['paper'], ...viewParameters } })
+const meta = preview.meta({ title: 'Views/Team overview (concept)', parameters: { grounds: ['paper', 'night'], ...viewParameters } })
 
 const totals = { '2026-12-01': 2, '2026-12-03': 4, '2026-12-08': 1, '2026-12-10': 3, '2026-12-17': 12, '2026-12-21': 5 }
 

@@ -27,7 +27,7 @@ export function InputGroup({ className, ...props }: InputGroupProps): ReactEleme
     <div
       data-slot="input-group"
       className={cn(
-        'group/input-group relative flex w-full min-w-0 items-center rounded-lg border border-input bg-card font-body text-body font-light text-card-foreground',
+        'group/input-group relative flex w-full min-w-0 items-center rounded-lg border border-input bg-card font-body text-body font-normal text-card-foreground',
         'has-[>[data-align=block-end]]:flex-col has-[>[data-align=block-start]]:flex-col has-[>textarea]:items-end',
         // The rings of the base layer, drawn around the group while its control has them.
         'has-[[data-slot=input-group-control]:focus-visible]:outline-2 has-[[data-slot=input-group-control]:focus-visible]:outline-offset-2 has-[[data-slot=input-group-control]:focus-visible]:outline-ring',
@@ -80,7 +80,7 @@ export function InputGroupAddon({ className, align = 'inline-start', onClick, ..
       data-slot="input-group-addon"
       data-align={align}
       className={cn(
-        'flex shrink-0 cursor-text items-center justify-center gap-2 py-1 font-body text-label font-light text-card-foreground select-none [&>svg]:shrink-0 [&>svg:not([class*=size-])]:size-4',
+        'flex shrink-0 cursor-text items-center justify-center gap-2 py-1 font-body text-label font-normal text-card-foreground select-none [&>svg]:shrink-0 [&>svg:not([class*=size-])]:size-4',
         aligns[align],
         className,
       )}
@@ -161,7 +161,7 @@ export function InputGroupText({ className, ...props }: InputGroupTextProps): Re
   return (
     <span
       data-slot="input-group-text"
-      className={cn('flex items-center gap-2 font-body text-label font-light [&_svg]:pointer-events-none [&_svg:not([class*=size-])]:size-4', className)}
+      className={cn('flex items-center gap-2 font-body text-label font-normal [&_svg]:pointer-events-none [&_svg:not([class*=size-])]:size-4', className)}
       {...props}
     />
   )

@@ -57,7 +57,7 @@ export function ScrollBar({ className, orientation = 'vertical', ...props }: Scr
       )}
       {...props}
     >
-      <ScrollAreaPrimitive.Thumb data-slot="scroll-area-thumb" className="relative flex-1 rounded-full bg-border" />
+      <ScrollAreaPrimitive.Thumb data-slot="scroll-area-thumb" className="relative flex-1 bg-toggle-track" />
     </ScrollAreaPrimitive.Scrollbar>
   )
 }

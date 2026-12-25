@@ -17,13 +17,13 @@ export type CollapsibleVariant = 'card' | 'raised' | 'plain'
 
 const variants: Record<CollapsibleVariant, string | undefined> = {
   card: 'rounded-lg bg-card [--behind:var(--card)] text-card-foreground ring-1 ring-border',
-  raised: 'rounded-xl bg-card [--behind:var(--card)] font-body text-body font-light text-card-foreground shadow-card',
+  raised: 'rounded-xl bg-card [--behind:var(--card)] font-body text-body font-normal text-card-foreground ring-1 ring-border has-data-panel-open:shadow-raised',
   plain: undefined,
 }
 
 const boxes: Record<CollapsibleVariant, string> = {
   // The content starts below the title, not below the arrow.
-  card: 'pt-1 pr-4 pb-4 pl-10 font-body text-label font-light',
+  card: 'pt-1 pr-4 pb-4 pl-10 font-body text-label font-normal',
   raised: 'mx-6 border-t border-border py-6',
   plain: 'p-1',
 }
@@ -103,14 +103,19 @@ export function CollapsibleTrigger({ className, children, ...props }: Collapsibl
       className={withClassName(
         cn(
           'group flex w-full cursor-pointer items-start gap-2 rounded-lg px-4 py-3 text-start pointer-coarse:min-h-11',
-          'font-body text-label font-medium transition-colors duration-120 hover:bg-accent',
+          'font-body text-label font-bold transition-colors duration-120 hover:bg-accent',
           'data-disabled:pointer-events-none data-disabled:opacity-50',
         ),
         className,
       )}
       {...props}
     >
-      <ChevronRight aria-hidden="true" className="my-0.5 size-4 shrink-0 transition-[rotate] duration-200 group-data-panel-open:rotate-90" />
+      <ChevronRight
+        strokeWidth={2}
+        absoluteStrokeWidth
+        aria-hidden="true"
+        className="my-0.5 size-4 shrink-0 transition-[rotate] duration-200 group-data-panel-open:rotate-90"
+      />
       {children}
     </CollapsiblePrimitive.Trigger>
   )

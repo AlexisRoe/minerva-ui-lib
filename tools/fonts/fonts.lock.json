@@ -1,5 +1,5 @@
 {
-  "settings": "e9a725b13667942d3a87050bb0ae8a51c61e5e99fc279c4e70c465394d5e11d4",
+  "settings": "fe87c5de75c48fbdf4027f6d70f7a1305793b07f7336fe979673d44fb263d91b",
   "inputs": {
     "packages/ui/assets/fonts/Inter/Inter-VariableFont_opsz,wght.ttf": "acd23339f6825db28a4498840ba49c932fcd4b0f64ec950a1457ade0b1e2a511",
     "packages/ui/assets/fonts/Inter/OFL.txt": "3c8d13d97ea5eb62868833a377034c6be6a9833e768d32abec2a767a8101e4bc",
@@ -16,13 +16,13 @@
       "bytes": 128988
     },
     "roboto-mono-latin.woff2": {
-      "sha256": "aa795164f530aa32f01af7d29b60a1b28ed712e31379c57408323fcd57b31d8d",
-      "bytes": 14616
+      "sha256": "13538b792e977a678d22357e867d8d64cd7cc18c6eb5f7d180d2d5d359664a90",
+      "bytes": 26076
     },
     "roboto-mono-latin-ext.woff2": {
-      "sha256": "2d7059144720ec636455ccc3650fbfaef315e6f22d2295a47b44847b36a78bc8",
-      "bytes": 10876
+      "sha256": "5e8b3d2f4d3ef967a7393b6dd36034b48d3f4ea41ad6e630dc841e06dbbeaf46",
+      "bytes": 18872
     }
   },
-  "css": "20ef5ff03cd68a2e6550c1732ae90e6a24e4fdbe74e85fca847466ec73def3fb"
+  "css": "97e3413553ffd8ecdbd38c888a4699ef3934c8bc8b19e8ab1c2b86617ea7a7a4"
 }

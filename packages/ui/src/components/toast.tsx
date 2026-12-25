@@ -107,7 +107,7 @@ export function Toast({ className, toast: item, ...props }: ToastProps): ReactEl
       className={withClassName(
         cn(
           stack,
-          'pointer-events-auto rounded-lg bg-popover [--behind:var(--popover)] text-popover-foreground shadow-card ring-1 ring-border select-none',
+          'pointer-events-auto rounded-lg bg-popover [--behind:var(--popover)] text-popover-foreground shadow-raised ring-1 ring-border select-none',
           // The night focus ring is a box shadow, which the card shadow would replace.
           'in-data-[ground=night]:focus-visible:shadow-focus-ring-night',
         ),
@@ -150,7 +150,7 @@ export type ToastTitleProps = ComponentProps<typeof ToastPrimitive.Title>
  * @renders `<h2>`
  */
 export function ToastTitle({ className, ...props }: ToastTitleProps): ReactElement {
-  return <ToastPrimitive.Title data-slot="toast-title" className={withClassName('font-body text-body font-medium', className)} {...props} />
+  return <ToastPrimitive.Title data-slot="toast-title" className={withClassName('font-body text-body font-bold', className)} {...props} />
 }
 
 /** Every prop of `<p>`, and `render`. */
@@ -193,7 +193,7 @@ export function ToastClose({ className, children, ...props }: ToastCloseProps): 
       className={withClassName('shrink-0 px-2 text-muted-foreground pointer-coarse:min-w-11', className)}
       {...props}
     >
-      {children ?? <X aria-hidden="true" focusable="false" strokeWidth={1.5} absoluteStrokeWidth />}
+      {children ?? <X aria-hidden="true" focusable="false" strokeWidth={2} absoluteStrokeWidth />}
     </ToastPrimitive.Close>
   )
 }

@@ -47,7 +47,7 @@ export const PickedFile = meta.story({
           <FieldLabel>Email file</FieldLabel>
           <FileInput accept=".eml,.msg" onChange={(event) => setFile(event.target.files?.[0])} />
         </Field>
-        <p role="status" className="font-body text-label font-light">
+        <p role="status" className="font-body text-label font-normal">
           {file ? <UntrustedText text={file.name} /> : 'No email yet.'}
         </p>
       </div>

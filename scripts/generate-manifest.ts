@@ -10,7 +10,7 @@
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { API } from 'typescript/sync'
-import { colors, fonts, gradients, radius, semantic, semanticKind, shadows, spacing, text, tracking } from '../packages/ui/src/lib/tokens.ts'
+import { colors, fonts, radius, semantic, semanticKind, shadows, spacing, text, tracking } from '../packages/ui/src/lib/tokens.ts'
 import { BLOCK, type Part, Source } from './generate-props.ts'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
@@ -163,7 +163,6 @@ export function tokens(): ManifestToken[] {
     ...scalar('shadow', shadows, 'shadow-', (name) => `shadow-${name}`),
     ...scalar('letter spacing', tracking, 'tracking-', (name) => `tracking-${name}`),
     ...scalar('spacing', spacing, ''),
-    ...gradients.map(({ name, stops, role }) => ({ name, kind: 'gradient', variable: `--gradient-${name}`, value: stops.join(', '), role: plain(role) })),
     ...scalar('palette colour, only inside the library', colors, 'color-'),
   ]
 }

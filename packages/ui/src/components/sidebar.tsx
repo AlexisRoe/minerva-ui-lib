@@ -144,7 +144,7 @@ export function Sidebar({ className, children, ...props }: SidebarProps): ReactE
       data-slot="sidebar"
       data-state={rail ? 'collapsed' : 'expanded'}
       className={cn(
-        'flex shrink-0 flex-col gap-4 overflow-x-hidden overflow-y-auto p-2 pt-4 transition-[width] duration-200',
+        'flex shrink-0 flex-col gap-4 overflow-x-hidden overflow-y-auto border-r border-border p-3 pt-4 transition-[width] duration-200',
         rail ? 'w-16' : 'w-60',
         className,
       )}
@@ -178,7 +178,13 @@ export type SidebarTopBarProps = ComponentProps<'header'>
 export function SidebarTopBar({ className, ...props }: SidebarTopBarProps): ReactElement | null {
   const { isMobile } = useSidebarContext()
   if (!isMobile) return null
-  return <header data-slot="sidebar-top-bar" className={cn('flex shrink-0 items-center justify-between gap-4 px-4 pt-2', className)} {...props} />
+  return (
+    <header
+      data-slot="sidebar-top-bar"
+      className={cn('flex shrink-0 items-center justify-between gap-4 border-b border-border px-4 py-2', className)}
+      {...props}
+    />
+  )
 }
 
 /**
@@ -203,7 +209,7 @@ export function SidebarTrigger({
       className={cn(className)}
       onClick={toggle}
     >
-      <Drawing aria-hidden="true" strokeWidth={1.5} absoluteStrokeWidth />
+      <Drawing aria-hidden="true" strokeWidth={2} absoluteStrokeWidth />
     </IconButton>
   )
 }
@@ -266,16 +272,13 @@ export function SidebarMenuItem(props: SidebarMenuItemProps): ReactElement {
 
 const row = cn(
   'relative flex min-h-9 w-full cursor-pointer items-center gap-3 rounded-lg px-3 py-2 text-left text-foreground no-underline select-none pointer-coarse:min-h-11',
-  'font-body text-label font-light transition-colors duration-120 hover:bg-(--secondary-on-card)',
+  'font-body text-label font-normal transition-colors duration-120 hover:bg-accent',
   'in-data-[ground=night]:focus-visible:shadow-focus-ring-night',
   '[&_svg]:pointer-events-none [&_svg]:shrink-0',
 )
 const inRail = 'justify-center px-0'
 /** The bar and the heavier label mark the page, as well as the fill and aria-current. */
-const marked = cn(
-  'bg-(--secondary-on-card) font-medium',
-  "before:absolute before:inset-y-2 before:-left-2 before:w-1 before:rounded-r-sm before:bg-foreground before:content-['']",
-)
+const marked = cn('bg-foreground font-bold text-background hover:bg-foreground')
 
 /** Every prop of `SafeLink`, and these. */
 export type SidebarMenuButtonProps = SafeLinkProps & {
@@ -360,10 +363,15 @@ export function SidebarMenuGroup({ icon, label, active = false, children }: Side
 
   return (
     <Collapsible variant="plain" open={open ?? active} onOpenChange={setOpen}>
-      <CollapsibleTrigger data-slot="sidebar-menu-group" className={cn(row, 'group/level', active && 'font-medium')}>
+      <CollapsibleTrigger data-slot="sidebar-menu-group" className={cn(row, 'group/level', active && 'font-bold')}>
         {icon}
         <span className="min-w-0 flex-1 truncate">{label}</span>
-        <ChevronDown aria-hidden="true" className="size-4 transition-[rotate] duration-200 group-data-panel-open/level:rotate-180" />
+        <ChevronDown
+          strokeWidth={2}
+          absoluteStrokeWidth
+          aria-hidden="true"
+          className="size-4 transition-[rotate] duration-200 group-data-panel-open/level:rotate-180"
+        />
       </CollapsibleTrigger>
       <CollapsibleContent>
         <ul data-slot="sidebar-menu-sub" className="flex list-none flex-col gap-1 pl-8">
@@ -393,7 +401,7 @@ export function SidebarMenuSubButton({ active = false, className, children, ...p
   if (inMenu) {
     return (
       <DropdownMenuItem
-        className={cn(active && 'font-medium', className)}
+        className={cn(active && 'font-bold', className)}
         render={
           <SafeLink data-slot="sidebar-menu-sub-button" aria-current={current} className="no-underline" {...props}>
             {children}
@@ -421,12 +429,12 @@ export type SidebarInsetProps = ComponentProps<'main'>
  */
 export function SidebarInset({ className, id = 'main', ...props }: SidebarInsetProps): ReactElement {
   return (
-    <div data-slot="sidebar-inset-frame" className="flex min-h-0 min-w-0 flex-1 p-2 md:pl-0">
+    <div data-slot="sidebar-inset-frame" className="flex min-h-0 min-w-0 flex-1">
       <main
         data-slot="sidebar-inset"
         id={id}
         tabIndex={-1}
-        className={cn('min-w-0 flex-1 overflow-y-auto rounded-xl bg-card [--behind:var(--card)] text-card-foreground shadow-card outline-none', className)}
+        className={cn('min-w-0 flex-1 overflow-y-auto bg-card [--behind:var(--card)] text-card-foreground outline-none', className)}
         {...props}
       />
     </div>

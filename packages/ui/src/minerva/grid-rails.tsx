@@ -18,8 +18,8 @@ export function GridRails({ className, ...props }: GridRailsProps): ReactElement
   return (
     <div data-slot="grid-rails" {...props} aria-hidden="true" className={cn('pointer-events-none absolute inset-0', className)}>
       <div className="relative mx-auto h-full max-w-7xl">
-        <div data-slot="grid-rail" className="absolute inset-y-0 left-0 w-px bg-border" />
-        <div data-slot="grid-rail" className="absolute inset-y-0 right-0 w-px bg-border" />
+        <div data-slot="grid-rail" className="absolute inset-y-0 left-0 w-px bg-border-quiet" />
+        <div data-slot="grid-rail" className="absolute inset-y-0 right-0 w-px bg-border-quiet" />
       </div>
     </div>
   )

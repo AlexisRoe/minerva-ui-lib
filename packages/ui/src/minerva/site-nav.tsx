@@ -6,7 +6,7 @@ import { IconButton } from '../components/icon-button.tsx'
 import { cn } from '../lib/cn.ts'
 
 /*
- * For websites (DESIGN.md, Choose the layout): a floating white pill at the top, with the logo left, the sections in the centre
+ * For websites (DESIGN.md, Choose the layout): a bar over the full width with a line below it, with the logo left, the sections in the centre
  * and the actions right. It brings no links of its own: every route belongs to the app (spec 6.4).
  *
  * Below 1024px the sections move into a drawer behind a menu button, so the bar
@@ -25,7 +25,9 @@ export function SiteNav({ className, ...props }: SiteNavProps): ReactElement {
     <header
       data-slot="site-nav"
       className={cn(
-        'sticky top-4 z-40 flex items-center justify-between gap-4 rounded-full bg-card [--behind:var(--card)] px-4 py-2 text-card-foreground shadow-card lg:px-6',
+        'sticky top-0 z-40 flex items-center justify-between gap-4 border-b border-border bg-card [--behind:var(--card)] py-3 text-card-foreground',
+        // The bar reaches both edges of the window; its content keeps to the column of a Container.
+        'px-[max(--spacing(4),calc((100%-80rem)/2))]',
         className,
       )}
       {...props}
@@ -97,7 +99,7 @@ export function SiteNavMenu({ children }: SiteNavMenuProps): ReactElement {
       }}
     >
       <DrawerTrigger render={<IconButton aria-label={t('siteNav.menu')} className="lg:hidden" />}>
-        <Menu aria-hidden="true" strokeWidth={1.5} absoluteStrokeWidth />
+        <Menu aria-hidden="true" strokeWidth={2} absoluteStrokeWidth />
       </DrawerTrigger>
       {/* After a link, focus belongs to the new page and not to the menu button. */}
       <DrawerContent data-slot="site-nav-menu" onClick={follow} finalFocus={() => !followed.current}>

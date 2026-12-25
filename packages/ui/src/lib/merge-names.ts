@@ -3,4 +3,4 @@
 
 export const textNames: readonly string[] = ['display', 'display-alt', 'h2', 'h3', 'quote', 'title', 'lead', 'body', 'label', 'caption', 'mono']
 export const radiusNames: readonly string[] = ['xs', 'sm', 'tool', 'md', 'lg', 'xl', 'full']
-export const shadowNames: readonly string[] = ['card', 'card-ring', 'card-ring-strong', 'pill', 'inset-dark', 'track', 'focus-night', 'focus-ring-night', 'primary-inset']
+export const shadowNames: readonly string[] = ['card', 'card-ring', 'card-ring-strong', 'raised', 'focus-night', 'focus-ring-night']

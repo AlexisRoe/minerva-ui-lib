@@ -60,7 +60,7 @@ export const InButton = meta.story({
 export const WithWords = meta.story({
   name: 'With words',
   render: () => (
-    <p role="status" className="flex items-center gap-2 font-body text-label font-light">
+    <p role="status" className="flex items-center gap-2 font-body text-label font-normal">
       <Spinner aria-hidden="true" />
       Checking the attachment. This can take a minute.
     </p>

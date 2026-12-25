@@ -17,7 +17,7 @@ function Setting({ label, initial }: { label: string; initial: boolean }) {
     <Field>
       <div className="flex items-center justify-between gap-4">
         <FieldLabel>{label}</FieldLabel>
-        <span className="flex items-center gap-2 font-body text-label font-light">
+        <span className="flex items-center gap-2 font-body text-label font-normal">
           <span aria-hidden="true">{on ? 'On' : 'Off'}</span>
           <Switch checked={on} onCheckedChange={setOn} />
         </span>
@@ -45,7 +45,7 @@ export const OnPaper = meta.story({
       <div className="w-72 rounded-xl bg-card p-6 shadow-card">
         <Field className="flex-row items-center gap-2">
           <FieldLabel className="mr-auto">Outlook add-on</FieldLabel>
-          <span aria-hidden="true" className="font-body text-label font-light">
+          <span aria-hidden="true" className="font-body text-label font-normal">
             {on ? 'On' : 'Off'}
           </span>
           <Switch checked={on} onCheckedChange={setOn} />
@@ -71,7 +71,7 @@ export const WithDescription = meta.story({
         <Field>
           <div className="flex items-center gap-2">
             <FieldLabel className="mr-auto">Weekly summary</FieldLabel>
-            <span aria-hidden="true" className="font-body text-label font-light">
+            <span aria-hidden="true" className="font-body text-label font-normal">
               {on ? 'On' : 'Off'}
             </span>
             <Switch checked={on} onCheckedChange={setOn} />
@@ -93,7 +93,7 @@ export const Disabled = meta.story({
       <Field disabled>
         <div className="flex items-center gap-2">
           <FieldLabel className="mr-auto">Audit log</FieldLabel>
-          <span aria-hidden="true" className="font-body text-label font-light">
+          <span aria-hidden="true" className="font-body text-label font-normal">
             On
           </span>
           <Switch defaultChecked />

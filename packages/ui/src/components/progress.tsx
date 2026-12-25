@@ -47,14 +47,14 @@ export function Progress({ className, children, getAriaValueText, locale, ...pro
       data-slot="progress"
       locale={locale ?? i18n.language}
       getAriaValueText={getAriaValueText ?? ((formatted, value) => (value === null ? t('progress.unknown') : formatted))}
-      className={withClassName('flex w-full flex-wrap gap-x-4 gap-y-2 font-body text-label font-light text-foreground', className)}
+      className={withClassName('flex w-full flex-wrap gap-x-4 gap-y-2 font-body text-label font-normal text-foreground', className)}
       {...props}
     >
       {children}
-      <ProgressPrimitive.Track data-slot="progress-track" className="h-1 w-full overflow-hidden rounded-full bg-toggle-track">
+      <ProgressPrimitive.Track data-slot="progress-track" className="h-2 w-full overflow-hidden bg-toggle-track">
         <ProgressPrimitive.Indicator
           data-slot="progress-indicator"
-          className="h-full rounded-full bg-foreground transition-[width] duration-200 data-indeterminate:w-full data-indeterminate:animate-pulse motion-reduce:data-indeterminate:opacity-50"
+          className="h-full bg-foreground transition-[width] duration-200 data-indeterminate:w-full data-indeterminate:animate-pulse motion-reduce:data-indeterminate:opacity-50"
         />
       </ProgressPrimitive.Track>
     </ProgressPrimitive.Root>

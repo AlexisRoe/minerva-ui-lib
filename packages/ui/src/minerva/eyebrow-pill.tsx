@@ -1,21 +1,22 @@
 import { useRender } from '@base-ui/react/use-render'
 import type { ReactElement } from 'react'
 import { cn } from '../lib/cn.ts'
+import { nameClass } from '../lib/label.ts'
 
-/* A shadow and no ring; the two styles differ in fill and padding. */
+/* The name is from the first design, a white pill. Now it is bold capitals after a small square, or inside an edge (ADR 0043). */
 
-/** What the pill stands on: `default` on the ground of the page, `sunken` on a white card. */
+/** What the name stands on: `default` on the ground of the page, `sunken` in a card. */
 export type EyebrowPillVariant = 'default' | 'sunken'
 
 const variants: Record<EyebrowPillVariant, string> = {
-  default: 'bg-card px-2 py-1',
-  sunken: 'gap-1 bg-sunken px-3 py-1',
+  default: "gap-2 before:size-2 before:shrink-0 before:bg-current before:content-['']",
+  sunken: 'gap-1 px-2 py-0.5 ring-1 ring-border ring-inset',
 }
 
 /** Every prop of `<span>`, and these. */
 export type EyebrowPillProps = useRender.ComponentProps<'span'> & {
   /**
-   * `default` is white. `sunken` is one step darker, for a pill on a white card.
+   * `default` starts with a small square. `sunken` has an edge instead, for a name inside a card.
    * @default 'default'
    */
   variant?: EyebrowPillVariant | undefined
@@ -33,7 +34,8 @@ export function EyebrowPill({ className, variant = 'default', render, ref, ...pr
     'data-variant': variant,
     ...props,
     className: cn(
-      'inline-flex w-fit items-center rounded-full font-body text-label font-light text-pill-foreground no-underline shadow-pill',
+      nameClass,
+      'inline-flex w-fit items-center text-pill-foreground no-underline',
       'in-data-[ground=night]:focus-visible:shadow-focus-ring-night',
       variants[variant],
       className,

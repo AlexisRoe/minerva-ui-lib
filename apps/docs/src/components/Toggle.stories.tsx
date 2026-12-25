@@ -99,7 +99,7 @@ export const Disabled = meta.story({
       <Toggle variant="outline" disabled aria-describedby="unread-reason">
         Unread only
       </Toggle>
-      <p id="unread-reason" className="font-body text-label font-light">
+      <p id="unread-reason" className="font-body text-label font-normal">
         You have read every report.
       </p>
     </div>

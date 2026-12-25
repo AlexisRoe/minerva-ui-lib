@@ -30,9 +30,9 @@ export function Avatar({ className, size = 'default', ...props }: AvatarProps): 
       data-size={size}
       className={withClassName(
         cn(
-          'group/avatar relative flex size-8 shrink-0 rounded-full select-none data-[size=lg]:size-10 data-[size=sm]:size-6',
+          'group/avatar relative flex size-8 shrink-0 select-none data-[size=lg]:size-10 data-[size=sm]:size-6',
           // A hairline, so that a white picture has an edge on a white card.
-          "after:pointer-events-none after:absolute after:inset-0 after:rounded-full after:ring-1 after:ring-border after:ring-inset after:content-['']",
+          "after:pointer-events-none after:absolute after:inset-0 after:ring-1 after:ring-border after:ring-inset after:content-['']",
         ),
         className,
       )}
@@ -50,10 +50,10 @@ export type AvatarImageProps = ComponentProps<typeof AvatarPrimitive.Image>
  * @renders `<img>`
  */
 export function AvatarImage({ className, ...props }: AvatarImageProps): ReactElement {
-  return <AvatarPrimitive.Image data-slot="avatar-image" className={withClassName('aspect-square size-full rounded-full object-cover', className)} {...props} />
+  return <AvatarPrimitive.Image data-slot="avatar-image" className={withClassName('aspect-square size-full object-cover', className)} {...props} />
 }
 
-const initials = 'flex items-center justify-center rounded-full bg-(--secondary-on-card) font-body text-caption font-medium text-foreground'
+const initials = 'flex items-center justify-center bg-(--secondary-on-card) font-body text-caption font-bold text-foreground'
 
 /** Every prop of `<span>`, and those of Base UI's `Avatar.Fallback`. */
 export type AvatarFallbackProps = ComponentProps<typeof AvatarPrimitive.Fallback>
@@ -67,10 +67,10 @@ export function AvatarFallback({ className, children, ...props }: AvatarFallback
   return (
     <AvatarPrimitive.Fallback
       data-slot="avatar-fallback"
-      className={withClassName(cn(initials, 'size-full group-data-[size=lg]/avatar:text-label group-data-[size=lg]/avatar:font-medium'), className)}
+      className={withClassName(cn(initials, 'size-full group-data-[size=lg]/avatar:text-label group-data-[size=lg]/avatar:font-bold'), className)}
       {...props}
     >
-      {children ?? <User aria-hidden="true" strokeWidth={1.5} absoluteStrokeWidth className="size-3/5" />}
+      {children ?? <User aria-hidden="true" strokeWidth={2} absoluteStrokeWidth className="size-3/5" />}
     </AvatarPrimitive.Fallback>
   )
 }

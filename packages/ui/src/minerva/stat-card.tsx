@@ -1,22 +1,26 @@
 import { useRender } from '@base-ui/react/use-render'
 import type { ComponentProps, ReactElement } from 'react'
 import { cn } from '../lib/cn.ts'
+import { nameClass } from '../lib/label.ts'
 
 /*
- * A quiet frame says what is counted, and the
- * white panel in it holds the number.
+ * Above the line stands what is counted, and below it the number.
  */
 
 /** Every prop of `<div>`. */
 export type StatCardProps = ComponentProps<'div'>
 
 /**
- * One figure and what it means: a quiet frame around a white panel.
+ * One figure and what it means: its name above a line, the number below.
  * @renders `<div>`
  */
 export function StatCard({ className, ...props }: StatCardProps): ReactElement {
   return (
-    <div data-slot="stat-card" className={cn('flex min-w-0 flex-col rounded-xl bg-muted [--behind:var(--muted)] p-1 text-foreground', className)} {...props} />
+    <div
+      data-slot="stat-card"
+      className={cn('flex min-w-0 flex-col rounded-xl bg-card [--behind:var(--card)] text-card-foreground ring-1 ring-border', className)}
+      {...props}
+    />
   )
 }
 
@@ -39,7 +43,7 @@ export type StatCardTitleProps = useRender.ComponentProps<'div'>
  * @renders `<div>`
  */
 export function StatCardTitle({ className, render, ref, ...props }: StatCardTitleProps): ReactElement | null {
-  const titleProps = { 'data-slot': 'stat-card-title', ...props, className: cn('font-body text-lead font-light', className) }
+  const titleProps = { 'data-slot': 'stat-card-title', ...props, className: cn(nameClass, className) }
   return useRender({ defaultTagName: 'div', render, ref, props: titleProps })
 }
 
@@ -51,24 +55,18 @@ export type StatCardDescriptionProps = ComponentProps<'p'>
  * @renders `<p>`
  */
 export function StatCardDescription({ className, ...props }: StatCardDescriptionProps): ReactElement {
-  return <p data-slot="stat-card-description" className={cn('font-body text-label font-light', className)} {...props} />
+  return <p data-slot="stat-card-description" className={cn('font-body text-label font-normal', className)} {...props} />
 }
 
 /** Every prop of `<div>`. */
 export type StatCardContentProps = ComponentProps<'div'>
 
 /**
- * The white panel: a `StatCardValue` and its facts, or a drawing.
+ * The part below the line: a `StatCardValue` and its facts, or a drawing.
  * @renders `<div>`
  */
 export function StatCardContent({ className, ...props }: StatCardContentProps): ReactElement {
-  return (
-    <div
-      data-slot="stat-card-content"
-      className={cn('flex min-w-0 flex-1 flex-col gap-4 rounded-lg bg-card [--behind:var(--card)] p-5 text-card-foreground ring-1 ring-border', className)}
-      {...props}
-    />
-  )
+  return <div data-slot="stat-card-content" className={cn('flex min-w-0 flex-1 flex-col gap-4 border-t border-border p-5', className)} {...props} />
 }
 
 /** Every prop of `<p>`. */
@@ -82,7 +80,7 @@ export function StatCardValue({ className, ...props }: StatCardValueProps): Reac
   return (
     <p
       data-slot="stat-card-value"
-      className={cn('border-border font-display text-h3 font-semibold wrap-anywhere not-last:border-b not-last:pb-4', className)}
+      className={cn('border-border font-display text-h2 font-black wrap-anywhere not-last:border-b not-last:pb-4', className)}
       {...props}
     />
   )
@@ -96,5 +94,5 @@ export type StatCardFactsProps = ComponentProps<'ul'>
  * @renders `<ul>`
  */
 export function StatCardFacts({ className, ...props }: StatCardFactsProps): ReactElement {
-  return <ul data-slot="stat-card-facts" className={cn('flex list-none flex-col gap-2 font-body text-body font-light', className)} {...props} />
+  return <ul data-slot="stat-card-facts" className={cn('flex list-none flex-col gap-2 font-body text-body font-normal', className)} {...props} />
 }

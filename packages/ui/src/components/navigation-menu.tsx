@@ -110,7 +110,7 @@ export function NavigationMenuItem(props: NavigationMenuItemProps): ReactElement
 
 const row = cn(
   'flex min-h-9 cursor-pointer items-center gap-2 rounded-md px-3 py-2 text-foreground no-underline select-none pointer-coarse:min-h-11',
-  'font-body text-label font-light transition-colors duration-120 hover:bg-accent',
+  'font-body text-label font-normal transition-colors duration-120 hover:bg-accent',
   'in-data-[ground=night]:focus-visible:shadow-focus-ring-night',
   '[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*=size-])]:size-4',
 )
@@ -130,7 +130,12 @@ export function NavigationMenuTrigger({ className, children, ...props }: Navigat
       {...props}
     >
       {children}
-      <ChevronDown aria-hidden="true" className="size-3 transition-[rotate] duration-200 group-data-popup-open:rotate-180" />
+      <ChevronDown
+        strokeWidth={2}
+        absoluteStrokeWidth
+        aria-hidden="true"
+        className="size-3 transition-[rotate] duration-200 group-data-popup-open:rotate-180"
+      />
     </NavigationMenuPrimitive.Trigger>
   )
 }
@@ -186,7 +191,7 @@ export function NavigationMenuLink({ className, href, render, active, closeOnCli
       active={active}
       closeOnClick={closeOnClick}
       // The fill and the heavier label mark the page, as well as aria-current.
-      className={cn(row, 'data-active:bg-(--secondary-on-card) data-active:font-medium', className)}
+      className={cn(row, 'data-active:bg-foreground data-active:font-bold data-active:text-background', className)}
       render={(linkProps) => <SafeLink {...linkProps} href={href} render={render} />}
       {...props}
     />

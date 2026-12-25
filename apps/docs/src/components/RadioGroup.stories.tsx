@@ -16,7 +16,7 @@ export const OnPaper = meta.story({
   render: () => (
     <div className="w-72 rounded-xl bg-card p-6 shadow-card">
       <Field name="summary">
-        <span id="summary" className="font-body text-label font-light">
+        <span id="summary" className="font-body text-label font-normal">
           Send a summary
         </span>
         <RadioGroup aria-labelledby="summary" defaultValue="week">
@@ -70,7 +70,7 @@ export const Row = meta.story({
   render: () => (
     <div className="w-72 rounded-xl bg-card p-6 shadow-card">
       <Field name="language">
-        <span id="language" className="font-body text-label font-light">
+        <span id="language" className="font-body text-label font-normal">
           Language of the feedback
         </span>
         <RadioGroup aria-labelledby="language" defaultValue="en" className="flex gap-6">
@@ -101,7 +101,7 @@ export const Invalid = meta.story({
   render: () => (
     <div className="w-72 rounded-xl bg-card p-6 shadow-card">
       <Field invalid name="summary">
-        <span id="summary-invalid" className="font-body text-label font-light">
+        <span id="summary-invalid" className="font-body text-label font-normal">
           Send a summary
         </span>
         <RadioGroup aria-labelledby="summary-invalid">
@@ -142,7 +142,7 @@ export const Disabled = meta.story({
   render: () => (
     <div className="w-72 rounded-xl bg-card p-6 shadow-card">
       <Field disabled name="summary">
-        <span id="summary-disabled" className="font-body text-label font-light">
+        <span id="summary-disabled" className="font-body text-label font-normal">
           Send a summary
         </span>
         <RadioGroup aria-labelledby="summary-disabled" defaultValue="day">

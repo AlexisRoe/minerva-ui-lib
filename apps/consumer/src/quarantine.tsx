@@ -25,7 +25,7 @@ export function Quarantine(): ReactElement {
 
   return (
     <main className="mx-auto flex max-w-xl flex-col gap-6 p-6">
-      <h1 className="font-display text-h3 font-semibold">Quarantine</h1>
+      <h1 className="font-display text-h3 font-black">Quarantine</h1>
       <section aria-label="Reported email" className="flex flex-col gap-3 rounded-xl bg-card p-6 shadow-card-ring">
         <p className="text-body">
           <UntrustedText text={reported.subject} />

@@ -1,6 +1,7 @@
 import { Slider as SliderPrimitive } from '@base-ui/react/slider'
 import { type ComponentProps, createContext, type ReactElement, use } from 'react'
 import { cn, withClassName } from '../lib/cn.ts'
+import { nameClass } from '../lib/label.ts'
 
 /*
  * Adapted from shadcn's base-nova Slider (shadcn 4.24.1). Changes from shadcn:
@@ -76,7 +77,7 @@ export type SliderLabelProps = ComponentProps<typeof SliderPrimitive.Label>
  * @renders `<div>`
  */
 export function SliderLabel({ className, ...props }: SliderLabelProps): ReactElement {
-  return <SliderPrimitive.Label data-slot="slider-label" className={withClassName('font-body text-label font-light text-foreground', className)} {...props} />
+  return <SliderPrimitive.Label data-slot="slider-label" className={withClassName(`${nameClass} text-foreground`, className)} {...props} />
 }
 
 /** Every prop of `<output>`, and `render`. */
@@ -119,8 +120,8 @@ export function SliderControl({ className, getAriaLabel, getAriaValueText, ...pr
       )}
       {...props}
     >
-      <SliderPrimitive.Track data-slot="slider-track" className="h-1 w-full rounded-full bg-toggle-track">
-        <SliderPrimitive.Indicator data-slot="slider-range" className="rounded-full bg-foreground" />
+      <SliderPrimitive.Track data-slot="slider-track" className="h-2 w-full bg-toggle-track">
+        <SliderPrimitive.Indicator data-slot="slider-range" className="bg-foreground" />
         {Array.from({ length: count }, (_, index) => index).map((index) => (
           <SliderPrimitive.Thumb
             data-slot="slider-thumb"
@@ -129,7 +130,7 @@ export function SliderControl({ className, getAriaLabel, getAriaValueText, ...pr
             getAriaLabel={getAriaLabel}
             getAriaValueText={getAriaValueText}
             className={cn(
-              'size-4 rounded-full border border-foreground bg-card after:absolute after:-inset-2 pointer-coarse:after:-inset-3.5',
+              'size-4 border-2 border-foreground bg-card after:absolute after:-inset-2 pointer-coarse:after:-inset-3.5',
               // The focused element is a hidden range input inside the thumb, so the thumb shows its ring.
               'outline-ring has-focus-visible:outline-2 has-focus-visible:outline-offset-2',
             )}

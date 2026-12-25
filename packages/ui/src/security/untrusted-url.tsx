@@ -81,7 +81,7 @@ export function UntrustedUrl(props: UntrustedUrlProps): ReactElement {
     <span
       data-slot="untrusted-url"
       data-punycode={punycode || undefined}
-      className={cn('inline-flex max-w-full flex-col items-start gap-1.5 font-body text-foreground', className)}
+      className={cn('inline-flex max-w-full flex-col items-start gap-1.5 font-body tracking-normal text-foreground normal-case', className)}
       {...rest}
     >
       {/* Addresses read left to right. Isolated, so right-to-left text in the path cannot move the host. */}
@@ -92,7 +92,7 @@ export function UntrustedUrl(props: UntrustedUrlProps): ReactElement {
             <MarkedText text={parts.userinfo} />@
           </span>
         )}
-        <span data-slot="untrusted-url-host" className="font-interface font-medium text-foreground">
+        <span data-slot="untrusted-url-host" className="font-interface font-bold text-foreground">
           {parts.host}
         </span>
         {parts.port && <span className="text-muted-foreground">:{parts.port}</span>}
@@ -112,7 +112,7 @@ export function UntrustedUrl(props: UntrustedUrlProps): ReactElement {
       {copyable && (
         <span className="flex flex-wrap items-center gap-2">
           <Button variant="ghost" data-slot="untrusted-url-copy" onClick={copy}>
-            <Copy aria-hidden="true" focusable="false" strokeWidth={1.5} absoluteStrokeWidth />
+            <Copy aria-hidden="true" focusable="false" strokeWidth={2} absoluteStrokeWidth />
             {t('security.url.copy')}
           </Button>
           <span role="status" className="font-body text-caption text-foreground">

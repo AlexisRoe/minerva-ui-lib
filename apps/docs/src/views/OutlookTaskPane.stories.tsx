@@ -3,7 +3,7 @@ import preview from '../../.storybook/preview.tsx'
 import { expectView, onPaper, viewParameters } from './frame.tsx'
 import { ReportEmail } from './ReportEmail.tsx'
 
-const meta = preview.meta({ title: 'Views/Outlook task pane', parameters: { grounds: ['paper'], ...viewParameters } })
+const meta = preview.meta({ title: 'Views/Outlook task pane', parameters: { grounds: ['paper', 'night'], ...viewParameters } })
 
 /** The same flow as "Report an email", without the navigation: the pane is 320px wide, and Outlook
  * shows the add-in's name above it. */

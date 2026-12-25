@@ -22,10 +22,10 @@ function Gauge({ value, unit, share }: { value: string; unit: string; share: num
           className={on ? 'stroke-foreground' : 'stroke-border'}
         />
       ))}
-      <text x="100" y="108" textAnchor="middle" className="fill-foreground font-display text-h3 font-semibold">
+      <text x="100" y="108" textAnchor="middle" className="fill-foreground font-display text-h3 font-black">
         {value}
       </text>
-      <text x="100" y="130" textAnchor="middle" className="fill-foreground font-body text-label font-light">
+      <text x="100" y="130" textAnchor="middle" className="fill-foreground font-body text-label font-normal">
         {unit}
       </text>
     </svg>

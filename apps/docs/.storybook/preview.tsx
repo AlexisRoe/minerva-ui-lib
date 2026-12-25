@@ -44,13 +44,13 @@ export default definePreview({
   addons: [addonDocs(), addonA11y()],
   globalTypes: {
     ground: {
-      description: 'The ground on <html> (spec 5.4)',
+      description: 'Light or dark: the ground on <html> (spec 5.4)',
       toolbar: {
         title: 'Ground',
         icon: 'contrast',
         items: [
-          { value: 'paper', title: 'Paper' },
-          { value: 'night', title: 'Midnight' },
+          { value: 'paper', title: 'Light' },
+          { value: 'night', title: 'Dark' },
         ],
         dynamicTitle: true,
       },
@@ -101,7 +101,7 @@ export default definePreview({
   },
   decorators: [
     (Story, { globals, parameters, viewMode }) => {
-      const allowedGrounds = (parameters.grounds ?? ['paper']) as Ground[]
+      const allowedGrounds = (parameters.grounds ?? ['paper', 'night']) as Ground[]
       const wanted = globals.ground as Ground
       const ground = allowedGrounds.includes(wanted) ? wanted : (allowedGrounds[0] ?? 'paper')
       const i18n = i18nFor(globals.language)

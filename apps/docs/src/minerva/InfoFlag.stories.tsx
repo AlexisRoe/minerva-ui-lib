@@ -8,7 +8,7 @@ import { expectMeasures } from '../measure.ts'
 const meta = preview.meta({
   title: 'Minerva/InfoFlag',
   component: InfoFlag,
-  parameters: { layout: 'centered', grounds: ['paper'] },
+  parameters: { layout: 'centered', grounds: ['paper', 'night'] },
 })
 
 /** To tell people that something is new to them. Two or three words are enough. */

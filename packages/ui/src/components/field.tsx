@@ -2,7 +2,8 @@ import { Field as FieldPrimitive } from '@base-ui/react/field'
 import { CircleAlert } from 'lucide-react'
 import { type ComponentProps, createContext, type ReactElement, use } from 'react'
 import { useTranslation } from 'react-i18next'
-import { withClassName } from '../lib/cn.ts'
+import { cn, withClassName } from '../lib/cn.ts'
+import { fieldNameClass } from '../lib/label.ts'
 
 /*
  * Built on Base UI's Field rather than shadcn's plain <div> version, so the label, description and
@@ -65,9 +66,7 @@ export type FieldLabelProps = ComponentProps<typeof FieldPrimitive.Label>
  * @renders `<label>`
  */
 export function FieldLabel({ className, ...props }: FieldLabelProps): ReactElement {
-  return (
-    <FieldPrimitive.Label data-slot="field-label" className={withClassName('w-fit font-body text-label font-light text-foreground', className)} {...props} />
-  )
+  return <FieldPrimitive.Label data-slot="field-label" className={withClassName(cn(fieldNameClass, 'w-fit text-foreground'), className)} {...props} />
 }
 
 /** Every prop of `<p>`, and `render`. */
@@ -81,7 +80,7 @@ export function FieldDescription({ className, ...props }: FieldDescriptionProps)
   return (
     <FieldPrimitive.Description
       data-slot="field-description"
-      className={withClassName('font-body text-label font-light text-muted-foreground', className)}
+      className={withClassName('font-body text-label font-normal text-muted-foreground', className)}
       {...props}
     />
   )
@@ -107,10 +106,10 @@ export function FieldError({ className, children, match, ...props }: FieldErrorP
     <FieldPrimitive.Error
       data-slot="field-error"
       match={match ?? (invalid || undefined)}
-      className={withClassName('flex items-start gap-2 font-body text-label font-light text-destructive', className)}
+      className={withClassName('flex items-start gap-2 font-body text-label font-normal text-destructive', className)}
       {...props}
     >
-      <CircleAlert aria-hidden="true" focusable="false" strokeWidth={1.5} absoluteStrokeWidth className="mt-0.5 size-4 shrink-0" />
+      <CircleAlert aria-hidden="true" focusable="false" strokeWidth={2} absoluteStrokeWidth className="mt-0.5 size-4 shrink-0" />
       <span>
         {t('field.errorPrefix')} {children}
       </span>

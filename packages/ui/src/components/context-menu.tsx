@@ -192,7 +192,7 @@ export function ContextMenuCheckboxItem({ className, children, inset, ...props }
     >
       {children}
       <ContextMenuPrimitive.CheckboxItemIndicator className={menuIndicatorClass}>
-        <Check aria-hidden="true" focusable="false" strokeWidth={1.5} absoluteStrokeWidth />
+        <Check aria-hidden="true" focusable="false" strokeWidth={2} absoluteStrokeWidth />
       </ContextMenuPrimitive.CheckboxItemIndicator>
     </ContextMenuPrimitive.CheckboxItem>
   )
@@ -235,7 +235,7 @@ export function ContextMenuRadioItem({ className, children, inset, ...props }: C
     >
       {children}
       <ContextMenuPrimitive.RadioItemIndicator className={menuIndicatorClass}>
-        <Check aria-hidden="true" focusable="false" strokeWidth={1.5} absoluteStrokeWidth />
+        <Check aria-hidden="true" focusable="false" strokeWidth={2} absoluteStrokeWidth />
       </ContextMenuPrimitive.RadioItemIndicator>
     </ContextMenuPrimitive.RadioItem>
   )
@@ -290,7 +290,7 @@ export function ContextMenuSubTrigger({ className, children, inset, ...props }: 
       {...props}
     >
       {children}
-      <ChevronRight aria-hidden="true" focusable="false" strokeWidth={1.5} absoluteStrokeWidth className="ml-auto rtl:rotate-180" />
+      <ChevronRight aria-hidden="true" focusable="false" strokeWidth={2} absoluteStrokeWidth className="ml-auto rtl:rotate-180" />
     </ContextMenuPrimitive.SubmenuTrigger>
   )
 }

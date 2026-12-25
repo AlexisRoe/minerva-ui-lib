@@ -63,7 +63,7 @@ export const OpenAtFirst = meta.story({
 export const Plain = meta.story({
   name: 'Plain, with a button',
   render: () => (
-    <Collapsible variant="plain" className="w-72 font-body text-body font-light">
+    <Collapsible variant="plain" className="w-72 font-body text-body font-normal">
       <CollapsibleTrigger render={<Button variant="secondary" />}>
         Technical details
         <CollapsibleArrow />
@@ -87,7 +87,7 @@ export const Raised = meta.story({
       <h2>
         <CollapsibleTrigger className="flex flex-col gap-3">
           <span className="flex w-full items-center justify-between gap-3">
-            <span className="text-lead font-medium">Payroll report</span>
+            <span className="text-lead font-bold">Payroll report</span>
             <span className="flex items-center gap-2">
               <Badge variant="secondary">Closed</Badge>
               <CollapsibleArrow />

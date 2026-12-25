@@ -1,16 +1,16 @@
 import { Tabs as TabsPrimitive } from '@base-ui/react/tabs'
 import { type ComponentProps, type Context, createContext, type ReactElement, use } from 'react'
 import { cn, withClassName } from '../lib/cn.ts'
+import { nameClass } from '../lib/label.ts'
 
 /*
  * Adapted from shadcn's base-nova Tabs (shadcn 4.24.1). Base UI handles the keyboard and links each
  * tab to its panel. Changes from shadcn:
- * - The track is the darker chip fill, because `muted` cannot be seen on Paper.
- * - All labels keep the full ink; the raised fill or the line marks the active tab.
+ * - The row has an edge, and the active tab is the ground reversed (ADR 0043).
  * - Tabs wrap on narrow screens, and the panel keeps its focus ring.
  */
 
-/** How the active tab is marked: a raised fill on a track, or a line under it. */
+/** How the active tab is marked: the ground reversed, or a line under it. */
 export type TabsVariant = 'default' | 'line'
 
 const VariantContext: Context<TabsVariant> = createContext<TabsVariant>('default')
@@ -49,7 +49,7 @@ export function Tabs<Value>({ className, ...props }: TabsProps<Value>): ReactEle
 /** Every prop of `<div>`, and these. */
 export type TabsListProps = ComponentProps<typeof TabsPrimitive.List> & {
   /**
-   * `default` is a track with a raised active tab. `line` underlines the active tab.
+   * `default` is a row inside an edge, with the active tab reversed. `line` underlines the active tab.
    * @default 'default'
    */
   variant?: TabsVariant | undefined
@@ -79,7 +79,9 @@ export function TabsList({ className, variant = 'default', fullWidth = false, ..
           cn(
             'flex w-fit max-w-full flex-wrap items-center data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch',
             fullWidth && 'w-full *:data-[slot=tabs-trigger]:flex-1',
-            variant === 'default' ? 'rounded-lg bg-(--secondary-on-card) p-1' : 'gap-1',
+            variant === 'default'
+              ? 'rounded-lg ring-1 ring-border'
+              : 'gap-1 border-border data-[orientation=horizontal]:border-b data-[orientation=vertical]:border-r',
           ),
           className,
         )}
@@ -90,20 +92,20 @@ export function TabsList({ className, variant = 'default', fullWidth = false, ..
 }
 
 const tab = cn(
-  'relative inline-flex min-h-7 cursor-pointer items-center justify-center gap-2 rounded-md px-3 py-1 whitespace-nowrap select-none pointer-coarse:min-h-11',
-  'font-body text-label font-light text-foreground transition-[background-color,box-shadow] duration-120 data-[orientation=vertical]:justify-start',
+  'relative inline-flex min-h-9 cursor-pointer items-center justify-center gap-2 rounded-md px-4 py-2 whitespace-nowrap select-none pointer-coarse:min-h-11',
+  nameClass,
+  'text-foreground transition-[background-color,color] duration-120 data-[orientation=vertical]:justify-start',
   'data-disabled:pointer-events-none data-disabled:opacity-50',
   '[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*=size-])]:size-4',
 )
 
 const variants: Record<TabsVariant, string> = {
-  // White on the track; on Midnight a second 10% of white. The focus ring there is a shadow too.
-  default:
-    'data-active:bg-card data-active:shadow-card in-data-[ground=night]:data-active:bg-(--secondary-on-card) in-data-[ground=night]:focus-visible:shadow-focus-ring-night',
+  // Focus lies above the neighbours, which touch the tab.
+  default: 'not-data-active:hover:bg-accent focus-visible:z-10 data-active:bg-foreground data-active:text-background',
   line: cn(
     "hover:bg-accent after:absolute after:bg-foreground after:opacity-0 after:transition-opacity after:duration-120 after:content-[''] data-active:after:opacity-100",
-    'data-[orientation=horizontal]:after:inset-x-0 data-[orientation=horizontal]:after:-bottom-1 data-[orientation=horizontal]:after:h-0.5',
-    'data-[orientation=vertical]:after:inset-y-0 data-[orientation=vertical]:after:-right-1 data-[orientation=vertical]:after:w-0.5',
+    'data-[orientation=horizontal]:after:inset-x-0 data-[orientation=horizontal]:after:bottom-0 data-[orientation=horizontal]:after:h-1',
+    'data-[orientation=vertical]:after:inset-y-0 data-[orientation=vertical]:after:right-0 data-[orientation=vertical]:after:w-1',
   ),
 }
 
@@ -143,6 +145,10 @@ export type TabsContentProps = ComponentProps<typeof TabsPrimitive.Panel> & {
  */
 export function TabsContent({ className, ...props }: TabsContentProps): ReactElement {
   return (
-    <TabsPrimitive.Panel data-slot="tabs-content" className={withClassName('min-w-0 flex-1 rounded-md font-body text-body font-light', className)} {...props} />
+    <TabsPrimitive.Panel
+      data-slot="tabs-content"
+      className={withClassName('min-w-0 flex-1 rounded-md font-body text-body font-normal', className)}
+      {...props}
+    />
   )
 }

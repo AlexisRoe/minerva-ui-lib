@@ -57,7 +57,7 @@ export const DisabledControl = meta.story({
     <div className="flex w-72 flex-col gap-2 rounded-xl bg-card p-6 shadow-card">
       <Label htmlFor="set-team">Team name</Label>
       <Input id="set-team" disabled aria-describedby="set-team-reason" />
-      <p id="set-team-reason" className="font-body text-label font-light">
+      <p id="set-team-reason" className="font-body text-label font-normal">
         Set by your organisation.
       </p>
     </div>

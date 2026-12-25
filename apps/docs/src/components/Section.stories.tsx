@@ -13,7 +13,7 @@ const meta = preview.meta({
 
 function Example() {
   return (
-    <div className="font-body text-body font-light">
+    <div className="font-body text-body font-normal">
       {(['lg', 'md', 'sm'] as const).map((size) => (
         <Section key={size} size={size} aria-labelledby={`title-${size}`} className="border-b border-border">
           <Container>

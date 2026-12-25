@@ -24,7 +24,7 @@ export const OnPaper = meta.story({
   name: 'In a sentence',
   globals: { ground: 'paper' },
   render: () => (
-    <div className="flex w-72 flex-col gap-4 font-body text-body font-light">
+    <div className="flex w-72 flex-col gap-4 font-body text-body font-normal">
       <p>
         The header <Code>Reply-To</Code> names another address.
       </p>

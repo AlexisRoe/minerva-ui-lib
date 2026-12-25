@@ -27,7 +27,7 @@ export interface ContrastReport {
   readonly allowed: readonly string[]
   /** What has to be fixed, in sentences. Empty when all is well. */
   readonly problems: readonly string[]
-  /** How many pairs were measured. Each stop of a gradient counts. */
+  /** How many pairs were measured. */
   readonly checked: number
 }
 

@@ -28,7 +28,7 @@ import { Badge } from 'minerva-ui-lib/components/badge'
 
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
-| `variant` | `'default' \| 'secondary' \| 'outline'` | `'default'` | How much it stands out. It never says whether something is good or bad. |
+| `variant` | `'default' \| 'secondary' \| 'outline' \| 'info' \| 'warning' \| 'error' \| 'suspicious'` | `'default'` | How much it stands out, or which state it names. A state always needs the word too, such as "Suspicious". |
 | `render` | element or function | | Renders another element, such as `<li>`. |
 
 <!-- /props -->

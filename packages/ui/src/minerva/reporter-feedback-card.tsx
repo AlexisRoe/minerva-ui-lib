@@ -30,14 +30,14 @@ export function ReporterFeedbackCard({ sender, avatar, thanks, outcome, recommen
     <div
       data-slot="reporter-feedback-card"
       className={cn(
-        'flex flex-col gap-3 rounded-lg bg-sunken [--behind:var(--sunken)] p-4 font-body text-body font-light text-foreground shadow-card-ring-strong',
+        'flex flex-col gap-3 rounded-lg bg-sunken [--behind:var(--sunken)] p-4 font-body text-body font-normal text-foreground shadow-card-ring-strong',
         className,
       )}
       {...props}
     >
       <div className="flex items-center gap-2.5">
         {avatar}
-        <span data-slot="reporter-feedback-card-sender" className="font-ui text-label leading-normal font-medium tracking-normal">
+        <span data-slot="reporter-feedback-card-sender" className="font-ui text-label leading-normal font-bold tracking-normal">
           {sender}
         </span>
       </div>

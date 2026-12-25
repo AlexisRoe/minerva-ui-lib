@@ -25,7 +25,7 @@ export function Message({ className, align = 'start', ...props }: MessageProps):
     <div
       data-slot="message"
       data-align={align}
-      className={cn('group/message relative flex w-full min-w-0 gap-2 font-body text-body font-light data-[align=end]:flex-row-reverse', className)}
+      className={cn('group/message relative flex w-full min-w-0 gap-2 font-body text-body font-normal data-[align=end]:flex-row-reverse', className)}
       {...props}
     />
   )
@@ -91,7 +91,7 @@ export type MessageHeaderProps = ComponentProps<'div'>
  * @renders `<div>`
  */
 export function MessageHeader({ className, ...props }: MessageHeaderProps): ReactElement {
-  return <div data-slot="message-header" className={cn(line, 'font-medium', className)} {...props} />
+  return <div data-slot="message-header" className={cn(line, 'font-bold', className)} {...props} />
 }
 
 /** Every prop of `<div>`. */
@@ -102,5 +102,5 @@ export type MessageFooterProps = ComponentProps<'div'>
  * @renders `<div>`
  */
 export function MessageFooter({ className, ...props }: MessageFooterProps): ReactElement {
-  return <div data-slot="message-footer" className={cn(line, 'font-light group-data-[align=end]/message:justify-end', className)} {...props} />
+  return <div data-slot="message-footer" className={cn(line, 'font-normal group-data-[align=end]/message:justify-end', className)} {...props} />
 }

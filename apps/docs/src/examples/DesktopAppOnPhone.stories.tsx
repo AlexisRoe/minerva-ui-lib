@@ -4,7 +4,7 @@ import { expectView } from '../views/frame.tsx'
 import { App } from './App.tsx'
 
 /* The same app as in Desktop app: the navigation is a bar at the top, and the content a white card with 8px around it. */
-const meta = preview.meta({ title: 'Examples/Desktop app on a phone', parameters: { grounds: ['paper'], a11y: { context: 'body' } } })
+const meta = preview.meta({ title: 'Examples/Desktop app on a phone', parameters: { grounds: ['paper', 'night'], a11y: { context: 'body' } } })
 
 const phone = { ground: 'paper', viewport: { value: 'w320', isRotated: false } }
 
