@@ -1138,6 +1138,7 @@
       "useInstead": [
         "One value inside a sentence: `Code`.",
         "Names with their values, such as sender and date: `DescriptionList`.",
+        "Raw email headers, source code or a log with line numbers, marks or many lines: `CodeEditorView`. It also treats every line as hostile by itself.",
         "The text of an email that people should read: `UntrustedText` in a `Card`."
       ],
       "grounds": [
@@ -1184,6 +1185,98 @@
       ],
       "docs": "docs/components/code-block.md",
       "storybook": "https://minerva-ui.mnrv.cc/?path=/docs/components-codeblock--docs"
+    },
+    {
+      "name": "CodeEditorView",
+      "import": "minerva-ui-lib/security",
+      "purpose": "Shows raw email headers, source code or a log file with line numbers, to read and not to edit.",
+      "useWhen": "Shows raw email headers, source code or a log file with line numbers, to read and not to edit. Your backend names the lines that prove a finding, and the view marks them, so an explanation can say \"look at line 4\".",
+      "useInstead": [
+        "A command, a DNS record or a few lines without numbers: `CodeBlock`.",
+        "One value inside a sentence: `Code`.",
+        "One subject, sender or file name: `UntrustedText`.",
+        "Sender, date and subject with their names: `EmailSummaryCard` or `DescriptionList`."
+      ],
+      "grounds": [
+        "paper",
+        "night"
+      ],
+      "parts": [
+        {
+          "name": "CodeEditorView",
+          "renders": "<section> with an <ol>",
+          "purpose": "Raw email headers, source code or a log file with line numbers, to read and not to edit. It marks the lines that prove a finding. Every line stays text, and hidden characters become visible.",
+          "props": [
+            {
+              "name": "text",
+              "type": "string",
+              "description": "The whole text, exactly as it arrived. It is split at its line ends. Give this or `lines`."
+            },
+            {
+              "name": "lines",
+              "type": "readonly string[]",
+              "description": "The lines, if your backend has split the text already. Give this or `text`."
+            },
+            {
+              "name": "title",
+              "type": "string",
+              "required": true,
+              "description": "What the lines are, in your own words, such as \"Header of the email\". Never text from an email."
+            },
+            {
+              "name": "level",
+              "type": "1 | 2 | 3 | 4 | 5 | 6",
+              "default": "2",
+              "description": "The place of the title in the outline of the page. It looks the same at every level."
+            },
+            {
+              "name": "markedLines",
+              "type": "readonly number[]",
+              "description": "The numbers of the lines to mark, as shown beside them. Your backend decides which."
+            },
+            {
+              "name": "markLabel",
+              "type": "string",
+              "default": "'evidence'",
+              "description": "What a mark means, said to screen readers after the number."
+            },
+            {
+              "name": "wrap",
+              "type": "boolean",
+              "default": "true",
+              "description": "Breaks long lines. Without it they scroll sideways, and the end of an address can be out of sight."
+            },
+            {
+              "name": "firstLine",
+              "type": "number",
+              "default": "1",
+              "description": "The number of the first line, for a part of a longer text."
+            },
+            {
+              "name": "maxLines",
+              "type": "number",
+              "description": "How many lines high the view gets before it scrolls in its own box. Left out, a text has its full height, and a long one is 20 lines high. Nothing is cut off."
+            },
+            {
+              "name": "scrollToLine",
+              "type": "number",
+              "description": "The number of a line to bring into view, such as the first one of the chosen finding. It scrolls each time the number changes."
+            },
+            {
+              "name": "copyable",
+              "type": "boolean",
+              "default": "false",
+              "description": "Shows a button that copies the exact text, with a warning. The copy holds working addresses."
+            }
+          ]
+        }
+      ],
+      "dataAttributes": [
+        "data-line",
+        "data-marked"
+      ],
+      "docs": "docs/components/code-editor-view.md",
+      "storybook": "https://minerva-ui.mnrv.cc/?path=/docs/security-codeeditorview--docs"
     },
     {
       "name": "Code",

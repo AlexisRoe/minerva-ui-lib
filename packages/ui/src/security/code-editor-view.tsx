@@ -272,10 +272,12 @@ type LinesProps = Pick<CodeEditorViewProps, 'markedLines' | 'markLabel' | 'maxLi
 /** Whether something in the box is out of sight, so that it needs the focus to be scrolled with keys. */
 function useScrolls(box: RefObject<HTMLElement | null>, list: RefObject<HTMLElement | null>): boolean {
   const [scrolls, setScrolls] = useState(false)
-  useEffect(() => {
+  useLayoutEffect(() => {
     const frame = box.current
     if (!frame || !list.current) return
-    const observer = new ResizeObserver(() => setScrolls(frame.scrollWidth > frame.clientWidth || frame.scrollHeight > frame.clientHeight))
+    const look = (): void => setScrolls(frame.scrollWidth > frame.clientWidth || frame.scrollHeight > frame.clientHeight)
+    look()
+    const observer = new ResizeObserver(look)
     observer.observe(frame)
     observer.observe(list.current)
     return () => observer.disconnect()
