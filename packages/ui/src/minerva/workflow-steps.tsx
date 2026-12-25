@@ -1,6 +1,7 @@
 import { useRender } from '@base-ui/react/use-render'
 import type { ComponentProps, ReactElement, ReactNode } from 'react'
 import { cn } from '../lib/cn.ts'
+import { IconTile } from './icon-tile.tsx'
 
 /* The line between two steps is decoration: the list says the order. */
 
@@ -49,9 +50,7 @@ export type WorkflowStepHeaderProps = ComponentProps<'div'> & {
 export function WorkflowStepHeader({ icon, className, children, ...props }: WorkflowStepHeaderProps): ReactElement {
   return (
     <div data-slot="workflow-step-header" className={cn('flex flex-wrap items-center gap-3 border-border p-3 not-last:border-b', className)} {...props}>
-      <span aria-hidden="true" className="flex size-8 shrink-0 items-center justify-center rounded-md bg-foreground text-background">
-        {icon}
-      </span>
+      <IconTile>{icon}</IconTile>
       {children}
     </div>
   )
