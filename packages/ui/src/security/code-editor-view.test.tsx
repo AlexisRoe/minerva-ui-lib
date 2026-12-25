@@ -80,7 +80,7 @@ describe('keepStart and missingCharacters', () => {
 
 describe('asSeen', () => {
   it('writes hidden characters as their code, and keeps tabs', () => {
-    expect(asSeen(`\tinvoice${RLO}fdp.exe`)).toBe('\tinvoice[U+202E]fdp.exe')
+    expect(asSeen(`\tinvoice${RLO}fdp.exe`)).toBe(`\tinvoice${'[U+202E]'}fdp.exe`)
   })
 })
 

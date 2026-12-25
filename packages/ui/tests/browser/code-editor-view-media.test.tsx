@@ -27,6 +27,8 @@ async function show(count: number): Promise<{ list: HTMLElement; box: HTMLElemen
   )
   await expect.element(page.getByRole('list')).toBeInTheDocument()
   const list = page.getByRole('list').element() as HTMLElement
+  // Once it listens.
+  await new Promise((resolve) => requestAnimationFrame(() => setTimeout(resolve)))
   return {
     list,
     box: list.parentElement as HTMLElement,
@@ -55,8 +57,9 @@ it('prints every line of a long text, without a box, a gap or the search field',
   box.scrollTop = 40_000
   await new Promise((resolve) => requestAnimationFrame(resolve))
   const before = box.scrollTop
-  await emulate('print', false)
+  // In the order of a browser that prints.
   window.dispatchEvent(new Event('beforeprint'))
+  await emulate('print', false)
   expect(list.children).toHaveLength(3000)
   expect(box.scrollHeight).toBe(box.clientHeight)
   const tops = [...list.children].map((line) => line.getBoundingClientRect())
@@ -71,9 +74,16 @@ it('prints every line of a long text, without a box, a gap or the search field',
 
 it('prints 10,000 lines at most, and says so', async () => {
   const { list } = await show(10_050)
-  await expect.element(page.getByText('Only 10,000 of 10,050 lines are printed.')).not.toBeVisible()
-  await emulate('print', false)
+  // Hidden on the screen.
+  expect(
+    page
+      .getByText(/lines are printed/)
+      .element()
+      .checkVisibility(),
+  ).toBe(false)
+  // In the order of a browser that prints.
   window.dispatchEvent(new Event('beforeprint'))
+  await emulate('print', false)
   expect(list.children).toHaveLength(10_000)
   await expect.element(page.getByText('Only 10,000 of 10,050 lines are printed.')).toBeVisible()
 })

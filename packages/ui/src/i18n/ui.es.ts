@@ -5,7 +5,10 @@ import type { UiStrings } from './ui.en.ts'
  * Spanish has a plural form of its own for millions, `many`.
  */
 /** Every word the library says itself, in Spanish. */
-export const uiEs: UiStrings & { readonly activityCalendar: { readonly reports_many: string } } = {
+export const uiEs: UiStrings & {
+  readonly activityCalendar: { readonly reports_many: string }
+  readonly security: { readonly code: { readonly missing_many: string; readonly found_many: string } }
+} = {
   activityCalendar: {
     day: '{{date}}: {{reports}}',
     month: 'Este mes: {{reports}}',
@@ -105,6 +108,30 @@ export const uiEs: UiStrings & { readonly activityCalendar: { readonly reports_m
     clear: 'Borrar la búsqueda',
   },
   security: {
+    code: {
+      mark: 'prueba',
+      empty: 'Este texto está vacío.',
+      missing_one: '{{count, number}} carácter más',
+      missing_other: '{{count, number}} caracteres más',
+      missing_many: '{{count, number}} de caracteres más',
+      more: 'Mostrar más',
+      moreOfLine: 'Mostrar más de la línea {{line}}',
+      search: 'Buscar en las {{lines, number}} líneas',
+      previous: 'Línea encontrada anterior',
+      next: 'Línea encontrada siguiente',
+      found_one: '{{at, number}} de {{count, number}} línea: línea {{line}}.',
+      found_other: '{{at, number}} de {{count, number}} líneas: línea {{line}}.',
+      found_many: '{{at, number}} de {{count, number}} líneas: línea {{line}}.',
+      notFound: 'No encontrado.',
+      deeper: 'Las palabras están en la parte de la línea que aún no se muestra.',
+      copy: 'Copiar todas las líneas',
+      copyHolds: 'La copia contiene direcciones que funcionan y caracteres ocultos.',
+      copied: 'Copiado. Las direcciones que contiene funcionan, así que no las abras.',
+      copiedPartly: 'Solo se copiaron las líneas visibles. Para copiar más, selecciona dentro del texto.',
+      copyFailed: 'No se pudo copiar. Selecciona las líneas y cópialas a mano.',
+      tooLong: 'Solo se muestran las primeras {{shown, number}} de {{total, number}} líneas.',
+      printed: 'Solo se imprimen {{shown, number}} de {{total, number}} líneas.',
+    },
     hidden: {
       label: 'Carácter oculto: {{name}}',
       names: {

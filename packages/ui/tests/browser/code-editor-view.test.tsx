@@ -12,6 +12,8 @@ import './media.css'
 import { render, testI18n } from './render.tsx'
 
 const RLO = '\u202E'
+/** The same in a copy. */
+const SEEN_RLO = '[U+202E]'
 const COUNT = 10_000
 /** Every seventh line is long enough to wrap, so the heights differ. */
 const long = Array.from({ length: COUNT }, (_, index) => `entry ${index + 1}${index % 7 === 0 ? ' and more words'.repeat(12) : ''}`)
@@ -195,7 +197,7 @@ describe('a long line', () => {
 describe('copying', () => {
   it('leaves the numbers out of a selection', async () => {
     show({ lines: ['From: a@example.com', '  folded', 'To: b@example.org'], markedLines: [2] })
-    await expect.element(page.getByRole('list')).toBeInTheDocument()
+    await frames()
     select(textOf(1), 0, textOf(3), textOf(3).childNodes.length)
     expect(copied()).toBe('From: a@example.com\n  folded\nTo: b@example.org')
     await expect.element(page.getByText('Copied. The addresses in it work, so do not open them.')).toBeVisible()
@@ -203,12 +205,12 @@ describe('copying', () => {
 
   it('takes a part of a line exactly, with hidden characters as people see them', async () => {
     show({ lines: [`\tinvoice${RLO}fdp.exe`, 'next line'] })
-    await expect.element(page.getByRole('list')).toBeInTheDocument()
+    await frames()
     const [, invoice, , end] = textOf(1).childNodes as unknown as [Node, Node, Node, Node]
     select(invoice.firstChild as Node, 2, end.firstChild as Node, 3)
-    expect(copied()).toBe('voice[U+202E]fdp')
+    expect(copied()).toBe(`voice${SEEN_RLO}fdp`)
     select(invoice.firstChild as Node, 2, textOf(2).firstChild?.firstChild as Node, 4)
-    expect(copied()).toBe('voice[U+202E]fdp.exe\nnext')
+    expect(copied()).toBe(`voice${SEEN_RLO}fdp.exe\nnext`)
   })
 
   it('has every line between two that are far apart, also those not in the page', async () => {
@@ -225,7 +227,7 @@ describe('copying', () => {
     const lines = copied()?.split('\n') ?? []
     expect(lines).toHaveLength(COUNT - 1)
     expect(lines[0]).toBe('2')
-    expect(lines[4998]).toBe(long[5000 - 0])
+    expect(lines[4998]).toBe(long[4999])
     expect(lines.at(-1)).toBe('entry')
   })
 
@@ -234,7 +236,8 @@ describe('copying', () => {
     show({ lines })
     await frames()
     box().focus()
-    await userEvent.keyboard('{ControlOrMeta>}a{/ControlOrMeta}')
+    const key = 'ControlOrMeta'
+    await userEvent.keyboard(`{${key}>}a{/${key}}`)
     expect(copied()).toBe(lines.join('\n'))
   })
 
@@ -247,16 +250,16 @@ describe('copying', () => {
   })
 
   it('copies the exact text with the button, and says what it holds', async () => {
-    let written = ''
+    const written: string[] = []
     const own = Object.getOwnPropertyDescriptor(navigator, 'clipboard')
-    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async (text: string) => void (written = text) } })
+    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async (text: string) => written.push(text) } })
     try {
       const text = `Subject: a${RLO}b\r\nTo: c\r\n`
       show({ text, copyable: true })
       await expect.element(page.getByText('The copy holds working addresses and hidden characters.')).toBeVisible()
       await userEvent.click(page.getByRole('button', { name: 'Copy all lines' }))
       await expect.element(page.getByText('Copied. The addresses in it work, so do not open them.')).toBeVisible()
-      expect(written).toBe(text)
+      expect(written).toEqual([text])
     } finally {
       if (own) Object.defineProperty(navigator, 'clipboard', own)
       else Reflect.deleteProperty(navigator, 'clipboard')
@@ -276,7 +279,7 @@ describe('a short text', () => {
     show({ lines: long.slice(0, 200), maxLines: 5, scrollToLine: 150 })
     await expect.poll(() => row(150) !== null && inView(150)).toBe(true)
     expect(box().clientHeight).toBe(176)
-    expect(box().tabIndex).toBe(0)
+    await expect.poll(() => box().tabIndex).toBe(0)
   })
 
   it('keeps the number in place when long lines scroll sideways', async () => {

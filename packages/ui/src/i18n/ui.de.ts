@@ -103,6 +103,28 @@ export const uiDe: UiStrings = {
     clear: 'Suche leeren',
   },
   security: {
+    code: {
+      mark: 'Beleg',
+      empty: 'Dieser Text ist leer.',
+      missing_one: '{{count, number}} weiteres Zeichen',
+      missing_other: '{{count, number}} weitere Zeichen',
+      more: 'Mehr zeigen',
+      moreOfLine: 'Mehr zeigen von Zeile {{line}}',
+      search: 'Alle {{lines, number}} Zeilen durchsuchen',
+      previous: 'Vorherige gefundene Zeile',
+      next: 'Nächste gefundene Zeile',
+      found_one: '{{at, number}} von {{count, number}} Zeile: Zeile {{line}}.',
+      found_other: '{{at, number}} von {{count, number}} Zeilen: Zeile {{line}}.',
+      notFound: 'Nicht gefunden.',
+      deeper: 'Die Wörter stehen in dem Teil der Zeile, der noch nicht gezeigt wird.',
+      copy: 'Alle Zeilen kopieren',
+      copyHolds: 'Die Kopie enthält funktionierende Adressen und versteckte Zeichen.',
+      copied: 'Kopiert. Die Adressen darin funktionieren, also öffne sie nicht.',
+      copiedPartly: 'Nur die sichtbaren Zeilen wurden kopiert. Markiere im Text selbst, um mehr zu kopieren.',
+      copyFailed: 'Kopieren nicht möglich. Markiere die Zeilen und kopiere sie von Hand.',
+      tooLong: 'Nur die ersten {{shown, number}} von {{total, number}} Zeilen werden gezeigt.',
+      printed: 'Nur {{shown, number}} von {{total, number}} Zeilen sind gedruckt.',
+    },
     hidden: {
       label: 'Verstecktes Zeichen: {{name}}',
       names: {

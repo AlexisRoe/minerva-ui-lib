@@ -132,6 +132,35 @@ export const uiEn = {
     clear: 'Clear search',
   },
   security: {
+    code: {
+      /** After the number of a marked line, for screen readers. */
+      mark: 'evidence',
+      empty: 'This text is empty.',
+      /** After the start of a long line, before the button that shows more of it. */
+      missing_one: '{{count, number}} more character',
+      missing_other: '{{count, number}} more characters',
+      more: 'Show more',
+      /** The same button for screen readers. It starts with the words people see. */
+      moreOfLine: 'Show more of line {{line}}',
+      /** The search field of a long text. The search of the browser would miss lines. */
+      search: 'Search all {{lines, number}} lines',
+      previous: 'Previous line found',
+      next: 'Next line found',
+      found_one: '{{at, number}} of {{count, number}} line: line {{line}}.',
+      found_other: '{{at, number}} of {{count, number}} lines: line {{line}}.',
+      notFound: 'Not found.',
+      /** After `found`, for a line that is too long to open by itself. */
+      deeper: 'The words are in the part of the line that is not shown yet.',
+      copy: 'Copy all lines',
+      /** Beside the copy button. */
+      copyHolds: 'The copy holds working addresses and hidden characters.',
+      copied: 'Copied. The addresses in it work, so do not open them.',
+      copiedPartly: 'Only the lines in view were copied. Select inside the text to copy more.',
+      copyFailed: 'Could not copy. Select the lines and copy them by hand.',
+      tooLong: 'Only the first {{shown, number}} of {{total, number}} lines are shown.',
+      /** On paper only. */
+      printed: 'Only {{shown, number}} of {{total, number}} lines are printed.',
+    },
     hidden: {
       /** Read by screen readers and shown on hover for each marker in untrusted text. */
       label: 'Hidden character: {{name}}',
