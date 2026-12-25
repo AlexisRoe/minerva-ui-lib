@@ -151,9 +151,9 @@ export const StepDownWide = StepDown.extend({
   play: async ({ canvasElement }) => expectSizes(canvasElement, ['64px', '56px', '44px', '20px']),
 })
 
-/** Each level in its own size, and the largest size, in a Midnight view. */
+/** Each level in its own size, and the largest size, in the dark mode. */
 export const OnMidnight = meta.story({
-  name: 'On Midnight',
+  name: 'Dark',
   globals: { ground: 'night' },
   render: () => (
     <div className="flex flex-col gap-6">
@@ -170,7 +170,7 @@ export const OnMidnight = meta.story({
 })
 
 export const OnPaper = OnMidnight.extend({
-  name: 'On Paper',
+  name: 'Light',
   tags: ['test-only'],
   globals: { ground: 'paper' },
   play: async ({ canvasElement }) => check(canvasElement),

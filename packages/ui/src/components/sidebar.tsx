@@ -423,7 +423,7 @@ export function SidebarMenuSubButton({ active = false, className, children, ...p
 export type SidebarInsetProps = ComponentProps<'main'>
 
 /**
- * The content of the page: a card with 8px of ground around it. It scrolls by itself, and the
+ * The content of the page, beside the line of the `Sidebar`. It scrolls by itself, and the
  * `SkipLink` leads to it.
  * @renders `<main id="main">`
  */

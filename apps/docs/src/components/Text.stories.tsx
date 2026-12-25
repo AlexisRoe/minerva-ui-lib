@@ -62,9 +62,9 @@ export const Quote = meta.story({
   },
 })
 
-/** Every size in a Midnight view. The last one is a `<span>`, for text inside another element. */
+/** Every size in the dark mode. The last one is a `<span>`, for text inside another element. */
 export const OnMidnight = meta.story({
-  name: 'Sizes on Midnight',
+  name: 'Sizes, dark',
   globals: { ground: 'night' },
   render: () => (
     <div className="flex w-72 flex-col gap-4 sm:w-96">
@@ -80,7 +80,7 @@ export const OnMidnight = meta.story({
 })
 
 export const OnPaper = OnMidnight.extend({
-  name: 'Sizes on Paper',
+  name: 'Sizes, light',
   tags: ['test-only'],
   globals: { ground: 'paper' },
   play: async ({ canvasElement }) => check(canvasElement),

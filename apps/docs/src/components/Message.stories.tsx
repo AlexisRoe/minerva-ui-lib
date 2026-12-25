@@ -83,9 +83,9 @@ export const LongAnswer = meta.story({
   ),
 })
 
-/** The same conversation in a Midnight view. */
+/** The same conversation in the dark mode. */
 export const OnMidnight = OnPaper.extend({
-  name: 'On Midnight',
+  name: 'Dark',
   globals: { ground: 'night' },
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('log', { name: 'Conversation' })).toBeVisible()

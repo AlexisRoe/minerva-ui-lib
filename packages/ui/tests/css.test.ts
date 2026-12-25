@@ -63,6 +63,11 @@ describe('styles.css under Tailwind', () => {
     expect(css).not.toMatch(/--color-red-500/)
   })
 
+  it("has none of Tailwind's round corners and soft shadows", () => {
+    const css = build(['rounded-2xl', 'shadow-md', 'shadow-2xl'])
+    for (const name of ['rounded-2xl', 'shadow-md', 'shadow-2xl']) expect(rule(css, name), name).toBe('')
+  })
+
   it('has a utility for every colour, radius and shadow token', () => {
     const candidates = [...colors.map((c) => `bg-${c.name}`), ...radius.map((r) => `rounded-${r.name}`), ...shadows.map((s) => `shadow-${s.name}`)]
     const css = build(candidates)

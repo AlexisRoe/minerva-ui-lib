@@ -3,7 +3,7 @@ import { cn } from '../lib/cn.ts'
 
 /*
  * Adapted from shadcn's base-nova Skeleton (shadcn 4.24.1). Changes from shadcn: the darker chip
- * fill, because `muted` cannot be seen on Paper, and it is hidden from screen readers.
+ * fill, because `muted` cannot be seen on the light ground, and it is hidden from screen readers.
  */
 
 /** Every prop of `<div>`, and this one. */

@@ -86,7 +86,7 @@ export const Small = meta.story({
 
 /** All sizes together. */
 export const OnPaper = meta.story({
-  name: 'Sizes on Paper',
+  name: 'Sizes, light',
   tags: ['test-only'],
   globals: { ground: 'paper' },
   render: () => <Example />,
@@ -94,7 +94,7 @@ export const OnPaper = meta.story({
 })
 
 export const OnMidnight = OnPaper.extend({
-  name: 'Sizes on Midnight',
+  name: 'Sizes, dark',
   tags: ['test-only'],
   globals: { ground: 'night' },
   play: async ({ canvasElement }) => check(canvasElement),

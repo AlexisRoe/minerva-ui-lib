@@ -19,6 +19,8 @@ If two of them disagree, report it. Don't pick one silently.
 
 Minerva serves people who are not security specialists: employees who report something in seconds, and IT administrators who need to reach a sound verdict. The interface is bold, plain and exact ([ADR 0043](../adr/0043-bold-black-and-white.md)).
 
+The inspiration is Dell's design of 1996: a page that looks like a printed catalogue, with heavy sans-serif headlines, boxes with hard edges and flat blocks of black. We take that directness, not the period: no pictures as text, no bevels, no patterns, no serif text. When a rule below and the inspiration disagree, the rule counts.
+
 - **Black and white.** White ground, black ink, black edges, and the reverse in the dark. Colour belongs to states, so it is noticed when it appears.
 - **Type leads.** A few very heavy headlines, small bold capitals for names, and regular text for everything that explains.
 - **Lines, not shadows.** Square corners and solid edges order the page. A hard shadow lifts the one thing that lies above the rest.
@@ -100,7 +102,7 @@ The Outlook task pane has neither layout: Outlook brings its own frame. Show the
 
 ## 4. Choose the ground
 
-There are two: Paper is the light mode, Midnight the dark mode. The person or the system decides, not the content of the page. It belongs to a whole view.
+There are two, light and dark. In code they are called `paper` and `night`. The person or the system decides, not the content of the page. It belongs to a whole view.
 
 A website may reverse one band or one card with `data-ground="night"`, to set it apart. An application never does.
 
@@ -114,10 +116,10 @@ Use semantic tokens (`bg-card`, `text-muted-foreground`), never a palette colour
 | --- | --- | --- |
 | Ground | `background` | The page. Never a card. |
 | Surface | `card`, `popover` | Cards, dialogs, menus |
-| Quiet surface | `muted`, `secondary-on-card` | Frames, chips, tracks, the current place |
+| Quiet surface | `muted`, `secondary-on-card` | Reporter feedback, code, chips. Never behind a list, a group of tiles or the facts of a page: there a line does the work. |
 | Text | `foreground` | Everything people need |
 | Supporting text | `muted-foreground` | One or two explaining sentences, placeholders. Never something people must act on. |
-| Primary action | `primary` with `primary-fill` | The one call to action |
+| Primary action | `primary` | The one call to action |
 | Edges and dividers | `border` | Around cards and tables, and between rows |
 | Quiet lines | `border-quiet` | Many lines close together, such as the hours of a calendar. Too faint to mark a control. |
 | Control edges | `input` | Fields and unchecked controls |
@@ -238,7 +240,46 @@ When Minerva suggests a step, always place the alternative beside it as a `secon
 
 An error page says what happened and what to do next, never the technical details. Its icon is ink, not red.
 
-## 11. Design a new component
+## 11. Build a screen in this look
+
+Work in this order. Each step only adds what the one before could not say.
+
+1. **Write the words first.** One headline that states the point, one sentence that explains it, one action. If the page works as plain text, the design only has to order it.
+2. **Set the type.** One heavy headline, at the left. Names in small bold capitals, everything else regular. Jump clearly in size from one level to the next; two sizes that are nearly the same look like a mistake.
+3. **Put it on the grid.** Everything in a band shares one left edge. Leave the right side empty rather than centring. Only what stands alone is centred: `EmptyState`, an error page, the label of a tile.
+4. **Separate with space, then with a line.** A list or a row of facts gets a line between its rows and stands directly on the page, without a fill.
+5. **Add a box** only for a thing people can pick up as one: a card, a tile, a quoted email. Boxes stand side by side with a gap. Never put a card into a card.
+6. **Reverse one thing.** Black is the strongest tool: the primary action, the current place, the chosen option. On a website also one band or one card. If two things compete, one is too many.
+7. **Add colour last,** and only if something has a state. A finished page without a state has no colour.
+8. **Check it in the dark, at 320px and in grey.** The order must still be clear.
+
+| Need | Use |
+| --- | --- |
+| The top of a website page | `Heading` in `display`, a `Text`, one or two `Button`s, all at the left |
+| A band of a website | `Section`, `Container`, `SectionHeader`, then a grid of `FeatureCard` |
+| The one reversed band | `<Section data-ground="night" className="bg-background text-foreground">` |
+| The top of an application page | `Breadcrumb` if there is a page above, then the badge, the title, one sentence. Actions at the right, below the title on phones |
+| Key figures | `StatCard`s side by side |
+| Facts | `DescriptionList`, or rows between lines |
+| A process | `WorkflowSteps`, or numbers in the headline face |
+| Data | `Table`, with states as `Badge` and values in Roboto Mono |
+
+**What breaks the look**
+
+| Don't | Instead |
+| --- | --- |
+| A grey area behind a group | Space, or a line |
+| Round corners, soft shadows, gradients, see-through panels | Square boxes and solid edges. Tailwind's classes for the others, such as `rounded-2xl` and `shadow-md`, do nothing here |
+| Hard shadows on every card | `shadow-raised` for what lies above the page, and one highlighted card |
+| A colour to make the page friendlier | A stronger headline, or a reversed band |
+| Centred paragraphs and headlines | The left edge |
+| Bold or capitals in running text | Regular text, and a better headline |
+| A badge below or behind a title | Above it |
+| A thin or a round icon set | The icons of `/icons` |
+
+Whole screens to start from are in Storybook under **Examples** and **Views**.
+
+## 12. Design a new component
 
 1. **Check that it is needed.** Can existing components be composed? Two uses in different places are a reason, one is not.
 2. **Start from shadcn** and Base UI: same names, same behaviour. Write down every deviation and its reason.
@@ -249,7 +290,7 @@ An error page says what happened and what to do next, never the technical detail
 7. **No fixed words.** Text comes from the `ui` namespace.
 8. **Document it once,** in `packages/ui/docs/components/<name>.md`: when to use it, when not, what must stay and why. Add stories that test its measurements. Change this document only if a general rule changes.
 
-## 12. Words, pictures and logo
+## 13. Words, pictures and logo
 
 **Words.** Finding, reason, next step, without alarm or blame. The rules and examples are in [Writing style](../../packages/ui/docs/guides/writing-style.md).
 
@@ -259,4 +300,4 @@ An error page says what happened and what to do next, never the technical detail
 
 ## Origin
 
-The first tokens, type scale and measurements were adapted from Cal.com's website and then changed for Minerva. The original selectors and typefaces are in the git history of this file and in [ADR 0013](../adr/0013-inter-replaces-cal-sans-for-display.md).
+The first tokens, type scale and measurements were adapted from Cal.com's website and then changed for Minerva. The original selectors and typefaces are in the git history of this file and in [ADR 0013](../adr/0013-inter-replaces-cal-sans-for-display.md). The look of today replaced it on 25 December 2026 ([ADR 0043](../adr/0043-bold-black-and-white.md)).

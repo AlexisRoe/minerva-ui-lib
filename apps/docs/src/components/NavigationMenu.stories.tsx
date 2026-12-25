@@ -123,8 +123,8 @@ export const TwoColumns = meta.story({
   play: opens,
 })
 
-/** The same menu in a Midnight view. */
-export const OpenOnMidnight = OpenOnPaper.extend({ name: 'Sections on Midnight', globals: { ground: 'night' }, play: opens })
+/** The same menu in the dark mode. */
+export const OpenOnMidnight = OpenOnPaper.extend({ name: 'Sections, dark', globals: { ground: 'night' }, play: opens })
 
 /** Enter opens a panel, Tab goes into it, and Escape closes it and returns focus. */
 export const Keyboard = OpenOnPaper.extend({

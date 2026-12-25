@@ -134,7 +134,7 @@ async function useTheFoundation(page: Page): Promise<void> {
   await page.getByText('Parcel waiting').waitFor()
   await title('Reports')
   await page.waitForFunction(() => document.activeElement?.tagName === 'H1')
-  if ((await ground()) !== 'night') throw new Error('useGround did not set Midnight.')
+  if ((await ground()) !== 'night') throw new Error('useGround did not set the dark ground.')
   // The Minerva components (spec 6.4). The quoted email stays text, and Minerva's buttons stand outside it.
   await page.getByRole('img', { name: 'Minerva' }).waitFor()
   const email = page.getByRole('region', { name: 'Reported email' })
@@ -152,7 +152,7 @@ async function useTheFoundation(page: Page): Promise<void> {
   await page.getByRole('dialog', { name: 'You are signed out.' }).waitFor()
   await title('Quarantine')
   if ((await stored()) !== undefined) throw new Error('resetClientState left something in the browser storage.')
-  if ((await ground()) !== 'paper') throw new Error('useGround did not restore Paper.')
+  if ((await ground()) !== 'paper') throw new Error('useGround did not restore the light ground.')
 
   const response = await page.goto(new URL('/nowhere', page.url()).href)
   if (!response?.ok()) throw new Error('The server has no fallback to index.html.')

@@ -2,7 +2,7 @@
 
 ## What is it for?
 
-A small round picture of a colleague or a team, with initials or the outline of a person when there is none.
+A small square picture of a colleague or a team, with initials or the outline of a person when there is none.
 
 ## When should I use something else?
 
@@ -30,7 +30,7 @@ import { Avatar, AvatarFallback, AvatarGroup, AvatarGroupCount, AvatarImage } fr
 
 | Part | Renders | What it is for |
 | --- | --- | --- |
-| `Avatar` | `<span>` | A small round picture of a colleague or a team, with initials behind it. |
+| `Avatar` | `<span>` | A small square picture of a colleague or a team, with initials behind it. |
 | `AvatarImage` | `<img>` | A photo, cropped to the circle. Shown once it has loaded. Use `alt=""` when the name stands beside it. |
 | `AvatarFallback` | `<span>` | One or two initials, shown until there is a picture, and when loading fails. Without children it shows a person. |
 | `AvatarGroup` | `<div>` | Several avatars that overlap, for the people who belong to one thing. |

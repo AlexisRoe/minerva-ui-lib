@@ -92,7 +92,7 @@ export const OnPaper = meta.story({
 
 /** Without the primary button, for a page that has one of its own. */
 export const OnMidnight = meta.story({
-  name: 'On Midnight',
+  name: 'Dark',
   tags: ['test-only'],
   globals: { ground: 'night', viewport: wide },
   render: () => (
@@ -136,7 +136,7 @@ export const Narrow = meta.story({
 })
 
 export const MenuOnPaper = meta.story({
-  name: 'Open menu on Paper',
+  name: 'Open menu, light',
   tags: ['test-only'],
   parameters: { a11y: { context: 'body' } },
   globals: { ground: 'paper', viewport: phone },
@@ -147,7 +147,7 @@ export const MenuOnPaper = meta.story({
 })
 
 export const MenuOnMidnight = meta.story({
-  name: 'Open menu on Midnight',
+  name: 'Open menu, dark',
   tags: ['test-only'],
   parameters: { a11y: { context: 'body' } },
   globals: { ground: 'night', viewport: phone },

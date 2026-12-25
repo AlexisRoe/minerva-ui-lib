@@ -258,8 +258,8 @@
     {
       "name": "Avatar",
       "import": "minerva-ui-lib/components/avatar",
-      "purpose": "A small round picture of a colleague or a team, with initials or the outline of a person when there is none.",
-      "useWhen": "A small round picture of a colleague or a team, with initials or the outline of a person when there is none.",
+      "purpose": "A small square picture of a colleague or a team, with initials or the outline of a person when there is none.",
+      "useWhen": "A small square picture of a colleague or a team, with initials or the outline of a person when there is none.",
       "useInstead": [
         "The sender of a reported email: their name and address, with `UntrustedText`. A picture makes a stranger look trustworthy."
       ],
@@ -271,7 +271,7 @@
         {
           "name": "Avatar",
           "renders": "<span>",
-          "purpose": "A small round picture of a colleague or a team, with initials behind it.",
+          "purpose": "A small square picture of a colleague or a team, with initials behind it.",
           "props": [
             {
               "name": "size",
@@ -2405,8 +2405,8 @@
     {
       "name": "GridRails",
       "import": "minerva-ui-lib/minerva/grid-rails",
-      "purpose": "The drawn grid of a page: `GridRails` draws a hairline on both sides of the content column, and `SectionRule` a line between two sections, with a small plus where they cross.",
-      "useWhen": "The drawn grid of a page: `GridRails` draws a hairline on both sides of the content column, and `SectionRule` a line between two sections, with a small plus where they cross.",
+      "purpose": "The drawn grid of a page: `GridRails` draws a thin line on both sides of the content column, and `SectionRule` a line between two sections, with a small plus where they cross.",
+      "useWhen": "The drawn grid of a page: `GridRails` draws a thin line on both sides of the content column, and `SectionRule` a line between two sections, with a small plus where they cross.",
       "useInstead": [
         "A line inside a card or a list: `Separator`.",
         "A page of work, such as a list or a form: no rails. They belong to pages that present something."
@@ -4026,7 +4026,7 @@
               "name": "size",
               "type": "'sm' | 'md' | 'lg'",
               "default": "'lg'",
-              "description": "The space above and below: `lg` 96px, `md` 80px where two bands belong together, and `sm` 48px, which is for the Inspect view only."
+              "description": "The space above and below: `lg` 96px, `md` 80px where two bands belong together, and `sm` 48px for a short one."
             }
           ]
         }
@@ -4213,8 +4213,8 @@
     {
       "name": "Separator",
       "import": "minerva-ui-lib/components/separator",
-      "purpose": "A hairline between two groups that belong to the same thing.",
-      "useWhen": "A hairline between two groups that belong to the same thing.",
+      "purpose": "A thin line between two groups that belong to the same thing.",
+      "useWhen": "A thin line between two groups that belong to the same thing.",
       "useInstead": [
         "Space alone is often enough. Try that first.",
         "Rows of a table, or a list of details: `Table` and `DescriptionList` draw their own lines.",
@@ -4447,7 +4447,7 @@
         {
           "name": "SidebarInset",
           "renders": "<main id=\"main\">",
-          "purpose": "The content of the page: a card with 8px of ground around it. It scrolls by itself, and the `SkipLink` leads to it.",
+          "purpose": "The content of the page, beside the line of the `Sidebar`. It scrolls by itself, and the `SkipLink` leads to it.",
           "props": []
         }
       ],
@@ -6309,7 +6309,7 @@
       "variable": "--accent",
       "class": "bg-accent, text-accent, border-accent",
       "value": {
-        "paper": "chip-end",
+        "paper": "quiet",
         "night": "night-bubble"
       },
       "role": "The fill of everything hovered or highlighted. Muted text turns to full ink on it."
@@ -6331,7 +6331,7 @@
       "variable": "--border",
       "class": "bg-border, text-border, border-border",
       "value": {
-        "paper": "edge",
+        "paper": "ink",
         "night": "night-border"
       },
       "role": "The solid line around cards and between rows."
@@ -6364,7 +6364,7 @@
       "variable": "--input",
       "class": "bg-input, text-input, border-input",
       "value": {
-        "paper": "control-edge",
+        "paper": "ink",
         "night": "night-border"
       },
       "role": "The outline of fields and unchecked controls."
@@ -6661,76 +6661,10 @@
       "variable": "--secondary-on-card",
       "class": "bg-secondary-on-card, text-secondary-on-card, border-secondary-on-card",
       "value": {
-        "paper": "chip-end",
+        "paper": "quiet",
         "night": "night-chip"
       },
       "role": "The quiet fill of chips and tracks."
-    },
-    {
-      "name": "pill-foreground",
-      "kind": "semantic color",
-      "variable": "--pill-foreground",
-      "class": "bg-pill-foreground, text-pill-foreground, border-pill-foreground",
-      "value": {
-        "paper": "black",
-        "night": "white"
-      },
-      "role": "The label of the eyebrow."
-    },
-    {
-      "name": "sunken",
-      "kind": "semantic color",
-      "variable": "--sunken",
-      "class": "bg-sunken, text-sunken, border-sunken",
-      "value": {
-        "paper": "card-sunken",
-        "night": "night-bubble"
-      },
-      "role": "The reporter feedback card."
-    },
-    {
-      "name": "anchor",
-      "kind": "semantic color",
-      "variable": "--anchor",
-      "class": "bg-anchor, text-anchor, border-anchor",
-      "value": {
-        "paper": "link-ink",
-        "night": "white"
-      },
-      "role": "Links in the footer."
-    },
-    {
-      "name": "step-numeral",
-      "kind": "semantic color",
-      "variable": "--step-numeral",
-      "class": "bg-step-numeral, text-step-numeral, border-step-numeral",
-      "value": {
-        "paper": "step-ink",
-        "night": "white"
-      },
-      "role": "Step numerals."
-    },
-    {
-      "name": "info-flag",
-      "kind": "semantic color",
-      "variable": "--info-flag",
-      "class": "bg-info-flag, text-info-flag, border-info-flag",
-      "value": {
-        "paper": "info",
-        "night": "night-info"
-      },
-      "role": "The chip of the info flag."
-    },
-    {
-      "name": "info-flag-foreground",
-      "kind": "semantic color",
-      "variable": "--info-flag-foreground",
-      "class": "bg-info-flag-foreground, text-info-flag-foreground, border-info-flag-foreground",
-      "value": {
-        "paper": "white",
-        "night": "night"
-      },
-      "role": "The words of the info flag."
     },
     {
       "name": "day-reports",
@@ -6742,39 +6676,6 @@
         "night": "night-chip"
       },
       "role": "A day with reports in the activity calendar."
-    },
-    {
-      "name": "day-selected",
-      "kind": "semantic color",
-      "variable": "--day-selected",
-      "class": "bg-day-selected, text-day-selected, border-day-selected",
-      "value": {
-        "paper": "ink",
-        "night": "white"
-      },
-      "role": "The selected day in the activity calendar."
-    },
-    {
-      "name": "weekday-ink",
-      "kind": "semantic color",
-      "variable": "--weekday-ink",
-      "class": "bg-weekday-ink, text-weekday-ink, border-weekday-ink",
-      "value": {
-        "paper": "label-dim",
-        "night": "night-ink"
-      },
-      "role": "The weekday labels in the activity calendar."
-    },
-    {
-      "name": "day-selected-ink",
-      "kind": "semantic color",
-      "variable": "--day-selected-ink",
-      "class": "bg-day-selected-ink, text-day-selected-ink, border-day-selected-ink",
-      "value": {
-        "paper": "white",
-        "night": "night"
-      },
-      "role": "The numeral on the selected day."
     },
     {
       "name": "toggle-track",
@@ -6797,17 +6698,6 @@
         "night": "shadow:focus-night"
       },
       "role": "The focus ring stack on the dark ground."
-    },
-    {
-      "name": "primary-fill",
-      "kind": "semantic fill",
-      "variable": "--primary-fill",
-      "class": "[background:var(--primary-fill)]",
-      "value": {
-        "paper": "ink",
-        "night": "white"
-      },
-      "role": "Primary fill, as a background in markup of your own."
     },
     {
       "name": "display",
@@ -6922,22 +6812,6 @@
       "role": "Everything people read, at 400. Names and labels at 700."
     },
     {
-      "name": "ui",
-      "kind": "font",
-      "variable": "--font-ui",
-      "class": "font-ui",
-      "value": "'Helvetica Neue', Helvetica, Arial, sans-serif",
-      "role": "Product-UI voice in mockups and topic-tile captions."
-    },
-    {
-      "name": "interface",
-      "kind": "font",
-      "variable": "--font-interface",
-      "class": "font-interface",
-      "value": "'Helvetica Neue', Helvetica, Arial, sans-serif",
-      "role": "Figures inside product screens, such as calendar numerals."
-    },
-    {
       "name": "mono",
       "kind": "font",
       "variable": "--font-mono",
@@ -6946,28 +6820,12 @@
       "role": "Data: identifiers, times, amounts and code."
     },
     {
-      "name": "xs",
-      "kind": "radius",
-      "variable": "--radius-xs",
-      "class": "rounded-xs",
-      "value": "0px",
-      "role": "Square, like every step up to xl."
-    },
-    {
       "name": "sm",
       "kind": "radius",
       "variable": "--radius-sm",
       "class": "rounded-sm",
       "value": "0px",
-      "role": "Day cells, checkboxes, flags."
-    },
-    {
-      "name": "tool",
-      "kind": "radius",
-      "variable": "--radius-tool",
-      "class": "rounded-tool",
-      "value": "0px",
-      "role": "Toolbar tile."
+      "role": "Day cells, checkboxes, flags. Square, like every step up to xl."
     },
     {
       "name": "md",
@@ -7007,15 +6865,7 @@
       "variable": "--shadow-card",
       "class": "shadow-card",
       "value": "var(--border) 0px 0px 0px 1px",
-      "role": "The edge of a card."
-    },
-    {
-      "name": "card-ring",
-      "kind": "shadow",
-      "variable": "--shadow-card-ring",
-      "class": "shadow-card-ring",
-      "value": "var(--border) 0px 0px 0px 1px",
-      "role": "The edge of a quoted email."
+      "role": "The edge of a card, a menu and a quoted email."
     },
     {
       "name": "card-ring-strong",
@@ -7023,7 +6873,7 @@
       "variable": "--shadow-card-ring-strong",
       "class": "shadow-card-ring-strong",
       "value": "var(--border) 0px 0px 0px 2px",
-      "role": "The heavy edge of the feedback card."
+      "role": "The heavy edge of a table, a dialog and the feedback card."
     },
     {
       "name": "raised",
@@ -7042,14 +6892,6 @@
       "role": "Focus ring on the dark ground: a 2px gap, then a 2px line, as strong as on the light one."
     },
     {
-      "name": "tight",
-      "kind": "letter spacing",
-      "variable": "--tracking-tight",
-      "class": "tracking-tight",
-      "value": "-0.3px",
-      "role": "Headlines outside the type scale."
-    },
-    {
       "name": "normal",
       "kind": "letter spacing",
       "variable": "--tracking-normal",
@@ -7066,81 +6908,11 @@
       "role": "Labels in capitals: buttons, badges, field names, column headings."
     },
     {
-      "name": "spacing-2",
-      "kind": "spacing",
-      "variable": "--spacing-2",
-      "value": "2px",
-      "role": "2xs"
-    },
-    {
-      "name": "spacing-4",
-      "kind": "spacing",
-      "variable": "--spacing-4",
-      "value": "4px",
-      "role": "xs"
-    },
-    {
-      "name": "spacing-8",
-      "kind": "spacing",
-      "variable": "--spacing-8",
-      "value": "8px",
-      "role": "sm"
-    },
-    {
-      "name": "spacing-10",
-      "kind": "spacing",
-      "variable": "--spacing-10",
-      "value": "10px",
-      "role": "The default flex gap."
-    },
-    {
-      "name": "spacing-12",
-      "kind": "spacing",
-      "variable": "--spacing-12",
-      "value": "12px",
-      "role": "md"
-    },
-    {
-      "name": "spacing-16",
-      "kind": "spacing",
-      "variable": "--spacing-16",
-      "value": "16px",
-      "role": "lg"
-    },
-    {
-      "name": "spacing-20",
-      "kind": "spacing",
-      "variable": "--spacing-20",
-      "value": "20px",
-      "role": "xl"
-    },
-    {
-      "name": "spacing-24",
-      "kind": "spacing",
-      "variable": "--spacing-24",
-      "value": "24px",
-      "role": "2xl"
-    },
-    {
-      "name": "spacing-32",
-      "kind": "spacing",
-      "variable": "--spacing-32",
-      "value": "32px",
-      "role": "3xl"
-    },
-    {
-      "name": "spacing-48",
-      "kind": "spacing",
-      "variable": "--spacing-48",
-      "value": "48px",
-      "role": "4xl"
-    },
-    {
       "name": "section-sm",
       "kind": "spacing",
       "variable": "--section-sm",
       "value": "48px",
-      "role": "Section gap, only in the Inspect view."
+      "role": "The space of a short band."
     },
     {
       "name": "section-md",
@@ -7157,25 +6929,11 @@
       "role": "The standard section gap."
     },
     {
-      "name": "card-padding",
-      "kind": "spacing",
-      "variable": "--card-padding",
-      "value": "24px",
-      "role": "Standard card padding."
-    },
-    {
       "name": "paper",
       "kind": "palette colour, only inside the library",
       "variable": "--color-paper",
       "value": "#FFFFFF",
       "role": "The light ground, painted on body."
-    },
-    {
-      "name": "panel",
-      "kind": "palette colour, only inside the library",
-      "variable": "--color-panel",
-      "value": "#FFFFFF",
-      "role": "Table rows and bands."
     },
     {
       "name": "card",
@@ -7185,39 +6943,18 @@
       "role": "Card fill. A card is told from the ground by its edge, not by its colour."
     },
     {
-      "name": "card-sunken",
-      "kind": "palette colour, only inside the library",
-      "variable": "--color-card-sunken",
-      "value": "#F2F2F2",
-      "role": "Reporter feedback: a quiet grey inside an edge."
-    },
-    {
       "name": "wash",
       "kind": "palette colour, only inside the library",
       "variable": "--color-wash",
       "value": "#F2F2F2",
-      "role": "Surface behind muted content. shadcn's muted maps here."
+      "role": "A quiet surface, such as reporter feedback. shadcn's muted maps here."
     },
     {
       "name": "ink",
       "kind": "palette colour, only inside the library",
       "variable": "--color-ink",
       "value": "#000000",
-      "role": "Headlines, text, the primary button and everything selected."
-    },
-    {
-      "name": "ink-soft",
-      "kind": "palette colour, only inside the library",
-      "variable": "--color-ink-soft",
-      "value": "#1A1A1A",
-      "role": "Nav labels and table rows on Panel."
-    },
-    {
-      "name": "link-ink",
-      "kind": "palette colour, only inside the library",
-      "variable": "--color-link-ink",
-      "value": "#000000",
-      "role": "Footer and nav anchors only."
+      "role": "Headlines, text, edges, the primary button and everything selected."
     },
     {
       "name": "ink-muted",
@@ -7241,13 +6978,6 @@
       "role": "True white. The same on both grounds."
     },
     {
-      "name": "edge",
-      "kind": "palette colour, only inside the library",
-      "variable": "--color-edge",
-      "value": "#000000",
-      "role": "The solid line around cards, fields and tables, and between rows."
-    },
-    {
       "name": "rule",
       "kind": "palette colour, only inside the library",
       "variable": "--color-rule",
@@ -7267,20 +6997,6 @@
       "variable": "--color-track",
       "value": "#898989",
       "role": "The track of a switch that is off, and of a slider and a progress bar. Dark enough to be seen, and for the knob on it."
-    },
-    {
-      "name": "control-edge",
-      "kind": "palette colour, only inside the library",
-      "variable": "--color-control-edge",
-      "value": "#000000",
-      "role": "The outline of fields and unchecked controls. Never text."
-    },
-    {
-      "name": "label-dim",
-      "kind": "palette colour, only inside the library",
-      "variable": "--color-label-dim",
-      "value": "#555555",
-      "role": "The weekday labels in the activity calendar."
     },
     {
       "name": "info",
@@ -7360,9 +7076,9 @@
       "role": "The fill of a suspicious alert."
     },
     {
-      "name": "chip-end",
+      "name": "quiet",
       "kind": "palette colour, only inside the library",
-      "variable": "--color-chip-end",
+      "variable": "--color-quiet",
       "value": "#E6E6E6",
       "role": "The fill of what is hovered, and of quiet chips and tracks."
     },
@@ -7372,13 +7088,6 @@
       "variable": "--color-veil",
       "value": "rgba(0, 0, 0, 0.55)",
       "role": "Overlay backdrop on the light ground."
-    },
-    {
-      "name": "step-ink",
-      "kind": "palette colour, only inside the library",
-      "variable": "--color-step-ink",
-      "value": "#000000",
-      "role": "Step numerals."
     },
     {
       "name": "night",

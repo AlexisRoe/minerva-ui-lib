@@ -69,9 +69,9 @@ export const AsListItem = meta.story({
   },
 })
 
-/** Every variant on Midnight, on the ground and on a card. */
+/** Every variant on the dark ground, on the ground and on a card. */
 export const OnMidnight = meta.story({
-  name: 'Variants on Midnight',
+  name: 'Variants, dark',
   globals: { ground: 'night' },
   render: () => (
     <div className="flex flex-col gap-4">
@@ -101,7 +101,7 @@ export const OnMidnight = meta.story({
 })
 
 export const OnPaper = OnMidnight.extend({
-  name: 'Variants on Paper',
+  name: 'Variants, light',
   tags: ['test-only'],
   globals: { ground: 'paper' },
   play: async ({ canvasElement }) => check(canvasElement),

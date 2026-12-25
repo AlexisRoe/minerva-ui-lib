@@ -97,9 +97,9 @@ export const Disabled = meta.story({
   },
 })
 
-/** The same field in a Midnight view. */
+/** The same field in the dark mode. */
 export const OnMidnight = OnPaper.extend({
-  name: 'On Midnight',
+  name: 'Dark',
   globals: { ground: 'night' },
   play: async ({ canvasElement }) => {
     const input = within(canvasElement).getByRole('textbox', { name: 'Sender' })

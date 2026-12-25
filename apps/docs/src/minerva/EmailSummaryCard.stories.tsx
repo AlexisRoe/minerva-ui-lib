@@ -22,7 +22,7 @@ async function outside(canvasElement: HTMLElement): Promise<void> {
 
 /** When an administrator decides what happens to an email that is in quarantine. */
 export const OnPaper = meta.story({
-  name: 'With actions on Paper',
+  name: 'With actions, light',
   globals: { ground: 'paper' },
   render: () => (
     <EmailSummaryCard
@@ -94,9 +94,9 @@ export const ReadOnly = meta.story({
   },
 })
 
-/** The same email on Midnight. */
+/** The same email on the dark ground. */
 export const OnMidnight = OnPaper.extend({
-  name: 'With actions on Midnight',
+  name: 'With actions, dark',
   globals: { ground: 'night' },
   play: async ({ canvasElement }) => {
     await expectMeasures(slot(canvasElement, 'email-summary-card-email'), { fill: '#141414', padding: '24px', radius: '0px' })

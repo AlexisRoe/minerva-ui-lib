@@ -44,7 +44,7 @@ export const buttonVariants: (props?: { variant?: ButtonVariant | undefined }) =
         // A flat red with a label that reads on each ground (ADR 0024). Hover mixes in the ink, not
         // transparency: at 80% the label would lose contrast.
         destructive: 'bg-destructive text-destructive-foreground hover:bg-[color-mix(in_oklab,var(--destructive),var(--foreground)_10%)]',
-        // shadcn: hover:bg-muted, which cannot be seen on Paper (ADR 0035).
+        // shadcn: hover:bg-muted, which cannot be seen on the light ground (ADR 0035).
         ghost: 'bg-transparent text-foreground hover:bg-accent hover:text-foreground',
       },
     },

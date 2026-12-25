@@ -134,7 +134,7 @@ export const WithoutCloseButton = meta.story({
 
 /** For phones: easy to reach with a thumb, with a grip to drag. Long content scrolls inside. */
 export const Bottom = meta.story({
-  name: 'From the bottom, with long content, on Midnight',
+  name: 'From the bottom, with long content, dark',
   globals: { ground: 'night' },
   render: () => (
     <Drawer showSwipeHandle>
@@ -168,10 +168,10 @@ export const Bottom = meta.story({
   },
 })
 
-/** The panel on Midnight, on the left. Left open for the contrast check. */
+/** The panel on the dark ground, on the left. Left open for the contrast check. */
 export const Left = meta.story({
   tags: ['test-only'],
-  name: 'Left, on Midnight',
+  name: 'Left, dark',
   globals: { ground: 'night' },
   render: () => (
     <Drawer swipeDirection="left" showSwipeHandle>

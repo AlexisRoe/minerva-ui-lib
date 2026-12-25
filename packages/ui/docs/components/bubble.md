@@ -50,7 +50,7 @@ Props of `BubbleContent`:
 
 | `variant` | For |
 | --- | --- |
-| `default` | The strongest: Ink on Paper, the reverse on Midnight. |
+| `default` | The strongest: black in the light mode, white in the dark. |
 | `muted` | A quiet grey fill, for the side that says the most. |
 | `secondary` | A stronger grey, only where `muted` cannot be seen on the surface behind it. |
 | `outline` | A thin edge, for a suggestion to press. |

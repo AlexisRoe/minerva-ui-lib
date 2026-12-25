@@ -30,7 +30,7 @@ const wide = { value: 'w1280', isRotated: false }
 
 /** For a page of a website that presents something in sections. The rails come first, and a rule stands between two sections. */
 export const OnPaper = meta.story({
-  name: 'Between two sections on Paper',
+  name: 'Between two sections, light',
   globals: { ground: 'paper', viewport: wide },
   render: () => (
     <div className="relative">
@@ -54,8 +54,8 @@ export const OnPaper = meta.story({
   },
 })
 
-/** The same page on Midnight. */
-export const OnMidnight = OnPaper.extend({ name: 'Between two sections on Midnight', globals: { ground: 'night' }, play: drawn })
+/** The same page on the dark ground. */
+export const OnMidnight = OnPaper.extend({ name: 'Between two sections, dark', globals: { ground: 'night' }, play: drawn })
 
 export const Narrow = OnPaper.extend({
   name: 'At 320px',

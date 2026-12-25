@@ -85,9 +85,9 @@ export const Hidden = meta.story({
   },
 })
 
-/** The same label in a Midnight view. */
+/** The same label in the dark mode. */
 export const OnMidnight = OnPaper.extend({
-  name: 'On Midnight',
+  name: 'Dark',
   globals: { ground: 'night' },
   play: async ({ canvasElement }) => {
     await expect(getComputedStyle(within(canvasElement).getByText('Team name')).color).toBe('rgb(255, 255, 255)')

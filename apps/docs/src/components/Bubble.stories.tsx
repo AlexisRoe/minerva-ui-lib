@@ -121,9 +121,9 @@ export const Untrusted = meta.story({
   },
 })
 
-/** Every variant in a Midnight view. */
+/** Every variant in the dark mode. */
 export const OnMidnight = meta.story({
-  name: 'Variants on Midnight',
+  name: 'Variants, dark',
   globals: { ground: 'night' },
   render: () => (
     <div className="w-72 rounded-xl bg-card p-4 shadow-card">
@@ -156,7 +156,7 @@ export const OnMidnight = meta.story({
 })
 
 export const OnPaper = OnMidnight.extend({
-  name: 'Variants on Paper',
+  name: 'Variants, light',
   tags: ['test-only'],
   globals: { ground: 'paper' },
   play: async ({ canvas, canvasElement }) => {

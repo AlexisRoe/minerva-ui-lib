@@ -21,7 +21,7 @@ async function openWithKeyboard(canvasElement: HTMLElement): Promise<HTMLElement
 
 /** Asks before a step with consequences. The title is the question, and each button says what it does. */
 export const OnPaper = meta.story({
-  name: 'Confirm on Paper',
+  name: 'Confirm, light',
   globals: { ground: 'paper' },
   render: () => (
     <Dialog>
@@ -57,9 +57,9 @@ export const OnPaper = meta.story({
   },
 })
 
-/** The same dialog, opened from a Midnight view. It follows the ground by itself. */
+/** The same dialog, opened in the dark mode. It follows the ground by itself. */
 export const OnMidnight = OnPaper.extend({
-  name: 'Confirm on Midnight',
+  name: 'Confirm, dark',
   globals: { ground: 'night' },
   play: async ({ canvasElement }) => {
     const dialog = await openWithKeyboard(canvasElement)
@@ -75,7 +75,7 @@ export const OnMidnight = OnPaper.extend({
 /** Left open, so axe and the contrast check run on the panel and backdrop (they run after play). */
 export const OpenOnPaper = OnPaper.extend({
   tags: ['test-only'],
-  name: 'Open on Paper',
+  name: 'Open, light',
   globals: { ground: 'paper' },
   play: async ({ canvasElement }) => {
     await openWithKeyboard(canvasElement)
@@ -84,7 +84,7 @@ export const OpenOnPaper = OnPaper.extend({
 
 export const OpenOnMidnight = OnPaper.extend({
   tags: ['test-only'],
-  name: 'Open on Midnight',
+  name: 'Open, dark',
   globals: { ground: 'night' },
   play: async ({ canvasElement }) => {
     await openWithKeyboard(canvasElement)
@@ -251,7 +251,7 @@ export const AlertConfirmed = meta.story({
 /** Left open, so axe and the contrast check run on it. Error red with a white label (ADR 0024). */
 export const AlertOnPaper = meta.story({
   tags: ['test-only'],
-  name: 'Alert on Paper',
+  name: 'Alert, light',
   globals: { ground: 'paper' },
   render: () => <DeleteDialog />,
   play: async ({ canvasElement }) => {
@@ -264,7 +264,7 @@ export const AlertOnPaper = meta.story({
 /** Night Error with a dark label, and the night focus ring on both buttons. */
 export const AlertOnMidnight = meta.story({
   tags: ['test-only'],
-  name: 'Alert on Midnight',
+  name: 'Alert, dark',
   globals: { ground: 'night' },
   render: () => <DeleteDialog />,
   play: async ({ canvasElement }) => {

@@ -18,7 +18,7 @@ const sizes: Record<SectionSize, string> = {
 export type SectionProps = ComponentProps<'section'> & {
   /**
    * The space above and below: `lg` 96px, `md` 80px where two bands belong together, and `sm`
-   * 48px, which is for the Inspect view only.
+   * 48px for a short one.
    * @default 'lg'
    */
   size?: SectionSize | undefined

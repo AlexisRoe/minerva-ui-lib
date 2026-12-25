@@ -144,7 +144,7 @@ export const Responsive = meta.story({
 
 /** It has no colour, so it is the same on both grounds. */
 export const OnMidnight = OnPaper.extend({
-  name: 'On Midnight',
+  name: 'Dark',
   tags: ['test-only'],
   globals: { ground: 'night' },
   play: async ({ canvasElement }) => check(canvasElement),

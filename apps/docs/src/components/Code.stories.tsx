@@ -49,9 +49,9 @@ export const FromAnEmail = meta.story({
   ),
 })
 
-/** The same values in a Midnight view. */
+/** The same values in the dark mode. */
 export const OnMidnight = OnPaper.extend({
-  name: 'On Midnight',
+  name: 'Dark',
   globals: { ground: 'night' },
   play: async ({ canvasElement }) => check(canvasElement),
 })

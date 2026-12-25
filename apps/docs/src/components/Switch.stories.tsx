@@ -110,8 +110,8 @@ export const Disabled = meta.story({
   },
 })
 
-/** The same setting in a Midnight view. */
-export const OnMidnight = OnPaper.extend({ name: 'On Midnight', globals: { ground: 'night' } })
+/** The same setting in the dark mode. */
+export const OnMidnight = OnPaper.extend({ name: 'Dark', globals: { ground: 'night' } })
 
 /** Off and on. Space and Enter switch it, and so does a click on the label. */
 export const Keyboard = meta.story({
@@ -143,9 +143,9 @@ export const Keyboard = meta.story({
   },
 })
 
-/** On Midnight the track is white when on, and the knob dark. */
+/** On the dark ground the track is white when on, and the knob dark. */
 export const KeyboardOnMidnight = meta.story({
-  name: 'Keyboard on Midnight',
+  name: 'Keyboard, dark',
   tags: ['test-only'],
   globals: { ground: 'night' },
   render: () => <Settings />,

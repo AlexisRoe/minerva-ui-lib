@@ -181,7 +181,7 @@ export const Expanded = meta.story({
 /** Two toasts, left open, so axe and the contrast check run on them. */
 export const OnPaper = meta.story({
   tags: ['test-only'],
-  name: 'Two toasts on Paper',
+  name: 'Two toasts, light',
   globals: { ground: 'paper' },
   render: () => <Release timeout={0} />,
   play: async ({ canvasElement }) => {
@@ -197,10 +197,10 @@ export const OnPaper = meta.story({
   },
 })
 
-/** The stack on Midnight, opened by focus, for the contrast check. */
+/** The stack on the dark ground, opened by focus, for the contrast check. */
 export const OnMidnight = meta.story({
   tags: ['test-only'],
-  name: 'Two toasts on Midnight',
+  name: 'Two toasts, dark',
   globals: { ground: 'night' },
   render: () => <Release timeout={0} />,
   play: async ({ canvasElement }) => {

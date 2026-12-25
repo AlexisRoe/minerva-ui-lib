@@ -2,7 +2,7 @@
 
 ## What is it for?
 
-The drawn grid of a page: `GridRails` draws a hairline on both sides of the content column, and `SectionRule` a line between two sections, with a small plus where they cross.
+The drawn grid of a page: `GridRails` draws a thin line on both sides of the content column, and `SectionRule` a line between two sections, with a small plus where they cross.
 
 ## When should I use something else?
 

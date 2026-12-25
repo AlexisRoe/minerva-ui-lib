@@ -125,8 +125,8 @@ export const Raised = meta.story({
   },
 })
 
-/** The raised card in a Midnight view. */
-export const RaisedOnMidnight = Raised.extend({ name: 'Raised on Midnight', globals: { ground: 'night' } })
+/** The raised card in the dark mode. */
+export const RaisedOnMidnight = Raised.extend({ name: 'Raised, dark', globals: { ground: 'night' } })
 
 /** Open, disabled, and one collapsible in another: each arrow follows its own trigger only. */
 export const RaisedStates = meta.story({
@@ -172,9 +172,9 @@ export const RaisedStates = meta.story({
   },
 })
 
-/** The same card in a Midnight view. */
+/** The same card in the dark mode. */
 export const OnMidnight = OnPaper.extend({
-  name: 'Technical details on Midnight',
+  name: 'Technical details, dark',
   globals: { ground: 'night' },
   play: async ({ canvasElement }) => check(canvasElement),
 })

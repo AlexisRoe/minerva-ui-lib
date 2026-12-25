@@ -138,9 +138,9 @@ export const Disabled = meta.story({
   },
 })
 
-/** An invalid field in a Midnight view. */
+/** An invalid field in the dark mode. */
 export const InvalidOnMidnight = Invalid.extend({
-  name: 'On Midnight',
+  name: 'Dark',
   globals: { ground: 'night' },
   play: async ({ canvasElement }) => {
     const input = within(canvasElement).getByRole('textbox', { name: 'Help address' })

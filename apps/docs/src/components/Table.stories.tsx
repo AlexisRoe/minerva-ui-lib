@@ -25,7 +25,7 @@ async function check(canvasElement: HTMLElement): Promise<void> {
 
 /** Things with the same details, to compare or go through. Numbers stand at the end of their column. */
 export const OnPaper = meta.story({
-  name: 'On Paper',
+  name: 'Light',
   globals: { ground: 'paper' },
   render: () => (
     <div className="p-4">
@@ -185,9 +185,9 @@ export const Fixed = meta.story({
   ),
 })
 
-/** The same table in a Midnight view. */
+/** The same table in the dark mode. */
 export const OnMidnight = OnPaper.extend({
-  name: 'On Midnight',
+  name: 'Dark',
   globals: { ground: 'night' },
   play: async ({ canvasElement }) => check(canvasElement),
 })

@@ -106,5 +106,5 @@ export const Blocked = meta.story({
   },
 })
 
-/** The same sentence in a Midnight view. */
-export const OnMidnight = OnPaper.extend({ name: 'On Midnight', globals: { ground: 'night' } })
+/** The same sentence in the dark mode. */
+export const OnMidnight = OnPaper.extend({ name: 'Dark', globals: { ground: 'night' } })

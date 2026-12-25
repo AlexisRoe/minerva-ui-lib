@@ -35,7 +35,7 @@ export function EyebrowPill({ className, variant = 'default', render, ref, ...pr
     ...props,
     className: cn(
       nameClass,
-      'inline-flex w-fit items-center text-pill-foreground no-underline',
+      'inline-flex w-fit items-center text-foreground no-underline',
       'in-data-[ground=night]:focus-visible:shadow-focus-ring-night',
       variants[variant],
       className,

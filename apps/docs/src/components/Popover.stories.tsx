@@ -61,9 +61,9 @@ export const TextOnly = meta.story({
   },
 })
 
-/** The same popover over a card in a Midnight view. It follows the ground by itself. */
+/** The same popover over a card in the dark mode. It follows the ground by itself. */
 export const OpenOnMidnight = meta.story({
-  name: 'On a Midnight card',
+  name: 'On a dark card',
   globals: { ground: 'night' },
   render: () => (
     <div className="rounded-xl bg-card p-6">

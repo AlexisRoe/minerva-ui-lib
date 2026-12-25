@@ -2,7 +2,7 @@
 
 ## What is it for?
 
-A hairline between two groups that belong to the same thing.
+A thin line between two groups that belong to the same thing.
 
 ## When should I use something else?
 

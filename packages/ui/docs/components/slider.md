@@ -63,7 +63,7 @@ Props of `SliderControl`:
 
 States as data attributes: `data-dragging`, `data-disabled`. Horizontal only.
 
-The filled part is black on Paper and white on Midnight.
+The filled part is black in the light mode and white in the dark.
 
 ## How do I adapt it?
 

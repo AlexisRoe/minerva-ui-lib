@@ -56,9 +56,9 @@ export const InCard = meta.story({
   ),
 })
 
-/** The same message in a Midnight view. */
+/** The same message in the dark mode. */
 export const OnMidnight = OnPaper.extend({
-  name: 'On Midnight',
+  name: 'Dark',
   globals: { ground: 'night' },
   play: async ({ canvasElement }) => check(canvasElement),
 })

@@ -55,7 +55,7 @@ export const InLink = meta.story({
 
 /** To choose a size. Small marks use a simpler drawing, so the owl stays clear. */
 export const OnPaper = meta.story({
-  name: 'Sizes on Paper',
+  name: 'Sizes, light',
   globals: { ground: 'paper' },
   render: () => (
     <div className="flex flex-col items-start gap-8 p-6">
@@ -71,5 +71,5 @@ export const OnPaper = meta.story({
   play: check('#000000'),
 })
 
-/** The same sizes on Midnight. */
-export const OnMidnight = OnPaper.extend({ name: 'Sizes on Midnight', globals: { ground: 'night' }, play: check('#FFFFFF') })
+/** The same sizes on the dark ground. */
+export const OnMidnight = OnPaper.extend({ name: 'Sizes, dark', globals: { ground: 'night' }, play: check('#FFFFFF') })

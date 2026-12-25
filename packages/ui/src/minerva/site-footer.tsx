@@ -109,7 +109,7 @@ export function SiteFooterLink({ className, ...props }: SiteFooterLinkProps): Re
   return (
     <SafeLink
       data-slot="site-footer-link"
-      className={cn('inline-flex min-h-6 items-center text-anchor no-underline hover:underline pointer-coarse:min-h-11', className)}
+      className={cn('inline-flex min-h-6 items-center text-foreground no-underline hover:underline pointer-coarse:min-h-11', className)}
       {...props}
     />
   )

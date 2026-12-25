@@ -12,7 +12,7 @@ const meta = preview.meta({
 
 /** To present something Minerva can do, with a piece of the real interface below the words. */
 export const OnPaper = meta.story({
-  name: 'With a product view on Paper',
+  name: 'With a product view, light',
   globals: { ground: 'paper' },
   render: () => (
     <FeatureCard className="w-72 sm:w-96">
@@ -78,9 +78,9 @@ export const WithFlag = meta.story({
   },
 })
 
-/** The same card in a Midnight view. */
+/** The same card in the dark mode. */
 export const OnMidnight = OnPaper.extend({
-  name: 'With a product view on Midnight',
+  name: 'With a product view, dark',
   globals: { ground: 'night' },
   play: async ({ canvasElement }) => {
     await expectMeasures(slot(canvasElement, 'feature-card'), { fill: '#141414', padding: '24px', radius: '0px' })

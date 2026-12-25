@@ -3,7 +3,7 @@ import { cn } from '../lib/cn.ts'
 
 /*
  * Adapted from the inline code of shadcn's typography page. Changes from shadcn: the darker chip
- * fill, because `muted` cannot be seen on Paper, and long values break instead of widening the page.
+ * fill, because `muted` cannot be seen on the light ground, and long values break instead of widening the page.
  */
 
 /** Every prop of `<code>`. */

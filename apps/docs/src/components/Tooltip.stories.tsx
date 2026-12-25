@@ -58,9 +58,9 @@ export const Single = meta.story({
   },
 })
 
-/** The same toolbar in a Midnight view. */
+/** The same toolbar in the dark mode. */
 export const OpenOnMidnight = OpenOnPaper.extend({
-  name: 'Toolbar on Midnight',
+  name: 'Toolbar, dark',
   globals: { ground: 'night' },
   play: async () => {
     await userEvent.tab()

@@ -79,5 +79,5 @@ async function ask({ canvasElement }: { canvasElement: HTMLElement }): Promise<v
   await waitFor(() => expect(within(dialog).getByRole('button', { name: 'Keep email' })).toHaveFocus())
 }
 
-export const ConfirmOnPaper = meta.story({ name: 'Confirm on Paper', globals: { ground: 'paper' }, render: () => <View />, play: ask })
-export const ConfirmOnMidnight = meta.story({ name: 'Confirm on Midnight', globals: { ground: 'night' }, render: () => <View />, play: ask })
+export const ConfirmOnPaper = meta.story({ name: 'Confirm, light', globals: { ground: 'paper' }, render: () => <View />, play: ask })
+export const ConfirmOnMidnight = meta.story({ name: 'Confirm, dark', globals: { ground: 'night' }, render: () => <View />, play: ask })

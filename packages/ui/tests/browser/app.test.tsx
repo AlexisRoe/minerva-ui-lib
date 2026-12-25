@@ -177,7 +177,7 @@ describe('useGround', () => {
     expect(document.documentElement.hasAttribute('data-ground')).toBe(false)
   })
 
-  it('stays on Midnight between two Midnight views', async () => {
+  it('stays dark between two dark views', async () => {
     document.documentElement.dataset.ground = 'paper'
     const views = render(<Views />)
     await page.getByRole('button', { name: 'Next' }).click()

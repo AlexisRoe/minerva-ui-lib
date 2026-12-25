@@ -46,8 +46,8 @@ export const Beside = meta.story({
   },
 })
 
-/** The same tile in a Midnight view. */
-export const OnMidnight = OnPaper.extend({ name: 'Above the title on Midnight', globals: { ground: 'night' } })
+/** The same tile in the dark mode. */
+export const OnMidnight = OnPaper.extend({ name: 'Above the title, dark', globals: { ground: 'night' } })
 
 /** Even an icon with a name stays silent, because the title beside it says the same. */
 export const Silent = meta.story({

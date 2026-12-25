@@ -12,7 +12,7 @@ Write them down before the first line of code, in the spec or the pull request:
 | **Expected errors** | What can go wrong, and what do people see then? | No `@`: "Check this: …" at the field. The server fails: the text stays |
 | **Edge cases** | Empty, one, very many, very long, the limits? | Empty, 254 characters, pasted with spaces |
 | **Hostile input** | What would an attacker put here? | A right-to-left override, a look-alike domain, markup |
-| **Other ways to use it** | Keyboard, screen reader, 320px, Midnight, reduced motion? | The error is read aloud |
+| **Other ways to use it** | Keyboard, screen reader, 320px, dark mode, reduced motion? | The error is read aloud |
 
 ## 2. Write the tests
 

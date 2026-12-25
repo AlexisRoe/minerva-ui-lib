@@ -91,7 +91,7 @@ export function SliderValue({ className, ...props }: SliderValueProps): ReactEle
   return (
     <SliderPrimitive.Value
       data-slot="slider-value"
-      className={withClassName('col-start-2 text-right font-interface text-label tabular-nums text-foreground', className)}
+      className={withClassName('col-start-2 text-right font-body text-label tabular-nums text-foreground', className)}
       {...props}
     />
   )

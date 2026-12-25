@@ -137,7 +137,6 @@ export function tokens(): ManifestToken[] {
     const names = {
       color: `bg-${token.name}, text-${token.name}, border-${token.name}`,
       shadow: `shadow-${token.name}`,
-      fill: `[background:var(--${token.name})]`,
     }
     return {
       name: token.name,

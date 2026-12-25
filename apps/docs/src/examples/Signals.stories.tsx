@@ -108,10 +108,10 @@ function Signals(): ReactElement {
               <h3>
                 <CollapsibleTrigger className="flex flex-col gap-4 p-5">
                   <span className="flex w-full items-start justify-between gap-3">
-                    <span className="font-display text-title font-black">{name}</span>
-                    <CollapsibleArrow className="mt-1" />
+                    <Badge variant={state.variant}>{state.label}</Badge>
+                    <CollapsibleArrow />
                   </span>
-                  <Badge variant={state.variant}>{state.label}</Badge>
+                  <span className="font-display text-title font-black">{name}</span>
                   <span className="font-mono text-mono wrap-anywhere">{value}</span>
                 </CollapsibleTrigger>
               </h3>

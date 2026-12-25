@@ -54,7 +54,7 @@ function groundBlocks(): string {
     ...semantic.map((s) => decl(s.name, semanticValue(s[ground]))),
   ]
   return [
-    '/* The two grounds (spec 5.4). Set data-ground on <html>; Paper is the default. */',
+    '/* The two grounds (spec 5.4). Set data-ground on <html>; light is the default. */',
     block(":root,\n[data-ground='paper']", lines('paper')),
     block("[data-ground='night']", lines('night')),
   ].join('\n')
@@ -74,7 +74,10 @@ const WAVE = `  --animate-wave: wave 1.2s ease-in-out infinite;
 function themeCss(): string {
   const palette = colors.filter((c) => !semanticNames.has(c.name))
   const theme = [
+    // Tailwind's own colours, round corners and soft shadows don't exist here, so an app cannot reach them by accident.
     '  --color-*: initial;',
+    '  --radius-*: initial;',
+    '  --shadow-*: initial;',
     ...palette.map((c) => decl(`color-${c.name}`, c.value)),
     ...fonts.map((f) => decl(`font-${f.name}`, f.family)),
     ...textLines(),

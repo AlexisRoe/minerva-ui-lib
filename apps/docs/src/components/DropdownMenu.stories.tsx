@@ -155,9 +155,9 @@ export const WithOptions = meta.story({
   },
 })
 
-/** The same menu in a Midnight view. */
+/** The same menu in the dark mode. */
 export const OpenOnMidnight = OpenOnPaper.extend({
-  name: 'Actions on Midnight',
+  name: 'Actions, dark',
   globals: { ground: 'night' },
   play: async ({ canvasElement }) => {
     const menu = await openWithKeyboard(canvasElement)

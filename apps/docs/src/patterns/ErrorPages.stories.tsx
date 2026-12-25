@@ -31,8 +31,8 @@ const errorPage = {
 }
 
 /** What people see when a component throws. The details go to `onError`. */
-export const ErrorOnPaper = meta.story({ name: 'Error on Paper', ...errorPage, globals: { ground: 'paper' } })
-export const ErrorOnMidnight = meta.story({ name: 'Error on Midnight', ...errorPage, globals: { ground: 'night' } })
+export const ErrorOnPaper = meta.story({ name: 'Error, light', ...errorPage, globals: { ground: 'paper' } })
+export const ErrorOnMidnight = meta.story({ name: 'Error, dark', ...errorPage, globals: { ground: 'night' } })
 
 /** No route matches the address of this frame, so the router shows its own page. */
 function NoRoutes() {
@@ -50,8 +50,8 @@ const notFoundPage = {
 }
 
 /** What `createRouter` shows for an address without a page. */
-export const NotFoundOnPaper = meta.story({ name: 'Not found on Paper', ...notFoundPage, globals: { ground: 'paper' } })
-export const NotFoundOnMidnight = meta.story({ name: 'Not found on Midnight', ...notFoundPage, globals: { ground: 'night' } })
+export const NotFoundOnPaper = meta.story({ name: 'Not found, light', ...notFoundPage, globals: { ground: 'paper' } })
+export const NotFoundOnMidnight = meta.story({ name: 'Not found, dark', ...notFoundPage, globals: { ground: 'night' } })
 export const NotFoundNarrow = meta.story({
   name: 'Not found at 320px',
   ...notFoundPage,

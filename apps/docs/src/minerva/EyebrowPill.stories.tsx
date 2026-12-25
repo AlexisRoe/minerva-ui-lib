@@ -13,7 +13,7 @@ const meta = preview.meta({
 
 /** Above the heading of a section, to say which part of Minerva it is about. */
 export const OnPaper = meta.story({
-  name: 'Above a heading on Paper',
+  name: 'Above a heading, light',
   globals: { ground: 'paper' },
   render: () => (
     <div className="flex flex-col items-start gap-4">
@@ -59,9 +59,9 @@ export const AsLink = meta.story({
   },
 })
 
-/** The same pill above a heading on Midnight. */
+/** The same pill above a heading on the dark ground. */
 export const OnMidnight = OnPaper.extend({
-  name: 'Above a heading on Midnight',
+  name: 'Above a heading, dark',
   globals: { ground: 'night' },
   play: async ({ canvas }) => {
     await expect(canvas.getByText('Educate')).toBeVisible()

@@ -20,7 +20,7 @@ export type AvatarProps = ComponentProps<typeof AvatarPrimitive.Root> & {
 }
 
 /**
- * A small round picture of a colleague or a team, with initials behind it.
+ * A small square picture of a colleague or a team, with initials behind it.
  * @renders `<span>`
  */
 export function Avatar({ className, size = 'default', ...props }: AvatarProps): ReactElement {
@@ -110,7 +110,7 @@ export function AvatarGroupCount({ className, ...props }: AvatarGroupCountProps)
       data-slot="avatar-group-count"
       className={cn(
         initials,
-        // The fill is see-through on Midnight, so the colour behind goes under it.
+        // The fill is see-through on the dark ground, so the colour behind goes under it.
         'relative size-8 shrink-0 bg-(--behind) [background-image:linear-gradient(var(--secondary-on-card),var(--secondary-on-card))] ring-2 ring-(--behind)',
         'group-has-data-[size=lg]/avatar-group:size-10 group-has-data-[size=sm]/avatar-group:size-6',
         className,

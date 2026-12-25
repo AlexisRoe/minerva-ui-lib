@@ -155,7 +155,7 @@ export function WeekCalendar({
     const look = cn(
       'flex h-full gap-2 overflow-hidden rounded-md px-2 font-body text-label font-normal no-underline',
       roomy ? 'py-1' : 'items-center',
-      // The chip's fill lies on the card's: on Midnight it is see-through, and the hour lines would show.
+      // The chip's fill lies on the card's: on the dark ground it is see-through, and the hour lines would show.
       current
         ? 'bg-foreground text-background'
         : 'bg-card [background-image:linear-gradient(var(--secondary-on-card),var(--secondary-on-card))] text-foreground',
@@ -230,7 +230,7 @@ export function WeekCalendar({
             aria-labelledby={`${id}-${date}`}
             className={cn('min-w-0 flex-1 border-l border-border', date !== shown && (view === 'day' ? 'hidden' : 'hidden @3xl:block'))}
           >
-            <div className={cn('h-10 truncate border-b border-border px-3 py-2 font-interface text-label', date === today ? 'font-bold' : 'font-normal')}>
+            <div className={cn('h-10 truncate border-b border-border px-3 py-2 font-body text-label', date === today ? 'font-bold' : 'font-normal')}>
               <span aria-hidden="true">{short(time)}</span>
               <span id={`${id}-${date}`} aria-current={date === today ? 'date' : undefined} className="sr-only">
                 {format({ weekday: 'long', day: 'numeric', month: 'long' }, time)}

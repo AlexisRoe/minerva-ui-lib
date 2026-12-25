@@ -65,7 +65,7 @@ Write acceptance criteria that someone else can check with a clear yes or no.
 
 ### Interface states
 
-<!-- For user interfaces. Name the ground: Paper or Midnight. -->
+<!-- For user interfaces. Say if it needs one ground: light or dark. -->
 
 | State | What the user sees and can do |
 | --- | --- |

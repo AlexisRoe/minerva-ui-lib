@@ -69,7 +69,7 @@ export function EmailSummaryCard({
       <section
         data-slot="email-summary-card-email"
         aria-labelledby={label}
-        className={cn('flex min-w-0 flex-col gap-3 rounded-xl bg-card [--behind:var(--card)] p-6 text-card-foreground shadow-card-ring')}
+        className={cn('flex min-w-0 flex-col gap-3 rounded-xl bg-card [--behind:var(--card)] p-6 text-card-foreground shadow-card')}
       >
         <p id={label} className={cn(nameClass, 'text-muted-foreground')}>
           {t('emailSummaryCard.label')}

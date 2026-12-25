@@ -43,9 +43,9 @@ export const Vertical = meta.story({
   ),
 })
 
-/** Both on Midnight. The line follows the ground. */
+/** Both on the dark ground. The line follows the ground. */
 export const OnMidnight = meta.story({
-  name: 'On Midnight',
+  name: 'Dark',
   globals: { ground: 'night' },
   render: () => (
     <div className="flex w-72 flex-col gap-4 font-body text-label font-normal">
@@ -62,7 +62,7 @@ export const OnMidnight = meta.story({
 })
 
 export const OnPaper = OnMidnight.extend({
-  name: 'On Paper',
+  name: 'Light',
   tags: ['test-only'],
   globals: { ground: 'paper' },
   play: async ({ canvasElement }) => check(canvasElement),

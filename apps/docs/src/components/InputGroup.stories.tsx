@@ -264,9 +264,9 @@ export const Disabled = meta.story({
   },
 })
 
-/** The same field in a Midnight view. */
+/** The same field in the dark mode. */
 export const OnMidnight = OnPaper.extend({
-  name: 'On Midnight',
+  name: 'Dark',
   globals: { ground: 'night' },
   play: async ({ canvasElement }) => {
     const group = slot(canvasElement, 'input-group')
@@ -314,9 +314,9 @@ export const Form = meta.story({
   },
 })
 
-/** On Midnight the invalid ring and the focus ring show together. */
+/** On the dark ground the invalid ring and the focus ring show together. */
 export const InvalidOnMidnight = Invalid.extend({
-  name: 'Invalid on Midnight',
+  name: 'Invalid, dark',
   tags: ['test-only'],
   globals: { ground: 'night' },
   play: async ({ canvasElement }) => {

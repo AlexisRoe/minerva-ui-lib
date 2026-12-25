@@ -108,9 +108,9 @@ export const Disabled = meta.story({
   },
 })
 
-/** The same slider in a Midnight view. */
+/** The same slider in the dark mode. */
 export const OnMidnight = OnPaper.extend({
-  name: 'On Midnight',
+  name: 'Dark',
   globals: { ground: 'night' },
   play: async ({ canvasElement }) => {
     await expect(getComputedStyle(canvasElement.querySelector('[data-slot="slider-range"]') as Element).backgroundColor).toBe('rgb(255, 255, 255)')

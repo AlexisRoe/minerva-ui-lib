@@ -25,7 +25,7 @@ async function sideBySide(canvasElement: HTMLElement): Promise<void> {
 
 /** The details of one email. A name can have several values, and a long address stays inside the list. */
 export const OnPaper = meta.story({
-  name: 'On Paper',
+  name: 'Light',
   globals: { ground: 'paper' },
   render: () => (
     <div className="w-[32rem] rounded-xl bg-card px-6 py-3.5 shadow-card">
@@ -83,9 +83,9 @@ export const Narrow = meta.story({
   },
 })
 
-/** The same details in a Midnight view. */
+/** The same details in the dark mode. */
 export const OnMidnight = OnPaper.extend({
-  name: 'On Midnight',
+  name: 'Dark',
   globals: { ground: 'night' },
   play: async ({ canvasElement }) => sideBySide(canvasElement),
 })

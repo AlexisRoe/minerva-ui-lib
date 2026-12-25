@@ -9,5 +9,5 @@ export type StepNumeralProps = ComponentProps<'span'>
  * @renders `<span>`
  */
 export function StepNumeral({ className, ...props }: StepNumeralProps): ReactElement {
-  return <span data-slot="step-numeral" className={cn('font-display text-h3 font-black text-step-numeral tabular-nums', className)} {...props} />
+  return <span data-slot="step-numeral" className={cn('font-display text-h3 font-black text-foreground tabular-nums', className)} {...props} />
 }

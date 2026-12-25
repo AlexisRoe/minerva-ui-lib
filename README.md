@@ -6,7 +6,7 @@
 
 **The shared React library for every Minerva frontend:** components, design tokens, fonts, secure headers and tool configuration in one package, `minerva-ui-lib`.
 
-Minerva helps companies deal with suspicious emails. Its interfaces show content that attackers wrote, to people who are not security specialists. So this library puts two things first: hostile content is always shown safely, and the interface stays calm and plain.
+Minerva helps companies deal with suspicious emails. Its interfaces show content that attackers wrote, to people who are not security specialists. So this library puts two things first: hostile content is always shown safely, and the interface is bold and plain: black on white, strong type, and colour only where something has a state.
 
 **See every component live: [minerva-ui.mnrv.cc](https://minerva-ui.mnrv.cc)**
 
@@ -30,18 +30,23 @@ All names, addresses and figures are invented.
 
 | Application in the light mode | Inspecting an email in the dark mode |
 | --- | --- |
-| ![Week calendar with a sidebar on the left and an assistant panel on the right](docs/screenshots/application.png) | ![Dark screen with a quoted email on the left, and findings with two buttons on the right](docs/screenshots/inspect-email.png) |
+| ![Week calendar with a sidebar on the left and an assistant panel on the right, black on white](docs/screenshots/application.png) | ![Dark screen with a quoted email on the left, and findings with two buttons on the right](docs/screenshots/inspect-email.png) |
 
-| Website | Phone |
+| Website | Colour only for states |
 | --- | --- |
-| ![Product page with a navigation bar and a large headline](docs/screenshots/website.png) | <img src="docs/screenshots/phone.png" alt="The week calendar at 320 pixels, showing one day" width="240"> |
+| ![Page with a very large black headline at the left and a card with a hard shadow](docs/screenshots/signals.png) | ![Table of reported emails with square, coloured state badges](docs/screenshots/report-log.png) |
+
+| Product page | Phone |
+| --- | --- |
+| ![Product page with a navigation bar and a headline in capitals at the left](docs/screenshots/website.png) | <img src="docs/screenshots/phone.png" alt="The week calendar at 320 pixels, showing one day" width="240"> |
 
 ## Features
 
 - **Components for whole applications.** Forms, overlays, navigation, tables and feedback, close to [shadcn/ui](https://ui.shadcn.com) in names and behaviour, plus parts made for Minerva.
 - **Safe display of hostile content.** `UntrustedText`, `UntrustedUrl` and `UntrustedEmailAddress` show text from an email as text, and make hidden characters visible. `SafeLink` refuses dangerous links.
 - **Works under a strict Content-Security-Policy.** No `unsafe-inline` and no `unsafe-eval`. CI proves it in Chromium, Firefox and WebKit.
-- **Light and dark.** Every component works on both grounds and follows by itself.
+- **Light and dark.** Every component works in both modes and follows by itself.
+- **One clear look.** Square, ruled, black and white, with heavy headlines. The [design guidelines](docs/design/DESIGN.md#11-build-a-screen-in-this-look) say how to build a screen in it.
 - **Accessible by default.** Keyboard use, focus, names and contrast (WCAG 2.2 AA) are tested for every component.
 - **App foundation.** Providers, routing, translations, server state and stores, each from one factory with safe defaults.
 - **Shared configuration** for Vite, Vitest, TypeScript, Biome and security headers.

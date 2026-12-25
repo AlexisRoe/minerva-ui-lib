@@ -2,5 +2,5 @@
 // The token names tailwind-merge must know (spec 5.1), without the rest of the token data.
 
 export const textNames: readonly string[] = ['display', 'display-alt', 'h2', 'h3', 'quote', 'title', 'lead', 'body', 'label', 'caption', 'badge', 'mono']
-export const radiusNames: readonly string[] = ['xs', 'sm', 'tool', 'md', 'lg', 'xl', 'full']
-export const shadowNames: readonly string[] = ['card', 'card-ring', 'card-ring-strong', 'raised', 'focus-night', 'focus-ring-night']
+export const radiusNames: readonly string[] = ['sm', 'md', 'lg', 'xl', 'full']
+export const shadowNames: readonly string[] = ['card', 'card-ring-strong', 'raised', 'focus-night', 'focus-ring-night']

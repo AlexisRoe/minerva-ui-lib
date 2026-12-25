@@ -40,9 +40,9 @@ function Variants() {
   )
 }
 
-/** Each variant on Paper, on the ground and on a white card (all three look the same there). */
+/** Each variant on the light ground, on the ground and on a white card (all three look the same there). */
 export const OnPaper = meta.story({
-  name: 'Variants on Paper',
+  name: 'Variants, light',
   tags: ['test-only'],
   globals: { ground: 'paper' },
   render: () => (
@@ -81,9 +81,9 @@ export const Hover = meta.story({
   },
 })
 
-/** In a Midnight view the same variants are white, white-edged and plain. You write no other code. */
+/** In the dark mode the same variants are white, white-edged and plain. You write no other code. */
 export const OnMidnight = meta.story({
-  name: 'Variants on Midnight',
+  name: 'Variants, dark',
   globals: { ground: 'night' },
   render: () => (
     <div className="flex flex-wrap items-center gap-2.5 rounded-xl bg-card p-6">
@@ -103,7 +103,7 @@ export const OnMidnight = meta.story({
     for (const button of within(canvasElement).getAllByRole('button')) {
       await userEvent.tab()
       await expect(button).toHaveFocus()
-      // The gap covers the inner 2px, so 2px of the line can be seen, as on Paper.
+      // The gap covers the inner 2px, so 2px of the line can be seen, as on the light ground.
       await expect(getComputedStyle(button).boxShadow).toContain('rgb(10, 10, 10) 0px 0px 0px 2px, rgb(255, 255, 255) 0px 0px 0px 4px')
     }
   },

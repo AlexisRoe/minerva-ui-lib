@@ -66,7 +66,7 @@ export const SecondTarget = meta.story({
 /** Left visible, so axe and the contrast check run on it. */
 export const OnMidnight = OnPaper.extend({
   tags: ['test-only'],
-  name: 'Visible on Midnight',
+  name: 'Visible, dark',
   globals: { ground: 'night' },
   play: async ({ canvasElement }) => shown(canvasElement),
 })

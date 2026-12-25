@@ -76,9 +76,9 @@ export const Disabled = meta.story({
   },
 })
 
-/** In a toolbar there is no room for a label, so `aria-label` gives the name. The same on Paper. */
+/** In a toolbar there is no room for a label, so `aria-label` gives the name. The same on the light ground. */
 export const OnMidnight = meta.story({
-  name: 'In a toolbar, on Midnight',
+  name: 'In a toolbar, dark',
   globals: { ground: 'night' },
   render: () => (
     <div className="w-72 rounded-xl bg-card p-6 shadow-card">

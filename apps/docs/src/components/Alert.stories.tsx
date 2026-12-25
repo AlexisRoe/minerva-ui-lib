@@ -133,9 +133,9 @@ export const Appears = meta.story({
   },
 })
 
-/** Every variant in a Midnight view. */
+/** Every variant in the dark mode. */
 export const OnMidnight = meta.story({
-  name: 'Variants on Midnight',
+  name: 'Variants, dark',
   globals: { ground: 'night' },
   render: () => (
     <div className="flex max-w-xl flex-col gap-4 p-4">
@@ -175,7 +175,7 @@ export const OnMidnight = meta.story({
 })
 
 export const OnPaper = OnMidnight.extend({
-  name: 'Variants on Paper',
+  name: 'Variants, light',
   tags: ['test-only'],
   globals: { ground: 'paper' },
   play: check,

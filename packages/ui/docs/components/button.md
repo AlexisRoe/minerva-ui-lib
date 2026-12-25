@@ -39,10 +39,10 @@ Other props go to the `<button>` element. Data attributes: `data-variant`, `data
 
 | Ground | `primary` | `secondary` |
 | --- | --- | --- |
-| Paper | Black, white label | White, black border and label |
-| Midnight | White, black label | Dark, white border and label |
+| Light | Black, white label | White, black border and label |
+| Dark | White, black label | Dark, white border and label |
 
-Hover and press follow shadcn (ADR 0023). On hover, `primary` shows its colour at 80%, `secondary` mixes in 5% of the foreground, and `ghost` gets the `accent` fill (ADR 0035), over 120ms. While pressed, the button moves down 1px; with reduced motion it stays still. The pointer shows the hand cursor. A disabled button is dimmed and ignores the pointer.
+Hover and press follow shadcn (ADR 0023). On hover, `primary` shows its colour at 80%, `secondary` and `ghost` get the `accent` fill (ADR 0035), over 120ms. While pressed, the button moves down 1px; with reduced motion it stays still. The pointer shows the hand cursor. A disabled button is dimmed and ignores the pointer.
 
 ## How do I adapt it?
 

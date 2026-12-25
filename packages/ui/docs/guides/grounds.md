@@ -1,11 +1,11 @@
 # The two grounds
 
-A ground is the background a view stands on, with every colour that belongs to it. There are two: a light and a dark one.
+A ground is the background a view stands on, with every colour that belongs to it. There are two, light and dark. In code they are called `paper` and `night`.
 
 | Ground | `data-ground` | Looks like |
 | --- | --- | --- |
-| **Paper** (default) | `paper` | Black on white |
-| **Midnight** | `night` | White on black |
+| **Light** (default) | `paper` | Black on white |
+| **Dark** | `night` | White on black |
 
 Every component works on both. Neither has a meaning: follow what the person or their system prefers, not what the page shows.
 
@@ -28,5 +28,5 @@ When the part that asked leaves the screen, the ground before it comes back.
 
 - **One ground for a whole view.** Call `useGround` once.
 - **A website may reverse one band or one card,** to set it apart: `<Section data-ground="night" className="bg-background text-foreground">`. An application never does.
-- **Components follow by themselves.** The same `<Button>` is black on Paper and white on Midnight. You write no other code.
+- **Components follow by themselves.** The same `<Button>` is black in the light mode and white in the dark. You write no other code.
 - **In your own markup use classes named after a use,** such as `bg-card` and `text-muted-foreground`. A class named after a colour, such as `bg-paper`, stays the same on both grounds.

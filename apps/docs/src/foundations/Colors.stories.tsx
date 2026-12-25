@@ -22,7 +22,7 @@ function Colors() {
             </Cell>
             <Cell>{c.label}</Cell>
             <Cell mono>--color-{c.name}</Cell>
-            <Cell mono>{c.name === 'card' ? 'bg-white (Paper value of bg-card)' : `bg-${c.name}, text-${c.name}`}</Cell>
+            <Cell mono>{c.name === 'card' ? 'bg-white (bg-card in the light mode)' : `bg-${c.name}, text-${c.name}`}</Cell>
             <Cell mono>{c.value}</Cell>
             <Cell>{c.role}</Cell>
             <Cell>{contrastFor(c.name).join('; ') || '—'}</Cell>

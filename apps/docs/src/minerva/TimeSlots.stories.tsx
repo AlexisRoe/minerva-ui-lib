@@ -12,7 +12,7 @@ const meta = preview.meta({
 
 /** In a form, below the day the times belong to. A time that is full stays in view, crossed out. */
 export const OnPaper = meta.story({
-  name: 'Below a day on Paper',
+  name: 'Below a day, light',
   globals: { ground: 'paper' },
   render: () => (
     <form className="flex max-w-72 flex-col gap-2">
@@ -106,9 +106,9 @@ export const Disabled = meta.story({
   },
 })
 
-/** The same times on Midnight. */
+/** The same times on the dark ground. */
 export const OnMidnight = OnPaper.extend({
-  name: 'Below a day on Midnight',
+  name: 'Below a day, dark',
   globals: { ground: 'night' },
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('radio', { name: '10:00am' })).toBeChecked()

@@ -56,7 +56,7 @@ const changed = fn()
  * bottom. On a narrow window it becomes a rail of icons, and on a phone a drawer.
  */
 export const OnPaper = meta.story({
-  name: 'On Paper',
+  name: 'Light',
   globals: at('paper', 'w1280'),
   render: () => (
     <SidebarProvider>
@@ -244,9 +244,9 @@ export const Controlled = meta.story({
   },
 })
 
-/** The same frame around a suspicious email, on Midnight. */
+/** The same frame around a suspicious email, on the dark ground. */
 export const OnMidnight = OnPaper.extend({
-  name: 'On Midnight',
+  name: 'Dark',
   globals: at('night', 'w1280'),
   play: async ({ canvas }) => {
     await expectMeasures(canvas.getByRole('main'), { fill: '#141414' })
@@ -303,7 +303,7 @@ export const Rail = OnPaper.extend({
 /** Left open, so axe and the contrast check run on the menu. */
 export const RailMenuOnMidnight = OnPaper.extend({
   tags: ['test-only'],
-  name: 'Rail with an open menu on Midnight',
+  name: 'Rail with an open menu, dark',
   globals: at('night', 'w768'),
   play: async ({ canvas }) => {
     await userEvent.click(canvas.getByRole('button', { name: 'Insights' }))
@@ -334,7 +334,7 @@ export const Phone = OnPaper.extend({
 /** Left open, so axe and the contrast check run on the drawer. */
 export const PhoneMenu = OnPaper.extend({
   tags: ['test-only'],
-  name: 'Open drawer on Midnight',
+  name: 'Open drawer, dark',
   globals: at('night', 'w320'),
   play: async ({ canvas }) => {
     await userEvent.click(canvas.getByRole('button', { name: 'Menu' }))

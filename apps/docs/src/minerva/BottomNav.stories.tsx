@@ -12,7 +12,7 @@ const viewport = { value: 'w320', isRotated: false }
 
 /** At the end of every page of a phone app. Five places are the most that fit. */
 export const OnPaper = meta.story({
-  name: 'Five places on Paper',
+  name: 'Five places, light',
   globals: { ground: 'paper', viewport },
   render: () => (
     <div className="mx-auto flex min-h-svh max-w-80 flex-col p-2">
@@ -122,9 +122,9 @@ export const WithRouter = meta.story({
   },
 })
 
-/** The same bar in an app on Midnight. */
+/** The same bar in an app on the dark ground. */
 export const OnMidnight = OnPaper.extend({
-  name: 'Five places on Midnight',
+  name: 'Five places, dark',
   globals: { ground: 'night' },
   play: async ({ canvas, canvasElement }) => {
     await expect(canvas.getByRole('link', { current: 'page' })).toHaveAccessibleName('Bookings')

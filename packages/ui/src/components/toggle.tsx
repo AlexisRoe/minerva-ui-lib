@@ -6,7 +6,7 @@ import { nameClass } from '../lib/label.ts'
 
 /*
  * Adapted from shadcn's base-nova Toggle (shadcn 4.24.1). Changes from shadcn: when it is on, the
- * ground is reversed, as in Switch, because shadcn's `muted` fill cannot be seen on Paper. There is
+ * ground is reversed, as in Switch, because shadcn's `muted` fill cannot be seen on the light ground. There is
  * one size, 36px, and 44px on touch screens.
  */
 

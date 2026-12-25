@@ -92,7 +92,7 @@ export function UntrustedUrl(props: UntrustedUrlProps): ReactElement {
             <MarkedText text={parts.userinfo} />@
           </span>
         )}
-        <span data-slot="untrusted-url-host" className="font-interface font-bold text-foreground">
+        <span data-slot="untrusted-url-host" className="font-body font-bold text-foreground">
           {parts.host}
         </span>
         {parts.port && <span className="text-muted-foreground">:{parts.port}</span>}

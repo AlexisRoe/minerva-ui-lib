@@ -7,7 +7,7 @@ const meta = preview.meta({ title: 'Minerva/StatCard', component: StatCard, para
 
 /** For one total that people look at often, with the smaller figures it is made of. */
 export const OnPaper = meta.story({
-  name: 'A figure and its facts on Paper',
+  name: 'A figure and its facts, light',
   globals: { ground: 'paper' },
   render: () => (
     <StatCard className="w-72">
@@ -99,9 +99,9 @@ export const InRow = meta.story({
   },
 })
 
-/** The same card in a Midnight view. */
+/** The same card in the dark mode. */
 export const OnMidnight = OnPaper.extend({
-  name: 'A figure and its facts on Midnight',
+  name: 'A figure and its facts, dark',
   globals: { ground: 'night' },
   play: async ({ canvasElement }) => {
     await expectMeasures(slot(canvasElement, 'stat-card'), { fill: '#141414' })

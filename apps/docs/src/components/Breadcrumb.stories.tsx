@@ -145,5 +145,5 @@ export const EmailSubject = meta.story({
   },
 })
 
-/** The same levels in a Midnight view. */
-export const OnMidnight = OnPaper.extend({ name: 'On Midnight', globals: { ground: 'night' } })
+/** The same levels in the dark mode. */
+export const OnMidnight = OnPaper.extend({ name: 'Dark', globals: { ground: 'night' } })

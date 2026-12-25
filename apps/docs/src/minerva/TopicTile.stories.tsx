@@ -23,7 +23,7 @@ const topics = [
 
 /** For the start page of the lessons, where people pick a topic. The tiles are a list, so a screen reader says how many there are. */
 export const OnPaper = meta.story({
-  name: 'A grid of topics on Paper',
+  name: 'A grid of topics, light',
   globals: { ground: 'paper' },
   render: () => (
     <ul className="grid list-none grid-cols-2 gap-6 p-6 sm:grid-cols-3 lg:grid-cols-6">
@@ -115,9 +115,9 @@ export const WithRouter = meta.story({
   },
 })
 
-/** The same grid on Midnight. */
+/** The same grid on the dark ground. */
 export const OnMidnight = OnPaper.extend({
-  name: 'A grid of topics on Midnight',
+  name: 'A grid of topics, dark',
   globals: { ground: 'night' },
   play: async ({ canvas, canvasElement }) => {
     await expectMeasures(slot(canvasElement, 'topic-tile'), { fill: '#141414' })

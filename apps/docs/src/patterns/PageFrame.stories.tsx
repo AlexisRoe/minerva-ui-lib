@@ -63,7 +63,7 @@ const Page = ({ report }: { report: boolean }) => (
 )
 
 export const OnPaper = meta.story({
-  name: 'On Paper',
+  name: 'Light',
   globals: atWidth.wide,
   render: () => <Page report />,
   play: async ({ canvas }) => {
@@ -75,4 +75,4 @@ export const OnPaper = meta.story({
   },
 })
 export const Narrow = meta.story({ name: 'At 320px', globals: atWidth.narrow, render: () => <Page report />, play: () => expectView(320) })
-export const OnMidnight = meta.story({ name: 'On Midnight', globals: onMidnight.wide, render: () => <Page report={false} />, play: () => expectView(1280) })
+export const OnMidnight = meta.story({ name: 'Dark', globals: onMidnight.wide, render: () => <Page report={false} />, play: () => expectView(1280) })

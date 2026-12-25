@@ -19,10 +19,10 @@ type Ground = 'paper' | 'night'
  * A story lists the grounds it allows (spec 10.1). The toolbar switch respects that. A story on
  * its own sets the ground on <html>, as an app does, so overlays in portals inherit it.
  *
- * A docs page shows several stories at once on Paper, so each gets its ground on its own frame.
+ * A docs page shows several stories at once on the light ground, so each gets its ground on its own frame.
  * Overlays open in a portal on <body>, outside the frame, so a frame hands its ground to <html>
  * when someone presses or focuses inside it. The iframe also outlives navigation, so a docs page
- * first resets <html> to Paper; otherwise a Midnight story seen before would stay on it.
+ * first resets <html> to light; otherwise a dark story seen before would stay on it.
  */
 function GroundFrame({ ground, docs, padded, children }: { ground: Ground; docs: boolean; padded: boolean; children: ReactNode }): ReactNode {
   if (!docs) {

@@ -3,22 +3,15 @@
 /* Every token as a plain custom property, for pages without Tailwind. Load fonts.css first. */
 :root {
   --color-paper: #FFFFFF;
-  --color-panel: #FFFFFF;
   --color-card: #FFFFFF;
-  --color-card-sunken: #F2F2F2;
   --color-wash: #F2F2F2;
   --color-ink: #000000;
-  --color-ink-soft: #1A1A1A;
-  --color-link-ink: #000000;
   --color-ink-muted: #555555;
   --color-black: #000000;
   --color-white: #FFFFFF;
-  --color-edge: #000000;
   --color-rule: rgba(20, 20, 20, 0.15);
   --color-slot: #D9D9D9;
   --color-track: #898989;
-  --color-control-edge: #000000;
-  --color-label-dim: #555555;
   --color-info: #0B4FD8;
   --color-info-wash: #E3ECFF;
   --color-warning: #FFC53D;
@@ -30,9 +23,8 @@
   --color-success-wash: #E4F5EA;
   --color-suspicious: #6B21C8;
   --color-suspicious-wash: #F1E8FD;
-  --color-chip-end: #E6E6E6;
+  --color-quiet: #E6E6E6;
   --color-veil: rgba(0, 0, 0, 0.55);
-  --color-step-ink: #000000;
   --color-night: #0A0A0A;
   --color-night-card: #141414;
   --color-night-bubble: #2A2A2A;
@@ -53,8 +45,6 @@
   --color-night-suspicious-wash: #291A3D;
   --font-display: 'Arial Black', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   --font-body: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  --font-ui: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  --font-interface: 'Helvetica Neue', Helvetica, Arial, sans-serif;
   --font-mono: 'Roboto Mono', ui-monospace, SFMono-Regular, monospace;
   --text-display: 4rem;
   --leading-display: 4rem;
@@ -80,38 +70,23 @@
   --leading-badge: 1rem;
   --text-mono: 0.875rem;
   --leading-mono: 1.25rem;
-  --tracking-tight: -0.3px;
   --tracking-normal: normal;
   --tracking-wide: 0.6px;
-  --radius-xs: 0px;
   --radius-sm: 0px;
-  --radius-tool: 0px;
   --radius-md: 0px;
   --radius-lg: 0px;
   --radius-xl: 0px;
   --radius-full: 9999px;
   --shadow-card: var(--border) 0px 0px 0px 1px;
-  --shadow-card-ring: var(--border) 0px 0px 0px 1px;
   --shadow-card-ring-strong: var(--border) 0px 0px 0px 2px;
   --shadow-raised: var(--raised) 6px 6px 0px 0px;
   --shadow-focus-night: rgb(10, 10, 10) 0px 0px 0px 2px, rgb(255, 255, 255) 0px 0px 0px 4px;
-  --spacing-2: 2px;
-  --spacing-4: 4px;
-  --spacing-8: 8px;
-  --spacing-10: 10px;
-  --spacing-12: 12px;
-  --spacing-16: 16px;
-  --spacing-20: 20px;
-  --spacing-24: 24px;
-  --spacing-32: 32px;
-  --spacing-48: 48px;
   --section-sm: 48px;
   --section-md: 80px;
   --section-lg: 96px;
-  --card-padding: 24px;
 }
 
-/* The two grounds (spec 5.4). Set data-ground on <html>; Paper is the default. */
+/* The two grounds (spec 5.4). Set data-ground on <html>; light is the default. */
 :root,
 [data-ground='paper'] {
   color-scheme: light;
@@ -161,19 +136,9 @@
   --alert-suspicious: #F1E8FD;
   --alert-suspicious-foreground: #6B21C8;
   --secondary-on-card: #E6E6E6;
-  --pill-foreground: #000000;
-  --sunken: #F2F2F2;
-  --anchor: #000000;
-  --step-numeral: #000000;
-  --info-flag: #0B4FD8;
-  --info-flag-foreground: #FFFFFF;
   --day-reports: #D9D9D9;
-  --day-selected: #000000;
-  --weekday-ink: #555555;
-  --day-selected-ink: #FFFFFF;
   --toggle-track: #898989;
   --focus-ring-night: rgb(10, 10, 10) 0px 0px 0px 2px, rgb(255, 255, 255) 0px 0px 0px 4px;
-  --primary-fill: #000000;
 }
 
 [data-ground='night'] {
@@ -224,17 +189,7 @@
   --alert-suspicious: #291A3D;
   --alert-suspicious-foreground: #C79BFF;
   --secondary-on-card: #333333;
-  --pill-foreground: #FFFFFF;
-  --sunken: #2A2A2A;
-  --anchor: #FFFFFF;
-  --step-numeral: #FFFFFF;
-  --info-flag: #7CB0FF;
-  --info-flag-foreground: #0A0A0A;
   --day-reports: #333333;
-  --day-selected: #FFFFFF;
-  --weekday-ink: #B3B3B3;
-  --day-selected-ink: #0A0A0A;
   --toggle-track: #898989;
   --focus-ring-night: rgb(10, 10, 10) 0px 0px 0px 2px, rgb(255, 255, 255) 0px 0px 0px 4px;
-  --primary-fill: #FFFFFF;
 }

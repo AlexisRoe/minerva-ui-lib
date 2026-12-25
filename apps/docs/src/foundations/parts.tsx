@@ -42,7 +42,7 @@ export function Table({ label, head, children }: { label: string; head: string[]
         <thead>
           <tr>
             {head.map((h) => (
-              <th key={h} scope="col" className="border-b border-border p-3 font-ui font-bold">
+              <th key={h} scope="col" className="border-b border-border p-3 font-body font-bold">
                 {h}
               </th>
             ))}

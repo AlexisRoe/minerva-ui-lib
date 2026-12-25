@@ -35,10 +35,10 @@ async function checkSamples(canvasElement: HTMLElement, ground: keyof typeof mar
 
 /** For everything an email says about itself. A disguised file name, markup and a hidden character are harmless here, and a long subject is cut. */
 export const OnPaper = meta.story({
-  name: 'Hostile text on Paper',
+  name: 'Hostile text, light',
   globals: { ground: 'paper' },
   render: () => (
-    <dl className="flex w-96 flex-col gap-4 rounded-xl bg-card p-6 font-body text-body text-foreground shadow-card-ring">
+    <dl className="flex w-96 flex-col gap-4 rounded-xl bg-card p-6 font-body text-body text-foreground shadow-card">
       <div className="flex flex-col gap-1">
         <dt className="font-body text-caption text-muted-foreground">Attachment</dt>
         <dd>
@@ -72,7 +72,7 @@ export const OnPaper = meta.story({
 export const RightToLeft = meta.story({
   name: 'Right-to-left text',
   render: () => (
-    <p className="w-96 rounded-xl bg-card p-6 font-body text-body text-foreground shadow-card-ring">
+    <p className="w-96 rounded-xl bg-card p-6 font-body text-body text-foreground shadow-card">
       Subject: <UntrustedText text={`فاتورة الشهر ${RLE}مرفقة${PDF}`} />
     </p>
   ),
@@ -84,9 +84,9 @@ export const RightToLeft = meta.story({
   },
 })
 
-/** The same text on Midnight. */
+/** The same text on the dark ground. */
 export const OnMidnight = OnPaper.extend({
-  name: 'Hostile text on Midnight',
+  name: 'Hostile text, dark',
   globals: { ground: 'night' },
   play: async ({ canvasElement }) => checkSamples(canvasElement, 'night'),
 })

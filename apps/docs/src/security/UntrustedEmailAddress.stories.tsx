@@ -18,10 +18,10 @@ async function play({ canvasElement }: { canvasElement: HTMLElement }): Promise<
 
 /** For the sender of a reported email. A look-alike domain is shown in its coded form, and a hidden character gets a marker. */
 export const OnPaper = meta.story({
-  name: 'Hostile addresses on Paper',
+  name: 'Hostile addresses, light',
   globals: { ground: 'paper' },
   render: () => (
-    <ul className="flex w-72 flex-col gap-6 rounded-xl bg-card p-6 text-card-foreground shadow-card-ring sm:w-96">
+    <ul className="flex w-72 flex-col gap-6 rounded-xl bg-card p-6 text-card-foreground shadow-card sm:w-96">
       <li className="flex flex-col gap-1">
         <span className="font-body text-caption text-muted-foreground">An ordinary address</span>
         <UntrustedEmailAddress address="service@parcel.example.com" className="text-label" />
@@ -43,7 +43,7 @@ export const OnPaper = meta.story({
 export const Shortened = meta.story({
   name: 'A long address',
   render: () => (
-    <div className="w-72 rounded-xl bg-card p-6 text-card-foreground shadow-card-ring sm:w-96">
+    <div className="w-72 rounded-xl bg-card p-6 text-card-foreground shadow-card sm:w-96">
       <UntrustedEmailAddress address="your-parcel-is-waiting-please-confirm@parcel.example.com" maxLength={20} />
     </div>
   ),
@@ -53,5 +53,5 @@ export const Shortened = meta.story({
   },
 })
 
-/** The same addresses on Midnight. */
-export const OnMidnight = OnPaper.extend({ name: 'Hostile addresses on Midnight', globals: { ground: 'night' } })
+/** The same addresses on the dark ground. */
+export const OnMidnight = OnPaper.extend({ name: 'Hostile addresses, dark', globals: { ground: 'night' } })

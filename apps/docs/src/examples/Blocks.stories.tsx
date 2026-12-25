@@ -97,11 +97,11 @@ function EventType(): ReactElement {
   )
 }
 
-export const WorkflowOnPaper = meta.story({ name: 'Workflow on Paper', globals: { ground: 'paper' }, render: () => <Steps /> })
-export const WorkflowOnMidnight = meta.story({ name: 'Workflow on Midnight', globals: { ground: 'night' }, render: () => <Steps /> })
+export const WorkflowOnPaper = meta.story({ name: 'Workflow, light', globals: { ground: 'paper' }, render: () => <Steps /> })
+export const WorkflowOnMidnight = meta.story({ name: 'Workflow, dark', globals: { ground: 'night' }, render: () => <Steps /> })
 
 export const EventOnPaper = meta.story({
-  name: 'Event type and times on Paper',
+  name: 'Event type and times, light',
   globals: { ground: 'paper' },
   render: () => <EventType />,
   play: async ({ canvas }) => {
@@ -112,4 +112,4 @@ export const EventOnPaper = meta.story({
     await userEvent.click(canvas.getByRole('radio', { name: '10:00am' }))
   },
 })
-export const EventOnMidnight = meta.story({ name: 'Event type and times on Midnight', globals: { ground: 'night' }, render: () => <EventType /> })
+export const EventOnMidnight = meta.story({ name: 'Event type and times, dark', globals: { ground: 'night' }, render: () => <EventType /> })

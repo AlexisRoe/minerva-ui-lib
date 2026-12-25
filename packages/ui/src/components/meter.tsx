@@ -109,5 +109,5 @@ export type MeterValueProps = ComponentProps<typeof MeterPrimitive.Value> & {
  * @renders `<span>`
  */
 export function MeterValue({ className, ...props }: MeterValueProps): ReactElement {
-  return <MeterPrimitive.Value data-slot="meter-value" className={withClassName('ml-auto font-interface tabular-nums', className)} {...props} />
+  return <MeterPrimitive.Value data-slot="meter-value" className={withClassName('ml-auto font-body tabular-nums', className)} {...props} />
 }

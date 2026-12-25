@@ -65,8 +65,8 @@ export const PartOfASection = meta.story({
   },
 })
 
-/** The same opening on Midnight. */
-export const OnMidnight = OnPaper.extend({ name: 'Opening a section on Midnight', globals: { ground: 'night' } })
+/** The same opening on the dark ground. */
+export const OnMidnight = OnPaper.extend({ name: 'Opening a section, dark', globals: { ground: 'night' } })
 
 export const Narrow = OnPaper.extend({
   name: 'At 320px',

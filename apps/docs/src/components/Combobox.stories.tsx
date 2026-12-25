@@ -186,9 +186,9 @@ export const Disabled = meta.story({
   },
 })
 
-/** The list in a Midnight view. */
+/** The list in the dark mode. */
 export const OpenOnMidnight = OpenOnPaper.extend({
-  name: 'Groups on Midnight',
+  name: 'Groups, dark',
   globals: { ground: 'night' },
   play: async ({ canvasElement }) => {
     await openGrouped(canvasElement)

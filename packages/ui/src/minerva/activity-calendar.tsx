@@ -53,8 +53,8 @@ export function ActivityDayCell({ date, reports, selected = false, onSelect, cla
         if (!event.defaultPrevented) onSelect?.(date)
       },
       className: cn(
-        'flex min-h-11 w-full min-w-6 flex-col items-center rounded-sm p-1 font-interface text-label leading-4 font-bold tracking-normal text-foreground',
-        'data-reports:bg-day-reports data-selected:bg-day-selected data-selected:text-day-selected-ink',
+        'flex min-h-11 w-full min-w-6 flex-col items-center rounded-sm p-1 font-body text-label leading-4 font-bold tracking-normal text-foreground',
+        'data-reports:bg-day-reports data-selected:bg-foreground data-selected:text-background',
         onSelect && 'cursor-pointer',
         className,
       ),
@@ -148,7 +148,7 @@ export function ActivityCalendar({ month, totals, selected, onSelectedChange, we
                   key={day.getTime()}
                   scope="col"
                   data-slot="activity-weekday"
-                  className="pb-1 font-interface text-label font-normal tracking-normal text-weekday-ink"
+                  className="pb-1 font-body text-label font-normal tracking-normal text-muted-foreground"
                 >
                   <span className="sr-only">{format({ weekday: 'long' }).format(day)}</span>
                   <span aria-hidden="true">{format({ weekday: 'short' }).format(day)}</span>

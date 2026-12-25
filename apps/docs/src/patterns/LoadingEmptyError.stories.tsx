@@ -68,12 +68,12 @@ function Failed() {
   )
 }
 
-export const LoadingOnPaper = meta.story({ name: 'Loading on Paper', globals: { ground: 'paper' }, render: () => <Loading /> })
-export const LoadingOnMidnight = meta.story({ name: 'Loading on Midnight', globals: { ground: 'night' }, render: () => <Loading /> })
-export const EmptyOnPaper = meta.story({ name: 'Empty on Paper', globals: { ground: 'paper' }, render: () => <Empty /> })
-export const EmptyOnMidnight = meta.story({ name: 'Empty on Midnight', globals: { ground: 'night' }, render: () => <Empty /> })
+export const LoadingOnPaper = meta.story({ name: 'Loading, light', globals: { ground: 'paper' }, render: () => <Loading /> })
+export const LoadingOnMidnight = meta.story({ name: 'Loading, dark', globals: { ground: 'night' }, render: () => <Loading /> })
+export const EmptyOnPaper = meta.story({ name: 'Empty, light', globals: { ground: 'paper' }, render: () => <Empty /> })
+export const EmptyOnMidnight = meta.story({ name: 'Empty, dark', globals: { ground: 'night' }, render: () => <Empty /> })
 export const ErrorOnPaper = meta.story({
-  name: 'Error on Paper',
+  name: 'Error, light',
   globals: { ground: 'paper' },
   render: () => <Failed />,
   play: async ({ canvas }) => {
@@ -82,4 +82,4 @@ export const ErrorOnPaper = meta.story({
     await expect(canvas.getByRole('status')).toHaveTextContent('Still no answer from the server.')
   },
 })
-export const ErrorOnMidnight = meta.story({ name: 'Error on Midnight', globals: { ground: 'night' }, render: () => <Failed /> })
+export const ErrorOnMidnight = meta.story({ name: 'Error, dark', globals: { ground: 'night' }, render: () => <Failed /> })

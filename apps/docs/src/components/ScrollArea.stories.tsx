@@ -86,16 +86,16 @@ export const Horizontal = meta.story({
 /** A list, a row, and a box where everything fits. */
 export const OnPaper = meta.story({
   tags: ['test-only'],
-  name: 'On Paper',
+  name: 'Light',
   globals: { ground: 'paper' },
   render: () => <Example />,
   play: async ({ canvasElement }) => check(canvasElement),
 })
 
-/** The same three boxes on Midnight. */
+/** The same three boxes on the dark ground. */
 export const OnMidnight = OnPaper.extend({
   tags: ['test-only'],
-  name: 'On Midnight',
+  name: 'Dark',
   globals: { ground: 'night' },
   play: async ({ canvasElement }) => check(canvasElement),
 })
