@@ -827,7 +827,7 @@
       "purpose": "Shows how figures change or compare, and says what they mean.",
       "useWhen": "Shows how figures change or compare, and says what they mean. Every chart stands in a `ChartFigure` and reads from top to bottom: the message, what is counted, the drawing, the chosen point as a sentence, and the same figures as a table.",
       "useInstead": [
-        "| You want to show | Take | | --- | --- | | Change over time, for one to six datasets | `LineChart` | | A few points side by side | `BarChart` | | Many kinds, each with its own course | `SmallMultiples` | | One figure for each row of a table or a list | `Bar` | | Only the direction, beside a key figure | `Sparkline` | | One figure | `StatCard` | | A part of a fixed scale, such as a full mailbox | `Meter` | | Exact values that people look up | `Table` | | Parts of a whole | `Bar` in a list, never a pie | A chart shows teams, never one person."
+        "| You want to show | Take | | --- | --- | | Change over time, for one to six datasets | `LineChart` | | A few points side by side | `BarChart` | | Many kinds, each with its own course | `SmallMultiples` | | One figure for each row of a table or a list | `Bar` | | Only the direction, beside a key figure | `Insights`, or `Sparkline` in a table row or a card of your own | | One figure | `StatCard` | | A part of a fixed scale, such as a full mailbox | `Meter` | | Exact values that people look up | `Table` | | Parts of a whole | `Bar` in a list, never a pie | A chart shows teams, never one person."
       ],
       "grounds": [
         "paper",
@@ -3177,6 +3177,79 @@
       "storybook": "https://minerva-ui.mnrv.cc/?path=/docs/components-input--docs"
     },
     {
+      "name": "Insights",
+      "import": "minerva-ui-lib/minerva/insights",
+      "purpose": "One to four figures at the top of an overview, each in a card with its name and a small line that shows how it changed.",
+      "useWhen": "One to four figures at the top of an overview, each in a card with its name and a small line that shows how it changed.",
+      "useInstead": [
+        "Two to four figures that open a report, without a line and without a frame: `MetricsRow`.",
+        "One figure with the smaller figures it is made of, or with a drawing of your own: `StatCard`.",
+        "People need to read single months, or compare teams: `LineChart` or `BarChart` in a `ChartFigure`.",
+        "More than four figures, or the same figure for many teams: `Table`. A `Sparkline` fits into a row."
+      ],
+      "grounds": [
+        "paper",
+        "night"
+      ],
+      "parts": [
+        {
+          "name": "Insights",
+          "renders": "<div>",
+          "purpose": "Lays out one to four `Insight`s, equally high. Where there is little room, such as on a phone, they stand under each other.",
+          "props": []
+        },
+        {
+          "name": "Insight",
+          "renders": "<div> with a heading",
+          "purpose": "One figure with its name, what it covers, and a small line that shows how it changed. Belongs inside `Insights`.",
+          "props": [
+            {
+              "name": "title",
+              "type": "string",
+              "required": true,
+              "description": "What is counted, in a few words. It is set in capitals, so never put text from an email in it."
+            },
+            {
+              "name": "description",
+              "type": "string",
+              "required": true,
+              "description": "What the figure covers: the teams, the period."
+            },
+            {
+              "name": "level",
+              "type": "2 | 3 | 4",
+              "default": "2",
+              "description": "The level of the title in the outline of the page."
+            },
+            {
+              "name": "value",
+              "type": "string",
+              "description": "The figure, formatted by the app for its language. It can be left out while `loading` is `true`."
+            },
+            {
+              "name": "loading",
+              "type": "boolean",
+              "default": "false",
+              "description": "Shows a `Skeleton` in place of the figure and the line. The title and the description stay."
+            },
+            {
+              "name": "trend",
+              "type": "readonly (number | null)[]",
+              "description": "The figures of the line, from the oldest to the newest. `null` is a gap. The scale starts at zero. Without any figure there is no line."
+            },
+            {
+              "name": "trendLabel",
+              "type": "string",
+              "description": "The line in words, such as \"Rising since March\". Screen readers read it after the figure. Required with `trend`."
+            }
+          ]
+        }
+      ],
+      "dataAttributes": [],
+      "docs": "docs/components/insights.md",
+      "storybook": "https://minerva-ui.mnrv.cc/?path=/docs/minerva-insights--docs"
+    },
+    {
       "name": "Label",
       "import": "minerva-ui-lib/components/label",
       "purpose": "The visible name of one control that stands outside a `Field`, such as an input in a toolbar.",
@@ -3456,6 +3529,7 @@
       "useWhen": "Two to four key figures at the start of a report or a result page: figures side by side between two rules, without a frame. It also prints well.",
       "useInstead": [
         "One total with the smaller figures it is made of, or with a drawing: `StatCard`. Take it on an overview that people come back to, where each figure is a thing of its own. Take `MetricsRow` where the figures open a text and are read as one sentence.",
+        "Figures with a line that shows how they changed: `Insights`.",
         "More than four figures, or the same figure for many teams: `Table`.",
         "Facts that are not figures, such as a sender or a date: `DescriptionList`.",
         "How far something is on a scale: `Meter`."
@@ -5304,6 +5378,7 @@
       "useWhen": "One figure and what it means: a total for a team, a week or a product.",
       "useInstead": [
         "Copy with a product view: `FeatureCard`.",
+        "One figure with a line that shows how it changed: `Insights`. Take `StatCard` for a figure with its facts, or with a drawing of your own.",
         "Two to four key figures that open a report or a result page: `MetricsRow`. It has no frame and prints on one line.",
         "Several figures of the same kind, to compare: `Table`.",
         "Settings or actions: `Card`."
@@ -5341,12 +5416,19 @@
           "name": "StatCardContent",
           "renders": "<div>",
           "purpose": "The part below the line: a `StatCardValue` and its facts, or a drawing.",
-          "props": []
+          "props": [
+            {
+              "name": "orientation",
+              "type": "'vertical' | 'horizontal'",
+              "default": "'vertical'",
+              "description": "`horizontal` puts a drawing beside the figure: an `<svg>` after the `StatCardValue`, such as a `Sparkline`. Where a long figure leaves no room, the drawing moves below it."
+            }
+          ]
         },
         {
           "name": "StatCardValue",
           "renders": "<p>",
-          "purpose": "The figure, formatted by the app for its language. A line follows when something comes after it.",
+          "purpose": "The figure, formatted by the app for its language. A line follows when something comes below it.",
           "props": []
         },
         {
