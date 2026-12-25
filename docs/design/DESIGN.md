@@ -481,6 +481,8 @@ These are limits, not goals.
 
 - **Contrast:** 4.5:1 for text, 3:1 for control edges, states and focus rings (WCAG 2.2 AA). `pnpm check:contrast` tests the pairs listed in `contrastPairs`. Add every new combination there; there are no exceptions left, and only the owner may add one.
 - **Never colour alone.** A state also has words, an icon, a shape or a weight.
+- **Contrast themes** replace every colour and drop shadows. Edges become a line, and what is chosen gets the highlight of the theme. It follows from the ARIA state, so set that.
+- **Paper** is always black on white. Navigation is left out.
 - **Focus** is always visible. Don't remove or replace the ring.
 - **Targets** are at least 24 by 24px, and 44px for main actions on touch screens.
 - **Reduced motion** turns movement off. Nothing may depend on seeing it.

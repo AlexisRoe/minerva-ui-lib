@@ -24,6 +24,7 @@ Everything you need to use the library, in the version you installed. It works o
 | [Stores and sign-out](guides/stores.md) | Where does state belong? |
 | [Texts and languages](guides/i18n.md) | How do I translate? |
 | [Writing style](guides/writing-style.md) | What do we say, and how? |
+| [Contrast themes and printing](guides/contrast-and-print.md) | What happens when the system picks the colours, or on paper? |
 | [Testing](guides/testing.md) | How do I test my app? |
 
 ## Keep it safe

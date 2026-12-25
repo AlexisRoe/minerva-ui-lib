@@ -24,6 +24,7 @@ export default defineMain({
           'Data from the server',
           'Stores and sign-out',
           'Texts and languages',
+          'Contrast themes and printing',
           'Testing',
           'Security',
           'Deployment headers',

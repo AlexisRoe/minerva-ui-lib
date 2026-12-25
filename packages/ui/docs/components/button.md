@@ -66,3 +66,4 @@ Hover and press follow shadcn (ADR 0023). On hover, `primary` shows its colour a
 - Tab moves to the button; Enter and Space activate it.
 - A disabled button is skipped by Tab. If people need to find it, use `focusableWhenDisabled` and explain the reason in text linked with `aria-describedby`.
 - At least 24 by 24 pixels, 44 pixels high on touch screens.
+- In a contrast theme, every variant has an edge.

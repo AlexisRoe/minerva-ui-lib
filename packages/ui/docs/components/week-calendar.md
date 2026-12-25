@@ -95,3 +95,4 @@ What happens to unusual meetings:
 - A long title is cut on the screen and read in full. Give such meetings an `href`, so everyone can open the whole title.
 - Tab goes through the meetings that are links. The day buttons move with the arrow keys.
 - The line for the time now is decoration. Today is marked as the current date.
+- In a contrast theme, each meeting has an edge.

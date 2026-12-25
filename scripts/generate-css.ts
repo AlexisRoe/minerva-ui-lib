@@ -119,6 +119,182 @@ function variablesCss(): string {
   )
 }
 
+/*
+ * A contrast theme replaces every colour and drops shadows, so edges drawn as a ring and choices
+ * shown as a fill are gone (ADR 0046). The rules stand outside the layers, because they must win over
+ * utilities. They name classes and roles, not components, so new components and apps get them as well.
+ */
+const CHOSEN = `:is(
+    :is([role='radio'], [role='checkbox'], [role='switch']):is([aria-checked='true'], [aria-checked='mixed']),
+    [role='tab'][aria-selected='true'],
+    button[aria-pressed='true'],
+    :is(a, button)[aria-current]:not([aria-current='false'])
+  )`
+
+function forcedColorsCss(): string {
+  return `
+/* Contrast themes, such as those of Windows. */
+@media (forced-colors: active) {
+  [class~='ring-1']:not(:focus-visible),
+  [class~='after:ring-1']::after {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+
+  /* Meetings are told apart by their fill. */
+  [data-slot='week-calendar-meeting'] > :not(:focus-visible) {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+
+  [class~='ring-2']:not(:focus-visible),
+  [aria-invalid='true']:not(:focus-visible) {
+    outline: 2px solid CanvasText;
+    outline-offset: -2px;
+  }
+
+  /* An open menu or drawer has the focus itself, and shows it on one of its rows. */
+  [class~='ring-1'][class~='outline-none'],
+  [class~='ring-2'][class~='outline-none'] {
+    outline: 2px solid CanvasText;
+    outline-offset: -2px;
+  }
+
+  /* Browsers leave the colour of a drawing alone, and black ink or a dark violet is lost on black. */
+  svg {
+    forced-color-adjust: auto;
+  }
+
+  /* Grey says it. Paler, the words would be hard to read. */
+  :disabled,
+  [data-disabled] {
+    opacity: 1;
+  }
+
+  /* What is chosen, or the place people are at. */
+  ${CHOSEN} {
+    forced-color-adjust: none;
+    border-color: Highlight;
+    background-color: Highlight;
+    color: HighlightText;
+  }
+
+  ${CHOSEN}[data-disabled] {
+    border-color: GrayText;
+    background-color: GrayText;
+    color: Canvas;
+  }
+
+  /* A fill or a colour inside it would hide the words. */
+  :where(${CHOSEN}) * {
+    forced-color-adjust: none;
+    background-color: transparent;
+    color: inherit;
+  }
+
+  /* The row the arrow keys or the mouse are on, in a menu or a list. */
+  [data-highlighted] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+
+  [data-slot='radio-group-indicator'],
+  [data-slot='switch-thumb'][data-checked] {
+    background-color: HighlightText;
+  }
+
+  [data-slot='switch'] {
+    outline: 1px solid ButtonText;
+  }
+
+  [data-slot='switch']:focus-visible {
+    outline-width: 2px;
+  }
+
+  [data-slot='switch-thumb']:not([data-checked]),
+  [data-slot='slider-range'],
+  [data-slot='progress-indicator'],
+  [data-slot='scroll-area-thumb'] {
+    background-color: CanvasText;
+  }
+
+  [data-slot='slider-track'],
+  [data-slot='progress-track'] {
+    outline: 1px solid CanvasText;
+  }
+
+  :is(:disabled, [data-disabled]):not(${CHOSEN}, ${CHOSEN} *) {
+    color: GrayText;
+  }
+}
+`
+}
+
+/* Paper is white, whatever the screen shows (ADR 0046). */
+function printCss(): string {
+  const light = [
+    '    color-scheme: light;',
+    // Without it, browsers drop fills, and the white words on a black button go with them.
+    '    print-color-adjust: exact;',
+    ...semantic.map((s) => `    --${s.name}: ${semanticValue(s.paper)};`),
+  ]
+  return `
+/* Paper. */
+@media print {
+  :root,
+  [data-ground] {
+${light.join('\n')}
+  }
+
+  /* Nobody can press these on paper. */
+  [data-slot='bottom-nav'],
+  [data-slot='sidebar'],
+  [data-slot='sidebar-top-bar'],
+  [data-slot='site-nav-actions'],
+  [data-slot='site-nav-links'],
+  [data-slot='skip-link'],
+  [data-slot='toast-viewport'] {
+    display: none;
+  }
+
+  [data-slot='site-nav'] {
+    position: static;
+  }
+
+  /* The content of an application scrolls inside the window. Paper has no window. */
+  [data-slot='sidebar-provider'],
+  [data-slot='sidebar-inset-frame'] {
+    display: block;
+    height: auto;
+  }
+
+  [data-slot='sidebar-inset'],
+  [data-slot='table-container'] {
+    overflow: visible;
+  }
+
+  [data-slot='table-header'] {
+    display: table-header-group;
+  }
+
+  figure,
+  [data-slot='table-row'],
+  [data-slot='alert'],
+  [data-slot='card'],
+  [data-slot='stat-card'] {
+    break-inside: avoid;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    break-after: avoid;
+  }
+}
+`
+}
+
 function stylesCss(): string {
   return `${HEADER}
 /* Tailwind, the theme, the base layer and the fonts (spec section 4, "Public exports"). */
@@ -188,7 +364,7 @@ function stylesCss(): string {
     }
   }
 }
-`
+${forcedColorsCss()}${printCss()}`
 }
 
 /* Tailwind only generates classes it finds written out. The Foundations pages build them from the tokens. */

@@ -54,3 +54,4 @@ Data attributes: `data-pressed`, `data-disabled`, `data-variant`.
 
 - Tab reaches it. Enter and Space turn it on and off.
 - Screen readers say "toggle button" and "pressed" or "not pressed".
+- In a contrast theme, a pressed toggle has the highlight colour of the theme.

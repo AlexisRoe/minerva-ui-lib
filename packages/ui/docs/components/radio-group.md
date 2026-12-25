@@ -91,3 +91,4 @@ The selected option is black in the light mode and white in the dark.
 - The group is one tab stop: Tab goes to the selected option, or to the first.
 - The arrow keys move and select, and wrap at the ends. Space selects the focused option.
 - Screen readers say the group's name, the option and its state.
+- In a contrast theme, the selected option has the highlight colour of the theme.

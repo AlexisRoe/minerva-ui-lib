@@ -1,0 +1,3 @@
+/* The shipped styles, with the classes of the components read from their source. */
+@import "../../css/styles.css";
+@source "../../src";

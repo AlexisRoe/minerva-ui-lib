@@ -103,3 +103,4 @@ States: `data-active` and `aria-current="page"` on the current page.
 - Tab moves through the links. Enter opens a page.
 - Screen readers announce the navigation by name, and mark the current page.
 - At least 36 by 36 pixels, 44 on touch screens.
+- In a contrast theme, the current page has the highlight colour of the theme.

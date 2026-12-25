@@ -64,3 +64,4 @@ In the light mode the track is grey when off and black when on, with a white kno
 - Tab moves to the switch, Space or Enter changes it. Clicking the label changes it too.
 - Screen readers say the label, "switch", and on or off.
 - The target is 44 pixels high on touch screens.
+- In a contrast theme, "on" has the highlight colour of the theme, and the thumb stays visible.

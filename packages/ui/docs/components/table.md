@@ -108,3 +108,4 @@ It is markup and style only. Sorting, selecting and paging belong to your app.
 
 - When the table is too wide, Tab stops on it and the arrow keys scroll it sideways. Otherwise it is no stop.
 - Screen readers announce the name, the number of rows and columns, and the headings of each cell.
+- On paper the head is repeated on each page, and no row is cut in two.
