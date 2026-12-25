@@ -40,4 +40,5 @@ The documentation is installed with the package and fits the installed version. 
 | A question before something final | `docs/components/dialog.md` |
 | Showing an email | `docs/guides/security.md`, `docs/components/email-summary-card.md` |
 | The app calls an API | `docs/guides/server-state.md`, `docs/guides/deployment-headers.md` |
+| The app runs on Cloudflare | `docs/guides/cloudflare.md` |
 | A different look, or a missing variant | `docs/adapting.md`, step 6. Not a change in the app |
