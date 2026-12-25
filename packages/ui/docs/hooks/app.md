@@ -14,18 +14,18 @@ import { useLanguage } from 'minerva-ui-lib/hooks/use-language'
 function LanguageSwitcher() {
   const { language, options, setLanguage } = useLanguage()
   return (
-    <ButtonGroup aria-label="Language">
+    <ToggleGroup aria-label="Language" value={[language]} onValueChange={([code]) => code && setLanguage(code)}>
       {options.map(({ code, nativeName }) => (
-        <Button key={code} variant="secondary" lang={code} aria-pressed={code === language} onClick={() => setLanguage(code)}>
+        <ToggleGroupItem key={code} value={code} lang={code}>
           {nativeName}
-        </Button>
+        </ToggleGroupItem>
       ))}
-    </ButtonGroup>
+    </ToggleGroup>
   )
 }
 ```
 
-It works below `MinervaProviders` with its `i18n`. `<html lang>` follows by itself.
+More than about five languages? Use `Select`. The hook works below `MinervaProviders` with its `i18n`. `<html lang>` follows by itself.
 
 **To remember the choice,** keep it in a [store](../guides/stores.md) and give it to `createI18n`, which ignores a language the app doesn't have:
 
@@ -165,8 +165,8 @@ function FirstLoading({ ready, children }: { ready: boolean; children: ReactNode
 | Field | Type | Default | What it does |
 | --- | --- | --- | --- |
 | `ready` | `boolean` | required | Whether the page is complete. Set it after an error too, or the page stays covered. |
-| `minimumMs` | `number` | optional | The shortest time the cover stays, in milliseconds, so that it never only flashes. @default 0 |
-| `fadeMs` | `number` | optional | How long your CSS fades the cover out, in milliseconds. With reduced motion there is no fade. @default 0 |
+| `minimumMs` | `number` | `0` | The shortest time the cover stays, in milliseconds, so that it never only flashes. |
+| `fadeMs` | `number` | `0` | How long your CSS fades the cover out, in milliseconds. With reduced motion there is no fade. |
 
 **`InitialLoading`:** What to draw now.
 

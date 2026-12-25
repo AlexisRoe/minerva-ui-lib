@@ -3,6 +3,8 @@ import { Button } from 'minerva-ui-lib/components/button'
 import { ButtonGroup } from 'minerva-ui-lib/components/button-group'
 import { Link } from 'minerva-ui-lib/components/link'
 import { Text } from 'minerva-ui-lib/components/text'
+import { Toggle } from 'minerva-ui-lib/components/toggle'
+import { ToggleGroup, ToggleGroupItem } from 'minerva-ui-lib/components/toggle-group'
 import { useBuildInfo } from 'minerva-ui-lib/hooks/use-build-info'
 import { useInitialLoading } from 'minerva-ui-lib/hooks/use-initial-loading'
 import { useLanguage } from 'minerva-ui-lib/hooks/use-language'
@@ -19,13 +21,13 @@ function LanguageSwitcher({ i18n }: { i18n: I18n }): ReactElement {
   const { language, options, setLanguage } = useLanguage()
   return (
     <div className="flex w-72 flex-col items-start gap-4">
-      <ButtonGroup aria-label="Language">
+      <ToggleGroup aria-label="Language" value={[language]} onValueChange={([code]) => code && setLanguage(code)}>
         {options.map(({ code, nativeName }) => (
-          <Button key={code} variant="secondary" lang={code} aria-pressed={code === language} onClick={() => setLanguage(code)}>
+          <ToggleGroupItem key={code} value={code} lang={code}>
             {nativeName}
-          </Button>
+          </ToggleGroupItem>
         ))}
-      </ButtonGroup>
+      </ToggleGroup>
       <Text role="status" lang={language}>
         {i18n.t('thanks')}
       </Text>
@@ -60,7 +62,7 @@ export const UseLanguage = meta.story({
     const before = document.documentElement.lang
     await expect(canvas.getAllByRole('button').map((button) => button.textContent)).toEqual(['English', 'Deutsch', 'Español'])
     await userEvent.tab()
-    await userEvent.tab()
+    await userEvent.keyboard('{ArrowRight}')
     await expect(canvas.getByRole('button', { name: 'Deutsch' })).toHaveFocus()
     await userEvent.keyboard('{Enter}')
     await waitFor(() => expect(canvas.getByRole('status')).toHaveTextContent('Danke für Ihre Meldung.'))
@@ -82,9 +84,9 @@ export const UseSystemGround = meta.story({
     const [on, toggle] = useToggle()
     return (
       <div className="flex w-72 flex-col items-start gap-4">
-        <Button variant="secondary" aria-pressed={on} onClick={() => toggle()}>
+        <Toggle variant="outline" pressed={on} onPressedChange={(next) => toggle(next)}>
           Follow the system
-        </Button>
+        </Toggle>
         {on ? <FollowSystem /> : <Text>The page has the mode from the toolbar.</Text>}
       </div>
     )

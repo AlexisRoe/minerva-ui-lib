@@ -9,9 +9,15 @@ export type InitialLoadingPhase = 'covering' | 'leaving' | 'gone'
 export interface InitialLoadingOptions {
   /** Whether the page is complete. Set it after an error too, or the page stays covered. */
   ready: boolean
-  /** The shortest time the cover stays, in milliseconds, so that it never only flashes. @default 0 */
+  /**
+   * The shortest time the cover stays, in milliseconds, so that it never only flashes.
+   * @default 0
+   */
   minimumMs?: number | undefined
-  /** How long your CSS fades the cover out, in milliseconds. With reduced motion there is no fade. @default 0 */
+  /**
+   * How long your CSS fades the cover out, in milliseconds. With reduced motion there is no fade.
+   * @default 0
+   */
   fadeMs?: number | undefined
 }
 
