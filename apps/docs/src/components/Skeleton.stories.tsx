@@ -13,7 +13,7 @@ const meta = preview.meta({
 function Lines() {
   return (
     <div className="flex items-center gap-4">
-      <Skeleton className="size-10 rounded-full" />
+      <Skeleton className="size-10" />
       <div className="flex flex-1 flex-col gap-2.5">
         <Skeleton className="h-4 w-1/2" />
         <Skeleton className="h-4 w-full" />
@@ -69,7 +69,7 @@ export const List = meta.story({
       <Spinner className="sr-only">Loading reports</Spinner>
       {[1, 2, 3].map((row) => (
         <div key={row} className="flex items-center gap-4">
-          <Skeleton className="size-8 rounded-full" />
+          <Skeleton className="size-8" />
           <div className="flex flex-1 flex-col gap-2">
             <Skeleton className="h-4 w-1/2" />
             <Skeleton className="h-4 w-full" />

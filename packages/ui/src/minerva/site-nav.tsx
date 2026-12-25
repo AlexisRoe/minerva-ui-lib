@@ -27,7 +27,7 @@ export function SiteNav({ className, ...props }: SiteNavProps): ReactElement {
       className={cn(
         'sticky top-0 z-40 flex items-center justify-between gap-4 border-b border-border bg-card [--behind:var(--card)] py-3 text-card-foreground',
         // The bar reaches both edges of the window; its content keeps to the column of a Container.
-        'px-[max(--spacing(4),calc((100%-80rem)/2))]',
+        'px-4 sm:px-[max(1.5rem,50%-38.5rem)]',
         className,
       )}
       {...props}

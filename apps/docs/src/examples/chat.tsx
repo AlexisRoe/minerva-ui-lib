@@ -55,7 +55,7 @@ export function Figures({ label, columns, rows }: { label: string; columns: read
       <TableHeader>
         <TableRow>
           {columns.map(({ label: name, short }, index) => (
-            <TableHead key={name} short={short} className={index === 0 ? 'w-20 pl-0' : 'text-end last:pr-0'}>
+            <TableHead key={name} short={short} className={index === 0 ? 'w-20' : 'text-end'}>
               {name}
             </TableHead>
           ))}
@@ -65,7 +65,7 @@ export function Figures({ label, columns, rows }: { label: string; columns: read
         {rows.map((row) => (
           <TableRow key={row[0]}>
             {row.map((cell, index) => (
-              <TableCell key={columns[index]?.label} className={index === 0 ? 'pl-0 whitespace-nowrap' : 'text-end tabular-nums last:pr-0'}>
+              <TableCell key={columns[index]?.label} className={index === 0 ? 'whitespace-nowrap' : 'text-end tabular-nums'}>
                 {cell}
               </TableCell>
             ))}
@@ -121,7 +121,7 @@ export function Conversation({
               <InputGroupButton size="icon-sm" aria-label="Dictate" className="ml-auto">
                 <MicIcon />
               </InputGroupButton>
-              <InputGroupButton type="submit" variant="primary" size="icon-sm" aria-label="Send" className="rounded-full">
+              <InputGroupButton type="submit" variant="primary" size="icon-sm" aria-label="Send">
                 <ArrowUpIcon />
               </InputGroupButton>
             </InputGroupAddon>

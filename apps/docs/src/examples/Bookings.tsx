@@ -62,7 +62,7 @@ export function BookingsPage({ onOpen }: { onOpen: (href: string) => void }): Re
           Bookings
         </Heading>
         <Select items={filters} value={filter} onValueChange={setFilter}>
-          <SelectTrigger aria-label="Show" className="w-32 rounded-full">
+          <SelectTrigger aria-label="Show" className="w-32">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -73,7 +73,7 @@ export function BookingsPage({ onOpen }: { onOpen: (href: string) => void }): Re
             ))}
           </SelectContent>
         </Select>
-        <IconButton aria-label="Search bookings" variant="secondary" className="rounded-full">
+        <IconButton aria-label="Search bookings" variant="secondary">
           <SearchIcon />
         </IconButton>
       </div>

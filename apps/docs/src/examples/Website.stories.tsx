@@ -28,9 +28,7 @@ function Site({ current, children }: { current?: SectionName; children: ReactNod
       <SkipLink />
       <div className="relative">
         <GridRails />
-        <Container className="sticky top-0 z-40 pt-4">
-          <Navigation {...(current ? { current } : {})} />
-        </Container>
+        <Navigation {...(current ? { current } : {})} />
         <main id="main" className="relative">
           {children}
         </main>
