@@ -57,6 +57,10 @@
       "types": "./dist/components/button-group.d.mts",
       "default": "./dist/components/button-group.mjs"
     },
+    "./components/calendar": {
+      "types": "./dist/components/calendar.d.mts",
+      "default": "./dist/components/calendar.mjs"
+    },
     "./components/card": {
       "types": "./dist/components/card.d.mts",
       "default": "./dist/components/card.mjs"
@@ -92,6 +96,18 @@
     "./components/context-menu": {
       "types": "./dist/components/context-menu.d.mts",
       "default": "./dist/components/context-menu.mjs"
+    },
+    "./components/date-picker": {
+      "types": "./dist/components/date-picker.d.mts",
+      "default": "./dist/components/date-picker.mjs"
+    },
+    "./components/date-range-picker": {
+      "types": "./dist/components/date-range-picker.d.mts",
+      "default": "./dist/components/date-range-picker.mjs"
+    },
+    "./components/date-time-picker": {
+      "types": "./dist/components/date-time-picker.d.mts",
+      "default": "./dist/components/date-time-picker.mjs"
     },
     "./components/description-list": {
       "types": "./dist/components/description-list.d.mts",
@@ -561,6 +577,7 @@
     "class-variance-authority": "catalog:",
     "clsx": "catalog:",
     "lucide-react": "catalog:",
+    "react-day-picker": "catalog:",
     "tailwind-merge": "catalog:"
   },
   "devDependencies": {
