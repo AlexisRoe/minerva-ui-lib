@@ -443,6 +443,7 @@ Every component has a page with its variants, rules and states in [`packages/ui/
 | Compare many things | `Table` | A grid of cards |
 | Read the facts of one thing | `DescriptionList` | `Table` |
 | Understand one figure | `StatCard` | `FeatureCard` |
+| Take in two to four figures before they read on | `MetricsRow` | A row of cards |
 | See how figures change, or compare them | `LineChart`, `BarChart` or `SmallMultiples` in a `ChartFigure`, `Bar` in a table | A chart package, a pie |
 | Learn that something went wrong | `Alert` in the page, `Field` error at a field | `Toast` |
 | See that there is nothing | `EmptyState`: say what is true, offer one next step | An empty page |
@@ -520,7 +521,7 @@ Work in this order. Each step only adds what the one before could not say.
 | A band of a website | `Section`, `Container`, `SectionHeader`, then a grid of `FeatureCard` |
 | The one reversed band | `<Section data-ground="night" className="bg-background text-foreground">` |
 | The top of an application page | `Breadcrumb` if there is a page above, then the badge, the title, one sentence. Actions at the right, below the title on phones |
-| Key figures | `StatCard`s side by side |
+| Key figures | On an overview `StatCard`s side by side, at the start of a report `MetricsRow` |
 | Facts | `DescriptionList`, or rows between lines |
 | A process | `WorkflowSteps`, or numbers in the headline face |
 | Data | `Table`, with states as `Badge` and values in Roboto Mono |
