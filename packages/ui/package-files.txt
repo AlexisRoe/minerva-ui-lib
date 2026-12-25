@@ -43,6 +43,8 @@ dist/cli/safe-svg.d.mts
 dist/cli/safe-svg.mjs
 dist/components/accordion.d.mts
 dist/components/accordion.mjs
+dist/components/action-bar.d.mts
+dist/components/action-bar.mjs
 dist/components/alert.d.mts
 dist/components/alert.mjs
 dist/components/avatar.d.mts
@@ -284,6 +286,7 @@ dist/vitest/setup.mjs
 docs/adapting.md
 docs/agents.md
 docs/components/accordion.md
+docs/components/action-bar.md
 docs/components/activity-calendar.md
 docs/components/alert.md
 docs/components/avatar.md

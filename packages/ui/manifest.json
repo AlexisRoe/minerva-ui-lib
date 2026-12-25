@@ -103,6 +103,72 @@
       "storybook": "https://minerva-ui.mnrv.cc/?path=/docs/components-accordion--docs"
     },
     {
+      "name": "ActionBar",
+      "import": "minerva-ui-lib/components/action-bar",
+      "purpose": "A bar at the bottom of a list or a form while there is something to decide: rows are selected, or changes are not saved.",
+      "useWhen": "A bar at the bottom of a list or a form while there is something to decide: rows are selected, or changes are not saved. It says what the actions work on, and keeps them in reach.",
+      "useInstead": [
+        "The main places of an app on a phone: `BottomNav`.",
+        "One action for one row: a menu or a button in the row.",
+        "Something has happened, and people may take it back: `Toast` with \"Undo\".",
+        "A short form whose button is always in view: a `Button` at its end."
+      ],
+      "grounds": [
+        "paper",
+        "night"
+      ],
+      "parts": [
+        {
+          "name": "ActionBar",
+          "renders": "<section>",
+          "purpose": "Says what is waiting for a decision, and offers the actions. It stays at the bottom of the window while its content scrolls. Make it the last thing beside that content.",
+          "props": [
+            {
+              "name": "aria-label",
+              "type": "string",
+              "required": true,
+              "description": "Names the bar for screen readers, such as \"Selected emails\" or \"Unsaved changes\"."
+            },
+            {
+              "name": "open",
+              "type": "boolean",
+              "required": true,
+              "description": "Whether there is something to decide. Keep the bar in the page and change this, so that its message is read and nothing jumps."
+            },
+            {
+              "name": "finalFocus",
+              "type": "RefObject<HTMLElement | null>",
+              "required": true,
+              "description": "What gets the focus when the bar closes after one of its actions, such as the title of the page. It stays where it is if people were somewhere else."
+            }
+          ]
+        },
+        {
+          "name": "ActionBarMessage",
+          "renders": "<p>",
+          "purpose": "What the actions work on, such as \"2 of 5 selected\". Screen readers hear it when it has changed, after a short pause.",
+          "props": []
+        },
+        {
+          "name": "ActionBarDescription",
+          "renders": "<div>",
+          "purpose": "One more sentence, such as \"You can undo this for 30 days.\", or a link.",
+          "props": []
+        },
+        {
+          "name": "ActionBarActions",
+          "renders": "<div>",
+          "purpose": "One primary `Button`, then the alternatives. They stand under the message where there is little room.",
+          "props": []
+        }
+      ],
+      "dataAttributes": [
+        "data-open"
+      ],
+      "docs": "docs/components/action-bar.md",
+      "storybook": "https://minerva-ui.mnrv.cc/?path=/docs/components-actionbar--docs"
+    },
+    {
       "name": "ActivityCalendar",
       "import": "minerva-ui-lib/minerva/activity-calendar",
       "purpose": "Shows how many emails a team reported on each day of a month.",
@@ -358,7 +424,8 @@
       "useInstead": [
         "An app for desktop and phone, more places, or a second level: `Sidebar`. It becomes a drawer on phones.",
         "A website: `SiteNav`.",
-        "Views of the same thing: `Tabs`."
+        "Views of the same thing: `Tabs`.",
+        "Actions for selected rows or unsaved changes: `ActionBar`. It stands above this bar by itself."
       ],
       "grounds": [
         "paper",
