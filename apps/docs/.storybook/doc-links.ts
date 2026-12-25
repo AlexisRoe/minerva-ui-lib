@@ -1,4 +1,4 @@
-/** Where Storybook shows each guide that ships with the package. */
+/** Where Storybook shows each guide and each page of hooks that ships with the package. */
 export const GUIDES: Readonly<Record<string, string>> = {
   about: 'Start/What Minerva UI is',
   installing: 'Start/Installing',
@@ -16,6 +16,10 @@ export const GUIDES: Readonly<Record<string, string>> = {
   security: 'Guides/Security',
   'deployment-headers': 'Guides/Deployment headers',
   cloudflare: 'Guides/Cloudflare',
+  state: 'Hooks/State',
+  browser: 'Hooks/Browser',
+  'page-and-elements': 'Hooks/Page and elements',
+  time: 'Hooks/Time',
   // The overview is Storybook's own sidebar.
   index: 'Start/What Minerva UI is',
 }

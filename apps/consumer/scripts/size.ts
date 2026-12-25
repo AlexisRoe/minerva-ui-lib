@@ -40,6 +40,15 @@ const entries: Record<string, { code: string; budget: number; mustNotContain: st
   },
 }
 
+/* Each hook alone. The limit leaves no room for a component or for all the other hooks. */
+const { exports } = JSON.parse(readFileSync(new URL('../node_modules/minerva-ui-lib/package.json', import.meta.url), 'utf8')) as {
+  exports: Record<string, unknown>
+}
+for (const path of Object.keys(exports).filter((name) => name.startsWith('./hooks/'))) {
+  const name = path.slice('./hooks/'.length)
+  entries[name] = { code: `export * from 'minerva-ui-lib/hooks/${name}'\n`, budget: KB, mustNotContain: ['useTranslation', 'react/jsx-runtime', '@base-ui'] }
+}
+
 rmSync(OUT, { recursive: true, force: true })
 mkdirSync(OUT, { recursive: true })
 const failures: string[] = []

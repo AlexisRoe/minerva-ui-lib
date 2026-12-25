@@ -1,9 +1,10 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { firstSentence, type ManifestComponent, type ManifestToken, readStory, section, tokens } from '../scripts/generate-manifest.ts'
+import { firstSentence, type ManifestComponent, type ManifestHook, type ManifestToken, readStory, section, tokens } from '../scripts/generate-manifest.ts'
 
 const manifest = JSON.parse(readFileSync(new URL('../packages/ui/manifest.json', import.meta.url), 'utf8')) as {
   components: ManifestComponent[]
+  hooks: ManifestHook[]
   tokens: ManifestToken[]
 }
 
@@ -39,10 +40,20 @@ describe('the manifest', () => {
     }
   })
 
+  it('answers every question for every hook', () => {
+    for (const hook of manifest.hooks) {
+      expect(hook.purpose, hook.name).not.toBe('')
+      expect(hook.returns?.description, hook.name).not.toBe('')
+      for (const param of hook.params) expect(param.description, `${hook.name} ${param.name}`).not.toBe('')
+    }
+  })
+
   it('names only import paths the package exports', () => {
     const { exports } = JSON.parse(readFileSync(new URL('../packages/ui/package.json', import.meta.url), 'utf8')) as { exports: Record<string, unknown> }
     const paths = Object.keys(exports).map((path) => path.replace('.', 'minerva-ui-lib'))
     expect(manifest.components.map((component) => component.import).filter((path) => !paths.includes(path))).toEqual([])
+    // Hooks both ways: each one that the package exports is described.
+    expect(manifest.hooks.map((hook) => hook.import)).toEqual(paths.filter((path) => path.includes('/hooks/')).sort())
   })
 
   it('mentions nothing that only this repository knows', () => {

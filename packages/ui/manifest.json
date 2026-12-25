@@ -6594,6 +6594,477 @@
       "storybook": "https://minerva-ui.mnrv.cc/?path=/docs/minerva-workflowsteps--docs"
     }
   ],
+  "hooks": [
+    {
+      "name": "useCopyToClipboard",
+      "import": "minerva-ui-lib/hooks/use-copy-to-clipboard",
+      "purpose": "Copies text, and tells you whether it worked, so that you can tell the person.",
+      "params": [],
+      "returns": {
+        "type": "[state: 'idle' | CopyResult, copy: (text: string) => Promise<CopyResult>]",
+        "description": "how the last try ended (`idle` before the first one and while one runs), and the function that copies. Its promise gives the result of that one try and never rejects."
+      },
+      "alsoExports": [
+        "CopyResult"
+      ],
+      "docs": "docs/hooks/browser.md",
+      "storybook": "https://minerva-ui.mnrv.cc/?path=/docs/hooks-browser--docs"
+    },
+    {
+      "name": "useCounter",
+      "import": "minerva-ui-lib/hooks/use-counter",
+      "purpose": "Counts up and down between two limits.",
+      "params": [
+        {
+          "name": "initial",
+          "type": "number",
+          "default": "0",
+          "description": "the first number. Outside the limits it throws"
+        },
+        {
+          "name": "options",
+          "type": "CounterOptions",
+          "description": "the limits. Without them there are none"
+        }
+      ],
+      "returns": {
+        "type": "[count: number, actions: CounterActions]",
+        "description": "the number, and what you can do with it."
+      },
+      "alsoExports": [
+        "CounterOptions",
+        "CounterActions"
+      ],
+      "docs": "docs/hooks/state.md",
+      "storybook": "https://minerva-ui.mnrv.cc/?path=/docs/hooks-state--docs"
+    },
+    {
+      "name": "useDebounce",
+      "import": "minerva-ui-lib/hooks/use-debounce",
+      "purpose": "Follows a value only once it has stopped changing, such as a search that waits until somebody has finished typing.",
+      "params": [
+        {
+          "name": "value",
+          "type": "T",
+          "required": true,
+          "description": "the value that changes often"
+        },
+        {
+          "name": "delay",
+          "type": "number",
+          "required": true,
+          "description": "how long it must stay the same, in milliseconds"
+        }
+      ],
+      "returns": {
+        "type": "T",
+        "description": "the value from before, until the new one has stayed the same for `delay`."
+      },
+      "alsoExports": [],
+      "docs": "docs/hooks/time.md",
+      "storybook": "https://minerva-ui.mnrv.cc/?path=/docs/hooks-time--docs"
+    },
+    {
+      "name": "useDownload",
+      "import": "minerva-ui-lib/hooks/use-download",
+      "purpose": "Saves something the page already has as a file on the device, such as a list as CSV. Nothing is sent anywhere.",
+      "params": [],
+      "returns": {
+        "type": "(content: BlobPart, fileName: string, type?: string) => void",
+        "description": "the function that saves: the content (text, bytes or a `Blob`), the name of the file, and its type, `text/plain` if you leave it out. A `Blob` keeps its own. It is the same function on every render."
+      },
+      "alsoExports": [],
+      "docs": "docs/hooks/browser.md",
+      "storybook": "https://minerva-ui.mnrv.cc/?path=/docs/hooks-browser--docs"
+    },
+    {
+      "name": "useEventListener",
+      "import": "minerva-ui-lib/hooks/use-event-listener",
+      "purpose": "Listens to an event of the window, the document or an element for as long as the component is there.",
+      "params": [
+        {
+          "name": "eventName",
+          "type": "string",
+          "required": true,
+          "description": "the event, such as `keydown`"
+        },
+        {
+          "name": "handler",
+          "type": "(event: Event) => void",
+          "required": true,
+          "description": "what happens then. It may be a new function on every render"
+        },
+        {
+          "name": "target",
+          "type": "RefObject<Element | null> | Window | Document",
+          "default": "window",
+          "description": "`window`, `document`, or the ref of an element that is there from the first render"
+        },
+        {
+          "name": "options",
+          "type": "boolean | AddEventListenerOptions",
+          "description": "the options of `addEventListener`, such as `{ passive: true }`"
+        }
+      ],
+      "alsoExports": [],
+      "docs": "docs/hooks/page-and-elements.md",
+      "storybook": "https://minerva-ui.mnrv.cc/?path=/docs/hooks-page-and-elements--docs"
+    },
+    {
+      "name": "useHashRoute",
+      "import": "minerva-ui-lib/hooks/use-hash-route",
+      "purpose": "Follows the part of the address after `#`, as a very small router for a tool without one.",
+      "params": [
+        {
+          "name": "parse",
+          "type": "(hash: string) => T",
+          "description": "turns the hash, such as `#/lessons/3`, into a route of your own. Anybody can write a link with any hash, so compare it with the routes you know"
+        }
+      ],
+      "returns": {
+        "type": "string | T",
+        "description": "the hash without its `#`, such as `/lessons/3`, or what `parse` made of it."
+      },
+      "alsoExports": [
+        "scrollToTop",
+        "navigate",
+        "NavigateOptions"
+      ],
+      "docs": "docs/hooks/browser.md",
+      "storybook": "https://minerva-ui.mnrv.cc/?path=/docs/hooks-browser--docs"
+    },
+    {
+      "name": "useHistoryState",
+      "import": "minerva-ui-lib/hooks/use-history-state",
+      "purpose": "Keeps a value with undo and redo, for as long as the component is there.",
+      "params": [
+        {
+          "name": "initial",
+          "type": "T",
+          "required": true,
+          "description": "the first value"
+        }
+      ],
+      "returns": {
+        "type": "HistoryState<T>",
+        "description": "the value, and what you can do with it."
+      },
+      "alsoExports": [
+        "HistoryState"
+      ],
+      "docs": "docs/hooks/state.md",
+      "storybook": "https://minerva-ui.mnrv.cc/?path=/docs/hooks-state--docs"
+    },
+    {
+      "name": "useIntersectionObserver",
+      "import": "minerva-ui-lib/hooks/use-intersection-observer",
+      "purpose": "Tells you when an element comes into view, for example to load more at the end of a list.",
+      "params": [
+        {
+          "name": "options",
+          "type": "IntersectionObserverInit",
+          "description": "the options of the browser's `IntersectionObserver`. `threshold` is how much of the element must be in view, from 0 to 1. Here it is 1 if you leave it out, which an element taller than the window never reaches"
+        }
+      ],
+      "returns": {
+        "type": "[ref: (element: T | null) => void, entry: IntersectionObserverEntry | null]",
+        "description": "a ref for the element, and what the browser saw last: `entry?.isIntersecting` says whether it is in view. The entry is `null` before the first look."
+      },
+      "alsoExports": [],
+      "docs": "docs/hooks/page-and-elements.md",
+      "storybook": "https://minerva-ui.mnrv.cc/?path=/docs/hooks-page-and-elements--docs"
+    },
+    {
+      "name": "useInterval",
+      "import": "minerva-ui-lib/hooks/use-interval",
+      "purpose": "Does something again and again while the component is there.",
+      "params": [
+        {
+          "name": "callback",
+          "type": "() => void",
+          "required": true,
+          "description": "what happens each time. It may be a new function on every render"
+        },
+        {
+          "name": "delay",
+          "type": "number | null",
+          "required": true,
+          "description": "the time between two calls in milliseconds, or `null` to pause"
+        }
+      ],
+      "alsoExports": [],
+      "docs": "docs/hooks/time.md",
+      "storybook": "https://minerva-ui.mnrv.cc/?path=/docs/hooks-time--docs"
+    },
+    {
+      "name": "useIsFirstRender",
+      "import": "minerva-ui-lib/hooks/use-is-first-render",
+      "purpose": "Tells the first render of a component from the later ones.",
+      "params": [],
+      "returns": {
+        "type": "boolean",
+        "description": "`true` in the first render, `false` in every later one."
+      },
+      "alsoExports": [],
+      "docs": "docs/hooks/state.md",
+      "storybook": "https://minerva-ui.mnrv.cc/?path=/docs/hooks-state--docs"
+    },
+    {
+      "name": "useKeyPress",
+      "import": "minerva-ui-lib/hooks/use-key-press",
+      "purpose": "Tells you whether a key is held down, such as Shift for showing more detail.",
+      "params": [
+        {
+          "name": "key",
+          "type": "string",
+          "required": true,
+          "description": "the name of the key as in `KeyboardEvent.key`, such as `Shift`"
+        }
+      ],
+      "returns": {
+        "type": "boolean",
+        "description": "`true` while the key is down. When the window loses the focus the key counts as released, because the browser no longer reports it."
+      },
+      "alsoExports": [],
+      "docs": "docs/hooks/page-and-elements.md",
+      "storybook": "https://minerva-ui.mnrv.cc/?path=/docs/hooks-page-and-elements--docs"
+    },
+    {
+      "name": "useLockBodyScroll",
+      "import": "minerva-ui-lib/hooks/use-lock-body-scroll",
+      "purpose": "Keeps the page behind something from scrolling, for as long as the component is there.",
+      "params": [],
+      "alsoExports": [],
+      "docs": "docs/hooks/page-and-elements.md",
+      "storybook": "https://minerva-ui.mnrv.cc/?path=/docs/hooks-page-and-elements--docs"
+    },
+    {
+      "name": "useMeasure",
+      "import": "minerva-ui-lib/hooks/use-measure",
+      "purpose": "Follows the size of an element, for drawings and other things CSS cannot size.",
+      "params": [],
+      "returns": {
+        "type": "[ref: (element: T | null) => void, size: Measurement]",
+        "description": "a ref for the element, and its size."
+      },
+      "alsoExports": [
+        "Measurement"
+      ],
+      "docs": "docs/hooks/page-and-elements.md",
+      "storybook": "https://minerva-ui.mnrv.cc/?path=/docs/hooks-page-and-elements--docs"
+    },
+    {
+      "name": "useNetworkState",
+      "import": "minerva-ui-lib/hooks/use-network-state",
+      "purpose": "Follows whether the device is online, to say why something doesn't load.",
+      "params": [],
+      "returns": {
+        "type": "NetworkState",
+        "description": "what the browser knows about the connection."
+      },
+      "alsoExports": [
+        "NetworkState"
+      ],
+      "docs": "docs/hooks/browser.md",
+      "storybook": "https://minerva-ui.mnrv.cc/?path=/docs/hooks-browser--docs"
+    },
+    {
+      "name": "useNow",
+      "import": "minerva-ui-lib/hooks/use-now",
+      "purpose": "Gives you the time, and renders again when it has moved on, for words such as \"5 minutes ago\".",
+      "params": [
+        {
+          "name": "interval",
+          "type": "number | null",
+          "required": true,
+          "description": "how often to look at the clock in milliseconds, or `null` to stop"
+        }
+      ],
+      "returns": {
+        "type": "number",
+        "description": "the time as in `Date.now()`, from the last look."
+      },
+      "alsoExports": [],
+      "docs": "docs/hooks/time.md",
+      "storybook": "https://minerva-ui.mnrv.cc/?path=/docs/hooks-time--docs"
+    },
+    {
+      "name": "useOrientation",
+      "import": "minerva-ui-lib/hooks/use-orientation",
+      "purpose": "Follows how the screen of a phone or tablet is turned.",
+      "params": [],
+      "returns": {
+        "type": "Orientation",
+        "description": "the angle and the kind of orientation."
+      },
+      "alsoExports": [
+        "Orientation"
+      ],
+      "docs": "docs/hooks/browser.md",
+      "storybook": "https://minerva-ui.mnrv.cc/?path=/docs/hooks-browser--docs"
+    },
+    {
+      "name": "usePageLeave",
+      "import": "minerva-ui-lib/hooks/use-page-leave",
+      "purpose": "Notices when the mouse leaves the page, for example to remind somebody of a draft.",
+      "params": [
+        {
+          "name": "onPageLeave",
+          "type": "() => void",
+          "required": true,
+          "description": "what happens then"
+        }
+      ],
+      "alsoExports": [],
+      "docs": "docs/hooks/page-and-elements.md",
+      "storybook": "https://minerva-ui.mnrv.cc/?path=/docs/hooks-page-and-elements--docs"
+    },
+    {
+      "name": "usePreferredLanguage",
+      "import": "minerva-ui-lib/hooks/use-preferred-language",
+      "purpose": "Follows the language set in the browser.",
+      "params": [],
+      "returns": {
+        "type": "string",
+        "description": "a language tag, such as `en-US` or `de`."
+      },
+      "alsoExports": [],
+      "docs": "docs/hooks/browser.md",
+      "storybook": "https://minerva-ui.mnrv.cc/?path=/docs/hooks-browser--docs"
+    },
+    {
+      "name": "usePrevious",
+      "import": "minerva-ui-lib/hooks/use-previous",
+      "purpose": "Remembers what a value was before it changed, for example to show whether a number went up.",
+      "params": [
+        {
+          "name": "value",
+          "type": "T",
+          "required": true,
+          "description": "the value to watch"
+        }
+      ],
+      "returns": {
+        "type": "T | null",
+        "description": "the value before the last change, or `null` if it has not changed yet."
+      },
+      "alsoExports": [],
+      "docs": "docs/hooks/state.md",
+      "storybook": "https://minerva-ui.mnrv.cc/?path=/docs/hooks-state--docs"
+    },
+    {
+      "name": "useThrottle",
+      "import": "minerva-ui-lib/hooks/use-throttle",
+      "purpose": "Follows a value that changes all the time, but only every so often, such as a position while somebody scrolls.",
+      "params": [
+        {
+          "name": "value",
+          "type": "T",
+          "required": true,
+          "description": "the value that changes often"
+        },
+        {
+          "name": "interval",
+          "type": "number",
+          "default": "500",
+          "description": "the shortest time between two updates, in milliseconds"
+        }
+      ],
+      "returns": {
+        "type": "T",
+        "description": "the value, updated at most once in each `interval`. The last value always arrives."
+      },
+      "alsoExports": [],
+      "docs": "docs/hooks/time.md",
+      "storybook": "https://minerva-ui.mnrv.cc/?path=/docs/hooks-time--docs"
+    },
+    {
+      "name": "useTimeout",
+      "import": "minerva-ui-lib/hooks/use-timeout",
+      "purpose": "Does something once, after a while, unless the component is gone by then.",
+      "params": [
+        {
+          "name": "callback",
+          "type": "() => void",
+          "required": true,
+          "description": "what happens. It may be a new function on every render"
+        },
+        {
+          "name": "delay",
+          "type": "number | null",
+          "required": true,
+          "description": "how long to wait in milliseconds, or `null` to call it off. A new number starts the wait again"
+        }
+      ],
+      "alsoExports": [],
+      "docs": "docs/hooks/time.md",
+      "storybook": "https://minerva-ui.mnrv.cc/?path=/docs/hooks-time--docs"
+    },
+    {
+      "name": "useToggle",
+      "import": "minerva-ui-lib/hooks/use-toggle",
+      "purpose": "Keeps something that is on or off, such as whether a panel is open.",
+      "params": [
+        {
+          "name": "initial",
+          "type": "boolean",
+          "default": "false",
+          "description": "whether it is on at first"
+        }
+      ],
+      "returns": {
+        "type": "[on: boolean, toggle: (on?: boolean) => void]",
+        "description": "whether it is on, and the function that switches it. Without an argument it turns around, with `true` or `false` it sets that."
+      },
+      "alsoExports": [],
+      "docs": "docs/hooks/state.md",
+      "storybook": "https://minerva-ui.mnrv.cc/?path=/docs/hooks-state--docs"
+    },
+    {
+      "name": "useVisibilityChange",
+      "import": "minerva-ui-lib/hooks/use-visibility-change",
+      "purpose": "Tells you whether the page can be seen, to stop work in a tab nobody looks at.",
+      "params": [],
+      "returns": {
+        "type": "boolean",
+        "description": "`false` when the tab is in the background or the window is minimised."
+      },
+      "alsoExports": [],
+      "docs": "docs/hooks/browser.md",
+      "storybook": "https://minerva-ui.mnrv.cc/?path=/docs/hooks-browser--docs"
+    },
+    {
+      "name": "useWindowScroll",
+      "import": "minerva-ui-lib/hooks/use-window-scroll",
+      "purpose": "Follows how far the page is scrolled, for example to offer a way back to the top.",
+      "params": [],
+      "returns": {
+        "type": "[position: WindowScrollPosition, scrollTo: ScrollToFn]",
+        "description": "the position, and a function that scrolls the page."
+      },
+      "alsoExports": [
+        "WindowScrollPosition",
+        "ScrollToFn"
+      ],
+      "docs": "docs/hooks/page-and-elements.md",
+      "storybook": "https://minerva-ui.mnrv.cc/?path=/docs/hooks-page-and-elements--docs"
+    },
+    {
+      "name": "useWindowSize",
+      "import": "minerva-ui-lib/hooks/use-window-size",
+      "purpose": "Follows the size of the window.",
+      "params": [],
+      "returns": {
+        "type": "WindowSize",
+        "description": "its width and height."
+      },
+      "alsoExports": [
+        "WindowSize"
+      ],
+      "docs": "docs/hooks/page-and-elements.md",
+      "storybook": "https://minerva-ui.mnrv.cc/?path=/docs/hooks-page-and-elements--docs"
+    }
+  ],
   "tokens": [
     {
       "name": "background",
