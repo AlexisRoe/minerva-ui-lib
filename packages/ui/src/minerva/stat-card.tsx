@@ -58,29 +58,52 @@ export function StatCardDescription({ className, ...props }: StatCardDescription
   return <p data-slot="stat-card-description" className={cn('font-body text-label font-normal', className)} {...props} />
 }
 
-/** Every prop of `<div>`. */
-export type StatCardContentProps = ComponentProps<'div'>
+/** Every prop of `<div>`, and this one. */
+export type StatCardContentProps = ComponentProps<'div'> & {
+  /**
+   * `horizontal` puts a drawing beside the figure: an `<svg>` after the `StatCardValue`, such as a `Sparkline`. Where a
+   * long figure leaves no room, the drawing moves below it.
+   * @default 'vertical'
+   */
+  orientation?: 'vertical' | 'horizontal' | undefined
+}
 
 /**
  * The part below the line: a `StatCardValue` and its facts, or a drawing.
  * @renders `<div>`
  */
-export function StatCardContent({ className, ...props }: StatCardContentProps): ReactElement {
-  return <div data-slot="stat-card-content" className={cn('flex min-w-0 flex-1 flex-col gap-4 border-t border-border p-5', className)} {...props} />
+export function StatCardContent({ orientation = 'vertical', className, ...props }: StatCardContentProps): ReactElement {
+  return (
+    <div
+      data-slot="stat-card-content"
+      data-orientation={orientation}
+      className={cn(
+        'group/stat-card-content flex min-w-0 flex-1 flex-col gap-4 border-t border-border p-5',
+        // The drawing takes the right half, or what a longer figure leaves of it.
+        orientation === 'horizontal' && 'flex-row flex-wrap content-start items-center *:[svg]:ms-auto *:[svg]:w-24 *:[svg]:max-w-1/2 *:[svg]:grow',
+        className,
+      )}
+      {...props}
+    />
+  )
 }
 
 /** Every prop of `<p>`. */
 export type StatCardValueProps = ComponentProps<'p'>
 
 /**
- * The figure, formatted by the app for its language. A line follows when something comes after it.
+ * The figure, formatted by the app for its language. A line follows when something comes below it.
  * @renders `<p>`
  */
 export function StatCardValue({ className, ...props }: StatCardValueProps): ReactElement {
   return (
     <p
       data-slot="stat-card-value"
-      className={cn('border-border font-display text-h2 font-black wrap-anywhere not-last:border-b not-last:pb-4', className)}
+      className={cn(
+        'border-border font-display text-h2 font-black wrap-anywhere not-last:border-b not-last:pb-4',
+        'group-data-[orientation=horizontal]/stat-card-content:not-last:border-b-0 group-data-[orientation=horizontal]/stat-card-content:not-last:pb-0',
+        className,
+      )}
       {...props}
     />
   )

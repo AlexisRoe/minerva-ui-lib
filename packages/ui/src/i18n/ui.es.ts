@@ -78,6 +78,9 @@ export const uiEs: UiStrings & { readonly activityCalendar: { readonly reports_m
   field: {
     errorPrefix: 'Revisa esto:',
   },
+  insights: {
+    loading: 'Cargando la cifra',
+  },
   navigationMenu: {
     label: 'Principal',
   },
