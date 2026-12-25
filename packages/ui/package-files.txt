@@ -245,6 +245,8 @@ dist/lib/menu.d.mts
 dist/lib/menu.mjs
 dist/lib/merge-names.d.mts
 dist/lib/merge-names.mjs
+dist/lib/metrics.d.mts
+dist/lib/metrics.mjs
 dist/lib/overlay.d.mts
 dist/lib/overlay.mjs
 dist/lib/shallow-equal.d.mts
@@ -271,6 +273,8 @@ dist/minerva/icon-tile.d.mts
 dist/minerva/icon-tile.mjs
 dist/minerva/info-flag.d.mts
 dist/minerva/info-flag.mjs
+dist/minerva/metrics-bar.d.mts
+dist/minerva/metrics-bar.mjs
 dist/minerva/metrics-row.d.mts
 dist/minerva/metrics-row.mjs
 dist/minerva/reporter-feedback-card.d.mts
@@ -383,6 +387,7 @@ docs/components/link.md
 docs/components/logo.md
 docs/components/message.md
 docs/components/meter.md
+docs/components/metrics-bar.md
 docs/components/metrics-row.md
 docs/components/navigation-menu.md
 docs/components/number-field.md
