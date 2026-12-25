@@ -161,6 +161,8 @@ dist/components/tooltip.d.mts
 dist/components/tooltip.mjs
 dist/headers/index.d.mts
 dist/headers/index.mjs
+dist/hooks/use-build-info.d.mts
+dist/hooks/use-build-info.mjs
 dist/hooks/use-copy-to-clipboard.d.mts
 dist/hooks/use-copy-to-clipboard.mjs
 dist/hooks/use-counter.d.mts
@@ -175,6 +177,8 @@ dist/hooks/use-hash-route.d.mts
 dist/hooks/use-hash-route.mjs
 dist/hooks/use-history-state.d.mts
 dist/hooks/use-history-state.mjs
+dist/hooks/use-initial-loading.d.mts
+dist/hooks/use-initial-loading.mjs
 dist/hooks/use-intersection-observer.d.mts
 dist/hooks/use-intersection-observer.mjs
 dist/hooks/use-interval.d.mts
@@ -183,10 +187,14 @@ dist/hooks/use-is-first-render.d.mts
 dist/hooks/use-is-first-render.mjs
 dist/hooks/use-key-press.d.mts
 dist/hooks/use-key-press.mjs
+dist/hooks/use-language.d.mts
+dist/hooks/use-language.mjs
 dist/hooks/use-lock-body-scroll.d.mts
 dist/hooks/use-lock-body-scroll.mjs
 dist/hooks/use-measure.d.mts
 dist/hooks/use-measure.mjs
+dist/hooks/use-media-query.d.mts
+dist/hooks/use-media-query.mjs
 dist/hooks/use-network-state.d.mts
 dist/hooks/use-network-state.mjs
 dist/hooks/use-now.d.mts
@@ -199,6 +207,8 @@ dist/hooks/use-preferred-language.d.mts
 dist/hooks/use-preferred-language.mjs
 dist/hooks/use-previous.d.mts
 dist/hooks/use-previous.mjs
+dist/hooks/use-system-ground.d.mts
+dist/hooks/use-system-ground.mjs
 dist/hooks/use-throttle.d.mts
 dist/hooks/use-throttle.mjs
 dist/hooks/use-timeout.d.mts
@@ -253,8 +263,6 @@ dist/lib/status-page.d.mts
 dist/lib/status-page.mjs
 dist/lib/tokens.d.mts
 dist/lib/tokens.mjs
-dist/lib/use-media-query.d.mts
-dist/lib/use-media-query.mjs
 dist/minerva/activity-calendar.d.mts
 dist/minerva/activity-calendar.mjs
 dist/minerva/bottom-nav.d.mts
@@ -331,6 +339,8 @@ dist/security/url.d.mts
 dist/security/url.mjs
 dist/store/index.d.mts
 dist/store/index.mjs
+dist/vite/build-info.d.mts
+dist/vite/build-info.mjs
 dist/vite/index.d.mts
 dist/vite/index.mjs
 dist/vitest/index.d.mts
@@ -439,6 +449,7 @@ docs/guides/stores.md
 docs/guides/testing.md
 docs/guides/tokens.md
 docs/guides/writing-style.md
+docs/hooks/app.md
 docs/hooks/browser.md
 docs/hooks/page-and-elements.md
 docs/hooks/state.md

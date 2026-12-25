@@ -120,6 +120,64 @@ async function useTheApp(page: Page): Promise<void> {
   if (!fonts.some((f) => f.includes('Roboto Mono'))) throw new Error(`Roboto Mono did not load (loaded: ${fonts.join(', ') || 'none'}).`)
 }
 
+/** What the build recorded for `useBuildInfo`: the same in the dev server, the preview and the built files. */
+async function readTheBuild(page: Page): Promise<void> {
+  const sha = process.env.WORKERS_CI_COMMIT_SHA ?? process.env.GITHUB_SHA ?? execFileSync('git', ['rev-parse', 'HEAD'], { cwd: app, encoding: 'utf8' })
+  const commit = sha.slice(0, 7)
+  const shown = JSON.parse((await page.locator('[data-build]').getAttribute('data-build')) ?? '{}')
+  const { builtAt, ...rest } = shown as Record<string, string>
+  const wanted = JSON.stringify({ version: '1.2.3', commit, commitUrl: `https://github.com/example/app/commit/${commit}` })
+  if (JSON.stringify(rest) !== wanted) throw new Error(`useBuildInfo shows ${JSON.stringify(rest)}, not ${wanted}.`)
+  // Vite keeps a copy of the package between two starts. An old time would mean that it kept the values too.
+  const age = Date.now() - Date.parse(builtAt ?? '')
+  if (!(age >= 0 && age < 15 * 60_000)) throw new Error(`useBuildInfo says the app was built at ${builtAt}.`)
+}
+
+/** Switches to a language that is loaded on demand, and back. */
+async function switchTheLanguage(page: Page): Promise<void> {
+  for (const [name, language] of [
+    ['Deutsch', 'de'],
+    ['English', 'en'],
+  ] as const) {
+    await page.getByRole('button', { name }).click()
+    await page.waitForFunction((wanted) => document.documentElement.lang === wanted, language)
+  }
+}
+
+/**
+ * The dark mode without a white flash (ADR 0053): the page has the colours of the system before any
+ * script has run, and keeps them once React has started. Scripts are held back to look in between.
+ */
+async function startInTheDark(engine: (typeof engines)[number], url: string, failures: string[]): Promise<void> {
+  const browser = await engine.launch()
+  try {
+    for (const [colorScheme, ground, background] of [
+      ['dark', 'night', 'rgb(10, 10, 10)'],
+      ['light', 'paper', 'rgb(255, 255, 255)'],
+    ] as const) {
+      const page = await browser.newPage({ colorScheme })
+      const scripts = Promise.withResolvers<void>()
+      await page.route('**/*.js', async (route) => {
+        await scripts.promise
+        await route.continue()
+      })
+      const look = () => page.evaluate(() => `${document.documentElement.dataset.ground} ${getComputedStyle(document.documentElement).backgroundColor}`)
+      await page.goto(url, { waitUntil: 'commit' })
+      await page.waitForFunction(() => getComputedStyle(document.documentElement).getPropertyValue('--background') !== '', undefined, { polling: 50 })
+      const before = await look()
+      scripts.resolve()
+      await page.getByRole('heading', { name: 'Quarantine' }).waitFor()
+      const after = await look()
+      if (before !== `system ${background}`) failures.push(`${engine.name()}, ${colorScheme}: before the scripts the page is "${before}"`)
+      if (after !== `${ground} ${background}`) failures.push(`${engine.name()}, ${colorScheme}: after the start the page is "${after}"`)
+      console.log(`     ${engine.name()}, ${colorScheme}: ${before} -> ${after}`)
+      await page.close()
+    }
+  } finally {
+    await browser.close()
+  }
+}
+
 /** The app foundation (spec section 7): router, query, store, language, toast, ground and reset. */
 async function useTheFoundation(page: Page): Promise<void> {
   const title = (text: string) => page.waitForFunction((wanted) => document.title === wanted, `${text} · Minerva consumer test`)
@@ -188,6 +246,8 @@ async function checkIn(engine: (typeof engines)[number], name: string, url: stri
       failures.push(`${name}: the response has no full policy (${policy || 'none'})`)
     try {
       await useTheApp(page)
+      await readTheBuild(page)
+      await switchTheLanguage(page)
       await useTheFoundation(page)
     } catch (error) {
       failures.push(`${name}: ${(error as Error).message.split('\n')[0]}`)
@@ -217,6 +277,8 @@ console.log('\nCSP in Chromium')
 const server = await serveStatic(`${app}dist`, () => deployHeaders, true)
 try {
   await check('built files with dist-headers/security-headers.json', `${server.url}/`, failures)
+  console.log('\nThe first picture, before and after the scripts')
+  for (const engine of engines) await startInTheDark(engine, `${server.url}/`, failures)
 } finally {
   await server.close()
 }
