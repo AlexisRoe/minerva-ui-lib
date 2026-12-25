@@ -47,7 +47,7 @@ One `pnpm add minerva-ui-lib`, followed by one explicit `init` command, gives a 
 - Charts, data grids, rich text editors, server-side rendering
 - Rendering a reported email's HTML (this needs its own threat model)
 - Authentication, an API client, any business logic
-- A theme switcher. The app decides when it asks for the dark ground (changed by [ADR 0043](../adr/0043-bold-black-and-white.md): dark is a real mode, not kept for one view)
+- A theme switcher. The app decides when it asks for the dark ground (changed by [ADR 0044](../adr/0044-bold-black-and-white.md): dark is a real mode, not kept for one view)
 
 ### Success criteria
 
@@ -68,7 +68,7 @@ One `pnpm add minerva-ui-lib`, followed by one explicit `init` command, gives a 
 | D4 | **Shared-instance libraries are peer dependencies** (React, router, query, zustand, i18next, tooling) | Two copies of React or a query client break hooks and context. |
 | D5 | **An explicit `init` command, never `postinstall`** | See section 11. Install scripts are a main supply-chain attack route, and pnpm blocks them by default. |
 | D6 | **Tailwind CSS v4, compiled in the app** | The app scans the library's `dist`, so only the classes it uses reach its CSS. |
-| D7 | **Tailwind's default colours are removed** | Colour belongs to states, and only our tokens carry it. With `--color-*: initial`, `bg-red-500` produces nothing. Since [ADR 0043](../adr/0043-bold-black-and-white.md) the same holds for default radii and shadows. |
+| D7 | **Tailwind's default colours are removed** | Colour belongs to states, and only our tokens carry it. With `--color-*: initial`, `bg-red-500` produces nothing. Since [ADR 0044](../adr/0044-bold-black-and-white.md) the same holds for default radii and shadows. |
 | D8 | **ESM only, no CommonJS** | Every consumer uses Vite. |
 | D9 | **Zustand: yes, as helpers only** | The library ships a store factory. It never holds application state. |
 | D10 | **Storybook for development, visual review, tests and the docs site** (section 10.1). Markdown ships in the package. | Storybook 11 reads props through the TypeScript 7.1 API. TypeDoc does not run on TypeScript 7 yet, so do not use it. |
@@ -195,7 +195,7 @@ There is no root `.` export. Subpaths keep Node code out of browser bundles and 
 
 ## 5. Design tokens and CSS
 
-`packages/ui/src/lib/tokens.ts` is the source of every value, and `DESIGN.md` says when to use which token ([ADR 0033](../adr/0033-one-home-for-each-design-fact.md)). The supplied Tailwind theme **could not be pasted in as it was**: four parts of it break shadcn components. These adaptations apply.
+`packages/ui/src/lib/tokens.ts` is the source of every value, and `DESIGN.md` says when to use which token ([ADR 0033](../adr/0033-one-home-for-each-design-fact.md)). `DESIGN.md` follows [Google's format](https://github.com/google-labs-code/design.md) and shows the values in its front matter, generated from `tokens.ts` ([ADR 0045](../adr/0045-design-md-in-the-google-format.md)). The supplied Tailwind theme **could not be pasted in as it was**: four parts of it break shadcn components. These adaptations apply.
 
 ### 5.1 Tailwind adaptations [verified]
 
@@ -208,7 +208,7 @@ There is no root `.` export. Subpaths keep Node code out of browser bundles and 
 
 Also:
 
-- Start the theme with `--color-*: initial`, then define only Minerva's colours plus `white` and `black`. The same for `--radius-*` and `--shadow-*`, so `rounded-2xl` and `shadow-md` produce nothing and no round corner or soft shadow slips into an app ([ADR 0043](../adr/0043-bold-black-and-white.md)).
+- Start the theme with `--color-*: initial`, then define only Minerva's colours plus `white` and `black`. The same for `--radius-*` and `--shadow-*`, so `rounded-2xl` and `shadow-md` produce nothing and no round corner or soft shadow slips into an app ([ADR 0044](../adr/0044-bold-black-and-white.md)).
 - Write font sizes and line heights in `rem` at a 16px base, so browser text-size settings work. 64px is `4rem`. Letter spacing stays in `px`.
 - Keep the token data in one TypeScript file. Generate `theme.css` and `variables.css` from it, and fail CI if the generated files are stale.
 
@@ -232,7 +232,7 @@ A later colour change is a minor release before 1.0, with release notes and refr
 | Focus ring | Light: 2px black outline, 2px offset. Dark: a 2px gap, then a 2px white line. On `:focus-visible` |
 | Toggle on-state and knob | The reversed ground: black track and white knob, and the reverse in the dark. Always pair with a written state. |
 | Invalid field | 2px ring in `--destructive` (red), an icon, and a red message starting with "Check this:" linked by `aria-describedby`. The label stays Ink (ADR 0023). |
-| Destructive action | A red `destructive` button, inside a `Dialog` with `variant="alert"` that names the consequence. Red means a form error, an action that cannot be undone, or something that failed (`Alert`), never an email verdict (ADRs 0024, 0031). A suspicious email is violet ([ADR 0043](../adr/0043-bold-black-and-white.md)). |
+| Destructive action | A red `destructive` button, inside a `Dialog` with `variant="alert"` that names the consequence. Red means a form error, an action that cannot be undone, or something that failed (`Alert`), never an email verdict (ADRs 0024, 0031). A suspicious email is violet ([ADR 0044](../adr/0044-bold-black-and-white.md)). |
 | Disabled | The control at 50% opacity, with a written reason nearby at full contrast; the label is not dimmed. Prefer an explained, enabled control. |
 | Hover and active | As shadcn: the fill changes over 120ms, and a pressed button moves down 1px; reduced motion keeps it still (ADR 0023) |
 | Overlay backdrop | `--overlay`, a see-through black on both grounds |
@@ -241,7 +241,7 @@ A later colour change is a minor release before 1.0, with release notes and refr
 
 ### 5.4 Two grounds
 
-Light and dark. In code they keep their first names, `paper` and `night`. Dark is a real dark mode for every view ([ADR 0043](../adr/0043-bold-black-and-white.md)).
+Light and dark. In code they keep their first names, `paper` and `night`. Dark is a real dark mode for every view ([ADR 0044](../adr/0044-bold-black-and-white.md)).
 
 - The ground is an attribute on `<html>`: `data-ground="paper"` (default) or `data-ground="night"`. Overlays render in portals on `body`, so they inherit it correctly.
 - shadcn's semantic variables (`--background`, `--card`, `--primary` and so on) switch by ground. Components use semantic variables only. `bg-card` follows the ground; literal white is `bg-white` (ADR 0021).
@@ -250,7 +250,7 @@ Light and dark. In code they keep their first names, `paper` and `night`. Dark i
 
 ### 5.5 Fonts
 
-- Headlines and text use the fonts of the device: Arial Black, and Helvetica or Arial ([ADR 0043](../adr/0043-bold-black-and-white.md)). One family is self-hosted as `woff2`: Roboto Mono, for data. No request to a third party.
+- Headlines and text use the fonts of the device: Arial Black, and Helvetica or Arial ([ADR 0044](../adr/0044-bold-black-and-white.md)). One family is self-hosted as `woff2`: Roboto Mono, for data. No request to a third party.
 - The owner adds the font files to `packages/ui/assets/` (section 5.6). Convert TTF to `woff2`.
 - Subset to `latin` and `latin-ext` with `unicode-range`. Use `font-display: swap`. Preload nothing by default.
 - Ship each font's OFL licence text beside it.
@@ -315,7 +315,7 @@ Details that matter:
 - **Toast** suits confirmations with Undo. Never use it as the only place for an error. A toast with an action stays until dismissed.
 - **Tooltip** never holds essential information, because touch users cannot open it.
 - **Heading** refuses the display face below 20px, as `DESIGN.md` requires.
-- **Badge** has a variant for each state: `info`, `success`, `warning`, `error` and `suspicious`. The word carries the verdict, never the colour alone, and `success` never means that an email is safe ([ADR 0043](../adr/0043-bold-black-and-white.md)).
+- **Badge** has a variant for each state: `info`, `success`, `warning`, `error` and `suspicious`. The word carries the verdict, never the colour alone, and `success` never means that an email is safe ([ADR 0044](../adr/0044-bold-black-and-white.md)).
 
 ### 6.4 Minerva components
 

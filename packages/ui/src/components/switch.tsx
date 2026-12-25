@@ -4,7 +4,7 @@ import { withClassName } from '../lib/cn.ts'
 
 /*
  * Adapted from shadcn's base-nova Switch (shadcn 4.24.1), with its own look:
- * a square grey track (ADRs 0032, 0043). On, the track is the ink of the ground and the knob the card
+ * a square grey track (ADRs 0032, 0044). On, the track is the ink of the ground and the knob the card
  * colour. One size only.
  * The ::after box enlarges the target to 44px on a coarse pointer (spec 6.1, rule 5).
  */

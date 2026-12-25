@@ -9,7 +9,7 @@ export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'destructive'
 /*
  * Adapted from shadcn's base-nova Button (shadcn 4.24.1). Every colour, radius and shadow is a
  * Minerva token. Fills are semantic variables, so the same variant is black on the light ground and
- * white on the dark one. Labels are bold capitals (ADR 0043). Focus comes from the base layer in
+ * white on the dark one. Labels are bold capitals (ADR 0044). Focus comes from the base layer in
  * styles.css; never set outline-none here.
  */
 

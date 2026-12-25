@@ -5,7 +5,7 @@ import { withClassName } from '../lib/cn.ts'
 
 /*
  * Adapted from shadcn's base-nova Checkbox (shadcn 4.24.1). Changes from shadcn:
- * - The checked fill is `foreground`, not `primary`: the reversed ground means "on" (DESIGN.md, Colour).
+ * - The checked fill is `foreground`, not `primary`: the reversed ground means "on" (DESIGN.md, Colors).
  * - The mixed state has its own icon, a dash.
  * The ::after box enlarges the target: 40 by 32px, and 44px on a coarse pointer (spec 6.1, rule 5).
  */

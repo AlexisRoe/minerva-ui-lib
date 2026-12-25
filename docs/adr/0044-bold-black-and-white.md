@@ -1,4 +1,4 @@
-# 0043. A bold look in black and white, with colour for states
+# 0044. A bold look in black and white, with colour for states
 
 - **Status:** Accepted
 - **Date:** 2026-12-25

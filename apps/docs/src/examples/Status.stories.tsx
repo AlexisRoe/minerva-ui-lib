@@ -7,7 +7,7 @@ import type { ReactElement } from 'react'
 import { expect } from 'storybook/test'
 import preview from '../../.storybook/preview.tsx'
 
-/* Every state side by side, to compare the colours (ADR 0043). */
+/* Every state side by side, to compare the colours (ADR 0044). */
 const meta = preview.meta({ title: 'Examples/States', parameters: { a11y: { context: 'body' } } })
 
 const badges: readonly { variant: BadgeVariant; label: string }[] = [

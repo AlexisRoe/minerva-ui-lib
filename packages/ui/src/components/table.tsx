@@ -10,7 +10,7 @@ import { nameClass } from '../lib/label.ts'
  * - Cells wrap, because an email subject can be long. Headings stay on one line.
  * - `layout="fixed"` keeps the widths you give, cuts headings with "…", and shows their `short` form
  *   where the table is narrow.
- * - A heavy edge around the table, and a line between rows (ADR 0043).
+ * - A heavy edge around the table, and a line between rows (ADR 0044).
  * - `scope="col"` is set, and a selected row is marked with `data-selected`.
  */
 

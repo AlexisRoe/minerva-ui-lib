@@ -4,7 +4,7 @@ import { cn } from '../lib/cn.ts'
 
 /*
  * Adapted from shadcn's base-nova Bubble (shadcn 4.24.1). Changes from shadcn:
- * - `default` is the ground reversed, as in Badge, and not the primary fill (DESIGN.md, Colour).
+ * - `default` is the ground reversed, as in Badge, and not the primary fill (DESIGN.md, Colors).
  * - In `destructive` the words keep the full ink, as in Alert (ADR 0029).
  * - No `tinted` variant: it mixes a colour that is no token. No BubbleReactions.
  */

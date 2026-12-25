@@ -6,7 +6,7 @@ Whole screens, built with the library's components. The app follows screenshots 
 
 `Website.stories.tsx` shows the other layout: a product page and a documentation page, with the bar at the top and the footer (DESIGN.md, "Choose the layout"). `AppShell.tsx` is also the frame of the pages under "Views".
 
-These show the bold look (ADR 0043), each in light and dark:
+These show the bold look (ADR 0044), each in light and dark:
 
 | Story | Shows |
 | --- | --- |

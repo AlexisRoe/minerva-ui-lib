@@ -112,7 +112,7 @@ async function useTheApp(page: Page): Promise<void> {
     .waitFor()
   if ((await page.getByRole('link', { name: 'Back to the list' }).getAttribute('href')) !== '/') throw new Error('safeRedirectPath did not fall back to "/".')
 
-  // The self-hosted font loaded under font-src 'self'. All other text uses the fonts of the device (ADR 0043).
+  // The self-hosted font loaded under font-src 'self'. All other text uses the fonts of the device (ADR 0044).
   const fonts = await page.evaluate(async () => {
     await document.fonts.ready
     return [...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family)

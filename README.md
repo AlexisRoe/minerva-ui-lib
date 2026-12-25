@@ -46,7 +46,7 @@ All names, addresses and figures are invented.
 - **Safe display of hostile content.** `UntrustedText`, `UntrustedUrl` and `UntrustedEmailAddress` show text from an email as text, and make hidden characters visible. `SafeLink` refuses dangerous links.
 - **Works under a strict Content-Security-Policy.** No `unsafe-inline` and no `unsafe-eval`. CI proves it in Chromium, Firefox and WebKit.
 - **Light and dark.** Every component works in both modes and follows by itself.
-- **One clear look.** Square, ruled, black and white, with heavy headlines. The [design guidelines](docs/design/DESIGN.md#11-build-a-screen-in-this-look) say how to build a screen in it.
+- **One clear look.** Square, ruled, black and white, with heavy headlines. The [design guidelines](docs/design/DESIGN.md#build-a-screen-in-this-look) say how to build a screen in it.
 - **Accessible by default.** Keyboard use, focus, names and contrast (WCAG 2.2 AA) are tested for every component.
 - **App foundation.** Providers, routing, translations, server state and stores, each from one factory with safe defaults.
 - **Shared configuration** for Vite, Vitest, TypeScript, Biome and security headers.

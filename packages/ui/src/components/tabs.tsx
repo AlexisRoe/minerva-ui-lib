@@ -6,7 +6,7 @@ import { nameClass } from '../lib/label.ts'
 /*
  * Adapted from shadcn's base-nova Tabs (shadcn 4.24.1). Base UI handles the keyboard and links each
  * tab to its panel. Changes from shadcn:
- * - The row has an edge, and the active tab is the ground reversed (ADR 0043).
+ * - The row has an edge, and the active tab is the ground reversed (ADR 0044).
  * - Tabs wrap on narrow screens, and the panel keeps its focus ring.
  */
 

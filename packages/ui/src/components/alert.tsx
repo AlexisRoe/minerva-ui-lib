@@ -5,7 +5,7 @@ import { cn } from '../lib/cn.ts'
 /*
  * Adapted from shadcn's base-nova Alert (shadcn 4.24.1). Changes from shadcn (ADR 0031):
  * - Six variants, each with its own icon and colour: a thick bar at the start, the icon and the
- *   title, on a pale fill inside an ink edge (ADR 0043). The description keeps the full ink, because it is there to be read.
+ *   title, on a pale fill inside an ink edge (ADR 0044). The description keeps the full ink, because it is there to be read.
  * - The action stands beside the text, or below it on narrow screens, and never over it.
  */
 

@@ -5,7 +5,7 @@ import { cn } from '../lib/cn.ts'
 /*
  * Adapted from shadcn's base-nova Spinner (shadcn 4.24.1). Changes from shadcn: the name is hidden
  * text from the `ui` strings inside a status region, not an English label on the icon. Instead of a
- * turning ring, a wave runs across nine squares (ADR 0043). With reduced motion they stand still.
+ * turning ring, a wave runs across nine squares (ADR 0044). With reduced motion they stand still.
  */
 
 /** When each diagonal joins the wave. Below zero, so the wave is already under way when it appears. */

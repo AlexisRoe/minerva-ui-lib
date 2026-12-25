@@ -4,7 +4,7 @@ import { cn } from '../lib/cn.ts'
 /*
  * shadcn has no Heading; its typography page styles plain elements. The level is for the outline of
  * the page, the size for the eye, so they are set apart. The display face stops at 20px: `lead`, the
- * 18px card heading, is the bold of the text face. The two website sizes are in capitals (ADR 0043).
+ * 18px card heading, is the bold of the text face. The two website sizes are in capitals (ADR 0044).
  */
 
 /** The place of a heading in the outline of the page, as in `<h1>` to `<h6>`. */

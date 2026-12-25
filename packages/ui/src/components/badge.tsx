@@ -3,7 +3,7 @@ import type { ReactElement } from 'react'
 import { cn } from '../lib/cn.ts'
 
 /*
- * Adapted from shadcn's base-nova Badge (shadcn 4.24.1). Changes from shadcn (ADR 0043):
+ * Adapted from shadcn's base-nova Badge (shadcn 4.24.1). Changes from shadcn (ADR 0044):
  * - Five variants for a state, each a solid colour inside an ink edge. The words carry the meaning,
  *   the colour only helps to find it. `success` is never the verdict on an email.
  * - Bold capitals. `UntrustedText` inside a badge keeps its own letters.

@@ -66,7 +66,7 @@ The bar, the icon and the title take the colour, and the description keeps its i
 ## What must stay as it is, and why?
 
 - Say in the title what is wrong. The colour only helps people find it, and many cannot see the colour.
-- `suspicious` shows a verdict of the backend. Say it in the title too, such as "This email is suspicious", and give the reason (ADR 0043). Never work it out in the page.
+- `suspicious` shows a verdict of the backend. Say it in the title too, such as "This email is suspicious", and give the reason (ADR 0044). Never work it out in the page.
 - `success` is for a result people come back to, such as a connected mailbox. A short confirmation is a `Toast`. Never use it for an email that looks safe.
 - Add it to the page when the thing happens. Screen readers announce what appears, not what was already there.
 - Don't make it disappear by itself. People need time to read it.

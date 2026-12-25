@@ -43,7 +43,7 @@ Other props go to the `<span>`. Data attribute: `data-variant`.
 
 ## What must stay as it is, and why?
 
-- The word names the state, such as "Suspicious", and the reason stands beside the badge. Many people miss a colour, and a colour alone sounds more certain than a finding is (ADR 0043).
+- The word names the state, such as "Suspicious", and the reason stands beside the badge. Many people miss a colour, and a colour alone sounds more certain than a finding is (ADR 0044).
 - `suspicious` shows a verdict of the backend. Never work it out in the page.
 - `success` says that a step worked, such as "Released" or "Connected". Never use it for an email that looks safe: a missed attack would carry a green mark.
 - Text from an email keeps its own letters in a badge if it goes through `UntrustedText`. Capitals would hide look-alikes.

@@ -139,7 +139,7 @@ function stylesCss(): string {
     font-synthesis-weight: none;
   }
 
-  /* Lucide draws round ends and corners. Square ones match the type and the edges (ADR 0043). */
+  /* Lucide draws round ends and corners. Square ones match the type and the edges (ADR 0044). */
   .lucide {
     stroke-linecap: square;
     stroke-linejoin: miter;

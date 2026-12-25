@@ -3,7 +3,7 @@ import type { ReactElement } from 'react'
 import { cn } from '../lib/cn.ts'
 import { nameClass } from '../lib/label.ts'
 
-/* The name is from the first design, a white pill. Now it is bold capitals after a small square, or inside an edge (ADR 0043). */
+/* The name is from the first design, a white pill. Now it is bold capitals after a small square, or inside an edge (ADR 0044). */
 
 /** What the name stands on: `default` on the ground of the page, `sunken` in a card. */
 export type EyebrowPillVariant = 'default' | 'sunken'

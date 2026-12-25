@@ -1,9 +1,9 @@
 /*
  * The token source (spec section 5.1): the one place where a value is written (ADR 0033).
- * docs/design/DESIGN.md says when to use which token.
+ * docs/design/DESIGN.md says when to use which token, and carries these values in its front matter.
  *
- * scripts/generate-css.ts writes css/theme.css and css/variables.css from this file, and CI fails
- * when they are stale. Storybook's Foundations pages, the contrast script and cn() read it too.
+ * scripts/generate-css.ts writes css/theme.css and css/variables.css from this file, scripts/generate-design.ts
+ * the front matter of DESIGN.md, and CI fails when they are stale. Storybook's Foundations pages, the contrast script and cn() read it too.
  * Change a value here, never in the generated CSS.
  *
  * Every token has a role. Add one only when something uses it, and remove it with its last use.
@@ -76,9 +76,9 @@ export const colors: readonly ColorToken[] = [
   },
   { label: 'Error', name: 'error', value: '#C81E1E', ground: 'paper', role: 'Form errors, failures, and the action that cannot be undone (ADR 0023).' },
   { label: 'Error Wash', name: 'error-wash', value: '#FDE8E8', ground: 'paper', role: 'The fill of an error alert.' },
-  { label: 'Success', name: 'success', value: '#14713A', ground: 'paper', role: 'Something that worked. Never the verdict on an email (ADR 0043).' },
+  { label: 'Success', name: 'success', value: '#14713A', ground: 'paper', role: 'Something that worked. Never the verdict on an email (ADR 0044).' },
   { label: 'Success Wash', name: 'success-wash', value: '#E4F5EA', ground: 'paper', role: 'The fill of a success alert.' },
-  { label: 'Suspicious', name: 'suspicious', value: '#6B21C8', ground: 'paper', role: 'Something that may be an attack. Always beside the word (ADR 0043).' },
+  { label: 'Suspicious', name: 'suspicious', value: '#6B21C8', ground: 'paper', role: 'Something that may be an attack. Always beside the word (ADR 0044).' },
   { label: 'Suspicious Wash', name: 'suspicious-wash', value: '#F1E8FD', ground: 'paper', role: 'The fill of a suspicious alert.' },
   { label: 'Quiet', name: 'quiet', value: '#E6E6E6', ground: 'paper', role: 'The fill of what is hovered, and of quiet chips and tracks.' },
   { label: 'Veil', name: 'veil', value: 'rgba(0, 0, 0, 0.55)', ground: 'paper', role: 'Overlay backdrop on the light ground (spec 5.3).' },
@@ -141,7 +141,7 @@ export interface FontToken {
 
 const TEXT = "'Helvetica Neue', Helvetica, Arial, sans-serif"
 
-/** Every font role. Text and headlines use the fonts of the device; Roboto Mono ships with the library (ADR 0043). */
+/** Every font role. Text and headlines use the fonts of the device; Roboto Mono ships with the library (ADR 0044). */
 export const fonts: readonly FontToken[] = [
   {
     name: 'display',
@@ -229,7 +229,7 @@ export const spacing: readonly ScalarToken[] = [
 
 /** Corner radii. */
 export const radius: readonly ScalarToken[] = [
-  { name: 'sm', value: '0px', role: 'Day cells, checkboxes, flags. Square, like every step up to xl (ADR 0043).' },
+  { name: 'sm', value: '0px', role: 'Day cells, checkboxes, flags. Square, like every step up to xl (ADR 0044).' },
   { name: 'md', value: '0px', role: 'Options, tabs, badges.' },
   { name: 'lg', value: '0px', role: 'Buttons, fields, menus, alerts.' },
   { name: 'xl', value: '0px', role: 'Cards and dialogs.' },
@@ -247,6 +247,22 @@ export const shadows: readonly ScalarToken[] = [
     value: 'rgb(10, 10, 10) 0px 0px 0px 2px, rgb(255, 255, 255) 0px 0px 0px 4px',
     role: 'Focus ring on the dark ground: a 2px gap, then a 2px line, as strong as on the light one.',
   },
+]
+
+/** How long one kind of movement takes. */
+export interface MotionToken {
+  /** What moves, such as `travel`. */
+  readonly name: string
+  /** Milliseconds. `120` is the class `duration-120`. */
+  readonly duration: number
+  /** What it is for. */
+  readonly role: string
+}
+
+/** Durations. Components write the class, and a test holds them to these. */
+export const motion: readonly MotionToken[] = [
+  { name: 'state-change', duration: 120, role: 'Fills, and small popups that fade in place.' },
+  { name: 'travel', duration: 200, role: 'What moves or changes its size, such as a drawer, a toast or an accordion.' },
 ]
 
 /*
@@ -301,7 +317,7 @@ export const semantic: readonly SemanticToken[] = [
     role: 'The fill of everything hovered or highlighted. Muted text turns to full ink on it (ADR 0035).',
   },
   { name: 'accent-foreground', paper: 'ink', night: 'white', role: 'Ink on the accent surface.' },
-  { name: 'border', paper: 'ink', night: 'night-border', role: 'The solid line around cards and between rows (ADR 0043).' },
+  { name: 'border', paper: 'ink', night: 'night-border', role: 'The solid line around cards and between rows (ADR 0044).' },
   { name: 'border-quiet', paper: 'rule', night: 'night-rule', role: 'The faint lines of a dense grid, such as the hours of a calendar. Decoration only.' },
   { name: 'raised', paper: 'ink', night: 'night-raised', role: 'The colour of the hard shadow.' },
   { name: 'input', paper: 'ink', night: 'night-border', role: 'The outline of fields and unchecked controls.' },
@@ -311,7 +327,7 @@ export const semantic: readonly SemanticToken[] = [
   { name: 'destructive-foreground', paper: 'white', night: 'night', role: 'Label on the destructive button (ADR 0024).' },
   { name: 'marker', paper: 'marker-wash', night: 'night-marker-wash', role: 'The chip that makes a hidden character visible in untrusted text (ADR 0025).' },
   { name: 'marker-foreground', paper: 'marker', night: 'night-marker', role: 'The code point on the marker chip.' },
-  // States (ADR 0043): a solid fill with its ink, for badges and the bar of an alert.
+  // States (ADR 0044): a solid fill with its ink, for badges and the bar of an alert.
   { name: 'info', paper: 'info', night: 'night-info', role: 'The solid fill of info.' },
   { name: 'info-foreground', paper: 'white', night: 'night', role: 'Ink on the info fill.' },
   { name: 'success', paper: 'success', night: 'night-success', role: 'The solid fill of something that worked.' },

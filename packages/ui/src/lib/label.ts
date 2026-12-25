@@ -1,5 +1,5 @@
 /*
- * The look of a name (ADR 0043): small, bold and in capitals. Only CSS makes the capitals, so
+ * The look of a name (ADR 0044): small, bold and in capitals. Only CSS makes the capitals, so
  * screen readers and tests get the words as written. Text from outside never appears in capitals:
  * the parts in /security set `normal-case` again.
  */

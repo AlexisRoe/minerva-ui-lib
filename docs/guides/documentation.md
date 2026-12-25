@@ -29,7 +29,7 @@ invalid?: boolean
 
 ## Component pages
 
-Each component has one page, `packages/ui/docs/components/<name>.md`. Storybook shows it, and it ships with the package. Keep the eight questions and their order, as in [`button.md`](../../packages/ui/docs/components/button.md). Values belong in `tokens.ts` and general rules in `DESIGN.md` ([ADR 0033](../adr/0033-one-home-for-each-design-fact.md)).
+Each component has one page, `packages/ui/docs/components/<name>.md`. Storybook shows it, and it ships with the package. Keep the eight questions and their order, as in [`button.md`](../../packages/ui/docs/components/button.md). Values belong in `tokens.ts` and general rules in the text of `DESIGN.md` ([ADR 0033](../adr/0033-one-home-for-each-design-fact.md)). Its front matter is generated.
 
 ### Props tables
 
