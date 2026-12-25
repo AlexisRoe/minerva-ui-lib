@@ -85,8 +85,8 @@ const ink = 'stroke-foreground forced-colors:stroke-[CanvasText]'
 const sides = { start: 'justify-start', center: 'justify-center', end: 'justify-end', stretch: '' }
 
 /** An upright line at a place. */
-function Mark({ place, name }: { place: number; name: string }): ReactElement {
-  return <line data-slot={name} x1={`${place}%`} x2={`${place}%`} y1="0" y2="100%" strokeWidth="2" className={ink} />
+function Mark({ place, name, end = '100%' }: { place: number; name: string; end?: string }): ReactElement {
+  return <line data-slot={name} x1={`${place}%`} x2={`${place}%`} y1="0" y2={end} strokeWidth="2" className={ink} />
 }
 
 /** Words in their box. */
@@ -131,13 +131,18 @@ function ValueLabel({ place, spot, figure, width }: { place: number; spot: Spot;
   )
 }
 
-/** The names of the landmarks, on one or two lines. */
+/** The marks of the landmarks with their names, on one or two lines. A mark without a name is shorter. */
 function Names({ spots, width }: { spots: readonly (Spot & { place: number })[]; width: number }): ReactElement {
   // The type size is 0.875rem, and between two names there is at least 0.5rem.
   const boxes = nameBoxes(spots.map(({ place, short }) => ({ place, width: ((widthOf(short) * 0.875 + 0.5) / width) * 100 })))
   const lines = boxes.some((box) => box?.line === 2) ? ([1, 2] as const) : ([1] as const)
   return (
     <>
+      <Row className="h-3">
+        {spots.map(({ key, place }, index) => (
+          <Mark key={key} place={place} name="metrics-bar-landmark" end={boxes[index] ? '100%' : '50%'} />
+        ))}
+      </Row>
       {lines.map((line) => (
         <Row key={line} className="mt-1 h-5">
           {spots.map(({ key, place, short }, index) => {
@@ -200,20 +205,12 @@ function Drawing({ value, label, landmarks, format, scale = 'linear' }: MetricsD
             </Row>
           )}
         </div>
-        {others.length > 0 && (
-          <>
-            <Row className="h-3">
-              {others.map(({ key, place }) => (
-                <Mark key={key} place={place} name="metrics-bar-landmark" />
-              ))}
-            </Row>
-            {layouts.map(({ width, className }) => (
-              <div key={width} className={className}>
-                <Names spots={others} width={width} />
-              </div>
-            ))}
-          </>
-        )}
+        {others.length > 0 &&
+          layouts.map(({ width, className }) => (
+            <div key={width} className={className}>
+              <Names spots={others} width={width} />
+            </div>
+          ))}
       </div>
       {scale === 'log' && (
         <p data-slot="metrics-bar-note" className="mt-4 font-body text-label font-normal text-muted-foreground">
@@ -268,7 +265,7 @@ export function MetricsList({ value, label, rowLabel = label, landmarks, format,
           data-slot="metrics-list-row"
           data-own={spot.own || undefined}
           className={cn(
-            'flex break-inside-avoid flex-wrap items-baseline justify-between gap-x-4 border-b border-border px-3 py-2.5 wrap-anywhere',
+            'flex break-inside-avoid flex-wrap items-baseline justify-between gap-x-4 border-b border-border px-3 py-2.5 hyphens-auto wrap-anywhere [hyphenate-limit-chars:12_5_4]',
             spot.own && 'bg-primary font-bold text-primary-foreground ring-2 ring-primary ring-inset',
           )}
         >

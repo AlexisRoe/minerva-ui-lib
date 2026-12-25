@@ -82,7 +82,7 @@ Props of `MetricsComparison`:
 - **Order:** you may pass the landmarks in any order. The value stands after a landmark that is equal to it.
 - **Outside the landmarks:** a smaller or larger value extends the scale, and is the first or last row of the list.
 - **Where the scale starts:** a `linear` scale contains zero. A `log` scale starts at 1, or lower if a figure is smaller, and ends at a power of ten.
-- **Names on the scale** never cover each other. They move to a second line, and are left out if that is full too. The mark stays, and the list has every name. A name that is wider than half of the scale is cut.
+- **Names on the scale** never cover each other. They move to a second line, and are left out if that is full too. A shorter mark stays, and the list has every name. A name that is wider than half of the scale is cut.
 - **No usable number,** such as `NaN`: the row says "no value" and stands at the end, and the scale leaves it out.
 - **Width:** `MetricsComparison` shows its scale from 448px on. It follows the width it gets, not the window.
 

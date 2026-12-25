@@ -120,12 +120,12 @@ export const BelowZero = meta.story({
   render: () => (
     <div className="max-w-2xl">
       <MetricsComparison
-        value={-12}
+        value={-0.12}
         label="This month"
         landmarks={[
-          { name: 'The worst month', shortName: 'Worst', value: -40 },
+          { name: 'The worst month', shortName: 'Worst', value: -0.4 },
           { name: 'No change', shortName: 'None', value: 0 },
-          { name: 'The best month', shortName: 'Best', value: 35 },
+          { name: 'The best month', shortName: 'Best', value: 0.35 },
         ]}
         format={{ style: 'percent', signDisplay: 'exceptZero', maximumFractionDigits: 0 }}
       />
@@ -178,6 +178,9 @@ export const Crowded = meta.story({
   ),
   play: async ({ canvasElement }) => {
     await expect(within(canvasElement).getAllByRole('listitem')).toHaveLength(9)
+    // A landmark without room for its name has a shorter mark.
+    const marks = parts(canvasElement, 'metrics-bar-landmark')
+    await expect(marks.filter((mark) => mark.getAttribute('y2') === '100%')).toHaveLength(parts(canvasElement, 'metrics-bar-name').length)
     await expectApart(canvasElement)
   },
 })
