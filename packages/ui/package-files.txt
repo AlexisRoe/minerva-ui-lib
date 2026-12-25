@@ -245,6 +245,8 @@ dist/router/root.d.mts
 dist/router/root.mjs
 dist/security/characters.d.mts
 dist/security/characters.mjs
+dist/security/compare-card.d.mts
+dist/security/compare-card.mjs
 dist/security/email-address.d.mts
 dist/security/email-address.mjs
 dist/security/index.d.mts
@@ -257,6 +259,8 @@ dist/security/paths.d.mts
 dist/security/paths.mjs
 dist/security/safe-link.d.mts
 dist/security/safe-link.mjs
+dist/security/split-address.d.mts
+dist/security/split-address.mjs
 dist/security/untrusted-email-address.d.mts
 dist/security/untrusted-email-address.mjs
 dist/security/untrusted-text.d.mts
@@ -291,6 +295,7 @@ docs/components/code-block.md
 docs/components/code.md
 docs/components/collapsible.md
 docs/components/combobox.md
+docs/components/compare-card.md
 docs/components/container.md
 docs/components/context-menu.md
 docs/components/description-list.md
