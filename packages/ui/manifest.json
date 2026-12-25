@@ -3527,6 +3527,7 @@
         "A task that is running: `Progress`.",
         "A number people set: `Slider`.",
         "One number that matters on its own: `StatCard`.",
+        "One number between things people know, such as a town and a city: `MetricsComparison`.",
         "Safe or suspicious: never. A verdict is written in words.",
         "A score for a person: don't. Minerva counts for teams, never for one person."
       ],
@@ -3610,6 +3611,139 @@
       "storybook": "https://minerva-ui.mnrv.cc/?path=/docs/components-meter--docs"
     },
     {
+      "name": "MetricsBar",
+      "import": "minerva-ui-lib/minerva/metrics-bar",
+      "purpose": "Places one figure between things people can picture.",
+      "useWhen": "Places one figure between things people can picture. \"You stand out among 84,000 people\" means little alone; between a town and a big city it does. There is a scale (`MetricsBar`), a ruled list (`MetricsList`), and both together (`MetricsComparison`).",
+      "useInstead": [
+        "A part of a fixed scale, such as a full mailbox: `Meter`.",
+        "Several figures of your own side by side: `MetricsRow`, or a `BarChart`.",
+        "Change over time: `LineChart`.",
+        "A value that people set by hand: `Slider`. Take `MetricsComparison` if you are not sure. Take the list alone where there is little room, and the scale alone only where the exact numbers do not matter: it leaves names out when they have no room."
+      ],
+      "grounds": [
+        "paper",
+        "night"
+      ],
+      "parts": [
+        {
+          "name": "MetricsBar",
+          "renders": "<div> with <svg>s and a hidden <ol>",
+          "purpose": "Places one value on a line between things people can picture. Screen readers hear the same as a list. Names without room are left out, so prefer `MetricsComparison`, which also shows the list.",
+          "props": [
+            {
+              "name": "value",
+              "type": "number",
+              "required": true,
+              "description": "The figure to place. What is no number is shown as \"no value\"."
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "required": true,
+              "description": "Names the value in one or two words, such as \"You\"."
+            },
+            {
+              "name": "landmarks",
+              "type": "readonly Landmark[]",
+              "required": true,
+              "description": "What to compare with, in any order. Five are easy to read, and more than eight are too many for a scale."
+            },
+            {
+              "name": "format",
+              "type": "Intl.NumberFormatOptions",
+              "description": "How the figures read. The options of `Intl.NumberFormat`, such as a unit."
+            },
+            {
+              "name": "scale",
+              "type": "'linear' | 'log'",
+              "default": "'linear'",
+              "description": "`linear` starts at zero, or at the lowest figure below it. `log` is for figures from thousands to billions on one line: each step is ten times the one before. Gaps in the line show the steps, and a sentence says so. It throws an error for zero and less."
+            }
+          ]
+        },
+        {
+          "name": "MetricsList",
+          "renders": "<ol>",
+          "purpose": "All landmarks from small to large, with the value as the reversed row at its place.",
+          "props": [
+            {
+              "name": "value",
+              "type": "number",
+              "required": true,
+              "description": "The figure to place. What is no number is shown as \"no value\"."
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "required": true,
+              "description": "Names the value in one or two words, such as \"You\"."
+            },
+            {
+              "name": "landmarks",
+              "type": "readonly Landmark[]",
+              "required": true,
+              "description": "What to compare with, in any order. Five are easy to read, and more than eight are too many for a scale."
+            },
+            {
+              "name": "format",
+              "type": "Intl.NumberFormatOptions",
+              "description": "How the figures read. The options of `Intl.NumberFormat`, such as a unit."
+            },
+            {
+              "name": "rowLabel",
+              "type": "string",
+              "description": "Longer words for the row of the value, such as \"You stand out among\". Left out, it is `label`."
+            }
+          ]
+        },
+        {
+          "name": "MetricsComparison",
+          "renders": "<div> with the scale and an <ol>",
+          "purpose": "The scale and the list from the same data. Where it is narrow, such as on a phone, only the list shows. Screen readers always hear the list alone.",
+          "props": [
+            {
+              "name": "value",
+              "type": "number",
+              "required": true,
+              "description": "The figure to place. What is no number is shown as \"no value\"."
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "required": true,
+              "description": "Names the value in one or two words, such as \"You\"."
+            },
+            {
+              "name": "landmarks",
+              "type": "readonly Landmark[]",
+              "required": true,
+              "description": "What to compare with, in any order. Five are easy to read, and more than eight are too many for a scale."
+            },
+            {
+              "name": "format",
+              "type": "Intl.NumberFormatOptions",
+              "description": "How the figures read. The options of `Intl.NumberFormat`, such as a unit."
+            },
+            {
+              "name": "scale",
+              "type": "'linear' | 'log'",
+              "default": "'linear'",
+              "description": "`linear` starts at zero, or at the lowest figure below it. `log` is for figures from thousands to billions on one line: each step is ten times the one before. Gaps in the line show the steps, and a sentence says so. It throws an error for zero and less."
+            },
+            {
+              "name": "rowLabel",
+              "type": "string",
+              "description": "Longer words for the row of the value, such as \"You stand out among\". Left out, it is `label`."
+            }
+          ]
+        }
+      ],
+      "dataAttributes": [],
+      "docs": "docs/components/metrics-bar.md",
+      "storybook": "https://minerva-ui.mnrv.cc/?path=/docs/minerva-metricsbar--docs"
+    },
+    {
       "name": "MetricsRow",
       "import": "minerva-ui-lib/minerva/metrics-row",
       "purpose": "Two to four key figures at the start of a report or a result page: figures side by side between two rules, without a frame.",
@@ -3619,7 +3753,8 @@
         "Figures with a line that shows how they changed: `Insights`.",
         "More than four figures, or the same figure for many teams: `Table`.",
         "Facts that are not figures, such as a sender or a date: `DescriptionList`.",
-        "How far something is on a scale: `Meter`."
+        "How far something is on a scale: `Meter`.",
+        "One figure between things people can picture: `MetricsComparison`."
       ],
       "grounds": [
         "paper",
