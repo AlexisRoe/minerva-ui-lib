@@ -98,7 +98,9 @@ function checkWorkflow(path) {
     .split(/\r?\n/)
     .forEach((line, index) => {
       const uses = /^\s*(?:-\s+)?uses:\s*['"]?([^\s'"#]+)/.exec(line)?.[1]
-      if (uses && !uses.startsWith('./') && !/@[0-9a-f]{40}$/.test(uses) && !/@sha256:[0-9a-f]{64}$/.test(uses)) {
+      // `./` is this repository's code. So is `$/`, always at the commit that runs, and it takes no version.
+      const own = uses?.startsWith('./') || /^\$\/[^@]+$/.test(uses ?? '')
+      if (uses && !own && !/@[0-9a-f]{40}$/.test(uses) && !/@sha256:[0-9a-f]{64}$/.test(uses)) {
         report(path, `line ${index + 1} uses ${uses}, not a full commit SHA`)
       }
       const image = /^\s*(?:-\s+)?(?:image|container):\s*['"]?([^\s'"#]+)/.exec(line)?.[1]

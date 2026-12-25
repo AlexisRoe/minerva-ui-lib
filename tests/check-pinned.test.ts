@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process'
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -28,4 +28,35 @@ describe('the lockfile that check:pinned asks for', () => {
     expect(status).toBe(problem ? 1 : 0)
     if (problem) expect(stderr).toContain(problem)
   })
+})
+
+describe('the actions that check:pinned accepts', () => {
+  let folder: string
+  beforeEach(() => {
+    folder = mkdtempSync(join(tmpdir(), 'minerva-pinned-'))
+    mkdirSync(join(folder, '.github/workflows'), { recursive: true })
+  })
+  afterEach(() => rmSync(folder, { recursive: true, force: true }))
+
+  const check = (uses: string) => {
+    writeFileSync(join(folder, '.github/workflows/ci.yml'), `jobs:\n  a:\n    steps:\n      - uses: ${uses}\n`)
+    return spawnSync(process.execPath, [script, folder], { encoding: 'utf8' })
+  }
+
+  it.each([
+    ['a full commit', `actions/checkout@${'a1'.repeat(20)} # v7.0.1`],
+    ['a file of this repository', './.github/actions/setup'],
+    ['a file of this repository at the running commit', '$/.github/actions/setup'],
+  ])('include %s', (_name, uses) => {
+    expect(check(uses)).toMatchObject({ status: 0, stderr: '' })
+  })
+
+  it.each(['actions/checkout@v7', 'actions/checkout', '$/.github/actions/setup@v1', '$/', '$actions/checkout@main', 'evil/$/action@main'])(
+    'refuse %s',
+    (uses) => {
+      const { status, stderr } = check(uses)
+      expect(status).toBe(1)
+      expect(stderr).toContain(`line 4 uses ${uses}, not a full commit SHA`)
+    },
+  )
 })
