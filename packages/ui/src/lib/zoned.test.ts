@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { formatTime, readTime, readZoned, zoneName, zonedTimes } from './zoned.ts'
+import { formatTime, readTime, readZoned, zonedTimes, zoneName } from './zoned.ts'
 
 afterEach(() => vi.unstubAllEnvs())
 

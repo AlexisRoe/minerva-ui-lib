@@ -2,12 +2,12 @@
  * The date pickers with real keys and a real mouse: by typing, with the calendar, and in a form.
  */
 
+import { MinervaProviders } from 'minerva-ui-lib/app'
 import { DatePicker, type DateProblem } from 'minerva-ui-lib/components/date-picker'
 import { type DatePeriod, DateRangePicker } from 'minerva-ui-lib/components/date-range-picker'
 import { DateTimePicker } from 'minerva-ui-lib/components/date-time-picker'
 import { Field, FieldDescription, FieldError, FieldLabel } from 'minerva-ui-lib/components/field'
 import { type ReactNode, StrictMode, useState } from 'react'
-import { I18nextProvider } from 'react-i18next'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { cdp, page, userEvent } from 'vitest/browser'
 import './media.css'
@@ -17,9 +17,11 @@ const TODAY = '2026-10-14'
 const render = (node: ReactNode, language = 'en') =>
   renderNode(
     <StrictMode>
-      <I18nextProvider i18n={testI18n(language)}>{node}</I18nextProvider>
+      <MinervaProviders i18n={testI18n(language)}>{node}</MinervaProviders>
     </StrictMode>,
   )
+/** A message starts with "Check this:". */
+const said = (words: string) => page.getByText(words, { exact: false })
 const focused = (): string => document.activeElement?.getAttribute('aria-label') ?? ''
 
 beforeEach(async () => {
@@ -81,7 +83,7 @@ describe('typing', () => {
     await userEvent.tab()
     await expect.element(input()).toHaveValue('31.02.2026')
     await expect.element(input()).toHaveAttribute('aria-invalid', 'true')
-    await expect.element(input()).toHaveAccessibleDescription(/The report starts here\..*Prüfe das: Februar 2026 hat nur 28 Tage\.|Februar 2026 hat nur 28 Tage\./)
+    await expect.element(input()).toHaveAccessibleDescription(/The report starts here\..*Februar 2026 hat nur 28 Tage\./)
     expect(sent()).toEqual({ day: '' })
     // It goes as soon as the text changes.
     await userEvent.fill(input(), '28.02.2026')
@@ -100,18 +102,35 @@ describe('typing', () => {
     await userEvent.type(input(), text)
     expect(last()?.[0]).toBeNull()
     await userEvent.keyboard('{Enter}')
-    await expect.element(page.getByText(message)).toBeVisible()
+    await expect.element(said(message)).toBeVisible()
     await expect.element(input()).toHaveValue(text)
   })
 
   it('stops a form that the browser checks', async () => {
     render(<One />)
-    const form = document.querySelector('form') as HTMLFormElement
     await userEvent.type(input(), '02/31/2026')
+    const form = document.querySelector('form') as HTMLFormElement
     expect(form.checkValidity()).toBe(false)
     await userEvent.fill(input(), '')
     expect(form.checkValidity()).toBe(true)
     expect(last()).toEqual([null, { problem: null }])
+  })
+
+  it('does not move a button away while somebody presses it', async () => {
+    const pressed = vi.fn()
+    render(
+      <div>
+        <DatePicker aria-label="First day" />
+        <button type="button" onClick={pressed}>
+          Save
+        </button>
+      </div>,
+    )
+    await userEvent.type(input(), 'soon')
+    // The message appears above the button. Shown on the press, it would take the click away.
+    await userEvent.click(button('Save'))
+    expect(pressed).toHaveBeenCalledOnce()
+    await expect.element(said('Write the date as')).toBeVisible()
   })
 
   it('goes back to the first value with the form', async () => {
@@ -159,7 +178,8 @@ describe('the calendar', () => {
     render(<One />)
     await userEvent.click(button())
     await expect.poll(focused).toBe('Wednesday, October 14, 2026, today')
-    await userEvent.keyboard('{ArrowRight}{Escape}')
+    await userEvent.keyboard('{ArrowRight}')
+    await userEvent.keyboard('{Escape}')
     await expect.poll(focused).toBe('Choose a date')
     expect(page.getByRole('dialog').elements()).toHaveLength(0)
     expect(changed).not.toHaveBeenCalled()
@@ -284,12 +304,12 @@ describe('DateRangePicker', () => {
     await userEvent.type(end(), '10/01/2026')
     await userEvent.tab()
     expect(period.mock.lastCall).toEqual([{ start: '2026-10-31', end: null }, { problem: 'order' }])
-    await expect.element(page.getByText('The last day is before the first day.')).toBeVisible()
+    await expect.element(said('The last day is before the first day.')).toBeVisible()
     await expect.element(end()).toHaveValue('10/01/2026')
     // The other field can solve it as well.
     await userEvent.fill(first(), '09/01/2026')
     expect(period.mock.lastCall).toEqual([{ start: '2026-09-01', end: '2026-10-01' }, { problem: null }])
-    expect(page.getByText('The last day is before the first day.').elements()).toHaveLength(0)
+    expect(said('The last day is before the first day.').elements()).toHaveLength(0)
   })
 
   it('keeps one field when the other is wrong', async () => {
@@ -310,7 +330,8 @@ describe('DateRangePicker', () => {
     await expect.poll(focused).toBe('Wednesday, October 14, 2026, today')
     await userEvent.keyboard('{Enter}')
     await expect.element(page.getByRole('dialog').getByText('Choose the last day')).toBeVisible()
-    await userEvent.keyboard('{ArrowDown}{Enter}')
+    await userEvent.keyboard('{ArrowDown}')
+    await userEvent.keyboard('{Enter}')
     await expect.poll(focused).toBe('Choose the first day')
     expect(period.mock.lastCall?.[0]).toEqual({ start: '2026-10-14', end: '2026-10-21' })
     await expect.element(end()).toHaveValue('10/21/2026')
@@ -420,14 +441,14 @@ describe('DateTimePicker', () => {
     await userEvent.click(button('Choose a date'))
     await userEvent.click(page.getByRole('button', { name: 'Tuesday, October 20, 2026' }))
     await expect.poll(focused).toBe('Change the date, Tuesday, October 20, 2026')
-    expect(page.getByText('Add a time.').elements()).toHaveLength(0)
+    expect(said('Add a time.').elements()).toHaveLength(0)
     await userEvent.click(time())
-    expect(page.getByText('Add a time.').elements()).toHaveLength(0)
+    expect(said('Add a time.').elements()).toHaveLength(0)
     await userEvent.click(button('Next'))
-    await expect.element(page.getByText('Add a time.')).toBeVisible()
+    await expect.element(said('Add a time.')).toBeVisible()
     await expect.element(time()).toHaveAttribute('aria-invalid', 'true')
     await userEvent.fill(time(), '2:30')
     await userEvent.tab()
-    await expect.element(page.getByText('Add AM or PM.')).toBeVisible()
+    await expect.element(said('Add AM or PM.')).toBeVisible()
   })
 })

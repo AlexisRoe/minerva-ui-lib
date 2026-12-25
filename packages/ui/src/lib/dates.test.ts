@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { addDays, checkDay, firstWeekday, formatDay, isDay, lastDays, lastMonth, longDay, readDay, todayIn } from './dates.ts'
+import { addDays, checkDay, firstWeekday, formatDay, isDay, lastDays, lastMonth, longDay, pickPeriod, readDay, todayIn } from './dates.ts'
 
 const ZONES = ['Europe/Berlin', 'America/New_York', 'Pacific/Auckland']
 
@@ -169,4 +169,19 @@ describe('the quick choices', () => {
     expect(lastMonth('2024-03-31')).toEqual({ start: '2024-02-01', end: '2024-02-29' })
     expect(lastMonth('2026-01-15')).toEqual({ start: '2025-12-01', end: '2025-12-31' })
   })
+})
+
+describe('pickPeriod', () => {
+  const none = { start: null, end: null }
+  it.each([
+    [none, 'start', '2026-10-09', { start: '2026-10-09', end: null }, 'end'],
+    [{ start: '2026-10-09', end: null }, 'end', '2026-10-12', { start: '2026-10-09', end: '2026-10-12' }, 'done'],
+    // One day is a period.
+    [{ start: '2026-10-09', end: null }, 'end', '2026-10-09', { start: '2026-10-09', end: '2026-10-09' }, 'done'],
+    [{ start: '2026-10-09', end: null }, 'end', '2026-10-05', { start: '2026-10-05', end: null }, 'end'],
+    [none, 'end', '2026-10-12', { start: null, end: '2026-10-12' }, 'start'],
+    [{ start: null, end: '2026-10-12' }, 'start', '2026-10-09', { start: '2026-10-09', end: '2026-10-12' }, 'done'],
+    [{ start: '2026-10-09', end: '2026-10-12' }, 'start', '2026-10-10', { start: '2026-10-10', end: '2026-10-12' }, 'end'],
+    [{ start: '2026-10-09', end: '2026-10-12' }, 'start', '2026-10-20', { start: '2026-10-20', end: null }, 'end'],
+  ] as const)('%o, the %s, %s', (period, active, day, next, step) => expect(pickPeriod(period, active, day)).toEqual({ period: next, next: step }))
 })

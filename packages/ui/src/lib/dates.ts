@@ -96,6 +96,11 @@ export function longDay(day: string, language: string): string {
   return new Intl.DateTimeFormat(language, { calendar: 'gregory', dateStyle: 'full', timeZone: 'UTC' }).format(dayTime(day))
 }
 
+/** The day in words, for a sentence: "October 1, 2026". */
+export function dayInSentence(day: string, language: string): string {
+  return new Intl.DateTimeFormat(language, { calendar: 'gregory', dateStyle: 'long', timeZone: 'UTC' }).format(dayTime(day))
+}
+
 /** The month in words: "October 2026". */
 export function longMonth(month: string, language: string): string {
   return new Intl.DateTimeFormat(language, { calendar: 'gregory', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(dayTime(`${month}-01`))
@@ -169,4 +174,24 @@ export function validDay(day: string | null | undefined, component: string): str
   if (isDay(day)) return day
   if (process.env.NODE_ENV !== 'production') console.error(`${component}: "${day}" is not a day. Write it as "2026-10-01".`)
   return null
+}
+
+/** Which end of a period somebody chooses now. */
+export type PeriodEnd = 'start' | 'end'
+
+/**
+ * The period after somebody pressed a day in the calendar of a period, and what comes next. An end
+ * that would lie before the start is taken away, so people choose it again.
+ * @param period - what was chosen before
+ * @param active - which end the day is for
+ */
+export function pickPeriod(period: DatePeriod, active: PeriodEnd, day: string): { period: DatePeriod; next: PeriodEnd | 'done' } {
+  const { start, end } = period
+  if (active === 'start') {
+    const kept = end !== null && end >= day ? end : null
+    // With the last day chosen first, this was the only one missing.
+    return { period: { start: day, end: kept }, next: start === null && kept !== null ? 'done' : 'end' }
+  }
+  if (start === null) return { period: { start: null, end: day }, next: 'start' }
+  return day < start ? { period: { start: day, end: null }, next: 'end' } : { period: { start, end: day }, next: 'done' }
 }
