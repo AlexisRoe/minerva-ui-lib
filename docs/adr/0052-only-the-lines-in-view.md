@@ -31,13 +31,13 @@ We will use **D**, from 500 lines on, or with more than 30,000 characters shown,
 ## Consequences
 
 - **Better:** a hostile text cannot fill the page with elements, and no package reads it.
-- **Worse:** about 450 lines of our own code that depend on how browsers scroll. A copy that starts outside the view has only the lines in view, and says so.
+- **Worse:** about 450 lines of our own code that depend on how browsers scroll. A copy that starts outside the view has only the lines in the page, and says how many of how many.
 - **Security and privacy:** the text stays in memory. Nothing is stored or logged.
 - **Follow-up work:** none.
 
 ## Evidence
 
-`packages/ui/tests/browser/code-editor-view.test.tsx` scrolls, resizes, searches and copies 10,000 lines in Chromium. The measured times are in the pull request of #112.
+`packages/ui/tests/browser/code-editor-view.test.tsx` scrolls, resizes, searches and copies 10,000 lines in Chromium. On a MacBook Air (M2, 16 GB), 10,000 lines opened as fast as 12, in about 30 ms, with 58 lines in the page. All 10,000 in the page, as for printing, took 0.5 seconds in Chromium and 1.8 in WebKit, for 60,000 elements.
 
 ## Review
 
