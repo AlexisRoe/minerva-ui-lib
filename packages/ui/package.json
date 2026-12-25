@@ -285,6 +285,10 @@
       "types": "./dist/minerva/info-flag.d.mts",
       "default": "./dist/minerva/info-flag.mjs"
     },
+    "./minerva/metrics-row": {
+      "types": "./dist/minerva/metrics-row.d.mts",
+      "default": "./dist/minerva/metrics-row.mjs"
+    },
     "./minerva/reporter-feedback-card": {
       "types": "./dist/minerva/reporter-feedback-card.d.mts",
       "default": "./dist/minerva/reporter-feedback-card.mjs"

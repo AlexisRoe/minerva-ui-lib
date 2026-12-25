@@ -213,6 +213,8 @@ dist/minerva/icon-tile.d.mts
 dist/minerva/icon-tile.mjs
 dist/minerva/info-flag.d.mts
 dist/minerva/info-flag.mjs
+dist/minerva/metrics-row.d.mts
+dist/minerva/metrics-row.mjs
 dist/minerva/reporter-feedback-card.d.mts
 dist/minerva/reporter-feedback-card.mjs
 dist/minerva/section-header.d.mts
@@ -317,6 +319,7 @@ docs/components/link.md
 docs/components/logo.md
 docs/components/message.md
 docs/components/meter.md
+docs/components/metrics-row.md
 docs/components/navigation-menu.md
 docs/components/number-field.md
 docs/components/pagination.md

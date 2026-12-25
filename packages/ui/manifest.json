@@ -3134,6 +3134,57 @@
       "storybook": "https://minerva-ui.mnrv.cc/?path=/docs/components-meter--docs"
     },
     {
+      "name": "MetricsRow",
+      "import": "minerva-ui-lib/minerva/metrics-row",
+      "purpose": "Two to four key figures at the start of a report or a result page: figures side by side between two rules, without a frame.",
+      "useWhen": "Two to four key figures at the start of a report or a result page: figures side by side between two rules, without a frame. It also prints well.",
+      "useInstead": [
+        "One total with the smaller figures it is made of, or with a drawing: `StatCard`. Take it on an overview that people come back to, where each figure is a thing of its own. Take `MetricsRow` where the figures open a text and are read as one sentence.",
+        "More than four figures, or the same figure for many teams: `Table`.",
+        "Facts that are not figures, such as a sender or a date: `DescriptionList`.",
+        "How far something is on a scale: `Meter`."
+      ],
+      "grounds": [
+        "paper",
+        "night"
+      ],
+      "parts": [
+        {
+          "name": "MetricsRow",
+          "renders": "<dl>",
+          "purpose": "Two to four key figures side by side, between two rules. Where there is little room, such as on a phone, they stand under each other.",
+          "props": []
+        },
+        {
+          "name": "Metric",
+          "renders": "<div>",
+          "purpose": "One figure: a `MetricLabel`, a `MetricValue` and a `MetricDescription`, in this order.",
+          "props": []
+        },
+        {
+          "name": "MetricLabel",
+          "renders": "<dt>",
+          "purpose": "What is counted, in a few words. It is set in capitals, so never put text from an email in it.",
+          "props": []
+        },
+        {
+          "name": "MetricValue",
+          "renders": "<dd>",
+          "purpose": "The figure with its unit in words, such as \"3.8 hours\", formatted by the app for its language.",
+          "props": []
+        },
+        {
+          "name": "MetricDescription",
+          "renders": "<dd>",
+          "purpose": "What the figure is compared with, or what it is a part of: \"18 a year ago\", \"in 912 reported emails\".",
+          "props": []
+        }
+      ],
+      "dataAttributes": [],
+      "docs": "docs/components/metrics-row.md",
+      "storybook": "https://minerva-ui.mnrv.cc/?path=/docs/minerva-metricsrow--docs"
+    },
+    {
       "name": "NavigationMenu",
       "import": "minerva-ui-lib/components/navigation-menu",
       "purpose": "The main sections of an app or a site, in a row.",
@@ -4937,6 +4988,7 @@
       "useWhen": "One figure and what it means: a total for a team, a week or a product.",
       "useInstead": [
         "Copy with a product view: `FeatureCard`.",
+        "Two to four key figures that open a report or a result page: `MetricsRow`. It has no frame and prints on one line.",
         "Several figures of the same kind, to compare: `Table`.",
         "Settings or actions: `Card`."
       ],
