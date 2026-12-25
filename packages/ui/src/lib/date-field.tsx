@@ -144,10 +144,15 @@ const join = (...ids: (string | false | undefined)[]): string | undefined => ids
 
 /** The props an app may pass on to the input. */
 export interface TextFieldPassed {
+  /** The id of the input. Inside a `Field` it gets one by itself. */
   id?: string | undefined
+  /** Names the input where there is no `FieldLabel`. */
   'aria-label'?: string | undefined
+  /** The id of the element that names the input, instead of `aria-label`. */
   'aria-labelledby'?: string | undefined
+  /** The id of a hint outside the `Field`. It is read with the input. */
   'aria-describedby'?: string | undefined
+  /** The form cannot be sent without a value. */
   required?: boolean | undefined
 }
 
@@ -234,7 +239,11 @@ export function TextField({
                   aria-invalid={(wrong && showing) || invalid || marked}
                 />
                 {sentAs !== undefined && sends !== undefined && <input type="hidden" name={sentAs} value={sends ?? ''} disabled={state.disabled} />}
-                {after && <InputGroupAddon align="inline-end">{after({ disabled: state.disabled, labelId: input['aria-labelledby'] })}</InputGroupAddon>}
+                {after && (
+                  <InputGroupAddon align="inline-end" className="py-0">
+                    {after({ disabled: state.disabled, labelId: input['aria-labelledby'] })}
+                  </InputGroupAddon>
+                )}
               </>
             )
           }}

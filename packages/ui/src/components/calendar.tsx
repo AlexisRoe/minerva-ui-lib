@@ -56,7 +56,7 @@ type CalendarBaseProps = Omit<ComponentProps<'div'>, 'children' | 'dangerouslySe
 /** One day. */
 type SingleProps = {
   /**
-   * What people choose: one day, several days, or a period with a first and a last day.
+   * What people choose: `single` is one day, `multiple` several days, `range` a period with a first and a last day.
    * @default 'single'
    */
   mode?: 'single' | undefined
@@ -108,7 +108,8 @@ const classNames = {
   caption_label: 'font-body text-label font-bold',
   month_grid: 'w-full border-collapse',
   weekday: 'pb-1 text-center font-body text-caption font-normal text-muted-foreground',
-  day: 'group/day border border-border p-0 data-hidden:border-0',
+  // Square, with the line around it. Where there is less room a day gets narrower, but not lower.
+  day: 'group/day w-[calc(var(--cell-size)+1px)] border border-border p-0 data-hidden:border-0',
 }
 
 function Chevron({ orientation }: { orientation?: 'up' | 'down' | 'left' | 'right' | undefined }): ReactElement {

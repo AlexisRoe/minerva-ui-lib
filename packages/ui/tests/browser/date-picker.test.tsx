@@ -3,6 +3,7 @@
  */
 
 import { MinervaProviders } from 'minerva-ui-lib/app'
+import { Calendar } from 'minerva-ui-lib/components/calendar'
 import { DatePicker, type DateProblem } from 'minerva-ui-lib/components/date-picker'
 import { type DatePeriod, DateRangePicker } from 'minerva-ui-lib/components/date-range-picker'
 import { DateTimePicker } from 'minerva-ui-lib/components/date-time-picker'
@@ -451,4 +452,19 @@ describe('DateTimePicker', () => {
     await userEvent.tab()
     await expect.element(said('Add AM or PM.')).toBeVisible()
   })
+})
+
+it('has square days, and is as high as the field beside it', async () => {
+  render(
+    <>
+      <Calendar today={TODAY} />
+      <DateTimePicker aria-label="Start" timeZone="Europe/Berlin" />
+    </>,
+  )
+  const day = page.getByRole('button', { name: 'Friday, October 9, 2026', exact: true })
+  await expect.element(day).toBeVisible()
+  const { width, height } = day.element().getBoundingClientRect()
+  expect(Math.abs(width - height)).toBeLessThanOrEqual(1)
+  const [date, time] = [...document.querySelectorAll('[data-slot="input-group"]')].map((group) => group.getBoundingClientRect().height)
+  expect(date).toBe(time)
 })
