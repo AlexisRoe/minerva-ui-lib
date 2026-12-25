@@ -143,7 +143,7 @@ export const LongLine = meta.story({
   name: 'A very long line',
   render: () => <CodeEditorView title="Signature" lines={[signature, 'To: post@example.org']} />,
   play: async ({ canvas }) => {
-    await expect(canvas.getByText(/^Characters not shown: \d+$/)).toBeVisible()
+    await expect(canvas.getByText(/^Shortened: showing 300 of \d+ characters\.$/)).toBeVisible()
     canvas.getByRole('button', { name: 'Show more (1)' }).focus()
     await userEvent.keyboard('{Enter}')
     await expect(canvas.queryByRole('button')).toBeNull()

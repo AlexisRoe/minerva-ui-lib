@@ -46,7 +46,7 @@ import { CodeEditorView } from 'minerva-ui-lib/security'
 
 - **`text` or `lines`:** a text is split at `\n` and `\r\n`. A carriage return alone is no line end: it shows as a marker, so it cannot pretend to start a header. The end of the last line starts no empty line.
 - **Numbers** in `markedLines` and `scrollToLine` are those people see. With `firstLine={41}`, the second line is 42. While you develop, the console names marks that are outside the text.
-- **Long lines:** 300 characters are shown. After them stand how many are missing, and "Show more", which adds 5,000.
+- **Long lines:** 300 characters are shown. After them stands how many there are, and "Show more", which adds 5,000.
 - **Long texts:** from 500 lines on, or with more than 30,000 characters to show, the view scrolls in its own box and gets a search field. A hidden character counts as five. See below.
 - **More than 200,000 lines:** the first 200,000 are shown, and the end says how many of how many. Show such a file in parts, with `firstLine`.
 
@@ -64,7 +64,7 @@ Only the lines in view are in the page, so 10,000 lines open at once. This has c
 
 - A selection is copied without the numbers, with all lines between its ends, also those not in the page. Ctrl+A or Cmd+A in the box of a long text selects all its lines.
 - Hidden characters are copied as people see them, such as `[U+202E]`, so that they do no harm where they are pasted.
-- After each copy a sentence says that the addresses in it work. If a selection starts outside the lines, a long text adds that only the lines in view were copied.
+- After each copy a sentence says that the addresses in it work. If a selection starts outside the lines, only the lines in the page are copied, and a long text adds how many of how many.
 - There is no button to copy: it would make it too easy to pass on working addresses.
 
 ## How do I adapt it?
@@ -94,5 +94,5 @@ Only the lines in view are in the page, so 10,000 lines open at once. This has c
 - The view is a region with the name `title`, and the lines are a list. Each line is read as number, mark, then text: "4, evidence, Authentication-Results …".
 - In a long text, screen readers also hear the place of a line, such as "4501 of 10000".
 - A box that scrolls is a stop for Tab. The arrow keys, Page Up, Page Down, Home and End scroll it. A text that fits takes no focus.
-- The search says what it found, such as "Line 4500, 2 of 11".
+- The search says what it found, such as "Line 4500, 2 of 11", or "Lines: 0 of 10,000".
 - After "Show more" the focus stays at the button, or goes to the line when nothing is missing.

@@ -158,7 +158,7 @@ describe('the search field', () => {
     await userEvent.click(page.getByRole('button', { name: 'Next' }))
     await expect.element(page.getByText('Line 99, 1 of 111')).toBeVisible()
     await userEvent.fill(field, 'zebra')
-    await expect.element(page.getByText('Not found')).toBeVisible()
+    await expect.element(page.getByText('Lines: 0 of 10,000')).toBeVisible()
   })
 
   it('opens a long line as far as the words are', async () => {
@@ -177,7 +177,7 @@ describe('the search field', () => {
     await userEvent.fill(page.getByRole('searchbox'), 'needle')
     await expect.element(page.getByText('Line 5, 1 of 1')).toBeVisible()
     expect(row(5)?.textContent).not.toContain('needle')
-    expect(row(5)?.textContent).toContain('Characters not shown: 199,')
+    expect(row(5)?.textContent).toContain('Shortened: showing 300 of 200007 characters.')
   })
 })
 
@@ -185,9 +185,9 @@ describe('a long line', () => {
   it('opens in steps until nothing is missing, and does not lose the focus', async () => {
     show({ lines: [`${'a'.repeat(6000)}END`] })
     const more = page.getByRole('button', { name: 'Show more (1)' })
-    await expect.element(page.getByText('Characters not shown: 5,703')).toBeVisible()
+    await expect.element(page.getByText('Shortened: showing 300 of 6003 characters.')).toBeVisible()
     await userEvent.click(more)
-    await expect.element(page.getByText('Characters not shown: 703')).toBeVisible()
+    await expect.element(page.getByText('Shortened: showing 5300 of 6003 characters.')).toBeVisible()
     await expect.element(more).toHaveFocus()
     await userEvent.keyboard('{Enter}')
     await expect.element(more).not.toBeInTheDocument()
@@ -248,7 +248,7 @@ describe('copying', () => {
     await frames()
     document.getSelection()?.selectAllChildren(document.body)
     expect(copied()).toBeNull()
-    await expect.element(page.getByText('Copied, with working addresses. Only the lines in view.')).toBeVisible()
+    await expect.element(page.getByText(/^Copied, with working addresses\. Lines: \d+ of 10,000$/)).toBeVisible()
   })
 
   it('says that addresses work when a copy of the page has the lines too', async () => {

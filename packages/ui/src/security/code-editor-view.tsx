@@ -23,7 +23,7 @@ import { cn } from '../lib/cn.ts'
 import { shallowEqual } from '../lib/shallow-equal.ts'
 import { useLineCopy } from './line-copy.ts'
 import { type LineTarget, useLineWindow } from './line-window.ts'
-import { findLines, isLong, keepStart, LINE_START, LINE_STEP, missingCharacters, splitLines } from './lines.ts'
+import { countCharacters, findLines, isLong, keepStart, LINE_START, LINE_STEP, splitLines } from './lines.ts'
 import { UntrustedText } from './untrusted-text.tsx'
 
 /*
@@ -128,7 +128,8 @@ const Line = memo(function Line({
 }): ReactElement {
   const { t } = useTranslation('ui')
   const shown = keepStart(line, most)
-  const missing = useMemo(() => missingCharacters(line, shown), [line, shown])
+  // Counted once: a line can have millions of characters.
+  const [here, missing] = useMemo(() => [countCharacters(shown), countCharacters(line.slice(shown.length))], [line, shown])
   return (
     <li
       data-slot="code-editor-view-line"
@@ -161,7 +162,7 @@ const Line = memo(function Line({
         <UntrustedText text={shown} maxLength={shown.length} className={wrap ? 'wrap-anywhere whitespace-pre-wrap' : 'whitespace-pre'} />
         {missing > 0 && (
           <span className="font-body whitespace-normal select-none">
-            <span aria-hidden="true">…</span> <span className="text-caption">{t('security.code.missing', { count: missing })}</span>{' '}
+            <span aria-hidden="true">…</span> <span className="text-caption">{t('security.truncated', { shown: here, total: here + missing })}</span>{' '}
             <Button variant="ghost" className="px-2 py-0.5 print:hidden" aria-label={`${t('security.code.more')} (${number})`} onClick={() => onMore(index)}>
               {t('security.code.more')}
             </Button>
@@ -235,7 +236,7 @@ function Search({
         <ChevronDown aria-hidden="true" focusable="false" strokeWidth={2} absoluteStrokeWidth />
       </IconButton>
       <p role="status" className="min-h-5 grow basis-40 font-body text-label">
-        {words !== '' && index === undefined && t('security.code.notFound')}
+        {words !== '' && index === undefined && t('security.code.part', { shown: 0, total: lines.length })}
         {index !== undefined && t('security.code.found', { at: at + 1, of: found.length, line: firstLine + index })}
       </p>
     </search>
@@ -383,7 +384,7 @@ function Lines({ lines, total, first, wrap, titleId, markedLines, markLabel, max
         {note && (
           <p className="border-t border-border px-5 py-3">
             {t('security.code.copied')}
-            {note === 'partly' && ` ${t('security.code.copiedPartly')}`}
+            {note === 'partly' && ` ${t('security.code.part', { shown: rows.length, total })}`}
           </p>
         )}
       </div>

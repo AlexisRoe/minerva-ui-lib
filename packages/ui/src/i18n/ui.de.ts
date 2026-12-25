@@ -105,13 +105,10 @@ export const uiDe: UiStrings = {
   security: {
     code: {
       mark: 'Beleg',
-      missing: 'Nicht gezeigte Zeichen: {{count, number}}',
       more: 'Mehr zeigen',
       search: 'Alle {{lines, number}} Zeilen durchsuchen',
       found: 'Zeile {{line}}, {{at, number}} von {{of, number}}',
-      notFound: 'Nicht gefunden',
       copied: 'Kopiert, mit funktionierenden Adressen.',
-      copiedPartly: 'Nur die sichtbaren Zeilen.',
       part: 'Zeilen: {{shown, number}} von {{total, number}}',
     },
     hidden: {

@@ -107,13 +107,10 @@ export const uiEs: UiStrings & { readonly activityCalendar: { readonly reports_m
   security: {
     code: {
       mark: 'prueba',
-      missing: 'Caracteres no mostrados: {{count, number}}',
       more: 'Mostrar más',
       search: 'Buscar en las {{lines, number}} líneas',
       found: 'Línea {{line}}, {{at, number}} de {{of, number}}',
-      notFound: 'No encontrado',
       copied: 'Copiado, con direcciones que funcionan.',
-      copiedPartly: 'Solo las líneas visibles.',
       part: 'Líneas: {{shown, number}} de {{total, number}}',
     },
     hidden: {

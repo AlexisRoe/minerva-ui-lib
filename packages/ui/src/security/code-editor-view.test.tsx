@@ -4,7 +4,7 @@ import { I18nextProvider } from 'react-i18next'
 import { afterEach, beforeEach, describe, expect, it, type MockInstance, vi } from 'vitest'
 import { createI18n } from '../i18n/index.ts'
 import { CodeEditorView, type CodeEditorViewProps } from './index.ts'
-import { asSeen, findLines, isLong, keepStart, missingCharacters, splitLines } from './lines.ts'
+import { asSeen, countCharacters, findLines, isLong, keepStart, splitLines } from './lines.ts'
 
 /*
  * CodeEditorView shows whole headers an attacker wrote. The samples are those of hostile-input.test.tsx.
@@ -56,15 +56,18 @@ describe('splitLines', () => {
   })
 })
 
-describe('keepStart and missingCharacters', () => {
+describe('keepStart and countCharacters', () => {
   it('keeps a short line as it is', () => {
     expect(keepStart('abc', 3)).toBe('abc')
-    expect(missingCharacters('abc', 'abc')).toBe(0)
   })
 
-  it('cuts a long one and counts the rest', () => {
+  it('cuts a long one', () => {
     expect(keepStart('abcdef', 4)).toBe('abcd')
-    expect(missingCharacters('abcdef', 'abcd')).toBe(2)
+  })
+
+  it('counts a character of two units once', () => {
+    expect(countCharacters('')).toBe(0)
+    expect(countCharacters('a👩b\uD83D')).toBe(4)
   })
 
   it('never cuts inside a character a reader sees as one', () => {
@@ -185,7 +188,7 @@ describe('CodeEditorView', () => {
 
   it('says how much of a long line is missing, and offers it', () => {
     const html = view({ lines: ['a'.repeat(1500)] })
-    expect(html).toContain('Characters not shown: 1,200')
+    expect(html).toContain('Shortened: showing 300 of 1500 characters.')
     expect(html).toMatch(/<button[^>]*aria-label="Show more \(1\)"/)
     expect(html).not.toContain('a'.repeat(301))
   })

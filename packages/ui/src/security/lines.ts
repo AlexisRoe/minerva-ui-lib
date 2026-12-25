@@ -63,13 +63,12 @@ export function keepStart(line: string, most: number): string {
 }
 
 /**
- * How many characters of a line are not shown.
- * @param line - the whole line
- * @param shown - its start, from `keepStart`
+ * How many characters a text has. Faster than counting as a reader would, for lines with millions of them.
+ * @param text - the text
  */
-export function missingCharacters(line: string, shown: string): number {
+export function countCharacters(text: string): number {
   let count = 0
-  for (let index = shown.length; index < line.length; index += (line.codePointAt(index) ?? 0) > 0xffff ? 2 : 1) count += 1
+  for (let index = 0; index < text.length; index += (text.codePointAt(index) ?? 0) > 0xffff ? 2 : 1) count += 1
   return count
 }
 
