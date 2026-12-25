@@ -18,6 +18,7 @@ export {
   surfaces,
   text,
   tracking,
+  weights,
 } from '../../../../packages/ui/src/lib/tokens.ts'
 
 /** Pairs allowed below WCAG AA. The list may be empty, so its type is written here. */

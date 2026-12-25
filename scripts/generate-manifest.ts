@@ -10,7 +10,7 @@
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { API } from 'typescript/sync'
-import { colors, fonts, radius, semantic, semanticKind, shadows, spacing, text, tracking } from '../packages/ui/src/lib/tokens.ts'
+import { colors, fonts, radius, semantic, semanticKind, shadows, spacing, text, tracking, weights } from '../packages/ui/src/lib/tokens.ts'
 import { BLOCK, type Part, Source } from './generate-props.ts'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
@@ -158,6 +158,7 @@ export function tokens(): ManifestToken[] {
       role: style.label,
     })),
     ...fonts.map(({ name, family, role }) => ({ name, kind: 'font', variable: `--font-${name}`, class: `font-${name}`, value: family, role: plain(role) })),
+    ...scalar('font weight', weights, 'font-weight-', (name) => `font-${name}`),
     ...scalar('radius', radius, 'radius-', (name) => `rounded-${name}`),
     ...scalar('shadow', shadows, 'shadow-', (name) => `shadow-${name}`),
     ...scalar('letter spacing', tracking, 'tracking-', (name) => `tracking-${name}`),

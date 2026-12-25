@@ -68,6 +68,14 @@ describe('styles.css under Tailwind', () => {
     for (const name of ['rounded-2xl', 'shadow-md', 'shadow-2xl']) expect(rule(css, name), name).toBe('')
   })
 
+  it('keeps emphasis on fonts without a medium weight: 500 and 600 are bold', () => {
+    const css = build(['font-light', 'font-medium', 'font-semibold', 'font-thin'])
+    expect(css).toMatch(/--font-weight-light:\s*400/)
+    expect(css).toMatch(/--font-weight-medium:\s*700/)
+    expect(css).toMatch(/--font-weight-semibold:\s*700/)
+    expect(rule(css, 'font-thin')).toBe('')
+  })
+
   it('has a utility for every colour, radius and shadow token', () => {
     const candidates = [...colors.map((c) => `bg-${c.name}`), ...radius.map((r) => `rounded-${r.name}`), ...shadows.map((s) => `shadow-${s.name}`)]
     const css = build(candidates)

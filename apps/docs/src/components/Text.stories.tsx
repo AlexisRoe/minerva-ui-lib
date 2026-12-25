@@ -1,3 +1,4 @@
+import { Heading } from 'minerva-ui-lib/components/heading'
 import { Text } from 'minerva-ui-lib/components/text'
 import { expect, within } from 'storybook/test'
 import preview from '../../.storybook/preview.tsx'
@@ -61,6 +62,59 @@ export const Quote = meta.story({
     await expect(canvas.queryByRole('heading')).toBeNull()
   },
 })
+
+/** What a value is called, and the value. The two look different, so neither needs a heavier weight. */
+export const NameAndValue = meta.story({
+  name: 'A name and its value',
+  render: () => (
+    <div className="flex w-72 items-baseline justify-between gap-4 border-t border-border pt-4">
+      <Text size="name">Your ID</Text>
+      <Text size="data">9f2c-41d8</Text>
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    const name = getComputedStyle(canvas.getByText('Your ID'))
+    const value = getComputedStyle(canvas.getByText('9f2c-41d8'))
+    await expect([name.fontSize, name.fontWeight, name.textTransform]).toEqual(['12px', '700', 'uppercase'])
+    await expect([value.fontSize, value.fontWeight, value.textTransform]).toEqual(['14px', '400', 'none'])
+    await expect(value.fontFamily).toContain('Roboto Mono')
+  },
+})
+
+/**
+ * Everything that would be medium in another design: a small heading, a name, a value, and one strong
+ * word in a sentence.
+ */
+export const Emphasis = meta.story({
+  name: 'Emphasis without a medium weight',
+  render: () => (
+    <section className="flex w-72 flex-col gap-4 sm:w-96">
+      <Heading level={2} size="lead">
+        How strong this signal is
+      </Heading>
+      <Text>
+        Few browsers share it, so it makes yours <strong>easy to recognise</strong>.
+      </Text>
+      <ul className="flex list-none flex-col border-t border-border">
+        {[
+          ['Screen size', '4.8 bits'],
+          ['Time zone', '3.1 bits'],
+        ].map(([name, value]) => (
+          <li key={name} className="flex items-baseline justify-between gap-4 border-b border-border py-3">
+            <Text size="name">{name}</Text>
+            <Text size="data">{value}</Text>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ),
+  play: async ({ canvas }) => {
+    await expect(getComputedStyle(canvas.getByRole('heading')).fontWeight).toBe('700')
+    await expect(getComputedStyle(canvas.getByText('easy to recognise')).fontWeight).toBe('700')
+  },
+})
+
+export const EmphasisDark = Emphasis.extend({ name: 'Emphasis, dark', tags: ['test-only'], globals: { ground: 'night' } })
 
 /** Every size in the dark mode. The last one is a `<span>`, for text inside another element. */
 export const OnMidnight = meta.story({

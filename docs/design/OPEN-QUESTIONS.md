@@ -6,6 +6,4 @@ Only questions that nobody has decided yet. Each has a default, which the build 
 
 | Question | Default until decided |
 | --- | --- |
-| The exact colours of the five states, on both grounds | Chosen for contrast by the build: `info`, `success`, `warning`, `error` and `suspicious` in `tokens.ts` |
-| The dark values: ground, cards, supporting text and the grey of the hard shadow | Chosen by the build. The owner's pictures show the light mode only |
 | Devices without Arial Black, such as Android and Linux | They show the headline in their bold sans. No font is delivered |

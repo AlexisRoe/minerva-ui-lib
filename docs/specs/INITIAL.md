@@ -141,7 +141,7 @@ minerva-ui-lib/
 │   │   ├── vite/  vitest/       Node-side configuration
 │   │   ├── cli/                 check, init, doctor and icons
 │   │   └── lib/                 internal helpers, not exported
-│   ├── assets/                  the owner's originals: fonts, css, icons, svg (not published)
+│   ├── assets/                  the owner's originals: fonts, logo (not published)
 │   ├── css/                     generated: styles.css, theme.css, variables.css, fonts.css
 │   ├── fonts/                   generated woff2 files and their OFL licences
 │   ├── configs/                 tsconfig and biome presets
@@ -251,16 +251,15 @@ Light and dark. In code they keep their first names, `paper` and `night`. Dark i
 ### 5.5 Fonts
 
 - Headlines and text use the fonts of the device: Arial Black, and Helvetica or Arial ([ADR 0043](../adr/0043-bold-black-and-white.md)). One family is self-hosted as `woff2`: Roboto Mono, for data. No request to a third party.
-- The owner adds the font files and `fonts.css` to `packages/ui/assets/` (section 5.6). Convert TTF to `woff2`.
+- The owner adds the font files to `packages/ui/assets/` (section 5.6). Convert TTF to `woff2`.
 - Subset to `latin` and `latin-ext` with `unicode-range`. Use `font-display: swap`. Preload nothing by default.
 - Ship each font's OFL licence text beside it.
 - Budget: 200 KB total for the Latin subset.
 
 ### 5.6 Files the owner supplies
 
-The owner adds these to `packages/ui/assets/`: fonts, `fonts.css`, icons, SVGs and other CSS files such as `variables.css` and `theme.css`. In Phase 0, list what is there and what is missing.
+The owner adds these to `packages/ui/assets/`: fonts, icons and SVGs. The first CSS and token files were there too, until `tokens.ts` held their values ([ADR 0044](../adr/0044-bold-black-and-white.md)).
 
-- **CSS:** treat the files as input, not as finished output. Move their values into the token source. Do not import `theme.css` directly, because it carries the problems in 5.1. If a value differs from `tokens.ts`, report it and use `tokens.ts` until the owner decides.
 - **SVGs and icons:** clean each file at build time. Remove scripts, event handlers, `foreignObject`, external references, embedded raster data and editor metadata. Fail the build if any remain.
 - **Never edit the originals.** Write processed files elsewhere, with a script that can be run again.
 - **Origin:** record the source and licence of every font and icon in `THIRD-PARTY-NOTICES.md`, and ship it in the package.
@@ -339,7 +338,7 @@ Measurements live in each component's code and are tested by its stories. Its ru
 
 ### 6.5 Icons and logo
 
-- Icons: Lucide stays for good, and the owner's own icons may join it (owner's decision, 24 December 2026). 1.5px stroke, 16 or 20px, so both sets look alike. One component per icon, exported by name from `/icons`. List the ones you added in `THIRD-PARTY-NOTICES.md`. Decorative by default (`aria-hidden`), labelled when `label` is passed. Never import the whole icon set.
+- Icons: Lucide stays for good, and the owner's own icons may join it (owner's decision, 24 December 2026). 2px stroke with square ends, 16 or 20px, so both sets look alike. One component per icon, exported by name from `/icons`. List the ones you added in `THIRD-PARTY-NOTICES.md`. Decorative by default (`aria-hidden`), labelled when `label` is passed. Never import the whole icon set.
 - **The logo is final** (owner's decision, 23 December 2026, ADR 0014). The masters are in `packages/ui/assets/logo/`: the mark (`minerva-mark-*`), a simplified small mark for 32px and below (`minerva-mark-small-*`), the lockup (`minerva-lockup-*`), the wordmark, an app tile, favicons and PNG sizes. Each SVG comes in ink, white and, where useful, `currentColor`.
 - Ship `Logo` in `/brand` with the API `variant: 'full' | 'mark'`, `title`, `size`. `full` is the lockup, `mark` the mark alone. Build both from the `currentColor` SVGs, cleaned at build time (section 5.6), so the logo takes the text colour on both grounds. At 32px and below, `mark` uses the small mark (DESIGN.md, Logo). Do not draw an owl, shield or helmet.
 

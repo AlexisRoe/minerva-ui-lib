@@ -179,6 +179,7 @@ The fonts of the device: Arial Black for headlines, Helvetica or Arial for text.
 | `caption` | Short additions. Never essential information. |
 | `badge` | The one word of a `Badge` or an `InfoFlag`. Nothing else |
 
+- **There is no medium weight.** Something that has to stand out is a heading, a name or a value: `Heading` in `lead`, or `Text` in `name` or `data`. In a sentence it is `<strong>`.
 - Don't set the display style below the `title` size.
 - Never set running text in bold or in capitals. If everything is heavy, nothing is named.
 - Leave letter spacing to the size token.

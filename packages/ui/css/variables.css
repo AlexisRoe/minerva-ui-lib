@@ -70,6 +70,12 @@
   --leading-badge: 1rem;
   --text-mono: 0.875rem;
   --leading-mono: 1.25rem;
+  --font-weight-light: 400;
+  --font-weight-normal: 400;
+  --font-weight-medium: 700;
+  --font-weight-semibold: 700;
+  --font-weight-bold: 700;
+  --font-weight-black: 900;
   --tracking-normal: normal;
   --tracking-wide: 0.6px;
   --radius-sm: 0px;

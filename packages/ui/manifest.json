@@ -5239,8 +5239,8 @@
     {
       "name": "Text",
       "import": "minerva-ui-lib/components/text",
-      "purpose": "A paragraph in the design's reading style.",
-      "useWhen": "A paragraph in the design's reading style.",
+      "purpose": "A paragraph in the design's reading style, the name of a value, or the value itself.",
+      "useWhen": "A paragraph in the design's reading style, the name of a value, or the value itself.",
       "useInstead": [
         "Text that came from an email or from another person: `UntrustedText`, which shows hidden characters.",
         "A heading: `Heading`.",
@@ -5258,9 +5258,9 @@
           "props": [
             {
               "name": "size",
-              "type": "'quote' | 'lead' | 'body' | 'label' | 'caption'",
+              "type": "'name' | 'data' | 'quote' | 'lead' | 'body' | 'label' | 'caption'",
               "default": "'body'",
-              "description": "`lead` 18px, `body` 16px, `label` 14px and `caption` 12px, always at weight 400. `quote` 24px, at weight 900, for one highlighted sentence."
+              "description": "`lead` 18px, `body` 16px, `label` 14px and `caption` 12px, always at weight 400. `quote` 24px, at weight 900, for one highlighted sentence. `name` is small, bold and in capitals, for what a value or a group is called. Never put text from outside in it. `data` is Roboto Mono, for a value such as a number, a time or an identifier."
             },
             {
               "name": "render",
@@ -6818,6 +6818,54 @@
       "class": "font-mono",
       "value": "'Roboto Mono', ui-monospace, SFMono-Regular, monospace",
       "role": "Data: identifiers, times, amounts and code."
+    },
+    {
+      "name": "light",
+      "kind": "font weight",
+      "variable": "--font-weight-light",
+      "class": "font-light",
+      "value": "400",
+      "role": "The same as normal. Use normal."
+    },
+    {
+      "name": "normal",
+      "kind": "font weight",
+      "variable": "--font-weight-normal",
+      "class": "font-normal",
+      "value": "400",
+      "role": "Everything people read."
+    },
+    {
+      "name": "medium",
+      "kind": "font weight",
+      "variable": "--font-weight-medium",
+      "class": "font-medium",
+      "value": "700",
+      "role": "The same as bold. Use bold, or a voice of Text."
+    },
+    {
+      "name": "semibold",
+      "kind": "font weight",
+      "variable": "--font-weight-semibold",
+      "class": "font-semibold",
+      "value": "700",
+      "role": "The same as bold. Use bold."
+    },
+    {
+      "name": "bold",
+      "kind": "font weight",
+      "variable": "--font-weight-bold",
+      "class": "font-bold",
+      "value": "700",
+      "role": "Names, small headings and one strong word in a sentence."
+    },
+    {
+      "name": "black",
+      "kind": "font weight",
+      "variable": "--font-weight-black",
+      "class": "font-black",
+      "value": "900",
+      "role": "The headline font."
     },
     {
       "name": "sm",

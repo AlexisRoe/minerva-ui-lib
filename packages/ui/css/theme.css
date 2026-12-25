@@ -5,6 +5,7 @@
   --color-*: initial;
   --radius-*: initial;
   --shadow-*: initial;
+  --font-weight-*: initial;
   --color-paper: #FFFFFF;
   --color-wash: #F2F2F2;
   --color-ink: #000000;
@@ -72,6 +73,12 @@
   --text-badge--line-height: 1rem;
   --text-mono: 0.875rem;
   --text-mono--line-height: 1.25rem;
+  --font-weight-light: 400;
+  --font-weight-normal: 400;
+  --font-weight-medium: 700;
+  --font-weight-semibold: 700;
+  --font-weight-bold: 700;
+  --font-weight-black: 900;
   --tracking-normal: normal;
   --tracking-wide: 0.6px;
   --radius-sm: 0px;

@@ -197,6 +197,19 @@ export interface ScalarToken {
   readonly role: string
 }
 
+/**
+ * Font weights. The fonts of the device have no reliable medium: Arial draws 500 as regular, so what
+ * should stand out would not. The names between regular and bold therefore mean one of the two.
+ */
+export const weights: readonly ScalarToken[] = [
+  { name: 'light', value: '400', role: 'The same as normal. Use normal.' },
+  { name: 'normal', value: '400', role: 'Everything people read.' },
+  { name: 'medium', value: '700', role: 'The same as bold. Use bold, or a voice of Text.' },
+  { name: 'semibold', value: '700', role: 'The same as bold. Use bold.' },
+  { name: 'bold', value: '700', role: 'Names, small headings and one strong word in a sentence.' },
+  { name: 'black', value: '900', role: 'The headline font.' },
+]
+
 /** Letter spacing. */
 export const tracking: readonly ScalarToken[] = [
   { name: 'normal', value: 'normal', role: 'Running prose.' },

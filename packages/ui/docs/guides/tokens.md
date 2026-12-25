@@ -31,6 +31,8 @@ There are also classes named after a colour, such as `bg-paper` or `text-ink`. T
 
 `text-body`, `text-label` and `text-caption` for reading, `text-title`, `text-h3` and `text-h2` for headings. Size and line height come together. The components `Heading` and `Text` also set the font and the weight, so take them first.
 
+There are three weights: `font-normal`, `font-bold` and, for the headline font, `font-black`. `font-medium` and `font-semibold` mean bold. What to use instead is in [Text](../components/text.md#how-do-i-make-something-stand-out).
+
 `font-mono` is for data, such as times, amounts and identifiers. `text-badge` belongs to `Badge` and `InfoFlag`.
 
 ## Space

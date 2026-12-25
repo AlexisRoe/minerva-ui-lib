@@ -33,6 +33,10 @@ We will change the values behind the existing names, so apps need no other code.
 9. **`Spinner` is a wave of squares,** not a turning ring. With reduced motion it stands still.
 10. **Fewer tokens.** In black and white, many names held the same value. One name for each use is gone; components take `foreground`, `muted` and `info` directly. Tailwind's own radii and shadows are switched off, like its colours since [0007](0007-remove-tailwind-default-colours.md).
 
+11. **No medium weight.** Arial has none. `Text` gets the voices `name` and `data`, and `font-medium` and `font-semibold` mean bold, so an app that still uses them keeps its emphasis.
+12. **The logo is pure black.** Its files, icons and preview images were recoloured from `#242424`, and the light preview image stands on white. The shapes are unchanged. The first CSS and token files in `assets/` are deleted; `tokens.ts` replaced them long ago.
+13. **The colours are final.** The owner confirmed the state colours and the dark values on 25 December 2026.
+
 `paper` and `night` stay as names in code, for `useGround` and `data-ground`. Renaming them would break every app and change nothing people see.
 
 ## Consequences
@@ -40,7 +44,7 @@ We will change the values behind the existing names, so apps need no other code.
 - **Better:** clear order through type and lines, states that are quick to find in a long list, a dark mode for every view.
 - **Worse:** headlines look different on Android and Linux, which have no Arial Black. Icons with a round shape stay round. Tokens were removed, which breaks apps that use them; the release notes list each with its replacement. The files `fonts/inter-*` are gone too.
 - **Security and privacy:** capitals hide look-alikes, such as I and l. So the parts of `/security` keep their own letters in a badge, a button or a table heading, and a test covers it. A coloured verdict can be trusted too much, so the word and the reason stay required.
-- **Follow-up work:** exact state colours and dark values ([open questions](../design/OPEN-QUESTIONS.md)) and release notes.
+- **Follow-up work:** release notes.
 
 ## Evidence
 
