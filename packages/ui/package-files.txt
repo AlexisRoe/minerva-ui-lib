@@ -271,6 +271,8 @@ dist/minerva/icon-tile.d.mts
 dist/minerva/icon-tile.mjs
 dist/minerva/info-flag.d.mts
 dist/minerva/info-flag.mjs
+dist/minerva/insights.d.mts
+dist/minerva/insights.mjs
 dist/minerva/metrics-row.d.mts
 dist/minerva/metrics-row.mjs
 dist/minerva/reporter-feedback-card.d.mts
@@ -378,6 +380,7 @@ docs/components/icons.md
 docs/components/info-flag.md
 docs/components/input-group.md
 docs/components/input.md
+docs/components/insights.md
 docs/components/label.md
 docs/components/link.md
 docs/components/logo.md
