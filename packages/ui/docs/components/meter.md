@@ -9,6 +9,7 @@ Shows a measured value on a fixed scale: how strongly a browser protects, how mu
 - A task that is running: `Progress`.
 - A number people set: `Slider`.
 - One number that matters on its own: `StatCard`.
+- One number between things people know, such as a town and a city: `MetricsComparison`.
 - Safe or suspicious: never. A verdict is written in words.
 - A score for a person: don't. Minerva counts for teams, never for one person.
 

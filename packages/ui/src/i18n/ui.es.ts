@@ -126,6 +126,15 @@ export const uiEs: UiStrings & { readonly activityCalendar: { readonly reports_m
   field: {
     errorPrefix: 'Revisa esto:',
   },
+  insights: {
+    loading: 'Cargando la cifra',
+  },
+  metricsBar: {
+    order: 'Del valor más pequeño al más grande',
+    named: '{{name}}:',
+    noValue: 'sin valor',
+    log: 'Cada paso es diez veces el anterior.',
+  },
   navigationMenu: {
     label: 'Principal',
   },

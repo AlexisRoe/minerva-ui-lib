@@ -124,6 +124,15 @@ export const uiDe: UiStrings = {
   field: {
     errorPrefix: 'Bitte prüfen:',
   },
+  insights: {
+    loading: 'Die Zahl wird geladen',
+  },
+  metricsBar: {
+    order: 'Vom kleinsten zum größten Wert',
+    named: '{{name}}:',
+    noValue: 'kein Wert',
+    log: 'Jeder Schritt ist zehnmal so groß wie der vorige.',
+  },
   navigationMenu: {
     label: 'Hauptnavigation',
   },
