@@ -29,22 +29,24 @@ export const OnPaper = meta.story({
     await expect(canvas.getByRole('region', { name: 'See the risk, not the person' })).toBeVisible()
     await expect(size(canvas.getByRole('heading', { level: 2 }))).toBe('44px')
     await expect(canvas.getByText('Report')).toBeVisible()
+    // It lines up with the content below it.
+    await expect(getComputedStyle(canvas.getByRole('heading', { level: 2 })).textAlign).toBe('start')
     await expect(canvas.getByText('Every report helps, also the harmless ones.')).toBeVisible()
   },
 })
 
-/** Where the content below starts at the left edge too, such as a list. */
-export const Start = meta.story({
-  name: 'At the start',
+/** For a band that stands alone, with nothing below that starts at the left edge. */
+export const Center = meta.story({
+  name: 'In the middle',
   render: () => (
     <Container>
-      <SectionHeader align="start" title="Further reading">
+      <SectionHeader align="center" title="Further reading">
         Guides from public authorities.
       </SectionHeader>
     </Container>
   ),
   play: async ({ canvas }) => {
-    await expect(getComputedStyle(canvas.getByRole('heading')).textAlign).toBe('start')
+    await expect(getComputedStyle(canvas.getByRole('heading')).textAlign).toBe('center')
   },
 })
 

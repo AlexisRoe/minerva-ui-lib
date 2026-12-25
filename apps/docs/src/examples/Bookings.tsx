@@ -170,9 +170,9 @@ export function BookingPage({ id, onBack }: { id: string; onBack: () => void }):
           {cancelled ? 'Restore' : 'Cancel'}
         </Button>
       </div>
-      <dl className="w-full rounded-xl bg-muted font-body text-body font-normal">
+      <dl className="w-full border-y border-border font-body text-body font-normal">
         {facts.map(({ icon, name, text }) => (
-          <div key={name} className="flex items-center gap-3 border-border px-4 py-3 not-last:border-b">
+          <div key={name} className="flex items-center gap-3 border-border py-3 not-last:border-b">
             {icon}
             <dt className="sr-only">{name}</dt>
             <dd className="min-w-0 wrap-anywhere">{text}</dd>

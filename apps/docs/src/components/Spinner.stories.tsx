@@ -82,6 +82,7 @@ export const Larger = meta.story({
     const spinner = within(canvasElement).getByRole('status')
     await expect(spinner).toHaveTextContent('Loading reports')
     await expect(spinner.getBoundingClientRect().width).toBe(24)
+    await expect(getComputedStyle(spinner.querySelector('rect') as Element).animationName).toBe('wave')
   },
 })
 

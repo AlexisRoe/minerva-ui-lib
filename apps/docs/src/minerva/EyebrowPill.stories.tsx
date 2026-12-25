@@ -16,7 +16,7 @@ export const OnPaper = meta.story({
   name: 'Above a heading on Paper',
   globals: { ground: 'paper' },
   render: () => (
-    <div className="flex flex-col items-center gap-4 text-center">
+    <div className="flex flex-col items-start gap-4">
       <EyebrowPill>Educate</EyebrowPill>
       <Heading level={2}>Short lessons for every team</Heading>
     </div>

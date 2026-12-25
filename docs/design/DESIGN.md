@@ -94,7 +94,7 @@ The Outlook task pane has neither layout: Outlook brings its own frame. Show the
 
 - **Frame.** A `Container` holds the content column. `GridRails` and `SectionRule` draw the grid with lines.
 - **Rhythm.** Bands with the large section spacing, the medium one where two bands belong together. One band may be reversed, see [Choose the ground](#4-choose-the-ground).
-- **Section.** `SectionHeader` (`EyebrowPill`, headline, one supporting sentence), then a grid of `FeatureCard`.
+- **Section.** `SectionHeader` (`EyebrowPill`, headline, one supporting sentence), then a grid of `FeatureCard`. Headlines and text start at the left edge, in line with the content below.
 - **Headlines** use the `h2` size and larger. On phones they step down (`stepDown`).
 - **Action.** One primary button in the bar, the same on every page.
 
@@ -175,10 +175,12 @@ The fonts of the device: Arial Black for headlines, Helvetica or Arial for text.
 | `body` | Anything longer than two lines |
 | `label` | Controls, tables, navigation |
 | `caption` | Short additions. Never essential information. |
+| `badge` | The one word of a `Badge` or an `InfoFlag`. Nothing else |
 
 - Don't set the display style below the `title` size.
 - Never set running text in bold or in capitals. If everything is heavy, nothing is named.
 - Leave letter spacing to the size token.
+- A badge or a flag stands above the title it belongs to, not below.
 - Choose a heading level by the outline of the page, then a size by its look.
 
 ## 8. Space, shape and depth

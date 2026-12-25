@@ -39,7 +39,7 @@ Other props go to the `<span>`. Data attribute: `data-variant`.
 
 1. Use `secondary` for most badges, `default` for the one that should be seen first, and `outline` for a category or a plain fact, such as a version.
 2. For a state, use `info` (in progress, good to know), `success` (it worked), `warning` (waiting, needs care), `error` (failed) or `suspicious` (may be an attack).
-3. An icon inside is 12px. Give it `aria-hidden="true"`; the words carry the meaning.
+3. An icon inside is 10px. Give it `aria-hidden="true"`; the words carry the meaning.
 
 ## What must stay as it is, and why?
 

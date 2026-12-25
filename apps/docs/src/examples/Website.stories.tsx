@@ -57,8 +57,8 @@ function ProductPage(): ReactElement {
   return (
     <Site>
       <Section aria-labelledby="hero">
-        <Container className="flex flex-col items-center gap-12">
-          <div className="flex flex-col items-center gap-6 text-center">
+        <Container className="flex flex-col items-start gap-12">
+          <div className="flex flex-col items-start gap-6">
             <Heading level={1} size="display" id="hero" stepDown className="max-w-4xl">
               Your employees see it first
             </Heading>

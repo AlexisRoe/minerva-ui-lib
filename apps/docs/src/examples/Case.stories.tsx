@@ -35,9 +35,11 @@ function Case(): ReactElement {
     <PageFrame current="/inspect/4711" trail={{ label: 'Inspect', href: '/inspect', here: '#4711' }}>
       <div className="flex flex-wrap items-end justify-between gap-6">
         <div className="flex flex-col items-start gap-3">
-          <EyebrowPill>Case, waiting for a decision</EyebrowPill>
+          <div className="flex flex-wrap items-center gap-3">
+            <Badge variant="suspicious">Suspicious</Badge>
+            <EyebrowPill>Waiting for a decision</EyebrowPill>
+          </div>
           <Heading level={1}>Case #4711</Heading>
-          <Badge variant="suspicious">Suspicious</Badge>
         </div>
         <div className="flex flex-wrap gap-2.5">
           <Button>Quarantine email</Button>

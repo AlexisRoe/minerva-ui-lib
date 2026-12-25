@@ -64,6 +64,13 @@ function groundBlocks(): string {
 const semanticColors = semantic.filter((s) => semanticKind(s) === 'color')
 const semanticNames = new Set(semanticColors.map((s) => s.name))
 
+/* The squares of Spinner. Each one shrinks for a moment and rests, so a wave can be seen. */
+const WAVE = `  --animate-wave: wave 1.2s ease-in-out infinite;
+  @keyframes wave {
+    0%, 60%, 100% { transform: scale(1); }
+    30% { transform: scale(0.2); }
+  }`
+
 function themeCss(): string {
   const palette = colors.filter((c) => !semanticNames.has(c.name))
   const theme = [
@@ -74,6 +81,7 @@ function themeCss(): string {
     ...tracking.map((t) => decl(`tracking-${t.name}`, t.value)),
     ...radius.map((r) => decl(`radius-${r.name}`, r.value)),
     ...shadows.map((s) => decl(`shadow-${s.name}`, s.value)),
+    WAVE,
   ]
   const inline = [
     ...semanticColors.map((s) => decl(`color-${s.name}`, `var(--${s.name})`)),

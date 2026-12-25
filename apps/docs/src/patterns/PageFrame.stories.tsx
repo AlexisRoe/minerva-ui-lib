@@ -31,7 +31,7 @@ const Page = ({ report }: { report: boolean }) => (
       </Container>
       <main id="main" className="relative">
         <Section>
-          <Container className="flex flex-col items-center gap-4 text-center">
+          <Container className="flex flex-col items-start gap-4">
             <EyebrowPill>Report</EyebrowPill>
             <Heading level={1} stepDown>
               See the risk, not the person

@@ -16,7 +16,7 @@
 /* Stories import the components from source, not from dist. */
 @source '../../../packages/ui/src';
 
-@source inline("text-{display,display-alt,h2,h3,quote,title,lead,body,label,caption,mono}");
+@source inline("text-{display,display-alt,h2,h3,quote,title,lead,body,label,caption,badge,mono}");
 @source inline("font-{display,body,ui,interface,mono}");
 @source inline("rounded-{xs,sm,tool,md,lg,xl,full}");
 @source inline("shadow-{card,card-ring,card-ring-strong,raised,focus-night}");

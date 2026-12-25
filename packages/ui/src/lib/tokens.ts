@@ -193,6 +193,7 @@ export const text: readonly TextToken[] = [
   { label: 'Body', name: 'body', size: 16, lineHeight: 24, font: 'body', weight: 400 },
   { label: 'Label', name: 'label', size: 14, lineHeight: 20, font: 'body', weight: 400 },
   { label: 'Caption', name: 'caption', size: 12, lineHeight: 16.8, font: 'body', weight: 400 },
+  { label: 'Badge', name: 'badge', size: 10, lineHeight: 16, font: 'body', weight: 700 },
   { label: 'Data', name: 'mono', size: 14, lineHeight: 20, font: 'mono', weight: 400 },
 ]
 

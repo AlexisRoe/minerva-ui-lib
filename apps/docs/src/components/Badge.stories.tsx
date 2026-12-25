@@ -15,7 +15,7 @@ const meta = preview.meta({
 async function check(canvasElement: HTMLElement): Promise<void> {
   for (const badge of within(canvasElement).getAllByText('In quarantine')) {
     await expect(badge.tagName).toBe('SPAN')
-    await expect(getComputedStyle(badge).fontSize).toBe('12px')
+    await expect(getComputedStyle(badge).fontSize).toBe('10px')
   }
 }
 

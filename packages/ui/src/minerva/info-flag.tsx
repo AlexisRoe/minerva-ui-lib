@@ -15,7 +15,7 @@ export function InfoFlag({ className, ...props }: InfoFlagProps): ReactElement {
     <span
       data-slot="info-flag"
       className={cn(
-        'inline-flex w-fit shrink-0 items-center rounded-sm bg-info-flag px-2 py-0.5 font-body text-caption font-bold tracking-wide whitespace-nowrap uppercase text-info-flag-foreground',
+        'inline-flex w-fit shrink-0 items-center rounded-sm bg-info-flag px-1.5 py-px font-body text-badge font-bold tracking-wide whitespace-nowrap uppercase text-info-flag-foreground',
         className,
       )}
       {...props}

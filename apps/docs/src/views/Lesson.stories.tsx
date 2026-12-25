@@ -27,10 +27,10 @@ const topics = [
 const View = () => (
   <PageFrame current="/lessons/sender-address" width="narrow" trail={{ label: 'Lessons', href: '/lessons', here: 'Sender addresses' }}>
     <div className="flex flex-col items-start gap-4">
+      <InfoFlag>New lesson</InfoFlag>
       <Heading level={1} size="h3">
         How to read a sender address
       </Heading>
-      <InfoFlag>New lesson</InfoFlag>
       <Text>Three steps, about two minutes. This lesson is new.</Text>
     </div>
     <ol className="list-none">
@@ -52,11 +52,10 @@ const View = () => (
       <Heading level={2} size="title" id="topics">
         More topics
       </Heading>
-      {/* The tiles are white, so on the white content card they stand on a quiet frame. */}
-      <ul className="grid list-none grid-cols-2 gap-2 rounded-xl bg-muted p-2 sm:grid-cols-3">
+      <ul className="grid list-none grid-cols-2 gap-4 sm:grid-cols-3">
         {topics.map(({ name, href, Icon }) => (
           <li key={name} className="grid">
-            <TopicTile href={href} className="rounded-md">
+            <TopicTile href={href}>
               <TopicTileIcon>
                 <Icon size={20} />
               </TopicTileIcon>

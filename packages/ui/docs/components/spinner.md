@@ -43,8 +43,8 @@ Every other `<span>` prop is passed on. The colour is that of the text around it
 ## What must stay as it is, and why?
 
 - With words beside it, hide it with `aria-hidden="true"`, or people hear it twice.
-- When it takes long, add words that can be seen. With reduced motion the circle stands still, so the words are what tells people to wait.
-- When it fails, replace it with an `Alert`. Never let it turn forever.
+- When it takes long, add words that can be seen. With reduced motion the squares stand still, so the words are what tells people to wait.
+- When it fails, replace it with an `Alert`. Never let it run forever.
 
 ## Keyboard and screen reader
 

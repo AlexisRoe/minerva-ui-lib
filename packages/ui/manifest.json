@@ -3986,9 +3986,9 @@
             },
             {
               "name": "align",
-              "type": "'center' | 'start'",
-              "default": "'center'",
-              "description": "`center` for a band of a website. `start` where the content below starts at the left edge too, such as a list."
+              "type": "'start' | 'center'",
+              "default": "'start'",
+              "description": "`start` lines up with the content below. `center` is for a band that stands alone."
             },
             {
               "name": "children",
@@ -6888,6 +6888,14 @@
       "class": "text-caption",
       "value": "12px / 16.8px, weight 400, body",
       "role": "Caption"
+    },
+    {
+      "name": "badge",
+      "kind": "text",
+      "variable": "--text-badge",
+      "class": "text-badge",
+      "value": "10px / 16px, weight 700, body",
+      "role": "Badge"
     },
     {
       "name": "mono",

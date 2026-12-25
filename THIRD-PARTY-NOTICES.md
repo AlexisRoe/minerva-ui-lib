@@ -34,7 +34,6 @@ Interface icons come from Lucide, through the `lucide-react` dependency, which s
 | `Check`, `ChevronDown`, `X` | `Combobox` |
 | `Check`, `ChevronRight` | `DropdownMenu`, `ContextMenu` |
 | `Check`, `ChevronDown`, `ChevronUp` | `Select` |
-| `LoaderCircle` | `Spinner` |
 | `CircleAlert` | `AppErrorBoundary`, `createRouter` (error page) |
 | `FileQuestionMark` | `createRouter` (not-found page) |
 | `ArrowLeft`, `ArrowRight`, `Bell`, `BookOpen`, `Calendar`, `Check`, `ChevronDown`, `ChevronLeft`, `ChevronRight`, `CircleAlert`, `CircleQuestionMark`, `Clock`, `Copy`, `DoorOpen`, `Ellipsis`, `ExternalLink`, `Flag`, `Globe`, `Inbox`, `Info`, `KeyRound`, `Laptop`, `Link`, `ListFilter`, `Mail`, `MailOpen`, `MailWarning`, `Menu`, `Palette`, `Paperclip`, `Pencil`, `Plus`, `RefreshCw`, `Search`, `Settings`, `Trash2`, `Undo2`, `Usb`, `User`, `Users`, `X` | Exported from `minerva-ui-lib/icons`, as `CheckIcon` for `Check` and `TrashIcon` for `Trash2` |
