@@ -164,6 +164,14 @@ export const uiDe: UiStrings = {
     clear: 'Suche leeren',
   },
   security: {
+    code: {
+      mark: 'Beleg',
+      more: 'Mehr zeigen',
+      search: 'Alle {{lines, number}} Zeilen durchsuchen',
+      found: 'Zeile {{line}}, {{at, number}} von {{of, number}}',
+      copied: 'Kopiert, mit funktionierenden Adressen.',
+      part: 'Zeilen: {{shown, number}} von {{total, number}}',
+    },
     hidden: {
       label: 'Verstecktes Zeichen: {{name}}',
       names: {

@@ -1,0 +1,13 @@
+import { Markdown, Meta, Stories } from '@storybook/addon-docs/blocks'
+import doc from '../../../../packages/ui/docs/components/code-editor-view.md?raw'
+import * as stories from './CodeEditorView.stories.tsx'
+
+<Meta of={stories} />
+
+{/* One source for people and agents (spec 10.3): this page renders the shipped Markdown. */}
+
+<Markdown>{doc}</Markdown>
+
+## Examples
+
+<Stories title={null} />

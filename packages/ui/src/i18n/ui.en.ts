@@ -210,6 +210,19 @@ export const uiEn = {
     clear: 'Clear search',
   },
   security: {
+    code: {
+      /** After the number of a marked line, for screen readers. */
+      mark: 'evidence',
+      more: 'Show more',
+      /** The search field of a long text. The search of the browser would miss lines. */
+      search: 'Search all {{lines, number}} lines',
+      /** What the search is at: the number of the line, then which one of all it found. */
+      found: 'Line {{line}}, {{at, number}} of {{of, number}}',
+      /** After people copied lines: the addresses in them still open. */
+      copied: 'Copied, with working addresses.',
+      /** How many lines are printed, shown, copied or found, where that is not all of them. */
+      part: 'Lines: {{shown, number}} of {{total, number}}',
+    },
     hidden: {
       /** Read by screen readers and shown on hover for each marker in untrusted text. */
       label: 'Hidden character: {{name}}',

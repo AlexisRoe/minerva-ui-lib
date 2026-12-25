@@ -166,6 +166,14 @@ export const uiEs: UiStrings & { readonly activityCalendar: { readonly reports_m
     clear: 'Borrar la búsqueda',
   },
   security: {
+    code: {
+      mark: 'prueba',
+      more: 'Mostrar más',
+      search: 'Buscar en las {{lines, number}} líneas',
+      found: 'Línea {{line}}, {{at, number}} de {{of, number}}',
+      copied: 'Copiado, con direcciones que funcionan.',
+      part: 'Líneas: {{shown, number}} de {{total, number}}',
+    },
     hidden: {
       label: 'Carácter oculto: {{name}}',
       names: {

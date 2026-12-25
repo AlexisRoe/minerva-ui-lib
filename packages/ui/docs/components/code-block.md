@@ -8,6 +8,7 @@ Several lines of technical text, such as the headers of an email, a DNS record o
 
 - One value inside a sentence: `Code`.
 - Names with their values, such as sender and date: `DescriptionList`.
+- Raw email headers, source code or a log with line numbers, marks or many lines: `CodeEditorView`. It also treats every line as hostile by itself.
 - The text of an email that people should read: `UntrustedText` in a `Card`.
 
 ## How do I import it?
