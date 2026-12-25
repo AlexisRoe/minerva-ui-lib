@@ -69,6 +69,8 @@ export const Comparison = meta.story({
     await expect(slider).toHaveAttribute('aria-valuetext', 'January 2026: This year 18, Last year 12.')
     await expect(canvas.getByText('January 2026: This year 18, Last year 12.')).toBeVisible()
 
+    await fireEvent.change(slider, { target: { value: '11' } })
+
     await userEvent.tab()
     const button = canvas.getByRole('button', { name: 'Show the numbers' })
     await expect(button).toHaveFocus()
@@ -77,6 +79,7 @@ export const Comparison = meta.story({
     await expect(within(table).getAllByRole('row')).toHaveLength(13)
     await expect(within(table).getByRole('row', { name: /December 2026/ })).toHaveTextContent('December 20263618')
     await userEvent.keyboard('{Enter}')
+    button.blur()
     await expect(canvasElement.querySelectorAll('[data-slot=chart-line]')).toHaveLength(2)
   },
 })
@@ -126,6 +129,7 @@ export const Bars = meta.story({
   play: async ({ canvas, canvasElement }) => {
     await fireEvent.change(canvas.getByRole('slider'), { target: { value: '0' } })
     await expect(canvas.getByRole('slider')).toHaveAttribute('aria-valuetext', 'July 2026: 70.')
+    await fireEvent.change(canvas.getByRole('slider'), { target: { value: '5' } })
     await expect(canvasElement.querySelectorAll('[data-slot=chart-bar]')).toHaveLength(6)
   },
 })
@@ -195,6 +199,8 @@ export const Kinds = meta.story({
     await fireEvent.change(first, { target: { value: '0' } })
     await expect(first).toHaveAttribute('aria-valuetext', 'January 2026: 4.')
     await expect(third).toHaveAttribute('aria-valuetext', 'January 2026: 2.')
+    await fireEvent.change(first, { target: { value: '11' } })
+    first.blur()
   },
 })
 

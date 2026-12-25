@@ -254,7 +254,8 @@ function useModel({ points, datasets, format }: Pick<ChartPoints, 'points' | 'fo
   const plain = new Intl.NumberFormat(language, format)
   // 1.7e308 has 309 digits.
   const huge = new Intl.NumberFormat(language, { ...format, notation: 'scientific' })
-  const compact = new Intl.NumberFormat(language, { notation: 'compact', ...format })
+  const compact = new Intl.NumberFormat(language, { notation: 'compact', ...format, unitDisplay: 'short' })
+  const short = new Intl.NumberFormat(language, { ...format, unitDisplay: 'short' })
   const writeNumber = (value: number): string => (Math.abs(value) >= 1e15 ? huge : plain).format(value)
   const write = (value: number | null | undefined): string => (value === null || value === undefined ? t('chart.noValue') : writeNumber(value))
   const say: Model['say'] = (at, chosen = rows, goal) => {
@@ -272,7 +273,7 @@ function useModel({ points, datasets, format }: Pick<ChartPoints, 'points' | 'fo
     rows,
     filled: rows.some(({ values }) => values.some((value) => value !== null)),
     write,
-    writeShort: (value) => (Math.abs(value) >= 1e4 && Math.abs(value) < 1e15 ? compact.format(value) : writeNumber(value)),
+    writeShort: (value) => (Math.abs(value) >= 1e15 ? huge : Math.abs(value) >= 1e4 ? compact : short).format(value),
     say,
   }
 }
@@ -320,7 +321,7 @@ function Mark({ look, x, y, size = 1 }: { look: Look; x?: string; y?: number | s
   const { fill, shape, edge } = paints[look]
   return (
     <svg aria-hidden="true" data-slot="chart-mark" data-look={look} x={x} y={y} className="overflow-visible">
-      <path d={shape} transform={`scale(${size})`} strokeWidth={2 / size} className={cn(fill, edge ? inkLine : gap)} />
+      <path d={shape} transform={`scale(${size})`} strokeWidth={2 / size} className={cn(fill, edge ? inkLine : `${gap} [paint-order:stroke]`)} />
     </svg>
   )
 }
@@ -556,16 +557,20 @@ function Sentence({ children }: { children: string }): ReactElement {
   )
 }
 
-/** Lines across the drawing with their figures, and the line of zero. */
+/** Lines across the drawing with their figures, and the line of zero. The reading line keeps away from the figures. */
 function Grid({
   scale,
   ticks,
   model,
+  x = 0,
   avoid,
 }: {
   scale: Scale
   ticks: readonly number[]
   model: Model
+  /** Where the figures start, in pixels. */
+  x?: number
+  /** Where the words of the goal stand, from top to bottom. */
   avoid?: readonly [number, number] | undefined
 }): ReactElement {
   const y = (value: number): number => round(PLOT.height * (1 - scale.share(value)))
@@ -578,7 +583,13 @@ function Grid({
           <g key={value}>
             <line x1="0" x2="100%" y1={line} y2={line} className="stroke-border-quiet forced-colors:stroke-[GrayText]" />
             {!covered && (
-              <text x="0" y={line} dy="-5" className="fill-muted-foreground font-mono text-caption forced-colors:fill-[CanvasText]">
+              <text
+                x={x}
+                y={line}
+                dy="-5"
+                strokeWidth="4"
+                className={cn('fill-muted-foreground font-mono text-caption [paint-order:stroke] forced-colors:fill-[CanvasText] print:stroke-none', gap)}
+              >
                 {model.writeShort(value)}
               </text>
             )}
@@ -612,10 +623,11 @@ export function LineChart({ points, pointName, datasets, goal, format, sentence,
     const x = (at: number): string => `${across(at, count)}%`
     const text = sentence ? plainSentence(sentence(index)) : model.say(index, rows, target ?? undefined)
 
-    // Two names fit beside their lines. More of them stand in a column, or in a key where it is narrow.
-    const column = rows.length > 2
+    // Two short names fit beside their lines. Others would cover them, so they stand in a column, or in a key where it is narrow.
+    const column = rows.length > 2 || (rows.length === 2 && rows.some(({ name }) => plainName(name).length > SHORT_NAME))
     const marked = rows.filter(({ look }) => look !== 'earlier').length > 1
-    const tail = Math.max(2, Math.ceil(count * 0.35))
+    // The points that a name can lie over. A figure alone is shorter.
+    const tail = Math.max(2, Math.ceil(count * (rows.length === 1 ? 0.2 : 0.5)))
     const ends = rows.map(({ values }) => y(values.findLast((value) => value !== null) ?? 0))
     const places = column
       ? spread(
@@ -630,10 +642,18 @@ export function LineChart({ points, pointName, datasets, goal, format, sentence,
     return (
       <div className="flex flex-col gap-3">
         {rows.length > 1 && <Key rows={rows} className={column ? '@md/chart:hidden print:flex' : 'hidden print:flex'} />}
-        <div className={cn('grid', column && '@md/chart:grid-cols-[minmax(0,1fr)_minmax(0,14rem)]')}>
+        <div className={cn('grid', column && '@md/chart:grid-cols-[minmax(0,1fr)_minmax(0,14rem)] @2xl/chart:grid-cols-[minmax(0,1fr)_minmax(0,16rem)]')}>
           <div dir="ltr" className={cn(box, 'h-64')}>
             <svg aria-hidden="true" width="100%" height="100%" className="block overflow-visible">
               <svg aria-hidden="true" y={PLOT.above} height={PLOT.height} className="overflow-visible">
+                <line
+                  data-slot="chart-reading-line"
+                  x1={x(index)}
+                  x2={x(index)}
+                  y1="0"
+                  y2={PLOT.height}
+                  className="stroke-muted-foreground forced-colors:stroke-[CanvasText] print:hidden"
+                />
                 <Grid
                   scale={scale}
                   ticks={ticksOf(scale, isWhole(model, format, target === null ? [] : [target])).filter((value) => value !== target)}
@@ -648,14 +668,6 @@ export function LineChart({ points, pointName, datasets, goal, format, sentence,
                     </Label>
                   </>
                 )}
-                <line
-                  data-slot="chart-reading-line"
-                  x1={x(index)}
-                  x2={x(index)}
-                  y1="0"
-                  y2={PLOT.height}
-                  className="stroke-muted-foreground forced-colors:stroke-[CanvasText] print:hidden"
-                />
                 {/* The first dataset is the most important one, so it is drawn last and lies on top. */}
                 {rows.toReversed().map(({ key, look, values }) => {
                   const { line, width, edge } = paints[look]
@@ -742,6 +754,9 @@ export function LineChart({ points, pointName, datasets, goal, format, sentence,
   )
 }
 
+/** How many letters a name beside its line may have: about a third of a narrow drawing. */
+const SHORT_NAME = 16
+
 /** From the top of a label to the middle of its words. */
 const NAME_MIDDLE = 10
 
@@ -765,7 +780,9 @@ function Bars({
   marks?: string | undefined
 }): ReactElement {
   const slot = 100 / model.points.length
-  const group = slot * 0.76
+  // A few bars do not become blocks.
+  const group = Math.min(slot * 0.76, 12 * rows.length)
+  const margin = (slot - group) / 2
   const width = group / rows.length
   const zero = height * (1 - scale.share(0))
   return (
@@ -777,7 +794,7 @@ function Bars({
             if (value === null) return null
             const { fill, edge } = paints[row.look]
             const top = height * (1 - scale.share(value))
-            const left = at * slot + slot * 0.12 + order * width
+            const left = at * slot + margin + order * width
             return (
               <g key={row.key}>
                 <rect
@@ -802,10 +819,10 @@ function Bars({
       ))}
       <rect
         data-slot="chart-reading-line"
-        x={`${round(index * slot + slot * 0.12)}%`}
-        y={height}
+        x={`${round(index * slot + margin)}%`}
+        y={height + 3}
         width={`${round(group)}%`}
-        height="4"
+        height="3"
         className={cn('print:hidden', paints.first.fill)}
       />
     </>
@@ -832,10 +849,11 @@ export function BarChart({ points, pointName, datasets, format, sentence, number
     return (
       <div className="flex flex-col gap-3">
         {rows.length > 1 && <Key rows={rows} bar />}
-        <div dir="ltr" className={cn(box, 'h-64')}>
+        {/* A bar would cover the figures of the scale, so they have their own column. */}
+        <div dir="ltr" className={cn(box, 'ml-10 h-64')}>
           <svg aria-hidden="true" width="100%" height="100%" className="block overflow-visible">
             <svg aria-hidden="true" y={PLOT.above} height={PLOT.height} className="overflow-visible">
-              <Grid scale={scale} ticks={ticksOf(scale, isWhole(model, format))} model={model} />
+              <Grid scale={scale} ticks={ticksOf(scale, isWhole(model, format))} model={model} x={-40} />
               <Bars model={model} rows={rows} scale={scale} height={PLOT.height} index={index} marks={marksFor(rows.length * count)} />
               <Axis points={model.points} />
             </svg>
@@ -889,7 +907,7 @@ export function SmallMultiples({ points, pointName, datasets, format, numbersOpe
               </Text>
               <div className={count < 6 ? 'w-full max-w-32' : 'w-full'}>
                 <div dir="ltr" className={box}>
-                  <svg aria-hidden="true" width="100%" height={SMALL + 4} className="block overflow-visible">
+                  <svg aria-hidden="true" width="100%" height={SMALL + 6} className="block overflow-visible">
                     <line x1="0" x2="100%" y1={zero} y2={zero} className="stroke-border forced-colors:stroke-[CanvasText]" />
                     <Bars model={model} rows={[row]} scale={scale} height={SMALL} index={index} />
                   </svg>
@@ -897,7 +915,7 @@ export function SmallMultiples({ points, pointName, datasets, format, numbersOpe
                 </div>
                 <div aria-hidden="true" className="flex justify-between gap-2 pt-1 font-body text-caption">
                   <span className="truncate">{plainName(model.points[0]?.short)}</span>
-                  {count > 1 && <span className="truncate">{plainName(model.points.at(-1)?.short)}</span>}
+                  {count > 1 && <span className="max-w-1/2 shrink-0 truncate">{plainName(model.points.at(-1)?.short)}</span>}
                 </div>
               </div>
             </li>

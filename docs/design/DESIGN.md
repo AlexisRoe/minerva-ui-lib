@@ -268,6 +268,15 @@ No email looks safer than it is: "Safe to release" is a sentence without a colou
 
 **The words carry the verdict, the colour helps to find it.** A coloured badge always says its state, such as "Suspicious", and the reason stands beside it. The backend decides the state; the page never works it out from the content of an email.
 
+### Colour in charts
+
+A chart is the one place where these colours also tell things apart that have no state ([ADR 0047](../adr/0047-colours-tell-datasets-apart.md)).
+
+- **One dataset is always black.** An earlier period to compare with is grey. A goal is a dashed line.
+- **Two to six datasets** take the colours in a fixed order. Each also has its own mark and its name, because many people cannot tell some of these colours apart.
+- **A chart about states** uses the colour of each state, and no other colours.
+- **More than six** are a table, or one small drawing for each kind.
+
 ### Choose the ground
 
 There are two, light and dark. In code they are called `paper` and `night`. The person or the system decides, not the content of the page. It belongs to a whole view.
@@ -434,6 +443,7 @@ Every component has a page with its variants, rules and states in [`packages/ui/
 | Compare many things | `Table` | A grid of cards |
 | Read the facts of one thing | `DescriptionList` | `Table` |
 | Understand one figure | `StatCard` | `FeatureCard` |
+| See how figures change, or compare them | `LineChart`, `BarChart` or `SmallMultiples` in a `ChartFigure`, `Bar` in a table | A chart package, a pie |
 | Learn that something went wrong | `Alert` in the page, `Field` error at a field | `Toast` |
 | See that there is nothing | `EmptyState`: say what is true, offer one next step | An empty page |
 | Read anything from an email | `UntrustedText`, `UntrustedUrl`, `UntrustedEmailAddress`, `EmailSummaryCard` | Plain text or HTML |

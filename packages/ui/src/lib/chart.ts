@@ -64,12 +64,14 @@ export interface Scale {
 }
 
 const STEPS = [1, 2, 4, 6, 8, 10]
+/* From 10 on, the half of these is a whole number too. */
+const FINE_STEPS = [1, 1.2, 1.6, 2, 3, 4, 5, 6, 8, 10]
 
 /** The next round figure whose half is round too. */
 function roundUp(value: number): number {
   const power = 10 ** Math.floor(Math.log10(value))
   // The tolerance absorbs figures such as 0.6000000000000001.
-  const round = (STEPS.find((step) => step * power >= value * (1 - 1e-9)) ?? 10) * power
+  const round = ((value > 10 ? FINE_STEPS : STEPS).find((step) => step * power >= value * (1 - 1e-9)) ?? 10) * power
   return Number.isFinite(round) && round > 0 ? round : value
 }
 

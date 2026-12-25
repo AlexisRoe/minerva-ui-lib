@@ -26,7 +26,9 @@ describe('the scale', () => {
     [0.6000000000000001, 0.6],
     [1, 1],
     [9.5, 10],
-    [101, 200],
+    [11, 12],
+    [23, 30],
+    [101, 120],
     [5e-324, 5e-324],
   ])('rounds %d up to %d', (value, max) => {
     expect(scaleOf([value]).max).toBeCloseTo(max)
