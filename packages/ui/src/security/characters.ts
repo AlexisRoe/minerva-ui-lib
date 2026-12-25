@@ -76,6 +76,7 @@ const CONTROL = /\p{Cc}/u
 const FORMAT = /\p{Cf}/u
 const SURROGATE = /\p{Cs}/u
 const PICTOGRAPH = /\p{Extended_Pictographic}/u
+const VARIATION_SELECTOR = /\p{Variation_Selector}/u
 
 /**
  * Tells a character that readers cannot see from one they can. Returns the name of its marker, or
@@ -95,6 +96,20 @@ export function hiddenName(char: string, previous: string | undefined, next: str
   if (FORMAT.test(char)) return 'format'
   if (SURROGATE.test(char)) return 'invalid'
   return undefined
+}
+
+/**
+ * Finds the characters of a text that a reader would miss if they were left out without a word:
+ * those with a marker, and variation selectors. `UntrustedText` passes the selectors on, because they
+ * only change how the character before them is drawn. After an emoji they are part of it.
+ * @param text - the text as it arrived
+ */
+export function hiddenCharacters(text: string): string[] {
+  return Array.from(text).filter((char, index, chars) => {
+    const previous = chars[index - 1]
+    if (VARIATION_SELECTOR.test(char)) return !(previous && PICTOGRAPH.test(previous))
+    return hiddenName(char, previous, chars[index + 1]) !== undefined
+  })
 }
 
 /**

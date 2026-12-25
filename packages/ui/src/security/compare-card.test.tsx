@@ -191,6 +191,14 @@ describe('CompareCard with hostile text', () => {
     expect(card({ kind: 'url', value: start + end, parts: two(start, end) })).not.toContain('<dl')
   })
 
+  it('says that hidden characters were left out of a web address, and shows no split', () => {
+    const domain = ['north', 'wind.example/'].join('\u200B')
+    const html = card({ kind: 'url', value: `https://${domain}`, parts: two('https://', domain) })
+    expect(html).toContain('This address contained hidden characters. They are left out here.')
+    expect(html).not.toContain('<dl')
+    expect(seen(html)).toBe('The copyhttps://northwind.example/')
+  })
+
   it('keeps right-to-left letters before the @ from moving the domain in a part', () => {
     const html = card({ value: '\u05D0\u05D1@mail.parcels.example', parts: two('\u05D0\u05D1@mail.', 'parcels.example') })
     // Two isolated pieces, in one that reads left to right.

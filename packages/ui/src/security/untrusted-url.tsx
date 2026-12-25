@@ -57,7 +57,7 @@ export function UntrustedUrl(props: UntrustedUrlProps): ReactElement {
   const { t } = useTranslation('ui')
   const [copyState, setCopyState] = useState<CopyState>('idle')
   const value = typeof url === 'string' ? url : String(url ?? '')
-  const { parts, punycode, defanged } = analyseUrl(value)
+  const { parts, punycode, hiddenLeftOut, defanged } = analyseUrl(value)
 
   // Not an address with a host, such as `javascript:alert(1)`: shown as untrusted text, no button.
   if (!parts || defanged === undefined) {
@@ -109,6 +109,7 @@ export function UntrustedUrl(props: UntrustedUrlProps): ReactElement {
         </span>
       )}
       {punycode && <Note slot="untrusted-url-note">{t('security.url.punycode')}</Note>}
+      {hiddenLeftOut && <Note slot="untrusted-url-note">{t('security.url.hiddenLeftOut')}</Note>}
       {copyable && (
         <span className="flex flex-wrap items-center gap-2">
           <Button variant="ghost" data-slot="untrusted-url-copy" onClick={copy}>

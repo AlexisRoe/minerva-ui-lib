@@ -40,8 +40,9 @@ What it shows:
 
 - **The real host**, emphasised, as the browser's URL parser reads it. In `https://login.example.com@evil.example/`, `evil.example` is emphasised and the text before `@` is shown muted.
 - **Punycode** for a non-ASCII host, with the note "International address, shown in its coded form (Punycode)."
-- **Hidden characters** in the path as markers, as in `UntrustedText`.
-- **Not a web address**, such as `javascript:alert(1)`: shown as untrusted text, with no button.
+- **Hidden characters** in the path in their coded form, such as `%E2%80%8B` for a zero-width space.
+- **A note about hidden characters that are missing.** The browser drops some of them, such as a zero-width space in the domain, or a tab or line break anywhere. The address stands here without them, with the note "This address contained hidden characters. They are left out here." Spaces and line breaks around the address don't count.
+- **Not a web address**, such as `javascript:alert(1)`: shown as untrusted text, with hidden characters as markers and with no button.
 
 The copy button copies a defanged form, `hxxps://example[.]com/path`, so pasting it into a ticket or chat makes no working link. A status line says whether copying worked.
 
@@ -56,10 +57,12 @@ State attribute on the root: `data-punycode`.
 
 - Never wrap it in a link or make it clickable. An address from an email is evidence, not a destination.
 - Keep Punycode. A look-alike host cannot pass as the real one in its coded form.
+- The notes state facts. They have no warning colour and don't say that an address is dangerous.
 - Show the backend's finding beside the address, not a verdict of your own.
 
 ## Keyboard and screen reader
 
 - Tab reaches the copy button. Enter or Space copies.
 - The result is read from a status region: "Copied in a form that does not open as a link."
+- The notes are read after the address and before the button.
 - The address itself takes no focus.
