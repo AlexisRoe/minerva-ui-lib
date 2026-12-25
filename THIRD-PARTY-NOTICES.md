@@ -66,6 +66,38 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
+## Calendar
+
+`Calendar` and the date pickers use `react-day-picker` 10.0.3, which brings `date-fns` 4.4.0 and `@date-fns/tz` 1.5.0. All three are dependencies, not copies, and each ships its own licence. An app that bundles a date picker ships their code, so their notices are repeated here. All are MIT:
+
+| Package | Copyright | Source |
+| --- | --- | --- |
+| `react-day-picker` | Copyright (c) 2014-2026 Giampaolo Bellavite <io@gpbl.dev> and contributors | https://github.com/gpbl/react-day-picker |
+| `date-fns` | Copyright (c) 2021 Sasha Koss and Lesha Koss https://kossnocorp.mit-license.org | https://github.com/date-fns/date-fns |
+| `@date-fns/tz` | Copyright © 2024 Sasha Koss | https://github.com/date-fns/tz |
+
+```
+MIT License
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
 ## Component source
 
 Components whose source file says "Adapted from shadcn" started from shadcn/ui's `base-nova` source (shadcn CLI 4.24.1) and were adapted to Minerva's tokens (spec 6.1). The others are built on Base UI directly.

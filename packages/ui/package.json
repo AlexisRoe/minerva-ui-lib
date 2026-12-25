@@ -553,6 +553,7 @@
     "class-variance-authority": "catalog:",
     "clsx": "catalog:",
     "lucide-react": "catalog:",
+    "react-day-picker": "catalog:",
     "tailwind-merge": "catalog:"
   },
   "devDependencies": {
