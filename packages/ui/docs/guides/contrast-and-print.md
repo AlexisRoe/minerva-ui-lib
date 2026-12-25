@@ -29,6 +29,7 @@ What the library does:
 
 - The sidebar, the links and actions of `SiteNav`, `BottomNav`, `SkipLink` and toasts are left out.
 - An application prints its whole content, not only the part in view.
+- `ActionBar` keeps its message, such as "2 changes are not saved", and loses its actions.
 - A table repeats its head on each page. Rows, cards, alerts and figures are not cut in two.
 - Fills stay, so white words on black can be read.
 
