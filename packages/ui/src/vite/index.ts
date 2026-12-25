@@ -1,5 +1,5 @@
 import { randomBytes } from 'node:crypto'
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { appendFileSync, closeSync, existsSync, mkdirSync, openSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
@@ -117,9 +117,16 @@ export function findLongLivedAssetRules(rules: CloudflareRules | undefined, asse
 }
 
 /** Keeps source maps out of the upload, and leaves what the app ignores itself. */
-function withoutSourceMaps(existing: string): string {
-  if (existing.split(/\r?\n/).includes(SOURCE_MAPS)) return existing
-  return `${existing}${existing === '' || existing.endsWith('\n') ? '' : '\n'}${SOURCE_MAPS}\n`
+function ignoreSourceMaps(file: string): void {
+  // Read and extend through one handle, so the file cannot change between the two.
+  const handle = openSync(file, 'a+')
+  try {
+    const existing = readFileSync(handle, 'utf8')
+    if (existing.split(/\r?\n/).includes(SOURCE_MAPS)) return
+    appendFileSync(handle, `${existing === '' || existing.endsWith('\n') ? '' : '\n'}${SOURCE_MAPS}\n`)
+  } finally {
+    closeSync(handle)
+  }
 }
 
 function securityPlugin(options: MinervaConfigOptions): Plugin {
@@ -190,8 +197,7 @@ function securityPlugin(options: MinervaConfigOptions): Plugin {
       // Cloudflare reads these two from the folder it publishes, and does not publish them.
       mkdirSync(outDir, { recursive: true })
       writeFileSync(resolve(outDir, '_headers'), cloudflareFile)
-      const ignore = resolve(outDir, '.assetsignore')
-      writeFileSync(ignore, withoutSourceMaps(existsSync(ignore) ? readFileSync(ignore, 'utf8') : ''))
+      ignoreSourceMaps(resolve(outDir, '.assetsignore'))
     },
   }
 }
