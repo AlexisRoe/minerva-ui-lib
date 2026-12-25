@@ -150,10 +150,14 @@ describe('protections', () => {
     write('src/a.tsx', ignore('lint/security/noDangerouslySetInnerHtml'))
     write('src/b.ts', ignore('lint/security/noSecrets') + ignore('lint/style/useTemplate'))
     write('src/c.ts', ignore('lint'))
+    write('src/d.ts', ignore('lint/plugin'))
+    write('src/e.ts', ignore('lint/plugin/known-secrets'))
     expect(await problems()).toEqual([
       expect.stringContaining('src/a.tsx ignores security/noDangerouslySetInnerHtml'),
       expect.stringContaining('src/b.ts ignores security/noSecrets'),
       expect.stringContaining('src/c.ts ignores every lint rule'),
+      expect.stringContaining('src/d.ts ignores plugin'),
+      expect.stringContaining('src/e.ts ignores plugin/known-secrets'),
     ])
   })
 })

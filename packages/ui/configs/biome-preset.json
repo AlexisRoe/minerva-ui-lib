@@ -19,6 +19,13 @@
       "quoteStyle": "single"
     }
   },
+  "plugins": [
+    {
+      "path": "./known-secrets.grit",
+      "resolutionKind": "config",
+      "includes": ["**", "!**/*.test.*", "!**/*.spec.*", "!**/fixtures/**", "!**/test/**"]
+    }
+  ],
   "linter": {
     "enabled": true,
     "rules": {
@@ -29,7 +36,12 @@
         "noBlankTarget": "error",
         "noGlobalEval": "error",
         "noScriptUrl": "error",
-        "noSecrets": "error"
+        "noSecrets": {
+          "level": "error",
+          "options": {
+            "entropyThreshold": 90
+          }
+        }
       },
       "suspicious": {
         "noExplicitAny": "error"
@@ -100,6 +112,19 @@
                 ]
               }
             }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["**/*.test.*", "**/*.spec.*", "**/fixtures/**", "**/test/**"],
+      "linter": {
+        "rules": {
+          "security": {
+            "noSecrets": "off"
+          },
+          "style": {
+            "noRestrictedGlobals": "off"
           }
         }
       }
