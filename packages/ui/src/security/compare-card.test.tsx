@@ -39,17 +39,14 @@ const PAYLOAD = 'alert(1)'
 const IMG = `<img src=x onerror=${PAYLOAD}>`
 const SCRIPT = `<script>${PAYLOAD}</script>`
 
-/** What a reader sees: no names of markers, notes or tags. */
+const ENTITIES: Record<string, string> = { '&lt;': '<', '&gt;': '>', '&quot;': '"', '&#x27;': "'", '&amp;': '&' }
+
+/** What a reader sees: the text behind each tag, without the names of markers and the notes. */
 const seen = (html: string): string =>
-  html
-    .replace(/<span class="sr-only">[^<]*<\/span>/g, '')
-    .replace(/<span data-slot="untrusted-(?:email-address|url)-note".*$/s, '')
-    .replace(/<[^>]*>/g, '')
-    .replaceAll('&lt;', '<')
-    .replaceAll('&gt;', '>')
-    .replaceAll('&quot;', '"')
-    .replaceAll('&#x27;', "'")
-    .replaceAll('&amp;', '&')
+  [...(html.split(/<span data-slot="untrusted-(?:email-address|url)-note"/)[0] ?? '').matchAll(/(<[^>]*>)([^<]*)/g)]
+    .map(([, tag, text]) => (tag?.includes('sr-only') ? '' : (text ?? '')))
+    .join('')
+    .replace(/&(?:lt|gt|quot|amp|#x27);/g, (entity) => ENTITIES[entity] ?? entity)
 
 /** The text of each part. Empty if the card shows no split. */
 const split = (html: string): string[] => [...html.matchAll(/<dd[^>]*>(.*?)<\/dd>/gs)].map(([, inner]) => seen(inner ?? ''))
