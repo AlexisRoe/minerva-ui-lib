@@ -180,6 +180,8 @@ dist/lib/contrast.d.mts
 dist/lib/contrast.mjs
 dist/lib/dedupe.d.mts
 dist/lib/dedupe.mjs
+dist/lib/label.d.mts
+dist/lib/label.mjs
 dist/lib/menu.d.mts
 dist/lib/menu.mjs
 dist/lib/merge-names.d.mts
