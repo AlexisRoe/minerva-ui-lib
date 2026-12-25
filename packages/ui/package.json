@@ -293,6 +293,10 @@
       "types": "./dist/minerva/insights.d.mts",
       "default": "./dist/minerva/insights.mjs"
     },
+    "./minerva/metrics-bar": {
+      "types": "./dist/minerva/metrics-bar.d.mts",
+      "default": "./dist/minerva/metrics-bar.mjs"
+    },
     "./minerva/metrics-row": {
       "types": "./dist/minerva/metrics-row.d.mts",
       "default": "./dist/minerva/metrics-row.mjs"

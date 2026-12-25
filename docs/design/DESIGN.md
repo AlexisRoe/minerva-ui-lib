@@ -447,6 +447,7 @@ Every component has a page with its variants, rules and states in [`packages/ui/
 | Understand one figure | `StatCard` | `FeatureCard` |
 | See whether a figure rises or falls | `Insights` | `ChartFigure`, a green or red arrow |
 | Take in two to four figures before they read on | `MetricsRow` | A row of cards |
+| Picture how large one figure is | `MetricsComparison`, between things they know | The bare figure |
 | See how figures change, or compare them | `LineChart`, `BarChart` or `SmallMultiples` in a `ChartFigure`, `Bar` in a table | A chart package, a pie |
 | Learn that something went wrong | `Alert` in the page, `Field` error at a field | `Toast` |
 | See that there is nothing | `EmptyState`: say what is true, offer one next step | An empty page |
