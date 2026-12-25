@@ -34,6 +34,39 @@ describe('the guides in Storybook', () => {
   })
 })
 
+describe('the pages of hooks', () => {
+  const pages = readdirSync(new URL('hooks/', docs)).map((name) => name.replace('.md', ''))
+  const names = readdirSync(new URL('../src/hooks/', docs)).map((name) => name.replace('.ts', ''))
+  const stories = new URL('../apps/docs/src/hooks/', import.meta.url)
+
+  it('stand in the overview and in Storybook', () => {
+    const index = read('index.md')
+    const shown = readdirSync(stories)
+      .filter((name) => name.endsWith('.mdx'))
+      .map((name) => readFileSync(new URL(name, stories), 'utf8'))
+    expect(pages.filter((name) => !index.includes(`(hooks/${name}.md)`))).toEqual([])
+    expect(pages.filter((name) => !GUIDES[name]?.startsWith('Hooks/'))).toEqual([])
+    expect(pages.filter((name) => !shown.some((page) => page.includes(`docs/hooks/${name}.md?raw`)))).toEqual([])
+  })
+
+  it('have a demo for every hook', () => {
+    const code = readdirSync(stories)
+      .filter((name) => name.endsWith('.stories.tsx'))
+      .map((name) => readFileSync(new URL(name, stories), 'utf8'))
+      .join('\n')
+    const exported = (name: string): string => name.replace(/(?:^|-)([a-z])/g, (_, letter: string) => letter.toUpperCase())
+    expect(names).toHaveLength(25)
+    expect(names.filter((name) => !code.includes(`export const ${exported(name)} = `))).toEqual([])
+  })
+
+  it('name the source of the hooks, whose licence ships with the package', () => {
+    expect(pages.filter((name) => !read(`hooks/${name}.md`).includes('(https://github.com/uidotdev/usehooks)'))).toEqual([])
+    const adapted = names.filter((name) => readFileSync(new URL(`../src/hooks/${name}.ts`, docs), 'utf8').includes('uidotdev/usehooks'))
+    expect(adapted).toHaveLength(22)
+    expect(readFileSync(new URL('../THIRD-PARTY-NOTICES.md', import.meta.url), 'utf8')).toContain('Copyright (c) 2023 ui.dev')
+  })
+})
+
 describe('grading an agent', () => {
   it.each([
     ['<p className="text-[#c00]">', 'an arbitrary value instead of a token'],

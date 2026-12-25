@@ -1,0 +1,14 @@
+import { Markdown, Meta, Stories } from '@storybook/addon-docs/blocks'
+import doc from '../../../../packages/ui/docs/hooks/browser.md?raw'
+import { withStorybookLinks } from '../../.storybook/doc-links.ts'
+import * as stories from './Browser.stories.tsx'
+
+<Meta of={stories} />
+
+{/* One source for people and agents: this page renders the shipped Markdown. */}
+
+<Markdown>{withStorybookLinks(doc)}</Markdown>
+
+## Try them
+
+<Stories title={null} />

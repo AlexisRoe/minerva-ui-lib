@@ -143,6 +143,20 @@ async function useTheFoundation(page: Page): Promise<void> {
   await page.getByRole('button', { name: 'Quarantine email' }).click()
   await page.getByText('In quarantine.').waitFor()
 
+  // Hooks: a saved file, a held page and the clipboard work under the policy. The browser may refuse
+  // the clipboard; both answers are fine, but there must be one.
+  const saved = page.waitForEvent('download')
+  await page.getByRole('button', { name: 'Save as CSV' }).click()
+  const file = await saved
+  if (file.suggestedFilename() !== 'reports.csv') throw new Error(`useDownload saved "${file.suggestedFilename()}".`)
+  if (readFileSync(await file.path(), 'utf8') !== 'subject\nParcel waiting\n') throw new Error('useDownload saved something else.')
+  await page.getByRole('button', { name: 'Hold the page' }).click()
+  await page.waitForFunction(() => getComputedStyle(document.body).overflowY === 'hidden')
+  await page.getByRole('button', { name: 'Hold the page' }).click()
+  await page.waitForFunction(() => getComputedStyle(document.body).overflowY !== 'hidden')
+  await page.getByRole('button', { name: 'Copy number' }).click()
+  await page.locator('[data-copy=copied], [data-copy=failed]').waitFor()
+
   await page.getByRole('button', { name: 'Compact rows' }).click()
   await page.locator('ul[data-compact]').waitFor()
   if (!(await stored())?.includes('"compact":true')) throw new Error('The store did not keep its listed key.')

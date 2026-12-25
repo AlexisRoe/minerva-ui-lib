@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { cell, fillPage, type Part, propsMarkdown, readComment } from '../scripts/generate-props.ts'
+import { cell, fillHookPage, fillPage, type HookModule, hookMarkdown, type Part, propsMarkdown, readComment } from '../scripts/generate-props.ts'
 
 const button: Part = {
   name: 'Button',
@@ -24,6 +24,71 @@ describe('readComment', () => {
 
   it('reads an empty comment as no text', () => {
     expect(readComment('').text).toBe('')
+  })
+})
+
+describe('the comment of a function', () => {
+  it('keeps each argument apart, also over several lines', () => {
+    const { tags } = readComment('/**\n * Waits.\n * @param value - what\n * changes\n * @param delay - how long\n * @returns the value.\n */')
+    expect([...tags]).toEqual([
+      ['param value', 'what changes'],
+      ['param delay', 'how long'],
+      ['returns', 'the value.'],
+    ])
+  })
+})
+
+describe('hookMarkdown', () => {
+  const hook: HookModule = {
+    functions: [
+      {
+        name: 'useStep',
+        description: 'Counts.',
+        params: [
+          { name: 'first', type: 'number', fallback: '`0`', description: 'where it starts' },
+          { name: 'parse', type: 'A | B', fallback: '', description: 'reads it' },
+        ],
+        returns: { type: 'Step', description: 'the step.' },
+      },
+      { name: 'forget', description: 'Forgets it.', params: [], returns: undefined },
+    ],
+    shapes: [
+      { name: 'Step', description: 'One step.', renders: '', props: [{ name: 'at', type: 'number', fallback: 'required', description: 'The number.' }] },
+    ],
+    aliases: [{ name: 'Way', type: "'up' | 'down'", description: 'Where to.' }],
+  }
+
+  it('lists the arguments, the result, and everything else the module exports', () => {
+    expect(hookMarkdown(hook)).toBe(
+      [
+        '| Argument | Type | Default | What it does |\n| --- | --- | --- | --- |',
+        '| `first` | `number` | `0` | Where it starts |',
+        '| `parse` | `A \\| B` | optional | Reads it |\n',
+        '**Returns** `Step`: the step.\n',
+        '**`forget`:** Forgets it.\n',
+        "**`Way`:** Where to. Its type is `'up' | 'down'`.\n",
+        '**`Step`:** One step.\n',
+        '| Field | Type | What it does |\n| --- | --- | --- |',
+        '| `at` | `number` | The number. |',
+      ].join('\n'),
+    )
+  })
+
+  it('says so when a hook returns nothing', () => {
+    expect(hookMarkdown({ functions: [{ name: 'useHold', description: 'Holds.', params: [], returns: undefined }], shapes: [], aliases: [] })).toBe(
+      '**Returns** nothing.',
+    )
+  })
+
+  it('replaces only the block in a page', () => {
+    const filled = fillHookPage('Before\n\n<!-- hook: use-step -->\nold\n<!-- /hook -->\n\nAfter', (name) => {
+      expect(name).toBe('use-step')
+      return hook
+    })
+    expect(filled).toMatch(/^Before\n\n<!-- hook: use-step -->\n\n\| Argument/)
+    expect(filled).toMatch(/<!-- \/hook -->\n\nAfter$/)
+    expect(filled).not.toContain('old')
+    expect(fillHookPage(filled, () => hook)).toBe(filled)
   })
 })
 

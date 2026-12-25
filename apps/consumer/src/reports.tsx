@@ -4,6 +4,10 @@ import { Logo } from 'minerva-ui-lib/brand'
 import { Alert, AlertDescription, AlertTitle } from 'minerva-ui-lib/components/alert'
 import { Button } from 'minerva-ui-lib/components/button'
 import { toast } from 'minerva-ui-lib/components/toast'
+import { useCopyToClipboard } from 'minerva-ui-lib/hooks/use-copy-to-clipboard'
+import { useDownload } from 'minerva-ui-lib/hooks/use-download'
+import { useLockBodyScroll } from 'minerva-ui-lib/hooks/use-lock-body-scroll'
+import { useToggle } from 'minerva-ui-lib/hooks/use-toggle'
 import { InboxIcon } from 'minerva-ui-lib/icons'
 import { EmailSummaryCard } from 'minerva-ui-lib/minerva/email-summary-card'
 import { resetClientState } from 'minerva-ui-lib/store'
@@ -25,6 +29,33 @@ const email = {
   subject: 'invoice <img src=x onerror=alert(1)>',
   links: ['https://login.example.com@evil.example/reset'],
   attachments: [`invoice${override}fdp.exe`],
+}
+
+function Hold(): ReactElement {
+  useLockBodyScroll()
+  return <p>The page is held.</p>
+}
+
+/** Hooks that touch the clipboard, files and styles, which a strict policy could block. */
+function Hooks(): ReactElement {
+  const [state, copy] = useCopyToClipboard()
+  const download = useDownload()
+  const [held, toggleHeld] = useToggle()
+  return (
+    <div className="flex flex-wrap gap-2.5">
+      <Button variant="secondary" onClick={() => copy('4711')}>
+        Copy number
+      </Button>
+      <p data-copy={state}>Report 4711</p>
+      <Button variant="secondary" onClick={() => download('subject\nParcel waiting\n', 'reports.csv', 'text/csv')}>
+        Save as CSV
+      </Button>
+      <Button variant="secondary" aria-pressed={held} onClick={() => toggleHeld()}>
+        Hold the page
+      </Button>
+      {held && <Hold />}
+    </div>
+  )
 }
 
 export function Reports(): ReactElement {
@@ -76,6 +107,7 @@ export function Reports(): ReactElement {
       <Button variant="secondary" onClick={signOut}>
         {t('reports.signOut')}
       </Button>
+      <Hooks />
       <Link to="/">{t('nav.quarantine')}</Link>
     </main>
   )
