@@ -95,6 +95,84 @@ describe('analyseUrl', () => {
   })
 })
 
+describe('analyseUrl on hidden characters it leaves out', () => {
+  const DROPPED_IN_A_HOST = ['\u00AD', '\u200B', '\u2060', '\uFEFF', '\uFE0F', '\u{E0100}', '\u3164']
+  const DROPPED_ANYWHERE = ['\t', '\n', '\r']
+  const ZWSP = '\u200B'
+  /** Two Hindi letters held together by a joiner that the domain keeps. */
+  const JOINED = ['\u0915\u094D', '\u0937'].join('\u200D')
+
+  it.each([...DROPPED_IN_A_HOST, ...DROPPED_ANYWHERE])('reports %j in the domain, and shows the domain as before', (char) => {
+    for (const input of [
+      `https://exam${char}ple.com/`,
+      `https://${char}example.com/`,
+      `https://example.com${char}/`,
+      `https://a@exam${char}ple.com:8443/`,
+      `HTTPS:\\\\exam${char}ple.com/`,
+      `exam${char}ple.com`,
+    ]) {
+      const { parts, hiddenLeftOut } = analyseUrl(input)
+      // A line break is white space, so this one is no address without a scheme, and shown with a marker.
+      if (!parts) {
+        expect(DROPPED_ANYWHERE).toContain(char)
+        expect(input).toBe(`exam${char}ple.com`)
+        continue
+      }
+      expect(parts.host).toBe('example.com')
+      expect(hiddenLeftOut).toBe(true)
+    }
+  })
+
+  it.each(DROPPED_ANYWHERE)('reports %j wherever it stands', (char) => {
+    for (const input of [
+      `ht${char}tps://example.com/`,
+      `https:/${char}/example.com/`,
+      `https://us${char}er@example.com/`,
+      `https://example.com:84${char}43/`,
+      `https://example.com/a${char}b`,
+      `https://example.com/?a${char}b`,
+      `https://example.com/#a${char}b`,
+      `example.com/a${char}b`,
+    ]) {
+      expect(analyseUrl(input).parts?.host).toBe('example.com')
+      expect(analyseUrl(input).hiddenLeftOut).toBe(true)
+    }
+  })
+
+  it.each([
+    ['beside a look-alike letter', 'https://ex\u0430m\u200Bple.com/'],
+    ['in its encoded form in the domain', 'https://exam%E2%80%8Bple.com/'],
+    ['beside a joiner the domain needs', `https://${JOINED}${ZWSP}.com/`],
+    ['in a folder the browser leaves out', 'https://example.com/a\u200B/../b\u200B'],
+    ['before the address', '\uFEFFhttps://example.com/'],
+    ['after the address, among spaces', 'https://example.com/ \uFEFF '],
+    ['as a control character before the address', '\u0001https://example.com/'],
+    ['as a control character after the address', 'https://example.com/a\u0000 '],
+  ])('reports one %s', (_name, input) => {
+    expect(analyseUrl(input).parts).toBeDefined()
+    expect(analyseUrl(input).hiddenLeftOut).toBe(true)
+  })
+
+  it.each([
+    ['an ordinary address', 'https://example.com:8443/a/../b?q=%20#f'],
+    ['one without a scheme', 'example.com/login'],
+    ['one the browser rewrites', 'HTTPS:\\\\user@EXAMPLE.com:443\\a'],
+    ['an international one', 'https://m\u00FCnchen.example/stra\u00DFe'],
+    ['an ideographic full stop', 'https://\u4F8B\u3002example/'],
+    ['a joiner that a domain needs, kept in its coded form', `https://${JOINED}.com/`],
+    ['a blank letter kept in the coded form', 'https://exam\u2800ple.com/'],
+    ['an emoji with its variation selector', 'https://\u2764\uFE0F.example/'],
+    ['spaces and line breaks around it', ' \r\n\t\u00A0https://example.com/a\u2028\n '],
+    ['hidden characters shown in their coded form', `https://u${ZWSP}v@example.com/a${ZWSP}\uFE0F?b\u202E#c\u00AD`],
+    ['a broken character shown in its coded form', 'https://example.com/a\uD800'],
+    ['a malformed encoding', 'https://example.com/%E0%A4%A/%zz'],
+    ['text that is not an address, shown with markers', `javascript:alert(1)${ZWSP}\n`],
+    ['nothing', ''],
+  ])('reports nothing for %s', (_name, input) => {
+    expect(analyseUrl(input).hiddenLeftOut).toBe(false)
+  })
+})
+
 describe('isSafePath and checkLinkTarget', () => {
   it('refuses inputs that are not text, malformed or encoded too deep', () => {
     expect(isSafePath(42)).toBe(false)
