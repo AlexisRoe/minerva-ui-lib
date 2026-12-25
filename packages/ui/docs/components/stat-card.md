@@ -7,6 +7,7 @@ One figure and what it means: a total for a team, a week or a product.
 ## When should I use something else?
 
 - Copy with a product view: `FeatureCard`.
+- Two to four key figures that open a report or a result page: `MetricsRow`. It has no frame and prints on one line.
 - Several figures of the same kind, to compare: `Table`.
 - Settings or actions: `Card`.
 
