@@ -58,6 +58,7 @@ There is no import from `minerva-ui-lib` alone. Every part has its own path:
 | --- | --- |
 | `/components/<name>` | Base components: `button`, `dialog`, `table` |
 | `/minerva/<name>` | Parts made for Minerva: `site-nav`, `stat-card` |
+| `/hooks/<name>` | Small React hooks: `use-toggle`, `use-debounce`, `use-copy-to-clipboard` |
 | `/security` | `UntrustedText`, `UntrustedUrl`, `UntrustedEmailAddress`, `SafeLink`, `safeRedirectPath` |
 | `/app`, `/i18n`, `/router`, `/query`, `/store` | The app foundation |
 | `/icons`, `/brand` | Icons and the logo |

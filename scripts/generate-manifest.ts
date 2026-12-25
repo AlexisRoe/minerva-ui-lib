@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * Writes packages/ui/manifest.json, the index of components and tokens for agents and tools (spec
+ * Writes packages/ui/manifest.json, the index of components, hooks and tokens for agents and tools (spec
  * 10.3). Nothing in it is written by hand: the words come from the component pages, the props from
  * the comments in the source, the grounds and addresses from the stories, the tokens from tokens.ts.
  *
@@ -11,7 +11,7 @@ import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { API } from 'typescript/sync'
 import { colors, fonts, radius, semantic, semanticKind, shadows, spacing, text, tracking, weights } from '../packages/ui/src/lib/tokens.ts'
-import { BLOCK, type Part, Source } from './generate-props.ts'
+import { BLOCK, HOOK_BLOCK, HOOK_PAGES, type Part, Source } from './generate-props.ts'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 const PAGES = `${root}packages/ui/docs/components/`
@@ -28,6 +28,19 @@ export interface ManifestComponent {
   grounds: string[]
   parts: { name: string; renders?: string; purpose: string; props: { name: string; type: string; default?: string; required?: true; description: string }[] }[]
   dataAttributes: string[]
+  docs: string
+  storybook: string
+}
+
+/** One hook. */
+export interface ManifestHook {
+  name: string
+  import: string
+  purpose: string
+  params: { name: string; type: string; default?: string; required?: true; description: string }[]
+  returns?: { type: string; description: string }
+  /** Other names of the same import path, such as `navigate` or the type of the options. */
+  alsoExports: string[]
   docs: string
   storybook: string
 }
@@ -57,17 +70,21 @@ const plain = (words: string): string => oneLine(words.replace(/ \((?:spec|ADRs?
 /** Up to the first full stop that ends a sentence: not one in "example.com" or inside a quotation. */
 export const firstSentence = (words: string): string => /^(?:"[^"]*"|[^"])*?[.?!](?=\s|$)/.exec(oneLine(words))?.[0] ?? oneLine(words)
 
+const storybookAddress = (title: string): string => `${SITE}/?path=/docs/${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}--docs`
+
+const propOf = (prop: Part['props'][number]): ManifestHook['params'][number] => ({
+  name: prop.name,
+  type: prop.type,
+  ...(prop.fallback === 'required' ? { required: true as const } : prop.fallback === '' ? {} : { default: prop.fallback.replace(/^`(.*)`$/, '$1') }),
+  description: plain(prop.description),
+})
+
 function partOf({ name, renders, description, props }: Part): ManifestComponent['parts'][number] {
   return {
     name,
     ...(renders === '' ? {} : { renders: renders.replaceAll('`', '') }),
     purpose: plain(description),
-    props: props.map((prop) => ({
-      name: prop.name,
-      type: prop.type,
-      ...(prop.fallback === 'required' ? { required: true as const } : prop.fallback === '' ? {} : { default: prop.fallback.replace(/^`(.*)`$/, '$1') }),
-      description: plain(prop.description),
-    })),
+    props: props.map(propOf),
   }
 }
 
@@ -112,8 +129,41 @@ function component(file: string, source: Source): ManifestComponent {
     parts: parts.map(partOf),
     dataAttributes: [...new Set(attributes)].filter((name) => name !== 'data-slot').sort(),
     docs: `docs/components/${file}`,
-    storybook: `${SITE}/?path=/docs/${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}--docs`,
+    storybook: storybookAddress(title),
   }
+}
+
+/** Every hook, in the order of the alphabet. Each one stands on exactly one page. */
+function hooks(source: Source): ManifestHook[] {
+  const found = readdirSync(HOOK_PAGES)
+    .filter((file) => file.endsWith('.md'))
+    .flatMap((file) => {
+      const page = readFileSync(HOOK_PAGES + file, 'utf8')
+      const title = `Hooks/${/^# (.+)$/m.exec(page)?.[1] ?? file}`
+      return [...page.matchAll(HOOK_BLOCK)].map(([, name = '']): ManifestHook & { file: string } => {
+        const { functions, shapes, aliases } = source.hook(name)
+        const [hook, ...others] = functions
+        if (!hook) throw new Error(`hooks/${name} exports no hook.`)
+        return {
+          file: `${name}.ts`,
+          name: hook.name,
+          import: `minerva-ui-lib/hooks/${name}`,
+          purpose: plain(hook.description),
+          params: hook.params.map(propOf),
+          ...(hook.returns ? { returns: { type: hook.returns.type, description: plain(hook.returns.description) } } : {}),
+          alsoExports: [...others, ...shapes, ...aliases].map((entry) => entry.name),
+          docs: `docs/hooks/${file}`,
+          storybook: storybookAddress(title),
+        }
+      })
+    })
+    .sort((a, b) => (a.file < b.file ? -1 : 1))
+  const files = readdirSync(`${root}packages/ui/src/hooks/`).filter((file) => !file.includes('.test.'))
+  for (const file of files) {
+    const count = found.filter((hook) => hook.file === file).length
+    if (count !== 1) throw new Error(`src/hooks/${file} stands on ${count} pages in docs/hooks/. It needs exactly one.`)
+  }
+  return found.map(({ file: _file, ...hook }) => hook)
 }
 
 /** Every token, with the class to use. Semantic tokens come first: components and apps use those. */
@@ -177,12 +227,15 @@ function main(): void {
         .filter((file) => file.endsWith('.md'))
         .sort()
         .map((file) => component(file, source)),
+      hooks: hooks(source),
       tokens: tokens(),
     }
     const wanted = `${JSON.stringify(manifest, null, 2)}\n`
     if (!process.argv.includes('--check')) {
       writeFileSync(TARGET, wanted)
-      console.log(`Wrote manifest.json: ${manifest.components.length} components, ${manifest.tokens.length} tokens, ${Math.round(wanted.length / 1024)} KB.`)
+      console.log(
+        `Wrote manifest.json: ${manifest.components.length} components, ${manifest.hooks.length} hooks, ${manifest.tokens.length} tokens, ${Math.round(wanted.length / 1024)} KB.`,
+      )
     } else if (readFileSync(TARGET, 'utf8') === wanted) console.log('The manifest is up to date.')
     else {
       console.error('packages/ui/manifest.json is stale. Run: pnpm generate')

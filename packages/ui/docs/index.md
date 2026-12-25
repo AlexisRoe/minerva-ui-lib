@@ -35,7 +35,18 @@ Everything you need to use the library, in the version you installed. It works o
 | [Deployment headers](guides/deployment-headers.md) | How does my web server send the security headers? |
 | [Cloudflare](guides/cloudflare.md) | How do I serve an app from Cloudflare? |
 
+## Hooks
+
+Small helpers for React, one import for each: `minerva-ui-lib/hooks/use-toggle`.
+
+| Page | Holds |
+| --- | --- |
+| [State](hooks/state.md) | On and off, counting, undo, the value from before |
+| [Browser](hooks/browser.md) | Copying, saving a file, network, language, orientation, a tab in the background, routes after `#` |
+| [Page and elements](hooks/page-and-elements.md) | Events, keys, size, scrolling, coming into view |
+| [Time](hooks/time.md) | Waiting, slowing down, repeating, the clock |
+
 ## Look something up
 
 - [`components/`](components/): one page for each component. All answer the same questions in the same order.
-- `manifest.json`, one folder up: every component, prop and token as data, for tools and agents.
+- `manifest.json`, one folder up: every component, prop, hook and token as data, for tools and agents.

@@ -33,6 +33,19 @@ First ask whether existing parts can do it ([Adapting components](../../packages
 
 It shows text from an email? Read the [security checklist](security-checklist.md) first, and use the parts from `src/security/`.
 
+## Add a hook
+
+First ask whether CSS, React itself or a component can do it. A hook that one app wants is not enough.
+
+1. `src/hooks/use-<name>.ts`: a comment for the hook, each argument (`@param`), what it returns (`@returns`) and each field of its types. Taken from somewhere? Name the source in a comment at the top, and add its licence to `THIRD-PARTY-NOTICES.md`.
+2. `package.json`: an entry in `exports`, in alphabetical order.
+3. `docs/hooks/<group>.md`: what it is for, what else to use, the smallest example, and `<!-- hook: use-<name> -->` with `<!-- /hook -->`.
+4. `apps/docs/src/hooks/<Group>.stories.tsx`: a demo that works with the keyboard. Its export has the name of the hook, `UseName`.
+5. `tests/browser/hooks/<group>.test.tsx`. It starts a listener, a timer or an observer? Then also a line in `cleanup.test.tsx`.
+
+**Run:** `pnpm generate`, `pnpm check:examples`, `pnpm test`, `pnpm build && pnpm check:package --write && pnpm check:consumer`.
+**Proof:** the tests, and the demo.
+
 ## Change a token
 
 1. `src/lib/tokens.ts`. Nowhere else.

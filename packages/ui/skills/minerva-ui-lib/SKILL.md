@@ -26,6 +26,7 @@ The documentation is installed with the package and fits the installed version. 
 | --- | --- |
 | A base component | `minerva-ui-lib/components/<name>`, such as `components/button` |
 | A part made for Minerva | `minerva-ui-lib/minerva/<name>`, such as `minerva/email-summary-card` |
+| A React hook | `minerva-ui-lib/hooks/<name>`, such as `hooks/use-debounce` |
 | Content from an email, safe links | `minerva-ui-lib/security` |
 | Icons, the logo | `minerva-ui-lib/icons`, `minerva-ui-lib/brand` |
 | Providers, the ground of a view | `minerva-ui-lib/app` |

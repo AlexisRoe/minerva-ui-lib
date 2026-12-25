@@ -33,10 +33,12 @@ flowchart BT
   security["security<br/>untrusted content, safe links"]
   components["components<br/>base components"]
   minerva["minerva<br/>parts made for Minerva"]
+  hooks["hooks<br/>small React helpers"]
   foundation["app, router, i18n, query, store<br/>app foundation"]
   node["vite, vitest, headers, cli<br/>run in Node"]
   lib --> security --> components --> minerva
   components --> foundation
+  lib --> hooks
 ```
 
 | Folder in `packages/ui` | Holds | Written by |
@@ -46,7 +48,8 @@ flowchart BT
 | `css/`, `src/lib/merge-names.ts`, `src/brand/artwork.ts` | CSS, token names, logo | `pnpm generate` |
 | The props tables in `docs/components/*.md` | From the comments in `src/` | `pnpm generate` |
 | The front matter of `docs/design/DESIGN.md` | The tokens as data for AI agents, in Google's DESIGN.md format | `pnpm generate` |
-| `manifest.json` | Every component, prop and token as data, from the pages, stories, comments and tokens | `pnpm generate` |
+| The tables in `docs/hooks/*.md` | From the comments in `src/hooks/` | `pnpm generate` |
+| `manifest.json` | Every component, hook, prop and token as data, from the pages, stories, comments and tokens | `pnpm generate` |
 | `skills/` | A skill for coding agents. It only points to `docs/` | hand |
 | `fonts/` | Subset fonts | `pnpm fonts` |
 | `configs/` | Presets for TypeScript and Biome | hand |

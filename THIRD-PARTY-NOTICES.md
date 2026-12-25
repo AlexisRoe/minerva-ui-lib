@@ -38,6 +38,34 @@ Interface icons come from Lucide, through the `lucide-react` dependency, which s
 | `FileQuestionMark` | `createRouter` (not-found page) |
 | `ArrowLeft`, `ArrowRight`, `Bell`, `BookOpen`, `Calendar`, `Check`, `ChevronDown`, `ChevronLeft`, `ChevronRight`, `CircleAlert`, `CircleQuestionMark`, `Clock`, `Copy`, `DoorOpen`, `Ellipsis`, `ExternalLink`, `Flag`, `Globe`, `Inbox`, `Info`, `KeyRound`, `Laptop`, `Link`, `ListFilter`, `Mail`, `MailOpen`, `MailWarning`, `Menu`, `Palette`, `Paperclip`, `Pencil`, `Plus`, `RefreshCw`, `Search`, `Settings`, `Trash2`, `Undo2`, `Usb`, `User`, `Users`, `X` | Exported from `minerva-ui-lib/icons`, as `CheckIcon` for `Check` and `TrashIcon` for `Trash2` |
 
+## Hooks
+
+22 of the 25 hooks in `minerva-ui-lib/hooks/` are adapted from [uidotdev/usehooks](https://github.com/uidotdev/usehooks). The others, `useDownload`, `useHashRoute` and `useNow`, are the owner's own work.
+
+```
+MIT License
+
+Copyright (c) 2023 ui.dev
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
 ## Component source
 
 Components whose source file says "Adapted from shadcn" started from shadcn/ui's `base-nova` source (shadcn CLI 4.24.1) and were adapted to Minerva's tokens (spec 6.1). The others are built on Base UI directly.

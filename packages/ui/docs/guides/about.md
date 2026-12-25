@@ -15,6 +15,7 @@ Minerva helps companies deal with suspicious emails. Two things follow from that
 | --- | --- | --- |
 | Components | Buttons, forms, dialogs, tables. Named and built like shadcn/ui, on Base UI | `minerva-ui-lib/components/button` |
 | Minerva components | Parts made for our products, such as `EmailSummaryCard` | `minerva-ui-lib/minerva/email-summary-card` |
+| Hooks | Small helpers, such as `useDebounce` | `minerva-ui-lib/hooks/use-debounce` |
 | Security | Showing content from emails, and safe links | `minerva-ui-lib/security` |
 | App foundation | Providers, routing, texts, server data, stores | `minerva-ui-lib/app`, `/router`, `/i18n`, `/query`, `/store` |
 | Settings | Vite, Vitest, TypeScript, Biome, security headers | `minerva-ui-lib/vite`, `/vitest`, `/headers` |

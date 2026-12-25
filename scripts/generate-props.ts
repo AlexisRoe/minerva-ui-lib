@@ -8,6 +8,11 @@
  * Without names it lists every component of the module. Names pick components, or types such as the
  * items of a list: `<!-- props: minerva/time-slots TimeSlots TimeSlot -->`.
  *
+ * The pages in docs/hooks/ have one block for each hook, for everything its module exports:
+ *
+ *     <!-- hook: use-counter -->
+ *     <!-- /hook -->
+ *
  * Only what the library declares itself is listed, not the hundreds of props from HTML and Base UI.
  *
  *     node scripts/generate-props.ts [--check] [page ...]
@@ -20,9 +25,13 @@ import { API, type Checker, SignatureKind, type Symbol as TsSymbol, type Type, T
 
 const PACKAGE = fileURLToPath(new URL('../packages/ui/', import.meta.url))
 const PAGES = `${PACKAGE}docs/components/`
+export const HOOK_PAGES: string = `${PACKAGE}docs/hooks/`
 
 /** The place of a props table in a page: the module, then the names if only some are listed. */
 export const BLOCK: RegExp = /<!-- props: ([\w/-]+)((?: \w+)*) -->\n[\s\S]*?<!-- \/props -->/g
+
+/** The place of the tables of a hook in a page. */
+export const HOOK_BLOCK: RegExp = /<!-- hook: ([\w-]+) -->\n[\s\S]*?<!-- \/hook -->/g
 
 export interface Prop {
   readonly name: string
@@ -38,6 +47,25 @@ export interface Part {
   /** The element it renders, from the `@renders` tag. */
   readonly renders: string
   readonly props: readonly Prop[]
+}
+
+/** A function that is no component: a hook, or a helper beside it. */
+export interface Callable {
+  readonly name: string
+  readonly description: string
+  /** Its arguments, in their order. */
+  readonly params: readonly Prop[]
+  /** What it returns, from the `@returns` tag. Nothing for `void`. */
+  readonly returns: { readonly type: string; readonly description: string } | undefined
+}
+
+/** Everything the module of a hook exports. The hook itself is the first function. */
+export interface HookModule {
+  readonly functions: readonly Callable[]
+  /** Types with fields, such as the options. */
+  readonly shapes: readonly Part[]
+  /** Other types: a choice of words, or a function. */
+  readonly aliases: readonly { readonly name: string; readonly type: string; readonly description: string }[]
 }
 
 /** One line of text that fits in a table cell. */
@@ -85,7 +113,32 @@ export function propsMarkdown(parts: readonly Part[]): string {
   return blocks.join('\n\n')
 }
 
-/** What a comment block says: its text, and its tags by name. */
+/** The Markdown for one hook. */
+export function hookMarkdown({ functions, shapes, aliases }: HookModule): string {
+  // What a hook returns has every field, so a column that says "required" each time would only confuse.
+  const rows = (props: readonly Prop[], first: 'Argument' | 'Field'): string => {
+    const fallback = first === 'Argument' || props.some((prop) => prop.fallback !== 'required')
+    return table(
+      fallback ? [first, 'Type', 'Default', 'What it does'] : [first, 'Type', 'What it does'],
+      props.map((prop) => [
+        `\`${prop.name}\``,
+        `\`${prop.type}\``,
+        ...(fallback ? [prop.fallback || 'optional'] : []),
+        prop.description.replace(/^[a-z]/, (letter) => letter.toUpperCase()),
+      ]),
+    )
+  }
+  const blocks = functions.flatMap(({ name, description, params, returns }, index) => [
+    ...(index === 0 ? [] : [`**\`${name}\`:** ${description}`]),
+    ...(params.length === 0 ? [] : [rows(params, 'Argument')]),
+    ...(returns ? [`**Returns** \`${returns.type}\`: ${returns.description}`] : index === 0 ? ['**Returns** nothing.'] : []),
+  ])
+  for (const { name, type, description } of aliases) blocks.push(`**\`${name}\`:** ${description} Its type is \`${type}\`.`)
+  for (const { name, description, props } of shapes) blocks.push(`**\`${name}\`:** ${description}`, rows(props, 'Field'))
+  return blocks.join('\n\n')
+}
+
+/** What a comment block says: its text, and its tags by name. An argument is found under `param` and its name. */
 export function readComment(comment: string): { text: string; tags: ReadonlyMap<string, string> } {
   // The compiler hands over a normal comment above it too. Only the last block is the JSDoc.
   const start = comment.lastIndexOf('/**')
@@ -99,8 +152,9 @@ export function readComment(comment: string): { text: string; tags: ReadonlyMap<
   for (const line of lines) {
     const opened = /^@(\w+)\s*(.*)$/.exec(line)
     if (opened?.[1]) {
-      tag = opened[1]
-      tags.set(tag, opened[2] ?? '')
+      const argument = opened[1] === 'param' ? /^(\w+)(?: -)?\s*(.*)$/.exec(opened[2] ?? '') : null
+      tag = argument ? `param ${argument[1]}` : opened[1]
+      tags.set(tag, (argument ? argument[2] : opened[2]) ?? '')
     } else if (tag === undefined) text.push(line)
     else tags.set(tag, `${tags.get(tag)} ${line}`.trim())
   }
@@ -138,6 +192,57 @@ export class Source {
       if (!part) throw new Error(`"${module}" exports no component or type "${name}".`)
       return part
     })
+  }
+
+  /**
+   * What the module of a hook exports.
+   * @param name - the file in `src/hooks/`, such as `use-counter`
+   */
+  hook(name: string): HookModule {
+    const path = `${PACKAGE}src/hooks/${name}.ts`
+    const module = existsSync(path) ? this.checker.getSymbolOfSourceFile(path) : undefined
+    if (!module) throw new Error(`There is no hook "${name}" in packages/ui/src/hooks.`)
+    const functions: Callable[] = []
+    const shapes: Part[] = []
+    const aliases: { name: string; type: string; description: string }[] = []
+    for (const symbol of this.checker.getExportsOfModule(module)) {
+      const node = this.declaration(symbol)
+      if (node && is.isFunctionDeclaration(node)) functions.push(this.callable(symbol))
+      else if (node && is.isTypeAliasDeclaration(node) && !is.isTypeLiteralNode(node.type)) {
+        const { text } = this.comment(node)
+        if (text === '') this.problems.push(`${symbol.name} has no description. Add a JSDoc comment.`)
+        aliases.push({ name: symbol.name, type: node.type.getText().replace(/\s+/g, ' '), description: text })
+      } else {
+        const shape = this.shape(symbol)
+        if (shape) shapes.push(shape)
+      }
+    }
+    const isHook = (entry: Callable): boolean => name === entry.name.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`)
+    if (!functions.some(isHook)) throw new Error(`hooks/${name} does not export the hook its name promises.`)
+    return { functions: functions.sort((a, b) => Number(isHook(b)) - Number(isHook(a))), shapes, aliases }
+  }
+
+  /** The words stand on the first overload. The last one is the code, whose types cover all of them. */
+  private callable(symbol: TsSymbol): Callable {
+    const nodes = this.declarations(symbol).filter((node) => is.isFunctionDeclaration(node))
+    const node = nodes.at(-1)
+    if (!node) throw new Error(`${symbol.name} is no function.`)
+    const { text, tags } = this.comment(nodes.find((candidate) => this.comment(candidate).text !== '') ?? node)
+    if (text === '') this.problems.push(`${symbol.name} has no description. Add a JSDoc comment.`)
+    const params = node.parameters.map((parameter): Prop => {
+      const name = parameter.name.getText()
+      const description = tags.get(`param ${name}`) ?? ''
+      if (description === '') this.problems.push(`${symbol.name}: the argument ${name} has no description. Add @param ${name} - what for.`)
+      const value = parameter.initializer?.getText()
+      // The type of `delay = 500` is not written down, so the compiler is asked.
+      const type = parameter.type ? this.typeText(parameter) : this.checker.typeToString(this.checker.getTypeAtLocation(parameter), parameter)
+      const optional = value !== undefined || parameter.questionToken !== undefined
+      return { name, type, fallback: value !== undefined && value !== '{}' ? this.code(value) : optional ? '' : 'required', description }
+    })
+    const type = node.type?.getText().replace(/\s+/g, ' ') ?? ''
+    const description = tags.get('returns') ?? ''
+    if (type !== 'void' && description === '') this.problems.push(`${symbol.name} returns something without a description. Add @returns.`)
+    return { name: symbol.name, description: text, params, returns: type === 'void' ? undefined : { type, description } }
   }
 
   private component(symbol: TsSymbol): Part | undefined {
@@ -276,25 +381,38 @@ export function fillPage(page: string, parts: (module: string, names: readonly s
   })
 }
 
+/** Replaces the blocks of one page of hooks. */
+export function fillHookPage(page: string, hook: (name: string) => HookModule): string {
+  return page.replace(HOOK_BLOCK, (_block, name: string) => `<!-- hook: ${name} -->\n\n${hookMarkdown(hook(name))}\n\n<!-- /hook -->`)
+}
+
 function main(): void {
   const args = process.argv.slice(2)
   const check = args.includes('--check')
   const wanted = args.filter((arg) => !arg.startsWith('--'))
-  const pages = readdirSync(PAGES).filter((file) => file.endsWith('.md') && (wanted.length === 0 || wanted.includes(file.replace('.md', ''))))
+  const pagesIn = (folder: string): string[] =>
+    readdirSync(folder)
+      .filter((file) => file.endsWith('.md') && (wanted.length === 0 || wanted.includes(file.replace('.md', ''))))
+      .map((file) => folder + file)
+  const pages = [...pagesIn(PAGES), ...pagesIn(HOOK_PAGES)]
   const api = new API()
   const problems: string[] = []
   let stale = 0
   try {
     const source = new Source(api)
-    for (const file of pages) {
-      const before = readFileSync(PAGES + file, 'utf8')
-      if (before.search(BLOCK) === -1) problems.push(`${file}: no props block. Add <!-- props: components/${file.replace('.md', '')} --> and <!-- /props -->.`)
-      const after = fillPage(before, (module, names) => source.parts(module, names))
+    for (const path of pages) {
+      const file = path.slice(path.lastIndexOf('/') + 1)
+      const before = readFileSync(path, 'utf8')
+      const isHooks = path.startsWith(HOOK_PAGES)
+      if (isHooks && before.search(HOOK_BLOCK) === -1) problems.push(`${file}: no block of a hook. Add <!-- hook: use-… --> and <!-- /hook -->.`)
+      if (!isHooks && before.search(BLOCK) === -1)
+        problems.push(`${file}: no props block. Add <!-- props: components/${file.replace('.md', '')} --> and <!-- /props -->.`)
+      const after = isHooks ? fillHookPage(before, (name) => source.hook(name)) : fillPage(before, (module, names) => source.parts(module, names))
       problems.push(...source.problems.splice(0).map((problem) => `${file}: ${problem}`))
       if (after === before) continue
       stale += 1
       if (check) problems.push(`${file}: the props table is stale. Run: pnpm generate`)
-      else writeFileSync(PAGES + file, after)
+      else writeFileSync(path, after)
     }
   } finally {
     api.close()
@@ -303,7 +421,7 @@ function main(): void {
     console.error(problems.join('\n'))
     process.exit(1)
   }
-  console.log(check ? 'The props tables are up to date.' : `Wrote ${stale} of ${pages.length} component pages.`)
+  console.log(check ? 'The props tables are up to date.' : `Wrote ${stale} of ${pages.length} pages of components and hooks.`)
 }
 
 if (import.meta.main) main()
