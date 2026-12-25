@@ -433,6 +433,7 @@ Every component has a page with its variants, rules and states in [`packages/ui/
 | Filter a list | `Toggle`, `ToggleGroup`, `Select` | `Tabs` |
 | Compare many things | `Table` | A grid of cards |
 | Read the facts of one thing | `DescriptionList` | `Table` |
+| Learn where to look in an address | `CompareCard` | Colours or bold words in a sentence |
 | Understand one figure | `StatCard` | `FeatureCard` |
 | Learn that something went wrong | `Alert` in the page, `Field` error at a field | `Toast` |
 | See that there is nothing | `EmptyState`: say what is true, offer one next step | An empty page |
