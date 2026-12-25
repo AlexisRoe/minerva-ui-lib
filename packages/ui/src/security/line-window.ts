@@ -1,6 +1,7 @@
 import { type RefObject, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { rectOfCharacter } from './line-copy.ts'
+import { PAPER_LINES } from './lines.ts'
 
 /*
  * Internal to /security. Keeps only the lines in view in the page (ADR 0052). Lines wrap, so each has
@@ -11,8 +12,6 @@ import { rectOfCharacter } from './line-copy.ts'
 
 /** Lines in the first picture, before anything was measured. More than the box ever shows by itself. */
 const FIRST_LINES = 40
-/** Lines printed at most. */
-export const PAPER_LINES = 10_000
 
 /** From one line up to, but not including, another. */
 interface Range {

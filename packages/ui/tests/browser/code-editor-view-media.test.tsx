@@ -2,10 +2,13 @@
 
 import { CodeEditorView } from 'minerva-ui-lib/security'
 import { I18nextProvider } from 'react-i18next'
-import { afterEach, expect, it } from 'vitest'
+import { afterEach, expect, it, vi } from 'vitest'
 import { cdp, page } from 'vitest/browser'
 import './media.css'
 import { render, testI18n } from './render.tsx'
+
+// 1,000 lines in place of 10,000: a slow computer needs many seconds for those, in development.
+vi.mock('../../src/security/lines.ts', async (original) => ({ ...(await original<typeof import('../../src/security/lines.ts')>()), PAPER_LINES: 1000 }))
 
 interface Emulation {
   send: (method: 'Emulation.setEmulatedMedia', params: { media?: string; features?: { name: string; value: string }[] }) => Promise<unknown>
@@ -53,14 +56,14 @@ it('prints black on white from the dark ground, with the mark', async () => {
 })
 
 it('prints every line of a long text, without a box, a gap or the search field', async () => {
-  const { list, box } = await show(3000)
-  box.scrollTop = 40_000
+  const { list, box } = await show(900)
+  box.scrollTop = 14_000
   await new Promise((resolve) => requestAnimationFrame(resolve))
   const before = box.scrollTop
   // In the order of a browser that prints.
   window.dispatchEvent(new Event('beforeprint'))
   await emulate('print', false)
-  expect(list.children).toHaveLength(3000)
+  expect(list.children).toHaveLength(900)
   expect(box.scrollHeight).toBe(box.clientHeight)
   const tops = [...list.children].map((line) => line.getBoundingClientRect())
   for (const [index, { top }] of tops.entries()) if (index > 0) expect(Math.abs(top - (tops[index - 1]?.bottom ?? 0))).toBeLessThan(1)
@@ -72,18 +75,18 @@ it('prints every line of a long text, without a box, a gap or the search field',
   expect(Math.abs(box.scrollTop - before)).toBeLessThanOrEqual(1)
 })
 
-it('prints 10,000 lines at most, and says so', async () => {
-  const { list } = await show(10_050)
+it('prints no more lines than the limit, and says so', async () => {
+  const { list } = await show(1050)
   // Hidden on the screen.
   expect(
     page
-      .getByText(/^Lines: \d+ of 10,050$/)
+      .getByText(/^Lines: \d+ of 1,050$/)
       .element()
       .checkVisibility(),
   ).toBe(false)
   // In the order of a browser that prints.
   window.dispatchEvent(new Event('beforeprint'))
   await emulate('print', false)
-  expect(list.children).toHaveLength(10_000)
-  await expect.element(page.getByText('Lines: 10,000 of 10,050')).toBeVisible()
+  expect(list.children).toHaveLength(1000)
+  await expect.element(page.getByText('Lines: 1,000 of 1,050')).toBeVisible()
 })

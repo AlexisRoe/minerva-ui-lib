@@ -5,6 +5,8 @@ import { codePointLabel, tokenize } from './characters.ts'
 /** From here on only the lines in view are in the page. Behaviour defaults, ADR 0052. */
 const LONG_LINES = 500
 const LONG_CHARACTERS = 30_000
+/** Lines printed at most. */
+export const PAPER_LINES = 10_000
 /** Characters of a line at first, as in `UntrustedText`. */
 export const LINE_START = 300
 /** Characters that "Show more" adds. Few enough that a line of nothing but hidden characters does not stop the page. */
