@@ -28,6 +28,8 @@ Interface icons come from Lucide, through the `lucide-react` dependency, which s
 | `Search`, `X` | `SearchField` |
 | `X` | `Toast` |
 | `Minus`, `Plus` | `NumberField` |
+| `ChevronLeft`, `ChevronRight` | `Calendar` |
+| `Calendar`, `CircleAlert` | `DatePicker`, `DateRangePicker`, `DateTimePicker` |
 | `ChevronRight`, `Ellipsis` | `Breadcrumb` |
 | `ChevronDown` | `NavigationMenu`, `Accordion`, `Collapsible` |
 | `ChevronLeft`, `ChevronRight`, `Ellipsis` | `Pagination` |

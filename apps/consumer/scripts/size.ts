@@ -40,6 +40,24 @@ const entries: Record<string, { code: string; budget: number; mustNotContain: st
   },
 }
 
+/*
+ * react-day-picker and date-fns come only with a calendar (ADR 0048). `CALENDAR` is a text of the
+ * package that survives the bundler. The entry `date-picker` must contain it, so the check cannot
+ * go blind without notice.
+ */
+const CALENDAR = 'rdp-'
+for (const entry of Object.values(entries)) entry.mustNotContain.push(CALENDAR)
+entries.input = {
+  code: "export * from 'minerva-ui-lib/components/input'\nexport * from 'minerva-ui-lib/components/field'\n",
+  // A field without a calendar, to compare with. Measured 42.4 KB.
+  budget: 45 * KB,
+  mustNotContain: [CALENDAR],
+}
+/* Measured 57.9, 118.6, 128.3 and 129.1 KB. About 45 KB of each is Base UI and i18next, which an app has anyway. */
+const withCalendar: Record<string, number> = { calendar: 61, 'date-picker': 122, 'date-range-picker': 132, 'date-time-picker': 133 }
+for (const [name, budget] of Object.entries(withCalendar))
+  entries[name] = { code: `export * from 'minerva-ui-lib/components/${name}'\n`, budget: budget * KB, mustNotContain: ['QueryClient'] }
+
 /* Each hook alone. The limit leaves no room for a component or for all the other hooks. */
 const { exports } = JSON.parse(readFileSync(new URL('../node_modules/minerva-ui-lib/package.json', import.meta.url), 'utf8')) as {
   exports: Record<string, unknown>
@@ -76,6 +94,7 @@ for (const [name, entry] of Object.entries(entries)) {
   const ok = gzip <= entry.budget
   console.log(`${ok ? 'ok  ' : 'FAIL'} ${name}: ${(gzip / KB).toFixed(1)} KB gzip of ${(entry.budget / KB).toFixed(0)} KB`)
   if (!ok) failures.push(`${name} is ${(gzip / KB).toFixed(1)} KB, over its ${entry.budget / KB} KB budget`)
+  if (name in withCalendar && !code.includes(CALENDAR)) failures.push(`${name} has no "${CALENDAR}". Choose another text that marks the package`)
   for (const text of entry.mustNotContain) if (code.includes(text)) failures.push(`${name} contains "${text}"`)
 }
 

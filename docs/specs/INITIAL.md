@@ -103,6 +103,7 @@ One `pnpm add minerva-ui-lib`, followed by one explicit `init` command, gives a 
 | `clsx` | 2.1.1 | `^2.1.1` | dependency |
 | `tailwind-merge` | 3.7.3 | `^3.7.0` | dependency |
 | `lucide-react` | 1.95.0 | `^1.90.0` | dependency |
+| `react-day-picker`, with `date-fns` and `@date-fns/tz` | 10.0.3, 4.4.0, 1.5.0 | none, exact | dependency, in `components/calendar.tsx` only ([ADR 0048](../adr/0048-react-day-picker-in-one-file.md)) |
 | `tsdown` | 0.23.11 | `^0.23.0` | dev |
 | `subset-font` | 2.10.0 | `^2.10.0` | dev, in the separate `tools/fonts` project only (ADR 0020) |
 | `storybook`, `@storybook/react-vite`, and the `docs`, `a11y`, `vitest` addons | 11.1.0 | `^11.0.7` | dev |
@@ -299,7 +300,7 @@ Two points differ from the original, because the platform moved on: `ref` is a n
 | Group | Components |
 | --- | --- |
 | Actions | Button (`primary`, `secondary`, `ghost`), IconButton (requires a label), ButtonGroup, Toggle, ToggleGroup |
-| Forms | Field, Label, Input, InputGroup, Textarea, Select, Combobox, Checkbox, RadioGroup, Switch, Slider, NumberField, SearchField, FileInput |
+| Forms | Field, Label, Input, InputGroup, Textarea, Select, Combobox, Checkbox, RadioGroup, Switch, Slider, NumberField, SearchField, FileInput, Calendar, DatePicker, DateRangePicker, DateTimePicker |
 | Overlays | Dialog (default and alert), Drawer (all four sides), Popover, Tooltip, DropdownMenu, ContextMenu, Toast |
 | Navigation | Link, Breadcrumb, Tabs, Pagination, NavigationMenu, Sidebar, SkipLink |
 | Data | Table (markup and style only), Badge, Avatar, Card, DescriptionList, EmptyState |
