@@ -14,6 +14,7 @@ export default defineProject({
   resolve: {
     alias: [
       { find: /^minerva-ui-lib\/((?:components|minerva|night)\/[\w-]+)$/, replacement: `${src}$1.tsx` },
+      { find: /^minerva-ui-lib\/(hooks\/[\w-]+)$/, replacement: `${src}$1.ts` },
       { find: /^minerva-ui-lib\/(app|brand|icons|router)$/, replacement: `${src}$1/index.tsx` },
       { find: /^minerva-ui-lib\/(i18n|query|store)$/, replacement: `${src}$1/index.ts` },
     ],
