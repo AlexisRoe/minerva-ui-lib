@@ -125,7 +125,8 @@ describe('a long text', () => {
     await frames()
     box().focus()
     await userEvent.keyboard('{End}')
-    await expect.poll(() => row(COUNT) !== null && inView(COUNT)).toBe(true)
+    // Browsers glide there, WebKit for more than a second.
+    await expect.poll(() => row(COUNT) !== null && inView(COUNT), { timeout: 5000 }).toBe(true)
   })
 
   it('shows again after it was hidden, such as in a closed tab', async () => {

@@ -77,7 +77,7 @@ Only the lines in view are in the page, so 10,000 lines open at once. This has c
    ```
 
    The first time only the box scrolls. After that the page scrolls too, if the line is out of sight.
-2. Limit the height with `maxLines`. It never gets higher than most of the window.
+2. Limit the height with `maxLines`, counted in lines that do not wrap. The box never gets higher than most of the window.
 3. For source code, set `wrap={false}`. Lines then scroll sideways, and the numbers stay in view.
 4. Say what a mark means with `markLabel`, such as "changed".
 

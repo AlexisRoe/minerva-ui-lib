@@ -238,7 +238,7 @@ function Search({
         value={words}
         onValueChange={change}
         onKeyDown={onKeyDown}
-        className="max-w-sm min-w-0 flex-1"
+        className="max-w-sm grow basis-60"
       />
       <IconButton aria-label={t('security.code.previous')} disabled={found.length < 2} onClick={() => step(-1)}>
         <ChevronUp aria-hidden="true" focusable="false" strokeWidth={2} absoluteStrokeWidth />
@@ -246,7 +246,7 @@ function Search({
       <IconButton aria-label={t('security.code.next')} disabled={found.length < 2} onClick={() => step(1)}>
         <ChevronDown aria-hidden="true" focusable="false" strokeWidth={2} absoluteStrokeWidth />
       </IconButton>
-      <p role="status" className="min-h-5 basis-full font-body text-label">
+      <p role="status" className="min-h-5 grow basis-40 font-body text-label">
         {words !== '' && index === undefined && t('security.code.notFound')}
         {index !== undefined && t('security.code.found', { at: at + 1, count: found.length, line: firstLine + index })}
         {index !== undefined && !seen && ` ${t('security.code.deeper')}`}
