@@ -2,6 +2,14 @@
  * minerva-ui-lib/security (spec 8.2): show hostile input as data, never as markup, and keep
  * Minerva's own links and redirects on safe ground. Threat model TM1 and TM3.
  */
+export {
+  CompareCard,
+  type CompareCardPart,
+  type CompareCardParts,
+  type CompareCardProps,
+  CompareCards,
+  type CompareCardsProps,
+} from './compare-card.tsx'
 export { safeRedirectPath } from './paths.ts'
 export { SafeLink, type SafeLinkProps } from './safe-link.tsx'
 export { UNTRUSTED_EMAIL_ADDRESS_MAX_LENGTH, UntrustedEmailAddress, type UntrustedEmailAddressProps } from './untrusted-email-address.tsx'
