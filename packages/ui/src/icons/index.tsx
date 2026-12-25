@@ -24,6 +24,7 @@ import {
   Inbox,
   Info,
   KeyRound,
+  Laptop,
   Link,
   ListFilter,
   Mail,
@@ -34,6 +35,7 @@ import {
   Mic,
   Minus,
   NotebookPen,
+  Palette,
   PanelLeft,
   Paperclip,
   Pencil,
@@ -170,6 +172,11 @@ export function KeyRoundIcon(props: IconProps): ReactElement {
   return <Icon drawing={KeyRound} {...props} />
 }
 
+/** A device, such as a computer or a phone. */
+export function LaptopIcon(props: IconProps): ReactElement {
+  return <Icon drawing={Laptop} {...props} />
+}
+
 /** An address. */
 export function LinkIcon(props: IconProps): ReactElement {
   return <Icon drawing={Link} {...props} />
@@ -198,6 +205,11 @@ export function MailWarningIcon(props: IconProps): ReactElement {
 /** Opens the navigation on a phone. */
 export function MenuIcon(props: IconProps): ReactElement {
   return <Icon drawing={Menu} {...props} />
+}
+
+/** Graphics, drawing and media. */
+export function PaletteIcon(props: IconProps): ReactElement {
+  return <Icon drawing={Palette} {...props} />
 }
 
 /** An attachment. */
