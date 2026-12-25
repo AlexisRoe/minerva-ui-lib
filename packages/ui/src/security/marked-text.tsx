@@ -1,4 +1,4 @@
-import type { ReactElement } from 'react'
+import { type Context, createContext, type ReactElement, use } from 'react'
 import { useTranslation } from 'react-i18next'
 import { codePointLabel, type HiddenName, tokenize } from './characters.ts'
 
@@ -12,6 +12,12 @@ import { codePointLabel, type HiddenName, tokenize } from './characters.ts'
  * without colour (ADR 0025).
  */
 
+/**
+ * Whether tabs are quiet. Many harmless email headers start a line with one, and a warning on each
+ * would hide the real ones. Only `CodeEditorView` sets it; it is not exported from /security.
+ */
+export const QuietTabs: Context<boolean> = createContext(false)
+
 /** Makes one hidden character visible: its code point for the eye, its name for screen readers and on hover. */
 function HiddenMarker({
   char,
@@ -23,6 +29,15 @@ function HiddenMarker({
   name: HiddenName
 }): ReactElement {
   const { t } = useTranslation('ui')
+  if (use(QuietTabs) && name === 'tab') {
+    const tab = t('security.hidden.names.tab')
+    return (
+      <span data-slot="untrusted-marker" data-name={name} title={tab} className="inline-block w-[2ch] text-muted-foreground">
+        <span aria-hidden="true">→</span>
+        <span className="sr-only">{tab}</span>
+      </span>
+    )
+  }
   const label = t('security.hidden.label', { name: t(`security.hidden.names.${name}`) })
   return (
     <span

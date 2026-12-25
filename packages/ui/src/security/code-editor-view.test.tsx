@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { I18nextProvider } from 'react-i18next'
 import { afterEach, beforeEach, describe, expect, it, type MockInstance, vi } from 'vitest'
 import { createI18n } from '../i18n/index.ts'
-import { CodeEditorView, type CodeEditorViewProps } from './index.ts'
+import { CodeEditorView, type CodeEditorViewProps, UntrustedText } from './index.ts'
 import { asSeen, countCharacters, findLines, isLong, keepStart, splitLines } from './lines.ts'
 
 /*
@@ -165,7 +165,6 @@ describe('CodeEditorView', () => {
     ['a right-to-left isolate', '\u2067', 'right-to-left isolate'],
     ['a zero-width space', '\u200B', 'zero-width space'],
     ['a soft hyphen', '\u00AD', 'soft hyphen'],
-    ['a tab', '\t', 'tab'],
     ['a carriage return alone', '\r', 'carriage return'],
     ['a line break inside a line of the list', '\n', 'line break'],
     ['a line separator', '\u2028', 'line separator'],
@@ -179,6 +178,28 @@ describe('CodeEditorView', () => {
     expect(html).not.toMatch(INVISIBLE)
     expect(html).toContain(`Hidden character: ${name}`)
     expect(rows(html)).toHaveLength(2)
+  })
+
+  it('shows a tab as a quiet arrow, because many harmless headers start with one', () => {
+    const [row = ''] = rows(view({ lines: ['\tby mx.example.org\tnow'] }))
+    expect(row).not.toMatch(INVISIBLE)
+    expect(row).not.toContain('\t')
+    expect(row.match(/data-name="tab"/g)).toHaveLength(2)
+    expect(row.match(/<span aria-hidden="true">→</g)).toHaveLength(2)
+    expect(row.match(/"sr-only">tab</g)).toHaveLength(2)
+    expect(row).not.toMatch(/U\+0009|Hidden character|bg-marker/)
+  })
+
+  it('keeps every other marker loud beside a tab', () => {
+    const html = view({ lines: [`\t${RLO}`] })
+    expect(html).toContain('Hidden character: right-to-left override')
+    expect(html.match(/bg-marker/g)).toHaveLength(1)
+  })
+
+  it('leaves a tab loud everywhere else, such as in a subject', () => {
+    const html = render(<UntrustedText text={'a\tb'} />)
+    expect(html).toContain('U+0009')
+    expect(html).toContain('Hidden character: tab')
   })
 
   it('isolates the direction of every line', () => {

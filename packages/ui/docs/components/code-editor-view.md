@@ -82,7 +82,8 @@ Only the lines in view are in the page, so 10,000 lines open at once. This has c
 
 ## What must stay as it is, and why?
 
-- **Every line goes through `UntrustedText`.** You cannot switch it off. Markup stays text, a tab or a zero-width space becomes a marker, and right-to-left letters cannot move the text around them.
+- **Every line goes through `UntrustedText`.** You cannot switch it off. Markup stays text, a zero-width space becomes a marker, and right-to-left letters cannot move the text around them.
+- **A tab is a grey arrow, not a warning.** Many harmless headers start a line with one. Screen readers hear "tab". In every other component it keeps its marker.
 - **It never works out which lines are evidence.** Your backend does. A mark is a grey ground and a reversed number, without a colour that reads as a verdict.
 - **Nothing is cut off silently.** Whatever is missing, the view says how much.
 - `title` and `markLabel` are your own words, never text from an email.

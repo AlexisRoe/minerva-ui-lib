@@ -171,7 +171,10 @@ export const HostileLines = meta.story({
   play: async ({ canvas }) => {
     await expect(canvas.queryByRole('button')).toBeNull()
     await expect(canvas.getAllByRole('listitem')).toHaveLength(5)
-    for (const code of ['U+202E', 'U+0009', 'U+200B', 'U+000D']) await expect(canvas.getByText(code)).toBeVisible()
+    for (const code of ['U+202E', 'U+200B', 'U+000D']) await expect(canvas.getByText(code)).toBeVisible()
+    // A tab is harmless and frequent, so it is an arrow and not a warning.
+    await expect(canvas.getByText('→')).toBeVisible()
+    await expect(canvas.queryByText('U+0009')).toBeNull()
   },
 })
 

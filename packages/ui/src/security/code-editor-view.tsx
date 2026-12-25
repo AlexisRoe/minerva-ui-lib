@@ -24,6 +24,7 @@ import { shallowEqual } from '../lib/shallow-equal.ts'
 import { useLineCopy } from './line-copy.ts'
 import { type LineTarget, useLineWindow } from './line-window.ts'
 import { countCharacters, findLines, isLong, keepStart, LINE_START, LINE_STEP, splitLines } from './lines.ts'
+import { QuietTabs } from './marked-text.tsx'
 import { UntrustedText } from './untrusted-text.tsx'
 
 /*
@@ -159,7 +160,9 @@ const Line = memo(function Line({
         {mark !== undefined && <span className="sr-only">, {mark}</span>}
       </span>
       <div data-slot="code-editor-view-text" className="min-w-0 px-3 py-1.5">
-        <UntrustedText text={shown} maxLength={shown.length} className={wrap ? 'wrap-anywhere whitespace-pre-wrap' : 'whitespace-pre'} />
+        <QuietTabs value={true}>
+          <UntrustedText text={shown} maxLength={shown.length} className={wrap ? 'wrap-anywhere whitespace-pre-wrap' : 'whitespace-pre'} />
+        </QuietTabs>
         {missing > 0 && (
           <span className="font-body whitespace-normal select-none">
             <span aria-hidden="true">…</span> <span className="text-caption">{t('security.truncated', { shown: here, total: here + missing })}</span>{' '}
