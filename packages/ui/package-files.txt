@@ -77,6 +77,8 @@ dist/components/container.d.mts
 dist/components/container.mjs
 dist/components/context-menu.d.mts
 dist/components/context-menu.mjs
+dist/components/copy-button.d.mts
+dist/components/copy-button.mjs
 dist/components/description-list.d.mts
 dist/components/description-list.mjs
 dist/components/dialog.d.mts
@@ -360,6 +362,7 @@ docs/components/combobox.md
 docs/components/compare-card.md
 docs/components/container.md
 docs/components/context-menu.md
+docs/components/copy-button.md
 docs/components/description-list.md
 docs/components/dialog.md
 docs/components/drawer.md
