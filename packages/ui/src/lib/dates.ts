@@ -158,3 +158,15 @@ export function lastMonth(today: string): { start: string; end: string } {
   const end = addDays(`${today.slice(0, 7)}-01`, -1)
   return { start: `${end.slice(0, 7)}-01`, end }
 }
+
+/**
+ * The day an app passed, or `null` if there is none. A mistake in the app is reported while it is
+ * developed. An empty field is better than a page that breaks.
+ * @param component - the component in the message
+ */
+export function validDay(day: string | null | undefined, component: string): string | null {
+  if (day === null || day === undefined || day === '') return null
+  if (isDay(day)) return day
+  if (process.env.NODE_ENV !== 'production') console.error(`${component}: "${day}" is not a day. Write it as "2026-10-01".`)
+  return null
+}

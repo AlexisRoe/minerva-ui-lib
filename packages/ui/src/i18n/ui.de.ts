@@ -26,6 +26,16 @@ export const uiDe: UiStrings = {
     label: 'Brotkrumen-Navigation',
     more: 'Weitere Ebenen',
   },
+  calendar: {
+    months: 'Monat',
+    previous: 'Voriger Monat',
+    next: 'Nächster Monat',
+    today: 'heute',
+    first: 'erster Tag',
+    last: 'letzter Tag',
+    between: 'im Zeitraum',
+    todayIs: 'Heute ist {{date}}.',
+  },
   chart: {
     loading: 'Diagramm wird geladen',
     empty: {

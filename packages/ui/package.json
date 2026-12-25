@@ -57,6 +57,10 @@
       "types": "./dist/components/button-group.d.mts",
       "default": "./dist/components/button-group.mjs"
     },
+    "./components/calendar": {
+      "types": "./dist/components/calendar.d.mts",
+      "default": "./dist/components/calendar.mjs"
+    },
     "./components/card": {
       "types": "./dist/components/card.d.mts",
       "default": "./dist/components/card.mjs"

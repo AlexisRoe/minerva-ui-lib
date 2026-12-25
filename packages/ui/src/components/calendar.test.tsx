@@ -20,7 +20,7 @@ function render(element: ReactElement, language = 'en'): string {
 }
 /** The names of the day buttons. */
 const days = (html: string): string[] => [...html.matchAll(/<button(?=[^>]*data-slot="calendar-day")[^>]*aria-label="([^"]*)"/g)].map(([, name]) => name ?? '')
-const headings = (html: string): string[] => [...html.matchAll(/<th[^>]*>([^<]*)</g)].map(([, name]) => name ?? '')
+const headings = (html: string): string[] => [...html.matchAll(/<th [^>]*>([^<]*)</g)].map(([, name]) => name ?? '')
 /** The names of the days whose button has this attribute. */
 const having = (html: string, attribute: string): string[] => days([...html.matchAll(/<button[^>]*>/g)].map(([tag]) => tag).filter((tag) => tag.includes(attribute)).join(''))
 

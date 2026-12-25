@@ -33,6 +33,19 @@ export const uiEn = {
     /** The three dots that stand for levels left out. */
     more: 'More levels',
   },
+  calendar: {
+    /** What screen readers call the buttons for the months. */
+    months: 'Month',
+    previous: 'Previous month',
+    next: 'Next month',
+    /** After the date of a day, for screen readers. */
+    today: 'today',
+    first: 'first day',
+    last: 'last day',
+    between: 'in the period',
+    /** Below the days. The day in the calendar is underlined. */
+    todayIs: 'Today is {{date}}.',
+  },
   chart: {
     /** While the figures are on their way. */
     loading: 'Loading the chart',

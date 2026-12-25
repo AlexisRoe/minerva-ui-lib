@@ -28,6 +28,16 @@ export const uiEs: UiStrings & { readonly activityCalendar: { readonly reports_m
     label: 'Ruta de navegación',
     more: 'Más niveles',
   },
+  calendar: {
+    months: 'Mes',
+    previous: 'Mes anterior',
+    next: 'Mes siguiente',
+    today: 'hoy',
+    first: 'primer día',
+    last: 'último día',
+    between: 'dentro del periodo',
+    todayIs: 'Hoy es {{date}}.',
+  },
   chart: {
     loading: 'Cargando el gráfico',
     empty: {
