@@ -43,7 +43,7 @@ Every other `ScrollArea` prop works too. Data attribute: `data-wrap`. It has no 
 
 1. Show everything without scrolling sideways: `wrap`.
 2. Limit the height: `className="h-48"`. Choose one that cuts through a line, so people see that there is more.
-3. Let people copy the lines: give `action` a [`CopyButton`](copy-button.md) with the same text. It stands below the box, and `className` stays with the box.
+3. Let people copy the lines: give `action` a `CopyButton` with the same text. It stands below the box, and `className` stays with the box.
 
    ```tsx
    <CodeBlock aria-label="Public key" wrap action={<CopyButton value={key}>Copy key</CopyButton>}>

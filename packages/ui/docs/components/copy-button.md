@@ -8,7 +8,7 @@ Copying a key, a record or a result, so that people can use it in another progra
 
 - An address from an email: `UntrustedUrl`. It copies a form that does not open as a link.
 - Saving a file: `useDownload`.
-- Another control, such as a menu item: the hook [`useCopyToClipboard`](../hooks/browser.md).
+- Another control, such as a menu item: the hook `useCopyToClipboard`.
 
 ## How do I import it?
 
@@ -52,7 +52,7 @@ The button keeps its name and its size. The room for the message is there from t
 
 ## How do I adapt it?
 
-1. Below several lines: put it into `action` of [`CodeBlock`](code-block.md).
+1. Below several lines: put it into `action` of `CodeBlock`.
 2. Right beside a short value: only the icon, with a name.
 
    ```tsx
