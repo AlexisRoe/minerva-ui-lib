@@ -49,9 +49,10 @@ export const EmailAddresses = meta.story({
     const line = (part: HTMLElement): string => getComputedStyle(part.parentElement as HTMLElement).borderTopWidth
     await expect([line(before), line(domain)]).toEqual(['2px', '4px'])
     await expect(Number(getComputedStyle(domain).fontWeight)).toBeGreaterThan(Number(getComputedStyle(before).fontWeight))
-    // The names start at one height, whatever the line above them.
-    const [first, second] = copy.getAllByRole('term') as [HTMLElement, HTMLElement]
-    await expect(first.getBoundingClientRect().top).toBe(second.getBoundingClientRect().top)
+    // The thicker line does not push its name down, so the names of parts side by side are level.
+    const drop = (part: HTMLElement): number =>
+      (part.previousElementSibling as Element).getBoundingClientRect().top - (part.parentElement as Element).getBoundingClientRect().top
+    await expect(drop(domain)).toBe(drop(before))
     // Text to read: the Tab key finds nothing in it.
     await userEvent.tab()
     await expect(document.activeElement?.closest('[data-slot="compare-cards"]') ?? null).toBeNull()
