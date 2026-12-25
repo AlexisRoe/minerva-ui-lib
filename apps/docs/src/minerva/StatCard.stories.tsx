@@ -1,3 +1,4 @@
+import { Sparkline } from 'minerva-ui-lib/components/chart'
 import { StatCard, StatCardContent, StatCardDescription, StatCardFacts, StatCardHeader, StatCardTitle, StatCardValue } from 'minerva-ui-lib/minerva/stat-card'
 import { expect } from 'storybook/test'
 import preview from '../../.storybook/preview.tsx'
@@ -54,6 +55,30 @@ export const WithDrawing = meta.story({
   ),
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('img', { name: '280, 305, 387 and 312 reports' })).toBeVisible()
+  },
+})
+
+/** When the figure counts and the drawing only adds its course. For a trend line with its words, take `Insight`, which is built like this. */
+export const DrawingBeside = meta.story({
+  name: 'A drawing beside the figure',
+  render: () => (
+    <StatCard className="w-72">
+      <StatCardHeader>
+        <StatCardTitle render={(props) => <h2 {...props} />}>Reported emails</StatCardTitle>
+        <StatCardDescription>By all teams, more each month since August</StatCardDescription>
+      </StatCardHeader>
+      <StatCardContent orientation="horizontal">
+        <StatCardValue>912</StatCardValue>
+        <Sparkline values={[70, 84, 92, 97, 101]} />
+      </StatCardContent>
+    </StatCard>
+  ),
+  play: async ({ canvasElement }) => {
+    const value = slot(canvasElement, 'stat-card-value') as HTMLElement
+    const drawing = slot(canvasElement, 'sparkline') as Element
+    await expect(drawing.getBoundingClientRect().left).toBeGreaterThan(value.getBoundingClientRect().right)
+    await expect(getComputedStyle(value).borderBottomWidth).toBe('0px')
+    await expectMeasures(value, { padding: '0px' })
   },
 })
 

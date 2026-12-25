@@ -7,6 +7,7 @@ One figure and what it means: a total for a team, a week or a product.
 ## When should I use something else?
 
 - Copy with a product view: `FeatureCard`.
+- One figure with a line that shows how it changed: `Insights`. Take `StatCard` for a figure with its facts, or with a drawing of your own.
 - Two to four key figures that open a report or a result page: `MetricsRow`. It has no frame and prints on one line.
 - Several figures of the same kind, to compare: `Table`.
 - Settings or actions: `Card`.
@@ -46,8 +47,14 @@ import { StatCard, StatCardContent, StatCardDescription, StatCardFacts, StatCard
 | `StatCardTitle` | `<div>` | What is counted. Make it a heading of the right level: `render={(props) => <h2 {...props} />}`. |
 | `StatCardDescription` | `<p>` | A few words: the period, or what the figure is compared with. |
 | `StatCardContent` | `<div>` | The part below the line: a `StatCardValue` and its facts, or a drawing. |
-| `StatCardValue` | `<p>` | The figure, formatted by the app for its language. A line follows when something comes after it. |
+| `StatCardValue` | `<p>` | The figure, formatted by the app for its language. A line follows when something comes below it. |
 | `StatCardFacts` | `<ul>` | What the figure is made of: a few `<li>`. |
+
+Props of `StatCardContent`:
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `orientation` | `'vertical' \| 'horizontal'` | `'vertical'` | `horizontal` puts a drawing beside the figure: an `<svg>` after the `StatCardValue`, such as a `Sparkline`. Where a long figure leaves no room, the drawing moves below it. |
 
 <!-- /props -->
 

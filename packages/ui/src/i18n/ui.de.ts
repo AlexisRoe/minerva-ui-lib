@@ -72,6 +72,9 @@ export const uiDe: UiStrings = {
   field: {
     errorPrefix: 'Bitte prüfen:',
   },
+  insights: {
+    loading: 'Die Zahl wird geladen',
+  },
   navigationMenu: {
     label: 'Hauptnavigation',
   },

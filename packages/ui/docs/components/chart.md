@@ -12,7 +12,7 @@ Shows how figures change or compare, and says what they mean. Every chart stands
 | A few points side by side | `BarChart` |
 | Many kinds, each with its own course | `SmallMultiples` |
 | One figure for each row of a table or a list | `Bar` |
-| Only the direction, beside a key figure | `Sparkline` |
+| Only the direction, beside a key figure | `Insights`, or `Sparkline` in a table row or a card of your own |
 | One figure | `StatCard` |
 | A part of a fixed scale, such as a full mailbox | `Meter` |
 | Exact values that people look up | `Table` |
@@ -178,7 +178,7 @@ The scale always contains zero. Its end is a round number, chosen from the figur
 6. **Datasets from a server:** the list has no fixed length, so TypeScript refuses it. Check it, or say that you know: `datasets={list as ChartDatasets}`. A longer list still shows the table.
 7. **Bars in a table:** put `<Bar value={63} mark={50} />` below the number in the cell, and say in the `subtitle` what the mark is.
 8. **Steps to a result:** a list with a name, a number and a `Bar` for each step, all with the same `max`. The story "From report to result" shows it.
-9. **A small line in a card:** `<Sparkline values={[58, 61, 101]} />`. Its height is a class, such as `h-16`.
+9. **A small line in a card:** `<Sparkline values={[58, 61, 101]} />`. Its height is a class, such as `h-16`. A card with a name, a figure and a line is ready-made: `Insights`.
 10. **For a report on paper:** `numbersOpen` prints the table too.
 
 ## What must stay as it is, and why?
