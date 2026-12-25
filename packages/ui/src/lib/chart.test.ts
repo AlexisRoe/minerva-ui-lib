@@ -3,13 +3,13 @@ import { axisLabels, finite, looksOf, NAME_HEIGHT, namePlaces, PLOT, plainName, 
 
 describe('the colours of the datasets', () => {
   it('come in a fixed order, and never twice', () => {
-    expect(looksOf([{}, {}, {}, {}, {}, {}])).toEqual(['first', 'info', 'suspicious', 'success', 'error', 'warning'])
+    expect(looksOf([{}, {}, {}, {}, {}, {}])).toEqual(['first', 'info', 'warning', 'error', 'success', 'suspicious'])
   })
   it('leave an earlier period grey, without using up a colour', () => {
     expect(looksOf([{ earlier: true }, {}, {}])).toEqual(['earlier', 'first', 'info'])
   })
   it('follow the state, and give the others what is left', () => {
-    expect(looksOf([{}, { state: 'error' }, { state: 'info' }, {}])).toEqual(['first', 'error', 'info', 'suspicious'])
+    expect(looksOf([{}, { state: 'error' }, { state: 'info' }, {}])).toEqual(['first', 'error', 'info', 'warning'])
     expect(looksOf([{ state: 'error' }, { state: 'error' }])).toEqual(['error', 'first'])
   })
 })

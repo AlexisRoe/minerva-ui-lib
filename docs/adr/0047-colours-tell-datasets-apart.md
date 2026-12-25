@@ -21,7 +21,7 @@ In `DESIGN.md` a colour belongs to a state. A chart with several datasets needs 
 
 We will use **C**, with SVG that we draw ourselves.
 
-1. The order is `foreground`, `info`, `suspicious`, `success`, `error`, `warning`. One dataset is always black.
+1. The order is `foreground`, `info`, `warning`, `error`, `success`, `suspicious`. One dataset is always black. The ticket had `suspicious` in third place. The owner changed it on 25 December 2026, because blue and violet look alike with a red-green deficiency.
 2. Colour is never alone: each dataset has its own mark (square, circle, triangle, diamond, cross, square with an edge) and its name.
 3. `warning` is too pale for a line on white, so it always has an ink edge.
 4. An earlier period is grey. It counts as a dataset, and takes no colour.
@@ -33,7 +33,7 @@ We will use **C**, with SVG that we draw ourselves.
 
 - **Better:** charts work under the strict CSP, with a keyboard, in a contrast theme and on paper, without a new dependency.
 - **Worse:** a reader may take the red line for a failure. Names and the headline have to prevent that. And we look after the drawing code ourselves.
-- **Worse:** `info` and `suspicious` stand next to each other in the order and look nearly alike to people with a red-green deficiency. There, only the mark and the name tell them apart.
+- **Worse:** from the fifth dataset on, some pairs look nearly alike to people with a red-green deficiency: `error` and `success`, and `info` and `suspicious`. There, only the mark and the name tell them apart.
 - **Security and privacy:** names of datasets are treated as text from outside. Figures of small groups must be left out by the server; the figure can only say so.
 - **Follow-up work:** the smallest size of a group that may be shown is open.
 
@@ -41,7 +41,7 @@ We will use **C**, with SVG that we draw ourselves.
 
 - `pnpm check:contrast` has the datasets as pairs, at 3:1 against the ground and the card.
 - `packages/ui/tests/browser/chart-media.test.tsx` checks in Chromium that six datasets differ by mark in a contrast theme and in print.
-- A simulation of a deuteranopic eye, on 25 December 2026, gives `info` and `suspicious` on white a distance of 2.7 (OKLab × 100), where 8 is comfortable.
+- A simulation of deuteranopia and protanopia, on 25 December 2026, on both grounds (distance in OKLab × 100, where 8 is comfortable): every pair of the first four has at least 14. `error` and `success` have 5.1 at the least, `info` and `suspicious` 2.2, `success` and `warning` 7.7.
 
 ## Review
 

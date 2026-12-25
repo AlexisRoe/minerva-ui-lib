@@ -407,9 +407,9 @@ export const contrastPairs: readonly ContrastPair[] = [
   // Light: datasets of a chart (ADR 0047). Warning is too pale for a thin line, so it has an ink edge.
   { fg: 'ink-muted', bg: 'card', min: 3, use: 'Dataset: an earlier period' },
   { fg: 'info', bg: 'card', min: 3, use: 'Dataset 2' },
-  { fg: 'suspicious', bg: 'card', min: 3, use: 'Dataset 3' },
-  { fg: 'success', bg: 'card', min: 3, use: 'Dataset 4' },
-  { fg: 'error', bg: 'card', min: 3, use: 'Dataset 5' },
+  { fg: 'suspicious', bg: 'card', min: 3, use: 'Dataset 6' },
+  { fg: 'success', bg: 'card', min: 3, use: 'Dataset 5' },
+  { fg: 'error', bg: 'card', min: 3, use: 'Dataset 4' },
   // Dark: text
   { fg: 'white', bg: 'night', min: 4.5, use: 'Headings and body on the dark ground' },
   { fg: 'night-ink', bg: 'night', min: 4.5, use: 'Muted text on the dark ground' },
@@ -445,15 +445,15 @@ export const contrastPairs: readonly ContrastPair[] = [
   { fg: 'night-card', bg: 'track', min: 3, use: 'Switch knob on the track on the dark ground' },
   // Dark: datasets of a chart (ADR 0047)
   { fg: 'night-info', bg: 'night', min: 3, use: 'Dataset 2 on the dark ground' },
-  { fg: 'night-suspicious', bg: 'night', min: 3, use: 'Dataset 3 on the dark ground' },
-  { fg: 'night-success', bg: 'night', min: 3, use: 'Dataset 4 on the dark ground' },
-  { fg: 'night-error', bg: 'night', min: 3, use: 'Dataset 5 on the dark ground' },
-  { fg: 'warning', bg: 'night', min: 3, use: 'Dataset 6 on the dark ground' },
+  { fg: 'night-suspicious', bg: 'night', min: 3, use: 'Dataset 6 on the dark ground' },
+  { fg: 'night-success', bg: 'night', min: 3, use: 'Dataset 5 on the dark ground' },
+  { fg: 'night-error', bg: 'night', min: 3, use: 'Dataset 4 on the dark ground' },
+  { fg: 'warning', bg: 'night', min: 3, use: 'Dataset 3 on the dark ground' },
   { fg: 'night-info', bg: 'night-card', min: 3, use: 'Dataset 2 on Night Card' },
-  { fg: 'night-suspicious', bg: 'night-card', min: 3, use: 'Dataset 3 on Night Card' },
-  { fg: 'night-success', bg: 'night-card', min: 3, use: 'Dataset 4 on Night Card' },
-  { fg: 'night-error', bg: 'night-card', min: 3, use: 'Dataset 5 on Night Card' },
-  { fg: 'warning', bg: 'night-card', min: 3, use: 'Dataset 6 on Night Card' },
+  { fg: 'night-suspicious', bg: 'night-card', min: 3, use: 'Dataset 6 on Night Card' },
+  { fg: 'night-success', bg: 'night-card', min: 3, use: 'Dataset 5 on Night Card' },
+  { fg: 'night-error', bg: 'night-card', min: 3, use: 'Dataset 4 on Night Card' },
+  { fg: 'warning', bg: 'night-card', min: 3, use: 'Dataset 3 on Night Card' },
 ]
 
 /** The surface a translucent colour sits on, for compositing. */

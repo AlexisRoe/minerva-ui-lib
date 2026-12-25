@@ -16,7 +16,8 @@ export type LookState = 'info' | 'suspicious' | 'success' | 'error' | 'warning'
 /** One colour with its mark. `earlier` is the grey of a period to compare with, and has no mark. */
 export type Look = 'first' | LookState | 'earlier'
 
-const LOOKS: readonly Look[] = ['first', 'info', 'suspicious', 'success', 'error', 'warning']
+/* In an order that keeps the first four apart for people with a red-green deficiency (ADR 0047). */
+const LOOKS: readonly Look[] = ['first', 'info', 'warning', 'error', 'success', 'suspicious']
 
 /** What decides about the look of a dataset. */
 export interface Styled {

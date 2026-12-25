@@ -124,16 +124,16 @@ Props of `Sparkline`:
 
 ### Colours
 
-Datasets take their colour and mark in this order. You cannot choose others.
+Datasets take their colour and mark in this order. You cannot choose others. The first four are easy to tell apart with a red-green colour deficiency too, so use no more if you can.
 
 | Dataset | Token | Mark |
 | --- | --- | --- |
 | 1 | `foreground` | Heavy line, square |
 | 2 | `info` | Circle |
-| 3 | `suspicious` | Triangle |
-| 4 | `success` | Diamond |
-| 5 | `error` | Cross |
-| 6 | `warning` | Square with an edge |
+| 3 | `warning` | Square with an edge |
+| 4 | `error` | Cross |
+| 5 | `success` | Diamond |
+| 6 | `suspicious` | Triangle |
 | `earlier` | `muted-foreground` | Thin line, no mark |
 
 A dataset with a `state` takes the colour of that state, and the others take what is left. Give either every dataset a state or none.
