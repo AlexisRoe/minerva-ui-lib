@@ -213,9 +213,9 @@
           "props": [
             {
               "name": "variant",
-              "type": "'default' | 'info' | 'warning' | 'error' | 'suspicious'",
+              "type": "'default' | 'info' | 'success' | 'warning' | 'error' | 'suspicious'",
               "default": "'default'",
-              "description": "What kind of message it is. `suspicious` is for something that may be an attack, and always says so in words."
+              "description": "What kind of message it is. `success` is for something that worked, never for an email that looks safe. `suspicious` is for something that may be an attack, and always says so in words."
             },
             {
               "name": "icon",
@@ -332,9 +332,9 @@
           "props": [
             {
               "name": "variant",
-              "type": "'default' | 'secondary' | 'outline' | 'info' | 'warning' | 'error' | 'suspicious'",
+              "type": "'default' | 'secondary' | 'outline' | 'info' | 'success' | 'warning' | 'error' | 'suspicious'",
               "default": "'default'",
-              "description": "How much it stands out, or which state it names. A state always needs the word too, such as \"Suspicious\"."
+              "description": "How much it stands out, or which state it names. A state always needs the word too, such as \"Suspicious\". `success` is for something that worked, never for an email that looks safe."
             },
             {
               "name": "render",
@@ -6458,6 +6458,28 @@
       "role": "Ink on the info fill."
     },
     {
+      "name": "success",
+      "kind": "semantic color",
+      "variable": "--success",
+      "class": "bg-success, text-success, border-success",
+      "value": {
+        "paper": "success",
+        "night": "night-success"
+      },
+      "role": "The solid fill of something that worked."
+    },
+    {
+      "name": "success-foreground",
+      "kind": "semantic color",
+      "variable": "--success-foreground",
+      "class": "bg-success-foreground, text-success-foreground, border-success-foreground",
+      "value": {
+        "paper": "white",
+        "night": "night"
+      },
+      "role": "Ink on the success fill."
+    },
+    {
       "name": "warning",
       "kind": "semantic color",
       "variable": "--warning",
@@ -6544,6 +6566,28 @@
         "night": "night-info"
       },
       "role": "The icon and title of an info alert."
+    },
+    {
+      "name": "alert-success",
+      "kind": "semantic color",
+      "variable": "--alert-success",
+      "class": "bg-alert-success, text-alert-success, border-alert-success",
+      "value": {
+        "paper": "success-wash",
+        "night": "night-success-wash"
+      },
+      "role": "The fill of a success alert."
+    },
+    {
+      "name": "alert-success-foreground",
+      "kind": "semantic color",
+      "variable": "--alert-success-foreground",
+      "class": "bg-alert-success-foreground, text-alert-success-foreground, border-alert-success-foreground",
+      "value": {
+        "paper": "success",
+        "night": "night-success"
+      },
+      "role": "The icon and title of a success alert."
     },
     {
       "name": "alert-warning",
@@ -7280,6 +7324,20 @@
       "role": "The fill of an error alert."
     },
     {
+      "name": "success",
+      "kind": "palette colour, only inside the library",
+      "variable": "--color-success",
+      "value": "#14713A",
+      "role": "Something that worked. Never the verdict on an email."
+    },
+    {
+      "name": "success-wash",
+      "kind": "palette colour, only inside the library",
+      "variable": "--color-success-wash",
+      "value": "#E4F5EA",
+      "role": "The fill of a success alert."
+    },
+    {
       "name": "suspicious",
       "kind": "palette colour, only inside the library",
       "variable": "--color-suspicious",
@@ -7411,6 +7469,20 @@
       "variable": "--color-night-error-wash",
       "value": "#3A1614",
       "role": "The fill of an error alert on the dark ground."
+    },
+    {
+      "name": "night-success",
+      "kind": "palette colour, only inside the library",
+      "variable": "--color-night-success",
+      "value": "#5FD68A",
+      "role": "Something that worked, on the dark ground."
+    },
+    {
+      "name": "night-success-wash",
+      "kind": "palette colour, only inside the library",
+      "variable": "--color-night-success-wash",
+      "value": "#10301D",
+      "role": "The fill of a success alert on the dark ground."
     },
     {
       "name": "night-suspicious",

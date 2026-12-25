@@ -29,7 +29,7 @@ const reports: readonly Report[] = [
   { id: 'RP-2401', subject: 'Your parcel is waiting', team: 'Finance', state: { label: 'Suspicious', variant: 'suspicious' }, time: '08:42' },
   { id: 'RP-2400', subject: 'Your new salary statement', team: 'Sales', state: { label: 'Waiting', variant: 'warning' }, time: '08:36' },
   { id: 'RP-2399', subject: 'Invitation: budget review', team: 'Support', state: { label: 'Check failed', variant: 'error' }, time: '08:21' },
-  { id: 'RP-2398', subject: 'News from the canteen', team: 'Finance', state: { label: 'Released', variant: 'outline' }, time: '08:14' },
+  { id: 'RP-2398', subject: 'News from the canteen', team: 'Finance', state: { label: 'Released', variant: 'success' }, time: '08:14' },
   { id: 'RP-2397', subject: 'Password expires today', team: 'Logistics', state: { label: 'Checking', variant: 'info' }, time: '07:55' },
 ]
 

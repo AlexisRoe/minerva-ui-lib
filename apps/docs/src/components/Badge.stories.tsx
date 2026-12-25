@@ -39,6 +39,7 @@ export const States = meta.story({
   render: () => (
     <div className="flex flex-wrap gap-2.5">
       <Badge variant="info">Checking</Badge>
+      <Badge variant="success">Released</Badge>
       <Badge variant="warning">Waiting</Badge>
       <Badge variant="error">Failed</Badge>
       <Badge variant="suspicious">Suspicious</Badge>
@@ -46,7 +47,7 @@ export const States = meta.story({
   ),
   play: async ({ canvasElement }) => {
     const fills = [...canvasElement.querySelectorAll('[data-slot=badge]')].map((badge) => getComputedStyle(badge).backgroundColor)
-    await expect(new Set(fills).size).toBe(4)
+    await expect(new Set(fills).size).toBe(5)
   },
 })
 
@@ -79,6 +80,7 @@ export const OnMidnight = meta.story({
         <Badge variant="secondary">In quarantine</Badge>
         <Badge variant="outline">Newsletter</Badge>
         <Badge variant="info">Checking</Badge>
+        <Badge variant="success">Released</Badge>
         <Badge variant="warning">Waiting</Badge>
         <Badge variant="error">Failed</Badge>
         <Badge variant="suspicious">Suspicious</Badge>
@@ -88,6 +90,7 @@ export const OnMidnight = meta.story({
         <Badge variant="secondary">In quarantine</Badge>
         <Badge variant="outline">Newsletter</Badge>
         <Badge variant="info">Checking</Badge>
+        <Badge variant="success">Released</Badge>
         <Badge variant="warning">Waiting</Badge>
         <Badge variant="error">Failed</Badge>
         <Badge variant="suspicious">Suspicious</Badge>

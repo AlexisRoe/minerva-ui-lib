@@ -1,22 +1,30 @@
-import { Bell, CircleAlert, Info, type LucideIcon, MailWarning, TriangleAlert } from 'lucide-react'
+import { Bell, CircleAlert, CircleCheck, Info, type LucideIcon, MailWarning, TriangleAlert } from 'lucide-react'
 import type { AriaRole, ComponentProps, ReactElement, ReactNode } from 'react'
 import { cn } from '../lib/cn.ts'
 
 /*
  * Adapted from shadcn's base-nova Alert (shadcn 4.24.1). Changes from shadcn (ADR 0031):
- * - Five variants, each with its own icon and colour: a thick bar at the start, the icon and the
+ * - Six variants, each with its own icon and colour: a thick bar at the start, the icon and the
  *   title, on a pale fill inside an ink edge (ADR 0043). The description keeps the full ink, because it is there to be read.
  * - The action stands beside the text, or below it on narrow screens, and never over it.
  */
 
 /** What kind of message it is. Each has its own icon and colour. */
-export type AlertVariant = 'default' | 'info' | 'warning' | 'error' | 'suspicious'
+export type AlertVariant = 'default' | 'info' | 'success' | 'warning' | 'error' | 'suspicious'
 
-const icons: Record<AlertVariant, LucideIcon> = { default: Bell, info: Info, warning: TriangleAlert, error: CircleAlert, suspicious: MailWarning }
+const icons: Record<AlertVariant, LucideIcon> = {
+  default: Bell,
+  info: Info,
+  success: CircleCheck,
+  warning: TriangleAlert,
+  error: CircleAlert,
+  suspicious: MailWarning,
+}
 
 const looks: Record<AlertVariant, string> = {
   default: 'bg-card [--behind:var(--card)]',
   info: 'bg-(--alert-info) [--bar:var(--info)] [--tone:var(--alert-info-foreground)]',
+  success: 'bg-(--alert-success) [--bar:var(--success)] [--tone:var(--alert-success-foreground)]',
   warning: 'bg-(--alert-warning) [--bar:var(--warning)] [--tone:var(--alert-warning-foreground)]',
   error: 'bg-(--alert-error) [--bar:var(--error)] [--tone:var(--alert-error-foreground)]',
   suspicious: 'bg-(--alert-suspicious) [--bar:var(--suspicious)] [--tone:var(--alert-suspicious-foreground)]',
@@ -25,7 +33,7 @@ const looks: Record<AlertVariant, string> = {
 /** Every prop of `<div>`, and these. */
 export type AlertProps = ComponentProps<'div'> & {
   /**
-   * What kind of message it is. `suspicious` is for something that may be an attack, and always says so in words.
+   * What kind of message it is. `success` is for something that worked, never for an email that looks safe. `suspicious` is for something that may be an attack, and always says so in words.
    * @default 'default'
    */
   variant?: AlertVariant | undefined

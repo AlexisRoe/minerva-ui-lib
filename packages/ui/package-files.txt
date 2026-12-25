@@ -367,9 +367,6 @@ docs/guides/testing.md
 docs/guides/tokens.md
 docs/guides/writing-style.md
 docs/index.md
-fonts/inter-OFL.txt
-fonts/inter-latin-ext.woff2
-fonts/inter-latin.woff2
 fonts/roboto-mono-OFL.txt
 fonts/roboto-mono-latin-ext.woff2
 fonts/roboto-mono-latin.woff2

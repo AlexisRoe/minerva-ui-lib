@@ -13,6 +13,7 @@ const meta = preview.meta({ title: 'Examples/States', parameters: { a11y: { cont
 const badges: readonly { variant: BadgeVariant; label: string }[] = [
   { variant: 'default', label: 'New' },
   { variant: 'info', label: 'Info' },
+  { variant: 'success', label: 'Released' },
   { variant: 'warning', label: 'Warning' },
   { variant: 'error', label: 'Failed' },
   { variant: 'suspicious', label: 'Suspicious' },
@@ -23,6 +24,7 @@ const badges: readonly { variant: BadgeVariant; label: string }[] = [
 const alerts: readonly { variant: AlertVariant; title: string; text: string; action?: string }[] = [
   { variant: 'default', title: 'New lessons arrive on Monday', text: 'They take about five minutes each.' },
   { variant: 'info', title: 'The connector was changed today', text: 'New settings apply within an hour.' },
+  { variant: 'success', title: 'The mailbox is connected', text: 'New reports arrive from now on.' },
   { variant: 'warning', title: 'The certificate runs out in seven days', text: 'After that, no new reports arrive.', action: 'Renew' },
   { variant: 'error', title: 'Reports could not be loaded', text: 'The server did not answer. Nothing was lost.', action: 'Try again' },
   { variant: 'suspicious', title: 'This email is suspicious', text: 'The link leads to a page that asks for a password.', action: 'Review' },

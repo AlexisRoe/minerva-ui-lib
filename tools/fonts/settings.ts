@@ -33,15 +33,6 @@ export interface Subset {
 
 export const families: readonly FontFamily[] = [
   {
-    family: 'Inter',
-    file: 'inter',
-    source: 'packages/ui/assets/fonts/Inter/Inter-VariableFont_opsz,wght.ttf',
-    licence: 'packages/ui/assets/fonts/Inter/OFL.txt',
-    // DESIGN.md uses weights 300 to 700. Optical size stays whole, so display sizes get the display cut.
-    axes: { wght: { min: 300, max: 700 } },
-    weight: '300 700',
-  },
-  {
     family: 'Roboto Mono',
     file: 'roboto-mono',
     source: 'packages/ui/assets/fonts/Roboto_Mono/RobotoMono-VariableFont_wght.ttf',

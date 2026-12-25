@@ -123,7 +123,7 @@ Use semantic tokens (`bg-card`, `text-muted-foreground`), never a palette colour
 | Control edges | `input` | Fields and unchecked controls |
 | On, checked, selected | `foreground` | The reversed ground |
 | Hard shadow | `raised` | Through `shadow-raised`, for what lies above the page |
-| State | `info`, `warning`, `error`, `suspicious` | The solid fill of a badge. Each has a `-foreground` for the words on it. |
+| State | `info`, `success`, `warning`, `error`, `suspicious` | The solid fill of a badge. Each has a `-foreground` for the words on it. |
 
 ### What a colour means
 
@@ -131,11 +131,12 @@ Use semantic tokens (`bg-card`, `text-muted-foreground`), never a palette colour
 | --- | --- | --- |
 | Black and white | Everything without a state: actions, selection, structure | |
 | Blue, `info` | Good to know, or in progress | An action |
+| Green, `success` | A step worked, such as "Released" | A verdict. An email never gets a green mark |
 | Amber, `warning` | Waiting, needs care soon, or a hidden character | |
 | Red, `error` | Something failed, a form error, an action that cannot be undone | A verdict |
 | Violet, `suspicious` | An email that may be an attack | A decoration, a selected state, an action |
 
-There is no green, so nothing looks safer than it is. "Safe to release" is a sentence.
+No email looks safer than it is: "Safe to release" is a sentence without a colour, because a check can miss an attack.
 
 **The words carry the verdict, the colour helps to find it.** A coloured badge always says its state, such as "Suspicious", and the reason stands beside it. The backend decides the state; the page never works it out from the content of an email.
 

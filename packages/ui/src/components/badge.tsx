@@ -4,19 +4,20 @@ import { cn } from '../lib/cn.ts'
 
 /*
  * Adapted from shadcn's base-nova Badge (shadcn 4.24.1). Changes from shadcn (ADR 0043):
- * - Four variants for a state, each a solid colour inside an ink edge. The words carry the meaning,
- *   the colour only helps to find it. There is no `success`.
+ * - Five variants for a state, each a solid colour inside an ink edge. The words carry the meaning,
+ *   the colour only helps to find it. `success` is never the verdict on an email.
  * - Bold capitals. `UntrustedText` inside a badge keeps its own letters.
  */
 
 /** How much a badge stands out, or the state it names. */
-export type BadgeVariant = 'default' | 'secondary' | 'outline' | 'info' | 'warning' | 'error' | 'suspicious'
+export type BadgeVariant = 'default' | 'secondary' | 'outline' | 'info' | 'success' | 'warning' | 'error' | 'suspicious'
 
 const variants: Record<BadgeVariant, string> = {
   default: 'bg-foreground text-background ring-foreground',
   secondary: 'bg-(--secondary-on-card) text-foreground ring-transparent',
   outline: 'text-foreground ring-border',
   info: 'bg-info text-info-foreground ring-border',
+  success: 'bg-success text-success-foreground ring-border',
   warning: 'bg-warning text-warning-foreground ring-border',
   error: 'bg-error text-error-foreground ring-border',
   suspicious: 'bg-suspicious text-suspicious-foreground ring-border',
@@ -25,7 +26,8 @@ const variants: Record<BadgeVariant, string> = {
 /** Every prop of `<span>`, and these. */
 export type BadgeProps = useRender.ComponentProps<'span'> & {
   /**
-   * How much it stands out, or which state it names. A state always needs the word too, such as "Suspicious".
+   * How much it stands out, or which state it names. A state always needs the word too, such as "Suspicious". `success`
+   * is for something that worked, never for an email that looks safe.
    * @default 'default'
    */
   variant?: BadgeVariant | undefined

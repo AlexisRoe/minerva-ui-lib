@@ -10,7 +10,7 @@ const meta = preview.meta({
   parameters: { grounds: ['paper', 'night'] },
 })
 
-const variants = ['default', 'info', 'warning', 'error', 'suspicious']
+const variants = ['default', 'info', 'success', 'warning', 'error', 'suspicious']
 
 async function check({ canvasElement }: { canvasElement: HTMLElement }): Promise<void> {
   const canvas = within(canvasElement)
@@ -59,6 +59,17 @@ export const Warning = meta.story({
     <Alert variant="warning" role="note">
       <AlertTitle>The certificate runs out in seven days</AlertTitle>
       <AlertDescription>After that, no new reports arrive. Renew it in the connector settings.</AlertDescription>
+    </Alert>
+  ),
+})
+
+/** Something worked, and people want to see it on the page later too. For a short confirmation use a `Toast`. */
+export const Success = meta.story({
+  name: 'Success',
+  render: () => (
+    <Alert variant="success" role="note">
+      <AlertTitle>The mailbox is connected</AlertTitle>
+      <AlertDescription>New reports arrive from now on.</AlertDescription>
     </Alert>
   ),
 })
@@ -135,6 +146,10 @@ export const OnMidnight = meta.story({
       <Alert variant="info" role="note">
         <AlertTitle>The connector was changed today</AlertTitle>
         <AlertDescription>New settings apply within an hour.</AlertDescription>
+      </Alert>
+      <Alert variant="success" role="note">
+        <AlertTitle>The mailbox is connected</AlertTitle>
+        <AlertDescription>New reports arrive from now on.</AlertDescription>
       </Alert>
       <Alert variant="warning" role="note">
         <AlertTitle>The certificate runs out in seven days</AlertTitle>

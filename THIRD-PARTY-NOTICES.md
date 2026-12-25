@@ -6,11 +6,10 @@ minerva-ui-lib is released under the MIT licence (see `LICENSE`). It includes th
 
 Both fonts are licensed under the SIL Open Font License, Version 1.1. The full licence text ships beside each font in the package's `fonts/` folder.
 
-The package ships modified versions: subset to Latin and Latin Extended, converted to woff2, Inter limited to weights 300 to 700 and Roboto Mono to weight 600 ([ADR 0020](docs/adr/0020-font-subsetting-in-a-separate-project.md)). Neither licence names a Reserved Font Name, so the family names are kept.
+The package ships modified versions: subset to Latin and Latin Extended, converted to woff2, limited to weights 400 to 700 ([ADR 0020](docs/adr/0020-font-subsetting-in-a-separate-project.md)). The licence names no Reserved Font Name, so the family name is kept.
 
 | Font | Copyright | Source | Licence file in the package |
 | --- | --- | --- | --- |
-| Inter | Copyright 2020 The Inter Project Authors | https://github.com/rsms/inter | `fonts/inter-OFL.txt` |
 | Roboto Mono | Copyright 2015 The Roboto Mono Project Authors | https://github.com/googlefonts/RobotoMono | `fonts/roboto-mono-OFL.txt` |
 
 ## Logo and icons
@@ -25,6 +24,7 @@ Interface icons come from Lucide, through the `lucide-react` dependency, which s
 | --- | --- |
 | `Check`, `Minus` | `Checkbox` |
 | `CircleAlert` | `FieldError` |
+| `CircleCheck` | `Alert` |
 | `Search`, `X` | `SearchField` |
 | `X` | `Toast` |
 | `Minus`, `Plus` | `NumberField` |
