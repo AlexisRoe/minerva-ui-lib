@@ -1,0 +1,3 @@
+language js
+
+`debugMe()` as $call where { register_diagnostic(span=$call, message="own", severity="error") }

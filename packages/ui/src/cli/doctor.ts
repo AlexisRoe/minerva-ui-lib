@@ -238,7 +238,7 @@ function checkRules(root: string, files: ReadonlyMap<string, string>): Finding[]
   }
   for (const [file, text] of files) {
     for (const [, rule = ''] of text.matchAll(
-      /biome-ignore(?:-all|-start)?\s+lint(?:\/(security(?:\/\w+)?|style\/noRestricted(?:Globals|Imports)))?(?=[\s:(])/g,
+      /biome-ignore(?:-all|-start)?\s+lint(?:\/(security(?:\/\w+)?|style\/noRestricted(?:Globals|Imports)|plugin(?:\/[\w-]+)?))?(?=[\s:(])/g,
     )) {
       const what = rule === '' ? 'every lint rule' : rule
       found.push(problem(`${file} ignores ${what}. The rule keeps secrets and hostile content out of the code.`, 'Remove the comment and correct the code'))

@@ -4,6 +4,7 @@ THIRD-PARTY-NOTICES.md
 bin/check-prerequisites.cjs
 bin/minerva-ui-lib.cjs
 configs/biome-preset.json
+configs/known-secrets.grit
 configs/tsconfig/app.json
 configs/tsconfig/node.json
 css/fonts.css

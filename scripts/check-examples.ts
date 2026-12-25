@@ -119,7 +119,7 @@ function compile(): Problem[] {
 function unformatted(examples: readonly Example[]): string[] {
   const folder = mkdtempSync(join(tmpdir(), 'minerva-examples-'))
   try {
-    writeFileSync(join(folder, 'biome.json'), JSON.stringify({ ...JSON.parse(readFileSync(`${ui}configs/biome-preset.json`, 'utf8')), root: true }))
+    writeFileSync(join(folder, 'biome.json'), JSON.stringify({ root: true, extends: [`${ui}configs/biome-preset.json`] }))
     const checked = examples.filter(({ code }) => !/(?:^|\n\n)\s*</.test(code))
     checked.forEach(({ code }, index) => {
       writeFileSync(join(folder, `${index}.tsx`), code)
