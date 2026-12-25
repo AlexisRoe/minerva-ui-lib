@@ -1423,6 +1423,96 @@
       "storybook": "https://minerva-ui.mnrv.cc/?path=/docs/components-combobox--docs"
     },
     {
+      "name": "CompareCard",
+      "import": "minerva-ui-lib/security",
+      "purpose": "Shows one address, and below it the same address cut into named parts, for people who learn where to look.",
+      "useWhen": "Shows one address, and below it the same address cut into named parts, for people who learn where to look. A thick line marks the part that counts. `CompareCards` puts two or more below each other, such as the real address and the copy.",
+      "useInstead": [
+        "One address without an explanation: `UntrustedEmailAddress` or `UntrustedUrl`.",
+        "A whole email: `EmailSummaryCard`.",
+        "Names and values that are not parts of one address: `DescriptionList`.",
+        "A verdict from the backend: say it in words with `Alert`, outside the card."
+      ],
+      "grounds": [
+        "paper",
+        "night"
+      ],
+      "parts": [
+        {
+          "name": "CompareCard",
+          "renders": "<section>",
+          "purpose": "One address, and below it the same address cut into named parts, for people who learn where to look. It says nothing about safe or dangerous.",
+          "props": [
+            {
+              "name": "title",
+              "type": "string",
+              "required": true,
+              "description": "What this address is, in your own words, such as \"The real one\"."
+            },
+            {
+              "name": "value",
+              "type": "string",
+              "required": true,
+              "description": "The whole address, exactly as it arrived."
+            },
+            {
+              "name": "parts",
+              "type": "CompareCardParts",
+              "required": true,
+              "description": "The address cut into named parts, by the author of the text or by the backend. Together they must be the whole address, and exactly one has the emphasis. Otherwise the card shows the address without them."
+            },
+            {
+              "name": "kind",
+              "type": "'email' | 'url'",
+              "default": "'email'",
+              "description": "What the address is: `email` for an email address, `url` for a web address. Say it: a hostile address can look like both."
+            },
+            {
+              "name": "level",
+              "type": "1 | 2 | 3 | 4 | 5 | 6",
+              "default": "2",
+              "description": "The place of the title in the outline of the page. It looks the same at every level."
+            }
+          ]
+        },
+        {
+          "name": "CompareCards",
+          "renders": "<div>",
+          "purpose": "Two or more `CompareCard`s below each other, so that people compare the parts from top to bottom.",
+          "props": []
+        },
+        {
+          "name": "CompareCardPart",
+          "purpose": "One part of an address, with its name.",
+          "props": [
+            {
+              "name": "label",
+              "type": "string",
+              "required": true,
+              "description": "What the part is, in your own words, such as \"The domain\". Shown in capitals, so never text from an email."
+            },
+            {
+              "name": "text",
+              "type": "string",
+              "required": true,
+              "description": "The characters of the part, exactly as they stand in the address. Shown as text, whatever it contains."
+            },
+            {
+              "name": "emphasis",
+              "type": "boolean",
+              "description": "Marks the part that counts, with a thicker line and bold text. Exactly one part has it."
+            }
+          ]
+        }
+      ],
+      "dataAttributes": [
+        "data-emphasis",
+        "data-split"
+      ],
+      "docs": "docs/components/compare-card.md",
+      "storybook": "https://minerva-ui.mnrv.cc/?path=/docs/security-comparecard--docs"
+    },
+    {
       "name": "Container",
       "import": "minerva-ui-lib/components/container",
       "purpose": "The centred column that holds the content of a page.",

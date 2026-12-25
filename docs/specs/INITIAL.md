@@ -432,10 +432,11 @@ Write `docs/security/threat-model.md` in Phase 0, before any component. MISSION.
 - `UntrustedText`: renders a string as text. Makes control, zero-width and bidirectional characters visible as labelled markers. Isolates direction with `<bdi>`. Truncates at a set length and says so.
 - `UntrustedUrl`: shows a URL as **text, never as an anchor**. Emphasises the real host name, shows Punycode for non-ASCII hosts, and copies a defanged form (`hxxps://example[.]com`). It renders; it does not judge. Look-alike domains are reported by the backend (ADR 0026, which replaces ADR 0018).
 - `UntrustedEmailAddress`: shows an email address as text, with a non-ASCII domain in Punycode and the same note. Hidden characters become markers. It does not judge either (owner's decision, 23 December 2026).
+- `CompareCard`: shows an address, and below it the parts the author or the backend supplies. Only if the parts look exactly like the whole address does; otherwise the address alone. It never works out a part and does not judge (ticket #110).
 - `SafeLink`: for Minerva's own links. Allows `https:`, `mailto:` and same-origin paths. Anything else renders as text. External links get `rel="noopener noreferrer"`.
 - `safeRedirectPath(input, fallback)`: accepts same-origin paths only. Rejects `//host`, `/\host`, encoded variants and control characters.
 
-Write a hostile-input test file covering all five, with at least 40 cases.
+Write a hostile-input test file covering the other five, with at least 40 cases. `CompareCard` has its own, `compare-card.test.tsx`.
 
 ### 8.3 Content Security Policy
 

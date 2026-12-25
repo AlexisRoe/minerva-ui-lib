@@ -442,6 +442,7 @@ Every component has a page with its variants, rules and states in [`packages/ui/
 | Filter a list | `Toggle`, `ToggleGroup`, `Select` | `Tabs` |
 | Compare many things | `Table` | A grid of cards |
 | Read the facts of one thing | `DescriptionList` | `Table` |
+| Learn where to look in an address | `CompareCard` | Colours or bold words in a sentence |
 | Understand one figure | `StatCard` | `FeatureCard` |
 | Take in two to four figures before they read on | `MetricsRow` | A row of cards |
 | See how figures change, or compare them | `LineChart`, `BarChart` or `SmallMultiples` in a `ChartFigure`, `Bar` in a table | A chart package, a pie |

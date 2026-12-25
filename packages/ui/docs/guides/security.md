@@ -16,6 +16,8 @@ import { UntrustedEmailAddress, UntrustedText, UntrustedUrl } from 'minerva-ui-l
 
 They show text as text, make hidden characters visible, and show where an address really leads. They never make a link.
 
+To teach which part of an address counts, use `CompareCard`. You supply the parts; it never works them out.
+
 - **Never render an email's HTML,** and never use `dangerouslySetInnerHTML`.
 - **Keep your buttons outside** the quoted content, so an email can't pretend to be part of the app. `EmailSummaryCard` does this for you.
 - **The library does not judge.** It doesn't warn about a suspicious link. Your backend decides, and you show its finding in plain words.
