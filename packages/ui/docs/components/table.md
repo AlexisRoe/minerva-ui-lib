@@ -95,6 +95,7 @@ It is markup and style only. Sorting, selecting and paging belong to your app.
    ```
 
 6. For pages, add `Pagination` below.
+7. For actions on the selected rows, add `ActionBar` after the table.
 
 ## What must stay as it is, and why?
 
