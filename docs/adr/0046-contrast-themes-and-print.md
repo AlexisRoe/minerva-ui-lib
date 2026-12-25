@@ -36,7 +36,7 @@ We will use **B**.
 
 ## Evidence
 
-`packages/ui/tests/browser/media.test.tsx` sets both modes in Chromium and measures the shipped stylesheet. Without the rules 11 of its tests fail.
+`packages/ui/tests/browser/media.test.tsx` sets both modes in Chromium and measures the shipped stylesheet. Without the rules 15 of its 18 tests fail.
 
 ## Review
 

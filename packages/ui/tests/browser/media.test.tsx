@@ -193,7 +193,8 @@ describe('in a contrast theme', () => {
 
   it('draws the logo in a colour of the theme', async () => {
     await emulate('', true)
-    render(<Logo title="Minerva" />)
+    // Any colour but black, which the theme may have as well.
+    render(<Logo title="Minerva" className="text-destructive" />)
     await expect.element(page.getByRole('img', { name: 'Minerva' })).toBeInTheDocument()
     expect(getComputedStyle(page.getByRole('img', { name: 'Minerva' }).element()).color).toBe(color('CanvasText'))
   })
