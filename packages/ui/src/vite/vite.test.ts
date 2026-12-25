@@ -1,6 +1,6 @@
 import { resolveConfig } from 'vite'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { contentSecurityPolicy } from '../headers/index.ts'
+import { contentSecurityPolicy, securityHeaders } from '../headers/index.ts'
 import { defineMinervaConfig, findSecretEnvNames, findWeakeningOverrides } from './index.ts'
 
 afterEach(() => {
@@ -35,6 +35,12 @@ describe('findWeakeningOverrides', () => {
     ])
     expect(findWeakeningOverrides({ build: { outDir: 'out' } })).toEqual([])
   })
+
+  it('names the extra headers of the self-contained profile only there', () => {
+    const overrides = { preview: { headers: { 'origin-agent-cluster': '?0' } } }
+    expect(findWeakeningOverrides(overrides, 'self-contained')).toEqual(["preview.headers['origin-agent-cluster']"])
+    expect(findWeakeningOverrides(overrides)).toEqual([])
+  })
 })
 
 describe('defineMinervaConfig', () => {
@@ -50,6 +56,18 @@ describe('defineMinervaConfig', () => {
   it('serves the production policy from preview', async () => {
     const config = await resolveConfig(defineMinervaConfig({ connectSrc: ['https://api.example.com'] }), 'serve', 'production', 'production', true)
     expect(config.preview.headers?.['Content-Security-Policy']).toBe(contentSecurityPolicy({ connectSrc: ['https://api.example.com'] }))
+  })
+
+  it('passes the profile and the policy names on to both servers', async () => {
+    const options = { profile: 'self-contained', trustedTypes: ['default'] } as const
+    const preview = await resolveConfig(defineMinervaConfig(options), 'serve', 'production', 'production', true)
+    expect(preview.preview.headers).toEqual(securityHeaders({ ...options, mode: 'preview' }))
+    const dev = await resolveConfig(defineMinervaConfig(options), 'serve', 'development')
+    expect(dev.server.headers?.['Content-Security-Policy']).toMatch(/worker-src 'none'.*trusted-types default$/)
+  })
+
+  it('throws at once on an extra origin in the self-contained profile', () => {
+    expect(() => defineMinervaConfig({ profile: 'self-contained', connectSrc: ['https://api.example.com'] })).toThrow(/Use the profile 'app'/)
   })
 
   it('gives the dev server a fresh nonce on each start', async () => {

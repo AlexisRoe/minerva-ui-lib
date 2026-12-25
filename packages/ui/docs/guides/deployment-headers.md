@@ -12,6 +12,36 @@ A built app is a folder of files. **Your web server has to send the security hea
 
 Use the files as they are, and copy them again after each build. When you change `connectSrc` or update the library, the headers change too.
 
+## Which profile
+
+Set it in `vite.config.ts`. The headers in development, preview and `dist-headers/` follow it.
+
+| Profile | For | What it allows |
+| --- | --- | --- |
+| `app` (default) | Applications with sign-in, forms and an API | `data:` images, forms to its own address, and the origins you add |
+| `self-contained` | Sites that load nothing from elsewhere and send no forms | Its own scripts, styles, images, fonts and requests. Nothing else |
+| `outlook-addin` | Task panes in Outlook | [Outlook add-in](#outlook-add-in) |
+
+```ts
+import { defineMinervaConfig } from 'minerva-ui-lib/vite'
+
+export default defineMinervaConfig({ profile: 'self-contained' })
+```
+
+`self-contained` also blocks workers and 45 browser features, such as the camera, full screen and passkeys. It cannot be widened: `connectSrc`, `imgSrc` and `frameAncestors` stop the build. If your site needs one of them, use `app`.
+
+## Trusted Types
+
+Trusted Types stop scripts from turning text into markup or code. `self-contained` allows no exception, and `app` allows a policy with any name. If your app creates its own policies, list their names:
+
+```ts
+import { defineMinervaConfig } from 'minerva-ui-lib/vite'
+
+export default defineMinervaConfig({ profile: 'self-contained', trustedTypes: ['default'] })
+```
+
+A name has only letters, digits and `-#=_/@.%`. `*` and `'allow-duplicates'` are refused.
+
 ## nginx
 
 ```nginx
@@ -52,7 +82,7 @@ import { defineMinervaConfig } from 'minerva-ui-lib/vite'
 export default defineMinervaConfig({ connectSrc: ['https://api.example.com'] })
 ```
 
-`imgSrc` does the same for images, and `frameAncestors` for sites that may show the app in a frame. Write full addresses. `*`, `unsafe-inline`, `unsafe-eval` and plain `http:` are refused.
+This needs the profile `app` or `outlook-addin`. `imgSrc` does the same for images, and `frameAncestors` for sites that may show the app in a frame. Write full addresses. `*`, `unsafe-inline`, `unsafe-eval` and plain `http:` are refused.
 
 ## Before the first deployment
 

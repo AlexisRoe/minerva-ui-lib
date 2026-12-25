@@ -10,16 +10,22 @@ import { DEDUPE } from '../lib/dedupe.ts'
 /** What an app may change about the build and its security headers. */
 export interface MinervaConfigOptions {
   /**
-   * Where the app runs: a page of its own, or a task pane inside Outlook.
+   * What kind of app it is: an application, a site that needs nothing from elsewhere, or a task
+   * pane inside Outlook. `self-contained` has the strictest headers and refuses extra origins.
    * @default 'app'
    */
   profile?: HeaderProfile | undefined
-  /** Extra origins the app may call, such as its API. */
+  /** Extra origins the app may call, such as its API. Not with `self-contained`. */
   connectSrc?: readonly string[] | undefined
-  /** Extra origins images may come from. */
+  /** Extra origins images may come from. Not with `self-contained`. */
   imgSrc?: readonly string[] | undefined
-  /** Origins allowed to frame the app (the Outlook add-in on self-hosted Exchange). */
+  /** Origins allowed to frame the app (the Outlook add-in on self-hosted Exchange). Not with `self-contained`. */
   frameAncestors?: readonly string[] | undefined
+  /**
+   * Names of the Trusted Types policies the app may create, such as `default`. Left out,
+   * `self-contained` allows none and `app` allows any name. Not with `outlook-addin`.
+   */
+  trustedTypes?: readonly string[] | undefined
   /** Merged last. A warning names any setting that weakens a security header or inlines assets. */
   overrides?: UserConfig | undefined
 }
@@ -40,16 +46,18 @@ export function findSecretEnvNames(names: Iterable<string>, prefixes: readonly s
 /**
  * Settings that weaken what `defineMinervaConfig` sets up.
  * @param overrides - the app's own Vite settings
+ * @param profile - the app's profile. `self-contained` sends more headers that can be weakened
  */
-export function findWeakeningOverrides(overrides: UserConfig | undefined): string[] {
+export function findWeakeningOverrides(overrides: UserConfig | undefined, profile: HeaderProfile = 'app'): string[] {
   if (!overrides) return []
   const found: string[] = []
+  const names = Object.keys(securityHeaders({ mode: 'preview', profile: profile === 'self-contained' ? profile : 'app' }))
   const inline = overrides.build?.assetsInlineLimit
   if (inline !== undefined && inline !== 0) found.push('build.assetsInlineLimit (inlined assets need data: or blob: in the policy)')
   for (const server of ['server', 'preview'] as const) {
     const headers = overrides[server]?.headers
     if (!headers) continue
-    for (const name of Object.keys(securityHeaders({ mode: 'preview' }))) {
+    for (const name of names) {
       const key = Object.keys(headers).find((k) => k.toLowerCase() === name.toLowerCase())
       if (key !== undefined) found.push(`${server}.headers['${key}']`)
     }
@@ -67,6 +75,7 @@ function securityPlugin(options: MinervaConfigOptions): Plugin {
     connectSrc: options.connectSrc,
     imgSrc: options.imgSrc,
     frameAncestors: options.frameAncestors,
+    trustedTypes: options.trustedTypes,
   }
   // Validate at once, so a bad origin fails before any server starts.
   securityHeaders(base)
@@ -127,7 +136,7 @@ export function defineMinervaConfig(options: MinervaConfigOptions = {}): UserCon
     preview: { host: 'localhost', strictPort: true },
     build: { assetsInlineLimit: 0, sourcemap: 'hidden' },
   }
-  for (const setting of findWeakeningOverrides(options.overrides)) {
+  for (const setting of findWeakeningOverrides(options.overrides, options.profile)) {
     console.warn(`minerva-ui-lib/vite: overrides change ${setting}. This weakens a security setting. See docs/guides/security.md.`)
   }
   return options.overrides ? mergeConfig(config, options.overrides) : config
