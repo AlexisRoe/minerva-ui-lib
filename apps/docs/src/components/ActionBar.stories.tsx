@@ -96,6 +96,8 @@ function Queue({ rows = groups, initial = [] }: { rows?: typeof groups; initial?
 }
 
 const bar = (root: Element): HTMLElement => slot(root, 'action-bar') as HTMLElement
+/** Found by its part: while the message is read, its words stand in the live region too. */
+const messageBox = (root: Element): DOMRect => (slot(root, 'action-bar-message') as HTMLElement).getBoundingClientRect()
 const twoSelected = ['4711', '4715']
 
 /** People choose rows of a table and act on all of them at once. */
@@ -107,10 +109,10 @@ export const SelectedRows = meta.story({
     await expect(canvas.getByRole('region', { name: 'Selected emails' })).toHaveTextContent('2 of 5 selected, 20 emails')
     await expectMeasures(bar(canvasElement), { fill: '#FFFFFF', padding: '16px 20px', radius: '0px' })
     // Wide enough, so the actions stand beside the message.
-    const message = canvas.getByText('2 of 5 selected, 20 emails').getBoundingClientRect()
+    const words = messageBox(canvasElement)
     const actions = slot(canvasElement, 'action-bar-actions')?.getBoundingClientRect()
-    await expect(actions?.left).toBeGreaterThan(message.right)
-    await expect(actions?.top).toBeLessThan(message.bottom)
+    await expect(actions?.left).toBeGreaterThan(words.right)
+    await expect(actions?.top).toBeLessThan(words.bottom)
   },
 })
 
@@ -242,8 +244,8 @@ export const OnPhone = meta.story({
   play: async ({ canvas, canvasElement }) => {
     const nav = canvas.getByRole('navigation', { name: 'Main' })
     await waitFor(() => expect(nav.getBoundingClientRect().top - bar(canvasElement).getBoundingClientRect().bottom).toBeCloseTo(12, 0))
-    const message = canvas.getByText('2 of 20 selected, 2 emails').getBoundingClientRect()
-    await expect(slot(canvasElement, 'action-bar-actions')?.getBoundingClientRect().top).toBeGreaterThan(message.bottom)
+    const words = messageBox(canvasElement)
+    await expect(slot(canvasElement, 'action-bar-actions')?.getBoundingClientRect().top).toBeGreaterThan(words.bottom)
     await expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(320)
   },
 })
