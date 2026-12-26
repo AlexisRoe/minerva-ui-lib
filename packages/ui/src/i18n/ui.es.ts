@@ -155,6 +155,9 @@ export const uiEs: UiStrings & { readonly activityCalendar: { readonly reports_m
   overlay: {
     close: 'Cerrar',
   },
+  pageContents: {
+    label: 'En esta página',
+  },
   pagination: {
     label: 'Paginación',
     previous: 'Anterior',

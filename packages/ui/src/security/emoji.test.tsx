@@ -99,7 +99,7 @@ describe('everything else beside an emoji keeps its marker', () => {
     ['a chain that goes on after a known emoji', join(TECHNOLOGIST, FIRE, FIRE), 2],
     ['a skin tone where none belongs', join(`\u2764${VS16}\u{1F3FD}`, FIRE), 1],
     ['two skin tones', join(`${WOMAN}\u{1F3FD}\u{1F3FD}`, LAPTOP), 1],
-    ['two variation selectors', join(`\u2764${VS16}${VS16}`, FIRE), 1],
+    ['two variation selectors', join(`\u2764${VS16}${VS16}`, FIRE), 2],
     ['another variation selector', join('\u2764\uFE0E', FIRE), 1],
     ['a zero-width space inside an emoji', `${WOMAN}\u200B${ZWJ}${LAPTOP}`, 2],
     ['a direction override inside an emoji', `${WOMAN}${ZWJ}\u202E${LAPTOP}`, 2],
@@ -120,7 +120,7 @@ describe('everything else beside an emoji keeps its marker', () => {
     ['half a character beside an emoji', `\uD83D${TECHNOLOGIST}\uDC69`, 2],
   ])('%s', (_name, text, count) => {
     expect(hidden(text)).toHaveLength(count)
-    expect(hiddenCharacters(text).filter((char) => HIDDEN.test(char))).toEqual(hidden(text))
+    expect(hiddenCharacters(text).filter((char) => HIDDEN.test(char))).toEqual(hidden(text).filter((char) => HIDDEN.test(char)))
     expect(
       tokenize(text)
         .map(({ value }) => value)

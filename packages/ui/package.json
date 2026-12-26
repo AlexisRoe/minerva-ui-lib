@@ -185,6 +185,10 @@
       "types": "./dist/components/number-field.d.mts",
       "default": "./dist/components/number-field.mjs"
     },
+    "./components/page-contents": {
+      "types": "./dist/components/page-contents.d.mts",
+      "default": "./dist/components/page-contents.mjs"
+    },
     "./components/pagination": {
       "types": "./dist/components/pagination.d.mts",
       "default": "./dist/components/pagination.mjs"
@@ -256,6 +260,10 @@
     "./components/tabs": {
       "types": "./dist/components/tabs.d.mts",
       "default": "./dist/components/tabs.mjs"
+    },
+    "./components/term": {
+      "types": "./dist/components/term.d.mts",
+      "default": "./dist/components/term.mjs"
     },
     "./components/text": {
       "types": "./dist/components/text.d.mts",

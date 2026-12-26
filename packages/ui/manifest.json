@@ -4593,6 +4593,40 @@
       "storybook": "https://minerva-ui.mnrv.cc/?path=/docs/components-numberfield--docs"
     },
     {
+      "name": "PageContents",
+      "import": "minerva-ui-lib/components/page-contents",
+      "purpose": "Links to the parts of one long page, such as a guide or a page of settings.",
+      "useWhen": "Links to the parts of one long page, such as a guide or a page of settings. It marks the part in view, so people know where they are and what else there is.",
+      "useInstead": [
+        "The pages of an app or a site: `Sidebar`, `SiteNav`.",
+        "Views of the same thing, one at a time: `Tabs`.",
+        "The levels above a page: `Breadcrumb`.",
+        "A page with two or three short parts: nothing. The headings are enough."
+      ],
+      "grounds": [
+        "paper",
+        "night"
+      ],
+      "parts": [
+        {
+          "name": "PageContents",
+          "renders": "<nav>",
+          "purpose": "Links to the parts of a long page, and marks the one in view. In a narrow window it is closed, and opens on a press.",
+          "props": [
+            {
+              "name": "parts",
+              "type": "readonly PageContentsPart[]",
+              "required": true,
+              "description": "The parts, in the order of the page. Without any, nothing is shown."
+            }
+          ]
+        }
+      ],
+      "dataAttributes": [],
+      "docs": "docs/components/page-contents.md",
+      "storybook": "https://minerva-ui.mnrv.cc/?path=/docs/components-pagecontents--docs"
+    },
+    {
       "name": "Pagination",
       "import": "minerva-ui-lib/components/pagination",
       "purpose": "Moving through a long list one page at a time, when each page has its own address: reported emails, lessons, people.",
@@ -4731,6 +4765,7 @@
       "useWhen": "A little more about one element, or a small set of controls, next to the button that opens it. The page behind stays usable.",
       "useInstead": [
         "The name of an icon button: `Tooltip`.",
+        "The meaning of one word in a sentence: `Term`.",
         "A list of actions: `DropdownMenu`.",
         "A choice from a list in a form: `Select` or `Combobox`.",
         "A decision that needs full attention: `Dialog`."
@@ -6521,6 +6556,53 @@
       "storybook": "https://minerva-ui.mnrv.cc/?path=/docs/components-tabs--docs"
     },
     {
+      "name": "Term",
+      "import": "minerva-ui-lib/components/term",
+      "purpose": "A word in a sentence that some readers don't know, such as \"domain\".",
+      "useWhen": "A word in a sentence that some readers don't know, such as \"domain\". It has a dotted line, and pressing it explains the word. Who knows it reads on.",
+      "useInstead": [
+        "Everybody needs the explanation: write it into the sentence.",
+        "More than two sentences, or a picture: a `Link` to a page that explains it.",
+        "The name of an icon button: `Tooltip`.",
+        "Details about a thing on the page, or controls: `Popover`."
+      ],
+      "grounds": [
+        "paper",
+        "night"
+      ],
+      "parts": [
+        {
+          "name": "Term",
+          "renders": "<button>",
+          "purpose": "A word in a sentence that some readers may not know. Pressing it explains the word beside it, and the page stays as it is.",
+          "props": [
+            {
+              "name": "word",
+              "type": "string",
+              "required": true,
+              "description": "The word as it stands in the sentence, one to three words long. It is also the title of the explanation. Never text from an email."
+            },
+            {
+              "name": "children",
+              "type": "ReactNode",
+              "required": true,
+              "description": "Explains the word in one or two plain sentences. Text only, or words in `<strong>`: it stands in a `<p>`."
+            },
+            {
+              "name": "className",
+              "type": "string or function of state",
+              "description": "Changes how the word looks, not the explanation."
+            }
+          ]
+        }
+      ],
+      "dataAttributes": [
+        "data-popup-open"
+      ],
+      "docs": "docs/components/term.md",
+      "storybook": "https://minerva-ui.mnrv.cc/?path=/docs/components-term--docs"
+    },
+    {
       "name": "Text",
       "import": "minerva-ui-lib/components/text",
       "purpose": "A paragraph in the design's reading style, the name of a value, or the value itself.",
@@ -7150,7 +7232,7 @@
               "name": "maxLength",
               "type": "number",
               "default": "200",
-              "description": "How many characters before the @ to show. The domain is never cut."
+              "description": "How many characters before the @ to show. The domain is never cut, unless it has hidden or foreign characters and is longer than any real one. Then its last 253 are shown."
             },
             {
               "name": "className",
@@ -7241,7 +7323,7 @@
               "name": "maxLength",
               "type": "number",
               "default": "200",
-              "description": "How many characters of path, query and fragment to show. The host is never cut."
+              "description": "How many characters of path, query and fragment to show, and of a name before the host. The host is never cut, unless it is in its coded form and longer than any real one. Then its last 253 are shown."
             },
             {
               "name": "copyable",

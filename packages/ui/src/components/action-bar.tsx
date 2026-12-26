@@ -1,6 +1,7 @@
 import { useRender } from '@base-ui/react/use-render'
 import { type ComponentProps, createContext, type ReactElement, type RefObject, use, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { cn } from '../lib/cn.ts'
+import { scrollerOf } from '../lib/scroller.ts'
 
 /*
  * shadcn has no such bar. The names follow its Alert and Card, and `finalFocus` is the name Base UI
@@ -42,14 +43,6 @@ function useAnnouncement(): { spoken: string; announce: (message: string) => voi
     }, READ_AFTER)
   }, [])
   return { spoken, announce }
-}
-
-/** The box whose edge a sticky element keeps to. */
-function scrollerOf(element: HTMLElement): HTMLElement {
-  for (let parent = element.parentElement; parent && parent !== document.body; parent = parent.parentElement) {
-    if (!['visible', 'clip'].includes(getComputedStyle(parent).overflowY)) return parent
-  }
-  return document.documentElement
 }
 
 const pixels = (length: string): number => Number.parseFloat(length) || 0

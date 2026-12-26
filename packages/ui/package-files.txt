@@ -123,6 +123,8 @@ dist/components/navigation-menu.d.mts
 dist/components/navigation-menu.mjs
 dist/components/number-field.d.mts
 dist/components/number-field.mjs
+dist/components/page-contents.d.mts
+dist/components/page-contents.mjs
 dist/components/pagination.d.mts
 dist/components/pagination.mjs
 dist/components/popover.d.mts
@@ -159,6 +161,8 @@ dist/components/table.d.mts
 dist/components/table.mjs
 dist/components/tabs.d.mts
 dist/components/tabs.mjs
+dist/components/term.d.mts
+dist/components/term.mjs
 dist/components/text.d.mts
 dist/components/text.mjs
 dist/components/textarea.d.mts
@@ -275,6 +279,8 @@ dist/lib/metrics.d.mts
 dist/lib/metrics.mjs
 dist/lib/overlay.d.mts
 dist/lib/overlay.mjs
+dist/lib/scroller.d.mts
+dist/lib/scroller.mjs
 dist/lib/shallow-equal.d.mts
 dist/lib/shallow-equal.mjs
 dist/lib/status-page.d.mts
@@ -437,6 +443,7 @@ docs/components/metrics-bar.md
 docs/components/metrics-row.md
 docs/components/navigation-menu.md
 docs/components/number-field.md
+docs/components/page-contents.md
 docs/components/pagination.md
 docs/components/popover.md
 docs/components/progress.md
@@ -462,6 +469,7 @@ docs/components/step-numeral.md
 docs/components/switch.md
 docs/components/table.md
 docs/components/tabs.md
+docs/components/term.md
 docs/components/text.md
 docs/components/textarea.md
 docs/components/time-slots.md

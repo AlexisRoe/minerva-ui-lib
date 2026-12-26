@@ -1,4 +1,4 @@
-import { shorten } from './characters.ts'
+import { shorten, shortenDomain } from './characters.ts'
 import { analyseEmailAddress } from './email-address.ts'
 import { analyseUrl } from './url.ts'
 
@@ -40,6 +40,7 @@ function bordersAreClean(value: string, texts: readonly string[]): boolean {
 function splitEmailAddress(value: string, texts: readonly string[], maxLength: number): AddressSplit {
   const { local, domain } = analyseEmailAddress(value)
   if (shorten(local, maxLength).truncated) return { problem: 'the part before the @ is too long to show whole' }
+  if (shortenDomain(domain).truncated) return { problem: 'the domain is too long to show whole' }
   let start = 0
   let joined = ''
   const pieces = texts.map((text) => {
@@ -56,6 +57,8 @@ function splitEmailAddress(value: string, texts: readonly string[], maxLength: n
 function splitUrl(value: string, texts: readonly string[], maxLength: number): AddressSplit {
   const { parts } = analyseUrl(value)
   if (!parts) return { problem: 'the value is not a web address with a host' }
+  if (shorten(parts.userinfo, maxLength).truncated || shortenDomain(parts.host).truncated)
+    return { problem: 'the part before the path is too long to show whole' }
   const beforeRest = [parts.scheme && `${parts.scheme}//`, parts.userinfo && `${parts.userinfo}@`, parts.host, parts.port && `:${parts.port}`].join('')
   // Label by label, as the browser does for the host. Anywhere else the result differs, and there is no split.
   const shown = texts.map((text) => text.replace(/[^/.:?#@]+/g, (label) => (/\P{ASCII}/u.test(label) ? analyseEmailAddress(label).domain : label)))

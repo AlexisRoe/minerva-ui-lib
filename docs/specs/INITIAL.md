@@ -301,8 +301,8 @@ Two points differ from the original, because the platform moved on: `ref` is a n
 | --- | --- |
 | Actions | Button (`primary`, `secondary`, `ghost`), IconButton (requires a label), CopyButton, ButtonGroup, Toggle, ToggleGroup |
 | Forms | Field, Label, Input, InputGroup, Textarea, Select, Combobox, Checkbox, RadioGroup, Switch, Slider, NumberField, SearchField, FileInput, Calendar, DatePicker, DateRangePicker, DateTimePicker |
-| Overlays | Dialog (default and alert), Drawer (all four sides), Popover, Tooltip, DropdownMenu, ContextMenu, Toast |
-| Navigation | Link, Breadcrumb, Tabs, Pagination, NavigationMenu, Sidebar, SkipLink |
+| Overlays | Dialog (default and alert), Drawer (all four sides), Popover, Term, Tooltip, DropdownMenu, ContextMenu, Toast |
+| Navigation | Link, Breadcrumb, PageContents, Tabs, Pagination, NavigationMenu, Sidebar, SkipLink |
 | Data | Table (markup and style only), Badge, Avatar, Card, DescriptionList, EventList, EmptyState |
 | Feedback | Alert, Progress, Spinner, Skeleton |
 | Conversation | Message, Bubble |
