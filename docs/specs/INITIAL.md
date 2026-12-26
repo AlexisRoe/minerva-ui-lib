@@ -663,7 +663,7 @@ Rules for views:
 
 - They are examples, not a product. They live in `apps/docs`, are **not exported**, and the package contains none of their code.
 - Build them from public exports only. If a view needs a workaround, the library is missing something, so report it.
-- MISSION.md marks Respond, Understand and Educate as planned. Label those views "Concept".
+- MISSION.md marks Respond, Understand and Educate as planned. The titles of the views don't repeat it (decided by the owner, 26 December 2026).
 - Invented people and `example.com` addresses only. At least one Inspect story uses a hostile email: bidirectional characters, a look-alike domain, and markup in the subject.
 - Use the real providers with in-memory data. No network calls.
 

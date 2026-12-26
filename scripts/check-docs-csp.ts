@@ -129,16 +129,14 @@ try {
       await visit(browser, storyPath('views-inspect-inspect-an-email', 'wide'), (page) =>
         page.getByRole('heading', { name: 'Inspect an email', level: 1 }).waitFor(),
       )
-      await visit(browser, storyPath('views-respond-quarantine-list-concept', 'wide'), (page) =>
-        page.getByRole('heading', { name: 'Quarantine', level: 1 }).waitFor(),
-      )
-      await visit(browser, storyPath('views-respond-release-an-email-concept', 'wide'), (page) =>
+      await visit(browser, storyPath('views-respond-quarantine-list', 'wide'), (page) => page.getByRole('heading', { name: 'Quarantine', level: 1 }).waitFor())
+      await visit(browser, storyPath('views-respond-release-an-email', 'wide'), (page) =>
         page.getByRole('heading', { name: 'Release this email?', level: 1 }).waitFor(),
       )
-      await visit(browser, storyPath('views-report-reporter-feedback-concept', 'wide'), (page) =>
+      await visit(browser, storyPath('views-report-reporter-feedback', 'wide'), (page) =>
         page.getByRole('heading', { name: 'Your report from 23 December', level: 1 }).waitFor(),
       )
-      await visit(browser, storyPath('views-understand-team-overview-concept', 'wide'), (page) =>
+      await visit(browser, storyPath('views-understand-team-overview', 'wide'), (page) =>
         page.getByRole('heading', { name: 'What your teams reported', level: 1 }).waitFor(),
       )
       await visit(browser, storyPath('views-settings-connector-settings', 'wide'), (page) =>

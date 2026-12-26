@@ -15,7 +15,7 @@ Each folder is a group in Storybook. A test checks that both agree.
 | `website` | Get to know Minerva | Product and documentation, Plans, Navigation and page frame |
 | `app` | What every app has | Desktop app, also on a phone, Forms such as signing in, Error pages |
 
-"(concept)" in a title marks a view of an area that [MISSION.md](../../../../docs/design/MISSION.md) calls planned. Only the first views have it.
+They are examples, not a promise: [MISSION.md](../../../../docs/design/MISSION.md) says which areas of Minerva exist already.
 
 - **`frame.tsx`** has the frame, the widths and the checks that views share.
 - **`app/App.tsx`** is one app, shown twice: "Desktop app", and "Desktop app on a phone" at 320px. It follows screenshots from the owner. The current meeting is black, not orange, and the third tab is "Teams", not "Leaderboard": DESIGN.md says "No leaderboards".
