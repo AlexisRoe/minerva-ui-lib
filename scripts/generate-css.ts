@@ -190,11 +190,6 @@ function forcedColorsCss(): string {
     color: HighlightText;
   }
 
-  /* A line in the cell, such as below a marked byte, must show on the highlight. */
-  ${CHOSEN}[role='gridcell'] {
-    border-color: HighlightText;
-  }
-
   ${CHOSEN}[data-disabled] {
     border-color: GrayText;
     background-color: GrayText;

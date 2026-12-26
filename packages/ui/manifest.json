@@ -3445,6 +3445,59 @@
       "storybook": "https://minerva-ui.mnrv.cc/?path=/docs/components-heading--docs"
     },
     {
+      "name": "HexView",
+      "import": "minerva-ui-lib/security",
+      "purpose": "Shows the bytes of a file as numbers and as text, to read and not to change.",
+      "useWhen": "Shows the bytes of a file as numbers and as text, to read and not to change. The name of an attachment can lie, but its first bytes often show what it is. So people can look at them without downloading or opening the file.",
+      "useInstead": [
+        "Raw email headers, source code or a log: `CodeEditorView`.",
+        "One identifier or hash inside a sentence: `Code`.",
+        "Only the name of a file: `UntrustedText`."
+      ],
+      "grounds": [
+        "paper",
+        "night"
+      ],
+      "parts": [
+        {
+          "name": "HexView",
+          "renders": "<section> with a <table>",
+          "purpose": "The bytes of a file as numbers and as text, to look at an attachment without downloading or opening it. People can choose bytes and copy their numbers. It marks what your backend found.",
+          "props": [
+            {
+              "name": "bytes",
+              "type": "Uint8Array",
+              "required": true,
+              "description": "The bytes of the file. The first 256 are shown, and the size beside the name says so if there are more."
+            },
+            {
+              "name": "fileName",
+              "type": "string",
+              "required": true,
+              "description": "The name of the file, which is the title. It comes from an email, so hidden characters in it become visible."
+            },
+            {
+              "name": "level",
+              "type": "1 | 2 | 3 | 4 | 5 | 6",
+              "default": "2",
+              "description": "The place of the title in the outline of the page. It looks the same at every level."
+            },
+            {
+              "name": "markedRanges",
+              "type": "readonly HexViewRange[]",
+              "description": "What your backend found. These bytes are marked, and the words stand below the table."
+            }
+          ]
+        }
+      ],
+      "dataAttributes": [
+        "data-marked",
+        "data-offset"
+      ],
+      "docs": "docs/components/hex-view.md",
+      "storybook": "https://minerva-ui.mnrv.cc/?path=/docs/security-hexview--docs"
+    },
+    {
       "name": "IconButton",
       "import": "minerva-ui-lib/components/icon-button",
       "purpose": "An action shown only as an icon, where the icon is well known and there is no room for words.",

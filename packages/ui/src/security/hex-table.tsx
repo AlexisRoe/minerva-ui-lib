@@ -55,7 +55,7 @@ interface Choice {
 
 const REVERSED = 'bg-foreground text-background'
 /** The text side has no ARIA state that the shared rules for contrast themes could follow. */
-const REVERSED_TEXT = `${REVERSED} forced-colors:border-[HighlightText] forced-colors:bg-[Highlight] forced-colors:text-[HighlightText] forced-colors:forced-color-adjust-none`
+const REVERSED_TEXT = `${REVERSED} forced-colors:bg-[Highlight] forced-colors:text-[HighlightText] forced-colors:forced-color-adjust-none`
 
 /** One row: its offset, its bytes as numbers, and the same bytes as text. */
 const Row = memo(function Row({
@@ -109,9 +109,9 @@ const Row = memo(function Row({
       ].join(', '),
       look: cn(
         value === 0 && 'text-muted-foreground',
-        marked && 'border-b-2 border-border bg-accent text-accent-foreground',
-        // On the reversed ground the line would be lost.
-        marked && chosen && 'border-background',
+        marked && !chosen && 'border-b-2 border-border bg-accent text-accent-foreground',
+        // At the edge of the reversed ground the line would be lost.
+        marked && chosen && 'underline decoration-2 underline-offset-4',
       ),
     }
   })
@@ -122,7 +122,7 @@ const Row = memo(function Row({
       aria-rowindex={Math.floor(offset / perRow) + 1}
       className={cn('print:break-inside-avoid', !wide && 'grid grid-cols-8 px-3 pt-1.5')}
     >
-      <td aria-hidden="true" className={cn('text-muted-foreground', wide ? 'ps-5 pe-4' : 'order-1 col-span-5')}>
+      <td aria-hidden="true" className={cn('pb-0.5 text-muted-foreground', wide ? 'ps-5 pe-4' : 'order-1 col-span-5')}>
         {formatOffset(offset, digits)}
       </td>
       {cells.map(({ at, value, chosen, marked, name, look }, index) => (
@@ -137,10 +137,10 @@ const Row = memo(function Row({
             data-offset={at}
             data-marked={marked || undefined}
             className={cn(
-              'relative h-7 min-w-6 cursor-pointer text-center focus-visible:z-10 print:min-w-0',
+              'relative h-7 min-w-6 cursor-pointer text-center focus-visible:z-10 print:min-w-5',
               wide ? 'w-7' : 'order-3 flex items-center justify-center',
               // As high as the line of a mark, so that all numbers stand at the same height.
-              !marked && 'pb-0.5',
+              (chosen || !marked) && 'pb-0.5',
               look,
               chosen && ['font-bold', REVERSED],
             )}
@@ -150,7 +150,10 @@ const Row = memo(function Row({
         </Fragment>
       ))}
       {wide && cells.length < perRow && <td aria-hidden="true" colSpan={perRow - cells.length + (cells.length <= 8 ? 1 : 0)} />}
-      <td aria-hidden="true" className={cn('whitespace-pre', wide ? 'w-full border-s border-border-quiet ps-4 pe-5' : 'order-2 col-span-3 text-end')}>
+      <td
+        aria-hidden="true"
+        className={cn('pb-0.5 whitespace-pre', wide ? 'w-full border-s border-border-quiet ps-4 pe-5' : 'order-2 col-span-3 w-[8ch] justify-self-end')}
+      >
         {cells.map(({ at, character, chosen, look }) => (
           <span key={at} data-offset={at} className={cn('cursor-pointer', look, chosen && REVERSED_TEXT)}>
             {character}
@@ -379,13 +382,15 @@ export function HexTable({ bytes, start, size, marks, labelledBy, children }: He
               const [first, last] = [Math.max(mark.offset, start), Math.min(mark.offset + mark.length, end) - 1]
               return (
                 // biome-ignore lint/suspicious/noArrayIndexKey: two marks can be the same
-                <li key={index}>
-                  {t('security.hex.marked')} <UntrustedText text={mark.label} className="font-bold" />
-                  {`, ${t('security.hex.range', { count: mark.length, offset: `0x${formatOffset(mark.offset, digits)}` })}`}
+                <li key={index} className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                  <span className="min-w-0">
+                    {t('security.hex.marked')} <UntrustedText text={mark.label} className="font-bold" />
+                    {`, ${t('security.hex.range', { count: mark.length, offset: `0x${formatOffset(mark.offset, digits)}` })}`}
+                  </span>
                   {first <= last && (
                     <Button
                       variant="secondary"
-                      className="ms-2 px-2 py-0.5 print:hidden"
+                      className="px-2 py-0.5 print:hidden"
                       aria-label={`${t('security.hex.show')}: ${asSeen(mark.label)}`}
                       onClick={() => choose(last, first)}
                     >

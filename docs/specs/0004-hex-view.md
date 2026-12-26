@@ -1,0 +1,190 @@
+# Spec 0004: Show the bytes of a file
+
+| | |
+| --- | --- |
+| **Status** | Approved. Part 1 of 3 is built (section 10) |
+| **Owner** | AlexisRoe |
+| **Created / updated** | 2026-12-26 / 2026-12-26 |
+| **Capability** | Inspect |
+| **Related** | [#113](https://github.com/AlexisRoe/minerva-ui-lib/issues/113) with the [accepted plan](https://github.com/AlexisRoe/minerva-ui-lib/issues/113#issuecomment-8088422772), ADR [0026](../adr/0026-frontend-renders-backend-judges.md), [0046](../adr/0046-contrast-themes-and-print.md), [0052](../adr/0052-only-the-lines-in-view.md), [threat model](../security/threat-model.md) TM20 |
+
+## 1. Summary
+
+`HexView` shows the bytes of a file as numbers and as text, to read only. IT administrators use it to look at the attachment of a reported email without downloading or opening it. It is part of version 1.0.0.
+
+## 2. Problem
+
+The name of an attachment can lie. Its first bytes often show what it is: a file called `invoice.pdf` that starts with `4D 5A` is a Windows program. Today people download the file to check that, which is exactly what they should not do.
+
+Most administrators need one sentence from the backend, such as "This is a Windows program, not a PDF". The bytes are the proof behind that sentence. Going on to other pages is for the few who want to look further, and who would otherwise download the file.
+
+## 3. Feature check
+
+| Question | Answer and reason |
+| --- | --- |
+| Does it clearly improve one of the five capabilities? | Yes, Inspect: it removes a reason to download malware |
+| Can an IT administrator or employee use it without security expertise? | Yes, beside the backend's sentence. Employees never need it |
+| Are its security risks understood, and does it collect only the data it needs? | Yes, see section 7. It collects nothing |
+| Does it work in a self-hosted installation? | Yes. Bytes come only from the app and its own backend |
+| Can the other Minerva applications use its data or results? | Yes, it is part of the shared library |
+
+## 4. Goals and non-goals
+
+**Goals**
+
+- Look at the start of a file, and at any other place in it, whatever its size
+- See what the backend found, at its place
+- Use it with the keyboard and a screen reader, at 320px, in a contrast theme and on paper
+
+**Non-goals**
+
+- Changing bytes, searching for them, or recognising the file type
+- Downloading, and showing bytes as a picture or as decoded text
+- A running stream. It shows the same bytes in a second way, cannot jump to a place, and brings its own errors
+
+## 5. Requirements
+
+The numbers are those of the ticket. R10 to R12 came with the plan.
+
+| ID | Priority | Requirement | How it is proven | Part |
+| --- | --- | --- | --- | --- |
+| R1 | Must | A 1 GB file opens at once, and only the page in view is requested | Test that counts the bytes asked for | 2 |
+| R2 | Dropped | Streams | Decision 1 | |
+| R3 | Must | Going on quickly never shows the bytes of an earlier page | Test with answers in the wrong order | 2 |
+| R4 | Must | Offsets are right beyond 4 GB. "Go to offset" refuses what is not in the file | Unit tests | 1: offsets. 2: "Go to offset" |
+| R5 | Must | One stop for Tab, and all keys of section 6 | Test with real keys in a browser | 1, and 2 for the keys that change the page |
+| R6 | Must | A screen reader gets value, character and offset | Story test, and listening once with VoiceOver and NVDA | 1 |
+| R7 | Must | Bytes and file name are never markup | Test with HTML in both | 1 |
+| R8 | Must | The recipe "Add a component" is followed | `pnpm verify`, pictures at 320px and 1280px, light and dark | 1 |
+| R9 | Must | It works in a contrast theme and on paper | Browser tests for both | 1 |
+| R10 | Must | Copying gives numbers only | Browser test in Chromium and WebKit | 1 |
+| R11 | Must | `fromUrl` refuses a whole file, another address and a redirect, and asks for no caching | Tests with a test server | 3 |
+| R12 | Must | Empty file, failed page, short answer and too long answer each have a clear state | Story for each | 1: empty file. 2: the others |
+
+## 6. Solution
+
+A white box with black edges, numbers in Roboto Mono: the offset at the left, 16 bytes in two groups of eight, the same bytes as text at the right. Where that does not fit, 8 bytes in a row with offset and text above them, so that nothing scrolls sideways at 320px and each byte is at least 24 by 24px.
+
+- **Chosen bytes** are reversed on both sides, and a sentence below the table names offset, number and values.
+- **Marks** from the backend have the grey fill of `CodeEditorView`, a line below, and their words under the table. No red or green: a colour would read as a verdict.
+- **Bytes with the value `00`** are grey.
+
+### Props
+
+| Prop | Type | Default | What it does | Part |
+| --- | --- | --- | --- | --- |
+| `bytes` | `Uint8Array` | | A file, whole. From part 2 on: this or `source` | 1 |
+| `fileName` | `string` | required | The title, through `UntrustedText` | 1 |
+| `level` | `HeadingLevel` | `2` | The place of the title in the outline | 1 |
+| `markedRanges` | `readonly { offset, length, label }[]` | | What the backend found | 1 |
+| `source` | `ByteSource` | | Where to get the bytes, page by page | 2 |
+| `scrollToOffset` | `number` | | A byte to bring into view | 2 |
+| `pageSize` | `number` | `256` | Bytes in a page: a multiple of 16, at most 1,024 | 2 |
+
+```ts
+interface ByteSource {
+  /** Size of the file in bytes, if known. */
+  size?: number | undefined
+  /** Gives the bytes of one range. */
+  read: (offset: number, length: number, signal: AbortSignal) => Promise<Uint8Array>
+}
+```
+
+Two helpers make a source, in part 3: `fromBlob(file)` and `fromUrl(url)`.
+
+### More bytes than a page
+
+In part 1 the first 256 bytes are shown, and the size beside the name says so: "2.4 MB, bytes 0 to 255 shown". A mark after them is listed without a button. Part 2 adds the way to the other bytes, for `bytes` as well as for `source`.
+
+The table inside, `hex-table.tsx`, already gets one page, its first offset and the size of the file, and counts everything in offsets of the file. So part 2 only has to hand it another page.
+
+### Large files
+
+Only one page is requested and shown. The last eight pages stay in memory (2 KB). A request that is no longer needed is cancelled, and a late answer is ignored.
+
+Scrolling through the whole file, as in `CodeEditorView`, does not fit: a file of 1 GB has 67 million rows, and Chromium and WebKit cut a box at about 33.5 million pixels (measured), which is 19 MB of the file.
+
+Offsets are exact up to 9,007 TB (`Number.MAX_SAFE_INTEGER`). The code must not use JavaScript's bit operators for them, because those fail from 2 GB on.
+
+### Interface states
+
+| State | What the user sees and can do | Part |
+| --- | --- | --- |
+| Normal | The table. Choose with mouse, finger or keys, and copy with the keys | 1 |
+| Empty | "This file is empty." | 1 |
+| Loading | The rows stay, and their values are empty | 2 |
+| Error | It says so, and offers "Try again" | 2 |
+
+### Keyboard and screen reader
+
+The role is `grid`, set to read-only, after the [ARIA guide for grids](https://www.w3.org/WAI/ARIA/apg/patterns/grid/). A plain table would be wrong, because bytes can be chosen.
+
+| Key | What it does |
+| --- | --- |
+| Tab | Into the table, at the byte people were at, then on to the buttons |
+| Arrow keys | One byte or one row |
+| Home, End | Start or end of the row. With Ctrl: of the page |
+| Page Up, Page Down | The page before or after, at the same place in it. In part 1 there is one page: its first or last row |
+| Shift and arrow keys | Choose more bytes |
+| Ctrl+C or Cmd+C | Copy the chosen bytes |
+
+- **Read aloud for each byte:** "4D, character M, offset 0x00000000", or "90, not printable, offset 0x00000002". The first byte of a mark adds its words.
+- **Hidden from screen readers:** the text, the offsets at the side and the head, because each byte names all of it.
+- **Position:** `aria-rowcount` and `aria-rowindex` tell which row of the whole file it is. If the size is unknown (part 2), the count is `-1`.
+- **Announced by itself:** the number of chosen bytes if there are several, and from part 2 on a new range and an error.
+- **Focus** stays in the table when the width or the file changes, and from part 2 on while a page loads.
+
+## 7. Security and privacy
+
+The bytes come from attackers and may be malware. As numbers on a page they can do nothing.
+
+| Threat | Control | Part |
+| --- | --- | --- |
+| Bytes become markup or code | Only two-digit numbers and the 95 printable ASCII characters reach the page, as text. Everything else is `·`. No HTML, no picture, no `blob:` address | 1 |
+| The file name deceives | It goes through `UntrustedText` | 1 |
+| The view seems to judge | It names no file type and warns of nothing. No mark never means "safe", and the component page says so | 1 |
+| A copy carries a working address | A copy has numbers only, and the text in the sentence cannot be selected | 1 |
+| The whole file arrives by mistake | A server may ignore a request for a part ([RFC 9110, 14.2](https://www.rfc-editor.org/rfc/rfc9110.html#section-14.2)). `fromUrl` then stops before it reads the content | 3 |
+| A source gives more than asked | The answer is refused and shown as an error | 2 |
+| Bytes go elsewhere | `fromUrl` accepts only the app's own address and follows no redirect | 3 |
+| Something stays behind | Nothing in browser storage, logs or error texts. `fromUrl` asks with `cache: 'no-store'` | 1, 3 |
+
+- **Data:** the view sends nothing about people and stores nothing.
+- **What the backend does (part 3):** it checks who may read the file, and answers with `application/octet-stream`, `nosniff`, `Content-Disposition: attachment` and `Cache-Control: no-store`.
+- **New dependencies:** none.
+
+## 8. Alternatives
+
+| Option | Why not |
+| --- | --- |
+| `CodeEditorView` with a prepared text | No byte can be chosen, both sides cannot be marked together, and a screen reader hears a long row of numbers |
+| Only a short piece of the file | Enough for most people, but whoever wants to see more downloads the file. It is what part 1 gives |
+| Pages and a stream | Much more code and no new insight |
+
+**Decisions, accepted by the owner on 26 December 2026:** pages without streams; the name `HexView`, because it cannot edit; copying gives numbers only, with the keys and without a button; `fromUrl` and `fromBlob` come as part 3; a page has 256 bytes.
+
+## 9. Tests and release
+
+- **Tests:** `packages/ui/src/security/hex-bytes.test.ts` and `hex-view.test.tsx`, `packages/ui/tests/browser/hex-view.test.tsx` and `hex-view-media.test.tsx`, the stories, and `check:consumer`, which copies with real keys under the full CSP.
+- **By a person, before 1.0.0:** listen once with VoiceOver and with NVDA.
+- **Release:** all three parts are planned for 1.0.0.
+
+## 10. Work breakdown
+
+Each part is its own pull request.
+
+| Part | Requirements covered | Done when | State |
+| --- | --- | --- | --- |
+| 1. The table with `bytes`: look, choosing, keyboard, copying, marks, contrast themes, paper | R4 (offsets), R5 to R10, R12 (empty file) | Its tests pass | Built |
+| 2. Pages with `source`: loading, errors, "Go to offset" | R1, R3, R4, R12 | Its tests pass | Not built |
+| 3. `fromBlob` and `fromUrl`, with a page on what the backend needs | R11 | Its tests pass | Not built |
+
+## 11. Open questions
+
+None.
+
+## Changes
+
+| Date | Change | Reason |
+| --- | --- | --- |
+| 2026-12-26 | First version: the accepted plan, with part 1 built | |

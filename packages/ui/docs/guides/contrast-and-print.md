@@ -9,7 +9,7 @@ The browser replaces every colour with a few from the theme, and drops shadows. 
 What the library does:
 
 - Buttons, cards, badges, fields and menus have a line around them.
-- What is chosen has the highlight colour of the theme: a radio button, checkbox, switch, toggle, tab, or the current page.
+- What is chosen has the highlight colour of the theme: a radio button, checkbox, switch, toggle, tab, a cell of a grid, or the current page.
 - The focus ring stays, and disabled controls have the theme's grey.
 - Icons and the logo follow the text colour.
 
@@ -31,6 +31,7 @@ What the library does:
 - An application prints its whole content, not only the part in view.
 - `ActionBar` keeps its message, such as "2 changes are not saved", and loses its actions.
 - `CodeEditorView` prints all lines of a long text, up to 10,000, and says so if there are more. Its search field is left out.
+- `HexView` prints the bytes it shows, what is chosen, and the marks. Its buttons are left out.
 - A table repeats its head on each page. Rows, cards, alerts and figures are not cut in two.
 - Fills stay, so white words on black can be read.
 

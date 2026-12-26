@@ -56,7 +56,7 @@ it('has the highlight of a contrast theme on both sides, and keeps the line of a
     expect([style.backgroundColor, style.color]).toEqual([system('Highlight'), system('HighlightText')])
   for (const style of [byte(2), byte(3), character(2), character(3)]) expect(style.backgroundColor).not.toBe(system('Highlight'))
   // The line of a mark is seen on the highlight and beside it.
-  expect([byte(1).borderBottomWidth, byte(1).borderBottomColor]).toEqual(['2px', system('HighlightText')])
+  expect([byte(1).textDecorationLine, byte(0).textDecorationLine]).toEqual(['underline', 'none'])
   expect([byte(2).borderBottomWidth, byte(2).borderBottomColor]).toEqual(['2px', system('CanvasText')])
   expect(byte(3).borderBottomWidth).toBe('0px')
 })
@@ -83,5 +83,7 @@ it.each([1280, 320])('fits on a sheet of paper from a window of %dpx', async (wi
   const grid = page.getByRole('grid').element()
   expect(grid.getBoundingClientRect().width).toBeLessThanOrEqual(640)
   expect(section.scrollWidth).toBeLessThanOrEqual(640)
+  // Two digits are 17px wide: the numbers do not run into each other.
+  expect(Number.parseFloat(byte(20).width)).toBeGreaterThanOrEqual(20)
   await page.viewport(1280, 800)
 })

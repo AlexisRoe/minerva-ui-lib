@@ -46,6 +46,12 @@ it('marks the period with the highlight of a contrast theme, and keeps the edges
   await show()
   for (const name of ['Tuesday, October 6, 2026, first day', 'Wednesday, October 7, 2026, in the period', 'Thursday, October 8, 2026, last day'])
     expect([styleOf(name).backgroundColor, styleOf(name).color]).toEqual([system('Highlight'), system('HighlightText')])
+  // The button has the highlight. The cell around it, which has aria-selected, stays as it is.
+  const chosenCell = getComputedStyle(
+    page.getByRole('button', { name: 'Tuesday, October 6, 2026, first day', exact: true }).element().closest('td') as HTMLElement,
+  )
+  expect(chosenCell.backgroundColor).not.toBe(system('Highlight'))
+  expect(chosenCell.borderTopColor).not.toBe(system('Highlight'))
   const other = styleOf('Friday, October 9, 2026')
   expect(other.backgroundColor).not.toBe(system('Highlight'))
   expect(styleOf('Wednesday, October 14, 2026, today').textDecorationLine).toBe('underline')

@@ -22,7 +22,8 @@ function show(props: Partial<HexViewProps> = {}): void {
       <I18nextProvider i18n={testI18n()}>
         <button type="button">Before</button>
         <HexView fileName="invoice.pdf" bytes={file} {...props} />
-        <button type="button">After</button>
+        {/* Safari leaves buttons out of the Tab order, unless people change a setting. */}
+        <input aria-label="After" />
       </I18nextProvider>
     </StrictMode>,
   )
@@ -81,7 +82,7 @@ describe('the keyboard', () => {
     await press('ArrowDown', 'ArrowRight')
     expect(focused()).toBe(17)
     await userEvent.tab()
-    expect(document.activeElement?.textContent).toBe('After')
+    expect(document.activeElement?.getAttribute('aria-label')).toBe('After')
     await userEvent.tab({ shift: true })
     expect(focused()).toBe(17)
     expect(chosen()).toEqual([17])
