@@ -3119,6 +3119,56 @@
       "storybook": "https://minerva-ui.mnrv.cc/?path=/docs/components-emptystate--docs"
     },
     {
+      "name": "EventList",
+      "import": "minerva-ui-lib/components/event-list",
+      "purpose": "What happened, with the newest first and a heading for each day: the log of an app, or the history of one email or one integration.",
+      "useWhen": "What happened, with the newest first and a heading for each day: the log of an app, or the history of one email or one integration. Each entry reads like a sentence: who, and what.",
+      "useInstead": [
+        "Things with the same details, to compare or sort: `Table`.",
+        "Steps that follow each other: `WorkflowSteps`.",
+        "A conversation: `Message`.",
+        "Something that has just happened: `Toast`."
+      ],
+      "grounds": [
+        "paper",
+        "night"
+      ],
+      "parts": [
+        {
+          "name": "EventList",
+          "renders": "<div> with an <ol> for each day",
+          "purpose": "What happened, with the newest first and a heading for each day. For a log, or the history of one thing.",
+          "props": [
+            {
+              "name": "events",
+              "type": "readonly EventListEvent[]",
+              "required": true,
+              "description": "What happened, in any order. The newest stands first. Without any, nothing is shown."
+            },
+            {
+              "name": "level",
+              "type": "1 | 2 | 3 | 4 | 5 | 6",
+              "default": "2",
+              "description": "The level of the days in the outline of the page, one below the heading above the list."
+            },
+            {
+              "name": "timeZone",
+              "type": "string",
+              "description": "Whose clocks count, such as `UTC` or `Europe/Berlin`. Left out, those of the device. If you set it, say so on the page."
+            },
+            {
+              "name": "today",
+              "type": "string",
+              "description": "The day to call \"Today\", as `2026-12-23`. Left out, it is the day by the clock. For pages drawn on a server, and for tests."
+            }
+          ]
+        }
+      ],
+      "dataAttributes": [],
+      "docs": "docs/components/event-list.md",
+      "storybook": "https://minerva-ui.mnrv.cc/?path=/docs/components-eventlist--docs"
+    },
+    {
       "name": "EyebrowPill",
       "import": "minerva-ui-lib/minerva/eyebrow-pill",
       "purpose": "A capsule above a heading that names the section: Report, Respond, Understand, Educate.",
