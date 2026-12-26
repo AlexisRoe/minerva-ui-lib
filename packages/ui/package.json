@@ -257,6 +257,10 @@
       "types": "./dist/components/tabs.d.mts",
       "default": "./dist/components/tabs.mjs"
     },
+    "./components/term": {
+      "types": "./dist/components/term.d.mts",
+      "default": "./dist/components/term.mjs"
+    },
     "./components/text": {
       "types": "./dist/components/text.d.mts",
       "default": "./dist/components/text.mjs"

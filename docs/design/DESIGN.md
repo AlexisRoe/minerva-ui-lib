@@ -435,6 +435,7 @@ Every component has a page with its variants, rules and states in [`packages/ui/
 | Take a key or a result to another program | `CopyButton` beside the text | An icon that only turns into a check mark, a `Toast` |
 | Take something back | Do it at once, then `Toast` with Undo | A confirmation before every step |
 | Do something that cannot be undone | `Dialog` with `variant="alert"` and a `destructive` button | A red button on the page |
+| Learn what one word in a sentence means | `Term` | `Tooltip`, brackets full of explanations |
 | See details without leaving the page | `Drawer` for much, `Popover` for little | `Tooltip` |
 | Find a part of one long page | `PageContents` beside the text | `Tabs`, which hide the rest |
 | Switch between views of one thing | `Tabs` | `NavigationMenu` |

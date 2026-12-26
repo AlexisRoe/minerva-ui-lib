@@ -23,7 +23,8 @@ describe('hiddenName', () => {
   it('leaves visible characters and the joiner inside an emoji alone', () => {
     expect(hiddenName('a')).toBeUndefined()
     expect(hiddenName(' ')).toBeUndefined()
-    expect(hiddenName('\uFE0F')).toBeUndefined()
+    expect(hiddenName('\uFE0F', '\u2764')).toBeUndefined()
+    expect(hiddenName('\uFE0F')).toBe('format')
     expect(hiddenName(['👩', '💻'].join('\u200D'))).toBeUndefined()
     expect(hiddenName('\u200D')).toBe('zwj')
     expect(hiddenName('')).toBeUndefined()
