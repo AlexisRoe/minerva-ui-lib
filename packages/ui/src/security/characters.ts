@@ -280,34 +280,36 @@ export interface Shortened {
  */
 export function shorten(text: string, maxLength: number): Shortened {
   const limit = Number.isFinite(maxLength) && maxLength > 0 ? Math.floor(maxLength) : 0
+  // One unit is one character here, and it is the usual case.
+  if (PRINTABLE_ASCII.test(text)) {
+    const shown = Math.min(limit, text.length)
+    return { text: text.slice(0, shown), total: text.length, shown, truncated: text.length > limit }
+  }
   let total = 0
   let end = 0
-  /** Counts characters of the same length that follow each other. */
-  const count = (start: number, length: number, times = 1): void => {
-    const kept = Math.min(times, limit - total)
-    if (kept > 0) end = start + kept * length
-    total += times
+  let offset = 0
+  const count = (length: number): void => {
+    offset += length
+    total += 1
+    if (total <= limit) end = offset
   }
+  // A line break stands for each hidden character: nothing joins it, and no visible text has one.
+  // One long text to segment is many times faster than thousands of short ones.
+  const tokens = tokenize(text)
+  const hidden = tokens.filter(({ kind }) => kind === 'hidden')
+  const outline = tokens.map(({ kind, value }) => (kind === 'hidden' ? '\n' : value)).join('')
+  let nextHidden = 0
   segmenter ??= new Intl.Segmenter(undefined, { granularity: 'grapheme' })
-  for (const { kind, offset, value } of tokenize(text)) {
-    if (kind === 'hidden') count(offset, value.length)
-    else if (PRINTABLE_ASCII.test(value)) count(offset, 1, value.length)
-    else {
-      for (const { segment, index } of segmenter.segment(value)) {
-        const start = offset + index
-        if (segment.length <= MOST_IN_ONE) {
-          count(start, segment.length)
-          continue
-        }
-        const chars = Array.from(segment)
-        const first = chars.slice(0, MOST_IN_ONE).join('').length
-        count(start, first)
-        let next = start + first
-        for (const char of chars.slice(MOST_IN_ONE)) {
-          count(next, char.length)
-          next += char.length
-        }
-      }
+  for (const { segment } of segmenter.segment(outline)) {
+    if (segment === '\n') {
+      count(hidden[nextHidden]?.value.length ?? 0)
+      nextHidden += 1
+    } else if (segment.length <= MOST_IN_ONE) {
+      count(segment.length)
+    } else {
+      const chars = Array.from(segment)
+      count(chars.slice(0, MOST_IN_ONE).join('').length)
+      for (const char of chars.slice(MOST_IN_ONE)) count(char.length)
     }
   }
   const truncated = total > limit
