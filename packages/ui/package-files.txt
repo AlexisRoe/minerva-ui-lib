@@ -157,6 +157,8 @@ dist/components/table.d.mts
 dist/components/table.mjs
 dist/components/tabs.d.mts
 dist/components/tabs.mjs
+dist/components/term.d.mts
+dist/components/term.mjs
 dist/components/text.d.mts
 dist/components/text.mjs
 dist/components/textarea.d.mts
@@ -459,6 +461,7 @@ docs/components/step-numeral.md
 docs/components/switch.md
 docs/components/table.md
 docs/components/tabs.md
+docs/components/term.md
 docs/components/text.md
 docs/components/textarea.md
 docs/components/time-slots.md
