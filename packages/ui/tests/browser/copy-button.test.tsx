@@ -293,6 +293,57 @@ it('announces each copy of UntrustedUrl', async () => {
   expect(writeText.mock.calls.flat()).toEqual(['hxxps://login[.]example[.]com/reset', 'hxxps://login[.]example[.]com/reset'])
 })
 
+describe('UntrustedUrl, when the browser refuses', () => {
+  const field = () => page.getByRole('textbox', { name: 'Address that does not open as a link' })
+
+  it('offers the defanged form, and one click or Tab selects all of it', async () => {
+    writeText.mockImplementation(refuse)
+    render(<UntrustedUrl url="https://login.example.com/reset" />)
+    await expect.element(field()).not.toBeInTheDocument()
+    await userEvent.click(button())
+    await expect.element(status()).toHaveTextContent('Could not copy. Copy the address below by hand. It does not open as a link.')
+    await expect.element(field()).toHaveValue('hxxps://login[.]example[.]com/reset')
+    // The focus stays where the person is.
+    await expect.element(button()).toHaveFocus()
+
+    for (const reach of [() => userEvent.tab(), () => userEvent.click(field())]) {
+      await reach()
+      const input = field().element() as HTMLInputElement
+      await expect.poll(() => input.value.slice(input.selectionStart ?? 0, input.selectionEnd ?? 0)).toBe('hxxps://login[.]example[.]com/reset')
+      input.blur()
+    }
+  })
+
+  it('keeps a hostile address in one line, as text that nobody can change', async () => {
+    writeText.mockImplementation(refuse)
+    const path = `${'a'.repeat(50_000)}/"><img src=x onerror=alert(1)>\u202E`
+    render(
+      <div className="w-72">
+        <UntrustedUrl url={`https://evil.example/${path}`} />
+      </div>,
+    )
+    await userEvent.click(button())
+    await expect.element(field()).toHaveAttribute('readonly')
+    const box = field().element().getBoundingClientRect()
+    expect(box.width).toBeLessThanOrEqual(288)
+    expect(box.height).toBeLessThanOrEqual(44)
+    expect((field().element() as HTMLInputElement).value).toMatch(
+      /^hxxps:\/\/evil\[\.\]example\/a{50000}\/%22%3E%3Cimg%20src=x%20onerror=alert\(1\)%3E%E2%80%AE$/,
+    )
+    expect(document.querySelector('img')).toBeNull()
+  })
+
+  it('takes the field away once copying works', async () => {
+    writeText.mockImplementationOnce(refuse)
+    render(<UntrustedUrl url="https://login.example.com/reset" />)
+    await userEvent.click(button())
+    await expect.element(field()).toBeInTheDocument()
+    await userEvent.click(button())
+    await expect.element(status()).toHaveTextContent('Copied in a form that does not open as a link.')
+    await expect.element(field()).not.toBeInTheDocument()
+  })
+})
+
 it('stands below the lines of a CodeBlock, which keep their size and their name', async () => {
   render(
     <CodeBlock aria-label="Public key" className="h-20 w-72" action={<CopyButton value="4711">Copy key</CopyButton>}>

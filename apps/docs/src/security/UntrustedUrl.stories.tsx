@@ -113,7 +113,8 @@ export const CopyRefused = meta.story({
     try {
       const canvas = within(canvasElement)
       await userEvent.click(canvas.getByRole('button', { name: 'Copy address' }))
-      await waitFor(() => expect(canvas.getByRole('status')).toHaveTextContent('Could not copy. Select the address and copy it by hand.'))
+      await waitFor(() => expect(canvas.getByRole('status')).toHaveTextContent('Could not copy. Copy the address below by hand.'))
+      await expect(canvas.getByRole('textbox')).toHaveValue('hxxps://login[.]example[.]com/reset')
     } finally {
       writeText.mockRestore()
     }

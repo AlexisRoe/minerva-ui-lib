@@ -155,6 +155,8 @@ function securityPlugin(options: MinervaConfigOptions): Plugin {
 
   return {
     name: 'minerva:security',
+    // For `doctor`, which sees only the finished configuration.
+    api: { profile: options.profile },
     config(config, env) {
       const envDir = config.envDir === false ? undefined : resolve(config.root ?? process.cwd(), config.envDir ?? '')
       const prefixes = [config.envPrefix ?? 'VITE_'].flat()

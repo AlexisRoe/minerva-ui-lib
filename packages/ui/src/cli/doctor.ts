@@ -8,6 +8,7 @@ import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { parseArgs } from 'node:util'
 import type { UserConfig } from 'vite'
+import type { HeaderProfile } from '../headers/index.ts'
 import { AGENT_POINTER, findAgentInstructions, rulesTemplate } from './init.ts'
 import { hasLockfile, type PackageManager, packageManagerOf, workspaceOf } from './package-manager.ts'
 import { prerequisites } from './prerequisites.ts'
@@ -175,10 +176,12 @@ async function checkHeaders(root: string): Promise<Finding[]> {
   // Imported here, because it needs Vite, which a broken project may not have.
   const { findWeakeningOverrides } = await import('../vite/index.ts')
   const plugins = (await Promise.all([config.plugins ?? []].flat(3))).flat() as unknown[]
-  const secured = plugins.some((plugin) => typeof plugin === 'object' && plugin !== null && 'name' in plugin && plugin.name === 'minerva:security')
-  if (!secured) return [problem('vite.config.ts does not set the security headers, so an injected script would run.', use)]
+  const security = plugins.find((plugin) => typeof plugin === 'object' && plugin !== null && 'name' in plugin && plugin.name === 'minerva:security')
+  if (!security) return [problem('vite.config.ts does not set the security headers, so an injected script would run.', use)]
   return orOk(
-    findWeakeningOverrides(config).map((setting) => problem(`vite.config.ts changes ${setting}. This weakens a protection.`, 'Remove it from "overrides"')),
+    findWeakeningOverrides(config, (security as { api?: { profile?: HeaderProfile } }).api?.profile).map((setting) =>
+      problem(`vite.config.ts changes ${setting}. This weakens a protection.`, 'Remove it from "overrides"'),
+    ),
     'The security headers are complete',
   )
 }
