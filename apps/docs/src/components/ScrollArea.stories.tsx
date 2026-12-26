@@ -5,7 +5,7 @@ import preview from '../../.storybook/preview.tsx'
 const meta = preview.meta({
   title: 'Components/ScrollArea',
   component: ScrollArea,
-  parameters: { layout: 'centered', grounds: ['paper', 'night'] },
+  parameters: { layout: 'centered', grounds: ['light', 'dark'] },
 })
 
 const senders = Array.from({ length: 20 }, (_, i) => `sender-${i + 1}@example.com`)
@@ -87,7 +87,7 @@ export const Horizontal = meta.story({
 export const OnPaper = meta.story({
   tags: ['test-only'],
   name: 'Light',
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   render: () => <Example />,
   play: async ({ canvasElement }) => check(canvasElement),
 })
@@ -96,6 +96,6 @@ export const OnPaper = meta.story({
 export const OnMidnight = OnPaper.extend({
   tags: ['test-only'],
   name: 'Dark',
-  globals: { ground: 'night' },
+  globals: { ground: 'dark' },
   play: async ({ canvasElement }) => check(canvasElement),
 })

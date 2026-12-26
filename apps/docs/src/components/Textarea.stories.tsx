@@ -6,13 +6,13 @@ import preview from '../../.storybook/preview.tsx'
 const meta = preview.meta({
   title: 'Components/Textarea',
   component: Textarea,
-  parameters: { layout: 'centered', grounds: ['paper', 'night'] },
+  parameters: { layout: 'centered', grounds: ['light', 'dark'] },
 })
 
 /** Text with several lines. It grows as people write. Always inside a `Field`, so it has a label. */
 export const OnPaper = meta.story({
   name: 'With a label',
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   render: () => (
     <div className="w-72 rounded-xl bg-card p-6 shadow-card">
       <Field>
@@ -101,7 +101,7 @@ export const Limited = meta.story({
 /** The same field in the dark mode. */
 export const OnMidnight = OnPaper.extend({
   name: 'Dark',
-  globals: { ground: 'night' },
+  globals: { ground: 'dark' },
   play: async ({ canvasElement }) => {
     const note = within(canvasElement).getByRole('textbox', { name: 'Note for the reporter' })
     await expect(getComputedStyle(note).backgroundColor).toBe('rgb(20, 20, 20)')

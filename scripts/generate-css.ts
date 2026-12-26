@@ -51,18 +51,15 @@ function plainRootLines(): string[] {
 const groundSelector = (name: string): string => `[data-ground='${name}']`
 
 function groundBlocks(): string {
-  const lines = (ground: 'paper' | 'night'): string[] => [
-    `  color-scheme: ${ground === 'paper' ? 'light' : 'dark'};`,
-    ...semantic.map((s) => decl(s.name, semanticValue(s[ground]))),
-  ]
+  const lines = (ground: 'light' | 'dark'): string[] => [`  color-scheme: ${ground};`, ...semantic.map((s) => decl(s.name, semanticValue(s[ground])))]
   return [
     '/* The two grounds (spec 5.4). Set data-ground on <html>; light is the default. */',
-    block(":root,\n[data-ground='paper']", lines('paper')),
-    block("[data-ground='night']", lines('night')),
+    block(`:root,\n${groundSelector('light')}`, lines('light')),
+    block(groundSelector('dark'), lines('dark')),
     '/* Before the app has started, a page with data-ground="system" follows the system (ADR 0053). useSystemGround then takes over. */',
     block(
       '@media (prefers-color-scheme: dark)',
-      block(`  ${groundSelector('system')}`, [...lines('night').map((line) => `  ${line}`), '  }'])
+      block(`  ${groundSelector('system')}`, [...lines('dark').map((line) => `  ${line}`), '  }'])
         .split('\n')
         .slice(0, -2),
     ),
@@ -247,7 +244,7 @@ function printCss(): string {
     '    color-scheme: light;',
     // Without it, browsers drop fills, and the white words on a black button go with them.
     '    print-color-adjust: exact;',
-    ...semantic.map((s) => `    --${s.name}: ${semanticValue(s.paper)};`),
+    ...semantic.map((s) => `    --${s.name}: ${semanticValue(s.light)};`),
   ]
   return `
 /* Paper. */
@@ -344,7 +341,7 @@ function stylesCss(): string {
   }
 
   /* Focus on the dark ground: a stack of rings. The transparent outline stays for forced colours. */
-  [data-ground='night'] :focus-visible {
+  [data-ground='dark'] :focus-visible {
     outline-color: transparent;
     box-shadow: var(--focus-ring-night);
   }
@@ -354,7 +351,7 @@ function stylesCss(): string {
     box-shadow: inset 0 0 0 2px var(--destructive);
   }
 
-  [data-ground='night'] [aria-invalid='true']:focus-visible {
+  [data-ground='dark'] [aria-invalid='true']:focus-visible {
     box-shadow: var(--focus-ring-night), inset 0 0 0 2px var(--destructive);
   }
 

@@ -79,7 +79,7 @@ To show in the app which version is running, switch it on: `defineMinervaConfig(
 
 ```html
 <!-- index.html: the ground, and the icons -->
-<html lang="en" data-ground="paper">
+<html lang="en" data-ground="light">
   <head>
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />

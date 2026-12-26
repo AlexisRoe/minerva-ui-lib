@@ -54,7 +54,7 @@ export function BottomNavItem({ icon, active = false, className, children, ...pr
         aria-current={active ? 'page' : undefined}
         className={cn(
           'group/place flex min-h-11 flex-col items-center gap-1 rounded-lg py-1 text-center font-body text-caption no-underline aria-[current]:font-bold',
-          'in-data-[ground=night]:focus-visible:shadow-focus-ring-night',
+          'in-data-[ground=dark]:focus-visible:shadow-focus-ring-night',
           className,
         )}
         {...props}

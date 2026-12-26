@@ -7,7 +7,7 @@ import preview from '../../.storybook/preview.tsx'
 const meta = preview.meta({
   title: 'Minerva/SectionHeader',
   component: SectionHeader,
-  parameters: { grounds: ['paper', 'night'] },
+  parameters: { grounds: ['light', 'dark'] },
 })
 
 const size = (element: HTMLElement): string => getComputedStyle(element).fontSize
@@ -15,7 +15,7 @@ const size = (element: HTMLElement): string => getComputedStyle(element).fontSiz
 /** At the top of a band of a website. */
 export const OnPaper = meta.story({
   name: 'Opening a section',
-  globals: { ground: 'paper', viewport: { value: 'w1280', isRotated: false } },
+  globals: { ground: 'light', viewport: { value: 'w1280', isRotated: false } },
   render: () => (
     <Section aria-labelledby="report">
       <Container>
@@ -66,7 +66,7 @@ export const PartOfASection = meta.story({
 })
 
 /** The same opening on the dark ground. */
-export const OnMidnight = OnPaper.extend({ name: 'Opening a section, dark', globals: { ground: 'night' } })
+export const OnMidnight = OnPaper.extend({ name: 'Opening a section, dark', globals: { ground: 'dark' } })
 
 export const Narrow = OnPaper.extend({
   name: 'At 320px',

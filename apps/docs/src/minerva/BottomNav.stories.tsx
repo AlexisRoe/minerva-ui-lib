@@ -6,14 +6,14 @@ import { expect, userEvent, waitFor } from 'storybook/test'
 import preview from '../../.storybook/preview.tsx'
 import { expectMeasures, slot } from '../measure.ts'
 
-const meta = preview.meta({ title: 'Minerva/BottomNav', component: BottomNav, parameters: { grounds: ['paper', 'night'] } })
+const meta = preview.meta({ title: 'Minerva/BottomNav', component: BottomNav, parameters: { grounds: ['light', 'dark'] } })
 
 const viewport = { value: 'w320', isRotated: false }
 
 /** At the end of every page of a phone app. Five places are the most that fit. */
 export const OnPaper = meta.story({
   name: 'Five places, light',
-  globals: { ground: 'paper', viewport },
+  globals: { ground: 'light', viewport },
   render: () => (
     <div className="mx-auto flex min-h-svh max-w-80 flex-col p-2">
       <main className="p-2">
@@ -53,7 +53,7 @@ export const OnPaper = meta.story({
 /** For a small app. Three places are the fewest that are worth a bar. */
 export const ThreePlaces = meta.story({
   name: 'Three places',
-  globals: { ground: 'paper', viewport },
+  globals: { ground: 'light', viewport },
   render: () => (
     <BottomNav className="mx-auto max-w-80">
       <BottomNavItem href="/lessons" icon={<BookOpenIcon size={20} />}>
@@ -76,7 +76,7 @@ export const ThreePlaces = meta.story({
 /** In an app with a router. It opens the places without a reload, and its address says which one is active. */
 export const WithRouter = meta.story({
   name: 'With React Router',
-  globals: { ground: 'paper', viewport },
+  globals: { ground: 'light', viewport },
   render: function RouterNav() {
     const { pathname } = useLocation()
     return (
@@ -125,7 +125,7 @@ export const WithRouter = meta.story({
 /** The same bar in an app on the dark ground. */
 export const OnMidnight = OnPaper.extend({
   name: 'Five places, dark',
-  globals: { ground: 'night' },
+  globals: { ground: 'dark' },
   play: async ({ canvas, canvasElement }) => {
     await expect(canvas.getByRole('link', { current: 'page' })).toHaveAccessibleName('Bookings')
     await expectMeasures(slot(canvasElement, 'bottom-nav'), { fill: '#141414' })

@@ -66,7 +66,7 @@ flowchart BT
 flowchart LR
   t["tokens.ts"] -->|pnpm generate| c["theme.css<br/>variables.css"]
   c --> s["semantic variables<br/>--card, --primary"]
-  g["data-ground on html<br/>paper or night"] --> s
+  g["data-ground on html<br/>light or dark"] --> s
   s --> k["classes in components<br/>bg-card"]
   k --> a["The app's Tailwind writes<br/>only the classes it uses"]
 ```

@@ -144,7 +144,7 @@ function DayButton({ day, modifiers, className: _, onKeyDown, ...props }: DayBut
       data-between={modifiers.between ? '' : undefined}
       className={cn(
         'relative flex h-(--cell-size) w-full min-w-6 cursor-pointer items-center justify-center font-body text-label font-normal text-foreground tabular-nums select-none',
-        'transition-colors duration-120 hover:bg-accent focus-visible:z-10 in-data-[ground=night]:focus-visible:shadow-focus-ring-night',
+        'transition-colors duration-120 hover:bg-accent focus-visible:z-10 in-data-[ground=dark]:focus-visible:shadow-focus-ring-night',
         'aria-pressed:bg-foreground aria-pressed:font-bold aria-pressed:text-background aria-pressed:hover:bg-foreground',
         'data-between:bg-accent data-between:font-normal data-between:text-accent-foreground data-between:hover:bg-accent',
         'group-data-today/day:font-bold group-data-today/day:underline group-data-today/day:decoration-2 group-data-today/day:underline-offset-4',

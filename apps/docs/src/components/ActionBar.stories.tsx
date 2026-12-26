@@ -14,7 +14,7 @@ import preview from '../../.storybook/preview.tsx'
 import { expectMeasures, slot } from '../measure.ts'
 import { atWidth, hostile, onMidnight, onPaper } from '../views/frame.tsx'
 
-const meta = preview.meta({ title: 'Components/ActionBar', component: ActionBar, parameters: { grounds: ['paper', 'night'] } })
+const meta = preview.meta({ title: 'Components/ActionBar', component: ActionBar, parameters: { grounds: ['light', 'dark'] } })
 
 const groups = [
   { id: '4711', subject: 'Your parcel is waiting', copies: 14 },

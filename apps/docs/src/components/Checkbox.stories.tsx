@@ -8,7 +8,7 @@ import preview from '../../.storybook/preview.tsx'
 const meta = preview.meta({
   title: 'Components/Checkbox',
   component: Checkbox,
-  parameters: { layout: 'centered', grounds: ['paper', 'night'] },
+  parameters: { layout: 'centered', grounds: ['light', 'dark'] },
 })
 
 function Choices() {
@@ -40,7 +40,7 @@ function Choices() {
 /** One yes-or-no choice, saved with the form. The label goes around the box, so the words can be clicked too. */
 export const OnPaper = meta.story({
   name: 'One choice',
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   render: () => (
     <div className="w-72 rounded-xl bg-card p-6 shadow-card">
       <Field name="notify">
@@ -166,12 +166,12 @@ export const Disabled = meta.story({
 })
 
 /** The same choice in the dark mode. */
-export const OnMidnight = OnPaper.extend({ name: 'Dark', globals: { ground: 'night' } })
+export const OnMidnight = OnPaper.extend({ name: 'Dark', globals: { ground: 'dark' } })
 
 /** Unchecked, checked and mixed. Space toggles, and so does a click on the label. */
 export const Keyboard = meta.story({
   tags: ['test-only'],
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   render: () => <Choices />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
@@ -199,7 +199,7 @@ export const Keyboard = meta.story({
 export const StatesOnMidnight = meta.story({
   name: 'States, dark',
   tags: ['test-only'],
-  globals: { ground: 'night' },
+  globals: { ground: 'dark' },
   render: () => <Choices />,
   play: async ({ canvasElement }) => {
     await expect(getComputedStyle(within(canvasElement).getByRole('checkbox', { name: 'Keep a copy' })).backgroundColor).toBe('rgb(255, 255, 255)')

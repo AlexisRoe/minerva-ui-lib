@@ -25,8 +25,8 @@ describe('reading a page', () => {
 
 describe('readStory', () => {
   it('takes both grounds unless the story limits them', () => {
-    expect(readStory("title: 'Components/Button',")).toEqual({ title: 'Components/Button', grounds: ['paper', 'night'] })
-    expect(readStory("title: 'Minerva/InfoFlag', parameters: { grounds: ['paper'] }").grounds).toEqual(['paper'])
+    expect(readStory("title: 'Components/Button',")).toEqual({ title: 'Components/Button', grounds: ['light', 'dark'] })
+    expect(readStory("title: 'Minerva/InfoFlag', parameters: { grounds: ['light'] }").grounds).toEqual(['light'])
   })
 })
 

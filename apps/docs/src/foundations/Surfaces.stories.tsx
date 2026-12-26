@@ -13,7 +13,7 @@ function Surfaces() {
             <Cell>
               <Swatch style={{ background: value(s.color) }} />
             </Cell>
-            <Cell>{s.ground === 'paper' ? 'Light' : 'Dark'}</Cell>
+            <Cell>{s.ground === 'light' ? 'Light' : 'Dark'}</Cell>
             <Cell mono>{s.level}</Cell>
             <Cell mono>--color-{s.color}</Cell>
             <Cell mono>{value(s.color)}</Cell>

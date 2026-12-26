@@ -112,7 +112,7 @@ it('shows only the list where it is narrow, and the scale from 448px on', async 
 })
 
 describe('in a contrast theme', () => {
-  it.each(['paper', 'night'])('keeps the line, its filled part and the row of the value apart, on %s', async (ground) => {
+  it.each(['light', 'dark'])('keeps the line, its filled part and the row of the value apart, on %s', async (ground) => {
     document.documentElement.dataset.ground = ground
     await emulate('', true)
     await show(<MetricsComparison value={84_000} label="You" landmarks={people} scale="log" />)
@@ -133,7 +133,7 @@ describe('in a contrast theme', () => {
 
 describe('on paper', () => {
   it('prints the scale and the list from the dark mode, black on white', async () => {
-    document.documentElement.dataset.ground = 'night'
+    document.documentElement.dataset.ground = 'dark'
     await show(<MetricsComparison value={84_000} label="You" landmarks={people} scale="log" />, 605)
     expect(getComputedStyle(one('metrics-bar-fill')).fill).toBe('rgb(255, 255, 255)')
     await emulate('print', false)

@@ -7,7 +7,7 @@ import { expectMeasures, slot } from '../measure.ts'
 const meta = preview.meta({
   title: 'Components/Bubble',
   component: Bubble,
-  parameters: { layout: 'centered', grounds: ['paper', 'night'] },
+  parameters: { layout: 'centered', grounds: ['light', 'dark'] },
 })
 
 /** Several things from the same person, close together. `muted` is quiet, for the side that says the most. */
@@ -83,7 +83,7 @@ const choose = fn()
 export const Choice = meta.story({
   name: 'As a button, pressed',
   tags: ['test-only'],
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   render: () => (
     <Bubble variant="outline">
       <BubbleContent render={<button type="button" onClick={choose} />}>Show me the four</BubbleContent>
@@ -103,7 +103,7 @@ export const Choice = meta.story({
 /** Whenever a message quotes an email. `UntrustedText` shows hidden characters, and long words stay inside the bubble. */
 export const Untrusted = meta.story({
   name: 'Text from an email',
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   render: () => (
     <div className="flex w-72 flex-col">
       <Bubble variant="muted">
@@ -124,7 +124,7 @@ export const Untrusted = meta.story({
 /** Every variant in the dark mode. */
 export const OnMidnight = meta.story({
   name: 'Variants, dark',
-  globals: { ground: 'night' },
+  globals: { ground: 'dark' },
   render: () => (
     <div className="w-72 rounded-xl bg-card p-4 shadow-card">
       <BubbleGroup>
@@ -158,7 +158,7 @@ export const OnMidnight = meta.story({
 export const OnPaper = OnMidnight.extend({
   name: 'Variants, light',
   tags: ['test-only'],
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   play: async ({ canvas, canvasElement }) => {
     const group = canvasElement.querySelector<HTMLElement>('[data-slot="bubble-group"]')
     const first = slot(canvasElement, 'bubble')

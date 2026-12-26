@@ -5,12 +5,12 @@ import { expect } from 'storybook/test'
 import preview from '../../.storybook/preview.tsx'
 import { slot } from '../measure.ts'
 
-const meta = preview.meta({ title: 'Minerva/IconTile', component: IconTile, parameters: { layout: 'centered', grounds: ['paper', 'night'] } })
+const meta = preview.meta({ title: 'Minerva/IconTile', component: IconTile, parameters: { layout: 'centered', grounds: ['light', 'dark'] } })
 
 /** To help people find a card again. The title says the same in words. */
 export const OnPaper = meta.story({
   name: 'Above the title of a card',
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   render: () => (
     <FeatureCard className="w-72">
       <FeatureCardHeader>
@@ -47,7 +47,7 @@ export const Beside = meta.story({
 })
 
 /** The same tile in the dark mode. */
-export const OnMidnight = OnPaper.extend({ name: 'Above the title, dark', globals: { ground: 'night' } })
+export const OnMidnight = OnPaper.extend({ name: 'Above the title, dark', globals: { ground: 'dark' } })
 
 /** Even an icon with a name stays silent, because the title beside it says the same. */
 export const Silent = meta.story({

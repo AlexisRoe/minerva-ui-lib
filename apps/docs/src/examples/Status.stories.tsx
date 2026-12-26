@@ -75,5 +75,5 @@ const different = async ({ canvasElement }: { canvasElement: HTMLElement }): Pro
   await expect(new Set(icons).size).toBe(alerts.length)
 }
 
-export const Light = meta.story({ globals: { ground: 'paper' }, render: () => <States />, play: different })
-export const Dark = meta.story({ globals: { ground: 'night' }, render: () => <States />, play: different })
+export const Light = meta.story({ globals: { ground: 'light' }, render: () => <States />, play: different })
+export const Dark = meta.story({ globals: { ground: 'dark' }, render: () => <States />, play: different })

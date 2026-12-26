@@ -39,11 +39,11 @@ function Semantic() {
       <Table label="Semantic tokens" head={['Light', 'Dark', 'CSS variable', 'Light value', 'Dark value', 'Role']}>
         {semantic.map((s) => (
           <tr key={s.name}>
-            <Cell>{sample(s.paper)}</Cell>
-            <Cell>{sample(s.night)}</Cell>
+            <Cell>{sample(s.light)}</Cell>
+            <Cell>{sample(s.dark)}</Cell>
             <Cell mono>--{s.name}</Cell>
-            <Cell mono>{s.paper}</Cell>
-            <Cell mono>{s.night}</Cell>
+            <Cell mono>{s.light}</Cell>
+            <Cell mono>{s.dark}</Cell>
             <Cell>{s.role}</Cell>
           </tr>
         ))}

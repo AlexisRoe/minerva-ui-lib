@@ -111,7 +111,7 @@ export function NavigationMenuItem(props: NavigationMenuItemProps): ReactElement
 const row = cn(
   'flex min-h-9 cursor-pointer items-center gap-2 rounded-md px-3 py-2 text-foreground no-underline select-none pointer-coarse:min-h-11',
   'font-body text-label font-normal transition-colors duration-120 hover:bg-accent',
-  'in-data-[ground=night]:focus-visible:shadow-focus-ring-night',
+  'in-data-[ground=dark]:focus-visible:shadow-focus-ring-night',
   '[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*=size-])]:size-4',
 )
 

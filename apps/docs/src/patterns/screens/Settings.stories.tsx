@@ -13,7 +13,7 @@ import { expect, userEvent, waitFor, within } from 'storybook/test'
 import preview from '../../../.storybook/preview.tsx'
 import { atWidth, expectView, onMidnight, PageFrame, viewParameters } from '../../views/frame.tsx'
 
-const meta = preview.meta({ title: 'Patterns/Screens/Settings', parameters: { grounds: ['paper', 'night'], ...viewParameters } })
+const meta = preview.meta({ title: 'Patterns/Screens/Settings', parameters: { grounds: ['light', 'dark'], ...viewParameters } })
 
 interface Values {
   company: string

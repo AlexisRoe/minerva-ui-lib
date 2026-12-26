@@ -3,7 +3,7 @@ import { expect, userEvent, within } from 'storybook/test'
 import preview from '../../.storybook/preview.tsx'
 import { expectMeasures, slot } from '../measure.ts'
 
-const meta = preview.meta({ title: 'Minerva/MetricsRow', component: MetricsRow, parameters: { layout: 'padded', grounds: ['paper', 'night'] } })
+const meta = preview.meta({ title: 'Minerva/MetricsRow', component: MetricsRow, parameters: { layout: 'padded', grounds: ['light', 'dark'] } })
 
 const box = (element: Element) => element.getBoundingClientRect()
 
@@ -26,7 +26,7 @@ async function expectRow(canvasElement: HTMLElement, count: number): Promise<voi
 /** At the start of a report or a result page, before the reasons. Each figure says what it is compared with. */
 export const Three = meta.story({
   name: 'Three figures',
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   render: () => (
     <MetricsRow>
       <Metric>
@@ -168,6 +168,6 @@ export const Narrow = meta.story({
 /** The same row in the dark mode. */
 export const Dark = Three.extend({
   name: 'Three figures, dark',
-  globals: { ground: 'night' },
+  globals: { ground: 'dark' },
   play: async ({ canvasElement }) => expectRow(canvasElement, 3),
 })

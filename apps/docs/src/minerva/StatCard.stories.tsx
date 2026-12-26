@@ -4,12 +4,12 @@ import { expect } from 'storybook/test'
 import preview from '../../.storybook/preview.tsx'
 import { expectMeasures, slot } from '../measure.ts'
 
-const meta = preview.meta({ title: 'Minerva/StatCard', component: StatCard, parameters: { layout: 'centered', grounds: ['paper', 'night'] } })
+const meta = preview.meta({ title: 'Minerva/StatCard', component: StatCard, parameters: { layout: 'centered', grounds: ['light', 'dark'] } })
 
 /** For one total that people look at often, with the smaller figures it is made of. */
 export const OnPaper = meta.story({
   name: 'A figure and its facts, light',
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   render: () => (
     <StatCard className="w-72">
       <StatCardHeader>
@@ -127,7 +127,7 @@ export const InRow = meta.story({
 /** The same card in the dark mode. */
 export const OnMidnight = OnPaper.extend({
   name: 'A figure and its facts, dark',
-  globals: { ground: 'night' },
+  globals: { ground: 'dark' },
   play: async ({ canvasElement }) => {
     await expectMeasures(slot(canvasElement, 'stat-card'), { fill: '#141414' })
   },
@@ -136,7 +136,7 @@ export const OnMidnight = OnPaper.extend({
 export const LongValue = meta.story({
   name: 'A long value',
   tags: ['test-only'],
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   render: () => (
     <StatCard className="w-72">
       <StatCardHeader>

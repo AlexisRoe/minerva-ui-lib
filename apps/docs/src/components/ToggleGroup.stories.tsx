@@ -6,7 +6,7 @@ import preview from '../../.storybook/preview.tsx'
 const meta = preview.meta({
   title: 'Components/ToggleGroup',
   component: ToggleGroup,
-  parameters: { layout: 'centered', grounds: ['paper', 'night'] },
+  parameters: { layout: 'centered', grounds: ['light', 'dark'] },
 })
 
 function Example() {
@@ -50,7 +50,7 @@ async function check(canvasElement: HTMLElement): Promise<void> {
 /** One of a few ways to look at the same content, such as the period of a chart. */
 export const OnPaper = meta.story({
   name: 'One at a time',
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   render: () => (
     <ToggleGroup aria-label="Period" defaultValue={['week']}>
       <ToggleGroupItem value="day">Day</ToggleGroupItem>
@@ -147,15 +147,15 @@ export const DisabledItem = meta.story({
 })
 
 /** The same group in the dark mode. */
-export const OnMidnight = OnPaper.extend({ name: 'Dark', globals: { ground: 'night' } })
+export const OnMidnight = OnPaper.extend({ name: 'Dark', globals: { ground: 'dark' } })
 
 /** All of them together, with the keyboard. */
 export const AllOnPaper = meta.story({
   name: 'All, light',
   tags: ['test-only'],
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   render: () => <Example />,
   play: async ({ canvasElement }) => check(canvasElement),
 })
 
-export const AllOnMidnight = AllOnPaper.extend({ name: 'All, dark', globals: { ground: 'night' } })
+export const AllOnMidnight = AllOnPaper.extend({ name: 'All, dark', globals: { ground: 'dark' } })

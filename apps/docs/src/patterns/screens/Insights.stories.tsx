@@ -7,7 +7,7 @@ import { InsightsPage } from './Insights.tsx'
  * the docs page, so only the stories for tests check the width. */
 const meta = preview.meta({
   title: 'Patterns/Screens/Insights',
-  parameters: { grounds: ['paper', 'night'], ...viewParameters, docs: { story: { inline: false, height: '900px' } } },
+  parameters: { grounds: ['light', 'dark'], ...viewParameters, docs: { story: { inline: false, height: '900px' } } },
 })
 
 /** Three figures first, then the reasons. One choice of the period at the top counts for everything below it. */

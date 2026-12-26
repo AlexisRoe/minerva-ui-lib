@@ -8,7 +8,7 @@ import { expect, screen, userEvent, within } from 'storybook/test'
 import preview from '../../.storybook/preview.tsx'
 import { type Email, quarantined, Toasts, useUndoToast } from '../views/frame.tsx'
 
-const meta = preview.meta({ title: 'Patterns/Table with row actions', parameters: { grounds: ['paper', 'night'], a11y: { context: 'body' } } })
+const meta = preview.meta({ title: 'Patterns/Table with row actions', parameters: { grounds: ['light', 'dark'], a11y: { context: 'body' } } })
 
 /** One menu for each row. Its button is named by Minerva's own number, not by the attacker's subject. */
 function Emails() {
@@ -75,5 +75,5 @@ async function play({ canvasElement }: { canvasElement: HTMLElement }): Promise<
   await expect(canvas.getByText('4711')).toBeVisible()
 }
 
-export const OnPaper = meta.story({ name: 'Light', globals: { ground: 'paper' }, render: () => <View />, play })
-export const OnMidnight = meta.story({ name: 'Dark', globals: { ground: 'night' }, render: () => <View />, play })
+export const OnPaper = meta.story({ name: 'Light', globals: { ground: 'light' }, render: () => <View />, play })
+export const OnMidnight = meta.story({ name: 'Dark', globals: { ground: 'dark' }, render: () => <View />, play })

@@ -13,7 +13,7 @@ import preview from '../../../.storybook/preview.tsx'
 import { atWidth, expectView, onMidnight, PageFrame, viewParameters } from '../../views/frame.tsx'
 
 /* What an integration may do, what Minerva uses, and whether it works. In an app, the backend sends all of it. */
-const meta = preview.meta({ title: 'Patterns/Screens/Integration', parameters: { grounds: ['paper', 'night'], ...viewParameters } })
+const meta = preview.meta({ title: 'Patterns/Screens/Integration', parameters: { grounds: ['light', 'dark'], ...viewParameters } })
 
 const permissions: readonly { does: string; uses: string; allows: string; scope: string; state: { label: string; variant: BadgeVariant } }[] = [
   {

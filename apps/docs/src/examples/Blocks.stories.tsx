@@ -13,7 +13,7 @@ import { type ReactElement, useState } from 'react'
 import { expect, userEvent } from 'storybook/test'
 import preview from '../../.storybook/preview.tsx'
 
-const meta = preview.meta({ title: 'Examples/Blocks', parameters: { layout: 'centered', grounds: ['paper', 'night'] } })
+const meta = preview.meta({ title: 'Examples/Blocks', parameters: { layout: 'centered', grounds: ['light', 'dark'] } })
 
 /** What happens, in order. */
 function Steps(): ReactElement {
@@ -97,12 +97,12 @@ function EventType(): ReactElement {
   )
 }
 
-export const WorkflowOnPaper = meta.story({ name: 'Workflow, light', globals: { ground: 'paper' }, render: () => <Steps /> })
-export const WorkflowOnMidnight = meta.story({ name: 'Workflow, dark', globals: { ground: 'night' }, render: () => <Steps /> })
+export const WorkflowOnPaper = meta.story({ name: 'Workflow, light', globals: { ground: 'light' }, render: () => <Steps /> })
+export const WorkflowOnMidnight = meta.story({ name: 'Workflow, dark', globals: { ground: 'dark' }, render: () => <Steps /> })
 
 export const EventOnPaper = meta.story({
   name: 'Event type and times, light',
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   render: () => <EventType />,
   play: async ({ canvas }) => {
     await userEvent.click(canvas.getByRole('radio', { name: '9:30am' }))
@@ -112,4 +112,4 @@ export const EventOnPaper = meta.story({
     await userEvent.click(canvas.getByRole('radio', { name: '10:00am' }))
   },
 })
-export const EventOnMidnight = meta.story({ name: 'Event type and times, dark', globals: { ground: 'night' }, render: () => <EventType /> })
+export const EventOnMidnight = meta.story({ name: 'Event type and times, dark', globals: { ground: 'dark' }, render: () => <EventType /> })

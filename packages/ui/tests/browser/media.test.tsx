@@ -156,7 +156,7 @@ describe('in a contrast theme', () => {
     expect(getComputedStyle(slot('progress-indicator')).backgroundColor).toBe(color('CanvasText'))
   })
 
-  it.each(['paper', 'night'])('shows the focus around an edge, on %s', async (ground) => {
+  it.each(['light', 'dark'])('shows the focus around an edge, on %s', async (ground) => {
     document.documentElement.dataset.ground = ground
     await emulate('', true)
     render(<Button variant="secondary">Release</Button>)
@@ -215,9 +215,9 @@ describe('in a contrast theme', () => {
 
 describe('on paper', () => {
   it('prints a dark page in the colours of the light mode, sections included', async () => {
-    document.documentElement.dataset.ground = 'night'
+    document.documentElement.dataset.ground = 'dark'
     render(
-      <Card data-ground="night">
+      <Card data-ground="dark">
         <p className="text-muted-foreground">Quiet</p>
         <Button>Release</Button>
       </Card>,

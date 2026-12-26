@@ -10,7 +10,7 @@ import { expect, screen, userEvent, waitFor, within } from 'storybook/test'
 import preview from '../../.storybook/preview.tsx'
 import { atWidth, type Email, expectView, hostile, onMidnight, PageFrame, parcel, useUndoToast, viewParameters } from './frame.tsx'
 
-const meta = preview.meta({ title: 'Views/Inspect an email', parameters: { grounds: ['paper', 'night'], ...viewParameters } })
+const meta = preview.meta({ title: 'Views/Inspect an email', parameters: { grounds: ['light', 'dark'], ...viewParameters } })
 
 interface Finding {
   label: string

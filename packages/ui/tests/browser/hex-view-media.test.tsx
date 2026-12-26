@@ -54,7 +54,7 @@ it('has the highlight of a contrast theme on both sides', async () => {
 })
 
 it('prints black on white from the dark ground, with choice and range', async () => {
-  document.documentElement.dataset.ground = 'night'
+  document.documentElement.dataset.ground = 'dark'
   await show()
   await emulate('print', false)
   expect([byte(0).backgroundColor, byte(0).color, byte(0).printColorAdjust]).toEqual(['rgb(0, 0, 0)', 'rgb(255, 255, 255)', 'exact'])

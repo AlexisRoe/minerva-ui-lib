@@ -7,13 +7,13 @@ import preview from '../../.storybook/preview.tsx'
 const meta = preview.meta({
   title: 'Components/SearchField',
   component: SearchField,
-  parameters: { layout: 'centered', grounds: ['paper', 'night'] },
+  parameters: { layout: 'centered', grounds: ['light', 'dark'] },
 })
 
 /** Searches what is on the page. The button to clear it appears with the first letter. */
 export const OnPaper = meta.story({
   name: 'With a label',
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   render: () => (
     <div className="w-72 rounded-xl bg-card p-6 shadow-card">
       <Field>
@@ -79,7 +79,7 @@ export const Disabled = meta.story({
 /** In a toolbar there is no room for a label, so `aria-label` gives the name. The same on the light ground. */
 export const OnMidnight = meta.story({
   name: 'In a toolbar, dark',
-  globals: { ground: 'night' },
+  globals: { ground: 'dark' },
   render: () => (
     <div className="w-72 rounded-xl bg-card p-6 shadow-card">
       <SearchField aria-label="Search the findings" defaultValue="sender" />
@@ -98,7 +98,7 @@ const onValueChange = fn()
 export const Clearing = meta.story({
   name: 'Cleared with the keyboard',
   tags: ['test-only'],
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   render: () => (
     <div className="w-72 rounded-xl bg-card p-6 shadow-card">
       <Field>

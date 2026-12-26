@@ -7,7 +7,7 @@ import preview from '../../.storybook/preview.tsx'
 const meta = preview.meta({
   title: 'Components/Code',
   component: Code,
-  parameters: { layout: 'centered', grounds: ['paper', 'night'] },
+  parameters: { layout: 'centered', grounds: ['light', 'dark'] },
 })
 
 /** Monospaced, and a long value breaks instead of leaving its box. */
@@ -22,7 +22,7 @@ async function check(canvasElement: HTMLElement): Promise<void> {
 /** A technical value that people compare or look up, such as the name of a header or of a server. */
 export const OnPaper = meta.story({
   name: 'In a sentence',
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   render: () => (
     <div className="flex w-72 flex-col gap-4 font-body text-body font-normal">
       <p>
@@ -52,6 +52,6 @@ export const FromAnEmail = meta.story({
 /** The same values in the dark mode. */
 export const OnMidnight = OnPaper.extend({
   name: 'Dark',
-  globals: { ground: 'night' },
+  globals: { ground: 'dark' },
   play: async ({ canvasElement }) => check(canvasElement),
 })

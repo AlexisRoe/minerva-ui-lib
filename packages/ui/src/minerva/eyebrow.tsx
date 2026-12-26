@@ -3,23 +3,23 @@ import type { ReactElement } from 'react'
 import { cn } from '../lib/cn.ts'
 import { nameClass } from '../lib/label.ts'
 
-/* The name is from the first design, a white pill. Now it is bold capitals after a small square, or inside an edge (ADR 0044). */
+/* Bold capitals after a small square, or inside an edge (ADR 0044). */
 
-/** What the name stands on: `default` on the ground of the page, `sunken` in a card. */
-export type EyebrowPillVariant = 'default' | 'sunken'
+/** What sets the word apart: a small square before it, or an edge around it. */
+export type EyebrowVariant = 'default' | 'outline'
 
-const variants: Record<EyebrowPillVariant, string> = {
+const variants: Record<EyebrowVariant, string> = {
   default: "gap-2 before:size-2 before:shrink-0 before:bg-current before:content-['']",
-  sunken: 'gap-1 px-2 py-0.5 ring-1 ring-border ring-inset',
+  outline: 'gap-1 px-2 py-0.5 ring-1 ring-border ring-inset',
 }
 
 /** Every prop of `<span>`, and these. */
-export type EyebrowPillProps = useRender.ComponentProps<'span'> & {
+export type EyebrowProps = useRender.ComponentProps<'span'> & {
   /**
-   * `default` starts with a small square. `sunken` has an edge instead, for a name inside a card.
+   * `default` starts with a small square. `outline` has an edge instead, for a name inside a card.
    * @default 'default'
    */
-  variant?: EyebrowPillVariant | undefined
+  variant?: EyebrowVariant | undefined
   /** Renders another element, such as a `Link`. */
   render?: useRender.ComponentProps<'span'>['render']
 }
@@ -28,15 +28,15 @@ export type EyebrowPillProps = useRender.ComponentProps<'span'> & {
  * Names a section, above its heading: Report, Respond, Understand. With `render` it is a link.
  * @renders `<span>`
  */
-export function EyebrowPill({ className, variant = 'default', render, ref, ...props }: EyebrowPillProps): ReactElement | null {
+export function Eyebrow({ className, variant = 'default', render, ref, ...props }: EyebrowProps): ReactElement | null {
   const pillProps = {
-    'data-slot': 'eyebrow-pill',
+    'data-slot': 'eyebrow',
     'data-variant': variant,
     ...props,
     className: cn(
       nameClass,
       'inline-flex w-fit items-center text-foreground no-underline',
-      'in-data-[ground=night]:focus-visible:shadow-focus-ring-night',
+      'in-data-[ground=dark]:focus-visible:shadow-focus-ring-night',
       variants[variant],
       className,
     ),

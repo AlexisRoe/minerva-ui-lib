@@ -7,7 +7,7 @@ const meta = preview.meta({
   title: 'Components/Drawer',
   component: Drawer,
   // The drawer renders in a portal on body, so axe checks the whole page.
-  parameters: { layout: 'centered', grounds: ['paper', 'night'], a11y: { context: 'body' } },
+  parameters: { layout: 'centered', grounds: ['light', 'dark'], a11y: { context: 'body' } },
 })
 
 /** More than fits on one screen. */
@@ -28,7 +28,7 @@ const box = (element: HTMLElement) => {
 /** Details of one thing in a list, beside the page. The most common side on a wide screen. */
 export const Right = meta.story({
   name: 'From the right',
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   render: () => (
     <Drawer swipeDirection="right">
       <DrawerTrigger render={<Button variant="secondary" />}>View findings</DrawerTrigger>
@@ -54,7 +54,7 @@ export const Right = meta.story({
 /** For what belongs to the left of the page, such as a list of sections or filters. */
 export const LeftOnPaper = meta.story({
   name: 'From the left',
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   render: () => (
     <Drawer swipeDirection="left">
       <DrawerTrigger render={<Button variant="secondary" />}>View findings</DrawerTrigger>
@@ -80,7 +80,7 @@ export const LeftOnPaper = meta.story({
 /** For something that belongs to the top of the page, such as a notice from the header. */
 export const Top = meta.story({
   name: 'From the top',
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   render: () => (
     <Drawer swipeDirection="up" showSwipeHandle>
       <DrawerTrigger render={<Button variant="secondary" />}>View findings</DrawerTrigger>
@@ -135,7 +135,7 @@ export const WithoutCloseButton = meta.story({
 /** For phones: easy to reach with a thumb, with a grip to drag. Long content scrolls inside. */
 export const Bottom = meta.story({
   name: 'From the bottom, with long content, dark',
-  globals: { ground: 'night' },
+  globals: { ground: 'dark' },
   render: () => (
     <Drawer showSwipeHandle>
       <DrawerTrigger render={<Button variant="secondary" />}>View findings</DrawerTrigger>
@@ -172,7 +172,7 @@ export const Bottom = meta.story({
 export const Left = meta.story({
   tags: ['test-only'],
   name: 'Left, dark',
-  globals: { ground: 'night' },
+  globals: { ground: 'dark' },
   render: () => (
     <Drawer swipeDirection="left" showSwipeHandle>
       <DrawerTrigger render={<Button variant="secondary" />}>View findings</DrawerTrigger>

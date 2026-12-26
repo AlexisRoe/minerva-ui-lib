@@ -17,7 +17,7 @@ import { useState } from 'react'
 import { expect, userEvent, waitFor, within } from 'storybook/test'
 import preview from '../../.storybook/preview.tsx'
 
-const meta = preview.meta({ title: 'Hooks/Page and elements', parameters: { layout: 'centered', grounds: ['paper', 'night'] } })
+const meta = preview.meta({ title: 'Hooks/Page and elements', parameters: { layout: 'centered', grounds: ['light', 'dark'] } })
 
 const people = Array.from({ length: 12 }, (_, i) => `person-${i + 1}@example.com`)
 

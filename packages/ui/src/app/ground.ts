@@ -1,7 +1,7 @@
 import { useLayoutEffect } from 'react'
 
-/** The two grounds: `paper` is light, and `night` is the dark ground of a view that inspects something. */
-export type Ground = 'paper' | 'night'
+/** The two grounds, which are the light and the dark mode. */
+export type Ground = 'light' | 'dark'
 
 /**
  * Sets the ground on `<html>` while the calling view is on the page, and puts the previous one back

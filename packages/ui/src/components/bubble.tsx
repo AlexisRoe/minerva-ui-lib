@@ -72,7 +72,7 @@ export function BubbleContent({ className, render, ref, ...props }: BubbleConten
       // A bubble to press. The night focus ring is a shadow, so it is set after the outline's ring.
       '[&:is(button,a)]:cursor-pointer [&:is(button,a)]:text-left [&:is(button,a)]:transition-colors [&:is(button,a)]:duration-120 pointer-coarse:[&:is(button,a)]:min-h-11',
       '[&:is(button,a)]:hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_10%)] group-data-[variant=default]/bubble:[&:is(button,a)]:hover:bg-foreground/80',
-      'in-data-[ground=night]:focus-visible:shadow-focus-ring-night',
+      'in-data-[ground=dark]:focus-visible:shadow-focus-ring-night',
       className,
     ),
   }

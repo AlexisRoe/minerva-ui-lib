@@ -4,7 +4,7 @@ import { Heading } from 'minerva-ui-lib/components/heading'
 import { Section } from 'minerva-ui-lib/components/section'
 import { SkipLink } from 'minerva-ui-lib/components/skip-link'
 import { Text } from 'minerva-ui-lib/components/text'
-import { EyebrowPill } from 'minerva-ui-lib/minerva/eyebrow-pill'
+import { Eyebrow } from 'minerva-ui-lib/minerva/eyebrow'
 import { FeatureCard, FeatureCardDescription, FeatureCardHeader, FeatureCardTitle } from 'minerva-ui-lib/minerva/feature-card'
 import { GridRails, SectionRule } from 'minerva-ui-lib/minerva/grid-rails'
 import { expect, userEvent } from 'storybook/test'
@@ -12,7 +12,7 @@ import preview from '../../.storybook/preview.tsx'
 import { Footer, Navigation } from '../minerva/parts.tsx'
 import { atWidth, expectView, onMidnight } from '../views/frame.tsx'
 
-const meta = preview.meta({ title: 'Patterns/Navigation and page frame', parameters: { grounds: ['paper', 'night'] } })
+const meta = preview.meta({ title: 'Patterns/Navigation and page frame', parameters: { grounds: ['light', 'dark'] } })
 
 const features = [
   { title: 'Report in seconds', text: 'One button in Outlook, and one short confirmation.' },
@@ -32,7 +32,7 @@ const Page = ({ report }: { report: boolean }) => (
       <main id="main" className="relative">
         <Section>
           <Container className="flex flex-col items-start gap-4">
-            <EyebrowPill>Report</EyebrowPill>
+            <Eyebrow>Report</Eyebrow>
             <Heading level={1} stepDown>
               See the risk, not the person
             </Heading>

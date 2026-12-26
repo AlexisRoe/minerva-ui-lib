@@ -8,7 +8,7 @@ import { expectMeasures, slot } from '../measure.ts'
 const meta = preview.meta({
   title: 'Minerva/TopicTile',
   component: TopicTile,
-  parameters: { grounds: ['paper', 'night'] },
+  parameters: { grounds: ['light', 'dark'] },
 })
 
 /** Where each topic leads, and its icon. */
@@ -24,7 +24,7 @@ const topics = [
 /** For the start page of the lessons, where people pick a topic. The tiles are a list, so a screen reader says how many there are. */
 export const OnPaper = meta.story({
   name: 'A grid of topics, light',
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   render: () => (
     <ul className="grid list-none grid-cols-2 gap-6 p-6 sm:grid-cols-3 lg:grid-cols-6">
       {topics.map(({ name, href, Icon }) => (
@@ -118,7 +118,7 @@ export const WithRouter = meta.story({
 /** The same grid on the dark ground. */
 export const OnMidnight = OnPaper.extend({
   name: 'A grid of topics, dark',
-  globals: { ground: 'night' },
+  globals: { ground: 'dark' },
   play: async ({ canvas, canvasElement }) => {
     await expectMeasures(slot(canvasElement, 'topic-tile'), { fill: '#141414' })
     await expect(canvas.getAllByRole('link')).toHaveLength(topics.length)

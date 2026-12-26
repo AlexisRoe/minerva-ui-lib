@@ -31,9 +31,9 @@ export function InputGroup({ className, ...props }: InputGroupProps): ReactEleme
         'has-[>[data-align=block-end]]:flex-col has-[>[data-align=block-start]]:flex-col has-[>textarea]:items-end',
         // The rings of the base layer, drawn around the group while its control has them.
         'has-[[data-slot=input-group-control]:focus-visible]:outline-2 has-[[data-slot=input-group-control]:focus-visible]:outline-offset-2 has-[[data-slot=input-group-control]:focus-visible]:outline-ring',
-        'in-data-[ground=night]:has-[[data-slot=input-group-control]:focus-visible]:outline-transparent in-data-[ground=night]:has-[[data-slot=input-group-control]:focus-visible]:[box-shadow:var(--focus-ring-night)]',
+        'in-data-[ground=dark]:has-[[data-slot=input-group-control]:focus-visible]:outline-transparent in-data-[ground=dark]:has-[[data-slot=input-group-control]:focus-visible]:[box-shadow:var(--focus-ring-night)]',
         'has-[[data-slot=input-group-control][aria-invalid=true]]:[box-shadow:inset_0_0_0_2px_var(--destructive)]',
-        'in-data-[ground=night]:has-[[data-slot=input-group-control][aria-invalid=true]:focus-visible]:[box-shadow:var(--focus-ring-night),inset_0_0_0_2px_var(--destructive)]',
+        'in-data-[ground=dark]:has-[[data-slot=input-group-control][aria-invalid=true]:focus-visible]:[box-shadow:var(--focus-ring-night),inset_0_0_0_2px_var(--destructive)]',
         className,
       )}
       {...props}

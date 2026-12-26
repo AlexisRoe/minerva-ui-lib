@@ -7,7 +7,7 @@ import { expectMeasures } from '../measure.ts'
 const meta = preview.meta({
   title: 'Components/Calendar',
   component: Calendar,
-  parameters: { layout: 'centered', grounds: ['paper', 'night'] },
+  parameters: { layout: 'centered', grounds: ['light', 'dark'] },
 })
 
 const TODAY = '2026-10-14'
@@ -140,7 +140,7 @@ export const German = meta.story({
 
 /** The same period in the dark mode. */
 export const Dark = APeriod.extend({
-  globals: { ground: 'night' },
+  globals: { ground: 'dark' },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     await expectMeasures(canvas.getByRole('button', { name: 'Tuesday, October 6, 2026, first day' }), { fill: '#ffffff' })

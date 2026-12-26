@@ -3,7 +3,7 @@ import preview from '../../.storybook/preview.tsx'
 import { atWidth, expectView, PageFrame, viewParameters } from './frame.tsx'
 import { ReportEmail } from './ReportEmail.tsx'
 
-const meta = preview.meta({ title: 'Views/Report an email', parameters: { grounds: ['paper', 'night'], ...viewParameters } })
+const meta = preview.meta({ title: 'Views/Report an email', parameters: { grounds: ['light', 'dark'], ...viewParameters } })
 
 const View = () => (
   <PageFrame current="/report" width="narrow">

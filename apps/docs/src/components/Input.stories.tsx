@@ -6,7 +6,7 @@ import preview from '../../.storybook/preview.tsx'
 const meta = preview.meta({
   title: 'Components/Input',
   component: Input,
-  parameters: { layout: 'centered', grounds: ['paper', 'night'] },
+  parameters: { layout: 'centered', grounds: ['light', 'dark'] },
 })
 
 function Inputs() {
@@ -27,7 +27,7 @@ function Inputs() {
 /** One line of text. Always inside a `Field`, so it has a label. */
 export const OnPaper = meta.story({
   name: 'With a label',
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   render: () => (
     <div className="w-80 rounded-xl bg-card p-6 shadow-card">
       <Field>
@@ -100,7 +100,7 @@ export const Disabled = meta.story({
 /** The same field in the dark mode. */
 export const OnMidnight = OnPaper.extend({
   name: 'Dark',
-  globals: { ground: 'night' },
+  globals: { ground: 'dark' },
   play: async ({ canvasElement }) => {
     const input = within(canvasElement).getByRole('textbox', { name: 'Sender' })
     await expect(getComputedStyle(input).backgroundColor).toBe('rgb(20, 20, 20)')
@@ -111,7 +111,7 @@ export const OnMidnight = OnPaper.extend({
 /** 16px text, so mobile browsers don't zoom. Tab moves from one input to the next. */
 export const Keyboard = meta.story({
   tags: ['test-only'],
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   render: () => <Inputs />,
   play: async ({ canvasElement }) => {
     const input = within(canvasElement).getByRole('textbox', { name: 'Sender' })

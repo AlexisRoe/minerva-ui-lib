@@ -8,7 +8,7 @@ import { expect, screen, userEvent, within } from 'storybook/test'
 import preview from '../../.storybook/preview.tsx'
 import { atWidth, expectView, PageFrame, parcel, useUndoToast, viewParameters } from './frame.tsx'
 
-const meta = preview.meta({ title: 'Views/Release an email (concept)', parameters: { grounds: ['paper', 'night'], ...viewParameters } })
+const meta = preview.meta({ title: 'Views/Release an email (concept)', parameters: { grounds: ['light', 'dark'], ...viewParameters } })
 
 const consequences = [
   { term: 'Goes back to', details: '12 inboxes' },

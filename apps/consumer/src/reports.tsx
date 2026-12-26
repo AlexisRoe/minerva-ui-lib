@@ -65,7 +65,7 @@ function Hooks(): ReactElement {
 }
 
 export function Reports(): ReactElement {
-  useGround('night')
+  useGround('dark')
   const { t } = useTranslation()
   const navigate = useNavigate()
   const compact = useTableSettings((state) => state.compact)

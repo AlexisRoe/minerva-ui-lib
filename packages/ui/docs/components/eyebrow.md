@@ -1,8 +1,8 @@
-# EyebrowPill
+# Eyebrow
 
 ## What is it for?
 
-A capsule above a heading that names the section: Report, Respond, Understand, Educate.
+One or two words above a heading that name the section: Report, Respond, Understand, Educate.
 
 ## When should I use something else?
 
@@ -13,22 +13,22 @@ A capsule above a heading that names the section: Report, Respond, Understand, E
 ## How do I import it?
 
 ```tsx
-import { EyebrowPill } from 'minerva-ui-lib/minerva/eyebrow-pill'
+import { Eyebrow } from 'minerva-ui-lib/minerva/eyebrow'
 ```
 
 ## Smallest working example
 
 ```tsx
-<EyebrowPill>Educate</EyebrowPill>
+<Eyebrow>Educate</Eyebrow>
 ```
 
 ## Parts, props and states
 
-<!-- props: minerva/eyebrow-pill -->
+<!-- props: minerva/eyebrow -->
 
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
-| `variant` | `'default' \| 'sunken'` | `'default'` | `default` starts with a small square. `sunken` has an edge instead, for a name inside a card. |
+| `variant` | `'default' \| 'outline'` | `'default'` | `default` starts with a small square. `outline` has an edge instead, for a name inside a card. |
 | `render` | element or function | | Renders another element, such as a `Link`. |
 
 <!-- /props -->
@@ -37,8 +37,8 @@ Other props go to the `<span>`. Data attribute: `data-variant`.
 
 ## How do I adapt it?
 
-1. As a link: `<EyebrowPill render={({ ref, ...props }) => <Link {...props} href="/educate" />}>Educate</EyebrowPill>`.
-2. `variant="sunken"` adds an edge, for a label that stands alone on a card.
+1. As a link: `<Eyebrow render={({ ref, ...props }) => <Link {...props} href="/educate" />}>Educate</Eyebrow>`.
+2. `variant="outline"` adds an edge, for a label that stands alone on a card.
 3. Centre it above the heading with the layout around it.
 
 ## What must stay as it is, and why?

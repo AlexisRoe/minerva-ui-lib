@@ -7,7 +7,7 @@ import { ManagementReport } from './ManagementReport.tsx'
  * stories for tests check the width. */
 const meta = preview.meta({
   title: 'Patterns/Screens/Management report',
-  parameters: { grounds: ['paper', 'night'], ...viewParameters, docs: { story: { inline: false, height: '900px' } } },
+  parameters: { grounds: ['light', 'dark'], ...viewParameters, docs: { story: { inline: false, height: '900px' } } },
 })
 
 /** It reads from top to bottom: the message, three figures, what to do next, and then the proof. */

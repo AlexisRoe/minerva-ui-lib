@@ -33,7 +33,7 @@ const stay = (event: MouseEvent): void => {
 const meta = preview.meta({
   title: 'Components/Sidebar',
   component: SidebarProvider,
-  parameters: { grounds: ['paper', 'night'], a11y: { context: 'body' } },
+  parameters: { grounds: ['light', 'dark'], a11y: { context: 'body' } },
   decorators: [
     (Story) => (
       <div className="contents" onClickCapture={stay}>
@@ -48,7 +48,7 @@ function Brand(): ReactElement {
   return <Logo size={24} variant={useSidebar().rail ? 'mark' : 'full'} title="Minerva" />
 }
 
-const at = (ground: 'paper' | 'night', value: string) => ({ ground, viewport: { value, isRotated: false } })
+const at = (ground: 'light' | 'dark', value: string) => ({ ground, viewport: { value, isRotated: false } })
 const changed = fn()
 
 /**
@@ -57,7 +57,7 @@ const changed = fn()
  */
 export const OnPaper = meta.story({
   name: 'Light',
-  globals: at('paper', 'w1280'),
+  globals: at('light', 'w1280'),
   render: () => (
     <SidebarProvider>
       <SkipLink />
@@ -145,7 +145,7 @@ export const OnPaper = meta.story({
 /** When the content needs the width, such as a calendar. The icons keep their names as tooltips, and the second level opens as a menu. */
 export const Collapsed = meta.story({
   name: 'Starts as a rail',
-  globals: at('paper', 'w1280'),
+  globals: at('light', 'w1280'),
   render: () => (
     <SidebarProvider defaultOpen={false}>
       <SkipLink />
@@ -194,7 +194,7 @@ export const Collapsed = meta.story({
 /** When your app remembers the choice of the user. The sidebar stores nothing itself. */
 export const Controlled = meta.story({
   name: 'Controlled by the app',
-  globals: at('paper', 'w1280'),
+  globals: at('light', 'w1280'),
   render: function App() {
     const [open, setOpen] = useState(true)
     return (
@@ -247,7 +247,7 @@ export const Controlled = meta.story({
 /** The same frame around a suspicious email, on the dark ground. */
 export const OnMidnight = OnPaper.extend({
   name: 'Dark',
-  globals: at('night', 'w1280'),
+  globals: at('dark', 'w1280'),
   play: async ({ canvas }) => {
     await expectMeasures(canvas.getByRole('main'), { fill: '#141414' })
   },
@@ -257,7 +257,7 @@ export const OnMidnight = OnPaper.extend({
 export const ReportsTheChoice = meta.story({
   name: 'Reports the choice',
   tags: ['test-only'],
-  globals: at('paper', 'w1280'),
+  globals: at('light', 'w1280'),
   render: () => (
     <SidebarProvider onOpenChange={changed}>
       <Sidebar>
@@ -281,7 +281,7 @@ export const ReportsTheChoice = meta.story({
 export const Rail = OnPaper.extend({
   tags: ['test-only'],
   name: 'As a rail',
-  globals: at('paper', 'w768'),
+  globals: at('light', 'w768'),
   play: async ({ canvas, canvasElement }) => {
     await expect(slot(canvasElement, 'sidebar')?.getBoundingClientRect().width).toBe(64)
     // The icons keep their names, and show them.
@@ -304,7 +304,7 @@ export const Rail = OnPaper.extend({
 export const RailMenuOnMidnight = OnPaper.extend({
   tags: ['test-only'],
   name: 'Rail with an open menu, dark',
-  globals: at('night', 'w768'),
+  globals: at('dark', 'w768'),
   play: async ({ canvas }) => {
     await userEvent.click(canvas.getByRole('button', { name: 'Insights' }))
     await screen.findByRole('menuitem', { name: 'Teams' })
@@ -315,7 +315,7 @@ export const RailMenuOnMidnight = OnPaper.extend({
 export const Phone = OnPaper.extend({
   tags: ['test-only'],
   name: 'At 320px',
-  globals: at('paper', 'w320'),
+  globals: at('light', 'w320'),
   play: async ({ canvas }) => {
     await expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(320)
     await expect(canvas.queryByRole('navigation')).toBeNull()
@@ -335,7 +335,7 @@ export const Phone = OnPaper.extend({
 export const PhoneMenu = OnPaper.extend({
   tags: ['test-only'],
   name: 'Open drawer, dark',
-  globals: at('night', 'w320'),
+  globals: at('dark', 'w320'),
   play: async ({ canvas }) => {
     await userEvent.click(canvas.getByRole('button', { name: 'Menu' }))
     await screen.findByRole('dialog', { name: 'Menu' })

@@ -7,7 +7,7 @@ import { Heading } from 'minerva-ui-lib/components/heading'
 import { Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious } from 'minerva-ui-lib/components/pagination'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from 'minerva-ui-lib/components/table'
 import { Text } from 'minerva-ui-lib/components/text'
-import { EyebrowPill } from 'minerva-ui-lib/minerva/eyebrow-pill'
+import { Eyebrow } from 'minerva-ui-lib/minerva/eyebrow'
 import { UntrustedText } from 'minerva-ui-lib/security'
 import { type ReactElement, useState } from 'react'
 import { expect, screen, userEvent, waitFor } from 'storybook/test'
@@ -47,7 +47,7 @@ function Teams(): ReactElement {
       <DrawerTrigger render={<Button variant="secondary" />}>By team</DrawerTrigger>
       <DrawerContent>
         <DrawerHeader>
-          <EyebrowPill>This week</EyebrowPill>
+          <Eyebrow>This week</Eyebrow>
           <DrawerTitle className="text-quote">Reports by team</DrawerTitle>
         </DrawerHeader>
         <ul className="-mx-6 -mt-4 flex list-none flex-col">
@@ -86,7 +86,7 @@ function Release({ count, onRelease }: { count: number; onRelease: () => void })
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <EyebrowPill>Confirm</EyebrowPill>
+          <Eyebrow>Confirm</Eyebrow>
           <DialogTitle className="text-quote">{count === 1 ? 'Release this email?' : `Release ${count} emails?`}</DialogTitle>
           <DialogDescription>
             {count === 1 ? 'It moves' : 'They move'} from <strong className="text-foreground">Quarantine</strong> to the{' '}
@@ -111,7 +111,7 @@ function Log(): ReactElement {
     <PageFrame current="/quarantine" width="full">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex flex-col gap-2">
-          <EyebrowPill>Today</EyebrowPill>
+          <Eyebrow>Today</Eyebrow>
           <Heading level={1}>Report log</Heading>
         </div>
         <div className="flex flex-wrap gap-2.5">

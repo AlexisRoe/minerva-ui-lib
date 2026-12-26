@@ -7,7 +7,7 @@ import preview from '../../.storybook/preview.tsx'
 import { expectMeasures } from '../measure.ts'
 import { atWidth, onMidnight } from '../views/frame.tsx'
 
-const meta = preview.meta({ title: 'Components/PageContents', component: PageContents, parameters: { layout: 'padded', grounds: ['paper', 'night'] } })
+const meta = preview.meta({ title: 'Components/PageContents', component: PageContents, parameters: { layout: 'padded', grounds: ['light', 'dark'] } })
 
 const texts = [
   { id: 'company', title: 'Company', text: 'Employees see this in every answer to a report.' },
@@ -34,7 +34,7 @@ function Parts({ name }: { name: string }): ReactElement {
 /** Beside a long page. Give each part an `id`, and the contents the same `id` with the words of the heading. */
 export const Light = meta.story({
   name: 'Beside a long page',
-  globals: { ground: 'paper', ...atWidth.wide },
+  globals: { ground: 'light', ...atWidth.wide },
   render: () => (
     <div className="grid gap-8 lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-12">
       <PageContents

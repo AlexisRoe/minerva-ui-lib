@@ -5,7 +5,7 @@ import preview from '../../.storybook/preview.tsx'
 const meta = preview.meta({
   title: 'Security/UntrustedEmailAddress',
   component: UntrustedEmailAddress,
-  parameters: { layout: 'centered', grounds: ['paper', 'night'] },
+  parameters: { layout: 'centered', grounds: ['light', 'dark'] },
 })
 
 async function play({ canvasElement }: { canvasElement: HTMLElement }): Promise<void> {
@@ -19,7 +19,7 @@ async function play({ canvasElement }: { canvasElement: HTMLElement }): Promise<
 /** For the sender of a reported email. A look-alike domain is shown in its coded form, and a hidden character gets a marker. */
 export const OnPaper = meta.story({
   name: 'Hostile addresses, light',
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   render: () => (
     <ul className="flex w-72 flex-col gap-6 rounded-xl bg-card p-6 text-card-foreground shadow-card sm:w-96">
       <li className="flex flex-col gap-1">
@@ -54,4 +54,4 @@ export const Shortened = meta.story({
 })
 
 /** The same addresses on the dark ground. */
-export const OnMidnight = OnPaper.extend({ name: 'Hostile addresses, dark', globals: { ground: 'night' } })
+export const OnMidnight = OnPaper.extend({ name: 'Hostile addresses, dark', globals: { ground: 'dark' } })

@@ -6,7 +6,7 @@ import preview from '../../.storybook/preview.tsx'
 const meta = preview.meta({
   title: 'Components/Meter',
   component: Meter,
-  parameters: { layout: 'centered', grounds: ['paper', 'night'] },
+  parameters: { layout: 'centered', grounds: ['light', 'dark'] },
 })
 
 /** How much of each bar or step is filled, in percent of its own track. */
@@ -22,7 +22,7 @@ function filled(meter: HTMLElement): number[] {
 /** A measured value with its name and number. */
 export const OnPaper = meta.story({
   name: 'With a label',
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   render: () => (
     <div className="w-72">
       <Meter value={86}>
@@ -105,9 +105,9 @@ export const InsideButton = meta.story({
 })
 
 /** The same meters in the dark mode. */
-export const OnMidnight = OnPaper.extend({ name: 'Dark', globals: { ground: 'night' } })
+export const OnMidnight = OnPaper.extend({ name: 'Dark', globals: { ground: 'dark' } })
 
-export const RatingOnMidnight = Rating.extend({ name: 'A rating, dark', tags: ['test-only'], globals: { ground: 'night' } })
+export const RatingOnMidnight = Rating.extend({ name: 'A rating, dark', tags: ['test-only'], globals: { ground: 'dark' } })
 
 const cases = [
   { name: 'Empty', value: 0, bars: [0, 0, 0, 0, 0], now: '0' },

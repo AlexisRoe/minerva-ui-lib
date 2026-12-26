@@ -8,7 +8,7 @@ const meta = preview.meta({
   title: 'Components/Dialog',
   component: Dialog,
   // The dialog renders in a portal on body, so axe checks the whole page.
-  parameters: { layout: 'centered', grounds: ['paper', 'night'], a11y: { context: 'body' } },
+  parameters: { layout: 'centered', grounds: ['light', 'dark'], a11y: { context: 'body' } },
 })
 
 async function openWithKeyboard(canvasElement: HTMLElement): Promise<HTMLElement> {
@@ -22,7 +22,7 @@ async function openWithKeyboard(canvasElement: HTMLElement): Promise<HTMLElement
 /** Asks before a step with consequences. The title is the question, and each button says what it does. */
 export const OnPaper = meta.story({
   name: 'Confirm, light',
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   render: () => (
     <Dialog>
       <DialogTrigger render={<Button variant="secondary" />}>Release email</DialogTrigger>
@@ -60,7 +60,7 @@ export const OnPaper = meta.story({
 /** The same dialog, opened in the dark mode. It follows the ground by itself. */
 export const OnMidnight = OnPaper.extend({
   name: 'Confirm, dark',
-  globals: { ground: 'night' },
+  globals: { ground: 'dark' },
   play: async ({ canvasElement }) => {
     const dialog = await openWithKeyboard(canvasElement)
     await expect(getComputedStyle(dialog).backgroundColor).toBe('rgb(20, 20, 20)')
@@ -76,7 +76,7 @@ export const OnMidnight = OnPaper.extend({
 export const OpenOnPaper = OnPaper.extend({
   tags: ['test-only'],
   name: 'Open, light',
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   play: async ({ canvasElement }) => {
     await openWithKeyboard(canvasElement)
   },
@@ -85,7 +85,7 @@ export const OpenOnPaper = OnPaper.extend({
 export const OpenOnMidnight = OnPaper.extend({
   tags: ['test-only'],
   name: 'Open, dark',
-  globals: { ground: 'night' },
+  globals: { ground: 'dark' },
   play: async ({ canvasElement }) => {
     await openWithKeyboard(canvasElement)
   },
@@ -178,7 +178,7 @@ async function openAlert(canvasElement: HTMLElement): Promise<HTMLElement> {
 /** Before something that cannot be undone. A click outside does not close it, and focus starts on the harmless answer. */
 export const Alert = meta.story({
   name: 'Alert',
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   render: function DeleteEmail() {
     const [open, setOpen] = useState(false)
     return (
@@ -252,7 +252,7 @@ export const AlertConfirmed = meta.story({
 export const AlertOnPaper = meta.story({
   tags: ['test-only'],
   name: 'Alert, light',
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   render: () => <DeleteDialog />,
   play: async ({ canvasElement }) => {
     const remove = within(await openAlert(canvasElement)).getByRole('button', { name: 'Delete email' })
@@ -265,7 +265,7 @@ export const AlertOnPaper = meta.story({
 export const AlertOnMidnight = meta.story({
   tags: ['test-only'],
   name: 'Alert, dark',
-  globals: { ground: 'night' },
+  globals: { ground: 'dark' },
   render: () => <DeleteDialog />,
   play: async ({ canvasElement }) => {
     const dialog = await openAlert(canvasElement)

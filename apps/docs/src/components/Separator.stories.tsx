@@ -7,7 +7,7 @@ import preview from '../../.storybook/preview.tsx'
 const meta = preview.meta({
   title: 'Components/Separator',
   component: Separator,
-  parameters: { layout: 'centered', grounds: ['paper', 'night'] },
+  parameters: { layout: 'centered', grounds: ['light', 'dark'] },
 })
 
 /** One lies, one stands, and both are one pixel thick. */
@@ -46,7 +46,7 @@ export const Vertical = meta.story({
 /** Both on the dark ground. The line follows the ground. */
 export const OnMidnight = meta.story({
   name: 'Dark',
-  globals: { ground: 'night' },
+  globals: { ground: 'dark' },
   render: () => (
     <div className="flex w-72 flex-col gap-4 font-body text-label font-normal">
       <p>Reported by Finance</p>
@@ -64,6 +64,6 @@ export const OnMidnight = meta.story({
 export const OnPaper = OnMidnight.extend({
   name: 'Light',
   tags: ['test-only'],
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   play: async ({ canvasElement }) => check(canvasElement),
 })

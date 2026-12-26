@@ -49,7 +49,7 @@ it('keeps its edge and both lines in a contrast theme, the emphasis thicker', as
 })
 
 it('prints black on white from the dark ground, in one piece, with both lines', async () => {
-  document.documentElement.dataset.ground = 'night'
+  document.documentElement.dataset.ground = 'dark'
   const [card, plain, emphasised] = await show()
   expect(emphasised.borderTopColor).toBe('rgb(255, 255, 255)')
   await emulate('print', false)

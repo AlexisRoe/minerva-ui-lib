@@ -8,7 +8,7 @@ const meta = preview.meta({
   title: 'Components/Tooltip',
   component: Tooltip,
   // The tooltip renders in a portal on body, so axe checks the whole page.
-  parameters: { layout: 'centered', grounds: ['paper', 'night'], a11y: { context: 'body' } },
+  parameters: { layout: 'centered', grounds: ['light', 'dark'], a11y: { context: 'body' } },
 })
 
 const tooltip = () => document.querySelector<HTMLElement>('[data-slot="tooltip-content"][data-open]')
@@ -16,7 +16,7 @@ const tooltip = () => document.querySelector<HTMLElement>('[data-slot="tooltip-c
 /** The names of icon buttons in a toolbar. The `TooltipProvider` shows each one at once, and every button keeps its own `aria-label`. */
 export const OpenOnPaper = meta.story({
   name: 'Toolbar',
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   render: () => (
     <TooltipProvider>
       <div className="flex gap-2.5">
@@ -61,7 +61,7 @@ export const Single = meta.story({
 /** The same toolbar in the dark mode. */
 export const OpenOnMidnight = OpenOnPaper.extend({
   name: 'Toolbar, dark',
-  globals: { ground: 'night' },
+  globals: { ground: 'dark' },
   play: async () => {
     await userEvent.tab()
     await waitFor(() => expect(tooltip()).toBeVisible())
