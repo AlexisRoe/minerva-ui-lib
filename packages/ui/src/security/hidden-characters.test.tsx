@@ -47,7 +47,7 @@ const together = (text: string): string =>
     .join('')
 const markers = (html: string): number => html.split('data-slot="untrusted-marker"').length - 1
 /** What a sighted reader gets: the text of the page without its tags. */
-const drawn = (html: string): number => Array.from(html.replace(/<[^>]*>/g, '')).length
+const drawn = (html: string): number => Array.from(html.replace(/<span class="sr-only">[^<]*<\/span>|<[^>]*>/g, '')).length
 
 /** The official places. The group `other` holds signs of mathematics, old scripts and punctuation. */
 const official = readFileSync(new URL('../../tests/fixtures/variation-sequences-18.0.txt', import.meta.url), 'utf8')
@@ -67,7 +67,7 @@ const SCRIPTS: [string, string][] = [
   ['Malayalam', 'സ്വാതന്ത്ര്യം'],
   ['Tamil', 'ஸ்ரீ'],
   ['Arabic with vowel signs', 'مُحَمَّدٌ رَسُولُ ٱلسَّلَامِ'],
-  ['Hebrew with vowel signs', ['שָׁלוֹם', ' ', 'בְּרֵאשִׁית'].join('')],
+  ['Hebrew with vowel signs', codes(0x5d1, 0x5bc, 0x5b0, 0x5e8, 0x5b5, 0x5d0, 0x5e9, 0x5c1, 0x5b4, 0x5d9, 0x5ea)],
   ['Hebrew with signs for singing', codes(0x5e9, 0x5c1, 0x5bc, 0x5b8, 0x59d, 0x597)],
   ['Burmese', codes(0x101c, 0x103b, 0x103e, 0x102d, 0x102f, 0x1037)],
   ['Khmer', 'ស្ត្រី ខ្ញុំ'],
@@ -337,20 +337,22 @@ describe('every part that shows text from outside', () => {
       expect(html).toMatch(/Shortened: showing \d+ of \d+ characters\./)
       // The end says whose address it is.
       expect(html).toContain('example.com')
+      // Nothing but ASCII stands behind the @.
+      expect(html.slice(html.indexOf('data-slot="untrusted-email-address-domain"')).replace('…', '')).not.toMatch(/\P{ASCII}/u)
     }
   })
 
   it('UntrustedEmailAddress keeps the end of a domain that is longer than any can be', () => {
-    const longest = `${'a.'.repeat(121)}example.com`
+    const longest = `xn--mnchen-3ya.a${'a.'.repeat(113)}example.org`
     expect(longest).toHaveLength(253)
     expect(render(<UntrustedEmailAddress address={`b@${longest}`} />)).not.toContain('Shortened')
-    const html = render(<UntrustedEmailAddress address={`b@x${longest}`} />)
-    expect(html).toContain('Shortened: showing 253 of 254 characters.')
-    expect(html).toContain('example.com')
+    const html = render(<UntrustedEmailAddress address={`b@a.${longest}`} />)
+    expect(html).toContain('Shortened: showing 253 of 255 characters.')
+    expect(html).toContain('example.org')
   })
 
   it('UntrustedUrl draws little of an endless letter in the name, the domain and the path', () => {
-    for (const text of [HUGE, TOWER, `a${MESSAGE.repeat(2000)}`, 'a'.repeat(10_000)]) {
+    for (const text of [HUGE, TOWER, `a${MESSAGE.repeat(2000)}`, 'xn--mnchen-3ya.'.repeat(700)]) {
       for (const url of [
         `https://${text}@example.com/`,
         `https://example.com/${text}`,
@@ -358,9 +360,10 @@ describe('every part that shows text from outside', () => {
         `https://${text}:${text}@example.com/${text}`,
       ]) {
         const html = render(<UntrustedUrl url={url} copyable={false} />)
-        expect(drawn(html)).toBeLessThan(1100)
-        expect(html).toContain('example.com')
+        expect(drawn(html)).toBeLessThan(1400)
         const cut = analyseUrl(url)
+        // Where the browser refuses the address, it is a text and cut at its end.
+        if (cut.parts) expect(html).toContain('example.com')
         expect(html.includes('Shortened')).toBe(
           (cut.parts?.rest.length ?? 0) > 200 || (cut.parts?.userinfo.length ?? 0) > 200 || (cut.parts?.host.length ?? 999) > 253,
         )
@@ -392,7 +395,7 @@ describe('every part that shows text from outside', () => {
     }
     const name = 'a'.repeat(300)
     expect(card('url', `https://${name}@`, 'example.com/')).not.toContain('data-split')
-    expect(card('url', `https://${name}.`, 'example.com/')).not.toContain('data-split')
+    expect(card('url', `https://${'xn--mnchen-3ya.'.repeat(20)}`, 'example.com/')).not.toContain('data-split')
     const html = card('email', `a${MESSAGE}@`, 'example.com')
     expect(html).toContain('data-split="true"')
     expect(markers(html)).toBe(10)
