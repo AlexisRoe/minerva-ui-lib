@@ -33,18 +33,22 @@ beforeEach(async () => {
           { id: 'storage', title: 'Storage' },
         ]}
       />
-      <section id="company">Name</section>
-      <section id="storage">Days</section>
+      <section id="company" className="h-[1500px]">
+        Name
+      </section>
+      <section id="storage" className="h-[1500px]">
+        Days
+      </section>
     </I18nextProvider>,
   )
-  await expect.element(page.getByRole('link', { name: 'Company' })).toHaveAttribute('aria-current', 'location')
+  await expect.element(page.getByRole('link', { name: 'Company Changed' })).toHaveAttribute('aria-current', 'location')
 })
 afterEach(() => emulate('', false))
 
 it('marks the part in view with the highlight of a contrast theme, and keeps the lines', async () => {
   await emulate('', true)
   const fill = (name: string): string => getComputedStyle(page.getByRole('link', { name }).element()).backgroundColor
-  expect(fill('Company')).toBe(system('Highlight'))
+  expect(fill('Company Changed')).toBe(system('Highlight'))
   expect(fill('Storage')).not.toBe(system('Highlight'))
   const row = page.getByRole('link', { name: 'Storage' }).element().closest('li') as Element
   expect(getComputedStyle(row).borderBottomStyle).toBe('solid')

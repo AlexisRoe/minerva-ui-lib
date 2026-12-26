@@ -436,6 +436,7 @@ Every component has a page with its variants, rules and states in [`packages/ui/
 | Take something back | Do it at once, then `Toast` with Undo | A confirmation before every step |
 | Do something that cannot be undone | `Dialog` with `variant="alert"` and a `destructive` button | A red button on the page |
 | See details without leaving the page | `Drawer` for much, `Popover` for little | `Tooltip` |
+| Find a part of one long page | `PageContents` beside the text | `Tabs`, which hide the rest |
 | Switch between views of one thing | `Tabs` | `NavigationMenu` |
 | Choose one of a few | `RadioGroup`, `TimeSlots` for times | `Select`, which hides the options |
 | Choose one of many | `Select`, with search `Combobox` | `RadioGroup` |
