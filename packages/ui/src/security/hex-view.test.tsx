@@ -21,6 +21,8 @@ const i18n = createI18n({
 })
 const render = (element: ReactElement): string => renderToStaticMarkup(<I18nextProvider i18n={i18n}>{element}</I18nextProvider>)
 const view = (props: Partial<HexViewProps>): string => render(<HexView fileName="invoice.pdf" bytes={new Uint8Array()} {...props} />)
+const PAYLOAD = 'alert(1)'
+const IMG = `<img src=x onerror=${PAYLOAD}>`
 const ascii = (text: string): Uint8Array => new TextEncoder().encode(text)
 const names = (html: string): string[] => [...html.matchAll(/role="gridcell"[^>]*aria-label="([^"]*)"/g)].map(([, name]) => name ?? '')
 /** What people see, without the elements. */
@@ -53,7 +55,7 @@ describe('the bytes', () => {
   })
 
   it('never makes markup of them', () => {
-    const html = view({ bytes: ascii('<img src=x onerror=alert(1)><script>alert(1)</script>') })
+    const html = view({ bytes: ascii(`${IMG}<script>${PAYLOAD}</script>`) })
     expect(html).not.toMatch(/<img|<script|<a\b/)
     expect(html).toContain('&lt;')
   })
@@ -175,7 +177,9 @@ describe('marks', () => {
   })
 
   it('says nothing about a file without marks', () => {
-    expect(seen(view({ bytes }))).not.toMatch(/mark|safe|program|PDF\b/i)
+    // Only the name, the size and the bytes: no verdict, no file type.
+    expect(seen(view({ bytes })).replace(/00000000.*/, '')).toBe(' invoice.pdf 11 bytes Offset 00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F Text ')
+    expect(names(view({ bytes })).join()).not.toMatch(/mark|safe|program/i)
   })
 })
 

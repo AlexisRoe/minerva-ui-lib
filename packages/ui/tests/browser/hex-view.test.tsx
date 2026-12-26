@@ -29,12 +29,12 @@ function show(props: Partial<HexViewProps> = {}): void {
 }
 const grid = () => page.getByRole('grid')
 const cell = (offset: number): HTMLElement => {
-  const found = document.querySelector<HTMLElement>(`[role="gridcell"][data-offset="${offset}"]`)
+  const found = document.querySelector<HTMLElement>(`td[data-offset="${offset}"]`)
   if (!found) throw new Error(`Byte ${offset} is not in the page.`)
   return found
 }
 const character = (offset: number): HTMLElement => document.querySelector(`span[data-offset="${offset}"]`) as HTMLElement
-const chosen = (): number[] => [...document.querySelectorAll<HTMLElement>('[role="gridcell"][aria-selected="true"]')].map((byte) => Number(byte.dataset.offset))
+const chosen = (): number[] => [...document.querySelectorAll<HTMLElement>('td[aria-selected=true]')].map((byte) => Number(byte.dataset.offset))
 const focused = (): number => Number((document.activeElement as HTMLElement | null)?.dataset.offset ?? Number.NaN)
 const range = (from: number, to: number): number[] => Array.from({ length: to - from + 1 }, (_, index) => from + index)
 const ready = async (): Promise<void> => {
@@ -44,6 +44,14 @@ const enter = async (): Promise<void> => {
   await ready()
   await userEvent.click(page.getByRole('button', { name: 'Before' }))
   await userEvent.tab()
+}
+/** Presses keys one after the other, such as `Shift+ArrowRight`. */
+const press = async (...keys: string[]): Promise<void> => {
+  for (const key of keys) {
+    const held = key.split('+')
+    const last = held.pop()
+    await userEvent.keyboard(`${held.map((name) => `{${name}>}`).join('')}{${last}}${held.map((name) => `{/${name}}`).join('')}`)
+  }
 }
 const frames = () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)))
 
@@ -70,34 +78,34 @@ describe('the keyboard', () => {
     show()
     await enter()
     expect(focused()).toBe(0)
-    await userEvent.keyboard('{ArrowDown}{ArrowRight}')
+    await press('ArrowDown', 'ArrowRight')
     expect(focused()).toBe(17)
     await userEvent.tab()
     expect(document.activeElement?.textContent).toBe('After')
     await userEvent.tab({ shift: true })
     expect(focused()).toBe(17)
     expect(chosen()).toEqual([17])
-    expect(document.querySelectorAll('[role="gridcell"][tabindex="0"]')).toHaveLength(1)
+    expect([...document.querySelectorAll<HTMLElement>('td[data-offset]')].filter((byte) => byte.tabIndex === 0)).toHaveLength(1)
   })
 
   it('goes by byte, row, start, end and page', async () => {
     show()
     await enter()
     const steps: [string, number][] = [
-      ['{ArrowRight}', 1],
-      ['{End}', 15],
-      ['{ArrowRight}', 16],
-      ['{ArrowLeft}', 15],
-      ['{Home}', 0],
-      ['{PageDown}', 32],
-      ['{ArrowRight}{ArrowUp}', 17],
-      ['{Control>}{End}{/Control}', 39],
-      ['{PageUp}', 7],
-      ['{Control>}{Home}{/Control}', 0],
-      ['{ArrowUp}{ArrowLeft}', 0],
+      ['ArrowRight', 1],
+      ['End', 15],
+      ['ArrowRight', 16],
+      ['ArrowLeft', 15],
+      ['Home', 0],
+      ['PageDown', 32],
+      ['ArrowRight ArrowUp', 17],
+      ['Control+End', 39],
+      ['PageUp', 7],
+      ['Control+Home', 0],
+      ['ArrowUp ArrowLeft', 0],
     ]
     for (const [keys, offset] of steps) {
-      await userEvent.keyboard(keys)
+      await press(...keys.split(' '))
       expect([keys, focused(), chosen()]).toEqual([keys, offset, [offset]])
     }
   })
@@ -105,13 +113,13 @@ describe('the keyboard', () => {
   it('chooses more bytes with Shift, in both directions', async () => {
     show()
     await enter()
-    await userEvent.keyboard('{ArrowRight}{Shift>}{ArrowRight}{ArrowRight}{/Shift}')
+    await press('ArrowRight', 'Shift+ArrowRight', 'Shift+ArrowRight')
     expect(chosen()).toEqual([1, 2, 3])
-    await userEvent.keyboard('{Shift>}{ArrowLeft}{ArrowLeft}{ArrowLeft}{/Shift}')
+    await press('Shift+ArrowLeft', 'Shift+ArrowLeft', 'Shift+ArrowLeft')
     expect(chosen()).toEqual([0, 1])
-    await userEvent.keyboard('{Shift>}{ArrowDown}{/Shift}')
+    await press('Shift+ArrowDown')
     expect(chosen()).toEqual(range(1, 16))
-    await userEvent.keyboard('{ArrowRight}')
+    await press('ArrowRight')
     expect(chosen()).toEqual([17])
   })
 
@@ -136,7 +144,7 @@ describe('the keyboard', () => {
     show({ bytes: new Uint8Array(256) })
     await page.viewport(320, 400)
     await enter()
-    await userEvent.keyboard('{Control>}{End}{/Control}')
+    await press('Control+End')
     const { top, bottom } = cell(255).getBoundingClientRect()
     expect(top).toBeGreaterThanOrEqual(0)
     expect(bottom).toBeLessThanOrEqual(400)
@@ -199,7 +207,7 @@ describe('what is chosen', () => {
     show()
     await enter()
     await expect.element(page.getByText('Offset 0x00000000, 1 byte chosen: 4D, as text “M”.')).toBeVisible()
-    await userEvent.keyboard('{Shift>}{ArrowRight}{ArrowRight}{/Shift}')
+    await press('Shift+ArrowRight', 'Shift+ArrowRight')
     await expect.element(page.getByText('Offset 0x00000000, 3 bytes chosen: 4D 5A 90, as text “MZ·”.')).toBeVisible()
   })
 
@@ -207,16 +215,16 @@ describe('what is chosen', () => {
     show()
     await enter()
     expect(page.getByRole('status').element().textContent).toBe('')
-    await userEvent.keyboard('{Shift>}{ArrowRight}{/Shift}')
+    await press('Shift+ArrowRight')
     await expect.element(page.getByRole('status')).toHaveTextContent('2 bytes chosen')
-    await userEvent.keyboard('{ArrowRight}')
+    await press('ArrowRight')
     expect(page.getByRole('status').element().textContent).toBe('')
   })
 
   it('names 16 values at most, and still the whole number', async () => {
     show()
     await enter()
-    await userEvent.keyboard('{Shift>}{Control>}{End}{/Control}{/Shift}')
+    await press('Shift+Control+End')
     await expect.element(page.getByText(/40 bytes chosen: 4D 5A 90 00( [\dA-F]{2}){12} …, as text “MZ.{14}…”/)).toBeVisible()
   })
 
@@ -228,15 +236,14 @@ describe('what is chosen', () => {
     await frames()
     expect([chosen(), focused()]).toEqual([[3], 3])
     rerender(new Uint8Array([1, 2]))
-    await expect.poll(() => document.querySelectorAll('[role="gridcell"]').length).toBe(2)
-    expect(chosen()).toEqual([])
-    // The byte with the focus is gone, but people stay in the table.
-    expect(focused()).toBe(0)
+    await expect.poll(() => document.querySelectorAll('td[data-offset]').length).toBe(2)
+    // The byte with the focus is gone, but people stay in the table, at its start.
+    await expect.poll(() => [chosen(), focused()]).toEqual([[0], 0])
   })
 })
 
 function Changing({ onReady }: { onReady: (change: (bytes: Uint8Array) => void) => void }): ReactElement {
-  const [bytes, setBytes] = useState(file)
+  const [bytes, setBytes] = useState<Uint8Array>(file)
   onReady(setBytes)
   return <HexView fileName="invoice.pdf" bytes={bytes} />
 }
@@ -261,11 +268,11 @@ describe('copying', () => {
     show()
     const list = copies()
     await enter()
-    await userEvent.keyboard('{Shift>}{ArrowRight}{ArrowRight}{/Shift}')
-    await userEvent.keyboard(`{${MOD}>}c{/${MOD}}`)
+    await press('Shift+ArrowRight', 'Shift+ArrowRight')
+    await press(`${MOD}+c`)
     await expect.poll(() => list).toEqual(['4D 5A 90'])
     await expect.element(page.getByText('Copied.')).toBeVisible()
-    await userEvent.keyboard('{ArrowRight}')
+    await press('ArrowRight')
     await expect.element(page.getByText('Copied.')).not.toBeInTheDocument()
   })
 
@@ -273,7 +280,7 @@ describe('copying', () => {
     show()
     const list = copies()
     await enter()
-    await userEvent.keyboard(`{Shift>}{Control>}{End}{/Control}{/Shift}{${MOD}>}c{/${MOD}}`)
+    await press('Shift+Control+End', `${MOD}+c`)
     await expect.poll(() => list[0]?.split(' ')).toHaveLength(40)
     expect(list[0]).toMatch(/^4D 5A 90 00 44 .* 67$/)
   })
@@ -283,7 +290,7 @@ describe('copying', () => {
     const list = copies()
     await enter()
     cell(0).textContent = 'changed'
-    await userEvent.keyboard(`{${MOD}>}c{/${MOD}}`)
+    await press(`${MOD}+c`)
     await expect.poll(() => list).toEqual(['4D'])
   })
 
@@ -294,15 +301,15 @@ describe('copying', () => {
     document.getSelection()?.selectAllChildren(page.getByRole('heading').element())
     await userEvent.click(page.getByRole('button', { name: 'Before' }))
     await userEvent.tab()
-    await userEvent.keyboard(`{${MOD}>}c{/${MOD}}`)
+    await press(`${MOD}+c`)
     await expect.poll(() => list).toEqual(['4D'])
   })
 
   it('has no address in a selection of the whole page', async () => {
     show({ bytes: new TextEncoder().encode('http://a.example') })
     await enter()
-    await userEvent.keyboard('{Shift>}{End}{/Shift}')
-    await expect.element(page.getByText(/16 bytes chosen/)).toBeVisible()
+    await press('Shift+End')
+    await expect.element(page.getByText(/16 bytes chosen: /)).toBeVisible()
     document.getSelection()?.selectAllChildren(document.body)
     expect(document.getSelection()?.toString()).not.toContain('http')
   })
@@ -344,11 +351,11 @@ describe('the width', () => {
   it('keeps the place and the choice when the width changes', async () => {
     show()
     await enter()
-    await userEvent.keyboard('{ArrowDown}{Shift>}{ArrowRight}{/Shift}')
+    await press('ArrowDown', 'Shift+ArrowRight')
     await page.viewport(320, 800)
     await expect.poll(() => grid().element().querySelectorAll('[role="row"]').length).toBe(5)
     expect([chosen(), focused()]).toEqual([[16, 17], 17])
-    await userEvent.keyboard('{ArrowDown}')
+    await press('ArrowDown')
     expect(focused()).toBe(25)
   })
 })

@@ -28,7 +28,7 @@ function system(color: string): string {
   return found
 }
 const styleOf = (selector: string): CSSStyleDeclaration => getComputedStyle(document.querySelector(selector) as Element)
-const byte = (offset: number): CSSStyleDeclaration => styleOf(`[role="gridcell"][data-offset="${offset}"]`)
+const byte = (offset: number): CSSStyleDeclaration => styleOf(`td[data-offset="${offset}"]`)
 const character = (offset: number): CSSStyleDeclaration => styleOf(`span[data-offset="${offset}"]`)
 
 /** Bytes 0 and 1 are chosen, 1 and 2 are marked. */
@@ -44,7 +44,9 @@ async function show(size = 300): Promise<void> {
   )
   await expect.element(page.getByRole('grid')).toBeInTheDocument()
   await userEvent.tab()
-  await userEvent.keyboard('{Shift>}{ArrowRight}{/Shift}')
+  await userEvent.keyboard('{Shift>}')
+  await userEvent.keyboard('{ArrowRight}')
+  await userEvent.keyboard('{/Shift}')
 }
 
 it('has the highlight of a contrast theme on both sides, and keeps the line of a mark', async () => {
@@ -56,7 +58,7 @@ it('has the highlight of a contrast theme on both sides, and keeps the line of a
   // The line of a mark is seen on the highlight and beside it.
   expect([byte(1).borderBottomWidth, byte(1).borderBottomColor]).toEqual(['2px', system('HighlightText')])
   expect([byte(2).borderBottomWidth, byte(2).borderBottomColor]).toEqual(['2px', system('CanvasText')])
-  expect(byte(3).borderBottomColor).not.toBe(system('CanvasText'))
+  expect(byte(3).borderBottomWidth).toBe('0px')
 })
 
 it('prints black on white from the dark ground, with choice, marks and range, and without buttons', async () => {

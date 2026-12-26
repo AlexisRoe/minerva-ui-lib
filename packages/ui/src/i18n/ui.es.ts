@@ -5,7 +5,10 @@ import type { UiStrings } from './ui.en.ts'
  * Spanish has a plural form of its own for millions, `many`.
  */
 /** Every word the library says itself, in Spanish. */
-export const uiEs: UiStrings & { readonly activityCalendar: { readonly reports_many: string } } = {
+export const uiEs: UiStrings & {
+  readonly activityCalendar: { readonly reports_many: string }
+  readonly security: { readonly hex: { readonly range_many: string } }
+} = {
   activityCalendar: {
     day: '{{date}}: {{reports}}',
     month: 'Este mes: {{reports}}',
@@ -177,6 +180,24 @@ export const uiEs: UiStrings & { readonly activityCalendar: { readonly reports_m
       found: 'Línea {{line}}, {{at, number}} de {{of, number}}',
       copied: 'Copiado, con direcciones que funcionan.',
       part: 'Líneas: {{shown, number}} de {{total, number}}',
+    },
+    hex: {
+      offset: 'Posición',
+      text: 'Texto',
+      shown: '{{size}}, se muestran los bytes {{first, number}} a {{last, number}}',
+      empty: 'Este archivo está vacío.',
+      character: 'carácter {{character}}',
+      space: 'espacio',
+      unprintable: 'no imprimible',
+      at: 'posición {{offset}}',
+      chosen_one: '{{count, number}} byte elegido',
+      chosen_other: '{{count, number}} bytes elegidos',
+      asText: 'como texto «{{text}}»',
+      marked: 'Marcado:',
+      range_one: '{{count, number}} byte desde {{offset}}',
+      range_many: '{{count, number}} de bytes desde {{offset}}',
+      range_other: '{{count, number}} bytes desde {{offset}}',
+      show: 'Mostrar',
     },
     hidden: {
       label: 'Carácter oculto: {{name}}',

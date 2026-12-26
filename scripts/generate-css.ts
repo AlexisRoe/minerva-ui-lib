@@ -137,7 +137,9 @@ const CHOSEN = `:is(
     :is([role='radio'], [role='checkbox'], [role='switch']):is([aria-checked='true'], [aria-checked='mixed']),
     [role='tab'][aria-selected='true'],
     button[aria-pressed='true'],
-    :is(a, button)[aria-current]:not([aria-current='false'])
+    :is(a, button)[aria-current]:not([aria-current='false']),
+    /* A cell with a button in it, such as a day of the calendar, leaves the highlight to the button. */
+    [role='gridcell'][aria-selected='true']:not(:has(button))
   )`
 
 function forcedColorsCss(): string {
@@ -186,6 +188,11 @@ function forcedColorsCss(): string {
     border-color: Highlight;
     background-color: Highlight;
     color: HighlightText;
+  }
+
+  /* A line in the cell, such as below a marked byte, must show on the highlight. */
+  ${CHOSEN}[role='gridcell'] {
+    border-color: HighlightText;
   }
 
   ${CHOSEN}[data-disabled] {
