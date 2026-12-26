@@ -16,7 +16,7 @@ describe('links', () => {
 
   it('fails for an anchor without a heading, in another file and in the same one', () => {
     expect(problems(links('docs/guide.md#with-yarn'))).toEqual(['README.md:1: docs/guide.md has no heading #with-yarn.'])
-    expect(problems('# Title\n[a](#nothing)')).toEqual(['README.md:2: README.md has no heading #nothing.'])
+    expect(problems(`# Title\n${links('#nothing')}`)).toEqual(['README.md:2: README.md has no heading #nothing.'])
   })
 
   it('accepts files, folders, headings and other sites', () => {
