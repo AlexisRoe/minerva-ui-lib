@@ -66,7 +66,7 @@ for (const [name, budget] of Object.entries(withCalendar))
  */
 const HEX = 'hex-view-table'
 for (const entry of Object.values(entries)) entry.mustNotContain.push(HEX)
-/* Measured 31.8 and 40.0 KB. */
+/* Measured 32.7 and 41.0 KB. */
 entries['untrusted-text'] = { code: "export { UntrustedText } from 'minerva-ui-lib/security'\n", budget: 34 * KB, mustNotContain: [HEX] }
 entries['hex-view'] = { code: "export { HexView } from 'minerva-ui-lib/security'\n", budget: 43 * KB, mustNotContain: [CALENDAR, 'QueryClient'] }
 
