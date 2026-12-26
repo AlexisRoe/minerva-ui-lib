@@ -93,10 +93,66 @@ describe('how much is shown', () => {
 
   it('has right offsets and rows beyond 4 GB', () => {
     const start = 5 * 1024 ** 3
-    const html = render(<HexTable bytes={ascii('MZ')} start={start} size={start + 2} labelledBy="title" />)
+    const html = render(<HexTable bytes={ascii('MZ')} length={2} place={{ start, at: start, chosen: false }} size={start + 2} labelledBy="title" />)
     expect(names(html)).toEqual(['4D, character M, offset 0x140000000', '5A, character Z, offset 0x140000001'])
     expect(html).toContain(`aria-rowindex="${start / 16 + 1}"`)
     expect(html).toContain(`aria-rowcount="${start / 16 + 1}"`)
+  })
+})
+
+describe('pages', () => {
+  const source = (size?: number): HexViewProps => ({ fileName: 'invoice.pdf', source: { size, read: () => new Promise(() => undefined) } })
+
+  it('has the way to the others only if there are any', () => {
+    expect(view({ bytes: new Uint8Array(256) })).not.toContain('<button')
+    const html = view({ bytes: new Uint8Array(257) })
+    expect(html).toContain('aria-label="Go to previous page"')
+    expect(html).toContain('aria-label="Go to next page"')
+    expect(html).toContain('Go to offset')
+  })
+
+  it('starts at the row with a wanted offset, and says where that is', () => {
+    const html = view({ bytes: new Uint8Array(1000), scrollToOffset: 300 })
+    expect(seen(html)).toContain('1 kB, bytes 288 to 543 shown')
+    expect(html).toContain('aria-rowindex="19"')
+    // Nothing is chosen by the view itself.
+    expect(html).not.toContain('aria-selected="true"')
+  })
+
+  it('has as many bytes as the app wants', () => {
+    expect(names(view({ bytes: new Uint8Array(2000), pageSize: 512 }))).toHaveLength(512)
+  })
+
+  it.each([0, 8, 100, 1040, Number.NaN, 256.5])('refuses a page of %d bytes', (pageSize) => {
+    expect(() => view({ bytes: new Uint8Array(1), pageSize })).toThrow('HexView: `pageSize` has to be a multiple of 16, from 16 to 1024')
+  })
+
+  it('has empty rows until the bytes are there', () => {
+    const html = render(<HexView {...source(40)} />)
+    expect(names(html)).toHaveLength(40)
+    expect(names(html)[1]).toBe('Loading, offset 0x00000001')
+    expect(html).toContain('aria-busy="true"')
+    expect(seen(html)).not.toContain('shown')
+  })
+
+  it('does not claim a number of rows if the size is unknown', () => {
+    const html = render(<HexView {...source()} />)
+    expect(html).toContain('aria-rowcount="-1"')
+    expect(names(html)).toHaveLength(256)
+  })
+
+  it('knows an empty file from its size', () => {
+    expect(seen(render(<HexView {...source(0)} />))).toContain('0 bytes This file is empty.')
+  })
+
+  it.each([-1, 1.5, Number.NaN, '40'])('refuses the size %j', (size) => {
+    expect(() => render(<HexView {...source(size as number)} />)).toThrow('HexView: `source.size` has to be a whole number')
+  })
+
+  it('takes either bytes or a source', () => {
+    const both = { ...source(1), bytes: new Uint8Array(1) } as unknown as HexViewProps
+    expect(() => render(<HexView {...both} />)).toThrow('HexView: give it `bytes` or `source`')
+    expect(() => render(<HexView {...({ fileName: 'a' } as HexViewProps)} />)).toThrow(TypeError)
   })
 })
 
