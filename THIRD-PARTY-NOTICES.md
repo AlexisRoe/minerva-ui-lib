@@ -43,7 +43,7 @@ Interface icons come from Lucide, through the `lucide-react` dependency, which s
 
 ## Hooks
 
-22 of the 25 hooks in `minerva-ui-lib/hooks/` are adapted from [uidotdev/usehooks](https://github.com/uidotdev/usehooks). The others, `useDownload`, `useHashRoute` and `useNow`, are the owner's own work.
+22 of the 30 hooks in `minerva-ui-lib/hooks/` are adapted from [uidotdev/usehooks](https://github.com/uidotdev/usehooks). The others are the owner's own work: `useBuildInfo`, `useDownload`, `useHashRoute`, `useInitialLoading`, `useLanguage`, `useMediaQuery`, `useNow` and `useSystemGround`.
 
 ```
 MIT License

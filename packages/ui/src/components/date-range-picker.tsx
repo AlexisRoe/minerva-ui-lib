@@ -1,5 +1,6 @@
 import { type ComponentProps, type ReactElement, type Ref, useId, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useMediaQuery } from '../hooks/use-media-query.ts'
 import { cn } from '../lib/cn.ts'
 import { CalendarPopup, checkText, Problem, TextField, useAfterPress, useDateWords, useFormReset, useTexts, useToday } from '../lib/date-field.tsx'
 import {
@@ -14,7 +15,6 @@ import {
   pickPeriod,
   validDay,
 } from '../lib/dates.ts'
-import { useMediaQuery } from '../lib/use-media-query.ts'
 import { Calendar } from './calendar.tsx'
 import { Field, FieldLabel } from './field.tsx'
 import { ToggleGroup, ToggleGroupItem } from './toggle-group.tsx'

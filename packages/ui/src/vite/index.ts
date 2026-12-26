@@ -15,6 +15,9 @@ import {
   toNginx,
 } from '../headers/index.ts'
 import { DEDUPE } from '../lib/dedupe.ts'
+import { type BuildInfoOptions, buildInfoPlugin } from './build-info.ts'
+
+export type { BuildInfoOptions } from './build-info.ts'
 
 /** What an app on Cloudflare may add to its headers. */
 export interface CloudflareOptions {
@@ -50,6 +53,12 @@ export interface MinervaConfigOptions {
    * enough. Left out, the build writes neither.
    */
   cloudflare?: CloudflareOptions | undefined
+  /**
+   * Records the version from `package.json`, the short commit and the time of the build for
+   * `useBuildInfo`. Every visitor can read them, and an attacker learns the exact version too.
+   * `{}` is enough; `repository` adds a link to the commit. Left out, nothing is recorded.
+   */
+  buildInfo?: BuildInfoOptions | undefined
   /** Merged last. A warning names any setting that weakens a security header or inlines assets. */
   overrides?: UserConfig | undefined
 }
@@ -209,7 +218,7 @@ function securityPlugin(options: MinervaConfigOptions): Plugin {
  * @param options - extra origins, and the app's own Vite settings
  */
 export function defineMinervaConfig(options: MinervaConfigOptions = {}): UserConfig {
-  const plugins: PluginOption[] = [react(), tailwindcss(), securityPlugin(options)]
+  const plugins: PluginOption[] = [react(), tailwindcss(), securityPlugin(options), buildInfoPlugin(options.buildInfo)]
   const config: UserConfig = {
     plugins,
     resolve: { dedupe: DEDUPE },

@@ -16,9 +16,9 @@ import { useTranslation } from 'react-i18next'
 import { Drawer, DrawerContent, DrawerHeader, DrawerTitle, DrawerTrigger } from '../components/drawer.tsx'
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from '../components/input-group.tsx'
 import { Popover, PopoverContent, PopoverTrigger } from '../components/popover.tsx'
+import { useMediaQuery } from '../hooks/use-media-query.ts'
 import { CalendarIcon } from '../icons/index.tsx'
 import { checkDay, type DayLimits, type DayProblem, dayInSentence, formatDay, inOrder, longMonth, readDay, todayIn } from './dates.ts'
-import { useMediaQuery } from './use-media-query.ts'
 
 /*
  * Shared by DatePicker, DateRangePicker and DateTimePicker: a text that people type, its

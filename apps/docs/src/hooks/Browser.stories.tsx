@@ -4,6 +4,7 @@ import { Text } from 'minerva-ui-lib/components/text'
 import { useCopyToClipboard } from 'minerva-ui-lib/hooks/use-copy-to-clipboard'
 import { useDownload } from 'minerva-ui-lib/hooks/use-download'
 import { navigate, useHashRoute } from 'minerva-ui-lib/hooks/use-hash-route'
+import { useMediaQuery } from 'minerva-ui-lib/hooks/use-media-query'
 import { useNetworkState } from 'minerva-ui-lib/hooks/use-network-state'
 import { useOrientation } from 'minerva-ui-lib/hooks/use-orientation'
 import { usePreferredLanguage } from 'minerva-ui-lib/hooks/use-preferred-language'
@@ -103,6 +104,23 @@ export const UsePreferredLanguage = meta.story({
   },
   play: async ({ canvasElement }) => {
     await expect(within(canvasElement).getByText(/2026/)).toHaveTextContent(navigator.language)
+  },
+})
+
+/** Make the window narrower than 48rem to see it change. */
+export const UseMediaQuery = meta.story({
+  name: 'useMediaQuery',
+  render: function Layout() {
+    const wide = useMediaQuery('(min-width: 48rem)')
+    return (
+      <Text role="status" className="w-72">
+        {wide ? 'There is room for a column at the side.' : 'The menu opens as a drawer.'}
+      </Text>
+    )
+  },
+  play: async ({ canvasElement }) => {
+    const wide = window.matchMedia('(min-width: 48rem)').matches
+    await expect(within(canvasElement).getByRole('status')).toHaveTextContent(wide ? 'There is room' : 'The menu opens as a drawer.')
   },
 })
 
