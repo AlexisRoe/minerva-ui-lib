@@ -841,7 +841,7 @@ Port these tests, which pass with the supplied script on Linux **[verified]**: N
 | Unit | Tokens, `cn`, security helpers, factories, CLI. At least 90% line coverage in `security/`, `app/` and `cli/`. |
 | Browser | Every story runs as a test: render, keyboard, axe. Chromium on each PR, Firefox and WebKit nightly (`stories.yml`). |
 | CSP | The consumer app opens every overlay under the production policy. Any violation fails. |
-| Visual | Postponed by the owner until an app uses the library, at the latest before 1.0.0 ([ADR 0038](../adr/0038-no-screenshot-gate-before-1-0.md)): Playwright screenshots of every story on its allowed grounds, views also at 320px and 1280px |
+| Visual | Postponed by the owner, and not part of 1.0.0 ([ADR 0058](../adr/0058-no-picture-comparison-in-1-0.md), [#152](https://github.com/AlexisRoe/minerva-ui-lib/issues/152)): Playwright screenshots of every story on its allowed grounds, views also at 320px and 1280px |
 | Storybook | Builds without errors and runs with zero CSP violations. The test serves the output folder with a small local server that applies the generated `_headers`. Every public component has a story, every token a Foundations entry. |
 | Contrast | A script checks every text and surface token pair. Only the pairs in `contrast-exceptions.json` may fail. |
 | Package | `publint`, `attw`, `knip`, and a snapshot of the tarball's file list (`packages/ui/package-files.txt`) |
