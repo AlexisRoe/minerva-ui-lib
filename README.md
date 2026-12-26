@@ -6,55 +6,43 @@
 
 **The shared React library for every Minerva frontend:** components, design tokens, fonts, secure headers and tool configuration in one package, `minerva-ui-lib`.
 
-Minerva helps companies deal with suspicious emails. Its interfaces show content that attackers wrote, to people who are not security specialists. So this library puts two things first: hostile content is always shown safely, and the interface is bold and plain: black on white, strong type, and colour only where something has a state.
+Minerva helps companies deal with suspicious emails. Its interfaces show content that attackers wrote, to people who are not security specialists. So this library puts two things first: hostile content is always shown safely, and the interface is plain: black on white, strong type, and colour only for a state such as "Suspicious".
 
 **See every component live: [minerva-ui.mnrv.cc](https://minerva-ui.mnrv.cc)**
 
 > **Status:** on [npm](https://www.npmjs.com/package/minerva-ui-lib), and not at `1.0.0` yet. Until then, a new minor version may need changes in your app. The [release notes](docs/releases/README.md) say which.
 
-## Contents
-
-- [Screenshots](#screenshots)
-- [Features](#features)
-- [Use it in an app](#use-it-in-an-app)
-- [Work on the library](#work-on-the-library)
-- [Architecture](#architecture)
-- [Technologies](#technologies)
-- [Documentation](#documentation)
-- [Security](#security)
-- [Licence](#licence)
-
 ## Screenshots
 
-All names, addresses and figures are invented.
+Example screens from [Storybook](https://minerva-ui.mnrv.cc). All people, addresses and figures are invented.
 
-| Application in the light mode | Inspecting an email in the dark mode |
+| Decide about several emails at once | See how reporting develops |
 | --- | --- |
-| ![Week calendar with a sidebar on the left and an assistant panel on the right, black on white](docs/screenshots/application.png) | ![Dark screen with a quoted email on the left, and findings with two buttons on the right](docs/screenshots/inspect-email.png) |
+| ![List of five reported emails, two of them selected. A bar below offers to move them to quarantine, to release them or to clear the selection](docs/screenshots/queue.png) | ![Page named Insights with three large figures, and two line charts whose headlines say what they show](docs/screenshots/insights.png) |
 
-| Website | Colour only for states |
+| Learn in small steps | Read a guide, in the dark mode |
 | --- | --- |
-| ![Page with a very large black headline at the left and a card with a hard shadow](docs/screenshots/signals.png) | ![Table of reported emails with square, coloured state badges](docs/screenshots/report-log.png) |
+| ![First of three steps of a lesson. A real and a copied sender address are taken apart to show which part is the domain](docs/screenshots/lesson-step.png) | ![White text on black: a guide on reading a sender address, with links to its parts on the left](docs/screenshots/guide-dark.png) |
 
-| Product page | Phone |
+| Connect another service | On a phone |
 | --- | --- |
-| ![Product page with a navigation bar and a headline in capitals at the left](docs/screenshots/website.png) | <img src="docs/screenshots/phone.png" alt="The week calendar at 320 pixels, showing one day" width="240"> |
+| ![Settings for Microsoft 365. A yellow notice says that one permission waits for approval, and a list explains what each permission is for](docs/screenshots/integration.png) | <img src="docs/screenshots/result-phone.png" alt="A result on a narrow screen: a headline in heavy capitals, a short explanation and a table for comparison" width="240"> |
 
 ## Features
 
-- **Components for whole applications.** Forms, overlays, navigation, tables and feedback, close to [shadcn/ui](https://ui.shadcn.com) in names and behaviour, plus parts made for Minerva.
+- **Components for whole applications.** Forms, dialogs, navigation, tables, charts and messages, close to [shadcn/ui](https://ui.shadcn.com) in names and behaviour, plus parts made for Minerva.
 - **Safe display of hostile content.** `UntrustedText`, `UntrustedUrl` and `UntrustedEmailAddress` show text from an email as text, and make hidden characters visible. `SafeLink` refuses dangerous links.
-- **Works under a strict Content-Security-Policy.** No `unsafe-inline` and no `unsafe-eval`. CI proves it in Chromium, Firefox and WebKit.
-- **Light and dark.** Every component works in both modes and follows by itself.
-- **One clear look.** Square, ruled, black and white, with heavy headlines. The [design guidelines](docs/design/DESIGN.md#build-a-screen-in-this-look) say how to build a screen in it.
+- **Works under a strict Content-Security-Policy,** the browser's rules for which code may run. No `unsafe-inline` and no `unsafe-eval`. Every change is tested in Chromium, Firefox and WebKit.
+- **Light and dark.** Every component works in both modes.
+- **One clear look.** Square, ruled, black and white, with heavy headlines, inspired by Dell's website of 1996. The [design guidelines](docs/design/DESIGN.md#build-a-screen-in-this-look) say how to build a screen in it.
 - **Accessible by default.** Keyboard use, focus, names and contrast (WCAG 2.2 AA) are tested for every component.
-- **App foundation.** Providers, routing, translations, server state and stores, each from one factory with safe defaults.
+- **A base for your app.** Routing, translations, loading data and keeping state, each set up with safe defaults.
 - **Shared configuration** for Vite, Vitest, TypeScript, Biome and security headers.
 - **Small.** One import path for each component, so an app loads only what it uses.
 
 ## Use it in an app
 
-You need Node.js 26, and pnpm 12 or newer. npm works too: [With npm](packages/ui/docs/guides/installing.md#with-npm).
+You need Node.js 26, and pnpm 12 or newer. npm works too: [With npm](packages/ui/docs/guides/installing.md#with-npm). In an empty folder:
 
 ```bash
 pnpm init
@@ -75,12 +63,7 @@ import { Button } from 'minerva-ui-lib/components/button'
 <Button onClick={report}>Report email</Button>
 ```
 
-[`apps/consumer`](apps/consumer) is a complete small app with providers, routes and translations. **To try a change before its release**, build a tarball and install that:
-
-```bash
-pnpm build
-pnpm --dir packages/ui pack --out minerva-ui-lib.tgz
-```
+[`apps/consumer`](apps/consumer) is a complete small app with providers, routes and translations.
 
 ## Work on the library
 
@@ -97,7 +80,16 @@ pnpm dev                                            # Storybook at http://localh
 
 `pnpm install` says that a skill from `tsdown` awaits approval. That is expected; leave it unapproved ([ADR 0016](docs/adr/0016-no-dependency-agent-skills.md)).
 
-Before you push, run `pnpm verify`. It runs everything that CI runs. The other commands are in the [command list](docs/guides/commands.md), and the way from a task to a merged pull request is in [Tasks and pull requests](docs/guides/tasks-and-pull-requests.md).
+Before you push, run `pnpm verify`. It runs the same checks as the CI workflow on GitHub. The other commands are in the [command list](docs/guides/commands.md), and the way from a task to a merged pull request is in [Tasks and pull requests](docs/guides/tasks-and-pull-requests.md).
+
+**To try a change in an app before its release**, build the package as one file:
+
+```bash
+pnpm build
+pnpm --dir packages/ui pack --out minerva-ui-lib.tgz
+```
+
+Then run `pnpm add <path to this repository>/packages/ui/minerva-ui-lib.tgz` in the app.
 
 ## Architecture
 

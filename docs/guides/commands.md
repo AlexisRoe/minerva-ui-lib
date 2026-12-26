@@ -17,7 +17,7 @@ Run them from the root of the repository. `pnpm verify` runs all checks in the o
 | `pnpm check:secrets` | Looks for keys and tokens in the built Storybook and the built package (run `pnpm build` and `pnpm build:docs` first) |
 | `pnpm check:consumer` | Packs the package, installs it in `apps/consumer`, checks types, lint, tests, size budgets, and runs it under the full CSP in Chromium, Firefox and WebKit (run `pnpm build` first) |
 | `pnpm check:init` | Runs the documented commands in an empty folder, for both profiles and with npm, and checks the new app: types, lint, tests, build, `doctor`, and its CSP in Chromium (run `pnpm build` first) |
-| `pnpm check:docs-csp` | Serves the built Storybook with its `_headers` and fails on any CSP violation in Chromium, Firefox or WebKit (run `pnpm build:docs` first). Locally, `CSP_ENGINES=chromium,webkit` leaves out Firefox if Playwright's build won't start; CI refuses it |
+| `pnpm check:docs-csp` | Serves the built Storybook with its `_headers` and fails on any CSP violation in Chromium, Firefox or WebKit, or if a story shown in the README is gone (run `pnpm build:docs` first). Locally, `CSP_ENGINES=chromium,webkit` leaves out Firefox if Playwright's build won't start; CI refuses it |
 | `pnpm check:release` | Fails if the version of the package has no complete release notes. With a tag, `pnpm check:release v1.2.3`, also if the two differ |
 | `pnpm prepare:release <folder>` | Collects the tested tarball, its checksum and the SBOM (run `pnpm verify` first). The release workflow uses it |
 | `pnpm check:pr` | Checks a pull request's title and description, from `PR_TITLE` and `PR_BODY` |
