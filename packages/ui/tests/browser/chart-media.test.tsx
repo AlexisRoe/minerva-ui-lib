@@ -168,6 +168,20 @@ describe('on paper', () => {
     expect(getComputedStyle(one('[data-slot=chart-figure]')).breakInside).toBe('avoid')
   })
 
+  it.each([
+    ['closed: neither the button nor its room', false],
+    ['open: the table, without the button', true],
+  ])('prints the numbers as they are, %s', async (_name, numbersOpen) => {
+    await render(<LineChart points={quarters} pointName="Quarter" numbersOpen={numbersOpen} datasets={[{ name: 'Reports', values: [5, 6, 7, 8] }]} />)
+    const button = page.getByRole('button', { name: 'Show the numbers' }).element()
+    const box = one('[data-slot=collapsible]')
+    expect(button.getBoundingClientRect().height).toBeGreaterThan(0)
+    await emulate('print', false)
+    expect(getComputedStyle(button).display).toBe('none')
+    expect(getComputedStyle(box).display).toBe(numbersOpen ? 'block' : 'none')
+    if (numbersOpen) expect(one('[data-slot=collapsible] table').getBoundingClientRect().height).toBeGreaterThan(0)
+  })
+
   it('tells six datasets apart without colours', async () => {
     await render(<LineChart points={quarters} pointName="Quarter" datasets={six} />)
     await emulate('print', false)
