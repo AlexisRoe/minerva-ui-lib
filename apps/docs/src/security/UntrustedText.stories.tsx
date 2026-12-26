@@ -107,6 +107,48 @@ export const Emoji = meta.story({
 /** The same emoji on the dark ground. */
 export const EmojiDark = Emoji.extend({ name: 'Emoji, dark', globals: { ground: 'night' } })
 
+/** Three letters as variation selectors, one for each byte. */
+const MESSAGE = Array.from('pay', (letter) => String.fromCodePoint(0xe0100 + letter.charCodeAt(0) - 16)).join('')
+/** The selector picks the shape of the first character, as in some names. */
+const NAME = `\u845B${String.fromCodePoint(0xe0100)}\u57CE`
+
+/** For a text that hides more than it shows: a message in invisible variation selectors, or a letter with too many accents. A name that needs a selector stays as it is. */
+export const HiddenMessage = meta.story({
+  name: 'Hidden message',
+  render: () => (
+    <dl className="flex w-full max-w-96 flex-col gap-4 rounded-xl bg-card p-6 font-body text-body text-foreground shadow-card">
+      <div className="flex flex-col gap-1">
+        <dt className="font-body text-caption text-muted-foreground">Sender name</dt>
+        <dd data-testid="name">
+          <UntrustedText text={`${NAME} ❤️`} />
+        </dd>
+      </div>
+      <div className="flex flex-col gap-1">
+        <dt className="font-body text-caption text-muted-foreground">Subject with a message</dt>
+        <dd data-testid="message">
+          <UntrustedText text={`Hello${MESSAGE} ${NAME}${MESSAGE}`} />
+        </dd>
+      </div>
+      <div className="flex flex-col gap-1">
+        <dt className="font-body text-caption text-muted-foreground">Subject with 1,000 accents on a letter</dt>
+        <dd data-testid="accents" className="pt-20">
+          <UntrustedText text={`Invoice${'\u0301'.repeat(1000)}`} maxLength={12} />
+        </dd>
+      </div>
+    </dl>
+  ),
+  play: async ({ canvasElement }) => {
+    const markers = (id: string): number => canvasElement.querySelectorAll(`[data-testid="${id}"] [data-slot="untrusted-marker"]`).length
+    await expect(markers('name')).toBe(0)
+    await expect(markers('message')).toBe(6)
+    await expect(markers('accents')).toBe(5)
+    await expect(within(canvasElement).getByText('Shortened: showing 12 of 992 characters.')).toBeVisible()
+  },
+})
+
+/** The same texts on the dark ground. */
+export const HiddenMessageDark = HiddenMessage.extend({ name: 'Hidden message, dark', globals: { ground: 'night' } })
+
 /** For a subject in Arabic or Hebrew. It keeps its own direction, and the label beside it stays where it is. */
 export const RightToLeft = meta.story({
   name: 'Right-to-left text',

@@ -5,7 +5,7 @@
  * the platform's URL parser, so the host shown is the one a browser would resolve, after
  * backslashes, case, dot segments and numeric IP forms are normalised.
  */
-import { hiddenCharacters } from './characters.ts'
+import { hiddenCharacters, tokenize } from './characters.ts'
 
 /** Schemes whose host the URL parser normalises and encodes as Punycode. */
 const HOST_SCHEMES: ReadonlySet<string> = /* @__PURE__ */ new Set(['http:', 'https:', 'ws:', 'wss:', 'ftp:'])
@@ -79,6 +79,9 @@ function isSameHost(host: string, hostname: string): boolean {
   }
 }
 
+/** The only ones the URL parser drops from a host without a word. */
+const DROPPED = /^\p{Default_Ignorable_Code_Point}$/u
+
 /** Any hidden character in the form the URL parser gives it outside the host. */
 const ENCODED = '%E2%80%8B'
 
@@ -99,9 +102,11 @@ function leavesOutHidden(input: string, { url, hadScheme }: { url: URL; hadSchem
   const [, authority = '', rest = ''] = /^[\\/]*([^\\/?#]*)(.*)$/su.exec(hadScheme ? text.slice(text.indexOf(':') + 1) : text) ?? []
   // In the host: the parser reads encoded characters too. It refuses a broken encoding, so this one can be decoded.
   const host = decodeURIComponent(authority.slice(authority.lastIndexOf('@') + 1))
-  if ([...new Set(hiddenCharacters(host))].some((char) => isSameHost(host.replaceAll(char, ''), url.hostname))) return true
+  if ([...new Set(hiddenCharacters(host))].some((char) => DROPPED.test(char) && isSameHost(host.replaceAll(char, ''), url.hostname))) return true
   // In the path: everything is kept, except in a folder that `..` takes back.
-  const encoded = [...new Set(hiddenCharacters(rest))].reduce((path, char) => path.replaceAll(char, ENCODED), rest)
+  const encoded = tokenize(rest, true)
+    .map(({ kind, value }) => (kind === 'hidden' ? ENCODED : value))
+    .join('')
   return encoded.split(ENCODED).length > new URL(`http://host${encoded}`).href.split(ENCODED).length
 }
 

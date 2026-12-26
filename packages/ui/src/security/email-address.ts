@@ -45,8 +45,13 @@ export function analyseEmailAddress(input: string): EmailAddressAnalysis {
     .slice(at + 1)
     .split('.')
     .map((label) =>
-      tokenize(label)
-        .map((token) => (token.kind === 'text' ? encode(token.value) : token.value))
+      // As an address: the parser would also drop a selector that is harmless in a text.
+      tokenize(label, true)
+        .map((token) => {
+          if (token.kind === 'text') return encode(token.value)
+          // An accent too many. Beside plain letters it would be the first one again, and be drawn.
+          return /\p{M}/u.test(token.value) && token.name === 'invalid' ? escaped(token.value) : token.value
+        })
         .join(''),
     )
     .join('.')
