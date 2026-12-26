@@ -133,6 +133,10 @@
       "types": "./dist/components/empty-state.d.mts",
       "default": "./dist/components/empty-state.mjs"
     },
+    "./components/event-list": {
+      "types": "./dist/components/event-list.d.mts",
+      "default": "./dist/components/event-list.mjs"
+    },
     "./components/field": {
       "types": "./dist/components/field.d.mts",
       "default": "./dist/components/field.mjs"

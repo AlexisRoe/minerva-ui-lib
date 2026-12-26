@@ -444,6 +444,7 @@ Every component has a page with its variants, rules and states in [`packages/ui/
 | Agree to something in a form | `Checkbox` | `Switch` |
 | Filter a list | `Toggle`, `ToggleGroup`, `Select` | `Tabs` |
 | Compare many things | `Table` | A grid of cards |
+| See who did what, and when | `EventList` | `Table`, unless people compare the entries |
 | Read the facts of one thing | `DescriptionList` | `Table` |
 | See the lines that prove a finding | `CodeEditorView` | `CodeBlock`, which has no numbers |
 | Learn where to look in an address | `CompareCard` | Colours or bold words in a sentence |
