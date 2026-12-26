@@ -1,0 +1,25 @@
+import { Meta, Stories } from '@storybook/addon-docs/blocks'
+import * as stories from './ChartForms.stories.tsx'
+
+<Meta of={stories} />
+
+# Six questions, six chart forms
+
+**The question it answers:** which chart fits what I want to say?
+
+**Take it** to choose a form. Start with the question, then look for it here:
+
+| Question | Form |
+| --- | --- |
+| Is it more than before? | A line, and the earlier period in grey: `LineChart` |
+| Do we reach the goal? | A line, and the goal as a dashed line: `LineChart` with `goal` |
+| Which kind is growing? | One small drawing for each kind, on one scale: `SmallMultiples` |
+| What became of it? | A list of steps, each with its number and a `Bar` |
+| When does it happen? | A table of days and hours, with a stronger fill for more |
+| Who needs help? | A table with a `Bar` in it, in alphabetical order |
+
+Every chart stands in a `ChartFigure`. Its headline says the answer as a sentence, and each number is also there as text.
+
+**Something else?** One figure alone needs no chart: take `Insights` or `MetricsRow`.
+
+<Stories title={null} />
