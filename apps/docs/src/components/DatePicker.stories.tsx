@@ -188,7 +188,8 @@ export const Phone = meta.story({
     const drawer = await screen.findByRole('dialog', { name: 'Choose a date' })
     if (window.innerWidth < 640) await expect(drawer).toHaveAttribute('data-slot', 'drawer-content')
     const day = within(drawer).getByRole('button', { name: 'Tuesday, October 20, 2026' })
-    if (window.innerWidth < 640) await expect(day.getBoundingClientRect().height).toBeGreaterThanOrEqual(44)
+    // 44px. A browser may report 43.99997, because it calculates sizes in fractions.
+    if (window.innerWidth < 640) await expect(day.getBoundingClientRect().height).toBeGreaterThan(43.99)
   },
 })
 
