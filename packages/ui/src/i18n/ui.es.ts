@@ -184,7 +184,7 @@ export const uiEs: UiStrings & { readonly activityCalendar: { readonly reports_m
     hex: {
       offset: 'Posición',
       text: 'Texto',
-      shown: '{{size}}, se muestran los bytes {{first, number}} a {{last, number}}',
+      shown: 'se muestran los bytes {{first, number}} a {{last, number}}',
       empty: 'Este archivo está vacío.',
       character: 'carácter {{character}}',
       space: 'espacio',
@@ -193,6 +193,11 @@ export const uiEs: UiStrings & { readonly activityCalendar: { readonly reports_m
       chosen_one: '{{count, number}} byte elegido',
       chosen_other: '{{count, number}} bytes elegidos',
       asText: 'como texto «{{text}}»',
+      goTo: 'Ir a la posición',
+      go: 'Ir',
+      missing: 'Este archivo no tiene esa posición. Escribe una como 16 o 0x10.',
+      failed: 'No se han podido cargar estos bytes.',
+      refused: 'La respuesta no tiene la longitud correcta, por eso no se muestra.',
     },
     hidden: {
       label: 'Carácter oculto: {{name}}',

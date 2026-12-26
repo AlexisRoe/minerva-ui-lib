@@ -15,7 +15,7 @@ const MOD = navigator.platform.startsWith('Mac') ? 'Meta' : 'Control'
 /** 40 bytes: two rows of 16 and one of 8. It starts like a Windows program. */
 const file = Uint8Array.from({ length: 40 }, (_, index) => [0x4d, 0x5a, 0x90, 0x00][index] ?? 0x40 + index)
 
-function show(props: Partial<HexViewProps> = {}): void {
+function show(props: Partial<Omit<HexViewProps, 'bytes' | 'source'>> & { bytes?: Uint8Array } = {}): void {
   render(
     <StrictMode>
       <I18nextProvider i18n={testI18n()}>
