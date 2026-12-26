@@ -26,9 +26,7 @@ const Page = ({ report }: { report: boolean }) => (
     <SkipLink />
     <div className="relative">
       <GridRails />
-      <Container className="sticky top-0 z-40 pt-4">
-        <Navigation report={report} />
-      </Container>
+      <Navigation report={report} />
       <main id="main" className="relative">
         <Section>
           <Container className="flex flex-col items-start gap-4">
