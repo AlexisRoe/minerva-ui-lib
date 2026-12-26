@@ -30,6 +30,11 @@ export type CodeBlockProps = (
    * @default false
    */
   wrap?: boolean | undefined
+  /**
+   * Stands below the lines, outside the grey box: a `CopyButton` for the same text. Not for lines from
+   * an email, because it would copy working addresses.
+   */
+  action?: ReactNode
   /** Layout only, such as a height: `h-48`. */
   className?: ScrollAreaProps['className']
 } & Omit<ScrollAreaProps, 'aria-label' | 'aria-labelledby' | 'children' | 'className'>
@@ -38,8 +43,8 @@ export type CodeBlockProps = (
  * Several lines of technical text, such as the headers of an email or a command to copy.
  * @renders `<div>` with a `<pre>`
  */
-export function CodeBlock({ children, wrap = false, className, ...props }: CodeBlockProps): ReactElement {
-  return (
+export function CodeBlock({ children, wrap = false, action, className, ...props }: CodeBlockProps): ReactElement {
+  const lines = (
     <ScrollArea
       data-slot="code-block"
       data-wrap={wrap || undefined}
@@ -51,5 +56,12 @@ export function CodeBlock({ children, wrap = false, className, ...props }: CodeB
       </pre>
       <ScrollBar orientation="horizontal" />
     </ScrollArea>
+  )
+  if (!action) return lines
+  return (
+    <div data-slot="code-block-frame" className="flex w-full flex-col gap-4">
+      {lines}
+      {action}
+    </div>
   )
 }

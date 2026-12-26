@@ -432,6 +432,7 @@ Every component has a page with its variants, rules and states in [`packages/ui/
 | Do something | `Button`: one `primary`, others `secondary` or `ghost` | A link that looks like a button |
 | Go somewhere | `Link` | `Button` |
 | Act on the selected rows, or save a long form | `ActionBar` at the end of the content | Buttons far above, or a `Toast` |
+| Take a key or a result to another program | `CopyButton` beside the text | An icon that only turns into a check mark, a `Toast` |
 | Take something back | Do it at once, then `Toast` with Undo | A confirmation before every step |
 | Do something that cannot be undone | `Dialog` with `variant="alert"` and a `destructive` button | A red button on the page |
 | See details without leaving the page | `Drawer` for much, `Popover` for little | `Tooltip` |

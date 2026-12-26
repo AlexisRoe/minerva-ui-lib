@@ -65,6 +65,10 @@ export const uiDe: UiStrings = {
     clear: 'Leeren',
     open: 'Optionen anzeigen',
   },
+  copyButton: {
+    copied: 'Kopiert.',
+    failed: 'Nicht kopiert. Markiere den Text und kopiere ihn.',
+  },
   datePicker: {
     open: 'Datum wählen',
     change: 'Datum ändern, {{date}}',

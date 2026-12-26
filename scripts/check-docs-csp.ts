@@ -138,6 +138,7 @@ try {
       for (const name of ['State', 'Browser', 'Page and elements', 'Time'])
         await visit(browser, docsPath(`hooks-${name.toLowerCase().replaceAll(' ', '-')}`), (page) => page.getByRole('heading', { name, level: 1 }).waitFor())
       await visit(browser, storyPath('hooks-browser', 'use-copy-to-clipboard'), (page) => page.getByRole('button', { name: 'Copy case number' }).click())
+      await visit(browser, storyPath('components-copybutton', 'german'), (page) => page.getByRole('button', { name: 'Nummer kopieren' }).click())
       await visit(browser, storyPath('hooks-page-and-elements', 'use-lock-body-scroll'), (page) => page.getByRole('button', { name: 'Hold the page' }).click())
 
       // The watcher must see a blocked inline script, or zero violations above proves nothing.

@@ -79,6 +79,8 @@ dist/components/container.d.mts
 dist/components/container.mjs
 dist/components/context-menu.d.mts
 dist/components/context-menu.mjs
+dist/components/copy-button.d.mts
+dist/components/copy-button.mjs
 dist/components/date-picker.d.mts
 dist/components/date-picker.mjs
 dist/components/date-range-picker.d.mts
@@ -390,6 +392,7 @@ docs/components/combobox.md
 docs/components/compare-card.md
 docs/components/container.md
 docs/components/context-menu.md
+docs/components/copy-button.md
 docs/components/date-picker.md
 docs/components/date-range-picker.md
 docs/components/date-time-picker.md
