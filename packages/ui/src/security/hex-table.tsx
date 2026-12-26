@@ -1,5 +1,4 @@
 import {
-  type ClipboardEvent,
   type FocusEvent,
   Fragment,
   type KeyboardEvent,
@@ -8,6 +7,7 @@ import {
   type ReactElement,
   type ReactNode,
   type RefObject,
+  useEffect,
   useLayoutEffect,
   useMemo,
   useRef,
@@ -301,12 +301,21 @@ export function HexTable({ bytes, start, size, marks, labelledBy, children }: He
     // Without a press before it: a screen reader or a voice command.
     if (event.detail === 0 && at !== undefined) choose(at, at)
   }
-  const onCopy = (event: ClipboardEvent): void => {
-    if (!choice) return
-    event.preventDefault()
-    event.clipboardData.setData('text/plain', numbersOf(picked))
-    setCopied(true)
-  }
+  // Firefox sends the copy to the page, and not to the byte with the focus, when no text is selected.
+  const newest = useRef(picked)
+  useLayoutEffect(() => {
+    newest.current = picked
+  })
+  useEffect(() => {
+    const onCopy = (event: ClipboardEvent): void => {
+      if (!inside.current || newest.current.length === 0 || event.defaultPrevented) return
+      event.preventDefault()
+      event.clipboardData?.setData('text/plain', numbersOf(newest.current))
+      setCopied(true)
+    }
+    document.addEventListener('copy', onCopy)
+    return () => document.removeEventListener('copy', onCopy)
+  }, [])
 
   const rows = useMemo(
     () => Array.from({ length: Math.ceil(bytes.length / perRow) }, (_, row) => bytes.subarray(row * perRow, (row + 1) * perRow)),
@@ -339,7 +348,6 @@ export function HexTable({ bytes, start, size, marks, labelledBy, children }: He
             onMouseDown={onMouseDown}
             onMouseOver={onMouseOver}
             onClick={onClick}
-            onCopy={onCopy}
           >
             {perRow === 16 && <Head />}
             <tbody className={cn(perRow === 8 && 'block')}>

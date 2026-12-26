@@ -279,6 +279,18 @@ describe('copying', () => {
     await expect.element(page.getByText('Copied.')).not.toBeInTheDocument()
   })
 
+  it('works where the browser sends the copy to the page and not to the byte, as Firefox does', async () => {
+    show()
+    const list = copies()
+    await enter()
+    const copy = (): boolean => document.body.dispatchEvent(new ClipboardEvent('copy', { bubbles: true, cancelable: true, clipboardData: new DataTransfer() }))
+    copy()
+    // Outside the table a copy is none of its business, whatever is still chosen.
+    await userEvent.tab()
+    copy()
+    expect(list).toEqual(['4D', undefined])
+  })
+
   it('gives every chosen byte, also those the sentence leaves out', async () => {
     show()
     const list = copies()
