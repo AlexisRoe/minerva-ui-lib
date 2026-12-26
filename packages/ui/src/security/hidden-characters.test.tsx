@@ -46,8 +46,12 @@ const together = (text: string): string =>
     .map(({ value }) => value)
     .join('')
 const markers = (html: string): number => html.split('data-slot="untrusted-marker"').length - 1
-/** What a sighted reader gets: the text of the page without its tags. */
-const drawn = (html: string): number => Array.from(html.replace(/<span class="sr-only">[^<]*<\/span>|<[^>]*>/g, '')).length
+/** How many characters a sighted reader gets: the text after each tag, without what only a screen reader says. */
+const drawn = (html: string): number =>
+  Array.from(html.matchAll(/<([^<>]*)>([^<]*)/g), ([, tag = '', text = '']) => (tag.includes('sr-only') ? 0 : Array.from(text).length)).reduce(
+    (sum, length) => sum + length,
+    0,
+  )
 
 /** The official places. The group `other` holds signs of mathematics, old scripts and punctuation. */
 const official = readFileSync(new URL('../../tests/fixtures/variation-sequences-18.0.txt', import.meta.url), 'utf8')
