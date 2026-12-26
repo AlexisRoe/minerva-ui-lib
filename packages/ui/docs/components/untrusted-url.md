@@ -28,7 +28,7 @@ import { UntrustedUrl } from 'minerva-ui-lib/security'
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
 | `url` | `string` | required | The address from the untrusted source, exactly as it arrived. |
-| `maxLength` | `number` | `200` | How many characters of path, query and fragment to show. The host is never cut. |
+| `maxLength` | `number` | `200` | How many characters of path, query and fragment to show, and of a name before the host. The host is never cut, unless it is in its coded form and longer than any real one. Then its last 253 are shown. |
 | `copyable` | `boolean` | `true` | Shows the "Copy address" button, for people who pass the address on in a ticket or chat. |
 | `className` | `string` | | Layout and type size, such as `text-label`. |
 
@@ -42,6 +42,7 @@ What it shows:
 - **Punycode** for a non-ASCII host, with the note "International address, shown in its coded form (Punycode)."
 - **Hidden characters** in the path in their coded form, such as `%E2%80%8B` for a zero-width space.
 - **A note about hidden characters that are missing.** The browser drops some of them, such as a zero-width space in the domain, or a tab or line break anywhere. The address stands here without them, with the note "This address contained hidden characters. They are left out here." Spaces and line breaks around the address don't count, and neither does what belongs to an emoji that Unicode recommends.
+- **A very long address:** the path and a name before the host are cut at `maxLength`. A host in its coded form is cut only if it is longer than 253 characters, which no real one is. Its end stays, because that says whose it is. The note counts the parts that were cut. The copy is always whole.
 - **Not a web address**, such as `javascript:alert(1)`: shown as untrusted text, with hidden characters as markers and with no button.
 
 The copy button copies a defanged form, `hxxps://example[.]com/path`, so pasting it into a ticket or chat makes no working link. A status line says whether copying worked. When the browser refuses, people can select the address and copy it by hand.

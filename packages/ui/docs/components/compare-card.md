@@ -98,7 +98,7 @@ State attributes: `data-split` on the root if the parts are shown, `data-emphasi
 ## What must stay as it is, and why?
 
 - `title` and `label` are your own words. `label` is in capitals, and text from an email never is.
-- The parts show exactly what the whole address shows: a look-alike domain in its coded form (Punycode), and hidden characters as markers. A split that hid one of them would help the attacker.
+- The parts show exactly what the whole address shows: a look-alike domain in its coded form (Punycode), and hidden characters as markers. A split that hid one of them would help the attacker. So there is none if the domain, or what stands before it, is too long to show whole.
 - The emphasis is a thicker line and bold text, not a colour. Green or red would read as a verdict, and the card gives none.
 - No link and no button to copy. The address is an example or evidence.
 

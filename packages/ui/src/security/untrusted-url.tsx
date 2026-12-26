@@ -4,13 +4,13 @@ import { useTranslation } from 'react-i18next'
 import { Button } from '../components/button.tsx'
 import { useCopyToClipboard } from '../hooks/use-copy-to-clipboard.ts'
 import { cn } from '../lib/cn.ts'
-import { shorten } from './characters.ts'
+import { cutNote, shorten, shortenDomain } from './characters.ts'
 import { MarkedText } from './marked-text.tsx'
 import { Note } from './note.tsx'
 import { UntrustedText } from './untrusted-text.tsx'
 import { analyseUrl } from './url.ts'
 
-/** Characters of path, query and fragment kept before they are cut. The host is never cut. */
+/** Characters kept of what follows the host, and of the name before it. A host that can exist is never cut. */
 export const UNTRUSTED_URL_MAX_LENGTH = 200
 
 /** Every prop of `<span>`, except `children`, `dangerouslySetInnerHTML` and `dir`, and these. */
@@ -18,7 +18,8 @@ export type UntrustedUrlProps = Omit<ComponentProps<'span'>, 'children' | 'dange
   /** The address from the untrusted source, exactly as it arrived. */
   url: string
   /**
-   * How many characters of path, query and fragment to show. The host is never cut.
+   * How many characters of path, query and fragment to show, and of a name before the host. The host is
+   * never cut, unless it is in its coded form and longer than any real one. Then its last 253 are shown.
    * @default 200
    */
   maxLength?: number | undefined
@@ -62,7 +63,10 @@ export function UntrustedUrl(props: UntrustedUrlProps): ReactElement {
     return <UntrustedText data-slot="untrusted-url" text={value} maxLength={maxLength} className={cn('font-body text-foreground', className)} {...rest} />
   }
 
+  const userinfo = shorten(parts.userinfo, maxLength)
+  const host = shortenDomain(parts.host)
   const restShort = shorten(parts.rest, maxLength)
+  const cut = cutNote([userinfo, host, restShort])
 
   return (
     <span
@@ -76,11 +80,13 @@ export function UntrustedUrl(props: UntrustedUrlProps): ReactElement {
         {parts.scheme && <span className="text-muted-foreground">{`${parts.scheme}//`}</span>}
         {parts.userinfo && (
           <span data-slot="untrusted-url-userinfo" className="text-muted-foreground">
-            <MarkedText text={parts.userinfo} />@
+            <MarkedText text={userinfo.text} />
+            {userinfo.truncated && <span aria-hidden="true">…</span>}@
           </span>
         )}
         <span data-slot="untrusted-url-host" className="font-body font-bold text-foreground">
-          {parts.host}
+          {host.truncated && <span aria-hidden="true">…</span>}
+          {host.text}
         </span>
         {parts.port && <span className="text-muted-foreground">:{parts.port}</span>}
         {parts.rest && (
@@ -90,9 +96,9 @@ export function UntrustedUrl(props: UntrustedUrlProps): ReactElement {
           </span>
         )}
       </bdi>
-      {restShort.truncated && (
+      {cut && (
         <span data-slot="untrusted-text-truncated" className="font-body text-caption text-muted-foreground">
-          {t('security.truncated', { shown: restShort.shown, total: restShort.total })}
+          {t('security.truncated', cut)}
         </span>
       )}
       {punycode && <Note slot="untrusted-url-note">{t('security.url.punycode')}</Note>}
