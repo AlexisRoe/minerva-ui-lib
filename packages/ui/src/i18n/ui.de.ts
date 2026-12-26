@@ -179,6 +179,19 @@ export const uiDe: UiStrings = {
       copied: 'Kopiert, mit funktionierenden Adressen.',
       part: 'Zeilen: {{shown, number}} von {{total, number}}',
     },
+    hex: {
+      offset: 'Offset',
+      text: 'Text',
+      shown: '{{size}}, Bytes {{first, number}} bis {{last, number}} gezeigt',
+      empty: 'Diese Datei ist leer.',
+      character: 'Zeichen {{character}}',
+      space: 'Leerzeichen',
+      unprintable: 'nicht druckbar',
+      at: 'Offset {{offset}}',
+      chosen_one: '{{count, number}} Byte gewählt',
+      chosen_other: '{{count, number}} Bytes gewählt',
+      asText: 'als Text „{{text}}“',
+    },
     hidden: {
       label: 'Verstecktes Zeichen: {{name}}',
       names: {

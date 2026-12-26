@@ -181,6 +181,19 @@ export const uiEs: UiStrings & { readonly activityCalendar: { readonly reports_m
       copied: 'Copiado, con direcciones que funcionan.',
       part: 'Líneas: {{shown, number}} de {{total, number}}',
     },
+    hex: {
+      offset: 'Posición',
+      text: 'Texto',
+      shown: '{{size}}, se muestran los bytes {{first, number}} a {{last, number}}',
+      empty: 'Este archivo está vacío.',
+      character: 'carácter {{character}}',
+      space: 'espacio',
+      unprintable: 'no imprimible',
+      at: 'posición {{offset}}',
+      chosen_one: '{{count, number}} byte elegido',
+      chosen_other: '{{count, number}} bytes elegidos',
+      asText: 'como texto «{{text}}»',
+    },
     hidden: {
       label: 'Carácter oculto: {{name}}',
       names: {

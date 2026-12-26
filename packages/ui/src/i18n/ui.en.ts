@@ -233,6 +233,23 @@ export const uiEn = {
       /** How many lines are printed, shown, copied or found, where that is not all of them. */
       part: 'Lines: {{shown, number}} of {{total, number}}',
     },
+    hex: {
+      /** The heads of the two outer columns. The first one also starts the sentence about what is chosen. */
+      offset: 'Offset',
+      text: 'Text',
+      /** Beside the file name, if the file has more bytes than the page. */
+      shown: '{{size}}, bytes {{first, number}} to {{last, number}} shown',
+      empty: 'This file is empty.',
+      /** A byte for screen readers: its number, one of these, then its place. */
+      character: 'character {{character}}',
+      space: 'space',
+      unprintable: 'not printable',
+      at: 'offset {{offset}}',
+      /** What is chosen, after its offset and before its numbers. */
+      chosen_one: '{{count, number}} byte chosen',
+      chosen_other: '{{count, number}} bytes chosen',
+      asText: 'as text “{{text}}”',
+    },
     hidden: {
       /** Read by screen readers and shown on hover for each marker in untrusted text. */
       label: 'Hidden character: {{name}}',

@@ -60,6 +60,16 @@ const withCalendar: Record<string, number> = { calendar: 61, 'date-picker': 122,
 for (const [name, budget] of Object.entries(withCalendar))
   entries[name] = { code: `export * from 'minerva-ui-lib/components/${name}'\n`, budget: budget * KB, mustNotContain: ['QueryClient'] }
 
+/*
+ * The table of bytes comes only with HexView. `HEX` is a text of it that survives the bundler. The
+ * entry `hex-view` must contain it, so the check cannot go blind without notice.
+ */
+const HEX = 'hex-view-table'
+for (const entry of Object.values(entries)) entry.mustNotContain.push(HEX)
+/* Measured 32.7 and 36.5 KB. */
+entries['untrusted-text'] = { code: "export { UntrustedText } from 'minerva-ui-lib/security'\n", budget: 34 * KB, mustNotContain: [HEX] }
+entries['hex-view'] = { code: "export { HexView } from 'minerva-ui-lib/security'\n", budget: 39 * KB, mustNotContain: [CALENDAR, 'QueryClient'] }
+
 /* Each hook alone. The limit leaves no room for a component or for all the other hooks. */
 const { exports } = JSON.parse(readFileSync(new URL('../node_modules/minerva-ui-lib/package.json', import.meta.url), 'utf8')) as {
   exports: Record<string, unknown>
@@ -97,6 +107,7 @@ for (const [name, entry] of Object.entries(entries)) {
   console.log(`${ok ? 'ok  ' : 'FAIL'} ${name}: ${(gzip / KB).toFixed(1)} KB gzip of ${(entry.budget / KB).toFixed(0)} KB`)
   if (!ok) failures.push(`${name} is ${(gzip / KB).toFixed(1)} KB, over its ${entry.budget / KB} KB budget`)
   if (name in withCalendar && !code.includes(CALENDAR)) failures.push(`${name} has no "${CALENDAR}". Choose another text that marks the package`)
+  if (name === 'hex-view' && !code.includes(HEX)) failures.push(`${name} has no "${HEX}". Choose another text that marks the table`)
   for (const text of entry.mustNotContain) if (code.includes(text)) failures.push(`${name} contains "${text}"`)
 }
 

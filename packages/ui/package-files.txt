@@ -349,6 +349,12 @@ dist/security/compare-card.d.mts
 dist/security/compare-card.mjs
 dist/security/email-address.d.mts
 dist/security/email-address.mjs
+dist/security/hex-bytes.d.mts
+dist/security/hex-bytes.mjs
+dist/security/hex-table.d.mts
+dist/security/hex-table.mjs
+dist/security/hex-view.d.mts
+dist/security/hex-view.mjs
 dist/security/index.d.mts
 dist/security/index.mjs
 dist/security/line-copy.d.mts
@@ -427,6 +433,7 @@ docs/components/field.md
 docs/components/file-input.md
 docs/components/grid-rails.md
 docs/components/heading.md
+docs/components/hex-view.md
 docs/components/icon-button.md
 docs/components/icon-tile.md
 docs/components/icons.md

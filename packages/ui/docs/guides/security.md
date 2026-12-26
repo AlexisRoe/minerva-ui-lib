@@ -18,6 +18,8 @@ They show text as text, make hidden characters visible, and show where an addres
 
 For whole headers or a log, use `CodeEditorView`. It does this for every line, with numbers, and marks the lines your backend names.
 
+To look at the start of an attachment without opening it, use `HexView`. It shows bytes as numbers and never says what kind of file it is, or whether it is safe.
+
 To teach which part of an address counts, use `CompareCard`. You supply the parts; it never works them out.
 
 - **Never render an email's HTML,** and never use `dangerouslySetInnerHTML`.

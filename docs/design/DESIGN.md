@@ -449,6 +449,7 @@ Every component has a page with its variants, rules and states in [`packages/ui/
 | See who did what, and when | `EventList` | `Table`, unless people compare the entries |
 | Read the facts of one thing | `DescriptionList` | `Table` |
 | See the lines that prove a finding | `CodeEditorView` | `CodeBlock`, which has no numbers |
+| Look at an attachment without opening it | `HexView`, below what the backend found | A download |
 | Learn where to look in an address | `CompareCard` | Colours or bold words in a sentence |
 | Understand one figure | `StatCard` | `FeatureCard` |
 | See whether a figure rises or falls | `Insights` | `ChartFigure`, a green or red arrow |

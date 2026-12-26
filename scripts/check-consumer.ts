@@ -110,6 +110,21 @@ async function useTheApp(page: Page): Promise<void> {
     .getByRole('status')
     .getByText(/Copied|Could not copy/)
     .waitFor()
+
+  // HexView: chosen and copied with real keys, in every browser. The numbers come from the data.
+  await page.evaluate(() => {
+    addEventListener('copy', (event) => {
+      document.documentElement.dataset.copied = event.clipboardData?.getData('text/plain') ?? ''
+    })
+  })
+  await page.getByRole('gridcell').first().click()
+  await page.keyboard.press('ArrowRight')
+  await page.keyboard.press('Shift+ArrowRight')
+  await page.keyboard.press('ControlOrMeta+c')
+  await page.waitForFunction(() => document.documentElement.dataset.copied !== undefined)
+  const copied = await page.evaluate(() => document.documentElement.dataset.copied)
+  if (copied !== '5A 90') throw new Error(`HexView copied "${copied}".`)
+
   if ((await page.getByRole('link', { name: 'Back to the list' }).getAttribute('href')) !== '/') throw new Error('safeRedirectPath did not fall back to "/".')
 
   // The self-hosted font loaded under font-src 'self'. All other text uses the fonts of the device (ADR 0044).
