@@ -1,8 +1,8 @@
 # 0053. `data-ground="system"` colours the page before the app starts
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-25
-- **Decided by:** Waits for the owner, with the pull request for [#119](https://github.com/AlexisRoe/minerva-ui-lib/issues/119)
+- **Decided by:** The owner, 26 December 2026, with the pull request for [#119](https://github.com/AlexisRoe/minerva-ui-lib/issues/119)
 - **Related:** spec sections 5.4 and 8.3, [0007](0007-remove-tailwind-default-colours.md), [0044](0044-bold-black-and-white.md)
 
 ## Context

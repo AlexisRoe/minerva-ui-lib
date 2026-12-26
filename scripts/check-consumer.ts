@@ -215,6 +215,17 @@ async function useTheFoundation(page: Page): Promise<void> {
   await page.getByRole('button', { name: 'Copy number' }).click()
   await page.locator('[data-copy=copied], [data-copy=failed]').waitFor()
 
+  // A date by typing and with the calendar, whose package must not need a style the policy blocks (ADR 0048).
+  const day = page.getByRole('textbox', { name: 'First day' })
+  await day.fill('02/31/2026')
+  await day.press('Tab')
+  await page.getByText('February 2026 has only 28 days').waitFor()
+  await day.fill('10/01/2026')
+  await page.getByRole('button', { name: /^Change the date/ }).click()
+  await page.getByRole('button', { name: 'Friday, October 9, 2026' }).click()
+  await page.getByRole('dialog', { name: 'Choose a date' }).waitFor({ state: 'detached' })
+  if ((await day.inputValue()) !== '10/09/2026') throw new Error('The calendar did not set the date.')
+
   await page.getByRole('button', { name: 'Compact rows' }).click()
   await page.locator('ul[data-compact]').waitFor()
   if (!(await stored())?.includes('"compact":true')) throw new Error('The store did not keep its listed key.')

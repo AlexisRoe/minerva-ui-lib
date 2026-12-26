@@ -3,6 +3,8 @@ import { useGround } from 'minerva-ui-lib/app'
 import { Logo } from 'minerva-ui-lib/brand'
 import { Alert, AlertDescription, AlertTitle } from 'minerva-ui-lib/components/alert'
 import { Button } from 'minerva-ui-lib/components/button'
+import { DatePicker } from 'minerva-ui-lib/components/date-picker'
+import { Field, FieldLabel } from 'minerva-ui-lib/components/field'
 import { toast } from 'minerva-ui-lib/components/toast'
 import { useCopyToClipboard } from 'minerva-ui-lib/hooks/use-copy-to-clipboard'
 import { useDownload } from 'minerva-ui-lib/hooks/use-download'
@@ -53,6 +55,10 @@ function Hooks(): ReactElement {
       <Button variant="secondary" aria-pressed={held} onClick={() => toggleHeld()}>
         Hold the page
       </Button>
+      <Field>
+        <FieldLabel>First day</FieldLabel>
+        <DatePicker today="2026-10-14" />
+      </Field>
       {held && <Hold />}
     </div>
   )

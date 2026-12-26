@@ -103,6 +103,7 @@ One `pnpm add minerva-ui-lib`, followed by one explicit `init` command, gives a 
 | `clsx` | 2.1.1 | `^2.1.1` | dependency |
 | `tailwind-merge` | 3.7.3 | `^3.7.0` | dependency |
 | `lucide-react` | 1.95.0 | `^1.90.0` | dependency |
+| `react-day-picker`, with `date-fns` and `@date-fns/tz` | 10.0.3, 4.4.0, 1.5.0 | none, exact | dependency, in `components/calendar.tsx` only ([ADR 0048](../adr/0048-react-day-picker-in-one-file.md)) |
 | `tsdown` | 0.23.11 | `^0.23.0` | dev |
 | `subset-font` | 2.10.0 | `^2.10.0` | dev, in the separate `tools/fonts` project only (ADR 0020) |
 | `storybook`, `@storybook/react-vite`, and the `docs`, `a11y`, `vitest` addons | 11.1.0 | `^11.0.7` | dev |
@@ -299,7 +300,7 @@ Two points differ from the original, because the platform moved on: `ref` is a n
 | Group | Components |
 | --- | --- |
 | Actions | Button (`primary`, `secondary`, `ghost`), IconButton (requires a label), ButtonGroup, Toggle, ToggleGroup |
-| Forms | Field, Label, Input, InputGroup, Textarea, Select, Combobox, Checkbox, RadioGroup, Switch, Slider, NumberField, SearchField, FileInput |
+| Forms | Field, Label, Input, InputGroup, Textarea, Select, Combobox, Checkbox, RadioGroup, Switch, Slider, NumberField, SearchField, FileInput, Calendar, DatePicker, DateRangePicker, DateTimePicker |
 | Overlays | Dialog (default and alert), Drawer (all four sides), Popover, Tooltip, DropdownMenu, ContextMenu, Toast |
 | Navigation | Link, Breadcrumb, Tabs, Pagination, NavigationMenu, Sidebar, SkipLink |
 | Data | Table (markup and style only), Badge, Avatar, Card, DescriptionList, EmptyState |
@@ -435,10 +436,11 @@ Write `docs/security/threat-model.md` in Phase 0, before any component. MISSION.
 - `UntrustedUrl`: shows a URL as **text, never as an anchor**. Emphasises the real host name, shows Punycode for non-ASCII hosts, and copies a defanged form (`hxxps://example[.]com`). It renders; it does not judge. Look-alike domains are reported by the backend (ADR 0026, which replaces ADR 0018).
 - `UntrustedEmailAddress`: shows an email address as text, with a non-ASCII domain in Punycode and the same note. Hidden characters become markers. It does not judge either (owner's decision, 23 December 2026).
 - `CompareCard`: shows an address, and below it the parts the author or the backend supplies. Only if the parts look exactly like the whole address does; otherwise the address alone. It never works out a part and does not judge (ticket #110).
+- `CodeEditorView`: shows a whole text, such as raw headers, with line numbers. Each line goes through `UntrustedText`, without a way to switch it off. It says how much of a long line or text is missing. The backend names the lines to mark (ticket #112, ADR 0052).
 - `SafeLink`: for Minerva's own links. Allows `https:`, `mailto:` and same-origin paths. Anything else renders as text. External links get `rel="noopener noreferrer"`.
 - `safeRedirectPath(input, fallback)`: accepts same-origin paths only. Rejects `//host`, `/\host`, encoded variants and control characters.
 
-Write a hostile-input test file covering the other five, with at least 40 cases. `CompareCard` has its own, `compare-card.test.tsx`.
+Write a hostile-input test file covering the other five, with at least 40 cases. `CompareCard` and `CodeEditorView` have their own, `compare-card.test.tsx` and `code-editor-view.test.tsx`.
 
 ### 8.3 Content Security Policy
 
@@ -852,7 +854,7 @@ Port these tests, which pass with the supplied script on Linux **[verified]**: N
 | --- | --- |
 | Button only | 17 KB (prototype: 12.3 KB; raised from 15 KB by the owner, 23 December 2026) |
 | Button and Dialog | 40 KB (raised from 35 KB by the owner, 23 December 2026) |
-| `MinervaProviders` with i18n and query | 64 KB (raised from 45 KB by the owner, 23 December 2026, ADR 0030, and from 62 KB on 24 December 2026, for German and Spanish) |
+| `MinervaProviders` with i18n and query | 68 KB (raised from 45 KB by the owner, 23 December 2026, ADR 0030, from 62 KB on 24 December 2026, for German and Spanish, and from 64 KB on 26 December 2026, for the words of the new components) |
 | CSS for the consumer app | 25 KB |
 
 If a budget proves wrong after an honest attempt, report the measured number and the cause. Do not raise it yourself.

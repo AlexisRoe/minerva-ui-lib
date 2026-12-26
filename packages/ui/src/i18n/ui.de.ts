@@ -26,6 +26,16 @@ export const uiDe: UiStrings = {
     label: 'Brotkrumen-Navigation',
     more: 'Weitere Ebenen',
   },
+  calendar: {
+    months: 'Monat',
+    previous: 'Voriger Monat',
+    next: 'Nächster Monat',
+    today: 'heute',
+    first: 'erster Tag',
+    last: 'letzter Tag',
+    between: 'im Zeitraum',
+    todayIs: 'Heute ist {{date}}.',
+  },
   chart: {
     loading: 'Diagramm wird geladen',
     empty: {
@@ -54,6 +64,48 @@ export const uiDe: UiStrings = {
   combobox: {
     clear: 'Leeren',
     open: 'Optionen anzeigen',
+  },
+  datePicker: {
+    open: 'Datum wählen',
+    change: 'Datum ändern, {{date}}',
+    day: 'TT',
+    month: 'MM',
+    year: 'JJJJ',
+    problems: {
+      format: 'Schreibe das Datum als {{pattern}}, zum Beispiel {{example}}.',
+      year: 'Schreibe das Jahr mit vier Ziffern, zum Beispiel {{example}}.',
+      impossible: '{{month}} hat nur {{count}} Tage.',
+      early: 'Wähle {{date}} oder einen späteren Tag.',
+      late: 'Wähle {{date}} oder einen früheren Tag.',
+      blocked: 'Dieser Tag kann nicht gewählt werden.',
+    },
+  },
+  dateRangePicker: {
+    start: 'Erster Tag',
+    end: 'Letzter Tag',
+    title: 'Zeitraum wählen',
+    chooseStart: 'Ersten Tag wählen',
+    chooseEnd: 'Letzten Tag wählen',
+    order: 'Der letzte Tag liegt vor dem ersten.',
+    presets: 'Schnellauswahl',
+    lastDays: 'Letzte {{days}} Tage',
+    lastMonth: 'Letzter Monat',
+  },
+  dateTimePicker: {
+    date: 'Datum',
+    time: 'Uhrzeit',
+    zone: 'Zeitzone: {{zone}}',
+    problems: {
+      time: 'Schreibe die Uhrzeit als {{example}}.',
+      halfDay: 'Ergänze AM oder PM.',
+      noDay: 'Ergänze ein Datum.',
+      noTime: 'Ergänze eine Uhrzeit.',
+      skipped: '{{time}} gibt es an diesem Tag nicht, weil die Uhr vorgestellt wird.',
+      repeated: 'Wähle, welches {{time}} du meinst.',
+    },
+    twice: '{{time}} gibt es an diesem Tag zweimal, weil die Uhr zurückgestellt wird. Welches meinst du?',
+    first: 'Das erste, {{distance}}',
+    second: 'Das zweite, {{distance}}',
   },
   emailSummaryCard: {
     label: 'Gemeldete E-Mail',
@@ -112,6 +164,14 @@ export const uiDe: UiStrings = {
     clear: 'Suche leeren',
   },
   security: {
+    code: {
+      mark: 'Beleg',
+      more: 'Mehr zeigen',
+      search: 'Alle {{lines, number}} Zeilen durchsuchen',
+      found: 'Zeile {{line}}, {{at, number}} von {{of, number}}',
+      copied: 'Kopiert, mit funktionierenden Adressen.',
+      part: 'Zeilen: {{shown, number}} von {{total, number}}',
+    },
     hidden: {
       label: 'Verstecktes Zeichen: {{name}}',
       names: {

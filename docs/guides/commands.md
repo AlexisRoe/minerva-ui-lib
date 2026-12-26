@@ -6,13 +6,14 @@ Run them from the root of the repository. `pnpm verify` runs all checks in the o
 | --- | --- |
 | `pnpm check` | Prerequisites for working on this repository |
 | `pnpm dev` | Starts Storybook at http://localhost:6099, with the components loaded from source |
-| `pnpm verify` | Everything CI runs: pins, generated files, contrast, types, lint, unused code, tests, builds, the files of the package, secrets, both CSP checks |
+| `pnpm verify` | Everything CI runs: pins, the isolation of the calendar's package, generated files, contrast, types, lint, unused code, tests, builds, the files of the package, secrets, both CSP checks |
 | `pnpm check:pinned` | Fails on any version that is not exact |
+| `pnpm check:isolated` | Fails if a file other than `components/calendar.tsx` imports `react-day-picker`, or anything imports what it brings along ([ADR 0048](../adr/0048-react-day-picker-in-one-file.md)) |
 | `pnpm check:generated` | Fails if the generated CSS, token names, logo, props tables, manifest, tokens in `DESIGN.md`, app templates, default icons or fonts are stale |
 | `pnpm check:examples` | Type-checks every TypeScript example in the docs that ship with the package, and fails on a link to a file that does not exist |
 | `pnpm check:contrast` | Checks every token colour pair. `contrast-exceptions.json` is empty; only the owner may add an exception |
 | `pnpm check:unused` | Fails on unused files, exports and dependencies (knip, `knip.jsonc`) |
-| `pnpm check:package` | Packs the package and fails if its files differ from `packages/ui/package-files.txt`, or if it has an install script (run `pnpm build` first). `--write` renews the list |
+| `pnpm check:package` | Packs the package and fails if its files differ from `packages/ui/package-files.txt`, if it has an install script, or if the calendar's package shows outside the calendar (run `pnpm build` first). `--write` renews the list |
 | `pnpm check:secrets` | Looks for keys and tokens in the built Storybook and the built package (run `pnpm build` and `pnpm build:docs` first) |
 | `pnpm check:consumer` | Packs the package, installs it in `apps/consumer`, checks types, lint, tests, size budgets, and runs it under the full CSP in Chromium, Firefox and WebKit (run `pnpm build` first) |
 | `pnpm check:init` | Runs the documented commands in an empty folder, for both profiles and with npm, and checks the new app: types, lint, tests, build, `doctor`, and its CSP in Chromium (run `pnpm build` first) |
