@@ -25,6 +25,6 @@ Minerva helps companies deal with suspicious emails. Two things follow from that
 - **You build an application:** start with `Sidebar`, `Card` and `Table`.
 - **You build a website:** start with `SiteNav`, `Section` and `FeatureCard`.
 - **You show anything that came from an email:** `UntrustedText`, `UntrustedUrl`, `UntrustedEmailAddress`. Never plain JSX or a normal link.
-- **You are not sure:** open "Views" and "Examples" in Storybook. They show whole screens.
+- **You are not sure:** open "Views" in Storybook for whole pages, and "Patterns" for parts of one, made of several components.
 
 Every component page answers the same eight questions in the same order, for people and for coding agents. The pages ship with the package, in `node_modules/minerva-ui-lib/docs/`.
