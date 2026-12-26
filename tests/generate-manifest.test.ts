@@ -60,6 +60,13 @@ describe('the manifest', () => {
     expect(JSON.stringify(manifest)).not.toMatch(/\bspec \d|\bADR \d/)
   })
 
+  it('marks as internal every palette colour and the focus ring on dark, and nothing else', () => {
+    const internal = manifest.tokens.filter((token) => token.internal)
+    expect(internal.filter(({ kind }) => kind !== 'palette colour').map(({ name }) => name)).toEqual(['focus-ring-night'])
+    expect(manifest.tokens.filter(({ kind, internal }) => kind === 'palette colour' && !internal)).toEqual([])
+    expect(internal.length).toBeGreaterThan(1)
+  })
+
   it('gives each token a class that Tailwind makes, or none', () => {
     const theme = readFileSync(new URL('../packages/ui/css/theme.css', import.meta.url), 'utf8')
     expect(
