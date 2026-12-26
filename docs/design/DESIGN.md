@@ -437,6 +437,7 @@ Every component has a page with its variants, rules and states in [`packages/ui/
 | Do something that cannot be undone | `Dialog` with `variant="alert"` and a `destructive` button | A red button on the page |
 | Learn what one word in a sentence means | `Term` | `Tooltip`, brackets full of explanations |
 | See details without leaving the page | `Drawer` for much, `Popover` for little | `Tooltip` |
+| Find a part of one long page | `PageContents` beside the text | `Tabs`, which hide the rest |
 | Switch between views of one thing | `Tabs` | `NavigationMenu` |
 | Choose one of a few | `RadioGroup`, `TimeSlots` for times | `Select`, which hides the options |
 | Choose one of many | `Select`, with search `Combobox` | `RadioGroup` |
@@ -535,7 +536,7 @@ Work in this order. Each step only adds what the one before could not say.
 | A process | `WorkflowSteps`, or numbers in the headline face |
 | Data | `Table`, with states as `Badge` and values in Roboto Mono |
 
-Whole screens to start from are in Storybook under **Examples** and **Views**.
+Whole screens to start from are in Storybook under **Patterns / Screens**, **Examples** and **Views**.
 
 ## Pictures and logo
 

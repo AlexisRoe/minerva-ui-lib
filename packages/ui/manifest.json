@@ -4590,6 +4590,40 @@
       "storybook": "https://minerva-ui.mnrv.cc/?path=/docs/components-numberfield--docs"
     },
     {
+      "name": "PageContents",
+      "import": "minerva-ui-lib/components/page-contents",
+      "purpose": "Links to the parts of one long page, such as a guide or a page of settings.",
+      "useWhen": "Links to the parts of one long page, such as a guide or a page of settings. It marks the part in view, so people know where they are and what else there is.",
+      "useInstead": [
+        "The pages of an app or a site: `Sidebar`, `SiteNav`.",
+        "Views of the same thing, one at a time: `Tabs`.",
+        "The levels above a page: `Breadcrumb`.",
+        "A page with two or three short parts: nothing. The headings are enough."
+      ],
+      "grounds": [
+        "paper",
+        "night"
+      ],
+      "parts": [
+        {
+          "name": "PageContents",
+          "renders": "<nav>",
+          "purpose": "Links to the parts of a long page, and marks the one in view. In a narrow window it is closed, and opens on a press.",
+          "props": [
+            {
+              "name": "parts",
+              "type": "readonly PageContentsPart[]",
+              "required": true,
+              "description": "The parts, in the order of the page. Without any, nothing is shown."
+            }
+          ]
+        }
+      ],
+      "dataAttributes": [],
+      "docs": "docs/components/page-contents.md",
+      "storybook": "https://minerva-ui.mnrv.cc/?path=/docs/components-pagecontents--docs"
+    },
+    {
       "name": "Pagination",
       "import": "minerva-ui-lib/components/pagination",
       "purpose": "Moving through a long list one page at a time, when each page has its own address: reported emails, lessons, people.",

@@ -27,7 +27,7 @@ A page prints black on white, also from the dark mode.
 
 What the library does:
 
-- The sidebar, the links and actions of `SiteNav`, `BottomNav`, `SkipLink`, `CopyButton` and toasts are left out.
+- The sidebar, the links and actions of `SiteNav`, `BottomNav`, `PageContents`, `SkipLink`, `CopyButton` and toasts are left out.
 - An application prints its whole content, not only the part in view.
 - `ActionBar` keeps its message, such as "2 changes are not saved", and loses its actions.
 - `Term` is a plain word, without its dotted line.

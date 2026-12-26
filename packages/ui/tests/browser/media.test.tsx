@@ -223,7 +223,7 @@ describe('on paper', () => {
       </Card>,
     )
     const button = await find('button', 'Release')
-    // The mouse is where the test file before this one left it. On the button it would change its fill.
+    // The mouse still rests where the test before left it. On the button it would change its fill.
     await userEvent.hover(page.getByText('Quiet'))
     expect(getComputedStyle(slot('card')).color).toBe('rgb(255, 255, 255)')
     await emulate('print', false)

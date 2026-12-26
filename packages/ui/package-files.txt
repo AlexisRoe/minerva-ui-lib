@@ -121,6 +121,8 @@ dist/components/navigation-menu.d.mts
 dist/components/navigation-menu.mjs
 dist/components/number-field.d.mts
 dist/components/number-field.mjs
+dist/components/page-contents.d.mts
+dist/components/page-contents.mjs
 dist/components/pagination.d.mts
 dist/components/pagination.mjs
 dist/components/popover.d.mts
@@ -275,6 +277,8 @@ dist/lib/metrics.d.mts
 dist/lib/metrics.mjs
 dist/lib/overlay.d.mts
 dist/lib/overlay.mjs
+dist/lib/scroller.d.mts
+dist/lib/scroller.mjs
 dist/lib/shallow-equal.d.mts
 dist/lib/shallow-equal.mjs
 dist/lib/status-page.d.mts
@@ -443,6 +447,7 @@ docs/components/metrics-bar.md
 docs/components/metrics-row.md
 docs/components/navigation-menu.md
 docs/components/number-field.md
+docs/components/page-contents.md
 docs/components/pagination.md
 docs/components/popover.md
 docs/components/progress.md

@@ -153,6 +153,9 @@ export const uiDe: UiStrings = {
   overlay: {
     close: 'Schließen',
   },
+  pageContents: {
+    label: 'Auf dieser Seite',
+  },
   pagination: {
     label: 'Seitennavigation',
     previous: 'Zurück',

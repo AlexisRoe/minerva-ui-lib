@@ -197,6 +197,10 @@ export const uiEn = {
     /** The X in the corner of a dialog or a drawer. */
     close: 'Close',
   },
+  pageContents: {
+    /** Above the links to the parts of a page, and what screen readers call them. */
+    label: 'On this page',
+  },
   pagination: {
     /** What screen readers call the navigation. */
     label: 'Pagination',
