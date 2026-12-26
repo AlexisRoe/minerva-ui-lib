@@ -4,27 +4,29 @@ import { anchorsOf, checkRepository, type RepositoryFile } from '../scripts/chec
 const page = (path: string, text: string): RepositoryFile => ({ path, text })
 const picture = (path: string): RepositoryFile => ({ path, text: '' })
 const guide = page('docs/guide.md', '# Guide\n\n## With npm\n\nText\n')
+/** A link to each address. */
+const links = (...addresses: string[]): string => addresses.map((address) => `[a](${address})`).join(' ')
 const problems = (text: string, ...others: RepositoryFile[]): string[] => checkRepository([page('README.md', text), guide, ...others])
 
 describe('links', () => {
   it('fails for a file that does not exist, and names the line', () => {
-    expect(problems('# Title\n\n[a](docs/nothing.md)')).toEqual(['README.md:3: docs/nothing.md does not exist.'])
+    expect(problems(`# Title\n\n${links('docs/nothing.md')}`)).toEqual(['README.md:3: docs/nothing.md does not exist.'])
     expect(problems('[a](docs/Guide.md)'), 'another case, which only some computers accept').toHaveLength(1)
   })
 
   it('fails for an anchor without a heading, in another file and in the same one', () => {
-    expect(problems('[a](docs/guide.md#with-yarn)')).toEqual(['README.md:1: docs/guide.md has no heading #with-yarn.'])
+    expect(problems(links('docs/guide.md#with-yarn'))).toEqual(['README.md:1: docs/guide.md has no heading #with-yarn.'])
     expect(problems('# Title\n[a](#nothing)')).toEqual(['README.md:2: README.md has no heading #nothing.'])
   })
 
   it('accepts files, folders, headings and other sites', () => {
-    expect(problems('# Title\n[a](docs/guide.md) [b](docs) [c](docs/) [d](docs/guide.md#with-npm) [e](#title) [f](https://example.com/x.md#y)')).toEqual([])
-    expect(problems('[a](mailto:help@example.com) [b](?path=/story/a--b)')).toEqual([])
+    expect(problems(`# Title\n${links('docs/guide.md', 'docs', 'docs/', 'docs/guide.md#with-npm', '#title')}`)).toEqual([])
+    expect(problems(links('https://example.com/x.md#y', 'mailto:help@example.com', '?path=/story/a--b'))).toEqual([])
   })
 
   it('finds every way to write a link', () => {
-    expect(problems('[a]: nothing-1.md\n<a href="nothing-2.md">b</a>\n![c](nothing-3.png "Title")\n[`d`](<nothing-4.md>)')).toHaveLength(4)
-    expect(problems('[![badge](nothing-1.svg)](nothing-2.md)')).toHaveLength(2)
+    for (const text of ['[a]: no.md', '<a href="no.md">b</a>', '![c](no.png "Title")', '[`d`](<no.md>)']) expect(problems(text), text).toHaveLength(1)
+    expect(problems(`[![badge](no.svg)](no.md)`), 'a picture inside a link').toHaveLength(2)
   })
 
   it('reads the full address of a file of this repository as a link to it', () => {
@@ -35,7 +37,8 @@ describe('links', () => {
   })
 
   it('leaves code, comments and placeholders alone', () => {
-    expect(problems('```md\n[a](nothing.md)\n```\n`[b](nothing.md)`\n<!-- [c](nothing.md) -->\n[d](NNNN-title.md)')).toEqual([])
+    const broken = links('nothing.md')
+    for (const text of [`\`\`\`md\n${broken}\n\`\`\``, `\`${broken}\``, `<!-- ${broken} -->`, links('NNNN-title.md')]) expect(problems(text), text).toEqual([])
   })
 
   it('accepts a page of GitHub above the repository, and no other way out', () => {
@@ -46,7 +49,8 @@ describe('links', () => {
 
 describe('anchorsOf', () => {
   it('names headings as GitHub does', () => {
-    const text = '# What is it for?\n## `init` and `doctor`\n## See [the guide](a.md)\n## Same\n## Same\n### Größe & more\n```\n# no heading\n```\n<a id="own"></a>'
+    const text =
+      '# What is it for?\n## `init` and `doctor`\n## See [the guide](a.md)\n## Same\n## Same\n### Größe & more\n```\n# no heading\n```\n<a id="own"></a>'
     expect([...anchorsOf(text)]).toEqual(['what-is-it-for', 'init-and-doctor', 'see-the-guide', 'same', 'same-1', 'größe--more', 'own'])
   })
 })
