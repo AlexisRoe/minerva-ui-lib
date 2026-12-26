@@ -5,7 +5,7 @@
 
 import { ActionBar, ActionBarMessage } from 'minerva-ui-lib/components/action-bar'
 import { BottomNav, BottomNavItem } from 'minerva-ui-lib/minerva/bottom-nav'
-import { type ByteSource, HexView, type HexViewProps } from 'minerva-ui-lib/security'
+import { type ByteSource, HexView } from 'minerva-ui-lib/security'
 import { type ReactNode, StrictMode, useRef, useState } from 'react'
 import { I18nextProvider } from 'react-i18next'
 import { beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest'
@@ -50,10 +50,63 @@ function quick(size: number, told: number | undefined = size): { source: ByteSou
 
 const tree = (node: ReactNode): ReactNode => <I18nextProvider i18n={testI18n()}>{node}</I18nextProvider>
 /** Without StrictMode where requests are counted, because it starts each effect twice. */
-const show = (props: Partial<Omit<HexViewProps, 'bytes' | 'source'>> & ({ source: ByteSource } | { bytes: Uint8Array }), strict = false): void => {
-  const view = <HexView fileName="invoice.pdf" {...(props as HexViewProps)} />
+const show = (props: { source: ByteSource } | { bytes: Uint8Array }, strict = false): void => {
+  const view = <HexView fileName="invoice.pdf" {...props} />
   render(tree(strict ? <StrictMode>{view}</StrictMode> : view))
 }
+
+/** Something in the app that changes later. */
+function Changing<T>({
+  initial,
+  onReady,
+  children,
+}: {
+  initial: T
+  onReady: (change: (value: T) => void) => void
+  children: (value: T) => ReactNode
+}): ReactNode {
+  const [value, setValue] = useState(initial)
+  onReady(setValue)
+  return children(value)
+}
+/** Renders something that depends on a value, and gives back what changes the value. */
+function showChanging<T>(initial: T, children: (value: T) => ReactNode): (value: T) => void {
+  let change: (value: T) => void = () => undefined
+  const onReady = (set: (value: T) => void): void => {
+    change = set
+  }
+  render(
+    tree(
+      <Changing initial={initial} onReady={onReady}>
+        {children}
+      </Changing>,
+    ),
+  )
+  return (value) => change(value)
+}
+/** An app with everything that can stay at the bottom of the window. */
+function Phone({ bar = false, nav = false }: { bar?: boolean; nav?: boolean }): ReactNode {
+  const title = useRef<HTMLHeadingElement>(null)
+  const [{ source }] = useState(() => quick(GB))
+  return (
+    <div className="flex flex-col gap-4 p-4">
+      <h1 ref={title}>Attachment</h1>
+      <HexView fileName="invoice.pdf" source={source} />
+      <p className="h-200">What the backend found</p>
+      <ActionBar aria-label="Report" open={bar} finalFocus={title}>
+        <ActionBarMessage>One report is waiting</ActionBarMessage>
+      </ActionBar>
+      {nav && (
+        <BottomNav>
+          <BottomNavItem href="/" icon={null}>
+            Reports
+          </BottomNavItem>
+        </BottomNav>
+      )}
+    </div>
+  )
+}
+
 const cells = (): HTMLElement[] => [...document.querySelectorAll<HTMLElement>('td[data-offset]')]
 const cell = (offset: number): HTMLElement => {
   const found = document.querySelector<HTMLElement>(`td[data-offset="${offset}"]`)
@@ -157,13 +210,7 @@ describe('a late answer', () => {
 
   it('never shows in another file', async () => {
     const [one, other] = [slow(GB), slow(GB)]
-    let change: (source: ByteSource) => void = () => undefined
-    function Files(): ReactNode {
-      const [source, setSource] = useState(one.source)
-      change = setSource
-      return <HexView fileName="invoice.pdf" source={source} />
-    }
-    render(tree(<Files />))
+    const change = showChanging(one.source, (source) => <HexView fileName="invoice.pdf" source={source} />)
     await userEvent.click(next())
     await expect.poll(() => one.asked).toHaveLength(2)
     change(other.source)
@@ -233,6 +280,7 @@ describe('the keys', () => {
 
   it('work for bytes the app has as well', async () => {
     show({ bytes: Uint8Array.from({ length: 600 }, (_, index) => Math.floor(index / 256)) })
+    await expect.poll(first).toEqual([0, '00'])
     await userEvent.click(cell(1))
     await userEvent.keyboard('{PageDown}')
     await expect.poll(() => [first(), focused()]).toEqual([[256, '01'], 257])
@@ -432,14 +480,8 @@ describe('a file of unknown size', () => {
 describe('a wanted offset', () => {
   it('is shown at first, and when it changes, without taking the focus or choosing', async () => {
     const { source, asked } = quick(GB)
-    let want: (offset: number) => void = () => undefined
-    function Finding(): ReactNode {
-      const [offset, setOffset] = useState(4100)
-      want = setOffset
-      return <HexView fileName="invoice.pdf" source={source} scrollToOffset={offset} />
-    }
     await page.viewport(320, 500)
-    render(tree(<Finding />))
+    const want = showChanging(4100, (offset) => <HexView fileName="invoice.pdf" source={source} scrollToOffset={offset} />)
     await expect.poll(first).toEqual([4096, '10'])
     expect(asked).toEqual([[4096, 256]])
     expect(document.documentElement.scrollTop).toBe(0)
@@ -465,27 +507,6 @@ describe('the sentence on a phone', () => {
   const covered = (element: Element): boolean => {
     const [one, other] = [element.getBoundingClientRect(), line().getBoundingClientRect()]
     return one.bottom > other.top + 0.5 && one.top < other.bottom - 0.5
-  }
-  function Phone({ bar = false, nav = false }: { bar?: boolean; nav?: boolean }): ReactNode {
-    const title = useRef<HTMLHeadingElement>(null)
-    const [{ source }] = useState(() => quick(GB))
-    return (
-      <div className="flex flex-col gap-4 p-4">
-        <h1 ref={title}>Attachment</h1>
-        <HexView fileName="invoice.pdf" source={source} />
-        <p className="h-200">What the backend found</p>
-        <ActionBar aria-label="Report" open={bar} finalFocus={title}>
-          <ActionBarMessage>One report is waiting</ActionBarMessage>
-        </ActionBar>
-        {nav && (
-          <BottomNav>
-            <BottomNavItem href="/" icon={null}>
-              Reports
-            </BottomNavItem>
-          </BottomNav>
-        )}
-      </div>
-    )
   }
   beforeEach(async () => {
     await page.viewport(320, 640)
@@ -521,13 +542,7 @@ describe('the sentence on a phone', () => {
   })
 
   it('moves up when an ActionBar opens, and the byte with it', async () => {
-    let open: (on: boolean) => void = () => undefined
-    function Later(): ReactNode {
-      const [bar, setBar] = useState(false)
-      open = setBar
-      return <Phone bar={bar} />
-    }
-    render(tree(<Later />))
+    const open = showChanging(false, (bar) => <Phone bar={bar} />)
     await expect.poll(first).toEqual([0, '00'])
     await userEvent.click(cell(0))
     for (let row = 0; row < 12; row++) await userEvent.keyboard('{ArrowDown}')

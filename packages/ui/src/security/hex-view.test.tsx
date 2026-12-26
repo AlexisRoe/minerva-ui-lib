@@ -20,7 +20,8 @@ const i18n = createI18n({
   },
 })
 const render = (element: ReactElement): string => renderToStaticMarkup(<I18nextProvider i18n={i18n}>{element}</I18nextProvider>)
-const view = (props: Partial<HexViewProps>): string => render(<HexView fileName="invoice.pdf" bytes={new Uint8Array()} {...props} />)
+type Given = Partial<Omit<HexViewProps, 'bytes' | 'source'>> & { bytes?: Uint8Array }
+const view = (props: Given): string => render(<HexView fileName="invoice.pdf" bytes={new Uint8Array()} {...props} />)
 const PAYLOAD = 'alert(1)'
 const IMG = `<img src=x onerror=${PAYLOAD}>`
 const ascii = (text: string): Uint8Array => new TextEncoder().encode(text)
@@ -114,7 +115,7 @@ describe('pages', () => {
   it('starts at the row with a wanted offset, and says where that is', () => {
     const html = view({ bytes: new Uint8Array(1000), scrollToOffset: 300 })
     expect(seen(html)).toContain('1 kB, bytes 288 to 543 shown')
-    expect(html).toContain('aria-rowindex="19"')
+    expect(html).toMatch(/aria-rowindex="19"/)
     // Nothing is chosen by the view itself.
     expect(html).not.toContain('aria-selected="true"')
   })
@@ -182,7 +183,7 @@ describe('no verdict', () => {
 
 it('passes other props on, but never children, HTML or a direction', () => {
   const props = { id: 'bytes', className: 'mt-4', children: 'no', dangerouslySetInnerHTML: { __html: '<b>no</b>' }, dir: 'rtl' }
-  const html = view(props as Partial<HexViewProps>)
+  const html = view(props as Given)
   expect(html).toMatch(/^<section[^>]*id="bytes"/)
   expect(html).toMatch(/^<section[^>]*class="[^"]*mt-4/)
   expect(html).not.toMatch(/<b>no|dir="rtl"/)

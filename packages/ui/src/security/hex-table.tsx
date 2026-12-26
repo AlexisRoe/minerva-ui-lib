@@ -14,8 +14,11 @@ import {
   useState,
 } from 'react'
 import { useTranslation } from 'react-i18next'
+import { Button } from '../components/button.tsx'
 import { cn } from '../lib/cn.ts'
+import { heightBelow, scrollerOf } from '../lib/scroller.ts'
 import { characterOf, DOT, digitsOf, formatOffset, type Move, numbersOf, stepTo, textOf, toHex } from './hex-bytes.ts'
+import type { Place, Problem } from './hex-pages.ts'
 
 /*
  * Internal to /security: the table of HexView for one page of bytes. All places are offsets in the
@@ -29,8 +32,10 @@ const NAMED = 16
 
 const KEYS: ReadonlySet<string> = new Set<Move>(['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End', 'PageUp', 'PageDown'])
 
+const NONE = new Uint8Array()
+
 /** The box around the title and the bytes. */
-export const FRAME = 'flex min-w-0 flex-col rounded-xl bg-card text-card-foreground ring-1 ring-border [--behind:var(--card)]'
+const FRAME = 'flex min-w-0 flex-col rounded-xl bg-card text-card-foreground ring-1 ring-border [--behind:var(--card)]'
 
 /** What is chosen: from the byte where it began to the one people are at, in either direction. */
 interface Choice {
@@ -44,9 +49,10 @@ const REVERSED = 'bg-foreground text-background'
 /** The text side has no ARIA state that the shared rules for contrast themes could follow. */
 const REVERSED_TEXT = `${REVERSED} forced-colors:bg-[Highlight] forced-colors:text-[HighlightText] forced-colors:forced-color-adjust-none`
 
-/** One row: its offset, its bytes as numbers, and the same bytes as text. */
+/** One row: its offset, its bytes as numbers, and the same bytes as text. While they load, both sides are empty. */
 const Row = memo(function Row({
   bytes,
+  length,
   offset,
   digits,
   perRow,
@@ -54,8 +60,10 @@ const Row = memo(function Row({
   to,
   stop,
 }: {
-  /** The bytes of the row. */
-  bytes: Uint8Array
+  /** The bytes of the row, once they are there. */
+  bytes: Uint8Array | undefined
+  /** How many it has. */
+  length: number
   /** The offset of the first one. */
   offset: number
   /** How many digits an offset has. */
@@ -71,13 +79,16 @@ const Row = memo(function Row({
 }): ReactElement {
   const { t } = useTranslation('ui')
   const wide = perRow === 16
-  const cells = Array.from(bytes, (value, index) => {
+  const cells = Array.from({ length }, (_, index) => {
     const at = offset + index
-    const character = characterOf(value)
     const chosen = at >= from && at < to
+    const value = bytes?.[index]
+    const place = t('security.hex.at', { offset: `0x${formatOffset(at, digits)}` })
+    if (value === undefined) return { at, number: '', character: ' ', chosen, name: `${t('spinner.loading')}, ${place}`, look: false as const }
+    const character = characterOf(value)
     return {
       at,
-      value,
+      number: toHex(value),
       character: character ?? DOT,
       chosen,
       name: [
@@ -85,7 +96,7 @@ const Row = memo(function Row({
         character === undefined
           ? t('security.hex.unprintable')
           : t('security.hex.character', { character: character === ' ' ? t('security.hex.space') : character }),
-        t('security.hex.at', { offset: `0x${formatOffset(at, digits)}` }),
+        place,
       ].join(', '),
       look: value === 0 && 'text-muted-foreground',
     }
@@ -100,8 +111,9 @@ const Row = memo(function Row({
       <td aria-hidden="true" className={cn('pb-0.5 text-muted-foreground', wide ? 'ps-5 pe-4' : 'order-1 col-span-5')}>
         {formatOffset(offset, digits)}
       </td>
-      {cells.map(({ at, value, chosen, name, look }, index) => (
-        <Fragment key={at}>
+      {/* Keyed by their place in the row: the next page takes the same elements, and the focus stays. */}
+      {cells.map(({ at, number, chosen, name, look }, index) => (
+        <Fragment key={at - offset}>
           {wide && index === 8 && <td aria-hidden="true" className="w-2 min-w-2" />}
           <td
             // biome-ignore lint/a11y/noNoninteractiveElementToInteractiveRole: a cell of a grid takes the focus, and paper needs a real table
@@ -117,7 +129,7 @@ const Row = memo(function Row({
               chosen && ['font-bold', REVERSED],
             )}
           >
-            {toHex(value)}
+            {number}
           </td>
         </Fragment>
       ))}
@@ -127,7 +139,7 @@ const Row = memo(function Row({
         className={cn('pb-0.5 whitespace-pre', wide ? 'w-full border-s border-border-quiet ps-4 pe-5' : 'order-2 col-span-3 w-[8ch] justify-self-end')}
       >
         {cells.map(({ at, character, chosen, look }) => (
-          <span key={at} data-offset={at} className={cn('cursor-pointer', look, chosen && REVERSED_TEXT)}>
+          <span key={at - offset} data-offset={at} className={cn('cursor-pointer', look, chosen && REVERSED_TEXT)}>
             {character}
           </span>
         ))}
@@ -158,16 +170,28 @@ function Head(): ReactElement {
 
 /** What `HexTable` shows. */
 export interface HexTableProps {
-  /** The bytes to show, a few hundred at most. Another array starts afresh, with nothing chosen. */
-  bytes: Uint8Array
-  /** The offset of the first one in the file, a multiple of 16. */
-  start: number
-  /** How many bytes the file has. */
-  size: number
+  /** The bytes of the page. Left out while they load, or if there is a `problem`. */
+  bytes?: Uint8Array | undefined
+  /** How many bytes the page has, also while they load. */
+  length: number
+  /** Where people are. Another place starts afresh, with nothing or one byte chosen. */
+  place: Place
+  /** How many bytes the file has, if that is known. */
+  size: number | undefined
+  /** Why there are no bytes. */
+  problem?: Problem | undefined
+  /** Asks for the bytes again. */
+  onRetry?: (() => void) | undefined
+  /** Goes to the page after or before, at the byte people are at. Returns `false` if there is none. */
+  onTurn?: ((step: 1 | -1, at: number) => boolean) | undefined
+  /** What to announce until people choose something, such as the bytes shown now. */
+  news?: string | undefined
   /** The id of the title. */
   labelledBy: string
   /** The title, which stands above the table inside the same box. */
   children?: ReactNode | undefined
+  /** What stands below the table inside the box, for a narrow or a wide one. */
+  footer?: ((narrow: boolean) => ReactNode) | undefined
 }
 
 /** How many bytes fit beside each other. */
@@ -191,54 +215,152 @@ const offsetOf = (target: EventTarget): number | undefined => {
   return at === undefined ? undefined : Number(at)
 }
 
+/** Room between a byte and the sentence that lies over the table, for the focus ring. */
+const RING = 4
+/** What else stays at the bottom of the window. */
+const BARS = '[data-slot="bottom-nav"], [data-slot="action-bar"][data-open]'
+
 /**
- * The table, and the sentence about what is chosen.
+ * Keeps the sentence above the bars at the bottom of the window.
+ * @param line - the sentence
+ * @param active - whether it lies over the table
+ * @param onMove - called when it may have moved
+ */
+function useAboveBars(line: RefObject<HTMLElement | null>, active: boolean, onMove: () => void): void {
+  const newest = useRef(onMove)
+  useLayoutEffect(() => {
+    newest.current = onMove
+  })
+  useLayoutEffect(() => {
+    const element = line.current
+    if (!active || !element) return
+    const scroller = scrollerOf(element)
+    let frame = 0
+    const measure = (): void => {
+      element.style.setProperty('--hex-view-below', `${heightBelow(scroller, BARS)}px`)
+      newest.current()
+    }
+    // In the next frame, because ActionBar first has to find its own place above BottomNav.
+    const later = (): void => {
+      cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(measure)
+    }
+    const sizes = new ResizeObserver(later)
+    const watch = (): void => {
+      sizes.disconnect()
+      sizes.observe(element)
+      for (const bar of scroller.querySelectorAll(BARS)) sizes.observe(bar)
+    }
+    // A bar can come and go while something is chosen.
+    const bars = new MutationObserver((changes) => {
+      if (changes.every(({ target }) => element.parentElement?.contains(target))) return
+      watch()
+      later()
+    })
+    bars.observe(scroller, { childList: true, subtree: true, attributeFilter: ['data-open'] })
+    window.addEventListener('resize', later)
+    watch()
+    measure()
+    return () => {
+      cancelAnimationFrame(frame)
+      sizes.disconnect()
+      bars.disconnect()
+      window.removeEventListener('resize', later)
+    }
+  }, [line, active])
+}
+
+/**
+ * One page of a file, or why it is not there, and the sentence about what is chosen.
  * @renders `<div>` with a `<table>`, and a `<p>`
  */
-export function HexTable({ bytes, start, size, labelledBy, children }: HexTableProps): ReactElement {
+export function HexTable({ bytes, length, place, size, problem, onRetry, onTurn, news = '', labelledBy, children, footer }: HexTableProps): ReactElement {
   const { t } = useTranslation('ui')
   const box = useRef<HTMLDivElement>(null)
+  const line = useRef<HTMLDivElement>(null)
   const perRow = usePerRow(box)
-  const [choice, setChoice] = useState<Choice>()
+  const narrow = perRow === 8
+  const begin = place.chosen ? { anchor: place.at, current: place.at } : undefined
+  const [choice, setChoice] = useState<Choice | undefined>(begin)
   const [copied, setCopied] = useState(false)
-  const [before, setBefore] = useState(bytes)
-  if (before !== bytes) {
-    setBefore(bytes)
-    setChoice(undefined)
+  /** The news people have heard before they chose something. */
+  const [heard, setHeard] = useState<string>()
+  const [before, setBefore] = useState(place)
+  if (before !== place) {
+    setBefore(place)
+    setChoice(begin)
     setCopied(false)
+    setHeard(undefined)
   }
 
-  const end = start + bytes.length
-  const digits = digitsOf(end - 1)
+  const { start } = place
+  const end = start + length
+  const digits = digitsOf((size ?? end) - 1)
   const from = choice ? Math.min(choice.anchor, choice.current) : start
   const to = choice ? Math.max(choice.anchor, choice.current) + 1 : start
-  const stop = choice?.current ?? start
-  const picked = bytes.subarray(from - start, to - start)
+  const stop = choice?.current ?? place.at
+  const picked = (bytes ?? NONE).subarray(from - start, to - start)
 
   /** Where people are, for events that arrive before React has rendered. */
   const here = useRef<number>(undefined)
   const inside = useRef(false)
   const dragging = useRef(false)
 
-  const focus = (at: number, preventScroll: boolean): void => box.current?.querySelector<HTMLElement>(`td[data-offset="${at}"]`)?.focus({ preventScroll })
+  const cellAt = (at: number | undefined): HTMLElement | null | undefined => box.current?.querySelector<HTMLElement>(`td[data-offset="${at}"]`)
+  const focus = (at: number, preventScroll: boolean): void => cellAt(at)?.focus({ preventScroll })
   const choose = (anchor: number, current: number, preventScroll = false): void => {
     here.current = current
     setChoice({ anchor, current })
     setCopied(false)
+    setHeard(news)
     focus(current, preventScroll)
   }
 
-  // Another file or another width replaces the byte that has the focus. People stay in the table.
-  const shown = useRef(bytes)
+  const overTable = narrow && picked.length > 0
+  /** Scrolls if the sentence lies over the byte with the focus. */
+  const uncover = (): void => {
+    const cell = cellAt(here.current)
+    // While the mouse is down, another byte would come under it and be chosen too.
+    if (!line.current || !cell || cell !== document.activeElement || dragging.current || getComputedStyle(line.current).position !== 'sticky') return
+    const { top, bottom } = cell.getBoundingClientRect()
+    const over = line.current.getBoundingClientRect()
+    if (bottom + RING > over.top && top < over.bottom) scrollerOf(cell).scrollBy({ top: bottom + 2 * RING - over.top, behavior: 'instant' })
+  }
+  useAboveBars(line, overTable, uncover)
+
+  const seen = useRef(place)
+  const reached = useRef<Place>(undefined)
   useLayoutEffect(() => {
-    const other = shown.current !== bytes
-    shown.current = bytes
-    if (other) here.current = undefined
-    if (inside.current && (other || document.activeElement === document.body)) focus(stop, true)
+    const moved = seen.current !== place
+    seen.current = place
+    if (moved) here.current = place.chosen ? place.at : undefined
+    // Another page, file or width, or an error, can take away what has the focus. People stay in the table.
+    if (inside.current && (moved || !box.current?.contains(document.activeElement))) {
+      const target = cellAt(stop) ?? box.current?.querySelector('button') ?? box.current
+      if (target === box.current && target) target.tabIndex = -1
+      target?.focus({ preventScroll: true })
+    }
+    if (place.arrive && bytes && reached.current !== place) {
+      reached.current = place
+      const active = document.activeElement
+      if (place.arrive === 'scroll') cellAt(place.at)?.scrollIntoView({ block: 'nearest' })
+      // Not if people have gone on to something else while the page was loading.
+      else if (active === document.body || box.current?.closest('section')?.contains(active)) focus(place.at, false)
+    }
+    uncover()
   })
 
+  // React sends no blur for an element it removes itself, so `inside` stays true for that.
+  const presence = {
+    onFocus: (): void => {
+      inside.current = true
+    },
+    onBlur: (): void => {
+      inside.current = false
+    },
+  }
   const onFocus = (event: FocusEvent): void => {
-    inside.current = true
+    presence.onFocus()
     // The browser copies what is selected in the page. From here on that would be the wrong thing.
     document.getSelection()?.removeAllRanges()
     const at = offsetOf(event.target)
@@ -249,6 +371,8 @@ export function HexTable({ bytes, start, size, labelledBy, children }: HexTableP
     // Everything else with these keys belongs to the browser, such as going back.
     if (!KEYS.has(event.key) || event.altKey || ((event.ctrlKey || event.metaKey) && !ends)) return
     event.preventDefault()
+    const turns = !event.shiftKey && (event.key === 'PageUp' || event.key === 'PageDown')
+    if (turns && onTurn?.(event.key === 'PageUp' ? -1 : 1, stop)) return
     const move = event.ctrlKey || event.metaKey ? (event.key === 'Home' ? 'First' : 'Last') : (event.key as Move)
     const next = stepTo(move, stop, { start, end, perRow })
     choose(event.shiftKey ? (choice?.anchor ?? stop) : next, next)
@@ -259,7 +383,11 @@ export function HexTable({ bytes, start, size, labelledBy, children }: HexTableP
     // Otherwise the focus would leave again when somebody presses on the side with the text.
     event.preventDefault()
     dragging.current = true
-    window.addEventListener('mouseup', () => (dragging.current = false), { once: true })
+    const onUp = (): void => {
+      dragging.current = false
+      uncover()
+    }
+    window.addEventListener('mouseup', onUp, { once: true })
     choose(event.shiftKey ? (choice?.anchor ?? at) : at, at, true)
   }
   const onMouseOver = (event: MouseEvent): void => {
@@ -288,72 +416,104 @@ export function HexTable({ bytes, start, size, labelledBy, children }: HexTableP
   }, [])
 
   const rows = useMemo(
-    () => Array.from({ length: Math.ceil(bytes.length / perRow) }, (_, row) => bytes.subarray(row * perRow, (row + 1) * perRow)),
-    [bytes, perRow],
+    () => Array.from({ length: Math.ceil(length / perRow) }, (_, row) => bytes?.subarray(row * perRow, (row + 1) * perRow)),
+    [bytes, length, perRow],
   )
   const count = t('security.hex.chosen', { count: picked.length })
   const named = picked.subarray(0, NAMED)
   const more = picked.length > NAMED ? '…' : ''
+  const status = copied ? t('copyButton.copied') : picked.length > 1 ? count : news === heard ? '' : news
+  const said = (
+    <div
+      ref={line}
+      data-slot="hex-view-said"
+      className={cn(
+        'flex flex-col gap-2 font-body text-label',
+        !narrow && 'min-h-5',
+        // On a phone the table is higher than the window, so the sentence stays in view while the table does.
+        overTable && [
+          'sticky bottom-[max(var(--hex-view-below,0px),env(safe-area-inset-bottom))] z-10 border-t border-border bg-card px-3 py-3',
+          // The end of the box, if nothing follows.
+          !footer && 'rounded-b-xl',
+          // Zoomed in a lot, it would leave no room for the table.
+          '[@media(max-height:30rem)]:static print:static',
+        ],
+      )}
+    >
+      {picked.length > 0 && (
+        <p data-slot="hex-view-choice" className="border-s-4 border-foreground ps-3 wrap-break-word">
+          {t('security.hex.offset')} 0x{formatOffset(from, digits)}, {count}: {numbersOf(named)}
+          {more && ` ${more}`}
+          {/* An address in the file must not be copied with it. */}
+          <span className="select-none">, {t('security.hex.asText', { text: `${textOf(named)}${more}` })}.</span>
+        </p>
+      )}
+      <p role="status" data-slot="hex-view-status" className={cn(copied ? 'ps-4 print:hidden' : 'sr-only')}>
+        {status}
+      </p>
+    </div>
+  )
   return (
     <>
       <div className={FRAME}>
         {children}
-        <div ref={box} data-slot="hex-view-box" className="min-w-0 pb-1.5">
-          {/* Numbers read from left to right in every language. */}
-          <table
-            // biome-ignore lint/a11y/noNoninteractiveElementToInteractiveRole: people choose bytes in it, as in the ARIA guide for grids
-            role="grid"
-            aria-labelledby={labelledBy}
-            aria-readonly="true"
-            aria-multiselectable="true"
-            aria-rowcount={Math.ceil(size / perRow)}
-            dir="ltr"
-            data-slot="hex-view-table"
-            className={cn('w-full border-separate border-spacing-0 font-mono text-mono select-none', perRow === 8 && 'block')}
-            onFocus={onFocus}
-            onBlur={() => {
-              inside.current = false
-            }}
-            onKeyDown={onKeyDown}
-            onMouseDown={onMouseDown}
-            onMouseOver={onMouseOver}
-            onClick={onClick}
-          >
-            {perRow === 16 && <Head />}
-            <tbody className={cn(perRow === 8 && 'block')}>
-              {rows.map((row, index) => {
-                const offset = start + index * perRow
-                const clip = (at: number): number => Math.min(Math.max(at, offset), offset + perRow)
-                return (
-                  <Row
-                    key={offset}
-                    bytes={row}
-                    offset={offset}
-                    digits={digits}
-                    perRow={perRow}
-                    from={clip(from)}
-                    to={clip(to)}
-                    stop={stop === clip(stop) && stop < offset + perRow ? stop : undefined}
-                  />
-                )
-              })}
-            </tbody>
-          </table>
+        <div ref={box} data-slot="hex-view-box" className="min-w-0">
+          {problem ? (
+            <div data-slot="hex-view-problem" className="flex flex-wrap items-center gap-x-4 gap-y-3 px-5 py-4 font-body text-label">
+              <p>{t(`security.hex.${problem}`)}</p>
+              <Button variant="secondary" onClick={onRetry} {...presence}>
+                {t('chart.failed.retry')}
+              </Button>
+            </div>
+          ) : length === 0 ? (
+            <p className="px-5 py-4 font-body text-label">{t('security.hex.empty')}</p>
+          ) : (
+            // Numbers read from left to right in every language.
+            <table
+              // biome-ignore lint/a11y/noNoninteractiveElementToInteractiveRole: people choose bytes in it, as in the ARIA guide for grids
+              role="grid"
+              aria-labelledby={labelledBy}
+              aria-readonly="true"
+              aria-multiselectable="true"
+              aria-busy={bytes ? undefined : true}
+              aria-rowcount={size === undefined ? -1 : Math.ceil(size / perRow)}
+              dir="ltr"
+              data-slot="hex-view-table"
+              className={cn('mb-1.5 w-full border-separate border-spacing-0 font-mono text-mono select-none', narrow && 'block')}
+              onFocus={onFocus}
+              onBlur={presence.onBlur}
+              onKeyDown={onKeyDown}
+              onMouseDown={onMouseDown}
+              onMouseOver={onMouseOver}
+              onClick={onClick}
+            >
+              {!narrow && <Head />}
+              <tbody className={cn(narrow && 'block')}>
+                {rows.map((row, index) => {
+                  const offset = start + index * perRow
+                  const clip = (at: number): number => Math.min(Math.max(at, offset), offset + perRow)
+                  return (
+                    <Row
+                      key={offset - start}
+                      bytes={row}
+                      length={Math.min(perRow, end - offset)}
+                      offset={offset}
+                      digits={digits}
+                      perRow={perRow}
+                      from={clip(from)}
+                      to={clip(to)}
+                      stop={stop === clip(stop) && stop < offset + perRow ? stop : undefined}
+                    />
+                  )
+                })}
+              </tbody>
+            </table>
+          )}
+          {narrow && said}
         </div>
+        {footer?.(narrow)}
       </div>
-      <div className="flex min-h-5 flex-col gap-2 font-body text-label">
-        {choice && (
-          <p data-slot="hex-view-choice" className="border-s-4 border-foreground ps-3 wrap-break-word">
-            {t('security.hex.offset')} 0x{formatOffset(from, digits)}, {count}: {numbersOf(named)}
-            {more && ` ${more}`}
-            {/* An address in the file must not be copied with it. */}
-            <span className="select-none">, {t('security.hex.asText', { text: `${textOf(named)}${more}` })}.</span>
-          </p>
-        )}
-        <p role="status" className={cn(copied ? 'ps-4 print:hidden' : 'sr-only')}>
-          {copied ? t('copyButton.copied') : picked.length > 1 ? count : ''}
-        </p>
-      </div>
+      {!narrow && said}
     </>
   )
 }

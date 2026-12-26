@@ -182,7 +182,7 @@ export const uiDe: UiStrings = {
     hex: {
       offset: 'Offset',
       text: 'Text',
-      shown: '{{size}}, Bytes {{first, number}} bis {{last, number}} gezeigt',
+      shown: 'Bytes {{first, number}} bis {{last, number}} gezeigt',
       empty: 'Diese Datei ist leer.',
       character: 'Zeichen {{character}}',
       space: 'Leerzeichen',
@@ -191,6 +191,11 @@ export const uiDe: UiStrings = {
       chosen_one: '{{count, number}} Byte gewählt',
       chosen_other: '{{count, number}} Bytes gewählt',
       asText: 'als Text „{{text}}“',
+      goTo: 'Zum Offset',
+      go: 'Los',
+      missing: 'Diesen Offset gibt es in der Datei nicht. Schreibe einen wie 16 oder 0x10.',
+      failed: 'Diese Bytes konnten nicht geladen werden.',
+      refused: 'Die Antwort hat die falsche Länge und wird deshalb nicht gezeigt.',
     },
     hidden: {
       label: 'Verstecktes Zeichen: {{name}}',
