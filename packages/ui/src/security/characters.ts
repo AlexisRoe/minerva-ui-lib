@@ -75,41 +75,64 @@ const NAMED: ReadonlyMap<number, HiddenName> = /* @__PURE__ */ new Map<number, H
 const CONTROL = /\p{Cc}/u
 const FORMAT = /\p{Cf}/u
 const SURROGATE = /\p{Cs}/u
-const PICTOGRAPH = /\p{Extended_Pictographic}/u
-const VARIATION_SELECTOR = /\p{Variation_Selector}/u
+const VARIATION_SELECTOR = /^\p{Variation_Selector}$/u
+/** Where an emoji of several characters may start: one with a joiner, a selector, a skin tone or a tag after it. */
+const MAYBE_JOINED = /\p{Emoji}(?=[\u200D\uFE0F\p{Emoji_Modifier}\u{E0020}-\u{E007F}])/gu
+/** The emoji that Unicode recommends for general use. The browser has the list (ADR 0055). */
+const KNOWN_EMOJI = /\p{RGI_Emoji}/vy
+/** Looking one up takes Safari about 0.02 ms, and an attacker decides how many there are. After these, all keep their markers. */
+const MOST_LOOKUPS = 1000
+
+/**
+ * Splits a text into its characters. Only an emoji that Unicode recommends stays in one piece, with
+ * the joiners and tag characters it is made of. A lone surrogate is its own piece.
+ */
+function piecesOf(text: string): string[] {
+  const pieces: string[] = []
+  let end = 0
+  let lookups = 0
+  for (const { index } of text.matchAll(MAYBE_JOINED)) {
+    // Inside the emoji before it.
+    if (index < end) continue
+    if (lookups === MOST_LOOKUPS) break
+    lookups += 1
+    KNOWN_EMOJI.lastIndex = index
+    const emoji = KNOWN_EMOJI.exec(text)?.[0]
+    if (!emoji) continue
+    for (const char of text.slice(end, index)) pieces.push(char)
+    pieces.push(emoji)
+    end = index + emoji.length
+  }
+  for (const char of text.slice(end)) pieces.push(char)
+  return pieces
+}
 
 /**
  * Tells a character that readers cannot see from one they can. Returns the name of its marker, or
  * undefined for a visible one.
- * @param char - the character to look at
- * @param previous - the one before it, because some hidden characters are part of an emoji
- * @param next - the one after it, for the same reason
+ * @param piece - one character, or a whole emoji as `piecesOf` returns it
  */
-export function hiddenName(char: string, previous: string | undefined, next: string | undefined): HiddenName | undefined {
-  const codePoint = char.codePointAt(0)
+export function hiddenName(piece: string): HiddenName | undefined {
+  const codePoint = piece.codePointAt(0)
   if (codePoint === undefined) return undefined
-  // A zero-width joiner between two pictographs is part of an emoji (👩‍💻) and stays as it is.
-  if (codePoint === 0x200d && previous && next && PICTOGRAPH.test(previous) && PICTOGRAPH.test(next)) return undefined
+  // More than one code point: a known emoji, and the joiners in it belong there.
+  if (piece.length > (codePoint > 0xffff ? 2 : 1)) return undefined
   const named = NAMED.get(codePoint)
   if (named) return named
-  if (CONTROL.test(char)) return 'control'
-  if (FORMAT.test(char)) return 'format'
-  if (SURROGATE.test(char)) return 'invalid'
+  if (CONTROL.test(piece)) return 'control'
+  if (FORMAT.test(piece)) return 'format'
+  if (SURROGATE.test(piece)) return 'invalid'
   return undefined
 }
 
 /**
  * Finds the characters of a text that a reader would miss if they were left out without a word:
  * those with a marker, and variation selectors. `UntrustedText` passes the selectors on, because they
- * only change how the character before them is drawn. After an emoji they are part of it.
+ * only change how the character before them is drawn. In an emoji they are part of it.
  * @param text - the text as it arrived
  */
 export function hiddenCharacters(text: string): string[] {
-  return Array.from(text).filter((char, index, chars) => {
-    const previous = chars[index - 1]
-    if (VARIATION_SELECTOR.test(char)) return !(previous && PICTOGRAPH.test(previous))
-    return hiddenName(char, previous, chars[index + 1]) !== undefined
-  })
+  return piecesOf(text).filter((piece) => VARIATION_SELECTOR.test(piece) || hiddenName(piece) !== undefined)
 }
 
 /**
@@ -148,24 +171,22 @@ export type TextToken =
  * @param text - the text as it arrived
  */
 export function tokenize(text: string): TextToken[] {
-  // By code point, so a lone surrogate becomes its own token instead of breaking the one beside it.
-  const chars = Array.from(text)
   const tokens: TextToken[] = []
   let run = ''
   let runStart = 0
   let offset = 0
-  chars.forEach((char, index) => {
-    const name = hiddenName(char, chars[index - 1], chars[index + 1])
+  for (const piece of piecesOf(text)) {
+    const name = hiddenName(piece)
     if (name) {
       if (run) tokens.push({ kind: 'text', offset: runStart, value: run })
-      tokens.push({ kind: 'hidden', offset, value: char, name })
+      tokens.push({ kind: 'hidden', offset, value: piece, name })
       run = ''
-      runStart = offset + char.length
+      runStart = offset + piece.length
     } else {
-      run += char
+      run += piece
     }
-    offset += char.length
-  })
+    offset += piece.length
+  }
   if (run) tokens.push({ kind: 'text', offset: runStart, value: run })
   return tokens
 }

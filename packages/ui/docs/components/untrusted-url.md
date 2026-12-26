@@ -41,7 +41,7 @@ What it shows:
 - **The real host**, emphasised, as the browser's URL parser reads it. In `https://login.example.com@evil.example/`, `evil.example` is emphasised and the text before `@` is shown muted.
 - **Punycode** for a non-ASCII host, with the note "International address, shown in its coded form (Punycode)."
 - **Hidden characters** in the path in their coded form, such as `%E2%80%8B` for a zero-width space.
-- **A note about hidden characters that are missing.** The browser drops some of them, such as a zero-width space in the domain, or a tab or line break anywhere. The address stands here without them, with the note "This address contained hidden characters. They are left out here." Spaces and line breaks around the address don't count.
+- **A note about hidden characters that are missing.** The browser drops some of them, such as a zero-width space in the domain, or a tab or line break anywhere. The address stands here without them, with the note "This address contained hidden characters. They are left out here." Spaces and line breaks around the address don't count, and neither does what belongs to an emoji that Unicode recommends.
 - **Not a web address**, such as `javascript:alert(1)`: shown as untrusted text, with hidden characters as markers and with no button.
 
 The copy button copies a defanged form, `hxxps://example[.]com/path`, so pasting it into a ticket or chat makes no working link. A status line says whether copying worked. When the browser refuses, people can select the address and copy it by hand.
