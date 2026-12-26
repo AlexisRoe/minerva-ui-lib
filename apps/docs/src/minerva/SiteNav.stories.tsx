@@ -15,7 +15,7 @@ const meta = preview.meta({
 })
 
 const Page = () => (
-  <div className="p-4">
+  <div className="pb-24">
     <Navigation current="Report" />
   </div>
 )
@@ -27,7 +27,7 @@ export const OnPaper = meta.story({
   name: 'With sections and one action',
   globals: { ground: 'light', viewport: wide },
   render: () => (
-    <div className="p-4">
+    <div className="pb-24">
       <SiteNav>
         <SiteNavBrand>
           <Link href="/" aria-label="Minerva, start page">
@@ -77,6 +77,7 @@ export const OnPaper = meta.story({
   play: async ({ canvas, canvasElement }) => {
     await expect(canvas.getByRole('banner')).toBeVisible()
     await expectMeasures(slot(canvasElement, 'site-nav'), { fill: '#FFFFFF', radius: '0px' })
+    await expect(slot(canvasElement, 'site-nav')?.getBoundingClientRect().width).toBe(document.documentElement.clientWidth)
     // Logo, sections, actions: one row, and the same order for the keyboard.
     for (const name of ['Minerva, start page', ...sections, 'Sign in', 'Report email']) {
       await userEvent.tab()
@@ -96,7 +97,7 @@ export const OnMidnight = meta.story({
   tags: ['test-only'],
   globals: { ground: 'dark', viewport: wide },
   render: () => (
-    <div className="p-4">
+    <div className="pb-24">
       <Navigation current="Inspect" report={false} />
     </div>
   ),
@@ -183,7 +184,7 @@ export const FollowOnSamePage = meta.story({
   tags: ['test-only'],
   globals: { ground: 'light', viewport: phone },
   render: () => (
-    <div className="p-4">
+    <div className="pb-24">
       <SiteNav>
         <SiteNavBrand>
           <Link href="/" aria-label="Minerva, start page">
@@ -232,7 +233,7 @@ export const WithoutAction = meta.story({
   name: 'Without an action',
   globals: { ground: 'light', viewport: wide },
   render: () => (
-    <div className="p-4">
+    <div className="pb-24">
       <SiteNav>
         <SiteNavBrand>
           <Link href="/" aria-label="Minerva, start page">
