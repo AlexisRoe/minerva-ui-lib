@@ -2,6 +2,7 @@ import { Copy } from 'lucide-react'
 import type { ComponentProps, ReactElement } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '../components/button.tsx'
+import { Input } from '../components/input.tsx'
 import { useCopyToClipboard } from '../hooks/use-copy-to-clipboard.ts'
 import { cn } from '../lib/cn.ts'
 import { cutNote, shorten, shortenDomain } from './characters.ts'
@@ -113,6 +114,19 @@ export function UntrustedUrl(props: UntrustedUrlProps): ReactElement {
             {copyState === 'copied' ? t('security.url.copied') : copyState === 'failed' ? t('security.url.copyFailed') : ''}
           </span>
         </span>
+      )}
+      {copyable && copyState === 'failed' && (
+        // What people copy by hand from above would be a working link. One line, however long it is.
+        <Input
+          readOnly
+          dir="ltr"
+          data-slot="untrusted-url-defanged"
+          aria-label={t('security.url.defanged')}
+          value={defanged}
+          // Focus is for the keyboard. A click sets its own caret after that.
+          onFocus={(event) => event.currentTarget.select()}
+          onClick={(event) => event.currentTarget.select()}
+        />
       )}
     </span>
   )

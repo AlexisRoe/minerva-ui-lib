@@ -11,15 +11,17 @@ import { HexView, type HexViewProps } from './index.ts'
  * copying, the width) is in tests/browser/hex-view.test.tsx.
  */
 
-const i18n = createI18n({
-  languages: ['en'],
-  fallback: 'en',
-  language: 'en',
-  onMissingKey: (_language, namespace, key) => {
-    throw new Error(`Missing translation "${namespace}:${key}".`)
-  },
-})
-const render = (element: ReactElement): string => renderToStaticMarkup(<I18nextProvider i18n={i18n}>{element}</I18nextProvider>)
+const translate = (language: 'de' | 'en' | 'es') =>
+  createI18n({
+    languages: ['en', 'de', 'es'],
+    fallback: 'en',
+    language,
+    onMissingKey: (_language, namespace, key) => {
+      throw new Error(`Missing translation "${namespace}:${key}".`)
+    },
+  })
+const render = (element: ReactElement, language: 'de' | 'en' | 'es' = 'en'): string =>
+  renderToStaticMarkup(<I18nextProvider i18n={translate(language)}>{element}</I18nextProvider>)
 type Given = Partial<Omit<HexViewProps, 'bytes' | 'source'>> & { bytes?: Uint8Array }
 const view = (props: Given): string => render(<HexView fileName="invoice.pdf" bytes={new Uint8Array()} {...props} />)
 const PAYLOAD = 'alert(1)'
@@ -118,6 +120,22 @@ describe('pages', () => {
     expect(html).toMatch(/aria-rowindex="19"/)
     // Nothing is chosen by the view itself.
     expect(html).not.toContain('aria-selected="true"')
+  })
+
+  it.each([
+    [999, '999 bytes'],
+    [999_949, '999.9 kB'],
+    [999_950, '1 MB'],
+    [1_000_000, '1 MB'],
+    [999_949_999, '999.9 MB'],
+    [999_950_000, '1 GB'],
+  ])('rounds a size of %i bytes to %s', (size, text) => {
+    expect(seen(render(<HexView {...source(size)} />))).toContain(` ${text}`)
+  })
+
+  it.each(['de', 'es'] as const)('rounds a size in the language %s too', (language) => {
+    expect(seen(render(<HexView {...source(999_949)} />, language))).toMatch(/ 999,9\skB/)
+    expect(seen(render(<HexView {...source(999_950)} />, language))).toMatch(/ 1\sMB/)
   })
 
   it('has as many bytes as the app wants', () => {

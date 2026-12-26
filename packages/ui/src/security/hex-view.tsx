@@ -67,7 +67,9 @@ const UNITS = ['kilobyte', 'megabyte', 'gigabyte', 'terabyte'] as const
 
 /** A size as people know it from their files, such as "2.4 MB". */
 function formatSize(size: number, language: string): string {
-  const step = Math.min(Math.floor(Math.log10(Math.max(size, 1)) / 3), UNITS.length)
+  let step = Math.min(Math.floor(Math.log10(Math.max(size, 1)) / 3), UNITS.length)
+  // 999,950 bytes round to 1,000.0 kB, which people know as 1 MB.
+  if (step > 0 && step < UNITS.length && Math.round(size / 1000 ** step / 0.1) >= 10_000) step += 1
   const unit = UNITS[step - 1]
   const options = unit ? ({ unit, unitDisplay: 'short', maximumFractionDigits: 1 } as const) : ({ unit: 'byte', unitDisplay: 'long' } as const)
   return new Intl.NumberFormat(language, { style: 'unit', ...options }).format(size / 1000 ** step)

@@ -45,7 +45,7 @@ What it shows:
 - **A very long address:** the path and a name before the host are cut at `maxLength`. A host in its coded form is cut only if it is longer than 253 characters, which no real one is. Its end stays, because that says whose it is. The note counts the parts that were cut. The copy is always whole.
 - **Not a web address**, such as `javascript:alert(1)`: shown as untrusted text, with hidden characters as markers and with no button.
 
-The copy button copies a defanged form, `hxxps://example[.]com/path`, so pasting it into a ticket or chat makes no working link. A status line says whether copying worked. When the browser refuses, people can select the address and copy it by hand. That copy is the real address, not the defanged form, so it can become a working link where they paste it.
+The copy button copies a defanged form, `hxxps://example[.]com/path`, so pasting it into a ticket or chat makes no working link. A status line says whether copying worked. When the browser refuses, a field with the defanged form appears below the button. One click or Tab selects all of it, to copy by hand. The address shown at the top is the real one: a copy of it can become a working link where people paste it.
 
 State attribute on the root: `data-punycode`.
 
@@ -66,4 +66,5 @@ State attribute on the root: `data-punycode`.
 - Tab reaches the copy button. Enter or Space copies.
 - The result is read from a status region: "Copied in a form that does not open as a link."
 - The notes are read after the address and before the button.
+- After a refused copy, Tab goes from the button to the field "Address that does not open as a link".
 - The address itself takes no focus.

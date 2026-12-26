@@ -114,6 +114,22 @@ describe('protections', () => {
     expect(await problems()).toEqual([expect.stringContaining(message)])
   })
 
+  it.each([
+    ['self-contained', ["server.headers['origin-agent-cluster']", "server.headers['x-permitted-cross-domain-policies']"]],
+    ['app', []],
+    ['outlook-addin', []],
+  ])('knows the headers of the profile %s, from the real configuration', async (profile, expected) => {
+    // The library itself writes the mark that doctor reads, so both are tested together.
+    const { defineMinervaConfig } = await import('../vite/index.ts')
+    const headers = { 'origin-agent-cluster': '?0', 'x-permitted-cross-domain-policies': 'all' }
+    vi.spyOn(console, 'warn').mockImplementation(() => undefined)
+    vi.stubGlobal('realConfig', defineMinervaConfig({ profile: profile as 'app', overrides: { server: { headers } } }))
+    write('vite.config.mjs', 'export default globalThis.realConfig')
+    const found = await problems()
+    vi.unstubAllGlobals()
+    expect(found).toEqual(expected.map((name) => expect.stringContaining(name)))
+  })
+
   it("reports pnpm's safety rules when they are missing or weaker", async () => {
     write('pnpm-workspace.yaml', rulesTemplate(packageManagerOf(root)).replace('4320', '60'))
     expect(await problems()).toEqual([expect.stringMatching(/pnpm-workspace\.yaml lacks or weakens minimumReleaseAge\. /)])
