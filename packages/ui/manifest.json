@@ -8675,7 +8675,8 @@
         "paper": "shadow:focus-night",
         "night": "shadow:focus-night"
       },
-      "role": "The focus ring stack on the dark ground."
+      "role": "The focus ring stack on the dark ground.",
+      "internal": true
     },
     {
       "name": "display",
@@ -8956,290 +8957,331 @@
     },
     {
       "name": "paper",
-      "kind": "palette colour, only inside the library",
+      "kind": "palette colour",
       "variable": "--color-paper",
       "value": "#FFFFFF",
-      "role": "The light ground, painted on body."
+      "role": "The light ground, painted on body.",
+      "internal": true
     },
     {
       "name": "card",
-      "kind": "palette colour, only inside the library",
+      "kind": "palette colour",
       "variable": "--color-card",
       "value": "#FFFFFF",
-      "role": "Card fill. A card is told from the ground by its edge, not by its colour."
+      "role": "Card fill. A card is told from the ground by its edge, not by its colour.",
+      "internal": true
     },
     {
       "name": "wash",
-      "kind": "palette colour, only inside the library",
+      "kind": "palette colour",
       "variable": "--color-wash",
       "value": "#F2F2F2",
-      "role": "A quiet surface, such as reporter feedback. shadcn's muted maps here."
+      "role": "A quiet surface, such as reporter feedback. shadcn's muted maps here.",
+      "internal": true
     },
     {
       "name": "ink",
-      "kind": "palette colour, only inside the library",
+      "kind": "palette colour",
       "variable": "--color-ink",
       "value": "#000000",
-      "role": "Headlines, text, edges, the primary button and everything selected."
+      "role": "Headlines, text, edges, the primary button and everything selected.",
+      "internal": true
     },
     {
       "name": "ink-muted",
-      "kind": "palette colour, only inside the library",
+      "kind": "palette colour",
       "variable": "--color-ink-muted",
       "value": "#555555",
-      "role": "Supporting sentences. The one grey allowed to carry running text."
+      "role": "Supporting sentences. The one grey allowed to carry running text.",
+      "internal": true
     },
     {
       "name": "black",
-      "kind": "palette colour, only inside the library",
+      "kind": "palette colour",
       "variable": "--color-black",
       "value": "#000000",
-      "role": "True black. The same on both grounds."
+      "role": "True black. The same on both grounds.",
+      "internal": true
     },
     {
       "name": "white",
-      "kind": "palette colour, only inside the library",
+      "kind": "palette colour",
       "variable": "--color-white",
       "value": "#FFFFFF",
-      "role": "True white. The same on both grounds."
+      "role": "True white. The same on both grounds.",
+      "internal": true
     },
     {
       "name": "rule",
-      "kind": "palette colour, only inside the library",
+      "kind": "palette colour",
       "variable": "--color-rule",
       "value": "rgba(20, 20, 20, 0.15)",
-      "role": "The quiet lines of a grid that would shout in ink, such as the hours of a calendar."
+      "role": "The quiet lines of a grid that would shout in ink, such as the hours of a calendar.",
+      "internal": true
     },
     {
       "name": "slot",
-      "kind": "palette colour, only inside the library",
+      "kind": "palette colour",
       "variable": "--color-slot",
       "value": "#D9D9D9",
-      "role": "The fill for a day with reports in the activity calendar. Never a surface."
+      "role": "The fill for a day with reports in the activity calendar. Never a surface.",
+      "internal": true
     },
     {
       "name": "track",
-      "kind": "palette colour, only inside the library",
+      "kind": "palette colour",
       "variable": "--color-track",
       "value": "#898989",
-      "role": "The track of a switch that is off, and of a slider and a progress bar. Dark enough to be seen, and for the knob on it."
+      "role": "The track of a switch that is off, and of a slider and a progress bar. Dark enough to be seen, and for the knob on it.",
+      "internal": true
     },
     {
       "name": "info",
-      "kind": "palette colour, only inside the library",
+      "kind": "palette colour",
       "variable": "--color-info",
       "value": "#0B4FD8",
-      "role": "Info badges, flags and alerts."
+      "role": "Info badges, flags and alerts.",
+      "internal": true
     },
     {
       "name": "info-wash",
-      "kind": "palette colour, only inside the library",
+      "kind": "palette colour",
       "variable": "--color-info-wash",
       "value": "#E3ECFF",
-      "role": "The fill of an info alert."
+      "role": "The fill of an info alert.",
+      "internal": true
     },
     {
       "name": "warning",
-      "kind": "palette colour, only inside the library",
+      "kind": "palette colour",
       "variable": "--color-warning",
       "value": "#FFC53D",
-      "role": "The fill of a warning badge and the bar of a warning, always with black ink on it. Never text."
+      "role": "The fill of a warning badge and the bar of a warning, always with black ink on it. Never text.",
+      "internal": true
     },
     {
       "name": "marker",
-      "kind": "palette colour, only inside the library",
+      "kind": "palette colour",
       "variable": "--color-marker",
       "value": "#7A4B00",
-      "role": "Warning text, and the code point in a hidden-character marker, on Marker Wash."
+      "role": "Warning text, and the code point in a hidden-character marker, on Marker Wash.",
+      "internal": true
     },
     {
       "name": "marker-wash",
-      "kind": "palette colour, only inside the library",
+      "kind": "palette colour",
       "variable": "--color-marker-wash",
       "value": "#FFF4D6",
-      "role": "The fill of a warning, and the chip behind a hidden-character marker."
+      "role": "The fill of a warning, and the chip behind a hidden-character marker.",
+      "internal": true
     },
     {
       "name": "error",
-      "kind": "palette colour, only inside the library",
+      "kind": "palette colour",
       "variable": "--color-error",
       "value": "#C81E1E",
-      "role": "Form errors, failures, and the action that cannot be undone."
+      "role": "Form errors, failures, and the action that cannot be undone.",
+      "internal": true
     },
     {
       "name": "error-wash",
-      "kind": "palette colour, only inside the library",
+      "kind": "palette colour",
       "variable": "--color-error-wash",
       "value": "#FDE8E8",
-      "role": "The fill of an error alert."
+      "role": "The fill of an error alert.",
+      "internal": true
     },
     {
       "name": "success",
-      "kind": "palette colour, only inside the library",
+      "kind": "palette colour",
       "variable": "--color-success",
       "value": "#14713A",
-      "role": "Something that worked. Never the verdict on an email."
+      "role": "Something that worked. Never the verdict on an email.",
+      "internal": true
     },
     {
       "name": "success-wash",
-      "kind": "palette colour, only inside the library",
+      "kind": "palette colour",
       "variable": "--color-success-wash",
       "value": "#E4F5EA",
-      "role": "The fill of a success alert."
+      "role": "The fill of a success alert.",
+      "internal": true
     },
     {
       "name": "suspicious",
-      "kind": "palette colour, only inside the library",
+      "kind": "palette colour",
       "variable": "--color-suspicious",
       "value": "#6B21C8",
-      "role": "Something that may be an attack. Always beside the word."
+      "role": "Something that may be an attack. Always beside the word.",
+      "internal": true
     },
     {
       "name": "suspicious-wash",
-      "kind": "palette colour, only inside the library",
+      "kind": "palette colour",
       "variable": "--color-suspicious-wash",
       "value": "#F1E8FD",
-      "role": "The fill of a suspicious alert."
+      "role": "The fill of a suspicious alert.",
+      "internal": true
     },
     {
       "name": "quiet",
-      "kind": "palette colour, only inside the library",
+      "kind": "palette colour",
       "variable": "--color-quiet",
       "value": "#E6E6E6",
-      "role": "The fill of what is hovered, and of quiet chips and tracks."
+      "role": "The fill of what is hovered, and of quiet chips and tracks.",
+      "internal": true
     },
     {
       "name": "veil",
-      "kind": "palette colour, only inside the library",
+      "kind": "palette colour",
       "variable": "--color-veil",
       "value": "rgba(0, 0, 0, 0.55)",
-      "role": "Overlay backdrop on the light ground."
+      "role": "Overlay backdrop on the light ground.",
+      "internal": true
     },
     {
       "name": "night",
-      "kind": "palette colour, only inside the library",
+      "kind": "palette colour",
       "variable": "--color-night",
       "value": "#0A0A0A",
-      "role": "The dark ground."
+      "role": "The dark ground.",
+      "internal": true
     },
     {
       "name": "night-card",
-      "kind": "palette colour, only inside the library",
+      "kind": "palette colour",
       "variable": "--color-night-card",
       "value": "#141414",
-      "role": "The card plane on the dark ground."
+      "role": "The card plane on the dark ground.",
+      "internal": true
     },
     {
       "name": "night-bubble",
-      "kind": "palette colour, only inside the library",
+      "kind": "palette colour",
       "variable": "--color-night-bubble",
       "value": "#2A2A2A",
-      "role": "Quiet panels, and the fill of what is hovered on the dark ground."
+      "role": "Quiet panels, and the fill of what is hovered on the dark ground.",
+      "internal": true
     },
     {
       "name": "night-chip",
-      "kind": "palette colour, only inside the library",
+      "kind": "palette colour",
       "variable": "--color-night-chip",
       "value": "#333333",
-      "role": "Quiet chips and tracks on the dark ground."
+      "role": "Quiet chips and tracks on the dark ground.",
+      "internal": true
     },
     {
       "name": "night-border",
-      "kind": "palette colour, only inside the library",
+      "kind": "palette colour",
       "variable": "--color-night-border",
       "value": "#E6E6E6",
-      "role": "The solid line around cards and fields on the dark ground."
+      "role": "The solid line around cards and fields on the dark ground.",
+      "internal": true
     },
     {
       "name": "night-rule",
-      "kind": "palette colour, only inside the library",
+      "kind": "palette colour",
       "variable": "--color-night-rule",
       "value": "rgba(255, 255, 255, 0.2)",
-      "role": "The quiet lines of a grid on the dark ground."
+      "role": "The quiet lines of a grid on the dark ground.",
+      "internal": true
     },
     {
       "name": "night-raised",
-      "kind": "palette colour, only inside the library",
+      "kind": "palette colour",
       "variable": "--color-night-raised",
       "value": "#7A7A7A",
-      "role": "The hard shadow on the dark ground. Darker than the edge, so the two stay apart."
+      "role": "The hard shadow on the dark ground. Darker than the edge, so the two stay apart.",
+      "internal": true
     },
     {
       "name": "night-ink",
-      "kind": "palette colour, only inside the library",
+      "kind": "palette colour",
       "variable": "--color-night-ink",
       "value": "#B3B3B3",
-      "role": "Supporting sentences on the dark ground."
+      "role": "Supporting sentences on the dark ground.",
+      "internal": true
     },
     {
       "name": "night-info",
-      "kind": "palette colour, only inside the library",
+      "kind": "palette colour",
       "variable": "--color-night-info",
       "value": "#7CB0FF",
-      "role": "Info badges, flags and alerts on the dark ground."
+      "role": "Info badges, flags and alerts on the dark ground.",
+      "internal": true
     },
     {
       "name": "night-info-wash",
-      "kind": "palette colour, only inside the library",
+      "kind": "palette colour",
       "variable": "--color-night-info-wash",
       "value": "#12233F",
-      "role": "The fill of an info alert on the dark ground."
+      "role": "The fill of an info alert on the dark ground.",
+      "internal": true
     },
     {
       "name": "night-marker",
-      "kind": "palette colour, only inside the library",
+      "kind": "palette colour",
       "variable": "--color-night-marker",
       "value": "#FFC53D",
-      "role": "Warning text and the hidden-character marker on the dark ground."
+      "role": "Warning text and the hidden-character marker on the dark ground.",
+      "internal": true
     },
     {
       "name": "night-marker-wash",
-      "kind": "palette colour, only inside the library",
+      "kind": "palette colour",
       "variable": "--color-night-marker-wash",
       "value": "#33270A",
-      "role": "The fill of a warning, and the chip behind a hidden-character marker, on the dark ground."
+      "role": "The fill of a warning, and the chip behind a hidden-character marker, on the dark ground.",
+      "internal": true
     },
     {
       "name": "night-error",
-      "kind": "palette colour, only inside the library",
+      "kind": "palette colour",
       "variable": "--color-night-error",
       "value": "#FF7A70",
-      "role": "Form errors, failures and the action that cannot be undone, on the dark ground."
+      "role": "Form errors, failures and the action that cannot be undone, on the dark ground.",
+      "internal": true
     },
     {
       "name": "night-error-wash",
-      "kind": "palette colour, only inside the library",
+      "kind": "palette colour",
       "variable": "--color-night-error-wash",
       "value": "#3A1614",
-      "role": "The fill of an error alert on the dark ground."
+      "role": "The fill of an error alert on the dark ground.",
+      "internal": true
     },
     {
       "name": "night-success",
-      "kind": "palette colour, only inside the library",
+      "kind": "palette colour",
       "variable": "--color-night-success",
       "value": "#5FD68A",
-      "role": "Something that worked, on the dark ground."
+      "role": "Something that worked, on the dark ground.",
+      "internal": true
     },
     {
       "name": "night-success-wash",
-      "kind": "palette colour, only inside the library",
+      "kind": "palette colour",
       "variable": "--color-night-success-wash",
       "value": "#10301D",
-      "role": "The fill of a success alert on the dark ground."
+      "role": "The fill of a success alert on the dark ground.",
+      "internal": true
     },
     {
       "name": "night-suspicious",
-      "kind": "palette colour, only inside the library",
+      "kind": "palette colour",
       "variable": "--color-night-suspicious",
       "value": "#C79BFF",
-      "role": "Something that may be an attack, on the dark ground."
+      "role": "Something that may be an attack, on the dark ground.",
+      "internal": true
     },
     {
       "name": "night-suspicious-wash",
-      "kind": "palette colour, only inside the library",
+      "kind": "palette colour",
       "variable": "--color-night-suspicious-wash",
       "value": "#291A3D",
-      "role": "The fill of a suspicious alert on the dark ground."
+      "role": "The fill of a suspicious alert on the dark ground.",
+      "internal": true
     }
   ]
 }

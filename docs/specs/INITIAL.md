@@ -865,7 +865,7 @@ If a budget proves wrong after an honest attempt, report the measured number and
 ## 13. Versioning and release
 
 - Semantic versioning, with one file of release notes for each version in `docs/releases/` ([ADR 0036](../adr/0036-release-notes-and-tags.md)). Below 1.0, breaking changes go in a minor version with a migration note. From 1.0.0 on, every change to the package is a release.
-- Breaking changes include: a removed export, a renamed token, a stricter header, a raised peer range.
+- Breaking changes include: a removed export, a renamed token, a stricter header, a raised peer range. What is promised, and what is not: [ADR 0057](../adr/0057-what-is-public.md).
 
 **Release flow (GitHub Actions):**
 
