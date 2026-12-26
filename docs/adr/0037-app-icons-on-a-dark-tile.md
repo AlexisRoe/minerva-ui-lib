@@ -1,6 +1,6 @@
 # 0037. App icons show the white owl on a dark tile
 
-- **Status:** Accepted
+- **Status:** Accepted. The colour of the tile is changed by [0044](0044-bold-black-and-white.md)
 - **Date:** 2026-12-24
 - **Decided by:** Owner, 24 December 2026, after seeing the icons on the new Storybook page
 - **Related:** spec section 6.6, [0014](0014-final-logo-in-assets.md), [0017](0017-favicon-dark-mode-switch.md)

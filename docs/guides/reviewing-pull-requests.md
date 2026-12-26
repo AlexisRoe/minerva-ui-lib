@@ -66,7 +66,7 @@ Skip the groups the change does not touch.
 **Components**
 
 - Hard-coded English instead of the `ui` namespace, also in `aria-label`.
-- Colours or sizes that are not semantic tokens, such as `bg-ink`, `#242424` or `p-[13px]`.
+- Colours or sizes that are not semantic tokens, such as `bg-ink`, `#000000` or `p-[13px]`.
 - Keyboard, focus and the name a screen reader reads.
 - Names or behaviour that differ from shadcn without a reason.
 

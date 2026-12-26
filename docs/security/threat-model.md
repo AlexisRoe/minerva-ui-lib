@@ -1,7 +1,7 @@
 # Threat model: minerva-ui-lib
 
-- **Status:** Updated for Phase 8, ready for the owner's review
-- **Date:** 2026-12-24
+- **Status:** Kept up to date with each change that touches it
+- **Date:** 2026-12-26
 - **Scope:** the npm package `minerva-ui-lib`, its build and release, the Storybook site at https://minerva-ui.mnrv.cc, and the apps it scaffolds with `init`
 - **Sources:** `docs/specs/INITIAL.md` section 8.1 (the starting table), `docs/design/MISSION.md` principles 1 and 2, `SECURITY.md`
 - **Update this file** when a change adds untrusted input, a header, a dependency, a permission, a workflow, or anything that stores or shows data about a person. Spec template section 7 points here.
