@@ -29,6 +29,8 @@ export const InSentence = meta.story({
     const explanation = await screen.findByRole('dialog', { name: 'domain' })
     await expect(explanation).toHaveAccessibleDescription(/^The end of an address/)
     await expect(word).toHaveAttribute('aria-expanded', 'true')
+    // While it fades in, the check for accessibility would take the page behind it for the one in use.
+    await waitFor(() => expect(getComputedStyle(explanation).opacity).toBe('1'))
   },
 })
 
