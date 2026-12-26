@@ -97,6 +97,8 @@ dist/components/dropdown-menu.d.mts
 dist/components/dropdown-menu.mjs
 dist/components/empty-state.d.mts
 dist/components/empty-state.mjs
+dist/components/event-list.d.mts
+dist/components/event-list.mjs
 dist/components/field.d.mts
 dist/components/field.mjs
 dist/components/file-input.d.mts
@@ -424,6 +426,7 @@ docs/components/drawer.md
 docs/components/dropdown-menu.md
 docs/components/email-summary-card.md
 docs/components/empty-state.md
+docs/components/event-list.md
 docs/components/eyebrow-pill.md
 docs/components/feature-card.md
 docs/components/field.md

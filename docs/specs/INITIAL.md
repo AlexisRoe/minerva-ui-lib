@@ -303,7 +303,7 @@ Two points differ from the original, because the platform moved on: `ref` is a n
 | Forms | Field, Label, Input, InputGroup, Textarea, Select, Combobox, Checkbox, RadioGroup, Switch, Slider, NumberField, SearchField, FileInput, Calendar, DatePicker, DateRangePicker, DateTimePicker |
 | Overlays | Dialog (default and alert), Drawer (all four sides), Popover, Term, Tooltip, DropdownMenu, ContextMenu, Toast |
 | Navigation | Link, Breadcrumb, PageContents, Tabs, Pagination, NavigationMenu, Sidebar, SkipLink |
-| Data | Table (markup and style only), Badge, Avatar, Card, DescriptionList, EmptyState |
+| Data | Table (markup and style only), Badge, Avatar, Card, DescriptionList, EventList, EmptyState |
 | Feedback | Alert, Progress, Spinner, Skeleton |
 | Conversation | Message, Bubble |
 | Layout | Accordion, Collapsible, Separator, ScrollArea, Stack, Container, Section |
