@@ -1,8 +1,8 @@
 # 0056. Variation selectors pass only where Unicode knows them, and one character holds sixteen code points
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-26
-- **Decided by:** Open. The owner decides, with the pull request for [#138](https://github.com/AlexisRoe/minerva-ui-lib/issues/138)
+- **Decided by:** The owner, 26 December 2026, with the pull request for [#138](https://github.com/AlexisRoe/minerva-ui-lib/issues/138)
 - **Related:** [0025](0025-amber-hidden-character-marker.md), [0026](0026-frontend-renders-backend-judges.md), [0052](0052-only-the-lines-in-view.md), [0055](0055-the-browser-knows-the-emoji.md), threat model TM1. Changes what 0055 says about a selector alone
 
 ## Context
@@ -67,6 +67,7 @@ Unicode also lists selectors for mathematics, East Asian punctuation, and old sc
 - **Worse:** a hidden character inside a letter now counts by itself, so a text with many of them is cut earlier. A selector that some app adds to an emoji without need gets a marker.
 - **Worse:** a mark too many is called "broken character", the closest words we have.
 - **Security and privacy:** closes both gaps. **What can still be hidden:** one selector after each character that allows it. A Chinese character can carry about 5 bits this way, so 300 of them carry some 190 bytes, and nobody sees it, also because fonts without the shape draw nothing different. An emoji carries less than 2 bits, a Mongolian letter little more. Visible characters can carry a message as well, such as different kinds of spaces or look-alike letters. Finding that is the backend's job (ADR 0026). Up to 15 accents on a letter can still reach over the lines beside it. Nothing is stored or sent.
+- **Accepted by the owner with this:** the room that is left, "broken character" for a mark too many, markers for the selectors of mathematics and old scripts, and that a long domain in plain letters is never cut.
 - **Follow-up work:** none.
 
 ## Evidence
