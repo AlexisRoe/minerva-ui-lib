@@ -6,7 +6,7 @@ minerva-ui-lib is released under the MIT licence (see `LICENSE`). It includes th
 
 The font is licensed under the SIL Open Font License, Version 1.1. The full licence text ships beside it in the package's `fonts/` folder.
 
-The package ships a modified version: subset to Latin and Latin Extended, converted to woff2, limited to weights 400 to 700 ([ADR 0020](docs/adr/0020-font-subsetting-in-a-separate-project.md)). The licence names no Reserved Font Name, so the family name is kept.
+The package ships a modified version: subset to Latin and Latin Extended, converted to woff2, limited to weights 400 to 700 ([ADR 0020](https://github.com/AlexisRoe/minerva-ui-lib/blob/main/docs/adr/0020-font-subsetting-in-a-separate-project.md)). The licence names no Reserved Font Name, so the family name is kept.
 
 | Font | Copyright | Source | Licence file in the package |
 | --- | --- | --- | --- |
@@ -16,7 +16,7 @@ The package ships a modified version: subset to Latin and Latin Extended, conver
 
 | Material | Origin | Licence |
 | --- | --- | --- |
-| Minerva logo, mark and app icons (`packages/ui/assets/logo/`) | The owner's own work, designed with AI assistance (Claude, reviewed in Gemini). Copyright as in `LICENSE`. | MIT, the same licence as the code ([ADR 0015](docs/adr/0015-logo-under-mit.md)) |
+| Minerva logo, mark and app icons (`packages/ui/assets/logo/`) | The owner's own work, designed with AI assistance (Claude, reviewed in Gemini). Copyright as in `LICENSE`. | MIT, the same licence as the code ([ADR 0015](https://github.com/AlexisRoe/minerva-ui-lib/blob/main/docs/adr/0015-logo-under-mit.md)) |
 
 Interface icons come from Lucide, through the `lucide-react` dependency, which ships its own licence (ISC, Copyright (c) 2026 Lucide Icons and Contributors). These are in use:
 
