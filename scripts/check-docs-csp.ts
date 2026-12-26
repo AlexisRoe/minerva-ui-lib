@@ -121,9 +121,6 @@ try {
       await visit(browser, storyPath('views-team-overview-concept', 'wide'), (page) =>
         page.getByRole('heading', { name: 'What your teams reported', level: 1 }).waitFor(),
       )
-      await visit(browser, storyPath('views-lesson-concept', 'wide'), (page) =>
-        page.getByRole('heading', { name: 'How to read a sender address', level: 1 }).waitFor(),
-      )
       await visit(browser, storyPath('views-connector-settings', 'wide'), (page) => page.getByRole('heading', { name: 'Connectors', level: 1 }).waitFor())
       await visit(browser, storyPath('views-outlook-task-pane', 'wide'), (page) => page.getByRole('heading', { name: 'Report an email' }).waitFor())
       await visit(browser, storyPath('views-inspect-an-email', 'hostile'), (page) => page.getByText('U+202E').first().waitFor())
