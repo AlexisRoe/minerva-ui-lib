@@ -79,8 +79,10 @@ describe('an emoji that Unicode recommends', () => {
   it('stays whole for each one of the official list', () => {
     expect(recommended).toHaveLength(3953)
     expect(recommended.filter((emoji) => hidden(emoji).length > 0 || hiddenCharacters(emoji).length > 0)).toEqual([])
-    const text = recommended.join('')
-    expect(tokenize(text)).toEqual([{ kind: 'text', offset: 0, value: text }])
+    for (let start = 0; start < recommended.length; start += 500) {
+      const text = recommended.slice(start, start + 500).join('')
+      expect(tokenize(text)).toEqual([{ kind: 'text', offset: 0, value: text }])
+    }
   })
 })
 
@@ -165,6 +167,13 @@ describe('everything else beside an emoji keeps its marker', () => {
     expect(hiddenCharacters(`1${VS16}\u20E3`)).toEqual([])
   })
 
+  it('marks every joiner once a text has more joined emoji than people write', () => {
+    // Safari is slow at looking one up, and an attacker decides how many there are.
+    expect(hidden(TECHNOLOGIST.repeat(1000))).toEqual([])
+    const more = hidden(TECHNOLOGIST.repeat(1003))
+    expect(more).toEqual([ZWJ, ZWJ, ZWJ])
+  })
+
   it('reads 100,000 hostile characters without stopping the page', () => {
     const start = performance.now()
     for (const unit of [ZWJ, `${WOMAN}${ZWJ}`, `${BLACK_FLAG}${tags('gbeng')}`, tags('a'), `\u2764${VS16}${ZWJ}`, '\uD83D']) {
@@ -190,7 +199,8 @@ describe('cutting a text', () => {
 
   it('leaves each emoji of the list whole or out', () => {
     for (const emoji of recommended) {
-      expect(shorten(`a${emoji}b`, 2).text).toBe(`a${emoji}`)
+      // After a line break, because a skin tone alone would join a letter.
+      expect(shorten(`\n${emoji}b`, 2).text).toBe(`\n${emoji}`)
       expect(hidden(keepStart(`a${emoji}b`, emoji.length))).toEqual([])
     }
   })
