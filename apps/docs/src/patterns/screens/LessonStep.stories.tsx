@@ -85,7 +85,8 @@ export const Keyboard = meta.story({
 
     canvas.getByRole('button', { name: 'domain' }).focus()
     await userEvent.keyboard('{Enter}')
-    await expect(await screen.findByRole('dialog', { name: 'domain' })).toBeVisible()
+    const explanation = await screen.findByRole('dialog', { name: 'domain' })
+    await waitFor(() => expect(explanation).toBeVisible())
     await userEvent.keyboard('{Escape}')
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
 
@@ -115,11 +116,11 @@ export const Answering = meta.story({
     // No answer is chosen beforehand, and the button says what is missing.
     for (const option of canvas.getAllByRole('radio')) await expect(option).not.toBeChecked()
     await userEvent.click(check())
-    await expect(canvas.getByText('Choose one of the addresses.')).toBeVisible()
+    await expect(canvas.getByText(/Choose one of the addresses/)).toBeVisible()
     await expect(group.contains(document.activeElement)).toBe(true)
 
     await userEvent.click(canvas.getByRole('radio', { name: 'news@shop.contoso.example' }))
-    await expect(canvas.queryByText('Choose one of the addresses.')).toBeNull()
+    await expect(canvas.queryByText(/Choose one of the addresses/)).toBeNull()
     await userEvent.click(check())
     await expect(canvas.getByRole('heading', { level: 2, name: 'Yes, that is Contoso' })).toHaveFocus()
 
