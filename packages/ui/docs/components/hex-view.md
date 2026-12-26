@@ -24,20 +24,29 @@ import { HexView } from 'minerva-ui-lib/security'
 <HexView fileName={attachment.name} bytes={attachment.bytes} />
 ```
 
-For a file that is too large to load whole, give it a `source` in place of `bytes`. It asks for one page at a time:
+That needs the whole file in memory. With a `source` in place of `bytes`, the view asks for one page at a time, for a file of any size.
+
+**From your backend,** which has to [answer requests for a part](../guides/security.md#the-bytes-of-an-attachment):
 
 ```tsx
-import { type ByteSource, HexView } from 'minerva-ui-lib/security'
+import { fromUrl, HexView } from 'minerva-ui-lib/security'
 
-const source: ByteSource = useMemo(
-  () => ({ size: attachment.size, read: (offset, length, signal) => readAttachment(attachment.id, offset, length, signal) }),
-  [attachment.id, attachment.size],
-)
+const source = useMemo(() => fromUrl(`/api/attachments/${attachment.id}`, attachment.size), [attachment.id, attachment.size])
 
 <HexView fileName={attachment.name} source={source} />
 ```
 
-`readAttachment` is your own function. It asks your backend for `length` bytes from `offset` on and gives them back as a `Uint8Array`.
+**From the device,** such as a file picked with `FileInput`. Nothing is sent anywhere:
+
+```tsx
+import { fromBlob, HexView } from 'minerva-ui-lib/security'
+
+const source = useMemo(() => fromBlob(file), [file])
+
+<HexView fileName={file.name} source={source} />
+```
+
+`useMemo` keeps the source between renders. Without it, every render opens the file again.
 
 ## Parts, props and states
 
@@ -69,12 +78,47 @@ const source: ByteSource = useMemo(
 | `size` | `number`, optional | How many bytes the file has. Without it, the file ends with the first answer that is not full |
 | `read` | `(offset, length, signal) => Promise<Uint8Array>` | Gives `length` bytes from `offset` on. Pass `signal` on, so that the request is cancelled when people go on |
 
+- **You rarely write one yourself:** `fromUrl` and `fromBlob` make one.
 - **Keep the same object between renders,** with `useMemo` or outside the component. A new one each time loads the page again each time.
 - **What is requested:** only the page in view. The last eight pages stay in memory, so going back asks for nothing. A late answer never shows.
 - **While a page loads,** the rows stay and are empty.
 - **If `read` fails,** the view says "These bytes could not be loaded." and offers "Try again". It does not show or log the error. Log it in `read` if you need it, without the address of the file.
 - **An answer of the wrong length** is refused: one that is too long, and with a known `size` also one that is too short.
-- **A request that never ends** loads forever. Give it a time limit in `read`.
+- **A request that never ends** loads forever. Give it a time limit in your own `read`.
+
+### fromUrl(url, size)
+
+| Argument | Type | What it does |
+| --- | --- | --- |
+| `url` | `string` | The address of the file in your app: a path such as `/api/attachments/42`, or the full address. Use a number or an id, not the name of the file |
+| `size` | `number`, optional | How many bytes the file has. People then see the size, and a file of another size is refused |
+
+- **Your own app only.** Another host or port, `//host`, a name and password, or anything but a path or a web address raises an error. So does `api/files` without the first slash. A redirect is not followed.
+- **Never the whole file.** If the server ignores the request for a part, `fromUrl` hangs up before it reads the content.
+- **Only the bytes asked for.** Another part, too many or too few bytes, compressed bytes and several parts in one answer are refused.
+- **Nothing stays in the browser.** It asks with `cache: 'no-store'`.
+- **It gives up after 30 seconds.** People can try again.
+- **If the size of the file changes,** later answers are refused, so that two versions never mix. Make a new source for the new version.
+
+`HexView` tells people only that the bytes could not be loaded. To react to the reason, such as 401 after the session has ended, look at `status` of the error. The error never names the address:
+
+```tsx
+import { type ByteSource, fromUrl } from 'minerva-ui-lib/security'
+
+const source = useMemo(() => {
+  const file = fromUrl(`/api/attachments/${attachment.id}`, attachment.size)
+  const read: ByteSource['read'] = (offset, length, signal) =>
+    file.read(offset, length, signal).catch((error) => {
+      if (error.status === 401) signIn()
+      throw error
+    })
+  return { ...file, read }
+}, [attachment.id, attachment.size])
+```
+
+### fromBlob(file)
+
+Takes a `File` or another `Blob`. It reads only the page in view from the device, so the file may be larger than the memory.
 
 State attributes: `aria-selected` on a chosen byte, and `data-offset` on each.
 
