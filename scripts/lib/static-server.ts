@@ -97,8 +97,16 @@ export async function serveStatic(root: string, headers: (path: string) => Recor
       return
     }
     const body = await handle.readFile().finally(() => handle.close())
-    res.writeHead(200, { 'Content-Type': TYPES[extname(file)] ?? 'application/octet-stream', ...headers(path) })
-    res.end(body)
+    const known = { 'Content-Type': TYPES[extname(file)] ?? 'application/octet-stream', ...headers(path) }
+    // One part of a file, as `fromUrl` asks for it. A page of the app is always sent whole, as most servers do.
+    const [, from, to] = (extname(file) === '.html' ? null : /^bytes=(\d+)-(\d+)$/.exec(req.headers.range ?? '')) ?? []
+    if (from === undefined || to === undefined) {
+      res.writeHead(200, known).end(body)
+      return
+    }
+    const part = body.subarray(Number(from), Number(to) + 1)
+    if (part.length === 0) res.writeHead(416, { ...known, 'Content-Range': `bytes */${body.length}` }).end()
+    else res.writeHead(206, { ...known, 'Content-Range': `bytes ${from}-${Number(from) + part.length - 1}/${body.length}` }).end(part)
   })
   await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve))
   const { port } = server.address() as AddressInfo

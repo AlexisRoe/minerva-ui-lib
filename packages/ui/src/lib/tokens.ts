@@ -280,6 +280,8 @@ export interface SemanticToken {
   readonly night: string
   /** What it is for. */
   readonly role: string
+  /** Only for the library. Apps get no promise that it stays (ADR 0057). */
+  readonly internal?: true
 }
 
 /**
@@ -352,7 +354,7 @@ export const semantic: readonly SemanticToken[] = [
   { name: 'secondary-on-card', paper: 'quiet', night: 'night-chip', role: 'The quiet fill of chips and tracks.' },
   { name: 'day-reports', paper: 'slot', night: 'night-chip', role: 'A day with reports in the activity calendar.' },
   { name: 'toggle-track', paper: 'track', night: 'track', role: 'The track of a switch that is off, and of a slider, a progress bar and a meter.' },
-  { name: 'focus-ring-night', paper: 'shadow:focus-night', night: 'shadow:focus-night', role: 'The focus ring stack on the dark ground.' },
+  { name: 'focus-ring-night', paper: 'shadow:focus-night', night: 'shadow:focus-night', role: 'The focus ring stack on the dark ground.', internal: true },
 ]
 
 /*

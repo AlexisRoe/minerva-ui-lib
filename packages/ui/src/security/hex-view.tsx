@@ -15,7 +15,7 @@ import { UntrustedText } from './untrusted-text.tsx'
  * and warns of nothing, because the backend judges (ADR 0026). The plan is docs/specs/0004-hex-view.md.
  */
 
-/** Where `HexView` gets the bytes of a file, one page at a time. */
+/** Where `HexView` gets the bytes of a file, one page at a time. `fromUrl` and `fromBlob` make one. */
 export interface ByteSource {
   /** How many bytes the file has. Leave it out if you don't know: then the file ends with the first answer that is not full. */
   size?: number | undefined

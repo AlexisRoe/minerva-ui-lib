@@ -53,6 +53,8 @@ export interface ManifestToken {
   class?: string
   value: string | { paper: string; night: string }
   role: string
+  /** Only for the library. It may change in any release (ADR 0057). */
+  internal?: true
 }
 
 /** The text of one section of a page, without its heading. */
@@ -195,6 +197,7 @@ export function tokens(): ManifestToken[] {
       class: names[kind],
       value: { paper: token.paper, night: token.night },
       role: plain(token.role),
+      ...(token.internal ? { internal: true as const } : {}),
     }
   })
   return [
@@ -213,7 +216,7 @@ export function tokens(): ManifestToken[] {
     ...scalar('shadow', shadows, 'shadow-', (name) => `shadow-${name}`),
     ...scalar('letter spacing', tracking, 'tracking-', (name) => `tracking-${name}`),
     ...scalar('spacing', spacing, ''),
-    ...scalar('palette colour, only inside the library', colors, 'color-'),
+    ...scalar('palette colour', colors, 'color-').map((token) => ({ ...token, internal: true as const })),
   ]
 }
 

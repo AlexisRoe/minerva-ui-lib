@@ -111,7 +111,7 @@ async function useTheApp(page: Page): Promise<void> {
     .getByText(/Copied|Could not copy/)
     .waitFor()
 
-  // HexView: chosen and copied with real keys, in every browser. The numbers come from the data.
+  // HexView: chosen and copied with real keys, in every browser. The numbers come from the server, through `fromUrl`.
   await page.evaluate(() => {
     addEventListener('copy', (event) => {
       document.documentElement.dataset.copied = event.clipboardData?.getData('text/plain') ?? ''
@@ -129,6 +129,11 @@ async function useTheApp(page: Page): Promise<void> {
   await page.waitForFunction(() => document.activeElement?.getAttribute('aria-label')?.startsWith('02,'))
   const place = await page.evaluate(() => (document.activeElement as HTMLElement).dataset.offset)
   if (place !== '258') throw new Error(`HexView went to byte ${place}.`)
+  // `fromUrl` refuses a server that sends a whole file, and `fromBlob` reads a file of the device.
+  const wrong = page.getByRole('region', { name: 'no-attachment.pdf' })
+  await wrong.getByRole('button', { name: 'Try again' }).waitFor()
+  if ((await wrong.getByRole('gridcell').count()) > 0) throw new Error('fromUrl showed a whole file.')
+  await page.getByRole('region', { name: 'archive.zip' }).getByRole('gridcell', { name: '50, character P' }).waitFor()
 
   if ((await page.getByRole('link', { name: 'Back to the list' }).getAttribute('href')) !== '/') throw new Error('safeRedirectPath did not fall back to "/".')
 
