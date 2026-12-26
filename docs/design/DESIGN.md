@@ -534,7 +534,7 @@ Work in this order. Each step only adds what the one before could not say.
 | A process | `WorkflowSteps`, or numbers in the headline face |
 | Data | `Table`, with states as `Badge` and values in Roboto Mono |
 
-Whole screens to start from are in Storybook under **Examples** and **Views**.
+Whole screens to start from are in Storybook under **Patterns / Screens**, **Examples** and **Views**.
 
 ## Pictures and logo
 
