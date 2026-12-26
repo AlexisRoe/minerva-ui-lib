@@ -1,12 +1,12 @@
 import type { ComponentProps, ReactElement } from 'react'
 import { useTranslation } from 'react-i18next'
 import { cn } from '../lib/cn.ts'
-import { shorten } from './characters.ts'
+import { cutNote, shorten, shortenDomain } from './characters.ts'
 import { analyseEmailAddress } from './email-address.ts'
 import { MarkedText } from './marked-text.tsx'
 import { Note } from './note.tsx'
 
-/** Characters before the @ that are kept. The domain is never cut. */
+/** Characters before the @ that are kept. A domain that can exist is never cut. */
 export const UNTRUSTED_EMAIL_ADDRESS_MAX_LENGTH = 200
 
 /** Every prop of `<span>`, except `children`, `dangerouslySetInnerHTML` and `dir`, and these. */
@@ -14,7 +14,8 @@ export type UntrustedEmailAddressProps = Omit<ComponentProps<'span'>, 'children'
   /** The email address from the untrusted source, exactly as it arrived, without a display name. */
   address: string
   /**
-   * How many characters before the @ to show. The domain is never cut.
+   * How many characters before the @ to show. The domain is never cut, unless it has
+   * hidden or foreign characters and is longer than any real one. Then its last 253 are shown.
    * @default 200
    */
   maxLength?: number | undefined
@@ -42,6 +43,8 @@ export function UntrustedEmailAddress(props: UntrustedEmailAddressProps): ReactE
   const { t } = useTranslation('ui')
   const { local, domain, punycode } = analyseEmailAddress(typeof address === 'string' ? address : String(address ?? ''))
   const short = shorten(local, maxLength)
+  const shortDomain = shortenDomain(domain)
+  const cut = cutNote([short, shortDomain])
   return (
     <span
       data-slot="untrusted-email-address"
@@ -56,12 +59,13 @@ export function UntrustedEmailAddress(props: UntrustedEmailAddressProps): ReactE
         </bdi>
         {short.truncated && <span aria-hidden="true">…@</span>}
         <span data-slot="untrusted-email-address-domain">
-          <MarkedText text={domain} />
+          {shortDomain.truncated && <span aria-hidden="true">…</span>}
+          <MarkedText text={shortDomain.text} />
         </span>
       </bdi>
-      {short.truncated && (
+      {cut && (
         <span data-slot="untrusted-text-truncated" className="font-body text-caption text-muted-foreground">
-          {t('security.truncated', { shown: short.shown, total: short.total })}
+          {t('security.truncated', cut)}
         </span>
       )}
       {punycode && <Note slot="untrusted-email-address-note">{t('security.url.punycode')}</Note>}

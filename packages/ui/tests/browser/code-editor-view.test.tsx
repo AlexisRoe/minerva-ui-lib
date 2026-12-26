@@ -18,6 +18,9 @@ const COUNT = 10_000
 /** A technologist with a skin tone, and the flag of England: one character for a reader, 7 and 14 UTF-16 units. */
 const TECHNOLOGIST = ['👩🏽', '💻'].join('\u200D')
 const ENGLAND = `\u{1F3F4}${Array.from('gbeng', (letter) => String.fromCodePoint(0xe0000 + letter.charCodeAt(0))).join('')}\u{E007F}`
+const ACUTE = '\u0301'
+/** Picks the shape of a Chinese character in a name. After anything else it has a marker. */
+const SELECTOR = '\u{E0100}'
 /** Every seventh line is long enough to wrap, so the heights differ. */
 const long = Array.from({ length: COUNT }, (_, index) => `entry ${index + 1}${index % 7 === 0 ? ' and more words'.repeat(12) : ''}`)
 
@@ -225,6 +228,48 @@ describe('a long line of emoji', () => {
   })
 })
 
+describe('a letter that never ends', () => {
+  it.each([
+    ['joiners', '\u200D'],
+    ['accents', ACUTE],
+    ['selectors', SELECTOR],
+  ])('opens in steps like every long line: %s', async (_name, char) => {
+    const total = 6001
+    show({ lines: [`a${char.repeat(total - 1)}END`, 'next line'] })
+    const more = page.getByRole('button', { name: 'Show more (1)' })
+    const markers = (): number => textOf(1).querySelectorAll('[data-slot="untrusted-marker"]').length
+    await expect.element(page.getByText(/^Shortened/)).toBeVisible()
+    expect(page.getByText(/^Shortened/).elements()).toHaveLength(1)
+    expect(markers()).toBeLessThan(300)
+    // A letter with 15 accents is higher than the line, but it cannot cover the page.
+    expect(row(1)?.getBoundingClientRect().height).toBeLessThan(2000)
+    while (more.elements().length > 0) await userEvent.click(more)
+    expect(textOf(1).textContent).toMatch(/END$/)
+    expect(markers()).toBe(total - 1 - (char === ACUTE ? 15 : 0))
+    const end = textOf(1).lastElementChild?.firstChild as Node
+    select(end, 0, textOf(2).firstChild?.firstChild as Node, 4)
+    expect(copied()).toBe('END\nnext')
+  })
+
+  it('is found by the search, with the words after it', async () => {
+    const lines = [...long]
+    lines[8000] = `a${ACUTE.repeat(400)}${SELECTOR.repeat(400)} needle ${'y'.repeat(9000)}`
+    show({ lines })
+    await userEvent.fill(page.getByRole('searchbox'), 'needle')
+    await expect.poll(() => row(8001)?.textContent ?? '').toContain('needle')
+    await expect.element(page.getByText('Line 8001, 1 of 1')).toBeVisible()
+    // The words are in view, although the line is higher than the box.
+    await expect
+      .poll(() => {
+        const token = [...textOf(8001).children].find((child) => child.textContent.includes('needle'))
+        const top = token?.getBoundingClientRect().top ?? -1
+        const frame = box().getBoundingClientRect()
+        return top >= frame.top - 1 && top < frame.bottom
+      })
+      .toBe(true)
+  })
+})
+
 describe('copying', () => {
   it('leaves the numbers out of a selection', async () => {
     show({ lines: ['From: a@example.com', '  folded', 'To: b@example.org'], markedLines: [2] })
@@ -257,6 +302,35 @@ describe('copying', () => {
     // Browsers select an emoji whole. Should one end inside, the joiner is written out.
     select(before.firstChild as Node, 1, before.firstChild as Node, 1 + TECHNOLOGIST.length - 2)
     expect(copied()).toBe(`\u{1F469}\u{1F3FD}${'[U+200D]'}`)
+  })
+
+  it('finds its place after selectors and accents that have markers, and after those that have none', async () => {
+    const name = `\u845B${SELECTOR}`
+    show({ lines: [`a${SELECTOR}\uFE0Fb${name}${SELECTOR}c${ACUTE.repeat(17)}d`] })
+    await frames()
+    const tokens = [...textOf(1).children]
+    expect(tokens.map((token) => (token.matches('[data-slot="untrusted-marker"]') ? 'marker' : token.textContent))).toEqual([
+      'a',
+      'marker',
+      'marker',
+      `b${name}`,
+      'marker',
+      `c${ACUTE.repeat(15)}`,
+      'marker',
+      'marker',
+      'd',
+    ])
+    const text = (index: number): Node => tokens[index]?.firstChild as Node
+    const [SEEN, ACCENTS] = [`[U+E0100]`, '[U+0301]'.repeat(2)]
+    select(text(0), 0, text(8), 1)
+    expect(copied()).toBe(`a${SEEN}[U+FE0F]b${name}${SEEN}c${ACUTE.repeat(15)}${ACCENTS}d`)
+    select(text(3), 1, text(5), 1)
+    expect(copied()).toBe(`${name}${SEEN}c`)
+    // From inside the accents: those after them still have their markers.
+    select(text(5), 10, text(8), 1)
+    expect(copied()).toBe(`${ACUTE.repeat(6)}${ACCENTS}d`)
+    select(text(8), 0, text(8), 1)
+    expect(copied()).toBe('d')
   })
 
   it('has every line between two that are far apart, also those not in the page', async () => {

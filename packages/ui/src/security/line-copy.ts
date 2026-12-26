@@ -102,11 +102,11 @@ function selectedText(list: HTMLElement, lines: readonly string[]): string | 'pa
   const start = placeOf(list, lines, range.startContainer, range.startOffset)
   const end = placeOf(list, lines, range.endContainer, range.endOffset)
   if (!start || !end) return 'partly'
-  if (start.index === end.index) return asSeen((lines[start.index] ?? '').slice(start.offset, end.offset))
+  if (start.index === end.index) return asSeen(lines[start.index] ?? '', start.offset, end.offset)
   return [
-    asSeen((lines[start.index] ?? '').slice(start.offset)),
-    ...lines.slice(start.index + 1, end.index).map(asSeen),
-    asSeen((lines[end.index] ?? '').slice(0, end.offset)),
+    asSeen(lines[start.index] ?? '', start.offset),
+    ...lines.slice(start.index + 1, end.index).map((line) => asSeen(line)),
+    asSeen(lines[end.index] ?? '', 0, end.offset),
   ].join('\n')
 }
 

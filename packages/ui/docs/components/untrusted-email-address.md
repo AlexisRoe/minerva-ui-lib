@@ -29,7 +29,7 @@ import { UntrustedEmailAddress } from 'minerva-ui-lib/security'
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
 | `address` | `string` | required | The email address from the untrusted source, exactly as it arrived, without a display name. |
-| `maxLength` | `number` | `200` | How many characters before the @ to show. The domain is never cut. |
+| `maxLength` | `number` | `200` | How many characters before the @ to show. The domain is never cut, unless it has hidden or foreign characters and is longer than any real one. Then its last 253 are shown. |
 | `className` | `string` | | Layout and type size, such as `text-label`. |
 
 <!-- /props -->
@@ -39,7 +39,8 @@ Every other `<span>` prop is passed on, except `children`, `dangerouslySetInnerH
 What it shows:
 
 - **Punycode** for a non-ASCII domain, with the note "International address, shown in its coded form (Punycode)."
-- **Hidden characters** as markers, as in `UntrustedText`.
+- **Hidden characters** as markers, as in `UntrustedText`. In the domain also a variation selector that would be harmless in a text, because it does not belong there.
+- **A very long address:** the part before the @ is cut at `maxLength`. A domain with hidden characters or a coded form is cut only if it is longer than 253 characters, which no real one is. Its end stays, because that says whose it is. The note counts the parts that were cut.
 - **A letter no domain may contain** as its code point, such as `[U+0430]`.
 
 State attribute on the root: `data-punycode`.
