@@ -67,6 +67,10 @@ export const uiEs: UiStrings & { readonly activityCalendar: { readonly reports_m
     clear: 'Borrar',
     open: 'Mostrar opciones',
   },
+  copyButton: {
+    copied: 'Copiado.',
+    failed: 'No se ha copiado. Selecciona el texto y cópialo.',
+  },
   datePicker: {
     open: 'Elegir una fecha',
     change: 'Cambiar la fecha, {{date}}',

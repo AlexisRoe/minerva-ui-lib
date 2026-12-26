@@ -1260,6 +1260,11 @@
               "description": "Breaks long lines instead of scrolling sideways. For text that people check, where nothing may be hidden at the edge."
             },
             {
+              "name": "action",
+              "type": "ReactNode",
+              "description": "Stands below the lines, outside the grey box: a `CopyButton` for the same text. Not for lines from an email, because it would copy working addresses."
+            },
+            {
               "name": "className",
               "type": "string or function of state",
               "description": "Layout only, such as a height: `h-48`."
@@ -2043,6 +2048,87 @@
       "dataAttributes": [],
       "docs": "docs/components/context-menu.md",
       "storybook": "https://minerva-ui.mnrv.cc/?path=/docs/components-contextmenu--docs"
+    },
+    {
+      "name": "CopyButton",
+      "import": "minerva-ui-lib/components/copy-button",
+      "purpose": "Copying a key, a record or a result, so that people can use it in another program.",
+      "useWhen": "Copying a key, a record or a result, so that people can use it in another program. It says beside the button whether it worked, also to screen readers.",
+      "useInstead": [
+        "An address from an email: `UntrustedUrl`. It copies a form that does not open as a link.",
+        "Saving a file: `useDownload`.",
+        "Another control, such as a menu item: the hook `useCopyToClipboard`."
+      ],
+      "grounds": [
+        "paper",
+        "night"
+      ],
+      "parts": [
+        {
+          "name": "CopyButton",
+          "renders": "<div> with a <button> and a status region",
+          "purpose": "Copies a text, and says beside the button whether it worked. The text must also stand on the page, because a browser may refuse, and people then copy it by hand.",
+          "props": [
+            {
+              "name": "iconOnly",
+              "type": "boolean",
+              "default": "false",
+              "description": "Shows only the icon, where the value stands right beside it. Then `aria-label` is required."
+            },
+            {
+              "name": "value",
+              "type": "string | (() => string)",
+              "required": true,
+              "description": "The text to copy, exactly as given. A function is asked when somebody presses, for a text that is costly to put together. Never an address from an email: `UntrustedUrl` copies that safely."
+            },
+            {
+              "name": "onCopied",
+              "type": "() => void",
+              "description": "Called each time the text was copied. Not needed for the message, which appears by itself."
+            },
+            {
+              "name": "variant",
+              "type": "'primary' | 'secondary' | 'ghost' | 'destructive'",
+              "default": "'secondary'",
+              "description": "How much the button stands out, as in `Button`. With `iconOnly` it is `ghost`, unless you say otherwise."
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "description": "Layout only, such as `mt-4`. Goes to the box around the button and its message."
+            },
+            {
+              "name": "children",
+              "type": "ReactNode",
+              "description": "Says what is copied, in words of your own: \"Copy key\". Never text from outside."
+            },
+            {
+              "name": "aria-labelledby",
+              "type": "string",
+              "description": "The ids of the texts that name the button, instead of `children`. Not with `iconOnly`."
+            },
+            {
+              "name": "aria-label",
+              "type": "string",
+              "description": "Says what is copied, such as \"Copy case number\". Required with `iconOnly`."
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "default": "false",
+              "description": "Switches the button off. Write the reason beside it."
+            },
+            {
+              "name": "render",
+              "type": "element or function",
+              "description": "Renders another element with the button's styles and behaviour. Not for links: they would be announced as buttons."
+            }
+          ]
+        }
+      ],
+      "dataAttributes": [],
+      "docs": "docs/components/copy-button.md",
+      "storybook": "https://minerva-ui.mnrv.cc/?path=/docs/components-copybutton--docs"
     },
     {
       "name": "DatePicker",
@@ -3366,7 +3452,8 @@
       "useInstead": [
         "Almost always: `Button`, with words. Few icons are understood by everyone.",
         "An important or dangerous action: `Button`. It must be named on the screen.",
-        "Something that stays on or off: `Toggle`."
+        "Something that stays on or off: `Toggle`.",
+        "Copying something: `CopyButton` with `iconOnly`, which also says whether it worked."
       ],
       "grounds": [
         "paper",

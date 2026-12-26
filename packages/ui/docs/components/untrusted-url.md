@@ -44,7 +44,7 @@ What it shows:
 - **A note about hidden characters that are missing.** The browser drops some of them, such as a zero-width space in the domain, or a tab or line break anywhere. The address stands here without them, with the note "This address contained hidden characters. They are left out here." Spaces and line breaks around the address don't count.
 - **Not a web address**, such as `javascript:alert(1)`: shown as untrusted text, with hidden characters as markers and with no button.
 
-The copy button copies a defanged form, `hxxps://example[.]com/path`, so pasting it into a ticket or chat makes no working link. A status line says whether copying worked.
+The copy button copies a defanged form, `hxxps://example[.]com/path`, so pasting it into a ticket or chat makes no working link. A status line says whether copying worked. When the browser refuses, people can select the address and copy it by hand.
 
 State attribute on the root: `data-punycode`.
 

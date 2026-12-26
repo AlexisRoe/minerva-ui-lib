@@ -6,7 +6,7 @@ Hooks for what the browser knows and can do. They store nothing and send nothing
 
 For a button that copies something. Always tell people how it ended: the browser may refuse, and nobody can see the clipboard.
 
-**Something else?** For the address of a link in an email, use `UntrustedUrl`. It copies a form that cannot be clicked by accident.
+**Something else?** Take `CopyButton`, which has the message built in, unless you need another control. For the address of a link in an email, use `UntrustedUrl`. It copies a form that cannot be clicked by accident.
 
 ```tsx
 import { useCopyToClipboard } from 'minerva-ui-lib/hooks/use-copy-to-clipboard'

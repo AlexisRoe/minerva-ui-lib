@@ -97,6 +97,10 @@
       "types": "./dist/components/context-menu.d.mts",
       "default": "./dist/components/context-menu.mjs"
     },
+    "./components/copy-button": {
+      "types": "./dist/components/copy-button.d.mts",
+      "default": "./dist/components/copy-button.mjs"
+    },
     "./components/date-picker": {
       "types": "./dist/components/date-picker.d.mts",
       "default": "./dist/components/date-picker.mjs"
