@@ -38,7 +38,7 @@ it('closes on a press outside, and never opens by hovering', async () => {
   await expect.element(page.getByRole('dialog')).not.toBeInTheDocument()
   await userEvent.click(word)
   await expect.element(page.getByRole('dialog', { name: 'domain' })).toBeVisible()
-  await userEvent.click(page.getByText('stands at the end.'), { position: { x: 1, y: 1 } })
+  await userEvent.click(page.getByText(/stands at the end/), { position: { x: 1, y: 1 } })
   await expect.element(page.getByRole('dialog')).not.toBeInTheDocument()
 })
 
