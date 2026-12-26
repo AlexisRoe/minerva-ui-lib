@@ -127,10 +127,14 @@ try {
       await visit(browser, storyPath('views-connector-settings', 'wide'), (page) => page.getByRole('heading', { name: 'Connectors', level: 1 }).waitFor())
       await visit(browser, storyPath('views-outlook-task-pane', 'wide'), (page) => page.getByRole('heading', { name: 'Report an email' }).waitFor())
       await visit(browser, storyPath('views-inspect-an-email', 'hostile'), (page) => page.getByText('U+202E').first().waitFor())
-      // The screens, and the page around them, which shows each one in a frame.
-      await visit(browser, docsPath('patterns-screens-queue'), (page) =>
-        page.frameLocator('iframe').first().getByRole('heading', { name: '5 decisions wait for you' }).waitFor(),
-      )
+      // The screens, and the page around them, which shows each one in a frame. A frame loads once it is in view, and WebKit never answers for one that has not.
+      await visit(browser, docsPath('patterns-screens-queue'), async (page) => {
+        await page.locator('iframe').first().waitFor()
+        for (const frame of await page.locator('iframe').all()) {
+          await frame.scrollIntoViewIfNeeded()
+          await frame.contentFrame().getByRole('heading', { name: /decisions wait for you/ }).waitFor()
+        }
+      })
       await visit(browser, storyPath('patterns-screens-queue', 'partly-failed'), (page) => page.getByRole('alert').waitFor())
       await visit(browser, storyPath('patterns-screens-lesson-step', 'compare'), (page) => page.getByRole('button', { name: 'domain' }).click())
       // Security pages: hostile samples rendered as text, and the copy button's status region.
