@@ -144,7 +144,24 @@ describe('everything else beside an emoji keeps its marker', () => {
 
   it('lets nothing hidden through that is not in the official list, in any mix', () => {
     const joined = recommended.filter((emoji) => HIDDEN.test(emoji)).sort((a, b) => b.length - a.length)
-    const parts = [ZWJ, ZWJ, ZWJ, VS16, WOMAN, LAPTOP, FIRE, '\u2764', '\u{1F3FD}', BLACK_FLAG, tags('gbeng'), tags('gb'), END, 'a', ...joined.slice(0, 4), HEART_ON_FIRE]
+    const parts = [
+      ZWJ,
+      ZWJ,
+      ZWJ,
+      VS16,
+      WOMAN,
+      LAPTOP,
+      FIRE,
+      '\u2764',
+      '\u{1F3FD}',
+      BLACK_FLAG,
+      tags('gbeng'),
+      tags('gb'),
+      END,
+      'a',
+      ...joined.slice(0, 4),
+      HEART_ON_FIRE,
+    ]
     let seed = 132
     const next = (): number => {
       seed = (seed * 48271) % 2147483647

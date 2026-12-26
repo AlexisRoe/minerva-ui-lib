@@ -15,6 +15,9 @@ const RLO = '\u202E'
 /** The same in a copy. */
 const SEEN_RLO = '[U+202E]'
 const COUNT = 10_000
+/** A technologist with a skin tone, and the flag of England: one character for a reader, 7 and 14 UTF-16 units. */
+const TECHNOLOGIST = ['\u{1F469}\u{1F3FD}', '\u{1F4BB}'].join('\u200D')
+const ENGLAND = `\u{1F3F4}${Array.from('gbeng', (letter) => String.fromCodePoint(0xe0000 + letter.charCodeAt(0))).join('')}\u{E007F}`
 /** Every seventh line is long enough to wrap, so the heights differ. */
 const long = Array.from({ length: COUNT }, (_, index) => `entry ${index + 1}${index % 7 === 0 ? ' and more words'.repeat(12) : ''}`)
 
@@ -170,6 +173,19 @@ describe('the search field', () => {
     await expect.element(page.getByText('Line 8001, 1 of 1')).toBeVisible()
   })
 
+  it('finds an emoji, and words after many of them', async () => {
+    const lines = [...long]
+    lines[8000] = `${`${TECHNOLOGIST}${ENGLAND}`.repeat(100)} needle ${'y'.repeat(9000)}`
+    show({ lines })
+    const field = page.getByRole('searchbox')
+    await userEvent.fill(field, 'needle')
+    await expect.poll(() => row(8001)?.textContent ?? '').toContain('needle')
+    await expect.poll(() => row(8001)?.getAttribute('aria-current')).toBe('true')
+    expect(row(8001)?.querySelector('[data-slot="untrusted-marker"]')).toBeNull()
+    await userEvent.fill(field, ENGLAND)
+    await expect.element(page.getByText('Line 8001, 1 of 1')).toBeVisible()
+  })
+
   it('goes to the line, but does not open it, when the words are very far inside', async () => {
     const lines = [...long]
     lines[4] = `${'x'.repeat(200_000)} needle`
@@ -196,6 +212,19 @@ describe('a long line', () => {
   })
 })
 
+describe('a long line of emoji', () => {
+  it('is never cut inside one, also when more is shown', async () => {
+    show({ lines: [`a${`${ENGLAND}${TECHNOLOGIST}`.repeat(300)}`] })
+    const more = page.getByRole('button', { name: 'Show more (1)' })
+    for (let step = 0; step < 2; step++) {
+      await expect.element(page.getByText(/^Shortened/)).toBeVisible()
+      expect(row(1)?.querySelector('[data-slot="untrusted-marker"]')).toBeNull()
+      expect(textOf(1).textContent).toMatch(/(?:\u{E007F}|\u{1F4BB})$/u)
+      if (step === 0) await userEvent.click(more)
+    }
+  })
+})
+
 describe('copying', () => {
   it('leaves the numbers out of a selection', async () => {
     show({ lines: ['From: a@example.com', '  folded', 'To: b@example.org'], markedLines: [2] })
@@ -213,6 +242,21 @@ describe('copying', () => {
     expect(copied()).toBe(`voice${SEEN_RLO}fdp`)
     select(invoice.firstChild as Node, 2, textOf(2).firstChild?.firstChild as Node, 4)
     expect(copied()).toBe(`voice${SEEN_RLO}fdp.exe\nnext`)
+  })
+
+  it('takes emoji whole, and finds its place after them', async () => {
+    show({ lines: [`a${TECHNOLOGIST}b${ENGLAND}c${RLO}d${TECHNOLOGIST}\u200De`] })
+    await frames()
+    const [before, , between, , end] = textOf(1).childNodes as unknown as [Node, Node, Node, Node, Node]
+    expect(textOf(1).childNodes).toHaveLength(5)
+    select(before.firstChild as Node, 1, end.firstChild as Node, 1)
+    expect(copied()).toBe(`${TECHNOLOGIST}b${ENGLAND}c${SEEN_RLO}d${TECHNOLOGIST}${'[U+200D]'}e`)
+    // From after the first emoji to before the last one.
+    select(before.firstChild as Node, 1 + TECHNOLOGIST.length, between.firstChild as Node, 1)
+    expect(copied()).toBe(`b${ENGLAND}c${SEEN_RLO}d`)
+    // Browsers select an emoji whole. Should one end inside, the joiner is written out.
+    select(before.firstChild as Node, 1, before.firstChild as Node, 1 + TECHNOLOGIST.length - 2)
+    expect(copied()).toBe(`\u{1F469}\u{1F3FD}${'[U+200D]'}`)
   })
 
   it('has every line between two that are far apart, also those not in the page', async () => {

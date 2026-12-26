@@ -68,6 +68,45 @@ export const OnPaper = meta.story({
   play: async ({ canvasElement }) => checkSamples(canvasElement, 'paper'),
 })
 
+/** A black flag with letters as tag characters, which nobody sees, and the character that ends them. */
+const flag = (letters: string): string => `\u{1F3F4}${Array.from(letters, (letter) => String.fromCodePoint(0xe0000 + letter.charCodeAt(0))).join('')}\u{E007F}`
+/** Technologist with a skin tone, heart on fire and the flag of England. */
+const EMOJI = [['\u{1F469}\u{1F3FD}', '\u{1F4BB}'].join('\u200D'), ['\u2764\uFE0F', '\u{1F525}'].join('\u200D'), flag('gbeng')].join(' ')
+/** Unicode does not recommend this one. */
+const UNKNOWN_FLAG = flag('ustx')
+
+/** For a harmless subject with emoji. Joiners and tags inside a known emoji are part of it. Anywhere else, also right beside one, they get their marker. */
+export const Emoji = meta.story({
+  name: 'Emoji',
+  render: () => (
+    <dl className="flex w-full max-w-96 flex-col gap-4 rounded-xl bg-card p-6 font-body text-body text-foreground shadow-card">
+      <div className="flex flex-col gap-1">
+        <dt className="font-body text-caption text-muted-foreground">Subject</dt>
+        <dd data-testid="known">
+          <UntrustedText text={`Team update ${EMOJI}`} />
+        </dd>
+      </div>
+      <div className="flex flex-col gap-1">
+        <dt className="font-body text-caption text-muted-foreground">Subject with something hidden</dt>
+        <dd data-testid="hidden">
+          <UntrustedText text={`Team update ${UNKNOWN_FLAG} pay\u200Dpal`} />
+        </dd>
+      </div>
+    </dl>
+  ),
+  play: async ({ canvasElement }) => {
+    const known = canvasElement.querySelector('[data-testid="known"]')
+    await expect(known?.textContent).toBe(`Team update ${EMOJI}`)
+    await expect(known?.querySelector('[data-slot="untrusted-marker"]')).toBeNull()
+    const hidden = canvasElement.querySelector('[data-testid="hidden"]')
+    await expect(hidden?.querySelectorAll('[data-slot="untrusted-marker"]')).toHaveLength(6)
+    await expect(hidden?.querySelector('bdi')?.textContent ?? '').not.toMatch(INVISIBLE)
+  },
+})
+
+/** The same emoji on the dark ground. */
+export const EmojiDark = Emoji.extend({ name: 'Emoji, dark', globals: { ground: 'night' } })
+
 /** For a subject in Arabic or Hebrew. It keeps its own direction, and the label beside it stays where it is. */
 export const RightToLeft = meta.story({
   name: 'Right-to-left text',

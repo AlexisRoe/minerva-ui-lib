@@ -37,7 +37,8 @@ import { UntrustedText } from 'minerva-ui-lib/security'
 Every other `<span>` prop is passed on, except `children`, `dangerouslySetInnerHTML` and `dir`. Those are removed even if JavaScript passes them.
 
 - Control, zero-width and bidirectional characters are replaced by a marker: the code point (`U+202E`) on screen, and "Hidden character: right-to-left override" for screen readers and on hover. The character itself is never rendered.
-- A zero-width joiner inside an emoji (👩‍💻) stays, so the emoji is drawn whole.
+- **Emoji stay whole:** each one that Unicode recommends for general use, such as 👩‍💻, with every skin tone, and the flags of England, Scotland and Wales. Some are built with joiners or tag characters, which nobody sees. Those are kept only inside such an emoji. Before it, after it, and in a combination Unicode does not list, each one gets its marker.
+- The browser has the list. An emoji newer than the browser gets a marker until the browser is updated. So does an incomplete spelling, such as a heart on fire without its variation selector (U+FE0F), and every joined emoji after the first 1,000 of a text.
 - The text sits in `<bdi>`, so right-to-left text keeps its direction without moving the interface around it.
 - Longer text is cut and followed by "Shortened: showing 300 of 412 characters." The root gets `data-truncated`.
 
