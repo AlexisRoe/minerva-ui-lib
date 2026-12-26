@@ -7100,7 +7100,7 @@
               "name": "maxLength",
               "type": "number",
               "default": "200",
-              "description": "How many characters before the @ to show. The domain is never cut."
+              "description": "How many characters before the @ to show. The domain is never cut, unless it has hidden or foreign characters and is longer than any real one. Then its last 253 are shown."
             },
             {
               "name": "className",
@@ -7191,7 +7191,7 @@
               "name": "maxLength",
               "type": "number",
               "default": "200",
-              "description": "How many characters of path, query and fragment to show. The host is never cut."
+              "description": "How many characters of path, query and fragment to show, and of a name before the host. The host is never cut, unless it is in its coded form and longer than any real one. Then its last 253 are shown."
             },
             {
               "name": "copyable",

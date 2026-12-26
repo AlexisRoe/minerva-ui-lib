@@ -39,8 +39,11 @@ Every other `<span>` prop is passed on, except `children`, `dangerouslySetInnerH
 - Control, zero-width and bidirectional characters are replaced by a marker: the code point (`U+202E`) on screen, and "Hidden character: right-to-left override" for screen readers and on hover. The character itself is never rendered.
 - **Emoji stay whole:** each one that Unicode recommends for general use, such as 👩‍💻, with every skin tone, and the flags of England, Scotland and Wales. Some are built with joiners or tag characters, which nobody sees. Those are kept only inside such an emoji. Before it, after it, and in a combination Unicode does not list, each one gets its marker.
 - The browser has the list. An emoji newer than the browser gets a marker until the browser is updated. So does an incomplete spelling, such as a heart on fire without its variation selector (U+FE0F), and every joined emoji after the first 1,000 of a text.
+- **Variation selectors** are invisible and choose how the character before them is drawn. One stays without a marker where Unicode knows it: after an emoji with two styles, such as ❤, a Chinese character, a Mongolian letter, and some letters of Burmese. Names of people and places use them. Anywhere else, and from the second one in a row, each gets its marker.
+- **What this cannot show:** one selector after each of those characters can still carry a little hidden data, about 5 bits for a Chinese character.
+- **Accents:** a letter keeps up to 15 marks, more than any script needs. Each one after them gets a marker, "Hidden character: broken character".
 - The text sits in `<bdi>`, so right-to-left text keeps its direction without moving the interface around it.
-- Longer text is cut and followed by "Shortened: showing 300 of 412 characters." The root gets `data-truncated`.
+- Longer text is cut and followed by "Shortened: showing 300 of 412 characters." A marker counts as one character, and so does everything that one letter holds beyond 16 code points. The root gets `data-truncated`.
 
 ## How do I adapt it?
 
