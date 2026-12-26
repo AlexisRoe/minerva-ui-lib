@@ -4,7 +4,7 @@ import { Term } from 'minerva-ui-lib/components/term'
 import { Text } from 'minerva-ui-lib/components/text'
 import type { ReactNode } from 'react'
 import { I18nextProvider } from 'react-i18next'
-import { expect, it, vi } from 'vitest'
+import { afterEach, expect, it, vi } from 'vitest'
 import { page, userEvent } from 'vitest/browser'
 import './media.css'
 import { render as renderNode, testI18n } from './render.tsx'
@@ -15,6 +15,9 @@ const sentence = (
     The <Term word="domain">The end of an address.</Term> stands at the end.
   </Text>
 )
+
+// The mouse stays where it was, and the next file may have a button there.
+afterEach(() => userEvent.unhover(document.body))
 
 it.each(['{Enter}', ' '])('opens with the real key "%s" and gives the focus back on Escape', async (key) => {
   render(sentence)

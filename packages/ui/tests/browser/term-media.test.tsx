@@ -26,7 +26,10 @@ beforeEach(async () => {
   )
   await expect.element(word).toBeVisible()
 })
-afterEach(() => emulate('', false))
+afterEach(async () => {
+  await userEvent.unhover(document.body)
+  await emulate('', false)
+})
 
 it('keeps its dotted line and an edge around the explanation in a contrast theme', async () => {
   await emulate('', true)
