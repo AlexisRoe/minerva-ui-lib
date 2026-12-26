@@ -1,6 +1,6 @@
 # 0021. `bg-card` follows the ground
 
-- **Status:** Accepted
+- **Status:** Accepted. The colours are changed by [0044](0044-bold-black-and-white.md), the names of the grounds by [0059](0059-light-dark-and-eyebrow.md)
 - **Date:** 2026-12-23
 - **Decided by:** Owner, 23 December 2026
 - **Related:** spec sections 5.1 and 5.4, `docs/design/OPEN-QUESTIONS.md` P1-3

@@ -44,7 +44,7 @@ One `pnpm add minerva-ui-lib`, followed by one explicit `init` command, gives a 
 
 ### Out of scope for 0.1.0
 
-- Charts, data grids, rich text editors, server-side rendering
+- Charts (added later, [ADR 0047](../adr/0047-colours-tell-datasets-apart.md)), data grids, rich text editors, server-side rendering
 - Rendering a reported email's HTML (this needs its own threat model)
 - Authentication, an API client, any business logic
 - A theme switcher. The app decides when it asks for the dark ground (changed by [ADR 0044](../adr/0044-bold-black-and-white.md): dark is a real mode, not kept for one view)
@@ -86,8 +86,8 @@ One `pnpm add minerva-ui-lib`, followed by one explicit `init` command, gives a 
 | Package | Latest | Version line | Kind |
 | --- | --- | --- | --- |
 | `react`, `react-dom` | 19.3.1 | `^19.2.7` | peer |
-| `react-router` | 8.5.5 | `^8.5.0` | peer |
-| `@tanstack/react-query` | 5.108.9 | `^5.100.0` | peer |
+| `react-router` | 8.5.5 | `^8.5.0` | optional peer ([ADR 0041](../adr/0041-router-and-query-are-optional-peers.md)) |
+| `@tanstack/react-query` | 5.108.9 | `^5.100.0` | optional peer (ADR 0041) |
 | `zustand` | 5.1.1 | `^5.0.0` | peer |
 | `i18next` | 27.2.16 | `^27.0.1` | peer |
 | `react-i18next` | 18.0.4 | `^18.0.0` | peer |
@@ -136,7 +136,9 @@ minerva-ui-lib/
 │   │   ├── components/          one file per component
 │   │   ├── minerva/             components named in DESIGN.md
 │   │   ├── security/            untrusted content and safe URL helpers
-│   │   ├── app/                 providers, i18n, router, query, store
+│   │   ├── hooks/               small React helpers
+│   │   ├── app/                 providers, ground and error boundary
+│   │   ├── i18n/  router/  query/  store/   one factory each
 │   │   ├── icons/               Lucide, and the owner's own icons if some come
 │   │   ├── brand/               logo slot
 │   │   ├── vite/  vitest/       Node-side configuration
@@ -169,7 +171,8 @@ minerva-ui-lib/
 | --- | --- | --- |
 | `minerva-ui-lib/components/<name>` | Base components | browser |
 | `minerva-ui-lib/minerva/<name>` | Minerva components | browser |
-| `minerva-ui-lib/security` | `UntrustedText`, `UntrustedUrl`, `UntrustedEmailAddress`, `SafeLink`, `safeRedirectPath` | browser |
+| `minerva-ui-lib/hooks/<name>` | One hook each | browser |
+| `minerva-ui-lib/security` | `UntrustedText`, `UntrustedUrl`, `UntrustedEmailAddress`, `CompareCard`, `CodeEditorView`, `HexView`, `SafeLink`, `safeRedirectPath` | browser |
 | `minerva-ui-lib/app` | `MinervaProviders`, `AppErrorBoundary`, `useGround` | browser |
 | `minerva-ui-lib/i18n`, `/router`, `/query`, `/store` | One factory each | browser |
 | `minerva-ui-lib/icons`, `/brand` | Icons, logo | browser |
@@ -238,6 +241,7 @@ A later colour change is a minor release before 1.0, with release notes and refr
 | Hover and active | As shadcn: the fill changes over 120ms, and a pressed button moves down 1px; reduced motion keeps it still (ADR 0023) |
 | Overlay backdrop | `--overlay`, a see-through black on both grounds |
 | Reduced motion | All transitions off under `prefers-reduced-motion` |
+| Contrast themes and paper | Handled once, in the shared stylesheet ([ADR 0046](../adr/0046-contrast-themes-and-print.md)) |
 | Breakpoints | Tailwind defaults. Smallest supported width 320px. |
 
 ### 5.4 Two grounds
@@ -246,6 +250,7 @@ A later colour change is a minor release before 1.0, with release notes and refr
 
 - The ground is an attribute on `<html>`: `data-ground="light"` (default) or `data-ground="dark"`. Overlays render in portals on `body`, so they inherit it correctly.
 - shadcn's semantic variables (`--background`, `--card`, `--primary` and so on) switch by ground. Components use semantic variables only. `bg-card` follows the ground; literal white is `bg-white` (ADR 0021).
+- Before the app starts, `data-ground="system"` follows the device ([ADR 0053](../adr/0053-the-ground-before-the-app-starts.md)).
 - `useGround('dark')` sets the attribute for the lifetime of a view and restores the previous value on unmount.
 - An application never mixes the two in one view. A website may reverse one band or card with `data-ground="dark"`.
 
@@ -299,11 +304,11 @@ Two points differ from the original, because the platform moved on: `ref` is a n
 
 | Group | Components |
 | --- | --- |
-| Actions | Button (`primary`, `secondary`, `ghost`), IconButton (requires a label), CopyButton, ButtonGroup, Toggle, ToggleGroup |
+| Actions | ActionBar, Button (`primary`, `secondary`, `ghost`), IconButton (requires a label), CopyButton, ButtonGroup, Toggle, ToggleGroup |
 | Forms | Field, Label, Input, InputGroup, Textarea, Select, Combobox, Checkbox, RadioGroup, Switch, Slider, NumberField, SearchField, FileInput, Calendar, DatePicker, DateRangePicker, DateTimePicker |
 | Overlays | Dialog (default and alert), Drawer (all four sides), Popover, Term, Tooltip, DropdownMenu, ContextMenu, Toast |
 | Navigation | Link, Breadcrumb, PageContents, Tabs, Pagination, NavigationMenu, Sidebar, SkipLink |
-| Data | Table (markup and style only), Badge, Avatar, Card, DescriptionList, EventList, EmptyState |
+| Data | Chart ([ADR 0047](../adr/0047-colours-tell-datasets-apart.md)), Meter, Table (markup and style only), Badge, Avatar, Card, DescriptionList, EventList, EmptyState |
 | Feedback | Alert, Progress, Spinner, Skeleton |
 | Conversation | Message, Bubble |
 | Layout | Accordion, Collapsible, Separator, ScrollArea, Stack, Container, Section |
@@ -324,7 +329,7 @@ Measurements live in each component's code and are tested by its stories. Its ru
 
 | Component | Path | Must hold |
 | --- | --- | --- |
-| Eyebrow, FeatureCard, TopicTile, StepNumeral | `/minerva` | Exact tokens |
+| Eyebrow, FeatureCard, IconTile, SectionHeader, TopicTile, StepNumeral | `/minerva` | Exact tokens |
 | EmailSummaryCard | `/minerva` | Sender, subject and links accept plain strings and render through `/security`. Actions sit in a separate slot outside the quoted email. |
 | ReporterFeedbackCard | `/minerva` | Thanks, outcome, one recommendation, as three separate props |
 | ActivityCalendar, ActivityDayCell | `/minerva` | Props accept team totals only. No prop takes an employee name. |
@@ -475,6 +480,8 @@ Vite's headers apply **only to its dev and preview servers**. A built app is sta
 - `nginx.conf` snippet
 - `Caddyfile` snippet
 
+Two parts came later ([ADR 0042](../adr/0042-header-profiles-by-kind-of-app.md), [spec 0003](0003-library-header-profiles.md)): the profile `self-contained`, for sites that load nothing from elsewhere, and a `_headers` file for Cloudflare.
+
 | Header | `app` profile | `outlook-addin` profile |
 | --- | --- | --- |
 | Content-Security-Policy | as above | see below |
@@ -573,7 +580,7 @@ These files are supplied. Keep them, and extend them only with a reason in the p
 import { defineMinervaConfig } from 'minerva-ui-lib/vite'
 
 export default defineMinervaConfig({
-  profile: 'app',                 // or 'outlook-addin'
+  profile: 'app',                 // or 'self-contained', 'outlook-addin'
   connectSrc: [],                 // extra API origins
 })
 ```
@@ -635,13 +642,14 @@ Storybook (`apps/docs`) is the workshop, the visual reference, the test bench an
 | Section | Contents |
 | --- | --- |
 | **Start** | What Minerva UI is, installing, the two grounds, writing style |
-| **Guides** | The other guides that ship with the package: adapting, forms, tokens, routing, data, stores, languages, testing, security, deployment headers |
+| **Guides** | The other guides that ship with the package: adapting, forms, tokens, routing, data, stores, languages, contrast themes and printing, testing, security, deployment headers, Cloudflare |
 | **Foundations** | Colours, typography, spacing, radius, shadows, surfaces and elevation, focus rings, motion, icons, logo |
 | **Components** | Section 6.3, one page each: variants, states, props, keyboard use, do and don't |
 | **Minerva** | Section 6.4 |
 | **Patterns** | Several components together, but no whole page: form with validation, confirm and undo, loading, empty and error state, table with row actions, chart forms, states, blocks |
 | **Views** | Whole pages, in groups: Report, Inspect, Respond, Understand, Educate, Settings, Website and App |
-| **Security** | `UntrustedText`, `UntrustedUrl`, `UntrustedEmailAddress` and `SafeLink` with hostile sample input |
+| **Security** | The parts of `/security` with hostile sample input |
+| **Hooks** | One page for each group, with a demo for every hook |
 
 **Foundations are generated from the token source, never typed by hand.** Each entry shows a live sample, token name, CSS variable, Tailwind class, value and role. Colour entries add the contrast against each surface they are used on. Typography shows every role in its real font, weight and line height. The icon page is searchable. A token without an entry fails CI.
 
@@ -838,6 +846,7 @@ Port these tests, which pass with the supplied script on Linux **[verified]**: N
 | --- | --- |
 | Types | `tsc --noEmit` on every package |
 | Lint and format | `biome ci .` |
+| Links | Every link to a file or heading of this repository leads somewhere, and every picture is used (`pnpm check:links`) |
 | Unit | Tokens, `cn`, security helpers, factories, CLI. At least 90% line coverage in `security/`, `app/` and `cli/`. |
 | Browser | Every story runs as a test: render, keyboard, axe. Chromium on each PR, Firefox and WebKit nightly (`stories.yml`). |
 | CSP | The consumer app opens every overlay under the production policy. Any violation fails. |

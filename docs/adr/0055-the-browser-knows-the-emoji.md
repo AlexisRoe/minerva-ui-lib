@@ -1,6 +1,6 @@
 # 0055. The browser's list says which emoji may contain hidden characters
 
-- **Status:** Accepted
+- **Status:** Accepted, changed in part by [0056](0056-a-place-for-each-selector-and-sixteen-in-one-letter.md)
 - **Date:** 2026-12-26
 - **Decided by:** Follows from the task and requirements R1 to R5 of [#132](https://github.com/AlexisRoe/minerva-ui-lib/issues/132). The owner accepts it by merging the pull request
 - **Related:** [0025](0025-amber-hidden-character-marker.md), [0026](0026-frontend-renders-backend-judges.md)

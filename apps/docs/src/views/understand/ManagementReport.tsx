@@ -18,8 +18,7 @@ const next = [
   'Warn everyone about fake delivery notices before the next holidays.',
 ]
 
-/* Nobody can open the numbers on paper. The ones that count stand beside the drawings. */
-const chart = 'print:gap-3 print:[&_[data-slot=collapsible]]:hidden'
+const chart = 'print:gap-3'
 
 /** Reads from top to bottom, on paper too: what happened, what comes next, and why. Nothing on it needs a click. */
 export function ManagementReport(): ReactElement {

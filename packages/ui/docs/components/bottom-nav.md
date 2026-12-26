@@ -70,4 +70,4 @@ Other props go to the `<nav>` and to each `<a>`. The current place has `aria-cur
 ## Keyboard and screen reader
 
 - It is a navigation with a list of links. The place people are in is read as the current page.
-- The bar can cover what receives focus while the page scrolls. Give the page `scroll-pb-24` on `<html>`.
+- The bar can cover what receives focus while the page scrolls. Give the page `scroll-pb-24` on `<html>`. While an `ActionBar` is open you don't need it: that one measures itself and this bar, and sets the space.

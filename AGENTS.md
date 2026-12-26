@@ -38,12 +38,12 @@ When answering, or writing tickets, pull requests or specs: Be extremely concise
 - **Applications use the `Sidebar` layout, websites `SiteNav`** ([ADR 0034](docs/adr/0034-application-and-website-layouts.md)).
 - **Each design fact has one home** ([ADR 0033](docs/adr/0033-one-home-for-each-design-fact.md)). The text of `DESIGN.md` holds no token values: they stand in its front matter, generated in Google's DESIGN.md format ([ADR 0045](docs/adr/0045-design-md-in-the-google-format.md)). Keep its section names and their order.
 - **Never edit generated files:** `packages/ui/css/`, `src/lib/merge-names.ts`, `src/brand/artwork.ts`, and the front matter of `DESIGN.md`. Change `src/lib/tokens.ts` and run `pnpm generate`.
-- **Never edit a props table** between the `props:` markers in a component page. Change the JSDoc and run `pnpm generate`.
+- **Never edit a table** between the `props:` markers in a component page or the `hook:` markers in a page of hooks. Change the JSDoc and run `pnpm generate`.
 - **Never edit `packages/ui/assets/`** unless the owner asks. They are the owner's originals.
 - **No hard-coded English in components.** Use the `ui` i18n namespace.
 - **Exact versions only:** `pnpm add --save-exact`, shared ones in the `catalog` of `pnpm-workspace.yaml`. Only `peerDependencies` are ranges.
 - **Ask before** adding a runtime dependency, a GitHub Action or a Storybook addon.
-- **Never approve** a dependency's agent skill (`pnpm approve`). The notice about tsdown is expected ([ADR 0016](docs/adr/0016-no-dependency-agent-skills.md)).
+- **Never approve** a dependency's agent skill (`pnpm approve`). The notice about `minerva-ui-lib` and `tsdown` is expected ([ADR 0016](docs/adr/0016-no-dependency-agent-skills.md)).
 - **Release tags:** create and push one when the owner asks or the task includes a release, and only on `main`. Never move or delete a tag.
 - **Never** publish to npm, deploy, or create npm or Cloudflare credentials.
 

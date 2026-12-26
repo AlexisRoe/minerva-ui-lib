@@ -45,7 +45,7 @@ export function Avatar({ className, size = 'default', ...props }: AvatarProps): 
 export type AvatarImageProps = ComponentProps<typeof AvatarPrimitive.Image>
 
 /**
- * A photo, cropped to the circle. Shown once it has loaded. Use `alt=""` when the name stands
+ * A photo, cropped to a square. Shown once it has loaded. Use `alt=""` when the name stands
  * beside it.
  * @renders `<img>`
  */

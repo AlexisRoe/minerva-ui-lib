@@ -2,7 +2,7 @@
 
 ## What is it for?
 
-A small dark tile with an icon, beside or above the title of a card, so people find it again faster.
+A small filled tile with an icon, black in the light mode and white in the dark one, beside or above the title of a card, so people find it again faster.
 
 ## When should I use something else?
 

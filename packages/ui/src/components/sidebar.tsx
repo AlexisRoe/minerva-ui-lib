@@ -13,7 +13,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from './tooltip.tsx'
 
 /*
  * Adapted from shadcn's base-nova Sidebar (shadcn 4.24.1), in its `inset` look: the navigation stands on
- * the ground, and the content is a card beside it. Changes from shadcn:
+ * the ground, and the content stands beside it, behind a line. Changes from shadcn:
  * - It writes no cookie. The app keeps the choice, if it wants to, with `open` and `onOpenChange`.
  * - No Ctrl+B: in a text field that means bold.
  * - Without `open` the window decides: open from 1024px, a rail of icons from 768px, a drawer below.

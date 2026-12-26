@@ -45,7 +45,7 @@ Every other prop of `Input` goes to the input. The clear button appears once the
 ## How do I adapt it?
 
 1. Set the width with `className`: `className="max-w-xs"`.
-2. Wait a moment before you ask a server: debounce in the app, for example with `useDeferredValue`.
+2. Wait a moment before you ask a server: use the hook [`useDebounce`](../hooks/time.md).
 
 ## What must stay as it is, and why?
 

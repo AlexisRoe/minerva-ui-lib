@@ -61,7 +61,7 @@ export const OnPaper = meta.story({
   play: async ({ canvasElement }) => check(canvasElement),
 })
 
-/** Rows of a list, with a circle where the avatar will be. Draw about as many rows as will appear. */
+/** Rows of a list, with a square where the avatar will be. Draw about as many rows as will appear. */
 export const List = meta.story({
   name: 'List with avatars',
   render: () => (

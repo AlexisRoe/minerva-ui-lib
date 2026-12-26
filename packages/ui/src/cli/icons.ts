@@ -39,7 +39,7 @@ export interface IconOptions {
   /** Fill behind the icons that must be opaque, as `#FFFFFF`. */
   background: string
   /**
-   * Paints the artwork white on a tile in this colour, as `#242424`, for home screens and installed
+   * Paints the artwork white on a tile in this colour, as `#000000`, for home screens and installed
    * apps. Those icons are fixed pictures: unlike the favicon, they cannot react to a dark screen.
    */
   tile?: string | undefined
@@ -314,7 +314,7 @@ export async function icons(args: readonly string[], root: string): Promise<numb
   const { master, small, background, tile, name, profile, check, force } = values
   if (!master) throw new UsageError('Pass the master file with --master.')
   if (!/^#[0-9a-f]{6}$/i.test(background)) throw new UsageError('--background must look like #FFFFFF.')
-  if (tile !== undefined && !/^#[0-9a-f]{6}$/i.test(tile)) throw new UsageError('--tile must look like #242424.')
+  if (tile !== undefined && !/^#[0-9a-f]{6}$/i.test(tile)) throw new UsageError('--tile must look like #000000.')
   if (profile !== 'app' && profile !== 'outlook-addin') throw new UsageError('--profile must be app or outlook-addin.')
   insideProject(root, values.out)
   // One spelling in the lock file, whatever the operating system or a trailing slash.

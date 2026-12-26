@@ -10,7 +10,7 @@ A built app is a folder of files. **Your web server has to send the security hea
 | `Caddyfile` | Caddy |
 | `security-headers.json` | Everything else, with a script |
 
-**On Cloudflare** you need none of these. The build writes a `_headers` file: [Cloudflare](cloudflare.md).
+**On Cloudflare** you need none of these. With the option `cloudflare` in `vite.config.ts`, the build also writes a `_headers` file into `dist/`: [Cloudflare](cloudflare.md).
 
 Use the files as they are, and copy them again after each build. When you change `connectSrc` or update the library, the headers change too.
 

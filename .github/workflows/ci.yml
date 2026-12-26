@@ -55,6 +55,8 @@ jobs:
         run: pnpm check:generated
       - name: Every example in the docs type-checks
         run: pnpm check:examples
+      - name: No broken links and no unused pictures
+        run: pnpm check:links
       - name: Contrast
         run: pnpm check:contrast
       - name: Types

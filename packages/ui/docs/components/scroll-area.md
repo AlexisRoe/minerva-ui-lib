@@ -49,7 +49,7 @@ Props of `ScrollBar`:
 
 <!-- /props -->
 
-A scrollbar is there only when there is something to scroll. It is very light.
+A scrollbar is there only when there is something to scroll.
 
 ## How do I adapt it?
 

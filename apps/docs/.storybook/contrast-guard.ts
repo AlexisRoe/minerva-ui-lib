@@ -1,8 +1,8 @@
 /*
  * Spec 5.2, rule 2. The a11y addon's color-contrast rule is off because this check replaces it:
  * after each story, axe's color-contrast runs here, and any failing pair that is not in
- * contrast-exceptions.json throws. axe cannot judge text on gradients; scripts/check-contrast.ts
- * covers those.
+ * contrast-exceptions.json throws. scripts/check-contrast.ts covers what axe cannot
+ * judge, such as focus rings and the edges of controls.
  */
 import axe from 'axe-core'
 import exceptionsFile from '../../../packages/ui/contrast-exceptions.json' with { type: 'json' }

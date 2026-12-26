@@ -4,6 +4,7 @@ import { EmptyState, EmptyStateDescription, EmptyStateHeader, EmptyStateTitle } 
 import { Heading } from 'minerva-ui-lib/components/heading'
 import { IconButton } from 'minerva-ui-lib/components/icon-button'
 import { Text } from 'minerva-ui-lib/components/text'
+import { useMediaQuery } from 'minerva-ui-lib/hooks/use-media-query'
 import { CalendarIcon, MinusIcon, XIcon } from 'minerva-ui-lib/icons'
 import { type ReactElement, type ReactNode, useState } from 'react'
 import { AppShell } from './AppShell.tsx'
@@ -11,7 +12,7 @@ import { BookingPage, BookingsPage } from './Bookings.tsx'
 import { Conversation, Figures, Lookup } from './chat.tsx'
 import { Insights } from './Insights.tsx'
 import { footer, groups } from './navigation.tsx'
-import { Toasts, useMediaQuery } from './parts.tsx'
+import { Toasts } from './parts.tsx'
 import { WeekCalendar } from './WeekCalendar.tsx'
 
 const weekDays = [

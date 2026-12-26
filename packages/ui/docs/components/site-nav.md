@@ -72,7 +72,7 @@ Props of `SiteNavMenu`:
 - It holds no links of its own. Your app knows its routes.
 - Put a `SkipLink` before it, so keyboard users can jump over it.
 - Only one primary button. Leave it out where the page has a primary button of its own.
-- The bar can cover what receives focus while the page scrolls. Give the page `scroll-pt-24` on `<html>`.
+- The bar can cover what receives focus while the page scrolls. Give the page `scroll-pt-24` on `<html>`. An `ActionBar` doesn't do this for you: it looks after the lower edge only.
 
 ## Keyboard and screen reader
 

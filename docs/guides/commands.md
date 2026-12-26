@@ -6,11 +6,12 @@ Run them from the root of the repository. `pnpm verify` runs all checks in the o
 | --- | --- |
 | `pnpm check` | Prerequisites for working on this repository |
 | `pnpm dev` | Starts Storybook at http://localhost:6099, with the components loaded from source |
-| `pnpm verify` | Everything CI runs: pins, the isolation of the calendar's package, generated files, contrast, types, lint, unused code, tests, builds, the files of the package, secrets, both CSP checks |
+| `pnpm verify` | Everything CI runs: pins, the isolation of the calendar's package, generated files, links, contrast, types, lint, unused code, tests, builds, the files of the package, secrets, both CSP checks |
 | `pnpm check:pinned` | Fails on any version that is not exact |
 | `pnpm check:isolated` | Fails if a file other than `components/calendar.tsx` imports `react-day-picker`, or anything imports what it brings along ([ADR 0048](../adr/0048-react-day-picker-in-one-file.md)) |
 | `pnpm check:generated` | Fails if the generated CSS, token names, logo, props tables, manifest, tokens in `DESIGN.md`, app templates, default icons or fonts are stale |
 | `pnpm check:examples` | Type-checks every TypeScript example in the docs that ship with the package, and fails on a link to a file that does not exist |
+| `pnpm check:links` | Fails on a link in any Markdown page to a file or a heading of this repository that does not exist, and on a picture that nothing shows. It asks no other site |
 | `pnpm check:contrast` | Checks every token colour pair. `contrast-exceptions.json` is empty; only the owner may add an exception |
 | `pnpm check:unused` | Fails on unused files, exports and dependencies (knip, `knip.jsonc`) |
 | `pnpm check:package` | Packs the package and fails if its files differ from `packages/ui/package-files.txt`, if it has an install script, or if the calendar's package shows outside the calendar (run `pnpm build` first). `--write` renews the list |

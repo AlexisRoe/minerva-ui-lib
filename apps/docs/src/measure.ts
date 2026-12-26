@@ -5,7 +5,7 @@ import { expect } from 'storybook/test'
  * the design asks for, and this compares them with what the browser computed.
  */
 
-/** Colours in one notation: `rgb(36, 36, 36)`, `#242424` and `color(srgb …)` compare equal. */
+/** Colours in one notation: `rgb(0, 0, 0)`, `#000000` and `color(srgb …)` compare equal. */
 function pixels(color: string): string {
   const context = document.createElement('canvas').getContext('2d', { willReadFrequently: true })
   if (!context) throw new Error('No canvas to read colours with.')

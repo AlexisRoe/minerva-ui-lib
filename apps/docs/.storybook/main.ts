@@ -28,6 +28,7 @@ export default defineMain({
           'Testing',
           'Security',
           'Deployment headers',
+          'Cloudflare',
         ],
         'Foundations',
         'Components',
@@ -48,7 +49,7 @@ export default defineMain({
     config.plugins = [...(config.plugins ?? []), tailwindcss()]
     // Stories import the public paths, as an app does. Here they resolve to the source, not dist.
     const alias = [
-      { find: /^minerva-ui-lib\/(components|minerva|night)\/([\w-]+)$/, replacement: `${src}$1/$2.tsx` },
+      { find: /^minerva-ui-lib\/(components|minerva)\/([\w-]+)$/, replacement: `${src}$1/$2.tsx` },
       { find: /^minerva-ui-lib\/(hooks\/[\w-]+)$/, replacement: `${src}$1.ts` },
       { find: /^minerva-ui-lib\/(app|brand|icons|router)$/, replacement: `${src}$1/index.tsx` },
       { find: /^minerva-ui-lib\/(i18n|headers|query|security|store)$/, replacement: `${src}$1/index.ts` },

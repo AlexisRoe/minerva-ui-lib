@@ -2,7 +2,7 @@
 
 ## What is it for?
 
-The frame of every Minerva application, on desktop and phone: the navigation left, with a second level, and the content as a card beside it.
+The frame of every Minerva application, on desktop and phone: the navigation left, with a second level, and the content beside it, behind a line.
 
 ## When should I use something else?
 

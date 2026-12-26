@@ -27,6 +27,7 @@
     "check:isolated": "node scripts/check-isolated.ts",
     "check:generated": "node scripts/generate-css.ts --check && node scripts/generate-logo.ts --check && node scripts/generate-props.ts --check && node scripts/generate-manifest.ts --check && node scripts/generate-design.ts --check && node scripts/generate-templates.ts --check && node scripts/generate-icons.ts --check && node scripts/check-fonts.ts",
     "check:examples": "node scripts/check-examples.ts",
+    "check:links": "node scripts/check-links.ts",
     "check:contrast": "node scripts/check-contrast.ts",
     "check:consumer": "node scripts/check-consumer.ts",
     "check:init": "node scripts/check-init.ts",
@@ -49,7 +50,7 @@
     "test:coverage": "vitest run --project unit --project browser --coverage",
     "build": "pnpm --filter minerva-ui-lib build",
     "build:docs": "pnpm --filter @minerva/docs build",
-    "verify": "pnpm check:pinned && pnpm check:isolated && pnpm check:release && pnpm check:generated && pnpm check:examples && pnpm check:contrast && pnpm typecheck && pnpm lint && pnpm check:unused && pnpm test && pnpm test:coverage && pnpm build && pnpm check:package && pnpm check:consumer && pnpm check:init && pnpm build:docs && pnpm check:secrets && pnpm check:docs-csp"
+    "verify": "pnpm check:pinned && pnpm check:isolated && pnpm check:release && pnpm check:generated && pnpm check:examples && pnpm check:links && pnpm check:contrast && pnpm typecheck && pnpm lint && pnpm check:unused && pnpm test && pnpm test:coverage && pnpm build && pnpm check:package && pnpm check:consumer && pnpm check:init && pnpm build:docs && pnpm check:secrets && pnpm check:docs-csp"
   },
   "devDependencies": {
     "@biomejs/biome": "catalog:",

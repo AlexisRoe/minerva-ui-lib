@@ -4,9 +4,9 @@ minerva-ui-lib is released under the MIT licence (see `LICENSE`). It includes th
 
 ## Fonts
 
-Both fonts are licensed under the SIL Open Font License, Version 1.1. The full licence text ships beside each font in the package's `fonts/` folder.
+The font is licensed under the SIL Open Font License, Version 1.1. The full licence text ships beside it in the package's `fonts/` folder.
 
-The package ships modified versions: subset to Latin and Latin Extended, converted to woff2, limited to weights 400 to 700 ([ADR 0020](docs/adr/0020-font-subsetting-in-a-separate-project.md)). The licence names no Reserved Font Name, so the family name is kept.
+The package ships a modified version: subset to Latin and Latin Extended, converted to woff2, limited to weights 400 to 700 ([ADR 0020](https://github.com/AlexisRoe/minerva-ui-lib/blob/main/docs/adr/0020-font-subsetting-in-a-separate-project.md)). The licence names no Reserved Font Name, so the family name is kept.
 
 | Font | Copyright | Source | Licence file in the package |
 | --- | --- | --- | --- |
@@ -16,22 +16,28 @@ The package ships modified versions: subset to Latin and Latin Extended, convert
 
 | Material | Origin | Licence |
 | --- | --- | --- |
-| Minerva logo, mark and app icons (`packages/ui/assets/logo/`) | The owner's own work, designed with AI assistance (Claude, reviewed in Gemini). Copyright as in `LICENSE`. | MIT, the same licence as the code ([ADR 0015](docs/adr/0015-logo-under-mit.md)) |
+| Minerva logo, mark and app icons (`packages/ui/assets/logo/`) | The owner's own work, designed with AI assistance (Claude, reviewed in Gemini). Copyright as in `LICENSE`. | MIT, the same licence as the code ([ADR 0015](https://github.com/AlexisRoe/minerva-ui-lib/blob/main/docs/adr/0015-logo-under-mit.md)) |
 
 Interface icons come from Lucide, through the `lucide-react` dependency, which ships its own licence (ISC, Copyright (c) 2026 Lucide Icons and Contributors). These are in use:
 
 | Icon | Used in |
 | --- | --- |
 | `Check`, `Minus` | `Checkbox` |
-| `CircleAlert` | `FieldError` |
-| `CircleCheck` | `Alert` |
+| `CircleAlert` | `FieldError`, and the notes of the parts in `/security` |
+| `Bell`, `CircleAlert`, `CircleCheck`, `Info`, `MailWarning`, `TriangleAlert` | `Alert` |
+| `User` | `Avatar` |
+| `ChartColumn`, `Users` | `ChartFigure` |
+| `Copy` | `CopyButton`, `UntrustedUrl` |
+| `ChevronDown`, `Menu`, `PanelLeft` | `Sidebar` |
+| `Menu` | `SiteNav` |
 | `Search`, `X` | `SearchField` |
-| `X` | `Toast` |
+| `X` | `Toast`, `Dialog`, `Drawer` |
 | `Minus`, `Plus` | `NumberField` |
 | `ChevronLeft`, `ChevronRight` | `Calendar` |
 | `Calendar`, `CircleAlert` | `DatePicker`, `DateRangePicker`, `DateTimePicker` |
-| `ChevronRight`, `Ellipsis` | `Breadcrumb` |
-| `ChevronDown` | `NavigationMenu`, `Accordion`, `Collapsible` |
+| `ChevronRight`, `Ellipsis`, `House` | `Breadcrumb` |
+| `ChevronDown` | `NavigationMenu`, `Accordion` |
+| `ChevronDown`, `ChevronRight` | `Collapsible` |
 | `ChevronLeft`, `ChevronRight`, `Ellipsis` | `Pagination` |
 | `Check`, `ChevronDown`, `X` | `Combobox` |
 | `Check`, `ChevronRight` | `DropdownMenu`, `ContextMenu` |
@@ -39,7 +45,7 @@ Interface icons come from Lucide, through the `lucide-react` dependency, which s
 | `ChevronDown`, `ChevronUp` | `CodeEditorView` |
 | `CircleAlert` | `AppErrorBoundary`, `createRouter` (error page) |
 | `FileQuestionMark` | `createRouter` (not-found page) |
-| `ArrowLeft`, `ArrowRight`, `Bell`, `BookOpen`, `Calendar`, `Check`, `ChevronDown`, `ChevronLeft`, `ChevronRight`, `CircleAlert`, `CircleQuestionMark`, `Clock`, `Copy`, `DoorOpen`, `Ellipsis`, `ExternalLink`, `Flag`, `Globe`, `Inbox`, `Info`, `KeyRound`, `Laptop`, `Link`, `ListFilter`, `Mail`, `MailOpen`, `MailWarning`, `Menu`, `Palette`, `Paperclip`, `Pencil`, `Plus`, `RefreshCw`, `Search`, `Settings`, `Trash2`, `Undo2`, `Usb`, `User`, `Users`, `X` | Exported from `minerva-ui-lib/icons`, as `CheckIcon` for `Check` and `TrashIcon` for `Trash2` |
+| `ArrowLeft`, `ArrowRight`, `ArrowUp`, `Bell`, `BookOpen`, `Calendar`, `ChartColumn`, `Check`, `ChevronDown`, `ChevronLeft`, `ChevronRight`, `CircleAlert`, `CircleCheck`, `CircleQuestionMark`, `Clock`, `Copy`, `DoorOpen`, `Ellipsis`, `ExternalLink`, `Flag`, `Globe`, `House`, `Inbox`, `Info`, `KeyRound`, `Laptop`, `Link`, `ListFilter`, `Mail`, `MailOpen`, `MailWarning`, `Menu`, `MessageCircle`, `Mic`, `Minus`, `NotebookPen`, `Palette`, `PanelLeft`, `Paperclip`, `Pencil`, `Plus`, `RefreshCw`, `Search`, `Settings`, `Sparkles`, `Sunrise`, `Ticket`, `Trash2`, `TriangleAlert`, `Undo2`, `Usb`, `User`, `Users`, `Video`, `X`, `Zap` | Exported from `minerva-ui-lib/icons`, as `CheckIcon` for `Check` and `TrashIcon` for `Trash2` |
 
 ## Hooks
 

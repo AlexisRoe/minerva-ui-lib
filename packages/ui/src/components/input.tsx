@@ -4,7 +4,7 @@ import { withClassName } from '../lib/cn.ts'
 
 /*
  * Adapted from shadcn's base-nova Input (shadcn 4.24.1). It takes
- * the button's measurements: 36px high, 12px at the sides and a 12px radius, so both line up in a row. 16px
+ * the button's measurements: 36px high, 12px at the sides and square, so both line up in a row. 16px
  * text keeps mobile browsers from zooming. The invalid ring comes from the base layer in styles.css.
  */
 const inputClasses = [

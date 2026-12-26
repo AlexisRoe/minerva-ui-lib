@@ -101,6 +101,8 @@ I gave Claude the identity documents and a role: senior designer in a marketing 
 3. I took the design to [Nano Banana Pro](https://blog.google/technology/ai/nano-banana-pro/), Google’s image model in Gemini, to see whether it held up or whether I would find something better.
 4. Once I was happy with the design, I had all the assets and supporting documents created.
 
+![The finished logo: an owl's head beside the word Minerva, black on white and white on black, and the owl alone in ten sizes](minerva-logo-overview.png)
+
 The third round gave me a second opinion from a different model before the logo spread into every application.
 
 **Try it yourself.** Give the role, the documents and the limits together:

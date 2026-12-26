@@ -16,8 +16,6 @@
     },
     "packages/ui": {
       "ignore": [
-        // The owner's originals. Scripts read them as text.
-        "assets/**",
         // init copies these files into a new app. Nothing here imports them.
         "templates/app/**",
         // Started by tests/vitest-preset.test.ts as a project of its own.
