@@ -4,7 +4,7 @@ import { Text } from '../components/text.tsx'
 import { cn } from '../lib/cn.ts'
 import { Eyebrow } from './eyebrow.tsx'
 
-/* The opening of a band: DESIGN.md, Website layout, "Section". The grid of cards below it belongs to the app. */
+/* The opening of a band of a website (DESIGN.md, Choose the layout). The grid of cards below it belongs to the app. */
 
 /** Where the lines stand: at the start of the band, or in its middle. */
 export type SectionHeaderAlign = 'start' | 'center'
