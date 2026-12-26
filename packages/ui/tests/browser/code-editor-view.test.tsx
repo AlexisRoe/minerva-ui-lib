@@ -16,7 +16,7 @@ const RLO = '\u202E'
 const SEEN_RLO = '[U+202E]'
 const COUNT = 10_000
 /** A technologist with a skin tone, and the flag of England: one character for a reader, 7 and 14 UTF-16 units. */
-const TECHNOLOGIST = ['\u{1F469}\u{1F3FD}', '\u{1F4BB}'].join('\u200D')
+const TECHNOLOGIST = ['👩🏽', '💻'].join('\u200D')
 const ENGLAND = `\u{1F3F4}${Array.from('gbeng', (letter) => String.fromCodePoint(0xe0000 + letter.charCodeAt(0))).join('')}\u{E007F}`
 /** Every seventh line is long enough to wrap, so the heights differ. */
 const long = Array.from({ length: COUNT }, (_, index) => `entry ${index + 1}${index % 7 === 0 ? ' and more words'.repeat(12) : ''}`)

@@ -24,7 +24,7 @@ describe('hiddenName', () => {
     expect(hiddenName('a')).toBeUndefined()
     expect(hiddenName(' ')).toBeUndefined()
     expect(hiddenName('\uFE0F')).toBeUndefined()
-    expect(hiddenName('👩\u200D💻')).toBeUndefined()
+    expect(hiddenName(['👩', '💻'].join('\u200D'))).toBeUndefined()
     expect(hiddenName('\u200D')).toBe('zwj')
     expect(hiddenName('')).toBeUndefined()
   })

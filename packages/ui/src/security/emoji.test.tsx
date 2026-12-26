@@ -45,9 +45,9 @@ const TICKET: [string, string][] = [
   ['family', join('\u{1F468}', WOMAN, '\u{1F467}')],
   ['heart on fire', HEART_ON_FIRE],
   ['rainbow flag', join(`\u{1F3F3}${VS16}`, '\u{1F308}')],
-  ['eye in speech bubble', join(`\u{1F441}${VS16}`, `\u{1F5E8}${VS16}`)],
+  ['eye in speech bubble', join(`👁${VS16}`, `🗨${VS16}`)],
   ['technologist with a skin tone', TECHNOLOGIST_TONE],
-  ['woman running with a skin tone', join('\u{1F3C3}\u{1F3FD}', `\u2640${VS16}`)],
+  ['woman running with a skin tone', join('🏃🏽', `♀${VS16}`)],
   ['flag of England', ENGLAND],
 ]
 
@@ -180,7 +180,8 @@ describe('everything else beside an emoji keeps its marker', () => {
   it('reports a variation selector that is not part of an emoji, for addresses', () => {
     expect(hiddenCharacters(`a${VS16}`)).toEqual([VS16])
     expect(hiddenCharacters(`${HEART_ON_FIRE}${VS16}`)).toEqual([VS16])
-    expect(hiddenCharacters('\u2764\u{E0100}')).toEqual(['\u{E0100}'])
+    const another = String.fromCodePoint(0xe0100)
+    expect(hiddenCharacters(`❤${another}`)).toEqual([another])
     expect(hiddenCharacters(`1${VS16}\u20E3`)).toEqual([])
   })
 

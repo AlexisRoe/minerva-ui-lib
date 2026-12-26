@@ -71,7 +71,7 @@ export const OnPaper = meta.story({
 /** A black flag with letters as tag characters, which nobody sees, and the character that ends them. */
 const flag = (letters: string): string => `\u{1F3F4}${Array.from(letters, (letter) => String.fromCodePoint(0xe0000 + letter.charCodeAt(0))).join('')}\u{E007F}`
 /** Technologist with a skin tone, heart on fire and the flag of England. */
-const EMOJI = [['\u{1F469}\u{1F3FD}', '\u{1F4BB}'].join('\u200D'), ['\u2764\uFE0F', '\u{1F525}'].join('\u200D'), flag('gbeng')].join(' ')
+const EMOJI = [['👩🏽', '💻'].join('\u200D'), ['❤️', '🔥'].join('\u200D'), flag('gbeng')].join(' ')
 /** Unicode does not recommend this one. */
 const UNKNOWN_FLAG = flag('ustx')
 
