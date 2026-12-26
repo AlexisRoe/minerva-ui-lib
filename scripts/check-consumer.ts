@@ -124,6 +124,11 @@ async function useTheApp(page: Page): Promise<void> {
   await page.waitForFunction(() => document.documentElement.dataset.copied !== undefined)
   const copied = await page.evaluate(() => document.documentElement.dataset.copied)
   if (copied !== '5A 90') throw new Error(`HexView copied "${copied}".`)
+  // The next page has other bytes, and people are at the same place in it.
+  await page.keyboard.press('PageDown')
+  await page.waitForFunction(() => document.activeElement?.getAttribute('aria-label')?.startsWith('02,'))
+  const place = await page.evaluate(() => (document.activeElement as HTMLElement).dataset.offset)
+  if (place !== '258') throw new Error(`HexView went to byte ${place}.`)
 
   if ((await page.getByRole('link', { name: 'Back to the list' }).getAttribute('href')) !== '/') throw new Error('safeRedirectPath did not fall back to "/".')
 

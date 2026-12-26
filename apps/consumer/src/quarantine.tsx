@@ -2,15 +2,18 @@ import { Button } from 'minerva-ui-lib/components/button'
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from 'minerva-ui-lib/components/dialog'
 import { Field, FieldDescription, FieldError, FieldLabel } from 'minerva-ui-lib/components/field'
 import { Input } from 'minerva-ui-lib/components/input'
-import { HexView, SafeLink, safeRedirectPath, UntrustedText, UntrustedUrl } from 'minerva-ui-lib/security'
+import { type ByteSource, HexView, SafeLink, safeRedirectPath, UntrustedText, UntrustedUrl } from 'minerva-ui-lib/security'
 import { type FormEvent, type ReactElement, useState } from 'react'
 
 /** A reported email, as an API would deliver it: hostile strings (spec 8.2). Invented data. */
 const reported = {
   subject: 'invoice_2026\u202Efdp.exe <img src=x onerror=alert(1)>',
   link: 'https://login.example.com@evil.example/reset',
-  attachment: new Uint8Array([0x4d, 0x5a, 0x90, 0x00, 0x03]),
 }
+
+/** Its attachment, which a backend gives page by page. */
+const attachment = Uint8Array.from({ length: 300 }, (_, index) => [0x4d, 0x5a, 0x90, 0x00][index] ?? index % 256)
+const source: ByteSource = { size: attachment.length, read: async (offset, length) => attachment.slice(offset, offset + length) }
 
 /** Every Phase 2 and 3 export, public paths only (spec 10.1). Invented data. */
 export function Quarantine(): ReactElement {
@@ -35,7 +38,7 @@ export function Quarantine(): ReactElement {
         </p>
         <UntrustedUrl url={reported.link} className="text-label" />
       </section>
-      <HexView fileName="invoice.pdf" bytes={reported.attachment} />
+      <HexView fileName="invoice.pdf" source={source} />
       <SafeLink href={safeRedirectPath(new URLSearchParams(window.location.search).get('next'), '/')} className="self-start">
         Back to the list
       </SafeLink>
