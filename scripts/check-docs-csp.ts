@@ -2,12 +2,14 @@
 /*
  * Spec section 12, "Storybook": the built site runs with zero CSP violations. Serves
  * apps/docs/storybook-static with the generated _headers, as Cloudflare would, and opens the
- * manager, a docs page and stories in Chromium, Firefox and WebKit. Run `pnpm build:docs` first.
+ * manager, a docs page and stories in Chromium, Firefox and WebKit. It also fails if a story that the
+ * README shows as a picture is gone. Run `pnpm build:docs` first.
  */
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import type { Browser } from 'playwright'
 import { engines, probeInlineScript, watchViolations } from './lib/csp-probe.ts'
+import { missingStories, type StorybookIndex, shots } from './lib/shots.ts'
 import { headersFor, parseHeadersFile, serveStatic } from './lib/static-server.ts'
 
 const out = fileURLToPath(new URL('../apps/docs/storybook-static/', import.meta.url))
@@ -16,6 +18,10 @@ const server = await serveStatic(out, (path) => headersFor(rules, path))
 const failures: string[] = []
 // Cloudflare sends these headers with a 404 too, and Chrome would keep a missing file as missing (spec 10.2).
 if (headersFor(rules, '/assets/missing.js')['Cache-Control'] !== undefined) failures.push('_headers sets a Cache-Control for /assets/*')
+// The pictures of the README come from these stories. Without this, a renamed one shows only when somebody renews the pictures.
+const missing = missingStories(shots, JSON.parse(readFileSync(`${out}index.json`, 'utf8')) as StorybookIndex)
+failures.push(...missing)
+if (missing.length === 0) console.log(`ok   Storybook has all ${shots.length} stories that the README shows`)
 /** A story or docs page in the preview iframe, by Storybook id: the title, then the export name. */
 const storyPath = (title: string, story: string): string => `/iframe.html?viewMode=story&id=${title}--${story}`
 const docsPath = (title: string): string => `/iframe.html?viewMode=docs&id=${title}--docs`
@@ -176,7 +182,7 @@ try {
 }
 
 if (failures.length > 0) {
-  console.error(`Storybook CSP check failed:\n${failures.join('\n')}`)
+  console.error(`Storybook check failed:\n${failures.join('\n')}`)
   process.exit(1)
 }
 console.log('Storybook runs under its policy with zero CSP violations.')

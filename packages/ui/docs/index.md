@@ -50,4 +50,4 @@ Small helpers for React, one import for each: `minerva-ui-lib/hooks/use-toggle`.
 ## Look something up
 
 - [`components/`](components/): one page for each component. All answer the same questions in the same order.
-- `manifest.json`, one folder up: every component, prop, hook and token as data, for tools and agents.
+- `manifest.json`, one folder up: every component, prop, hook and token as data, for tools and agents. Don't use tokens with `"internal": true`: they may change in any release. So may the HTML and the class names inside a component.

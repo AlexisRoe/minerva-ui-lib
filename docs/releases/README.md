@@ -19,6 +19,18 @@ One file for each version, `vX.Y.Z.md`. When its tag arrives on GitHub, the [rel
 
 The highest one counts. The [commit types](../guides/commits.md) say the same.
 
+## What is promised
+
+From 1.0.0 on, apps can rely on the left column. A change there that breaks an app needs a new major version ([ADR 0057](../adr/0057-what-is-public.md)).
+
+| Promised | Not promised |
+| --- | --- |
+| Every import in `exports` of `packages/ui/package.json`, with the names it exports | Files that are not in `exports` |
+| Props, their defaults, and the data attributes in `manifest.json` | The HTML inside a component, its class names, other attributes, and exact pixels |
+| Tokens in `manifest.json`: colours named after their use, text styles, space, corners, shadows. The name and the use stay | Tokens with `"internal": true` there, such as `ink` and `focus-ring-night`. The exact value of any token |
+
+A fix for a security problem may break a promise. The release notes then say so first.
+
 ## Prepare, in the pull request of the task
 
 1. Raise `version` in `packages/ui/package.json`, and the same number for `minerva-ui-lib` in `apps/consumer/pnpm-lock.yaml`.

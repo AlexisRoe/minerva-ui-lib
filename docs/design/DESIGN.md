@@ -289,7 +289,7 @@ How a view asks for its ground: [The two grounds](../../packages/ui/docs/guides/
 
 The fonts of the device: Arial Black for headlines, Helvetica or Arial for text. Roboto Mono, delivered with the library, is for technical values. Four voices:
 
-- **It states:** Arial Black, in the display sizes. Headlines, titles, figures. The largest sizes of websites are in capitals.
+- **It states:** Arial Black, in the display sizes. Headlines, titles, figures. The largest sizes of websites are in capitals. A device without Arial Black, such as Android or Linux, shows its own bold sans. The library delivers no font for it.
 - **It names:** small bold capitals. Buttons, field labels, column headings, badges, the word above a headline.
 - **It explains:** regular. Paragraphs, options, navigation, table cells.
 - **It proves:** Roboto Mono. Numbers, times, addresses, technical results.
