@@ -108,6 +108,8 @@ Only one page is requested and shown. The last eight pages stay in memory (2 KB)
 
 Scrolling through the whole file, as in `CodeEditorView`, does not fit: a file of 1 GB has 67 million rows, and Chromium and WebKit cut a box at about 33.5 million pixels (measured), which is 19 MB of the file.
 
+**Measured** on a MacBook with M2, in a production build, 256 bytes in the page, with layout: the first drawing takes 4 to 8 ms in Chromium and 8 to 17 ms in WebKit (median at 1280px and 320px), and the next page from a source that answers at once 5 ms and 8 to 16 ms. A page of 1,024 bytes needs up to 62 ms in WebKit at 320px.
+
 Offsets are exact up to 9,007 TB (`Number.MAX_SAFE_INTEGER`). The code must not use JavaScript's bit operators for them, because those fail from 2 GB on.
 
 ### Interface states
