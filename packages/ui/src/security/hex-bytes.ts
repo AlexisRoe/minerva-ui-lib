@@ -4,9 +4,6 @@
  * JavaScript are wrong from 2 GB on.
  */
 
-/** Bytes in the page at most. Rows of 16 and of 8 both come out even. */
-export const BYTES_SHOWN = 256
-
 /** What stands for a byte that is not a printable character. */
 export const DOT = '·'
 

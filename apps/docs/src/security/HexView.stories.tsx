@@ -1,4 +1,5 @@
-import { HexView } from 'minerva-ui-lib/security'
+import { type ByteSource, HexView } from 'minerva-ui-lib/security'
+import { useState } from 'react'
 import { expect, userEvent, waitFor } from 'storybook/test'
 import preview from '../../.storybook/preview.tsx'
 
@@ -34,6 +35,32 @@ program.set([...start, ...message])
 const pdf = new TextEncoder().encode(
   '%PDF-1.7\n1 0 obj << /Type /Catalog /Pages 2 0 R /OpenAction 5 0 R >>\nendobj\n5 0 obj << /S /URI /URI (example.com) >>\n',
 )
+
+const GB = 1024 ** 3
+/** A page of an invented file: the start of a program, then rows that differ. */
+const pageOf = (offset: number, length: number): Uint8Array =>
+  Uint8Array.from({ length }, (_, index) => program[offset + index] || ((offset + index) % 16 < 4 ? Math.floor((offset + index) / 16) % 256 : 0))
+/** Gives any page of a disk image, as a backend would. An app keeps such an object outside its components, or in `useMemo`. */
+const image: ByteSource = { size: 4.7 * 10 ** 9, read: async (offset, length) => pageOf(offset, length) }
+const endless: ByteSource = { size: GB, read: () => new Promise(() => undefined) }
+const ofLength = (change: number): ByteSource => ({ size: GB, read: async (offset, length) => pageOf(offset, length + change) })
+const [tooShort, tooLong] = [ofLength(-56), ofLength(1)]
+const log = new TextEncoder().encode('2026-12-26 09:14:02 scan started\n2026-12-26 09:14:03 one file checked\n'.repeat(6))
+const unknown: ByteSource = { read: async (offset, length) => log.slice(offset, offset + length) }
+/** Fails the first time it is asked for the second page. */
+const unsteady = (): ByteSource => {
+  let failed = false
+  return {
+    size: GB,
+    read: async (offset, length) => {
+      if (offset > 0 && !failed) {
+        failed = true
+        throw new Error('No connection')
+      }
+      return pageOf(offset, length)
+    },
+  }
+}
 
 const cellOf = (canvasElement: HTMLElement, offset: number): HTMLElement => {
   const cell = canvasElement.querySelector<HTMLElement>(`td[data-offset="${offset}"]`)
@@ -82,6 +109,97 @@ export const Small = meta.story({
     await user.keyboard('{/Shift}')
     await waitFor(() => expect(canvas.getByText(/5 bytes chosen: 25 50 44 46 2D/)).toBeVisible())
     await expect(canvas.queryByRole('button')).toBeNull()
+  },
+})
+
+/** For a file that is too large to load whole. It asks your backend for one page at a time, also beyond 4 GB. */
+export const LargeFile = meta.story({
+  name: 'Large file',
+  render: () => <HexView fileName="backup.iso" source={image} />,
+  play: async ({ canvas, canvasElement }) => {
+    await expect(await canvas.findByText('4.7 GB, bytes 0 to 255 shown')).toBeVisible()
+    await expect(canvas.getByRole('button', { name: 'Go to previous page' })).toHaveAttribute('aria-disabled', 'true')
+    const field = canvas.getByRole('textbox', { name: 'Go to offset' })
+    await userEvent.type(field, '0x100000010')
+    await userEvent.keyboard('{Enter}')
+    await waitFor(() => expect(cellOf(canvasElement, 0x100000010)).toHaveFocus())
+    await expect(cellOf(canvasElement, 0x100000010)).toHaveAccessibleName('01, not printable, offset 0x100000010')
+    await userEvent.keyboard('{PageDown}')
+    await waitFor(() => expect(cellOf(canvasElement, 0x100000110)).toHaveFocus())
+    await userEvent.clear(field)
+    await userEvent.type(field, '4700000000{Enter}')
+    await expect(field).toBeInvalid()
+    await expect(field).toHaveAccessibleDescription('Check this: This file has no such offset. Write one such as 16 or 0x10.')
+  },
+})
+
+/** For a place your backend found something at. Say above the view what it is. */
+export const AtAPlace = meta.story({
+  name: 'At a place',
+  render: () => <HexView fileName="backup.iso" source={image} scrollToOffset={0x8001} />,
+  play: async ({ canvas, canvasElement }) => {
+    await expect(await canvas.findByText('4.7 GB, bytes 32,768 to 33,023 shown')).toBeVisible()
+    await userEvent.tab()
+    await expect(cellOf(canvasElement, 0x8001)).toHaveFocus()
+  },
+})
+
+/** While your backend answers. The rows stay, so nothing jumps. */
+export const Loading = meta.story({
+  name: 'Loading',
+  render: () => <HexView fileName="backup.iso" source={endless} />,
+  play: async ({ canvas, canvasElement }) => {
+    await expect(canvas.getByRole('grid')).toHaveAttribute('aria-busy', 'true')
+    await expect(cellOf(canvasElement, 0)).toHaveAccessibleName('Loading, offset 0x00000000')
+  },
+})
+
+/** When a page does not arrive. People can ask for it again, or go to another one. */
+export const Failed = meta.story({
+  name: 'Page that failed',
+  render: function Render() {
+    const [source] = useState(unsteady)
+    return <HexView fileName="backup.iso" source={source} />
+  },
+  play: async ({ canvas, canvasElement }) => {
+    await canvas.findByText('1.1 GB, bytes 0 to 255 shown')
+    await userEvent.tab()
+    await userEvent.keyboard('{PageDown}')
+    const again = await canvas.findByRole('button', { name: 'Try again' })
+    await waitFor(() => expect(again).toHaveFocus())
+    await expect(canvas.getByRole('status')).toHaveTextContent('These bytes could not be loaded.')
+    await userEvent.keyboard('{Enter}')
+    await waitFor(() => expect(canvas.getByText('1.1 GB, bytes 256 to 511 shown')).toBeVisible())
+    await expect(cellOf(canvasElement, 256)).toHaveFocus()
+    await userEvent.click(canvas.getByRole('button', { name: 'Go to previous page' }))
+  },
+})
+
+const refused = async ({
+  canvas,
+}: {
+  canvas: { findByRole: (role: string, options: { name: string }) => Promise<HTMLElement>; queryByRole: (role: string) => HTMLElement | null }
+}) => {
+  await expect(await canvas.findByRole('button', { name: 'Try again' })).toBeVisible()
+  await expect(canvas.queryByRole('grid')).toBeNull()
+}
+
+/** When fewer bytes arrive than the file has at that place. They are not shown, because nobody could tell which are missing. */
+export const ShortAnswer = meta.story({ name: 'Too short answer', render: () => <HexView fileName="backup.iso" source={tooShort} />, play: refused })
+
+/** When more bytes arrive than were asked for, such as the whole file. They are not shown. */
+export const LongAnswer = meta.story({ name: 'Too long answer', render: () => <HexView fileName="backup.iso" source={tooLong} />, play: refused })
+
+/** When your backend does not know the size. The file ends with the first page that is not full. */
+export const UnknownSize = meta.story({
+  name: 'Unknown size',
+  render: () => <HexView fileName="scan.log" source={unknown} />,
+  play: async ({ canvas }) => {
+    await expect(await canvas.findByText('bytes 0 to 255 shown')).toBeVisible()
+    await expect(canvas.getByRole('grid')).toHaveAttribute('aria-rowcount', '-1')
+    await userEvent.click(canvas.getByRole('button', { name: 'Go to next page' }))
+    await expect(await canvas.findByText(`${log.length} bytes, bytes 256 to ${log.length - 1} shown`)).toBeVisible()
+    await expect(canvas.getByRole('button', { name: 'Go to next page' })).toHaveAttribute('aria-disabled', 'true')
   },
 })
 

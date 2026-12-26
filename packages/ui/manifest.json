@@ -3512,14 +3512,8 @@
         {
           "name": "HexView",
           "renders": "<section> with a <table>",
-          "purpose": "The bytes of a file as numbers and as text, to look at an attachment without downloading or opening it. People can choose bytes and copy their numbers.",
+          "purpose": "The bytes of a file as numbers and as text, to look at an attachment without downloading or opening it. It asks for one page at a time. People can choose bytes and copy their numbers.",
           "props": [
-            {
-              "name": "bytes",
-              "type": "Uint8Array",
-              "required": true,
-              "description": "The bytes of the file. The first 256 are shown, and the size beside the name says so if there are more."
-            },
             {
               "name": "fileName",
               "type": "string",
@@ -3531,6 +3525,27 @@
               "type": "1 | 2 | 3 | 4 | 5 | 6",
               "default": "2",
               "description": "The place of the title in the outline of the page. It looks the same at every level."
+            },
+            {
+              "name": "scrollToOffset",
+              "type": "number",
+              "description": "An offset to show, such as the one your backend found something at. The view goes there each time the number changes, and chooses nothing. If the file has no such offset, nothing happens."
+            },
+            {
+              "name": "pageSize",
+              "type": "number",
+              "default": "256",
+              "description": "How many bytes a page has: a multiple of 16, from 16 to 1,024."
+            },
+            {
+              "name": "bytes",
+              "type": "Uint8Array",
+              "description": "All bytes of the file, if your app has them already. Give this or `source`."
+            },
+            {
+              "name": "source",
+              "type": "ByteSource",
+              "description": "Gets the bytes page by page, for a file of any size. Keep the same object between renders: another one is another file. Give this or `bytes`."
             }
           ]
         }
