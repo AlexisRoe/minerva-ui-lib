@@ -14,11 +14,8 @@ import {
   useState,
 } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Button } from '../components/button.tsx'
 import { cn } from '../lib/cn.ts'
 import { characterOf, DOT, digitsOf, formatOffset, type Move, numbersOf, stepTo, textOf, toHex } from './hex-bytes.ts'
-import { asSeen } from './lines.ts'
-import { UntrustedText } from './untrusted-text.tsx'
 
 /*
  * Internal to /security: the table of HexView for one page of bytes. All places are offsets in the
@@ -31,16 +28,6 @@ const WIDE = 44
 const NAMED = 16
 
 const KEYS: ReadonlySet<string> = new Set<Move>(['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End', 'PageUp', 'PageDown'])
-
-/** A part of the file that the backend found. */
-export interface Mark {
-  /** The offset of its first byte. */
-  offset: number
-  /** How many bytes it has. */
-  length: number
-  /** What it is. */
-  label: string
-}
 
 /** The box around the title and the bytes. */
 export const FRAME = 'flex min-w-0 flex-col rounded-xl bg-card text-card-foreground ring-1 ring-border [--behind:var(--card)]'
@@ -66,7 +53,6 @@ const Row = memo(function Row({
   from,
   to,
   stop,
-  marks,
 }: {
   /** The bytes of the row. */
   bytes: Uint8Array
@@ -82,8 +68,6 @@ const Row = memo(function Row({
   to: number
   /** The byte that Tab goes to, if it is in this row. */
   stop: number | undefined
-  /** The marks of the table. */
-  marks: readonly Mark[]
 }): ReactElement {
   const { t } = useTranslation('ui')
   const wide = perRow === 16
@@ -91,28 +75,19 @@ const Row = memo(function Row({
     const at = offset + index
     const character = characterOf(value)
     const chosen = at >= from && at < to
-    const marked = marks.some((mark) => at >= mark.offset && at < mark.offset + mark.length)
-    const names = marks.filter((mark) => mark.offset === at).map((mark) => asSeen(mark.label))
     return {
       at,
       value,
       character: character ?? DOT,
       chosen,
-      marked,
       name: [
         toHex(value),
         character === undefined
           ? t('security.hex.unprintable')
           : t('security.hex.character', { character: character === ' ' ? t('security.hex.space') : character }),
         t('security.hex.at', { offset: `0x${formatOffset(at, digits)}` }),
-        ...names,
       ].join(', '),
-      look: cn(
-        value === 0 && 'text-muted-foreground',
-        marked && !chosen && 'border-b-2 border-border bg-accent text-accent-foreground',
-        // At the edge of the reversed ground the line would be lost.
-        marked && chosen && 'underline decoration-2 underline-offset-4',
-      ),
+      look: value === 0 && 'text-muted-foreground',
     }
   })
   return (
@@ -125,7 +100,7 @@ const Row = memo(function Row({
       <td aria-hidden="true" className={cn('pb-0.5 text-muted-foreground', wide ? 'ps-5 pe-4' : 'order-1 col-span-5')}>
         {formatOffset(offset, digits)}
       </td>
-      {cells.map(({ at, value, chosen, marked, name, look }, index) => (
+      {cells.map(({ at, value, chosen, name, look }, index) => (
         <Fragment key={at}>
           {wide && index === 8 && <td aria-hidden="true" className="w-2 min-w-2" />}
           <td
@@ -135,12 +110,9 @@ const Row = memo(function Row({
             aria-selected={chosen}
             aria-label={name}
             data-offset={at}
-            data-marked={marked || undefined}
             className={cn(
-              'relative h-7 min-w-6 cursor-pointer text-center focus-visible:z-10 print:min-w-5',
+              'relative h-7 min-w-6 cursor-pointer pb-0.5 text-center focus-visible:z-10 print:min-w-5',
               wide ? 'w-7' : 'order-3 flex items-center justify-center',
-              // As high as the line of a mark, so that all numbers stand at the same height.
-              (chosen || !marked) && 'pb-0.5',
               look,
               chosen && ['font-bold', REVERSED],
             )}
@@ -192,8 +164,6 @@ export interface HexTableProps {
   start: number
   /** How many bytes the file has. */
   size: number
-  /** What to mark, inside the file. */
-  marks: readonly Mark[]
   /** The id of the title. */
   labelledBy: string
   /** The title, which stands above the table inside the same box. */
@@ -222,10 +192,10 @@ const offsetOf = (target: EventTarget): number | undefined => {
 }
 
 /**
- * The table, the sentence about what is chosen, and the marks in words.
- * @renders `<div>` with a `<table>`, a `<p>` and a `<ul>`
+ * The table, and the sentence about what is chosen.
+ * @renders `<div>` with a `<table>`, and a `<p>`
  */
-export function HexTable({ bytes, start, size, marks, labelledBy, children }: HexTableProps): ReactElement {
+export function HexTable({ bytes, start, size, labelledBy, children }: HexTableProps): ReactElement {
   const { t } = useTranslation('ui')
   const box = useRef<HTMLDivElement>(null)
   const perRow = usePerRow(box)
@@ -364,7 +334,6 @@ export function HexTable({ bytes, start, size, marks, labelledBy, children }: He
                     from={clip(from)}
                     to={clip(to)}
                     stop={stop === clip(stop) && stop < offset + perRow ? stop : undefined}
-                    marks={marks}
                   />
                 )
               })}
@@ -384,32 +353,6 @@ export function HexTable({ bytes, start, size, marks, labelledBy, children }: He
         <p role="status" className={cn(copied ? 'ps-4 print:hidden' : 'sr-only')}>
           {copied ? t('copyButton.copied') : picked.length > 1 ? count : ''}
         </p>
-        {marks.length > 0 && (
-          <ul data-slot="hex-view-marks" className="flex list-none flex-col gap-1 ps-4">
-            {marks.map((mark, index) => {
-              const [first, last] = [Math.max(mark.offset, start), Math.min(mark.offset + mark.length, end) - 1]
-              return (
-                // biome-ignore lint/suspicious/noArrayIndexKey: two marks can be the same
-                <li key={index} className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                  <span className="min-w-0">
-                    {t('security.hex.marked')} <UntrustedText text={mark.label} className="font-bold" />
-                    {`, ${t('security.hex.range', { count: mark.length, offset: `0x${formatOffset(mark.offset, digits)}` })}`}
-                  </span>
-                  {first <= last && (
-                    <Button
-                      variant="secondary"
-                      className="px-2 py-0.5 print:hidden"
-                      aria-label={`${t('security.hex.show')}: ${asSeen(mark.label)}`}
-                      onClick={() => choose(last, first)}
-                    >
-                      {t('security.hex.show')}
-                    </Button>
-                  )}
-                </li>
-              )
-            })}
-          </ul>
-        )}
       </div>
     </>
   )

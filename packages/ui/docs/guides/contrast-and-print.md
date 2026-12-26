@@ -32,7 +32,7 @@ What the library does:
 - `ActionBar` keeps its message, such as "2 changes are not saved", and loses its actions.
 - `Term` is a plain word, without its dotted line.
 - `CodeEditorView` prints all lines of a long text, up to 10,000, and says so if there are more. Its search field is left out.
-- `HexView` prints the bytes it shows, what is chosen, and the marks. Its buttons are left out.
+- `HexView` prints the bytes it shows, and what is chosen.
 - A table repeats its head on each page. Rows, cards, alerts and figures are not cut in two.
 - Fills stay, so white words on black can be read.
 

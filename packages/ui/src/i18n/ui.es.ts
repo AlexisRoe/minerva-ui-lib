@@ -5,10 +5,7 @@ import type { UiStrings } from './ui.en.ts'
  * Spanish has a plural form of its own for millions, `many`.
  */
 /** Every word the library says itself, in Spanish. */
-export const uiEs: UiStrings & {
-  readonly activityCalendar: { readonly reports_many: string }
-  readonly security: { readonly hex: { readonly range_many: string } }
-} = {
+export const uiEs: UiStrings & { readonly activityCalendar: { readonly reports_many: string } } = {
   activityCalendar: {
     day: '{{date}}: {{reports}}',
     month: 'Este mes: {{reports}}',
@@ -193,11 +190,6 @@ export const uiEs: UiStrings & {
       chosen_one: '{{count, number}} byte elegido',
       chosen_other: '{{count, number}} bytes elegidos',
       asText: 'como texto «{{text}}»',
-      marked: 'Marcado:',
-      range_one: '{{count, number}} byte desde {{offset}}',
-      range_many: '{{count, number}} de bytes desde {{offset}}',
-      range_other: '{{count, number}} bytes desde {{offset}}',
-      show: 'Mostrar',
     },
     hidden: {
       label: 'Carácter oculto: {{name}}',

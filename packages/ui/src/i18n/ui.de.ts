@@ -188,10 +188,6 @@ export const uiDe: UiStrings = {
       chosen_one: '{{count, number}} Byte gewählt',
       chosen_other: '{{count, number}} Bytes gewählt',
       asText: 'als Text „{{text}}“',
-      marked: 'Markiert:',
-      range_one: '{{count, number}} Byte ab {{offset}}',
-      range_other: '{{count, number}} Bytes ab {{offset}}',
-      show: 'Zeigen',
     },
     hidden: {
       label: 'Verstecktes Zeichen: {{name}}',

@@ -1,4 +1,4 @@
-/* HexView in a contrast theme and on paper: what is chosen and what is marked must still show. */
+/* HexView in a contrast theme and on paper: what is chosen must still show. */
 
 import { HexView } from 'minerva-ui-lib/security'
 import { I18nextProvider } from 'react-i18next'
@@ -31,15 +31,11 @@ const styleOf = (selector: string): CSSStyleDeclaration => getComputedStyle(docu
 const byte = (offset: number): CSSStyleDeclaration => styleOf(`td[data-offset="${offset}"]`)
 const character = (offset: number): CSSStyleDeclaration => styleOf(`span[data-offset="${offset}"]`)
 
-/** Bytes 0 and 1 are chosen, 1 and 2 are marked. */
+/** Bytes 0 and 1 are chosen. */
 async function show(size = 300): Promise<void> {
   render(
     <I18nextProvider i18n={testI18n()}>
-      <HexView
-        fileName="invoice.pdf"
-        bytes={Uint8Array.from({ length: size }, (_, index) => 0x41 + (index % 20))}
-        markedRanges={[{ offset: 1, length: 2, label: 'A strange place' }]}
-      />
+      <HexView fileName="invoice.pdf" bytes={Uint8Array.from({ length: size }, (_, index) => 0x41 + (index % 20))} />
     </I18nextProvider>,
   )
   await expect.element(page.getByRole('grid')).toBeInTheDocument()
@@ -49,28 +45,22 @@ async function show(size = 300): Promise<void> {
   await userEvent.keyboard('{/Shift}')
 }
 
-it('has the highlight of a contrast theme on both sides, and keeps the line of a mark', async () => {
+it('has the highlight of a contrast theme on both sides', async () => {
   await emulate('', true)
   await show()
   for (const style of [byte(0), byte(1), character(0), character(1)])
     expect([style.backgroundColor, style.color]).toEqual([system('Highlight'), system('HighlightText')])
   for (const style of [byte(2), byte(3), character(2), character(3)]) expect(style.backgroundColor).not.toBe(system('Highlight'))
-  // The line of a mark is seen on the highlight and beside it.
-  expect([byte(1).textDecorationLine, byte(0).textDecorationLine]).toEqual(['underline', 'none'])
-  expect([byte(2).borderBottomWidth, byte(2).borderBottomColor]).toEqual(['2px', system('CanvasText')])
-  expect(byte(3).borderBottomWidth).toBe('0px')
 })
 
-it('prints black on white from the dark ground, with choice, marks and range, and without buttons', async () => {
+it('prints black on white from the dark ground, with choice and range', async () => {
   document.documentElement.dataset.ground = 'night'
   await show()
   await emulate('print', false)
   expect([byte(0).backgroundColor, byte(0).color, byte(0).printColorAdjust]).toEqual(['rgb(0, 0, 0)', 'rgb(255, 255, 255)', 'exact'])
-  expect([byte(2).backgroundColor, byte(2).color]).toEqual(['rgb(230, 230, 230)', 'rgb(0, 0, 0)'])
+  expect(byte(2).color).toBe('rgb(0, 0, 0)')
   await expect.element(page.getByText('300 bytes, bytes 0 to 255 shown')).toBeVisible()
   await expect.element(page.getByText(/2 bytes chosen: 41 42/)).toBeVisible()
-  await expect.element(page.getByText('A strange place')).toBeVisible()
-  await expect.element(page.getByRole('button')).not.toBeInTheDocument()
 })
 
 it.each([1280, 320])('fits on a sheet of paper from a window of %dpx', async (width) => {

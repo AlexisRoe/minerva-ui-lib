@@ -35,7 +35,7 @@ export function Quarantine(): ReactElement {
         </p>
         <UntrustedUrl url={reported.link} className="text-label" />
       </section>
-      <HexView fileName="invoice.pdf" bytes={reported.attachment} markedRanges={[{ offset: 0, length: 2, label: 'Signature of a Windows program' }]} />
+      <HexView fileName="invoice.pdf" bytes={reported.attachment} />
       <SafeLink href={safeRedirectPath(new URLSearchParams(window.location.search).get('next'), '/')} className="self-start">
         Back to the list
       </SafeLink>

@@ -14,7 +14,6 @@ import { render, testI18n } from './render.tsx'
 const MOD = navigator.platform.startsWith('Mac') ? 'Meta' : 'Control'
 /** 40 bytes: two rows of 16 and one of 8. It starts like a Windows program. */
 const file = Uint8Array.from({ length: 40 }, (_, index) => [0x4d, 0x5a, 0x90, 0x00][index] ?? 0x40 + index)
-const mark = { offset: 18, length: 3, label: 'A strange place' }
 
 function show(props: Partial<HexViewProps> = {}): void {
   render(
@@ -327,18 +326,6 @@ describe('copying', () => {
     await expect.element(page.getByText(/16 bytes chosen: /)).toBeVisible()
     document.getSelection()?.selectAllChildren(document.body)
     expect(document.getSelection()?.toString()).not.toContain('http')
-  })
-})
-
-describe('marks', () => {
-  it('shows the bytes of a mark, and goes there', async () => {
-    show({ markedRanges: [mark] })
-    await ready()
-    expect(getComputedStyle(cell(18)).backgroundColor).not.toBe(getComputedStyle(cell(17)).backgroundColor)
-    expect(getComputedStyle(cell(18)).borderBottomWidth).toBe('2px')
-    await userEvent.click(page.getByRole('button', { name: 'Show: A strange place' }))
-    expect([chosen(), focused()]).toEqual([[18, 19, 20], 18])
-    expect(cell(18).getAttribute('aria-label')).toBe('52, character R, offset 0x00000012, A strange place')
   })
 })
 

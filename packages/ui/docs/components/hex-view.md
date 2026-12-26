@@ -33,7 +33,6 @@ import { HexView } from 'minerva-ui-lib/security'
 | `bytes` | `Uint8Array` | required | The bytes of the file. The first 256 are shown, and the size beside the name says so if there are more. |
 | `fileName` | `string` | required | The name of the file, which is the title. It comes from an email, so hidden characters in it become visible. |
 | `level` | `1 \| 2 \| 3 \| 4 \| 5 \| 6` | `2` | The place of the title in the outline of the page. It looks the same at every level. |
-| `markedRanges` | `readonly HexViewRange[]` | | What your backend found. These bytes are marked, and the words stand below the table. |
 
 <!-- /props -->
 
@@ -41,11 +40,10 @@ import { HexView } from 'minerva-ui-lib/security'
 
 - **`bytes`** has to be a `Uint8Array`. Anything else, such as a text from an API, raises an error. Shown as an empty file, it would mislead.
 - **More than 256 bytes:** the first 256 are shown. Beside the name stands how much that is, such as "2.4 MB, bytes 0 to 255 shown". There is no way to the other bytes. Always give the whole file: the view takes `bytes` for all of it, and with a part the size beside the name would be wrong.
-- **`markedRanges`:** each one has an `offset`, a `length` and a `label`. One that begins after the bytes shown is still listed, without a button. One that is not inside the file is left out, and the console says so while you develop.
 - **Width:** 16 bytes in a row. Where that does not fit there are 8, with offset and text above them.
 - **Another file** starts afresh, with nothing chosen. The same bytes in a new array change nothing.
 
-State attributes: `aria-selected` on a chosen byte, `data-marked` on a marked one, and `data-offset` on each.
+State attributes: `aria-selected` on a chosen byte, and `data-offset` on each.
 
 ### Choosing and copying
 
@@ -54,24 +52,16 @@ State attributes: `aria-selected` on a chosen byte, `data-marked` on a marked on
 
 ## How do I adapt it?
 
-1. Mark what your backend found:
-
-   ```tsx
-   <HexView fileName={attachment.name} bytes={attachment.bytes} markedRanges={[{ offset: 0, length: 2, label: 'Signature of a Windows program' }]} />
-   ```
-
-   Each mark has a line of its own below the table, so give a few, not hundreds.
-2. Set `level` so that the title fits the outline of your page.
-3. Say in your own words, above the view, what your backend concluded. The view does not.
+1. Set `level` so that the title fits the outline of your page.
+2. Say in your own words, above the view, what your backend found and where, such as "The first two bytes, 4D 5A, are those of a Windows program". The view marks nothing.
 
 ## What must stay as it is, and why?
 
-- **It names no file type and gives no verdict.** Your backend does. **No mark does not mean that a file is safe,** only that nothing was marked.
-- **Marks and chosen bytes have no red or green.** A colour would read as a verdict.
+- **It names no file type and gives no verdict.** Your backend does. **A file that looks harmless here is not safe because of it.**
+- **Chosen bytes have no red or green.** A colour would read as a verdict.
 - **Bytes stay numbers.** Only two digits and the 95 printable characters of ASCII reach the page, as text. Everything else is `·`. They never become markup, a picture or an address.
 - **The file name goes through `UntrustedText`.** Hidden and right-to-left characters become visible.
 - **Nothing is stored or logged.**
-- `label` is in the words of your backend, never text from the file.
 
 ## Keyboard and screen reader
 
@@ -86,7 +76,6 @@ The table is a grid with one stop for Tab, at the byte people were at.
 | Ctrl+C or Cmd+C | Copy the chosen bytes |
 
 - The byte people are at is always chosen.
-- Each byte is read as number, character and offset: "4D, character M, offset 0x00000000", or "90, not printable, offset 0x00000002". The first byte of a mark adds its words.
+- Each byte is read as number, character and offset: "4D, character M, offset 0x00000000", or "90, not printable, offset 0x00000002".
 - The offsets at the side, the head and the text are hidden from screen readers, because each byte names them already.
 - If several bytes are chosen, their number is announced. "Copied." is announced as well.
-- "Show" beside a mark chooses its bytes and goes to the first one.

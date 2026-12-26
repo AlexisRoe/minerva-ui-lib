@@ -245,12 +245,6 @@ export const uiEn = {
       chosen_one: '{{count, number}} byte chosen',
       chosen_other: '{{count, number}} bytes chosen',
       asText: 'as text “{{text}}”',
-      /** Before the words of a mark. Its place follows them. */
-      marked: 'Marked:',
-      range_one: '{{count, number}} byte from {{offset}}',
-      range_other: '{{count, number}} bytes from {{offset}}',
-      /** The button that goes to a mark. */
-      show: 'Show',
     },
     hidden: {
       /** Read by screen readers and shown on hover for each marker in untrusted text. */

@@ -3462,7 +3462,7 @@
         {
           "name": "HexView",
           "renders": "<section> with a <table>",
-          "purpose": "The bytes of a file as numbers and as text, to look at an attachment without downloading or opening it. People can choose bytes and copy their numbers. It marks what your backend found.",
+          "purpose": "The bytes of a file as numbers and as text, to look at an attachment without downloading or opening it. People can choose bytes and copy their numbers.",
           "props": [
             {
               "name": "bytes",
@@ -3481,17 +3481,11 @@
               "type": "1 | 2 | 3 | 4 | 5 | 6",
               "default": "2",
               "description": "The place of the title in the outline of the page. It looks the same at every level."
-            },
-            {
-              "name": "markedRanges",
-              "type": "readonly HexViewRange[]",
-              "description": "What your backend found. These bytes are marked, and the words stand below the table."
             }
           ]
         }
       ],
       "dataAttributes": [
-        "data-marked",
         "data-offset"
       ],
       "docs": "docs/components/hex-view.md",

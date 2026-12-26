@@ -11,16 +11,6 @@ import { UntrustedText } from './untrusted-text.tsx'
  * and warns of nothing, because the backend judges (ADR 0026). The plan is docs/specs/0004-hex-view.md.
  */
 
-/** A part of the file that your backend found, such as a signature. */
-export interface HexViewRange {
-  /** The place of its first byte in the file, from 0. */
-  offset: number
-  /** How many bytes it has. */
-  length: number
-  /** What it is, in the words of your backend, such as "Signature of a Windows program". Never text from the file. */
-  label: string
-}
-
 /** Every prop of `<section>`, except `children`, `dangerouslySetInnerHTML` and `dir`, and these. */
 export type HexViewProps = Omit<ComponentProps<'section'>, 'title' | 'children' | 'dangerouslySetInnerHTML' | 'dir'> & {
   /** The bytes of the file. The first 256 are shown, and the size beside the name says so if there are more. */
@@ -32,11 +22,8 @@ export type HexViewProps = Omit<ComponentProps<'section'>, 'title' | 'children' 
    * @default 2
    */
   level?: HeadingLevel | undefined
-  /** What your backend found. These bytes are marked, and the words stand below the table. */
-  markedRanges?: readonly HexViewRange[] | undefined
 }
 
-const NO_RANGES: readonly HexViewRange[] = []
 const UNITS = ['kilobyte', 'megabyte', 'gigabyte', 'terabyte'] as const
 
 /** A size as people know it from their files, such as "2.4 MB". */
@@ -53,7 +40,7 @@ const isBytes = (value: unknown): boolean => Object.prototype.toString.call(valu
 
 /**
  * The bytes of a file as numbers and as text, to look at an attachment without downloading or opening
- * it. People can choose bytes and copy their numbers. It marks what your backend found.
+ * it. People can choose bytes and copy their numbers.
  * @renders `<section>` with a `<table>`
  */
 export function HexView(props: HexViewProps): ReactElement {
@@ -61,7 +48,6 @@ export function HexView(props: HexViewProps): ReactElement {
     bytes,
     fileName,
     level = 2,
-    markedRanges = NO_RANGES,
     className,
     children: _children,
     dangerouslySetInnerHTML: _html,
@@ -78,18 +64,6 @@ export function HexView(props: HexViewProps): ReactElement {
   // An app may read the file anew each time it renders. Only other bytes start afresh.
   const [kept, setKept] = useState({ bytes: first, size })
   if (kept.bytes !== first && !(kept.size === size && sameBytes(kept.bytes, first))) setKept({ bytes: first, size })
-
-  const marks = useMemo(
-    () =>
-      markedRanges.filter(
-        ({ offset, length }) => Number.isSafeInteger(offset) && Number.isSafeInteger(length) && offset >= 0 && length > 0 && offset + length <= size,
-      ),
-    [markedRanges, size],
-  )
-  if (process.env.NODE_ENV !== 'production' && marks.length < markedRanges.length) {
-    // Never the words or the bytes: they do not belong in a log.
-    console.warn(`HexView: ${markedRanges.length - marks.length} of markedRanges are not inside the file, so they are left out (docs/components/hex-view.md).`)
-  }
 
   const amount = formatSize(size, i18n.language)
   const head = (
@@ -110,7 +84,7 @@ export function HexView(props: HexViewProps): ReactElement {
           <p className="px-5 py-4 font-body text-label">{t('security.hex.empty')}</p>
         </div>
       ) : (
-        <HexTable bytes={kept.bytes} start={0} size={size} marks={marks} labelledBy={id}>
+        <HexTable bytes={kept.bytes} start={0} size={size} labelledBy={id}>
           {head}
         </HexTable>
       )}

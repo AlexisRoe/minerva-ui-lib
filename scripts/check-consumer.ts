@@ -117,7 +117,7 @@ async function useTheApp(page: Page): Promise<void> {
       document.documentElement.dataset.copied = event.clipboardData?.getData('text/plain') ?? ''
     })
   })
-  await page.getByRole('button', { name: /^Show: Signature/ }).click()
+  await page.getByRole('gridcell').first().click()
   await page.keyboard.press('ArrowRight')
   await page.keyboard.press('Shift+ArrowRight')
   await page.keyboard.press('ControlOrMeta+c')

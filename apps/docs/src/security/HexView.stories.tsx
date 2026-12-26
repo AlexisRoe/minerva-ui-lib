@@ -41,34 +41,36 @@ const cellOf = (canvasElement: HTMLElement, offset: number): HTMLElement => {
   return cell
 }
 
-/** For an attachment whose name says something else than its bytes. The backend found the signature, and the bytes are the proof. */
+/** For an attachment whose name says something else than its bytes. The first two bytes are those of a Windows program. */
 export const Attachment = meta.story({
-  name: 'Attachment with a finding',
-  render: () => <HexView fileName="invoice.pdf" bytes={program} markedRanges={[{ offset: 0, length: 2, label: 'Signature of a Windows program' }]} />,
+  name: 'Attachment',
+  render: () => <HexView fileName="invoice.pdf" bytes={program} />,
   play: async ({ canvas, canvasElement }) => {
     await expect(canvas.getByRole('region', { name: 'invoice.pdf' })).toBeVisible()
     await expect(canvas.getByText('2.4 MB, bytes 0 to 255 shown')).toBeVisible()
     await expect(canvas.getAllByRole('gridcell')).toHaveLength(256)
     // What a screen reader hears.
-    await expect(cellOf(canvasElement, 0)).toHaveAccessibleName('4D, character M, offset 0x00000000, Signature of a Windows program')
+    await expect(cellOf(canvasElement, 0)).toHaveAccessibleName('4D, character M, offset 0x00000000')
     await expect(cellOf(canvasElement, 2)).toHaveAccessibleName('90, not printable, offset 0x00000002')
     // One stop for Tab, then the arrow keys.
     await userEvent.tab()
     await expect(cellOf(canvasElement, 0)).toHaveFocus()
     await userEvent.keyboard('{ArrowRight}')
     await expect(cellOf(canvasElement, 1)).toHaveFocus()
-    await userEvent.tab()
-    await expect(canvas.getByRole('button', { name: 'Show: Signature of a Windows program' })).toHaveFocus()
-    await userEvent.keyboard('{Enter}')
+    // One session, which remembers that Shift is held.
+    const user = userEvent.setup()
+    await user.keyboard('{Shift>}')
+    await user.keyboard('{ArrowLeft}')
+    await user.keyboard('{/Shift}')
     await waitFor(() => expect(canvas.getByText(/2 bytes chosen: 4D 5A/)).toBeVisible())
     await expect(cellOf(canvasElement, 0)).toHaveFocus()
     await expect(cellOf(canvasElement, 1)).toHaveAttribute('aria-selected', 'true')
   },
 })
 
-/** For a small file without a finding. No mark does not mean that a file is safe. */
-export const WithoutFinding = meta.story({
-  name: 'Small file, nothing found',
+/** For a small file, which is shown whole. */
+export const Small = meta.story({
+  name: 'Small file',
   render: () => <HexView fileName="offer.pdf" bytes={pdf} />,
   play: async ({ canvas, canvasElement }) => {
     await expect(canvas.getByText(`${pdf.length} bytes`)).toBeVisible()
@@ -99,20 +101,12 @@ const RLO = '\u202E'
 export const Hostile = meta.story({
   name: 'Hostile name and bytes',
   render: () => (
-    <HexView
-      fileName={`invoice${RLO}fdp.exe`}
-      bytes={new TextEncoder().encode('<button>Release email</button><a href="https://example.com">Open</a>')}
-      markedRanges={[
-        { offset: 0, length: 8, label: 'A button' },
-        { offset: 30, length: 30, label: 'A link' },
-      ]}
-    />
+    <HexView fileName={`invoice${RLO}fdp.exe`} bytes={new TextEncoder().encode('<button>Release email</button><a href="https://example.com">Open</a>')} />
   ),
   play: async ({ canvas }) => {
     await expect(canvas.getByText('U+202E')).toBeVisible()
     await expect(canvas.queryByRole('link')).toBeNull()
-    // The only buttons are those of the view.
-    await expect(canvas.getAllByRole('button').map((button) => button.textContent)).toEqual(['Show', 'Show'])
+    await expect(canvas.queryByRole('button')).toBeNull()
   },
 })
 

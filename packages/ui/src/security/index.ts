@@ -11,7 +11,7 @@ export {
   CompareCards,
   type CompareCardsProps,
 } from './compare-card.tsx'
-export { HexView, type HexViewProps, type HexViewRange } from './hex-view.tsx'
+export { HexView, type HexViewProps } from './hex-view.tsx'
 export { safeRedirectPath } from './paths.ts'
 export { SafeLink, type SafeLinkProps } from './safe-link.tsx'
 export { UNTRUSTED_EMAIL_ADDRESS_MAX_LENGTH, UntrustedEmailAddress, type UntrustedEmailAddressProps } from './untrusted-email-address.tsx'

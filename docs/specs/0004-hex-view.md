@@ -33,7 +33,6 @@ Most administrators need one sentence from the backend, such as "This is a Windo
 **Goals**
 
 - Look at the start of a file, and at any other place in it, whatever its size
-- See what the backend found, at its place
 - Use it with the keyboard and a screen reader, at 320px, in a contrast theme and on paper
 
 **Non-goals**
@@ -66,8 +65,8 @@ The numbers are those of the ticket. R10 to R12 came with the plan.
 A white box with black edges, numbers in Roboto Mono: the offset at the left, 16 bytes in two groups of eight, the same bytes as text at the right. Where that does not fit, 8 bytes in a row with offset and text above them, so that nothing scrolls sideways at 320px and each byte is at least 24 by 24px.
 
 - **Chosen bytes** are reversed on both sides, and a sentence below the table names offset, number and values.
-- **Marks** from the backend have the grey fill of `CodeEditorView`, a line below, and their words under the table. No red or green: a colour would read as a verdict.
 - **Bytes with the value `00`** are grey.
+- **Nothing else stands out.** The view marks nothing by itself or for the backend (decided on 26 December 2026). An app says in words what the backend found, and where.
 
 ### Props
 
@@ -76,7 +75,6 @@ A white box with black edges, numbers in Roboto Mono: the offset at the left, 16
 | `bytes` | `Uint8Array` | | A file, whole. From part 2 on: this or `source` | 1 |
 | `fileName` | `string` | required | The title, through `UntrustedText` | 1 |
 | `level` | `HeadingLevel` | `2` | The place of the title in the outline | 1 |
-| `markedRanges` | `readonly { offset, length, label }[]` | | What the backend found | 1 |
 | `source` | `ByteSource` | | Where to get the bytes, page by page | 2 |
 | `scrollToOffset` | `number` | | A byte to bring into view | 2 |
 | `pageSize` | `number` | `256` | Bytes in a page: a multiple of 16, at most 1,024 | 2 |
@@ -94,7 +92,7 @@ Two helpers make a source, in part 3: `fromBlob(file)` and `fromUrl(url)`.
 
 ### More bytes than a page
 
-In part 1 the first 256 bytes are shown, and the size beside the name says so: "2.4 MB, bytes 0 to 255 shown". A mark after them is listed without a button. Part 2 adds the way to the other bytes, for `bytes` as well as for `source`.
+In part 1 the first 256 bytes are shown, and the size beside the name says so: "2.4 MB, bytes 0 to 255 shown". Part 2 adds the way to the other bytes, for `bytes` as well as for `source`.
 
 The table inside, `hex-table.tsx`, already gets one page, its first offset and the size of the file, and counts everything in offsets of the file. So part 2 only has to hand it another page.
 
@@ -128,7 +126,7 @@ The role is `grid`, set to read-only, after the [ARIA guide for grids](https://w
 | Shift and arrow keys | Choose more bytes |
 | Ctrl+C or Cmd+C | Copy the chosen bytes |
 
-- **Read aloud for each byte:** "4D, character M, offset 0x00000000", or "90, not printable, offset 0x00000002". The first byte of a mark adds its words.
+- **Read aloud for each byte:** "4D, character M, offset 0x00000000", or "90, not printable, offset 0x00000002".
 - **Hidden from screen readers:** the text, the offsets at the side and the head, because each byte names all of it.
 - **Position:** `aria-rowcount` and `aria-rowindex` tell which row of the whole file it is. If the size is unknown (part 2), the count is `-1`.
 - **Announced by itself:** the number of chosen bytes if there are several, and from part 2 on a new range and an error.
@@ -142,7 +140,7 @@ The bytes come from attackers and may be malware. As numbers on a page they can 
 | --- | --- | --- |
 | Bytes become markup or code | Only two-digit numbers and the 95 printable ASCII characters reach the page, as text. Everything else is `·`. No HTML, no picture, no `blob:` address | 1 |
 | The file name deceives | It goes through `UntrustedText` | 1 |
-| The view seems to judge | It names no file type and warns of nothing. No mark never means "safe", and the component page says so | 1 |
+| The view seems to judge | It names no file type and warns of nothing. The component page says that this never means "safe" | 1 |
 | A copy carries a working address | A copy has numbers only, and the text in the sentence cannot be selected | 1 |
 | The whole file arrives by mistake | A server may ignore a request for a part ([RFC 9110, 14.2](https://www.rfc-editor.org/rfc/rfc9110.html#section-14.2)). `fromUrl` then stops before it reads the content | 3 |
 | A source gives more than asked | The answer is refused and shown as an error | 2 |
@@ -157,7 +155,7 @@ The bytes come from attackers and may be malware. As numbers on a page they can 
 
 | Option | Why not |
 | --- | --- |
-| `CodeEditorView` with a prepared text | No byte can be chosen, both sides cannot be marked together, and a screen reader hears a long row of numbers |
+| `CodeEditorView` with a prepared text | No byte can be chosen, both sides cannot be chosen together, and a screen reader hears a long row of numbers |
 | Only a short piece of the file | Enough for most people, but whoever wants to see more downloads the file. It is what part 1 gives |
 | Pages and a stream | Much more code and no new insight |
 
@@ -175,7 +173,7 @@ Each part is its own pull request.
 
 | Part | Requirements covered | Done when | State |
 | --- | --- | --- | --- |
-| 1. The table with `bytes`: look, choosing, keyboard, copying, marks, contrast themes, paper | R4 (offsets), R5 to R10, R12 (empty file) | Its tests pass | Built |
+| 1. The table with `bytes`: look, choosing, keyboard, copying, contrast themes, paper | R4 (offsets), R5 to R10, R12 (empty file) | Its tests pass | Built |
 | 2. Pages with `source`: loading, errors, "Go to offset" | R1, R3, R4, R12 | Its tests pass | Not built |
 | 3. `fromBlob` and `fromUrl`, with a page on what the backend needs | R11 | Its tests pass | Not built |
 
@@ -188,3 +186,4 @@ None.
 | Date | Change | Reason |
 | --- | --- | --- |
 | 2026-12-26 | First version: the accepted plan, with part 1 built | |
+| 2026-12-26 | `markedRanges` is gone: no marks in the table, and no list of them | The owner: "Remove all markers" |
