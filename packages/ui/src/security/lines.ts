@@ -15,7 +15,8 @@ export const LINE_STEP = 5000
 /** A marker is three elements and wider than a letter, so a hidden character counts as much as this many others. */
 const HIDDEN_COUNTS = 5
 
-const HIDDEN = /[\p{Cc}\p{Cf}\p{Cs}]/gu
+/** Nearly as `tokenize` finds them, but fast. */
+const HIDDEN = /[\p{Cc}\p{Cf}\p{Cs}\p{Default_Ignorable_Code_Point}]|(?<=\p{M}{15})\p{M}/gu
 const LOW_SURROGATE = /[\uDC00-\uDFFF]/
 
 /**
@@ -78,10 +79,17 @@ export function countCharacters(text: string): number {
  * A text as people see it: each hidden character as its code, such as `[U+202E]`, so that it does no
  * harm where it is pasted. Tabs stay tabs.
  * @param text - the text as it arrived
+ * @param from - where the part to write starts. What stands before it decides what is hidden.
+ * @param to - where that part ends
  */
-export function asSeen(text: string): string {
-  return tokenize(text)
-    .map(({ kind, value }) => (kind === 'text' || value === '\t' ? value : `[${codePointLabel(value)}]`))
+export function asSeen(text: string, from = 0, to: number = text.length): string {
+  return tokenize(text.slice(0, to))
+    .map(({ kind, offset, value }) => {
+      if (offset + value.length <= from) return ''
+      if (kind === 'hidden') return value === '\t' ? value : `[${codePointLabel(value)}]`
+      // From inside a run. It may start in the middle of an emoji, whose joiners then stand alone.
+      return offset < from ? asSeen(value.slice(from - offset)) : value
+    })
     .join('')
 }
 
