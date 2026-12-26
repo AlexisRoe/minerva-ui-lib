@@ -41,9 +41,11 @@ const range = (from: number, to: number): number[] => Array.from({ length: to - 
 const ready = async (): Promise<void> => {
   await expect.element(grid()).toBeInTheDocument()
 }
+/** Without the mouse, which would stay there and hover over what the next test file shows. */
+const startBefore = (): void => (page.getByRole('button', { name: 'Before' }).element() as HTMLElement).focus()
 const enter = async (): Promise<void> => {
   await ready()
-  await userEvent.click(page.getByRole('button', { name: 'Before' }))
+  startBefore()
   await userEvent.tab()
 }
 /** Presses keys one after the other, such as `Shift+ArrowRight`. */
@@ -300,7 +302,7 @@ describe('copying', () => {
     const list = copies()
     await ready()
     document.getSelection()?.selectAllChildren(page.getByRole('heading').element())
-    await userEvent.click(page.getByRole('button', { name: 'Before' }))
+    startBefore()
     await userEvent.tab()
     await press(`${MOD}+c`)
     await expect.poll(() => list).toEqual(['4D'])
