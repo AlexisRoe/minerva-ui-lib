@@ -23,7 +23,7 @@ import { Footer, Navigation } from '../../minerva/parts.tsx'
 import { atWidth, expectView, onMidnight } from '../../views/frame.tsx'
 
 /* Every value is invented. Nothing here reads the browser of the person who looks at it. */
-const meta = preview.meta({ title: 'Patterns/Screens/Result', parameters: { grounds: ['paper', 'night'], a11y: { context: 'body' } } })
+const meta = preview.meta({ title: 'Patterns/Screens/Result', parameters: { grounds: ['light', 'dark'], a11y: { context: 'body' } } })
 
 const count = new Intl.NumberFormat('en')
 const YOU = 84_000

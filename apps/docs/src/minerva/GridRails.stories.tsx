@@ -9,7 +9,7 @@ import { expectMeasures, slot } from '../measure.ts'
 const meta = preview.meta({
   title: 'Minerva/GridRails',
   component: GridRails,
-  parameters: { grounds: ['paper', 'night'] },
+  parameters: { grounds: ['light', 'dark'] },
 })
 
 const drawn = async ({ canvasElement }: { canvasElement: HTMLElement }): Promise<void> => {
@@ -31,7 +31,7 @@ const wide = { value: 'w1280', isRotated: false }
 /** For a page of a website that presents something in sections. The rails come first, and a rule stands between two sections. */
 export const OnPaper = meta.story({
   name: 'Between two sections, light',
-  globals: { ground: 'paper', viewport: wide },
+  globals: { ground: 'light', viewport: wide },
   render: () => (
     <div className="relative">
       <GridRails />
@@ -55,7 +55,7 @@ export const OnPaper = meta.story({
 })
 
 /** The same page on the dark ground. */
-export const OnMidnight = OnPaper.extend({ name: 'Between two sections, dark', globals: { ground: 'night' }, play: drawn })
+export const OnMidnight = OnPaper.extend({ name: 'Between two sections, dark', globals: { ground: 'dark' }, play: drawn })
 
 export const Narrow = OnPaper.extend({
   name: 'At 320px',

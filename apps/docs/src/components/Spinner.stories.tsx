@@ -6,7 +6,7 @@ import preview from '../../.storybook/preview.tsx'
 const meta = preview.meta({
   title: 'Components/Spinner',
   component: Spinner,
-  parameters: { layout: 'centered', grounds: ['paper', 'night'] },
+  parameters: { layout: 'centered', grounds: ['light', 'dark'] },
 })
 
 function Spinners() {
@@ -32,7 +32,7 @@ async function check(canvasElement: HTMLElement): Promise<void> {
 /** A short wait where it is clear what is loading. Screen readers hear "Loading". */
 export const OnPaper = meta.story({
   name: 'Alone',
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   render: () => <Spinner />,
   play: async ({ canvasElement }) => {
     await expect(within(canvasElement).getByRole('status')).toHaveTextContent('Loading')
@@ -87,15 +87,15 @@ export const Larger = meta.story({
 })
 
 /** It takes the colour of the text around it, also in the dark mode. */
-export const OnMidnight = OnPaper.extend({ name: 'Dark', globals: { ground: 'night' } })
+export const OnMidnight = OnPaper.extend({ name: 'Dark', globals: { ground: 'dark' } })
 
 /** All of them together, with the keyboard. */
 export const AllOnPaper = meta.story({
   name: 'All, light',
   tags: ['test-only'],
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   render: () => <Spinners />,
   play: async ({ canvasElement }) => check(canvasElement),
 })
 
-export const AllOnMidnight = AllOnPaper.extend({ name: 'All, dark', globals: { ground: 'night' } })
+export const AllOnMidnight = AllOnPaper.extend({ name: 'All, dark', globals: { ground: 'dark' } })

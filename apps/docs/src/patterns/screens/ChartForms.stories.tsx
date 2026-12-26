@@ -7,7 +7,7 @@ import { ChartForms } from './ChartForms.tsx'
  * stories for tests check the width. */
 const meta = preview.meta({
   title: 'Patterns/Screens/Chart forms',
-  parameters: { grounds: ['paper', 'night'], ...viewParameters, docs: { story: { inline: false, height: '900px' } } },
+  parameters: { grounds: ['light', 'dark'], ...viewParameters, docs: { story: { inline: false, height: '900px' } } },
 })
 
 const titles = [

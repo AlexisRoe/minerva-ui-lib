@@ -6,7 +6,7 @@ import { Heading } from 'minerva-ui-lib/components/heading'
 import { Link } from 'minerva-ui-lib/components/link'
 import { Text } from 'minerva-ui-lib/components/text'
 import { FlagIcon, InboxIcon, MessageCircleIcon, SearchIcon, ZapIcon } from 'minerva-ui-lib/icons'
-import { EyebrowPill } from 'minerva-ui-lib/minerva/eyebrow-pill'
+import { Eyebrow } from 'minerva-ui-lib/minerva/eyebrow'
 import type { ReactElement } from 'react'
 import preview from '../../.storybook/preview.tsx'
 import { expectView, onMidnight, onPaper, viewParameters } from '../views/frame.tsx'
@@ -71,11 +71,11 @@ function Page(): ReactElement {
             <li
               key={name}
               // The reversed plan is dark on both grounds. The hard shadow marks it where the page is dark too.
-              {...(best ? { 'data-ground': 'night' } : {})}
+              {...(best ? { 'data-ground': 'dark' } : {})}
               className={`flex min-w-0 flex-col gap-6 bg-card p-6 text-card-foreground ring-1 ring-border ${best ? 'shadow-raised' : ''}`}
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <EyebrowPill>{name}</EyebrowPill>
+                <Eyebrow>{name}</Eyebrow>
                 {best && <Badge variant="info">Most popular</Badge>}
               </div>
               <p className="flex items-baseline gap-2">
@@ -101,7 +101,7 @@ function Page(): ReactElement {
             <EmptyStateMedia>
               <InboxIcon />
             </EmptyStateMedia>
-            <EyebrowPill>No reports</EyebrowPill>
+            <Eyebrow>No reports</Eyebrow>
             <EmptyStateTitle className="text-h3" render={(props) => <h2 {...props} />}>
               Nothing here yet.
             </EmptyStateTitle>

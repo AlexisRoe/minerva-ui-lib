@@ -8,7 +8,7 @@ import { Link } from 'minerva-ui-lib/components/link'
 import { Separator } from 'minerva-ui-lib/components/separator'
 import { Text } from 'minerva-ui-lib/components/text'
 import { Textarea } from 'minerva-ui-lib/components/textarea'
-import { EyebrowPill } from 'minerva-ui-lib/minerva/eyebrow-pill'
+import { Eyebrow } from 'minerva-ui-lib/minerva/eyebrow'
 import { TimeSlots } from 'minerva-ui-lib/minerva/time-slots'
 import { type ReactElement, useState } from 'react'
 import { expect, screen, userEvent } from 'storybook/test'
@@ -23,7 +23,7 @@ function SignIn(): ReactElement {
     <main className="flex min-h-svh items-center justify-center p-4">
       <Card className="w-full max-w-md">
         <CardHeader>
-          <EyebrowPill>Sign in</EyebrowPill>
+          <Eyebrow>Sign in</Eyebrow>
           <CardTitle className="text-h3" render={(props) => <h1 {...props} />}>
             Welcome back.
           </CardTitle>
@@ -121,7 +121,7 @@ function SetUp(): ReactElement {
         </div>
       </div>
       <div className="flex min-w-0 flex-col gap-6">
-        <EyebrowPill>Set up</EyebrowPill>
+        <Eyebrow>Set up</Eyebrow>
         <Heading level={1}>Reports mailbox</Heading>
         {choices.map(({ id, name, options }) => (
           <div key={id} className="flex flex-col gap-2">

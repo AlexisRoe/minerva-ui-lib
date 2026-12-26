@@ -30,7 +30,7 @@ function Greeting(): ReactElement {
   return <p>{t('hello')}</p>
 }
 
-function View({ name, ground }: { name: string; ground: 'paper' | 'night' }): ReactElement {
+function View({ name, ground }: { name: string; ground: 'light' | 'dark' }): ReactElement {
   useGround(ground)
   return <p>{name}</p>
 }
@@ -39,7 +39,7 @@ function Views(): ReactElement {
   const [name, setName] = useState('Inspect')
   return (
     <>
-      <View key={name} name={name} ground="night" />
+      <View key={name} name={name} ground="dark" />
       <button type="button" onClick={() => setName('Release')}>
         Next
       </button>
@@ -162,28 +162,28 @@ describe('AppErrorBoundary', () => {
 
 describe('useGround', () => {
   it('sets the ground for a view and restores the one before', async () => {
-    document.documentElement.dataset.ground = 'paper'
-    const view = render(<View name="Inspect" ground="night" />)
+    document.documentElement.dataset.ground = 'light'
+    const view = render(<View name="Inspect" ground="dark" />)
     await expect.element(page.getByText('Inspect')).toBeVisible()
-    expect(document.documentElement.dataset.ground).toBe('night')
+    expect(document.documentElement.dataset.ground).toBe('dark')
     view.unmount()
-    expect(document.documentElement.dataset.ground).toBe('paper')
+    expect(document.documentElement.dataset.ground).toBe('light')
   })
 
   it('leaves no attribute behind where there was none', async () => {
-    const view = render(<View name="Inspect" ground="night" />)
+    const view = render(<View name="Inspect" ground="dark" />)
     await expect.element(page.getByText('Inspect')).toBeVisible()
     view.unmount()
     expect(document.documentElement.hasAttribute('data-ground')).toBe(false)
   })
 
   it('stays dark between two dark views', async () => {
-    document.documentElement.dataset.ground = 'paper'
+    document.documentElement.dataset.ground = 'light'
     const views = render(<Views />)
     await page.getByRole('button', { name: 'Next' }).click()
     await expect.element(page.getByText('Release')).toBeVisible()
-    expect(document.documentElement.dataset.ground).toBe('night')
+    expect(document.documentElement.dataset.ground).toBe('dark')
     views.unmount()
-    expect(document.documentElement.dataset.ground).toBe('paper')
+    expect(document.documentElement.dataset.ground).toBe('light')
   })
 })

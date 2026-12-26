@@ -5,7 +5,7 @@ import { ReporterFeedbackCard } from 'minerva-ui-lib/minerva/reporter-feedback-c
 import preview from '../../.storybook/preview.tsx'
 import { atWidth, expectView, PageFrame, viewParameters } from './frame.tsx'
 
-const meta = preview.meta({ title: 'Views/Reporter feedback (concept)', parameters: { grounds: ['paper', 'night'], ...viewParameters } })
+const meta = preview.meta({ title: 'Views/Reporter feedback (concept)', parameters: { grounds: ['light', 'dark'], ...viewParameters } })
 
 const View = () => (
   <PageFrame current="/my-reports/4711" width="narrow" trail={{ label: 'My reports', href: '/my-reports', here: '23 December' }}>

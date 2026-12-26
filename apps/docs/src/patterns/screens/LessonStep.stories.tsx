@@ -7,7 +7,7 @@ import { LessonStep } from './LessonStep.tsx'
  * as wide as the docs page, so only the stories for tests check the width. */
 const meta = preview.meta({
   title: 'Patterns/Screens/Lesson step',
-  parameters: { grounds: ['paper', 'night'], ...viewParameters, docs: { story: { inline: false, height: '800px' } } },
+  parameters: { grounds: ['light', 'dark'], ...viewParameters, docs: { story: { inline: false, height: '800px' } } },
 })
 
 const first = 'Read an address from the end'

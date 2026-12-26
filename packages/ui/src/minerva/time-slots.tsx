@@ -15,7 +15,7 @@ const slotClasses = [
   'inline-flex min-h-9 min-w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg bg-card px-2.5 py-2 whitespace-nowrap select-none',
   'font-body text-label font-bold text-card-foreground ring-1 ring-input ring-inset transition-colors duration-120 pointer-coarse:min-h-11 pointer-coarse:min-w-11',
   'not-data-checked:hover:bg-accent data-checked:bg-foreground data-checked:text-background data-checked:ring-foreground',
-  'in-data-[ground=night]:focus-visible:shadow-focus-ring-night',
+  'in-data-[ground=dark]:focus-visible:shadow-focus-ring-night',
   'data-disabled:pointer-events-none data-disabled:line-through data-disabled:opacity-50',
 ].join(' ')
 

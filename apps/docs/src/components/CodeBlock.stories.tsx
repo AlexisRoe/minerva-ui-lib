@@ -8,7 +8,7 @@ import preview from '../../.storybook/preview.tsx'
 const meta = preview.meta({
   title: 'Components/CodeBlock',
   component: CodeBlock,
-  parameters: { layout: 'centered', grounds: ['paper', 'night'] },
+  parameters: { layout: 'centered', grounds: ['light', 'dark'] },
 })
 
 const record = 'v=DMARC1; p=reject; rua=mailto:reports@example.com; adkim=s; aspf=s'
@@ -18,7 +18,7 @@ const log = Array.from({ length: 30 }, (_, i) => `08:${String(i).padStart(2, '0'
 /** Something to copy exactly, such as a command or a DNS record. Lines stay whole, and long ones scroll. */
 export const OnPaper = meta.story({
   name: 'Something to copy',
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   render: () => (
     <CodeBlock aria-label="DNS record" className="w-72">
       {record}
@@ -79,7 +79,7 @@ export const Long = meta.story({
 })
 
 /** The same record in the dark mode. */
-export const OnMidnight = OnPaper.extend({ name: 'Dark', globals: { ground: 'night' } })
+export const OnMidnight = OnPaper.extend({ name: 'Dark', globals: { ground: 'dark' } })
 
 /** Where everything fits, Tab passes by. A heading beside it can give the name. */
 export const Fits = meta.story({

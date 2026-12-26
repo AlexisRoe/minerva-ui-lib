@@ -9,7 +9,7 @@ import preview from '../../.storybook/preview.tsx'
 const meta = preview.meta({
   title: 'Components/Chart',
   component: ChartFigure,
-  parameters: { layout: 'padded', grounds: ['paper', 'night'] },
+  parameters: { layout: 'padded', grounds: ['light', 'dark'] },
   // The sizes of the page, at every width.
   decorators: [
     (Story) => (
@@ -405,12 +405,12 @@ export const TooMany = meta.story({
   },
 })
 
-export const ComparisonDark = Comparison.extend({ name: 'Dark', globals: { ground: 'night' } })
-export const GoalDark = Goal.extend({ name: 'With a goal, dark', tags: ['test-only'], globals: { ground: 'night' } })
-export const SixDatasetsDark = SixDatasets.extend({ name: 'Six datasets, dark', tags: ['test-only'], globals: { ground: 'night' } })
-export const BarsSideBySideDark = BarsSideBySide.extend({ name: 'Bars side by side, dark', tags: ['test-only'], globals: { ground: 'night' } })
-export const KindsDark = Kinds.extend({ name: 'One drawing for each kind, dark', tags: ['test-only'], globals: { ground: 'night' } })
-export const InTableDark = InTable.extend({ name: 'Bars in a table, dark', tags: ['test-only'], globals: { ground: 'night' } })
+export const ComparisonDark = Comparison.extend({ name: 'Dark', globals: { ground: 'dark' } })
+export const GoalDark = Goal.extend({ name: 'With a goal, dark', tags: ['test-only'], globals: { ground: 'dark' } })
+export const SixDatasetsDark = SixDatasets.extend({ name: 'Six datasets, dark', tags: ['test-only'], globals: { ground: 'dark' } })
+export const BarsSideBySideDark = BarsSideBySide.extend({ name: 'Bars side by side, dark', tags: ['test-only'], globals: { ground: 'dark' } })
+export const KindsDark = Kinds.extend({ name: 'One drawing for each kind, dark', tags: ['test-only'], globals: { ground: 'dark' } })
+export const InTableDark = InTable.extend({ name: 'Bars in a table, dark', tags: ['test-only'], globals: { ground: 'dark' } })
 export const German = Goal.extend({
   name: 'In German',
   tags: ['test-only'],

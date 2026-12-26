@@ -39,7 +39,7 @@ function App(): null {
 }
 
 function Inspect(): null {
-  useGround('night')
+  useGround('dark')
   return null
 }
 
@@ -232,8 +232,8 @@ describe('useSystemGround', () => {
   const ground = (): string | undefined => document.documentElement.dataset.ground
 
   it.each([
-    ['dark', 'night', 'light', 'paper'],
-    ['light', 'paper', 'dark', 'night'],
+    ['dark', 'dark', 'light', 'light'],
+    ['light', 'light', 'dark', 'dark'],
   ])('starts in the %s mode of the system and follows a change', async (first, firstGround, second, secondGround) => {
     await system(['prefers-color-scheme', first])
     document.documentElement.dataset.ground = 'system'
@@ -257,15 +257,15 @@ describe('useSystemGround', () => {
     await system(['prefers-color-scheme', 'light'])
     const { show } = mount([<App key="app" />])
     show([<App key="app" />, <Inspect key="view" />])
-    expect(ground()).toBe('night')
+    expect(ground()).toBe('dark')
     show([<App key="app" />])
-    expect(ground()).toBe('paper')
+    expect(ground()).toBe('light')
   })
 
   it('is light where the browser cannot tell', () => {
     vi.stubGlobal('matchMedia', undefined)
     try {
-      expect(renderHook(() => useSystemGround()).result.current).toBe('paper')
+      expect(renderHook(() => useSystemGround()).result.current).toBe('light')
     } finally {
       vi.unstubAllGlobals()
     }

@@ -13,7 +13,7 @@ import preview from '../../.storybook/preview.tsx'
 const meta = preview.meta({
   title: 'Components/Pagination',
   component: Pagination,
-  parameters: { layout: 'centered', grounds: ['paper', 'night'] },
+  parameters: { layout: 'centered', grounds: ['light', 'dark'] },
 })
 
 async function check(canvasElement: HTMLElement): Promise<void> {
@@ -36,7 +36,7 @@ async function check(canvasElement: HTMLElement): Promise<void> {
 /** A long list with an address for each page. `isActive` marks the page people are on. */
 export const OnPaper = meta.story({
   name: 'In the middle',
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   render: () => (
     <Pagination>
       <PaginationContent>
@@ -194,7 +194,7 @@ export const OwnWords = meta.story({
 })
 
 /** The same pages in the dark mode. */
-export const OnMidnight = OnPaper.extend({ name: 'Dark', globals: { ground: 'night' } })
+export const OnMidnight = OnPaper.extend({ name: 'Dark', globals: { ground: 'dark' } })
 
 /** The words of the library in German, which are longer, on the smallest phone. */
 export const InGerman = OnPaper.extend({

@@ -6,13 +6,13 @@ import preview from '../../.storybook/preview.tsx'
 const meta = preview.meta({
   title: 'Components/NumberField',
   component: NumberField,
-  parameters: { layout: 'centered', grounds: ['paper', 'night'] },
+  parameters: { layout: 'centered', grounds: ['light', 'dark'] },
 })
 
 /** An exact number with limits. People type it, or step to it with the buttons and the arrow keys. */
 export const OnPaper = meta.story({
   name: 'With limits',
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   render: () => (
     <div className="w-72 rounded-xl bg-card p-6 shadow-card">
       <Field name="days">
@@ -152,7 +152,7 @@ export const Disabled = meta.story({
 /** The same field in the dark mode. */
 export const OnMidnight = OnPaper.extend({
   name: 'Dark',
-  globals: { ground: 'night' },
+  globals: { ground: 'dark' },
   play: async ({ canvasElement }) => {
     await expect(getComputedStyle(within(canvasElement).getByRole('textbox', { name: 'Days in quarantine' })).backgroundColor).toBe('rgb(20, 20, 20)')
   },

@@ -5,7 +5,7 @@ import preview from '../../.storybook/preview.tsx'
 import { expectMeasures } from '../measure.ts'
 import { atWidth, hostile, onMidnight } from '../views/frame.tsx'
 
-const meta = preview.meta({ title: 'Components/EventList', component: EventList, parameters: { layout: 'padded', grounds: ['paper', 'night'] } })
+const meta = preview.meta({ title: 'Components/EventList', component: EventList, parameters: { layout: 'padded', grounds: ['light', 'dark'] } })
 
 const log: readonly EventListEvent[] = [
   {
@@ -23,7 +23,7 @@ const log: readonly EventListEvent[] = [
 /** For a log that several people read. Each entry is a sentence, and the badge helps to find what matters. */
 export const Light = meta.story({
   name: 'A log',
-  globals: { ground: 'paper', ...atWidth.wide },
+  globals: { ground: 'light', ...atWidth.wide },
   render: () => <EventList events={log} timeZone="UTC" today="2026-12-23" />,
   play: async ({ canvas }) => {
     const [today, yesterday] = canvas.getAllByRole('list')

@@ -11,7 +11,7 @@ import { Navigation, sections } from './parts.tsx'
 const meta = preview.meta({
   title: 'Minerva/SiteNav',
   component: SiteNav,
-  parameters: { grounds: ['paper', 'night'] },
+  parameters: { grounds: ['light', 'dark'] },
 })
 
 const Page = () => (
@@ -25,7 +25,7 @@ const wide = { value: 'w1280', isRotated: false }
 /** At the top of every page of a website. The sections are written twice: for the bar, and for the menu on small screens. */
 export const OnPaper = meta.story({
   name: 'With sections and one action',
-  globals: { ground: 'paper', viewport: wide },
+  globals: { ground: 'light', viewport: wide },
   render: () => (
     <div className="p-4">
       <SiteNav>
@@ -94,7 +94,7 @@ export const OnPaper = meta.story({
 export const OnMidnight = meta.story({
   name: 'Dark',
   tags: ['test-only'],
-  globals: { ground: 'night', viewport: wide },
+  globals: { ground: 'dark', viewport: wide },
   render: () => (
     <div className="p-4">
       <Navigation current="Inspect" report={false} />
@@ -121,7 +121,7 @@ async function openMenu(canvasElement: HTMLElement): Promise<HTMLElement> {
 export const Narrow = meta.story({
   name: 'At 320px',
   tags: ['test-only'],
-  globals: { ground: 'paper', viewport: phone },
+  globals: { ground: 'light', viewport: phone },
   render: () => <Page />,
   play: async ({ canvas, canvasElement }) => {
     await expectMeasures(slot(canvasElement, 'site-nav'), { radius: '0px' })
@@ -139,7 +139,7 @@ export const MenuOnPaper = meta.story({
   name: 'Open menu, light',
   tags: ['test-only'],
   parameters: { a11y: { context: 'body' } },
-  globals: { ground: 'paper', viewport: phone },
+  globals: { ground: 'light', viewport: phone },
   render: () => <Page />,
   play: async ({ canvasElement }) => {
     await openMenu(canvasElement)
@@ -150,7 +150,7 @@ export const MenuOnMidnight = meta.story({
   name: 'Open menu, dark',
   tags: ['test-only'],
   parameters: { a11y: { context: 'body' } },
-  globals: { ground: 'night', viewport: phone },
+  globals: { ground: 'dark', viewport: phone },
   render: () => <Page />,
   play: async ({ canvasElement }) => {
     await openMenu(canvasElement)
@@ -161,7 +161,7 @@ export const MenuOnMidnight = meta.story({
 export const Follow = meta.story({
   name: 'A link closes the menu',
   tags: ['test-only'],
-  globals: { ground: 'paper', viewport: phone },
+  globals: { ground: 'light', viewport: phone },
   render: () => <Page />,
   play: async ({ canvas, canvasElement }) => {
     const menu = await openMenu(canvasElement)
@@ -181,7 +181,7 @@ export const Follow = meta.story({
 export const FollowOnSamePage = meta.story({
   name: 'A link in the menu to a part of the page',
   tags: ['test-only'],
-  globals: { ground: 'paper', viewport: phone },
+  globals: { ground: 'light', viewport: phone },
   render: () => (
     <div className="p-4">
       <SiteNav>
@@ -230,7 +230,7 @@ export const FollowOnSamePage = meta.story({
 /** For a small site with few sections and nothing to start: only the logo and the sections. */
 export const WithoutAction = meta.story({
   name: 'Without an action',
-  globals: { ground: 'paper', viewport: wide },
+  globals: { ground: 'light', viewport: wide },
   render: () => (
     <div className="p-4">
       <SiteNav>

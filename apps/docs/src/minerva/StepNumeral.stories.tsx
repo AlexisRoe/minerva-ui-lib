@@ -8,13 +8,13 @@ import { expectMeasures, slot } from '../measure.ts'
 const meta = preview.meta({
   title: 'Minerva/StepNumeral',
   component: StepNumeral,
-  parameters: { layout: 'centered', grounds: ['paper', 'night'] },
+  parameters: { layout: 'centered', grounds: ['light', 'dark'] },
 })
 
 /** For instructions that people follow one after the other, each in a sentence. */
 export const OnPaper = meta.story({
   name: 'Steps in a list, light',
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   render: () => (
     <ol className="flex list-none flex-col gap-4">
       <li className="flex items-baseline gap-4">
@@ -95,7 +95,7 @@ export const Alone = meta.story({
 /** The same list on the dark ground. */
 export const OnMidnight = OnPaper.extend({
   name: 'Steps in a list, dark',
-  globals: { ground: 'night' },
+  globals: { ground: 'dark' },
   play: async ({ canvas }) => {
     await expect(canvas.getAllByRole('listitem')).toHaveLength(3)
   },

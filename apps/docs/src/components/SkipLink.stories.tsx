@@ -7,7 +7,7 @@ import preview from '../../.storybook/preview.tsx'
 const meta = preview.meta({
   title: 'Components/SkipLink',
   component: SkipLink,
-  parameters: { grounds: ['paper', 'night'] },
+  parameters: { grounds: ['light', 'dark'] },
 })
 
 const skip = (canvasElement: HTMLElement) => within(canvasElement).getByRole('link', { name: 'Skip to main content' })
@@ -20,7 +20,7 @@ async function shown(canvasElement: HTMLElement): Promise<void> {
 /** On every page with a navigation, as the first thing in it. Press Tab in the example to see it. */
 export const OnPaper = meta.story({
   name: 'To the main content',
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   render: () => (
     <div className="flex min-h-60 flex-col gap-6 p-6 font-body text-body text-foreground">
       <SkipLink targetId="content" />
@@ -67,7 +67,7 @@ export const SecondTarget = meta.story({
 export const OnMidnight = OnPaper.extend({
   tags: ['test-only'],
   name: 'Visible, dark',
-  globals: { ground: 'night' },
+  globals: { ground: 'dark' },
   play: async ({ canvasElement }) => shown(canvasElement),
 })
 

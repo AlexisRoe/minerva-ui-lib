@@ -72,7 +72,7 @@ it('shows a wrong date with a thick line in a contrast theme', async () => {
 })
 
 it('prints black on white from the dark ground, with the period and the date', async () => {
-  document.documentElement.dataset.ground = 'night'
+  document.documentElement.dataset.ground = 'dark'
   await show()
   await emulate('print', false)
   const [first, between, other] = [

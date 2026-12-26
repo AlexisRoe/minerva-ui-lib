@@ -122,7 +122,7 @@ describe('in a contrast theme', () => {
     expect(new Set(drawing.map(drawnAs))).toEqual(new Set(marks))
   })
 
-  it.each(['paper', 'night'])('uses only colours of the theme, on %s', async (ground) => {
+  it.each(['light', 'dark'])('uses only colours of the theme, on %s', async (ground) => {
     document.documentElement.dataset.ground = ground
     await emulate('', true)
     await render(
@@ -146,7 +146,7 @@ describe('in a contrast theme', () => {
 
 describe('on paper', () => {
   it('prints a dark chart in the colours of the light mode, with a key and without the control', async () => {
-    document.documentElement.dataset.ground = 'night'
+    document.documentElement.dataset.ground = 'dark'
     await render(
       <LineChart
         points={quarters}

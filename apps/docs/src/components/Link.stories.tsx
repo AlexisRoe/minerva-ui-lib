@@ -7,7 +7,7 @@ import preview from '../../.storybook/preview.tsx'
 const meta = preview.meta({
   title: 'Components/Link',
   component: Link,
-  parameters: { layout: 'centered', grounds: ['paper', 'night'] },
+  parameters: { layout: 'centered', grounds: ['light', 'dark'] },
 })
 
 const navigate = fn()
@@ -36,7 +36,7 @@ async function underlined(canvasElement: HTMLElement): Promise<void> {
 /** In running text: a page of the app, or a help address. The words name the destination. */
 export const OnPaper = meta.story({
   name: 'In a sentence',
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   render: () => (
     <p className="max-w-sm font-body text-body text-foreground">
       The email is back in your inbox. See <Link href="/reports">your reports</Link>, or write to <Link href="mailto:help@example.com">help@example.com</Link>.
@@ -107,4 +107,4 @@ export const Blocked = meta.story({
 })
 
 /** The same sentence in the dark mode. */
-export const OnMidnight = OnPaper.extend({ name: 'Dark', globals: { ground: 'night' } })
+export const OnMidnight = OnPaper.extend({ name: 'Dark', globals: { ground: 'dark' } })

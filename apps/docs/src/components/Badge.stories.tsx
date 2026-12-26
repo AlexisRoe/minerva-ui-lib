@@ -8,7 +8,7 @@ import preview from '../../.storybook/preview.tsx'
 const meta = preview.meta({
   title: 'Components/Badge',
   component: Badge,
-  parameters: { layout: 'centered', grounds: ['paper', 'night'] },
+  parameters: { layout: 'centered', grounds: ['light', 'dark'] },
 })
 
 /** An inline element with small text. */
@@ -72,7 +72,7 @@ export const AsListItem = meta.story({
 /** Every variant on the dark ground, on the ground and on a card. */
 export const OnMidnight = meta.story({
   name: 'Variants, dark',
-  globals: { ground: 'night' },
+  globals: { ground: 'dark' },
   render: () => (
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap gap-2.5 px-6">
@@ -103,7 +103,7 @@ export const OnMidnight = meta.story({
 export const OnPaper = OnMidnight.extend({
   name: 'Variants, light',
   tags: ['test-only'],
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   play: async ({ canvasElement }) => check(canvasElement),
 })
 

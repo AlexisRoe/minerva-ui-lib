@@ -6,7 +6,7 @@ import preview from '../../.storybook/preview.tsx'
 const meta = preview.meta({
   title: 'Components/Slider',
   component: Slider,
-  parameters: { layout: 'centered', grounds: ['paper', 'night'] },
+  parameters: { layout: 'centered', grounds: ['light', 'dark'] },
 })
 
 function Sliders() {
@@ -29,7 +29,7 @@ function Sliders() {
 /** One number where the rough position matters. `SliderValue` always shows the exact one. */
 export const OnPaper = meta.story({
   name: 'One number',
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   render: () => (
     <div className="w-72 rounded-xl bg-card p-6 shadow-card">
       <Slider defaultValue={30} min={0} max={90} step={5}>
@@ -111,7 +111,7 @@ export const Disabled = meta.story({
 /** The same slider in the dark mode. */
 export const OnMidnight = OnPaper.extend({
   name: 'Dark',
-  globals: { ground: 'night' },
+  globals: { ground: 'dark' },
   play: async ({ canvasElement }) => {
     await expect(getComputedStyle(canvasElement.querySelector('[data-slot="slider-range"]') as Element).backgroundColor).toBe('rgb(255, 255, 255)')
     await userEvent.tab()
@@ -124,7 +124,7 @@ export const OnMidnight = OnPaper.extend({
 /** Arrows move one step, Home and End go to the limits. Two values make a range. */
 export const Keyboard = meta.story({
   tags: ['test-only'],
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   render: () => <Sliders />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)

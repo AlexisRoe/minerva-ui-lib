@@ -3,7 +3,7 @@ import { expect, userEvent, within } from 'storybook/test'
 import preview from '../../.storybook/preview.tsx'
 import { expectMeasures, slot } from '../measure.ts'
 
-const meta = preview.meta({ title: 'Minerva/MetricsBar', component: MetricsComparison, parameters: { layout: 'padded', grounds: ['paper', 'night'] } })
+const meta = preview.meta({ title: 'Minerva/MetricsBar', component: MetricsComparison, parameters: { layout: 'padded', grounds: ['light', 'dark'] } })
 
 const people: readonly Landmark[] = [
   { name: 'A village', shortName: 'Village', value: 1_000 },
@@ -59,7 +59,7 @@ const read = [
 /** For one figure that means little alone. The scale gives a feeling for it, and the list the exact numbers. On a phone only the list shows. */
 export const Comparison = meta.story({
   name: 'Scale and list',
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   render: () => (
     <div className="max-w-2xl">
       <MetricsComparison value={84_000} label="You" rowLabel="You stand out among" landmarks={people} scale="log" />
@@ -236,6 +236,6 @@ export const Broken = meta.story({
 /** The same comparison in the dark mode. */
 export const Dark = Comparison.extend({
   name: 'Scale and list, dark',
-  globals: { ground: 'night' },
+  globals: { ground: 'dark' },
   play: async ({ canvasElement }) => expectRows(canvasElement, read),
 })

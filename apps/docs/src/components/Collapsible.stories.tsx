@@ -9,7 +9,7 @@ import { expectMeasures, slot } from '../measure.ts'
 const meta = preview.meta({
   title: 'Components/Collapsible',
   component: Collapsible,
-  parameters: { layout: 'centered', grounds: ['paper', 'night'] },
+  parameters: { layout: 'centered', grounds: ['light', 'dark'] },
 })
 
 /** Opens, closes and opens again with the keyboard, and Tab goes on into the content. */
@@ -33,7 +33,7 @@ async function check(canvasElement: HTMLElement): Promise<void> {
 /** Details that only some people need, such as the technical side of an email. */
 export const OnPaper = meta.story({
   name: 'Technical details',
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   render: () => (
     <Collapsible className="w-72">
       <CollapsibleTrigger>Technical details</CollapsibleTrigger>
@@ -81,7 +81,7 @@ export const Plain = meta.story({
 /** For a grid of cards with a summary each. The whole head of the card opens it, and the arrow turns. */
 export const Raised = meta.story({
   name: 'Raised, with a summary',
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   render: () => (
     <Collapsible variant="raised" className="w-72">
       <h2>
@@ -126,7 +126,7 @@ export const Raised = meta.story({
 })
 
 /** The raised card in the dark mode. */
-export const RaisedOnMidnight = Raised.extend({ name: 'Raised, dark', globals: { ground: 'night' } })
+export const RaisedOnMidnight = Raised.extend({ name: 'Raised, dark', globals: { ground: 'dark' } })
 
 /** Open, disabled, and one collapsible in another: each arrow follows its own trigger only. */
 export const RaisedStates = meta.story({
@@ -175,7 +175,7 @@ export const RaisedStates = meta.story({
 /** The same card in the dark mode. */
 export const OnMidnight = OnPaper.extend({
   name: 'Technical details, dark',
-  globals: { ground: 'night' },
+  globals: { ground: 'dark' },
   play: async ({ canvasElement }) => check(canvasElement),
 })
 

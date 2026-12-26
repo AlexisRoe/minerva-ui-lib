@@ -6,7 +6,7 @@ import preview from '../../.storybook/preview.tsx'
 const meta = preview.meta({
   title: 'Components/Card',
   component: Card,
-  parameters: { layout: 'centered', grounds: ['paper', 'night'] },
+  parameters: { layout: 'centered', grounds: ['light', 'dark'] },
 })
 
 /** The title is a heading, and Tab goes through the controls in reading order. */
@@ -22,7 +22,7 @@ async function check(canvasElement: HTMLElement): Promise<void> {
 /** One thing with its title, its text and its actions. Leave out the parts you don't need. */
 export const OnPaper = meta.story({
   name: 'With every part',
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   render: () => (
     <Card className="w-72 sm:w-96">
       <CardHeader>
@@ -76,6 +76,6 @@ export const Small = meta.story({
 /** The same card in the dark mode. */
 export const OnMidnight = OnPaper.extend({
   name: 'Dark',
-  globals: { ground: 'night' },
+  globals: { ground: 'dark' },
   play: async ({ canvasElement }) => check(canvasElement),
 })

@@ -6,7 +6,7 @@ import preview from '../../.storybook/preview.tsx'
 const meta = preview.meta({
   title: 'Components/Accordion',
   component: Accordion,
-  parameters: { layout: 'centered', grounds: ['paper', 'night'] },
+  parameters: { layout: 'centered', grounds: ['light', 'dark'] },
 })
 
 /** The triggers are headings. Tab goes through the open part, and opening one closes the other. */
@@ -31,7 +31,7 @@ async function check(canvasElement: HTMLElement): Promise<void> {
 /** Common questions, of which people need one or two. Opening one closes the other. */
 export const OnPaper = meta.story({
   name: 'Questions',
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   render: () => (
     <Accordion defaultValue={['report']} className="w-72 sm:w-96">
       <AccordionItem value="report">
@@ -79,6 +79,6 @@ export const Multiple = meta.story({
 /** The same questions in the dark mode. */
 export const OnMidnight = OnPaper.extend({
   name: 'Questions, dark',
-  globals: { ground: 'night' },
+  globals: { ground: 'dark' },
   play: async ({ canvasElement }) => check(canvasElement),
 })

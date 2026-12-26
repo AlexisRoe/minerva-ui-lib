@@ -9,7 +9,7 @@ import preview from '../../../.storybook/preview.tsx'
 import { atWidth, expectView, onMidnight, PageFrame, viewParameters } from '../../views/frame.tsx'
 
 /* All people are invented. */
-const meta = preview.meta({ title: 'Patterns/Screens/Log', parameters: { grounds: ['paper', 'night'], ...viewParameters } })
+const meta = preview.meta({ title: 'Patterns/Screens/Log', parameters: { grounds: ['light', 'dark'], ...viewParameters } })
 
 const entries: readonly (EventListEvent & { kind: 'person' | 'settings' | 'emails' })[] = [
   {

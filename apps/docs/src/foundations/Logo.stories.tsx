@@ -7,7 +7,7 @@ import { expectMeasures } from '../measure.ts'
 const meta = preview.meta({
   title: 'Foundations/Logo',
   component: Logo,
-  parameters: { layout: 'centered', grounds: ['paper', 'night'] },
+  parameters: { layout: 'centered', grounds: ['light', 'dark'] },
 })
 
 const check = (ink: string) =>
@@ -56,7 +56,7 @@ export const InLink = meta.story({
 /** To choose a size. Small marks use a simpler drawing, so the owl stays clear. */
 export const OnPaper = meta.story({
   name: 'Sizes, light',
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   render: () => (
     <div className="flex flex-col items-start gap-8 p-6">
       <Logo title="Minerva" size={48} />
@@ -72,4 +72,4 @@ export const OnPaper = meta.story({
 })
 
 /** The same sizes on the dark ground. */
-export const OnMidnight = OnPaper.extend({ name: 'Sizes, dark', globals: { ground: 'night' }, play: check('#FFFFFF') })
+export const OnMidnight = OnPaper.extend({ name: 'Sizes, dark', globals: { ground: 'dark' }, play: check('#FFFFFF') })

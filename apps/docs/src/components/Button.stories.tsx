@@ -5,7 +5,7 @@ import preview from '../../.storybook/preview.tsx'
 const meta = preview.meta({
   title: 'Components/Button',
   component: Button,
-  parameters: { layout: 'centered', grounds: ['paper', 'night'] },
+  parameters: { layout: 'centered', grounds: ['light', 'dark'] },
 })
 
 const onClick = fn()
@@ -44,7 +44,7 @@ function Variants() {
 export const OnPaper = meta.story({
   name: 'Variants, light',
   tags: ['test-only'],
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   render: () => (
     <div className="flex flex-col gap-6">
       <Variants />
@@ -84,7 +84,7 @@ export const Hover = meta.story({
 /** In the dark mode the same variants are white, white-edged and plain. You write no other code. */
 export const OnMidnight = meta.story({
   name: 'Variants, dark',
-  globals: { ground: 'night' },
+  globals: { ground: 'dark' },
   render: () => (
     <div className="flex flex-wrap items-center gap-2.5 rounded-xl bg-card p-6">
       <Button>Report email</Button>

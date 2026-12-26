@@ -13,7 +13,7 @@ import { useState } from 'react'
 import { expect, spyOn, userEvent, waitFor, within } from 'storybook/test'
 import preview from '../../.storybook/preview.tsx'
 
-const meta = preview.meta({ title: 'Hooks/Browser', parameters: { layout: 'centered', grounds: ['paper', 'night'] } })
+const meta = preview.meta({ title: 'Hooks/Browser', parameters: { layout: 'centered', grounds: ['light', 'dark'] } })
 
 /** Copies a number, and says whether it worked. */
 export const UseCopyToClipboard = meta.story({

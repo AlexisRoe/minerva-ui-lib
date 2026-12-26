@@ -17,7 +17,7 @@ const meta = preview.meta({
   title: 'Components/Combobox',
   component: Combobox,
   // The list renders in a portal on body, so axe checks the whole page.
-  parameters: { layout: 'centered', grounds: ['paper', 'night'], a11y: { context: 'body' } },
+  parameters: { layout: 'centered', grounds: ['light', 'dark'], a11y: { context: 'body' } },
 })
 
 const domains = ['example.com', 'example.net', 'example.org', 'mail.example.com']
@@ -39,7 +39,7 @@ async function openGrouped(canvasElement: HTMLElement): Promise<void> {
 /** One choice from a list that is too long to read. People type a few letters and pick. */
 export const OnPaper = meta.story({
   name: 'In a form',
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   render: () => (
     <div className="w-72 rounded-xl bg-card p-6 shadow-card">
       <Field name="domain">
@@ -93,7 +93,7 @@ export const OnPaper = meta.story({
 /** When the options come from different places, a name above each group helps people choose. */
 export const OpenOnPaper = meta.story({
   name: 'Groups',
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   render: () => (
     <Combobox items={groups} defaultValue="example.net">
       <ComboboxInput aria-label="Sender domain" className="w-60" />
@@ -189,7 +189,7 @@ export const Disabled = meta.story({
 /** The list in the dark mode. */
 export const OpenOnMidnight = OpenOnPaper.extend({
   name: 'Groups, dark',
-  globals: { ground: 'night' },
+  globals: { ground: 'dark' },
   play: async ({ canvasElement }) => {
     await openGrouped(canvasElement)
     await expect(getComputedStyle(document.querySelector('[data-slot="combobox-content"]') as Element).backgroundColor).toBe('rgb(20, 20, 20)')

@@ -7,7 +7,7 @@ import preview from '../../.storybook/preview.tsx'
 const meta = preview.meta({
   title: 'Components/Toggle',
   component: Toggle,
-  parameters: { layout: 'centered', grounds: ['paper', 'night'] },
+  parameters: { layout: 'centered', grounds: ['light', 'dark'] },
 })
 
 function Example() {
@@ -39,7 +39,7 @@ async function check(canvasElement: HTMLElement): Promise<void> {
 /** Changes what people see, and stands alone. The words stay the same when it is on. */
 export const OnPaper = meta.story({
   name: 'Standing alone',
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   render: () => <Toggle variant="outline">Unread only</Toggle>,
   play: async ({ canvasElement }) => {
     await expect(within(canvasElement).getByRole('button', { name: 'Unread only', pressed: false })).toHaveAttribute('data-variant', 'outline')
@@ -112,15 +112,15 @@ export const Disabled = meta.story({
 })
 
 /** The same toggle in the dark mode. */
-export const OnMidnight = OnPaper.extend({ name: 'Dark', globals: { ground: 'night' } })
+export const OnMidnight = OnPaper.extend({ name: 'Dark', globals: { ground: 'dark' } })
 
 /** All of them together, with the keyboard. */
 export const AllOnPaper = meta.story({
   name: 'All, light',
   tags: ['test-only'],
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   render: () => <Example />,
   play: async ({ canvasElement }) => check(canvasElement),
 })
 
-export const AllOnMidnight = AllOnPaper.extend({ name: 'All, dark', globals: { ground: 'night' } })
+export const AllOnMidnight = AllOnPaper.extend({ name: 'All, dark', globals: { ground: 'dark' } })

@@ -7,7 +7,7 @@ const meta = preview.meta({
   title: 'Components/Popover',
   component: Popover,
   // The popover renders in a portal on body, so axe checks the whole page.
-  parameters: { layout: 'centered', grounds: ['paper', 'night'], a11y: { context: 'body' } },
+  parameters: { layout: 'centered', grounds: ['light', 'dark'], a11y: { context: 'body' } },
 })
 
 async function openWithKeyboard(canvasElement: HTMLElement): Promise<HTMLElement> {
@@ -20,7 +20,7 @@ async function openWithKeyboard(canvasElement: HTMLElement): Promise<HTMLElement
 /** A short explanation next to the thing it is about, while the page stays usable. */
 export const OpenOnPaper = meta.story({
   name: 'Explanation',
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   render: () => (
     <Popover>
       <PopoverTrigger render={<Button variant="secondary" />}>Why was this held?</PopoverTrigger>
@@ -64,7 +64,7 @@ export const TextOnly = meta.story({
 /** The same popover over a card in the dark mode. It follows the ground by itself. */
 export const OpenOnMidnight = meta.story({
   name: 'On a dark card',
-  globals: { ground: 'night' },
+  globals: { ground: 'dark' },
   render: () => (
     <div className="rounded-xl bg-card p-6">
       <Popover>

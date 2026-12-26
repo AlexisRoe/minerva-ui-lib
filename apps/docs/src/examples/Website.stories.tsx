@@ -19,7 +19,7 @@ import { Footer, Navigation, type SectionName } from '../minerva/parts.tsx'
 import { atWidth, expectView, parcel } from '../views/frame.tsx'
 
 /* The website layout (DESIGN.md, Choose the layout): pages people read. For tools, see Desktop app. */
-const meta = preview.meta({ title: 'Examples/Website', parameters: { grounds: ['paper', 'night'], a11y: { context: 'body' } } })
+const meta = preview.meta({ title: 'Examples/Website', parameters: { grounds: ['light', 'dark'], a11y: { context: 'body' } } })
 
 /** The bar at the top and the footer. The bar has the one primary action, the same on every page. */
 function Site({ current, children }: { current?: SectionName; children: ReactNode }): ReactElement {

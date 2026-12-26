@@ -13,7 +13,7 @@ import picture from './portrait.svg'
 const meta = preview.meta({
   title: 'Components/Avatar',
   component: Avatar,
-  parameters: { layout: 'centered', grounds: ['paper', 'night'] },
+  parameters: { layout: 'centered', grounds: ['light', 'dark'] },
 })
 
 const sizes = ['sm', 'default', 'lg'] as const
@@ -145,7 +145,7 @@ export const SeveralPeople = meta.story({
 export const OnPaper = meta.story({
   name: 'Light',
   tags: ['test-only'],
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   render: () => <People />,
   play: async ({ canvasElement }) => check(canvasElement),
 })
@@ -153,7 +153,7 @@ export const OnPaper = meta.story({
 export const OnMidnight = OnPaper.extend({
   name: 'Dark',
   tags: ['test-only'],
-  globals: { ground: 'night' },
+  globals: { ground: 'dark' },
   play: async ({ canvasElement }) => check(canvasElement),
 })
 
@@ -200,7 +200,7 @@ function fillBehind(element: Element): string {
 export const Surfaces = meta.story({
   name: 'On every surface',
   tags: ['test-only'],
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   render: () => (
     <div className="flex w-80 flex-col gap-4">
       <Group />
@@ -211,7 +211,7 @@ export const Surfaces = meta.story({
       </Card>
       <FeatureCard>
         <Group />
-        <section data-ground="night" className="rounded-lg bg-background p-4">
+        <section data-ground="dark" className="rounded-lg bg-background p-4">
           <Group />
         </section>
       </FeatureCard>

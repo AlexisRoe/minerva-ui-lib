@@ -273,7 +273,7 @@ export function SidebarMenuItem(props: SidebarMenuItemProps): ReactElement {
 const row = cn(
   'relative flex min-h-9 w-full cursor-pointer items-center gap-3 rounded-lg px-3 py-2 text-left text-foreground no-underline select-none pointer-coarse:min-h-11',
   'font-body text-label font-normal transition-colors duration-120 hover:bg-accent',
-  'in-data-[ground=night]:focus-visible:shadow-focus-ring-night',
+  'in-data-[ground=dark]:focus-visible:shadow-focus-ring-night',
   '[&_svg]:pointer-events-none [&_svg]:shrink-0',
 )
 const inRail = 'justify-center px-0'

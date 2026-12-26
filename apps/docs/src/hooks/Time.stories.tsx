@@ -13,7 +13,7 @@ import { useState } from 'react'
 import { expect, userEvent, waitFor, within } from 'storybook/test'
 import preview from '../../.storybook/preview.tsx'
 
-const meta = preview.meta({ title: 'Hooks/Time', parameters: { layout: 'centered', grounds: ['paper', 'night'] } })
+const meta = preview.meta({ title: 'Hooks/Time', parameters: { layout: 'centered', grounds: ['light', 'dark'] } })
 
 /** The search starts when you stop typing. */
 export const UseDebounce = meta.story({

@@ -9,7 +9,7 @@ import { expectMeasures, slot } from '../measure.ts'
 const meta = preview.meta({
   title: 'Minerva/ReporterFeedbackCard',
   component: ReporterFeedbackCard,
-  parameters: { layout: 'centered', grounds: ['paper', 'night'] },
+  parameters: { layout: 'centered', grounds: ['light', 'dark'] },
 })
 
 /** When the email was an attack. It says what happened to it, and leads to a lesson. */

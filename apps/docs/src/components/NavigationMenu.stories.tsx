@@ -15,7 +15,7 @@ const meta = preview.meta({
   component: NavigationMenu,
   parameters: {
     layout: 'centered',
-    grounds: ['paper', 'night'],
+    grounds: ['light', 'dark'],
     a11y: {
       // The panel renders in a portal on body, so axe checks the whole page.
       context: 'body',
@@ -73,7 +73,7 @@ async function opens({ canvasElement }: { canvasElement: HTMLElement }): Promise
 /** The main sections of an app or a site. A section with one page is a link, a section with many opens a panel. */
 export const OpenOnPaper = meta.story({
   name: 'Sections',
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   render: () => (
     <NavigationMenu>
       <NavigationMenuList>
@@ -124,7 +124,7 @@ export const TwoColumns = meta.story({
 })
 
 /** The same menu in the dark mode. */
-export const OpenOnMidnight = OpenOnPaper.extend({ name: 'Sections, dark', globals: { ground: 'night' }, play: opens })
+export const OpenOnMidnight = OpenOnPaper.extend({ name: 'Sections, dark', globals: { ground: 'dark' }, play: opens })
 
 /** Enter opens a panel, Tab goes into it, and Escape closes it and returns focus. */
 export const Keyboard = OpenOnPaper.extend({

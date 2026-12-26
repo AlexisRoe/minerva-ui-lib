@@ -15,7 +15,7 @@ import { type ReactElement, useState } from 'react'
 import { expect, userEvent, waitFor, within } from 'storybook/test'
 import preview from '../../.storybook/preview.tsx'
 
-const meta = preview.meta({ title: 'Hooks/App', parameters: { layout: 'centered', grounds: ['paper', 'night'] } })
+const meta = preview.meta({ title: 'Hooks/App', parameters: { layout: 'centered', grounds: ['light', 'dark'] } })
 
 function LanguageSwitcher({ i18n }: { i18n: I18n }): ReactElement {
   const { language, options, setLanguage } = useLanguage()
@@ -74,7 +74,7 @@ export const UseLanguage = meta.story({
 
 function FollowSystem(): ReactElement {
   const ground = useSystemGround()
-  return <Text>Your system asks for the {ground === 'night' ? 'dark' : 'light'} mode, and the page follows. Change it there to see it switch.</Text>
+  return <Text>Your system asks for the {ground === 'dark' ? 'dark' : 'light'} mode, and the page follows. Change it there to see it switch.</Text>
 }
 
 /** Switch it on, then change the mode of your computer. Off again, the page looks as before. */
@@ -99,7 +99,7 @@ export const UseSystemGround = meta.story({
     await userEvent.tab()
     await userEvent.keyboard('{Enter}')
     await canvas.findByText(dark ? /^Your system asks for the dark mode/ : /^Your system asks for the light mode/)
-    await expect(page).toHaveAttribute('data-ground', dark ? 'night' : 'paper')
+    await expect(page).toHaveAttribute('data-ground', dark ? 'dark' : 'light')
     await userEvent.keyboard('{Enter}')
     await canvas.findByText('The page has the mode from the toolbar.')
     await expect(page).toHaveAttribute('data-ground', before)

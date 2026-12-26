@@ -9,7 +9,7 @@ import { expectMeasures, slot } from '../measure.ts'
 const meta = preview.meta({
   title: 'Components/InputGroup',
   component: InputGroup,
-  parameters: { layout: 'centered', grounds: ['paper', 'night'] },
+  parameters: { layout: 'centered', grounds: ['light', 'dark'] },
 })
 
 const sent = fn()
@@ -58,7 +58,7 @@ function Fields() {
 /** An icon before the text and a unit or a domain after it, so people type only what is missing. */
 export const OnPaper = meta.story({
   name: 'Icon and words',
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   render: () => (
     <div className="w-72 rounded-xl bg-card p-4 shadow-card">
       <Field>
@@ -208,7 +208,7 @@ export const IconXs = meta.story({
 
 /** After a check found a mistake. The ring goes around everything that belongs to the field. */
 export const Invalid = meta.story({
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   render: () => (
     <div className="w-72 rounded-xl bg-card p-4 shadow-card">
       <Field invalid>
@@ -237,7 +237,7 @@ export const Invalid = meta.story({
 
 /** When people cannot change the text. What stands beside it stays readable; disable buttons in the group too. */
 export const Disabled = meta.story({
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   render: () => (
     <div className="w-72 rounded-xl bg-card p-4 shadow-card">
       <Field disabled>
@@ -267,7 +267,7 @@ export const Disabled = meta.story({
 /** The same field in the dark mode. */
 export const OnMidnight = OnPaper.extend({
   name: 'Dark',
-  globals: { ground: 'night' },
+  globals: { ground: 'dark' },
   play: async ({ canvasElement }) => {
     const group = slot(canvasElement, 'input-group')
     await userEvent.tab()
@@ -282,7 +282,7 @@ export const OnMidnight = OnPaper.extend({
 export const Form = meta.story({
   name: 'In a form',
   tags: ['test-only'],
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   render: () => <Fields />,
   play: async ({ canvas, canvasElement }) => {
     sent.mockClear()
@@ -318,7 +318,7 @@ export const Form = meta.story({
 export const InvalidOnMidnight = Invalid.extend({
   name: 'Invalid, dark',
   tags: ['test-only'],
-  globals: { ground: 'night' },
+  globals: { ground: 'dark' },
   play: async ({ canvasElement }) => {
     await userEvent.tab()
     const { boxShadow } = getComputedStyle(slot(canvasElement, 'input-group') as Element)

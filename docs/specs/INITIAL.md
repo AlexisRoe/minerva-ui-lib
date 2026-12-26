@@ -242,12 +242,12 @@ A later colour change is a minor release before 1.0, with release notes and refr
 
 ### 5.4 Two grounds
 
-Light and dark. In code they keep their first names, `paper` and `night`. Dark is a real dark mode for every view ([ADR 0044](../adr/0044-bold-black-and-white.md)).
+`light` and `dark`, called `paper` and `night` before 1.0.0 ([ADR 0059](../adr/0059-light-dark-and-eyebrow.md)). Dark is a real dark mode for every view ([ADR 0044](../adr/0044-bold-black-and-white.md)).
 
-- The ground is an attribute on `<html>`: `data-ground="paper"` (default) or `data-ground="night"`. Overlays render in portals on `body`, so they inherit it correctly.
+- The ground is an attribute on `<html>`: `data-ground="light"` (default) or `data-ground="dark"`. Overlays render in portals on `body`, so they inherit it correctly.
 - shadcn's semantic variables (`--background`, `--card`, `--primary` and so on) switch by ground. Components use semantic variables only. `bg-card` follows the ground; literal white is `bg-white` (ADR 0021).
-- `useGround('night')` sets the attribute for the lifetime of a view and restores the previous value on unmount.
-- An application never mixes the two in one view. A website may reverse one band or card with `data-ground="night"`.
+- `useGround('dark')` sets the attribute for the lifetime of a view and restores the previous value on unmount.
+- An application never mixes the two in one view. A website may reverse one band or card with `data-ground="dark"`.
 
 ### 5.5 Fonts
 
@@ -324,7 +324,7 @@ Measurements live in each component's code and are tested by its stories. Its ru
 
 | Component | Path | Must hold |
 | --- | --- | --- |
-| EyebrowPill, FeatureCard, TopicTile, StepNumeral | `/minerva` | Exact tokens |
+| Eyebrow, FeatureCard, TopicTile, StepNumeral | `/minerva` | Exact tokens |
 | EmailSummaryCard | `/minerva` | Sender, subject and links accept plain strings and render through `/security`. Actions sit in a separate slot outside the quoted email. |
 | ReporterFeedbackCard | `/minerva` | Thanks, outcome, one recommendation, as three separate props |
 | ActivityCalendar, ActivityDayCell | `/minerva` | Props accept team totals only. No prop takes an employee name. |

@@ -9,7 +9,7 @@ import preview from '../../.storybook/preview.tsx'
 const meta = preview.meta({
   title: 'Components/IconButton',
   component: IconButton,
-  parameters: { layout: 'centered', grounds: ['paper', 'night'] },
+  parameters: { layout: 'centered', grounds: ['light', 'dark'] },
 })
 
 const onCopy = fn()
@@ -50,7 +50,7 @@ async function check(canvasElement: HTMLElement): Promise<void> {
 /** A quiet action that everyone knows by its icon, such as copying. `aria-label` says it in words. */
 export const OnPaper = meta.story({
   name: 'Icon only',
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   render: () => (
     <IconButton aria-label="Copy report">
       <CopyIcon />
@@ -153,15 +153,15 @@ export const Disabled = meta.story({
 })
 
 /** The same button in the dark mode. */
-export const OnMidnight = OnPaper.extend({ name: 'Dark', globals: { ground: 'night' } })
+export const OnMidnight = OnPaper.extend({ name: 'Dark', globals: { ground: 'dark' } })
 
 /** All of them together, with the keyboard. */
 export const AllOnPaper = meta.story({
   name: 'All, light',
   tags: ['test-only'],
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   render: () => <Example />,
   play: async ({ canvasElement }) => check(canvasElement),
 })
 
-export const AllOnMidnight = AllOnPaper.extend({ name: 'All, dark', globals: { ground: 'night' } })
+export const AllOnMidnight = AllOnPaper.extend({ name: 'All, dark', globals: { ground: 'dark' } })

@@ -8,7 +8,7 @@ import { expect, userEvent } from 'storybook/test'
 import preview from '../../.storybook/preview.tsx'
 import { Page } from './parts.tsx'
 
-const meta = preview.meta({ title: 'Foundations/Icons', parameters: { grounds: ['paper', 'night'] } })
+const meta = preview.meta({ title: 'Foundations/Icons', parameters: { grounds: ['light', 'dark'] } })
 
 const all = Object.entries(icons)
 

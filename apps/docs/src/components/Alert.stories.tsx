@@ -7,7 +7,7 @@ import preview from '../../.storybook/preview.tsx'
 const meta = preview.meta({
   title: 'Components/Alert',
   component: Alert,
-  parameters: { grounds: ['paper', 'night'] },
+  parameters: { grounds: ['light', 'dark'] },
 })
 
 const variants = ['default', 'info', 'success', 'warning', 'error', 'suspicious']
@@ -136,7 +136,7 @@ export const Appears = meta.story({
 /** Every variant in the dark mode. */
 export const OnMidnight = meta.story({
   name: 'Variants, dark',
-  globals: { ground: 'night' },
+  globals: { ground: 'dark' },
   render: () => (
     <div className="flex max-w-xl flex-col gap-4 p-4">
       <Alert role="note">
@@ -177,6 +177,6 @@ export const OnMidnight = meta.story({
 export const OnPaper = OnMidnight.extend({
   name: 'Variants, light',
   tags: ['test-only'],
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   play: check,
 })

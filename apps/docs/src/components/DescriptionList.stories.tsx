@@ -6,7 +6,7 @@ import preview from '../../.storybook/preview.tsx'
 const meta = preview.meta({
   title: 'Components/DescriptionList',
   component: DescriptionList,
-  parameters: { layout: 'centered', grounds: ['paper', 'night'] },
+  parameters: { layout: 'centered', grounds: ['light', 'dark'] },
 })
 
 const longAddress = `${'parcel-service-'.repeat(5)}team@example.com`
@@ -26,7 +26,7 @@ async function sideBySide(canvasElement: HTMLElement): Promise<void> {
 /** The details of one email. A name can have several values, and a long address stays inside the list. */
 export const OnPaper = meta.story({
   name: 'Light',
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   render: () => (
     <div className="w-[32rem] rounded-xl bg-card px-6 py-3.5 shadow-card">
       <DescriptionList>
@@ -86,6 +86,6 @@ export const Narrow = meta.story({
 /** The same details in the dark mode. */
 export const OnMidnight = OnPaper.extend({
   name: 'Dark',
-  globals: { ground: 'night' },
+  globals: { ground: 'dark' },
   play: async ({ canvasElement }) => sideBySide(canvasElement),
 })

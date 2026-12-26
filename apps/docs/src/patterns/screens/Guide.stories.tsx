@@ -12,7 +12,7 @@ import preview from '../../../.storybook/preview.tsx'
 import { Footer, Navigation } from '../../minerva/parts.tsx'
 import { atWidth, expectView, onMidnight } from '../../views/frame.tsx'
 
-const meta = preview.meta({ title: 'Patterns/Screens/Guide', parameters: { grounds: ['paper', 'night'], a11y: { context: 'body' } } })
+const meta = preview.meta({ title: 'Patterns/Screens/Guide', parameters: { grounds: ['light', 'dark'], a11y: { context: 'body' } } })
 
 const parts = [
   { id: 'short', title: 'The short answer' },

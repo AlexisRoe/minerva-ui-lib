@@ -23,7 +23,7 @@ export const toggleVariants: (props?: { variant?: ToggleVariant | undefined }) =
     nameClass,
     'text-foreground transition-colors duration-120 pointer-coarse:min-h-11 pointer-coarse:min-w-11',
     'not-data-pressed:hover:bg-accent data-pressed:bg-foreground data-pressed:text-background',
-    'in-data-[ground=night]:focus-visible:shadow-focus-ring-night',
+    'in-data-[ground=dark]:focus-visible:shadow-focus-ring-night',
     'data-disabled:pointer-events-none data-disabled:opacity-50',
     '[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*=size-])]:size-4',
   ],

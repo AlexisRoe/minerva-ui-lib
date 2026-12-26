@@ -44,7 +44,7 @@ const steps = [
 /** The facts of one email on a card with a hard shadow, always dark. */
 function Passport(): ReactElement {
   return (
-    <div data-ground="night" className="flex w-full max-w-md flex-col bg-background text-foreground shadow-raised ring-1 ring-border">
+    <div data-ground="dark" className="flex w-full max-w-md flex-col bg-background text-foreground shadow-raised ring-1 ring-border">
       <div className="flex flex-col gap-3 p-6">
         <Text size="caption" className="font-bold tracking-wide uppercase">
           Email number
@@ -162,7 +162,7 @@ function Page(): ReactElement {
           </Container>
         </Section>
         {/* A band of a website may turn dark. On the dark ground its edges keep it apart. */}
-        <Section size="md" data-ground="night" aria-labelledby="how" className="border-y border-border bg-background text-foreground">
+        <Section size="md" data-ground="dark" aria-labelledby="how" className="border-y border-border bg-background text-foreground">
           <Container className="flex flex-col gap-10">
             <Heading level={2} size="h2" id="how" stepDown className="uppercase">
               How Minerva reads it

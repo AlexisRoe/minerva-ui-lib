@@ -68,7 +68,7 @@ it('gets every hook from its own path, with its types', () => {
   expectTypeOf(useToggle).returns.toEqualTypeOf<[boolean, (on?: boolean) => void]>()
   expectTypeOf(useCopyToClipboard).returns.toEqualTypeOf<['idle' | 'copied' | 'failed', (text: string) => Promise<'copied' | 'failed'>]>()
   expectTypeOf(useBuildInfo).returns.toEqualTypeOf<Readonly<BuildInfo>>()
-  expectTypeOf(useSystemGround).returns.toEqualTypeOf<'paper' | 'night'>()
+  expectTypeOf(useSystemGround).returns.toEqualTypeOf<'light' | 'dark'>()
 })
 
 it('knows no build in a test, where nothing is recorded', () => {

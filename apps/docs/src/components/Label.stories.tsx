@@ -6,13 +6,13 @@ import preview from '../../.storybook/preview.tsx'
 const meta = preview.meta({
   title: 'Components/Label',
   component: Label,
-  parameters: { layout: 'centered', grounds: ['paper', 'night'] },
+  parameters: { layout: 'centered', grounds: ['light', 'dark'] },
 })
 
 /** Names a control outside a `Field`. `htmlFor` is the id of the control, so a click on the label focuses it. */
 export const OnPaper = meta.story({
   name: 'Linked by id',
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   render: () => (
     <div className="flex w-72 flex-col gap-2 rounded-xl bg-card p-6 shadow-card">
       <Label htmlFor="team">Team name</Label>
@@ -88,7 +88,7 @@ export const Hidden = meta.story({
 /** The same label in the dark mode. */
 export const OnMidnight = OnPaper.extend({
   name: 'Dark',
-  globals: { ground: 'night' },
+  globals: { ground: 'dark' },
   play: async ({ canvasElement }) => {
     await expect(getComputedStyle(within(canvasElement).getByText('Team name')).color).toBe('rgb(255, 255, 255)')
   },

@@ -7,7 +7,7 @@ import { expectMeasures, slot } from '../measure.ts'
 const meta = preview.meta({
   title: 'Minerva/EmailSummaryCard',
   component: EmailSummaryCard,
-  parameters: { grounds: ['paper', 'night'] },
+  parameters: { grounds: ['light', 'dark'] },
 })
 
 /** Minerva's buttons stand outside the quoted email, and the email has no link or button. */
@@ -23,7 +23,7 @@ async function outside(canvasElement: HTMLElement): Promise<void> {
 /** When an administrator decides what happens to an email that is in quarantine. */
 export const OnPaper = meta.story({
   name: 'With actions, light',
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   render: () => (
     <EmailSummaryCard
       className="mx-auto max-w-2xl p-4"
@@ -97,7 +97,7 @@ export const ReadOnly = meta.story({
 /** The same email on the dark ground. */
 export const OnMidnight = OnPaper.extend({
   name: 'With actions, dark',
-  globals: { ground: 'night' },
+  globals: { ground: 'dark' },
   play: async ({ canvasElement }) => {
     await expectMeasures(slot(canvasElement, 'email-summary-card-email'), { fill: '#141414', padding: '24px', radius: '0px' })
     await outside(canvasElement)
@@ -108,7 +108,7 @@ export const OnMidnight = OnPaper.extend({
 export const Long = meta.story({
   name: 'Long values at 320px',
   tags: ['test-only'],
-  globals: { ground: 'paper', viewport: { value: 'w320', isRotated: false } },
+  globals: { ground: 'light', viewport: { value: 'w320', isRotated: false } },
   render: () => {
     const word = 'long'.repeat(20)
     return (

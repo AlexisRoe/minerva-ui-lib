@@ -2,7 +2,7 @@ import { Badge } from 'minerva-ui-lib/components/badge'
 import { Button } from 'minerva-ui-lib/components/button'
 import { Heading } from 'minerva-ui-lib/components/heading'
 import { Text } from 'minerva-ui-lib/components/text'
-import { EyebrowPill } from 'minerva-ui-lib/minerva/eyebrow-pill'
+import { Eyebrow } from 'minerva-ui-lib/minerva/eyebrow'
 import type { ReactElement } from 'react'
 import { expect, screen } from 'storybook/test'
 import preview from '../../.storybook/preview.tsx'
@@ -37,7 +37,7 @@ function Case(): ReactElement {
         <div className="flex flex-col items-start gap-3">
           <div className="flex flex-wrap items-center gap-3">
             <Badge variant="suspicious">Suspicious</Badge>
-            <EyebrowPill>Waiting for a decision</EyebrowPill>
+            <Eyebrow>Waiting for a decision</Eyebrow>
           </div>
           <Heading level={1}>Case #4711</Heading>
         </div>

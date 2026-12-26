@@ -8,7 +8,7 @@ import { atWidth } from '../views/frame.tsx'
 const meta = preview.meta({
   title: 'Components/DatePicker',
   component: DatePicker,
-  parameters: { layout: 'centered', grounds: ['paper', 'night'] },
+  parameters: { layout: 'centered', grounds: ['light', 'dark'] },
 })
 
 const TODAY = '2026-10-14'
@@ -195,7 +195,7 @@ export const Phone = meta.story({
 
 /** The open calendar in the dark mode. */
 export const Dark = Open.extend({
-  globals: { ground: 'night' },
+  globals: { ground: 'dark' },
   play: async ({ canvasElement }) => {
     await userEvent.click(within(canvasElement).getByRole('button', { name: /Change the date/ }))
     await waitFor(() => expect(screen.getByRole('dialog', { name: 'Choose a date' })).toBeVisible())

@@ -5,7 +5,7 @@ import preview from '../../.storybook/preview.tsx'
 const meta = preview.meta({
   title: 'Components/DateTimePicker',
   component: DateTimePicker,
-  parameters: { layout: 'padded', grounds: ['paper', 'night'] },
+  parameters: { layout: 'padded', grounds: ['light', 'dark'] },
 })
 
 const TODAY = '2026-10-14'
@@ -89,7 +89,7 @@ export const Skipped = meta.story({
 
 /** The same in the dark mode. */
 export const Dark = Twice.extend({
-  globals: { ground: 'night' },
+  globals: { ground: 'dark' },
   play: async ({ canvasElement }) => {
     await expect(within(canvasElement).getByRole('textbox', { name: 'Time' })).toHaveValue('2:30 AM')
   },

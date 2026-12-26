@@ -301,9 +301,9 @@
       "types": "./dist/minerva/email-summary-card.d.mts",
       "default": "./dist/minerva/email-summary-card.mjs"
     },
-    "./minerva/eyebrow-pill": {
-      "types": "./dist/minerva/eyebrow-pill.d.mts",
-      "default": "./dist/minerva/eyebrow-pill.mjs"
+    "./minerva/eyebrow": {
+      "types": "./dist/minerva/eyebrow.d.mts",
+      "default": "./dist/minerva/eyebrow.mjs"
     },
     "./minerva/feature-card": {
       "types": "./dist/minerva/feature-card.d.mts",

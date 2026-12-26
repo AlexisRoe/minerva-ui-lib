@@ -7,7 +7,7 @@ const meta = preview.meta({
   title: 'Components/Term',
   component: Term,
   // The explanation opens in a portal on body, so axe checks the whole page.
-  parameters: { layout: 'centered', grounds: ['paper', 'night'], a11y: { context: 'body' } },
+  parameters: { layout: 'centered', grounds: ['light', 'dark'], a11y: { context: 'body' } },
 })
 
 /** A sentence needs a word that some readers don't know. Who knows it reads on, the others press it. */
@@ -46,7 +46,7 @@ export const TwoWords = meta.story({
 })
 
 /** The same word in the dark mode. */
-export const Dark = InSentence.extend({ name: 'Dark', globals: { ground: 'night' } })
+export const Dark = InSentence.extend({ name: 'Dark', globals: { ground: 'dark' } })
 
 /** Tab reaches the word, Enter and Space open it, Escape closes it and returns the focus. */
 export const Keyboard = InSentence.extend({
