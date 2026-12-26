@@ -78,7 +78,7 @@ pnpm exec playwright install chromium firefox webkit  # browsers for the tests, 
 pnpm dev                                            # Storybook at http://localhost:6099
 ```
 
-`pnpm install` says that a skill from `tsdown` awaits approval. That is expected; leave it unapproved ([ADR 0016](docs/adr/0016-no-dependency-agent-skills.md)).
+`pnpm install` says that skills for coding agents, from `minerva-ui-lib` and `tsdown`, await approval. That is expected; leave them unapproved ([ADR 0016](docs/adr/0016-no-dependency-agent-skills.md)).
 
 Before you push, run `pnpm verify`. It runs the same checks as the CI workflow on GitHub. The other commands are in the [command list](docs/guides/commands.md), and the way from a task to a merged pull request is in [Tasks and pull requests](docs/guides/tasks-and-pull-requests.md).
 
