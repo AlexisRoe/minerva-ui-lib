@@ -109,7 +109,7 @@ export const OnMidnight = meta.story({
   },
 })
 
-/** Works with Enter and Space, and shows the focus ring . */
+/** Works with Enter and Space, and shows the focus ring. */
 export const Keyboard = meta.story({
   tags: ['test-only'],
   args: { children: 'Report email', onClick },

@@ -55,7 +55,7 @@ import {
 | `BreadcrumbItem` | `<li>` | One level. |
 | `BreadcrumbLink` | `<a>` | A link to a level above. The target is checked, as in `Link`. |
 | `BreadcrumbHome` | `<a>` | The first level, as a house that leads to the start page. Read as "Start page", from the `ui` strings, unless you set `aria-label`. |
-| `BreadcrumbPage` | `<span>` | The current page, on a chip, with `aria-current="page"`. It is the last level, and not a link. |
+| `BreadcrumbPage` | `<span>` | The current page, in bold, with `aria-current="page"`. It is the last level, and not a link. |
 | `BreadcrumbSeparator` | `<li>` | The mark between two levels: a chevron, or your own as children. Screen readers skip it. |
 | `BreadcrumbEllipsis` | `<span>` | Three dots that stand for the levels left out, read as "More levels". Put it in a `DropdownMenuTrigger`, so people can reach them. |
 

@@ -1,6 +1,6 @@
 # 0004. Shared-instance libraries are peer dependencies
 
-- **Status:** Accepted
+- **Status:** Accepted, changed in part by [0041](0041-router-and-query-are-optional-peers.md)
 - **Date:** 2026-12-22
 - **Decided by:** Owner, in the build specification (`docs/specs/INITIAL.md`, section 2, decision D4)
 - **Related:** spec sections 3, 8.7 and 11, [0011](0011-exact-versions-except-peers.md)

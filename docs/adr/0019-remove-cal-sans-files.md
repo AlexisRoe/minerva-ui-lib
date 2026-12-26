@@ -1,6 +1,6 @@
 # 0019. Remove the unused Cal Sans font files
 
-- **Status:** Accepted
+- **Status:** Accepted. Inter is gone too, since [0044](0044-bold-black-and-white.md)
 - **Date:** 2026-12-23
 - **Decided by:** Owner, 23 December 2026
 - **Related:** [0013](0013-inter-replaces-cal-sans-for-display.md), spec section 5.6, `THIRD-PARTY-NOTICES.md`

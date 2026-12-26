@@ -261,7 +261,7 @@ export const AlertOnPaper = meta.story({
   },
 })
 
-/** Night Error with a dark label, and the night focus ring on both buttons. */
+/** The red of the dark mode with a dark label, and its focus ring on both buttons. */
 export const AlertOnMidnight = meta.story({
   tags: ['test-only'],
   name: 'Alert, dark',

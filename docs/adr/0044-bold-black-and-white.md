@@ -1,6 +1,6 @@
 # 0044. A bold look in black and white, with colour for states
 
-- **Status:** Accepted
+- **Status:** Accepted. The names `paper` and `night` are replaced by [0059](0059-light-dark-and-eyebrow.md)
 - **Date:** 2026-12-25
 - **Decided by:** Owner, 25 December 2026: "I want the design to be clear with typographic focus. We need colours for different variants (info, default, warning, error, suspicious)". Black and white, device fonts, a real dark mode and squared icons were chosen from options. After seeing it: "Inter font can go, success state yes", and "inspiration for this layout is dell 1996 design".
 - **Related:** Replaces parts of [0013](0013-inter-replaces-cal-sans-for-display.md), [0022](0022-info-blue-only-on-info-wash.md), [0031](0031-coloured-alerts-and-the-design-review.md), [0034](0034-application-and-website-layouts.md) and [0035](0035-one-hover-fill.md)

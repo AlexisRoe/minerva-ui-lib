@@ -535,8 +535,9 @@ function ChartBox({
       ) : (
         <>
           {children()}
-          <Collapsible variant="plain" defaultOpen={points.numbersOpen}>
-            <CollapsibleTrigger className="flex min-h-11 cursor-pointer items-center gap-2 font-body text-body">
+          {/* Nobody can press the button on paper. Closed numbers leave no gap there, open ones are printed. */}
+          <Collapsible variant="plain" defaultOpen={points.numbersOpen} className="print:not-has-data-panel-open:hidden">
+            <CollapsibleTrigger className="flex min-h-11 cursor-pointer items-center gap-2 font-body text-body print:hidden">
               <CollapsibleArrow />
               {t('chart.numbers')}
             </CollapsibleTrigger>

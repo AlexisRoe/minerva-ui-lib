@@ -41,7 +41,7 @@ Tailwind's scale, where one step is 4px: `gap-2.5` is 10px, `p-6` is 24px. The s
 
 ## Corners and shadows
 
-Corners are square: `rounded-lg` for controls and `rounded-xl` for cards are both zero. `rounded-full` is for radio buttons and dots. `shadow-card` draws the thin edge of a card, `shadow-card-ring-strong` a heavy one, and `shadow-raised` the hard shadow of what lies above the page. Tailwind's own, such as `rounded-2xl` and `shadow-md`, do nothing here, so nothing round or soft slips in.
+Corners are square: `rounded-lg` for controls and `rounded-xl` for cards are both zero. The components keep these classes, although they change nothing: the names are those of shadcn, so its updates stay easy to compare. `rounded-full` is for radio buttons and dots. `shadow-card` draws the thin edge of a card, `shadow-card-ring-strong` a heavy one, and `shadow-raised` the hard shadow of what lies above the page. Tailwind's own, such as `rounded-2xl` and `shadow-md`, do nothing here, so nothing round or soft slips in.
 
 ## Every token
 

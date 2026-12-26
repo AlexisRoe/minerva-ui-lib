@@ -1,6 +1,6 @@
 # 0020. Subset fonts with subset-font, in a separate pnpm project
 
-- **Status:** Accepted
+- **Status:** Accepted. Inter is gone since [0044](0044-bold-black-and-white.md)
 - **Date:** 2026-12-23
 - **Decided by:** Owner, 23 December 2026
 - **Related:** spec sections 3, 5.5 and 8.5, [0011](0011-exact-versions-except-peers.md), threat model TM5 and TM17
