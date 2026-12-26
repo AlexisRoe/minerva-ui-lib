@@ -61,6 +61,8 @@ it('prints black on white from the dark ground, with choice and range', async ()
   expect(byte(2).color).toBe('rgb(0, 0, 0)')
   await expect.element(page.getByText('300 bytes, bytes 0 to 255 shown')).toBeVisible()
   await expect.element(page.getByText(/2 bytes chosen: 41 42/)).toBeVisible()
+  // Paper has no other pages.
+  expect(styleOf('[data-slot="hex-view-pages"]').display).toBe('none')
 })
 
 it.each([1280, 320])('fits on a sheet of paper from a window of %dpx', async (width) => {
@@ -73,6 +75,8 @@ it.each([1280, 320])('fits on a sheet of paper from a window of %dpx', async (wi
   const grid = page.getByRole('grid').element()
   expect(grid.getBoundingClientRect().width).toBeLessThanOrEqual(640)
   expect(section.scrollWidth).toBeLessThanOrEqual(640)
+  // The sentence lies over nothing: a sheet has no bottom of a window.
+  expect(styleOf('[data-slot="hex-view-said"]').position).toBe('static')
   // Two digits are 17px wide: the numbers do not run into each other.
   expect(Number.parseFloat(byte(20).width)).toBeGreaterThanOrEqual(20)
   await page.viewport(1280, 800)

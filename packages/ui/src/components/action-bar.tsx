@@ -1,7 +1,7 @@
 import { useRender } from '@base-ui/react/use-render'
 import { type ComponentProps, createContext, type ReactElement, type RefObject, use, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { cn } from '../lib/cn.ts'
-import { scrollerOf } from '../lib/scroller.ts'
+import { heightBelow, scrollerOf } from '../lib/scroller.ts'
 
 /*
  * shadcn has no such bar. The names follow its Alert and Card, and `finalFocus` is the name Base UI
@@ -45,15 +45,8 @@ function useAnnouncement(): { spoken: string; announce: (message: string) => voi
   return { spoken, announce }
 }
 
+const BOTTOM_NAV = '[data-slot="bottom-nav"]'
 const pixels = (length: string): number => Number.parseFloat(length) || 0
-
-/** How much a `BottomNav` in the same box takes away at the bottom. */
-function heightOfBottomNav(scroller: HTMLElement): number {
-  const nav = scroller.querySelector<HTMLElement>('[data-slot="bottom-nav"]')
-  if (!nav || nav.offsetHeight === 0) return 0
-  const { position, bottom } = getComputedStyle(nav)
-  return position === 'sticky' || position === 'fixed' ? nav.offsetHeight + pixels(bottom) : 0
-}
 
 /** Keeps the bar above `BottomNav`, and what has the focus above the bar. */
 function useRoomAbove(root: RefObject<HTMLElement | null>, open: boolean): void {
@@ -84,7 +77,7 @@ function useRoomAbove(root: RefObject<HTMLElement | null>, open: boolean): void 
       focused.scrollIntoView({ block: 'nearest', inline: 'nearest' })
     }
     const measure = (): void => {
-      bar.style.setProperty('--action-bar-below', `${heightOfBottomNav(scroller)}px`)
+      bar.style.setProperty('--action-bar-below', `${heightBelow(scroller, BOTTOM_NAV)}px`)
       height = bar.offsetHeight
       const { position, bottom } = getComputedStyle(bar)
       const inside = scroller === document.documentElement ? 0 : pixels(getComputedStyle(scroller).paddingBottom)
@@ -109,7 +102,7 @@ function useRoomAbove(root: RefObject<HTMLElement | null>, open: boolean): void 
     measure()
     const observer = new ResizeObserver(measure)
     observer.observe(bar)
-    const nav = scroller.querySelector('[data-slot="bottom-nav"]')
+    const nav = scroller.querySelector(BOTTOM_NAV)
     if (nav) observer.observe(nav)
     window.addEventListener('resize', measure)
     content.addEventListener('focusin', onFocus)
