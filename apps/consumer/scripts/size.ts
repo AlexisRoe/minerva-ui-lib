@@ -70,6 +70,14 @@ for (const entry of Object.values(entries)) entry.mustNotContain.push(HEX)
 entries['untrusted-text'] = { code: "export { UntrustedText } from 'minerva-ui-lib/security'\n", budget: 34 * KB, mustNotContain: [HEX] }
 entries['hex-view'] = { code: "export { HexView } from 'minerva-ui-lib/security'\n", budget: 57 * KB, mustNotContain: [CALENDAR, 'QueryClient'] }
 
+/*
+ * Where HexView gets its bytes comes only with these two. `bytes=` is the start of the request for a
+ * part. No other entry may contain it, and `from-url` must. Measured 1.4 KB.
+ */
+const SOURCE = 'bytes='
+for (const entry of Object.values(entries)) entry.mustNotContain.push(SOURCE)
+entries['from-url'] = { code: "export { fromBlob, fromUrl } from 'minerva-ui-lib/security'\n", budget: 2 * KB, mustNotContain: [HEX, 'useTranslation'] }
+
 /* Each hook alone. The limit leaves no room for a component or for all the other hooks. */
 const { exports } = JSON.parse(readFileSync(new URL('../node_modules/minerva-ui-lib/package.json', import.meta.url), 'utf8')) as {
   exports: Record<string, unknown>
@@ -108,6 +116,7 @@ for (const [name, entry] of Object.entries(entries)) {
   if (!ok) failures.push(`${name} is ${(gzip / KB).toFixed(1)} KB, over its ${entry.budget / KB} KB budget`)
   if (name in withCalendar && !code.includes(CALENDAR)) failures.push(`${name} has no "${CALENDAR}". Choose another text that marks the package`)
   if (name === 'hex-view' && !code.includes(HEX)) failures.push(`${name} has no "${HEX}". Choose another text that marks the table`)
+  if (name === 'from-url' && !code.includes(SOURCE)) failures.push(`${name} has no "${SOURCE}". Choose another text that marks the request`)
   for (const text of entry.mustNotContain) if (code.includes(text)) failures.push(`${name} contains "${text}"`)
 }
 

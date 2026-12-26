@@ -1,5 +1,7 @@
-import { type ByteSource, HexView } from 'minerva-ui-lib/security'
-import { useState } from 'react'
+import { Field, FieldDescription, FieldLabel } from 'minerva-ui-lib/components/field'
+import { FileInput } from 'minerva-ui-lib/components/file-input'
+import { type ByteSource, fromBlob, HexView } from 'minerva-ui-lib/security'
+import { useMemo, useState } from 'react'
 import { expect, userEvent, waitFor } from 'storybook/test'
 import preview from '../../.storybook/preview.tsx'
 
@@ -112,7 +114,7 @@ export const Small = meta.story({
   },
 })
 
-/** For a file that is too large to load whole. It asks your backend for one page at a time, also beyond 4 GB. */
+/** For a file that is too large to load whole. In your app, `fromUrl` asks your backend for one page at a time, also beyond 4 GB. */
 export const LargeFile = meta.story({
   name: 'Large file',
   render: () => <HexView fileName="backup.iso" source={image} />,
@@ -130,6 +132,32 @@ export const LargeFile = meta.story({
     await userEvent.type(field, '4700000000{Enter}')
     await expect(field).toBeInvalid()
     await expect(field).toHaveAccessibleDescription('Check this: This file has no such offset. Write one such as 16 or 0x10.')
+  },
+})
+
+/** For a file on the device, such as a saved attachment. Only the page in view is read, and nothing is sent anywhere. */
+export const OnTheDevice = meta.story({
+  name: 'File on the device',
+  render: function Render() {
+    const [file, setFile] = useState<File>()
+    const source = useMemo(() => file && fromBlob(file), [file])
+    return (
+      <div className="flex flex-col gap-6">
+        <Field>
+          <FieldLabel>Attachment</FieldLabel>
+          <FileInput onChange={(event) => setFile(event.target.files?.[0])} />
+          <FieldDescription>The file stays on your device.</FieldDescription>
+        </Field>
+        {file && source && <HexView fileName={file.name} source={source} />}
+      </div>
+    )
+  },
+  play: async ({ canvas, canvasElement }) => {
+    await userEvent.upload(canvas.getByLabelText('Attachment'), new File([program], 'invoice.pdf'))
+    await expect(await canvas.findByText('2.4 MB, bytes 0 to 255 shown')).toBeVisible()
+    await expect(cellOf(canvasElement, 0)).toHaveAccessibleName('4D, character M, offset 0x00000000')
+    await userEvent.click(canvas.getByRole('button', { name: 'Go to next page' }))
+    await expect(await canvas.findByText('2.4 MB, bytes 256 to 511 shown')).toBeVisible()
   },
 })
 

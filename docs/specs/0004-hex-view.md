@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| **Status** | Approved. Parts 1 and 2 of 3 are built (section 10) |
+| **Status** | Approved. All three parts are built (section 10) |
 | **Owner** | AlexisRoe |
 | **Created / updated** | 2026-12-26 / 2026-12-26 |
 | **Capability** | Inspect |
@@ -89,7 +89,24 @@ interface ByteSource {
 }
 ```
 
-Two helpers make a source, in part 3: `fromBlob(file)` and `fromUrl(url)`.
+Two helpers make a source: `fromBlob(file)` and `fromUrl(url, size)`. The size is optional: an app that knows it can give it, so that people see it.
+
+### What `fromUrl` accepts
+
+| Answer | What happens |
+| --- | --- |
+| 206 with exactly the range asked for and the size of the file | The bytes are shown. At the end of the file the range is shorter |
+| 206 with another range, without one, with `*` for the size, or with several parts | Refused, before the content is read |
+| 206 with more or fewer bytes than its range | Refused at the first byte too many, or at the end |
+| 200 | Refused, before the content is read. Except with `Content-Length: 0` for the start: that is an empty file |
+| 416 with the size, and the place is after the end | No bytes: the file ends before, or is empty |
+| 416 otherwise, 401, 403, 404, 5xx and any other status | Refused. The error has a `status` for the app |
+| A redirect | Not followed |
+| `Content-Encoding` | Refused: the range would count compressed bytes |
+| Another size than before, or than the app gave | Refused, so that two versions never mix |
+| Nothing for 30 seconds, or no end | Given up |
+
+A refused answer is cancelled, which closes the connection. The address has to be a path that `safeRedirectPath` would accept, or a full address of the app without name and password. Otherwise `fromUrl` throws.
 
 ### More bytes than a page
 
@@ -158,7 +175,7 @@ The bytes come from attackers and may be malware. As numbers on a page they can 
 | Something stays behind | Nothing in browser storage, logs or error texts. `fromUrl` asks with `cache: 'no-store'` | 1, 3 |
 
 - **Data:** the view sends nothing about people and stores nothing.
-- **What the backend does (part 3):** it checks who may read the file, and answers with `application/octet-stream`, `nosniff`, `Content-Disposition: attachment` and `Cache-Control: no-store`.
+- **What the backend does:** it checks who may read the file, and answers with `application/octet-stream`, `nosniff`, `Content-Disposition: attachment` and `Cache-Control: no-store` ([guide](../../packages/ui/docs/guides/security.md#the-bytes-of-an-attachment)).
 - **New dependencies:** none.
 
 ## 8. Alternatives
@@ -173,7 +190,7 @@ The bytes come from attackers and may be malware. As numbers on a page they can 
 
 ## 9. Tests and release
 
-- **Tests:** `packages/ui/src/security/hex-bytes.test.ts`, `hex-pages.test.ts` and `hex-view.test.tsx`, `packages/ui/tests/browser/hex-view.test.tsx`, `hex-view-pages.test.tsx` and `hex-view-media.test.tsx`, the stories, and `check:consumer`, which copies and turns a page with real keys under the full CSP.
+- **Tests:** `packages/ui/src/security/hex-bytes.test.ts`, `hex-pages.test.ts`, `byte-sources.test.ts` and `hex-view.test.tsx`, `packages/ui/tests/browser/hex-view.test.tsx`, `hex-view-pages.test.tsx`, `byte-sources.test.tsx` (with a real server) and `hex-view-media.test.tsx`, the stories, and `check:consumer`, which copies and turns a page from a server with real keys under the full CSP, and refuses a whole file.
 - **By a person, before 1.0.0:** listen once with VoiceOver and with NVDA.
 - **Release:** all three parts are planned for 1.0.0.
 
@@ -185,7 +202,7 @@ Each part is its own pull request.
 | --- | --- | --- | --- |
 | 1. The table with `bytes`: look, choosing, keyboard, copying, contrast themes, paper | R4 (offsets), R5 to R10, R12 (empty file) | Its tests pass | Built |
 | 2. Pages with `source`: loading, errors, "Go to offset" | R1, R3, R4, R5 (keys that change the page), R12 | Its tests pass | Built |
-| 3. `fromBlob` and `fromUrl`, with a page on what the backend needs | R11 | Its tests pass | Not built |
+| 3. `fromBlob` and `fromUrl`, with a page on what the backend needs | R11 | Its tests pass | Built |
 
 ## 11. Open questions
 
@@ -198,3 +215,4 @@ None.
 | 2026-12-26 | First version: the accepted plan, with part 1 built | |
 | 2026-12-26 | `markedRanges` is gone: no marks in the table, and no list of them | The owner: "Remove all markers" |
 | 2026-12-26 | Part 2 built. New: the sentence stays in view on a phone, the last page is full, and what happens if the size is unknown | The first was decided by the owner. The others came up while building |
+| 2026-12-26 | Part 3 built. New: the optional `size` of `fromUrl`, the table of answers, and the limit of 30 seconds | They came up while building |

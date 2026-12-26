@@ -18,7 +18,7 @@ They show text as text, make hidden characters visible, and show where an addres
 
 For whole headers or a log, use `CodeEditorView`. It does this for every line, with numbers, and marks the lines your backend names.
 
-To look at the bytes of an attachment without opening it, use `HexView`. It asks your backend for one page at a time. It shows bytes as numbers and never says what kind of file it is, or whether it is safe.
+To look at the bytes of an attachment without opening it, use `HexView`. It asks for one page at a time ([what your backend does](#the-bytes-of-an-attachment)). It shows bytes as numbers and never says what kind of file it is, or whether it is safe.
 
 To teach which part of an address counts, use `CompareCard`. You supply the parts; it never works them out.
 
@@ -33,6 +33,40 @@ To teach which part of an address counts, use `CompareCard`. You supply the part
 
 ```tsx
 navigate(safeRedirectPath(searchParams.get('next'), '/'))
+```
+
+## The bytes of an attachment
+
+`fromUrl` lets `HexView` look into a file on your backend. **Your backend decides who may read the file. The frontend can't.** Anyone who is signed in can send the same request without your app.
+
+For an address such as `/api/attachments/42`, your backend:
+
+1. **Checks for every request** that this person may read this file. If not, it answers 403, or 404 so that nobody learns that the file exists.
+2. **Sends the part that `Range` asks for,** with status 206. `HexView` asks for 256 bytes at a time, such as `Range: bytes=0-255`.
+3. **Sends these headers,** so that a browser never opens, runs or keeps the file:
+
+```http
+HTTP/1.1 206 Partial Content
+Accept-Ranges: bytes
+Content-Range: bytes 0-255/2400000
+Content-Length: 256
+Content-Type: application/octet-stream
+X-Content-Type-Options: nosniff
+Content-Disposition: attachment
+Cache-Control: no-store
+```
+
+- **`Content-Range` always has the size of the whole file,** not `*`. At the end of the file it names the bytes that are left.
+- **After the end of the file, and for an empty one,** the answer is 416 with `Content-Range: bytes */2400000`, or `*/0`. For an empty file, 200 with `Content-Length: 0` works too.
+- **Never answer 200 with the whole file.** `fromUrl` refuses it.
+- **No redirect,** such as one to a sign-in page or to storage at another address. Answer 401, and pass the bytes on yourself.
+- **No compression** for this address, also not in a proxy.
+- **An id in the address,** not the name of the file. Addresses end up in logs.
+
+Many frameworks do parts for you when they send a file. Check it, with the cookie of a session:
+
+```bash
+curl --include --range 0-255 --cookie "$SESSION" --output - https://app.example.com/api/attachments/42 | head -c 600
 ```
 
 ## Browser rules

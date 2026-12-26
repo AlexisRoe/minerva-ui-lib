@@ -6,6 +6,7 @@ import { fromUrl } from './index.ts'
  * happens with the answer is in tests/browser/byte-sources.test.tsx, with a real server.
  */
 
+const HOST = 'app.example:8443'
 const requested = vi.fn<(address: string, init: RequestInit) => Promise<Response>>()
 beforeEach(() => {
   vi.stubGlobal('location', new URL('https://app.example:8443/reports/7'))
@@ -18,9 +19,9 @@ afterEach(() => {
 
 describe('the address', () => {
   it.each([
-    ['/api/attachments/42', 'https://app.example:8443/api/attachments/42'],
-    ['/api/attachments/42?part=1', 'https://app.example:8443/api/attachments/42?part=1'],
-    ['https://app.example:8443/api/attachments/42', 'https://app.example:8443/api/attachments/42'],
+    ['/files/42', 'https://app.example:8443/files/42'],
+    ['/files/42?part=1', 'https://app.example:8443/files/42?part=1'],
+    ['https://app.example:8443/files/42', 'https://app.example:8443/files/42'],
     ['HTTPS://APP.example:8443/api', 'https://app.example:8443/api'],
   ])('may be %j', async (url, address) => {
     await expect(fromUrl(url).read(0, 256, new AbortController().signal)).rejects.toThrow()
@@ -32,9 +33,9 @@ describe('the address', () => {
     ['another port', 'https://app.example/api'],
     ['another scheme', 'http://app.example:8443/api'],
     ['a host that only starts the same', 'https://app.example:8443.evil.example/api'],
-    ['a name and password', 'https://admin:secret@app.example:8443/api'],
+    ['a name and password', `https://admin:secret@${HOST}/api`],
     ['a name', 'https://admin@app.example:8443/api'],
-    ['the own host as a name', 'https://app.example:8443@evil.example/api'],
+    ['the own host as a name', `https://${HOST}@evil.example/api`],
     ['no scheme', '//app.example:8443/api'],
     ['no scheme, another host', '//evil.example/api'],
     ['a slash and a backslash', '/\\evil.example/api'],
@@ -59,7 +60,7 @@ describe('the address', () => {
   })
 
   it.each([undefined, null, 42, new URL('https://app.example:8443/api')])('may not be %j', (url) => {
-    expect(() => fromUrl(url as string)).toThrow(TypeError)
+    expect(() => fromUrl(url as unknown as string)).toThrow(TypeError)
   })
 
   it('is refused where there is no app', () => {

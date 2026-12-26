@@ -5,11 +5,13 @@
  *
  *   /bytes?id=…&file=1000           a server that does it right, for a file of 1,000 bytes
  *   /bytes?id=…&status=206&range=…  an answer with exactly this status and these headers
+ *   …&after=more                    then zeros for ever; `nothing`: no end; `cut`: the connection breaks
  *   /bytes/log?id=…                 what the server was asked under this id, and what it sent
  *
  * Byte n of every file has the value of its page: 0 for the first 256, then 1 and so on.
  */
 import type { IncomingMessage, ServerResponse } from 'node:http'
+import { gzipSync } from 'node:zlib'
 import type { Plugin } from 'vite'
 
 /** One request, as the server saw it. */
@@ -59,11 +61,11 @@ function answer(request: IncomingMessage, response: ServerResponse, query: URLSe
   const send = (status: number, headers: Record<string, string>, body: Uint8Array): void => {
     asked.sent = body.length
     response.writeHead(status, { 'Content-Type': 'application/octet-stream', ...headers })
-    if (query.get('then') === 'nothing') response.write(body)
-    else if (query.get('then') === 'more') {
+    if (query.get('after') === 'nothing') response.write(body)
+    else if (query.get('after') === 'more') {
       response.write(body)
       sendForever(response, asked)
-    } else if (query.get('then') === 'cut') response.write(body, () => response.destroy())
+    } else if (query.get('after') === 'cut') response.write(body, () => response.destroy())
     else response.end(body)
   }
 
@@ -72,10 +74,11 @@ function answer(request: IncomingMessage, response: ServerResponse, query: URLSe
   if (sizes) {
     const size = sizes[Math.min(before.length, sizes.length - 1)] ?? 0
     const [, from = '', to = ''] = /^bytes=(\d+)-(\d+)$/.exec(asked.range ?? '') ?? []
-    if (!from) return send(200, {}, content(0, size))
-    if (Number(from) >= size) return send(416, { 'Content-Range': `bytes */${size}` }, new Uint8Array())
     const last = Math.min(Number(to), size - 1)
-    return send(206, { 'Content-Range': `bytes ${from}-${last}/${size}` }, content(Number(from), last - Number(from) + 1))
+    if (!from) send(200, {}, content(0, size))
+    else if (Number(from) >= size) send(416, { 'Content-Range': `bytes */${size}` }, new Uint8Array())
+    else send(206, { 'Content-Range': `bytes ${from}-${last}/${size}` }, content(Number(from), last - Number(from) + 1))
+    return
   }
 
   const headers: Record<string, string> = {}
@@ -89,7 +92,8 @@ function answer(request: IncomingMessage, response: ServerResponse, query: URLSe
     const value = query.get(name)
     if (value !== null) headers[header] = value
   }
-  send(Number(query.get('status')), headers, content(0, Number(query.get('body') ?? 0)))
+  const body = content(0, Number(query.get('body') ?? 0))
+  send(Number(query.get('status')), headers, query.get('encoding') === 'gzip' ? gzipSync(body) : body)
 }
 
 /** Adds the server to the one that Vitest starts for the test page. */

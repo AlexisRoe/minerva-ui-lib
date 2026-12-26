@@ -42,8 +42,21 @@ const first = (): [number, string] => {
   return [Number(cell?.dataset.offset), cell?.textContent ?? '']
 }
 
+/*
+ * The shipped test setup refuses every request, and a test that expects some has to replace `fetch`.
+ * This puts the browser's own back, from a new window of the same app, for the test server only.
+ */
+const frame = document.createElement('iframe')
+document.body.append(frame)
+const browserFetch = (frame.contentWindow as Window & typeof globalThis).fetch
+const refuseRequest = globalThis.fetch
+
 const consoles = (['log', 'info', 'warn', 'error', 'debug'] as const).map((name) => [name, vi.fn()] as const)
 beforeEach(() => {
+  vi.spyOn(globalThis, 'fetch').mockImplementation((input, init) => {
+    const { origin, pathname } = new URL(String(input), window.location.href)
+    return (origin === window.location.origin && pathname.startsWith('/bytes') ? browserFetch : refuseRequest)(input, init)
+  })
   for (const [name, spy] of consoles) vi.spyOn(console, name).mockImplementation(spy)
 })
 afterEach(() => {
@@ -75,7 +88,7 @@ describe('fromUrl', () => {
     await read(source)
     await read(source)
     expect(await log()).toHaveLength(2)
-    expect([localStorage.length, sessionStorage.length, await caches.keys()]).toEqual([0, 0, []])
+    expect([window.localStorage.length, window.sessionStorage.length, await caches.keys()]).toEqual([0, 0, []])
   })
 
   it('gives fewer bytes only at the end of the file', async () => {
@@ -91,7 +104,7 @@ describe('fromUrl', () => {
   })
 
   it('hangs up on a server that sends the whole file', async () => {
-    const { url, log } = server({ status: 200, then: 'more' })
+    const { url, log } = server({ status: 200, after: 'more' })
     const error = await errorOf(read(fromUrl(url)))
     expect(error).toMatchObject({ message: expect.stringContaining('whole file'), status: 200 })
     await expect.poll(async () => (await log())[0]?.cut).toBe(true)
@@ -100,10 +113,14 @@ describe('fromUrl', () => {
   })
 
   it.each([
-    ['to the same app', '/bytes?id=target&file=1000'],
+    ['to the same app', '/bytes?id=target'],
     ['to another host', 'https://evil.example/bytes'],
   ])('follows no redirect %s', async (_name, location) => {
-    for (const status of [301, 302, 303, 307, 308]) await errorOf(read(fromUrl(server({ status, location }).url)))
+    for (const status of [301, 302, 303, 307, 308]) {
+      const { url, log } = server({ status, location })
+      expect((await errorOf(read(fromUrl(url)))).message).toContain('or a redirect')
+      expect(await log()).toHaveLength(1)
+    }
     expect(await (await fetch('/bytes/log?id=target')).json()).toEqual([])
   })
 
@@ -115,28 +132,34 @@ describe('fromUrl', () => {
   })
 
   const good = { status: 206, range: 'bytes 0-255/1000', body: 256 }
-  it.each<[string, Record<string, string | number>]>([
-    ['no range', { status: 206, body: 256 }],
-    ['another start', { ...good, range: 'bytes 256-511/1000' }],
-    ['a longer range', { ...good, range: 'bytes 0-511/1000', body: 512 }],
-    ['a shorter range, though the file goes on', { ...good, range: 'bytes 0-99/1000', body: 100 }],
-    ['a range beyond the file', { ...good, range: 'bytes 0-255/100' }],
-    ['a range without the size of the file', { ...good, range: 'bytes 0-255/*' }],
-    ['a size that is no exact number', { ...good, range: 'bytes 0-255/99999999999999999999' }],
-    ['another unit', { ...good, range: 'pages 0-255/1000' }],
-    ['a range that is no range', { ...good, range: 'bytes 0x0-255/1000' }],
-    ['fewer bytes than its range', { ...good, body: 100 }],
-    ['no bytes', { ...good, body: 0 }],
-    ['more bytes than its range', { ...good, body: 257 }],
-    ['several parts', { ...good, type: 'multipart/byteranges; boundary=x' }],
-    ['compressed bytes', { ...good, encoding: 'br' }],
-    ['another good status', { ...good, status: 203 }],
-    ['the whole file, said to be empty at another place', { status: 204 }],
-  ])('refuses %s', async (_name, answer) => {
+  const [other, tooFew, tooMany] = ['another part than the one asked for', 'fewer bytes than it said', 'more bytes than it said']
+  it.each<[string, Record<string, string | number>, string]>([
+    ['no range', { status: 206, body: 256 }, other],
+    ['another start', { ...good, range: 'bytes 256-511/1000' }, other],
+    ['a longer range', { ...good, range: 'bytes 0-511/1000', body: 512 }, other],
+    ['a shorter range, though the file goes on', { ...good, range: 'bytes 0-99/1000', body: 100 }, other],
+    ['a range beyond the file', { ...good, range: 'bytes 0-255/100' }, other],
+    ['a range without the size of the file', { ...good, range: 'bytes 0-255/*' }, other],
+    ['a size that is no exact number', { ...good, range: 'bytes 0-255/99999999999999999999' }, other],
+    ['another unit', { ...good, range: 'pages 0-255/1000' }, other],
+    ['a range that is no range', { ...good, range: 'bytes 0x0-255/1000' }, other],
+    ['fewer bytes than its range', { ...good, body: 100 }, tooFew],
+    ['no bytes', { ...good, body: 0 }, tooFew],
+    ['more bytes than its range', { ...good, body: 257 }, tooMany],
+    ['several parts', { ...good, type: 'multipart/byteranges; boundary=x' }, 'several parts'],
+    ['bytes in a coding the browser does not know', { ...good, encoding: 'x-other' }, 'compressed'],
+    ['bytes with another status', { ...good, status: 203 }, 'gave no bytes'],
+    ['an answer without content', { status: 204 }, 'gave no bytes'],
+  ])('refuses %s', async (_name, answer, reason) => {
     const { url } = server(answer)
     const error = await errorOf(read(fromUrl(url)))
-    expect(error.message).toMatch(/^fromUrl: /)
+    expect(error).toMatchObject({ message: expect.stringContaining(reason), status: answer.status })
     expect(error.message).not.toContain(url)
+  })
+
+  it('refuses compressed bytes', async () => {
+    // Chromium refuses them itself, because it asks for none with a part. WebKit gives them to the page.
+    expect((await errorOf(read(fromUrl(server({ ...good, encoding: 'gzip' }).url)))).message).toMatch(/compressed|no answer/)
   })
 
   it.each<[string, string | undefined]>([
@@ -148,19 +171,19 @@ describe('fromUrl', () => {
   })
 
   it('refuses an empty answer for a place inside the file', async () => {
-    await errorOf(read(fromUrl(server({ status: 200, length: 0 }).url), 256))
-    await errorOf(read(fromUrl(server({ status: 200, length: 0 }).url, 1000)))
+    expect((await errorOf(read(fromUrl(server({ status: 200, length: 0 }).url), 256))).message).toContain('whole file')
+    expect((await errorOf(read(fromUrl(server({ status: 200, length: 0 }).url, 1000)))).message).toContain('another size')
   })
 
   it('hangs up when more arrives than was asked for', async () => {
-    const { url, log } = server({ ...good, then: 'more' })
-    await errorOf(read(fromUrl(url)))
+    const { url, log } = server({ ...good, after: 'more' })
+    expect((await errorOf(read(fromUrl(url)))).message).toContain(tooMany)
     await expect.poll(async () => (await log())[0]?.cut).toBe(true)
     expect((await log())[0]?.sent).toBeLessThan(20 * MB)
   })
 
   it('fails when the connection breaks', async () => {
-    await errorOf(read(fromUrl(server({ ...good, body: 100, then: 'cut' }).url)))
+    expect((await errorOf(read(fromUrl(server({ ...good, body: 100, after: 'cut' }).url)))).message).toContain('broke off')
   })
 
   it('never mixes two versions of a file', async () => {
@@ -173,7 +196,7 @@ describe('fromUrl', () => {
   })
 
   it('hangs up when nobody waits any more', async () => {
-    const { url, log } = server({ ...good, body: 100, then: 'nothing' })
+    const { url, log } = server({ ...good, body: 100, after: 'nothing' })
     const request = new AbortController()
     const answer = errorOf(fromUrl(url).read(0, 256, request.signal))
     await expect.poll(log).toHaveLength(1)
@@ -191,12 +214,12 @@ describe('fromUrl', () => {
   it('gives up on an answer that never ends', async () => {
     const clock = new AbortController()
     const timeout = vi.spyOn(AbortSignal, 'timeout').mockReturnValue(clock.signal)
-    const { url, log } = server({ ...good, then: 'nothing' })
+    const { url, log } = server({ ...good, after: 'nothing' })
     const answer = errorOf(read(fromUrl(url)))
     await expect.poll(log).toHaveLength(1)
     expect(timeout).toHaveBeenCalledWith(30_000)
     clock.abort(new DOMException('signal timed out', 'TimeoutError'))
-    expect((await answer).message).toMatch(/^fromUrl: /)
+    expect((await answer).message).toContain('broke off')
     await expect.poll(async () => (await log())[0]?.cut).toBe(true)
   })
 })
@@ -231,7 +254,7 @@ describe('fromUrl in HexView', () => {
   })
 
   it('shows a refused answer as an error, without the address', async () => {
-    show(fromUrl(server({ status: 200, then: 'more' }).url))
+    show(fromUrl(server({ status: 200, after: 'more' }).url))
     await expect.element(page.getByRole('button', { name: 'Try again' })).toBeVisible()
     expect(document.querySelector('[data-slot="hex-view"]')?.textContent).toContain('These bytes could not be loaded.')
     expect(document.body.innerHTML).not.toContain('/bytes')
