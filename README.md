@@ -10,7 +10,7 @@ Minerva helps companies deal with suspicious emails. Its interfaces show content
 
 **See every component live: [minerva-ui.mnrv.cc](https://minerva-ui.mnrv.cc)**
 
-> **Status:** on [npm](https://www.npmjs.com/package/minerva-ui-lib), and not at `1.0.0` yet. Until then, a new minor version may need changes in your app. The [release notes](docs/releases/README.md) say which.
+> **Status:** on [npm](https://www.npmjs.com/package/minerva-ui-lib), stable since `1.0.0`. Only a new major version may need changes in your app ([what is promised](docs/releases/README.md#what-is-promised)).
 
 ## Screenshots
 
