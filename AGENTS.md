@@ -23,9 +23,9 @@ Nothing beyond this file is required up front. Don't read whole folders.
 | A phase of the build plan | Only that section of the [spec](docs/specs/INITIAL.md) |
 | Changing an earlier decision | Search `docs/adr/` by file name, then write a new ADR |
 
-## Answers and tickets
+## Answers, tickets, pull requests and specs
 
-When answering or writing tickets: Be extremely concise. Sacrifice grammar for the sake of concision.
+When answering, or writing tickets, pull requests or specs: Be extremely concise. Sacrifice grammar for the sake of concision.
 
 ## Hard rules
 
