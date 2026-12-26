@@ -350,7 +350,7 @@
         {
           "name": "AvatarImage",
           "renders": "<img>",
-          "purpose": "A photo, cropped to the circle. Shown once it has loaded. Use `alt=\"\"` when the name stands beside it.",
+          "purpose": "A photo, cropped to a square. Shown once it has loaded. Use `alt=\"\"` when the name stands beside it.",
           "props": []
         },
         {
@@ -560,7 +560,7 @@
         {
           "name": "BreadcrumbPage",
           "renders": "<span>",
-          "purpose": "The current page, on a chip, with `aria-current=\"page\"`. It is the last level, and not a link.",
+          "purpose": "The current page, in bold, with `aria-current=\"page\"`. It is the last level, and not a link.",
           "props": []
         },
         {
@@ -3619,8 +3619,8 @@
     {
       "name": "IconTile",
       "import": "minerva-ui-lib/minerva/icon-tile",
-      "purpose": "A small dark tile with an icon, beside or above the title of a card, so people find it again faster.",
-      "useWhen": "A small dark tile with an icon, beside or above the title of a card, so people find it again faster.",
+      "purpose": "A small filled tile with an icon, black in the light mode and white in the dark one, beside or above the title of a card, so people find it again faster.",
+      "useWhen": "A small filled tile with an icon, black in the light mode and white in the dark one, beside or above the title of a card, so people find it again faster.",
       "useInstead": [
         "A step of a workflow: `WorkflowStepHeader`, which brings its own tile.",
         "The number of a step: `StepNumeral`.",
@@ -3635,7 +3635,7 @@
         {
           "name": "IconTile",
           "renders": "<span>",
-          "purpose": "A small dark tile with an icon, beside or above the title it belongs to.",
+          "purpose": "A small filled tile with an icon, beside or above the title it belongs to.",
           "props": [
             {
               "name": "children",
@@ -5620,8 +5620,8 @@
     {
       "name": "Sidebar",
       "import": "minerva-ui-lib/components/sidebar",
-      "purpose": "The frame of every Minerva application, on desktop and phone: the navigation left, with a second level, and the content as a card beside it.",
-      "useWhen": "The frame of every Minerva application, on desktop and phone: the navigation left, with a second level, and the content as a card beside it.",
+      "purpose": "The frame of every Minerva application, on desktop and phone: the navigation left, with a second level, and the content beside it, behind a line.",
+      "useWhen": "The frame of every Minerva application, on desktop and phone: the navigation left, with a second level, and the content beside it, behind a line.",
       "useInstead": [
         "A website, such as documentation or a product page: `SiteNav`.",
         "An app only for phones, with three to five places: `BottomNav`.",
@@ -6002,7 +6002,7 @@
       "useWhen": "Lets people who use a keyboard jump over the navigation to the main content. It is hidden until it has focus. Every page with a navigation needs one.",
       "useInstead": [
         "Going to another page: `Link`.",
-        "A list of sections on a long page: plain links to their ids."
+        "A list of sections on a long page: `PageContents`."
       ],
       "grounds": [
         "light",
@@ -7318,7 +7318,7 @@
       "useInstead": [
         "An address from an email: `UntrustedUrl`, which emphasises the real host and never renders a link.",
         "Minerva's own text, from your translations: plain JSX. React already escapes it.",
-        "The HTML body of an email: not supported in 0.1.0 (threat model, section 6)."
+        "The HTML body of an email: not supported."
       ],
       "grounds": [
         "light",

@@ -113,7 +113,7 @@ pnpm add -D --save-exact sharp
 pnpm exec minerva-ui-lib icons --master logo.svg --name "Minerva Inspect" --force
 ```
 
-`--small` takes a simpler drawing for 32px and below. An SVG in one colour turns white on dark browser tabs. Icons on home screens and in taskbars can't change, so give them a tile that shows on every background: `--tile '#242424'` paints the same SVG white on a dark square, as in the Minerva icons. Commit `icons.lock.json`, and run the same command with `--check` instead of `--force` in CI: it fails when the icons are out of date.
+`--small` takes a simpler drawing for 32px and below. An SVG in one colour turns white on dark browser tabs. Icons on home screens and in taskbars can't change, so give them a tile that shows on every background: `--tile '#000000'` paints the same SVG white on a dark square, as in the Minerva icons. Commit `icons.lock.json`, and run the same command with `--check` instead of `--force` in CI: it fails when the icons are out of date.
 
 ## If something is wrong
 

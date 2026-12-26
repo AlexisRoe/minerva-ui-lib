@@ -8,7 +8,7 @@ import { SafeLink, type SafeLinkProps } from '../security/safe-link.tsx'
  * Adapted from shadcn's base-nova Breadcrumb (shadcn 4.24.1). Changes from shadcn:
  * - Links go through SafeLink's check (spec 8.2).
  * - The current page is plain text with aria-current, not a disabled link.
- * - All levels keep the full ink. The current page stands on a chip, and BreadcrumbHome is a house.
+ * - All levels keep the full ink. The current page is bold, and BreadcrumbHome is a house.
  * - The ellipsis has a name screen readers can read, so it can label a menu button.
  */
 
@@ -90,7 +90,7 @@ export function BreadcrumbHome({ className, ...props }: BreadcrumbHomeProps): Re
 }
 
 /**
- * The current page, on a chip, with `aria-current="page"`. It is the last level, and not a link.
+ * The current page, in bold, with `aria-current="page"`. It is the last level, and not a link.
  * @renders `<span>`
  */
 export function BreadcrumbPage({ className, ...props }: BreadcrumbPageProps): ReactElement {

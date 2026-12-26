@@ -10,7 +10,7 @@ export type IconTileProps = ComponentProps<'span'> & {
 }
 
 /**
- * A small dark tile with an icon, beside or above the title it belongs to.
+ * A small filled tile with an icon, beside or above the title it belongs to.
  * @renders `<span>`
  */
 export function IconTile({ className, ...props }: IconTileProps): ReactElement {

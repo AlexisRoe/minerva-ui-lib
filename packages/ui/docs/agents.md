@@ -6,9 +6,9 @@ You are working on an app that uses `minerva-ui-lib`. Its documentation is insta
 
 | You need | Read |
 | --- | --- |
-| To find a component or a prop | `../manifest.json`. It is large, so search it: `jq -r '.components[] \| "\(.name): \(.purpose)"'` |
+| To find a component or a prop | `../manifest.json`. It is large, so search it: `jq -r 'foreach .components[] as $c (0; 0; "\($c.name): \($c.purpose)")'` |
 | A component | `components/<name>.md`, only the ones you use |
-| A hook, such as copying, waiting or measuring | `jq -r '.hooks[] \| "\(.import): \(.purpose)"'` on the manifest, then its page in `hooks/` |
+| A hook, such as copying, waiting or measuring | `jq -r 'foreach .hooks[] as $h (0; 0; "\($h.import): \($h.purpose)")'` on the manifest, then its page in `hooks/` |
 | A component does not fit | `adapting.md`. Take the first step that solves it |
 | Forms, colours, content from an email | `guides/forms.md`, `guides/tokens.md`, `guides/security.md` |
 | Setup, or something is broken | `guides/installing.md` |

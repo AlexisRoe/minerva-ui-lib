@@ -45,7 +45,7 @@ What it shows:
 - **A very long address:** the path and a name before the host are cut at `maxLength`. A host in its coded form is cut only if it is longer than 253 characters, which no real one is. Its end stays, because that says whose it is. The note counts the parts that were cut. The copy is always whole.
 - **Not a web address**, such as `javascript:alert(1)`: shown as untrusted text, with hidden characters as markers and with no button.
 
-The copy button copies a defanged form, `hxxps://example[.]com/path`, so pasting it into a ticket or chat makes no working link. A status line says whether copying worked. When the browser refuses, people can select the address and copy it by hand.
+The copy button copies a defanged form, `hxxps://example[.]com/path`, so pasting it into a ticket or chat makes no working link. A status line says whether copying worked. When the browser refuses, people can select the address and copy it by hand. That copy is the real address, not the defanged form, so it can become a working link where they paste it.
 
 State attribute on the root: `data-punycode`.
 

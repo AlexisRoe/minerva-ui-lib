@@ -8,7 +8,7 @@ Showing a string from a hostile source: the subject, sender name or attachment n
 
 - An address from an email: `UntrustedUrl`, which emphasises the real host and never renders a link.
 - Minerva's own text, from your translations: plain JSX. React already escapes it.
-- The HTML body of an email: not supported in 0.1.0 (threat model, section 6).
+- The HTML body of an email: not supported.
 
 ## How do I import it?
 

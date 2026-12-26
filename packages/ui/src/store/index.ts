@@ -9,7 +9,7 @@ export interface AppStorePersistence<T> {
    * email content, or anything about a named employee.
    */
   keys: readonly (keyof T & string)[]
-  /** Raise it when the meaning of a key changes. What an older version stored is then ignored. */
+  /** Raise it when the meaning of a key changes. What an older version stored is then deleted. */
   version?: number | undefined
   /**
    * Checks what the browser had stored, because anyone at the computer can change it, and so can an

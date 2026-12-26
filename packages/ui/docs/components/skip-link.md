@@ -7,7 +7,7 @@ Lets people who use a keyboard jump over the navigation to the main content. It 
 ## When should I use something else?
 
 - Going to another page: `Link`.
-- A list of sections on a long page: plain links to their ids.
+- A list of sections on a long page: `PageContents`.
 
 ## How do I import it?
 
