@@ -132,7 +132,10 @@ try {
         await page.locator('iframe').first().waitFor()
         for (const frame of await page.locator('iframe').all()) {
           await frame.scrollIntoViewIfNeeded()
-          await frame.contentFrame().getByRole('heading', { name: /decisions wait for you/ }).waitFor()
+          await frame
+            .contentFrame()
+            .getByRole('heading', { name: /decisions wait for you/ })
+            .waitFor()
         }
       })
       await visit(browser, storyPath('patterns-screens-queue', 'partly-failed'), (page) => page.getByRole('alert').waitFor())
