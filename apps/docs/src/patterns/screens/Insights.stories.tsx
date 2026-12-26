@@ -29,7 +29,7 @@ export const NarrowDark = Year.extend({ tags: ['test-only'], name: 'At 320px, da
 
 /** Everything that shows a figure, each as its text. */
 const parts = (canvasElement: HTMLElement): string[] =>
-  [...canvasElement.querySelectorAll('[data-slot="insight"], [data-slot="chart-figure"]')].map((part) => part.textContent)
+  [...canvasElement.querySelectorAll('[data-slot="stat-card"], [data-slot="chart-figure"]')].map((part) => part.textContent)
 
 /** With the keyboard: the period changes each card and each chart, also what somebody had chosen in one. */
 export const Period = meta.story({

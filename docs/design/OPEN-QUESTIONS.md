@@ -7,3 +7,4 @@ Only questions that nobody has decided yet. Each has a default, which the build 
 | Question | Default until decided |
 | --- | --- |
 | Devices without Arial Black, such as Android and Linux | They show the headline in their bold sans. No font is delivered |
+| The fills of a table that shows when something happens, such as reports by weekday and time (Patterns / Screens / Chart forms) | Four steps: no fill, `muted`, `day-reports`, `foreground`. The number always stands in the cell |

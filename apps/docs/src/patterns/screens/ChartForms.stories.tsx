@@ -17,7 +17,7 @@ const titles = [
   'Most reports are not an attack, and that is fine',
   'Monday morning is the busiest time',
   'Two teams would gain most from a short lesson',
-]
+] as const
 
 /** Six questions of an administrator, and the form that answers each. The headline says the answer, the line below it what is counted. */
 export const Six = meta.story({
@@ -45,18 +45,21 @@ export const Reading = meta.story({
     const sentences = [
       ['January: 18 of 100 people. A year before: 12.', 'December: 36 of 100 people. A year before: 18.'],
       ['January: 9.5 hours. The goal is 4.', 'December: 3.8 hours. The goal is 4.'],
-    ]
-    for (const [at, [first, last]] of sentences.entries()) {
-      const slider = canvas.getByRole('slider', { name: titles[at] })
+    ] as const
+    for (const [name, [first, last]] of [
+      [titles[0], sentences[0]],
+      [titles[1], sentences[1]],
+    ] as const) {
+      const slider = canvas.getByRole('slider', { name })
       await userEvent.tab()
       await expect(slider).toHaveFocus()
       await expect(slider).toHaveAttribute('aria-valuetext', last)
       await fireEvent.change(slider, { target: { value: '0' } })
       await expect(slider).toHaveAttribute('aria-valuetext', first)
-      await expect(canvas.getByText(first as string)).toBeVisible()
+      await expect(canvas.getByText(first)).toBeVisible()
 
       await userEvent.tab()
-      const figure = within(canvas.getByRole('figure', { name: titles[at] }))
+      const figure = within(canvas.getByRole('figure', { name }))
       await expect(figure.getByRole('button', { name: 'Show the numbers' })).toHaveFocus()
       await userEvent.keyboard('{Enter}')
       await expect(within(await figure.findByRole('table')).getAllByRole('row')).toHaveLength(13)
@@ -72,7 +75,9 @@ export const Numbers = meta.story({
   render: () => <ChartForms />,
   play: async ({ canvas }) => {
     const grid = canvas.getByRole('table', { name: 'Reports by weekday and time' })
-    await expect(within(grid).getByRole('row', { name: /^Monday/ })).toHaveTextContent('Monday3188345212')
+    const monday = within(grid).getByRole('row', { name: /^Monday/ })
+    const values = within(monday).getAllByRole('cell')
+    await expect(values.map(({ textContent }) => textContent)).toEqual(['31', '88', '34', '52', '12'])
     const teams = canvas.getByRole('table', { name: 'Test emails reported, by team' })
     await expect(within(teams).getByRole('row', { name: /^Sales/ })).toHaveTextContent('39%')
     const flow = within(canvas.getByRole('figure', { name: titles[3] }))
