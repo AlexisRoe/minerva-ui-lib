@@ -49,9 +49,17 @@ describe('links', () => {
 
 describe('anchorsOf', () => {
   it('names headings as GitHub does', () => {
-    const headings = ['# What is it for?', '## `init` and `doctor`', '## See [the guide](a.md)', '## Same', '## Same', '### Größe & more']
+    const headings = [
+      '# What is it for?',
+      '## `init` and `doctor`',
+      '## See [the guide](a.md)',
+      '## Same',
+      '## Same',
+      '### Größe & more',
+      '## A <em>new</em> part',
+    ]
     const text = [...headings, '```', '# no heading', '```', '<a id="own"></a>'].join('\n')
-    expect([...anchorsOf(text)]).toEqual(['what-is-it-for', 'init-and-doctor', 'see-the-guide', 'same', 'same-1', 'größe--more', 'own'])
+    expect([...anchorsOf(text)]).toEqual(['what-is-it-for', 'init-and-doctor', 'see-the-guide', 'same', 'same-1', 'größe--more', 'a-new-part', 'own'])
   })
 })
 

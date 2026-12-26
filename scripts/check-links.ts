@@ -44,8 +44,11 @@ export function anchorsOf(text: string): Set<string> {
   const anchors = new Set<string>()
   const page = prose(text)
   for (const [, title = ''] of page.matchAll(/^#{1,6} +(.+?)(?: +#+)? *$/gm)) {
-    const words = title.replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/<[^>]+>/g, '')
+    const words = title.replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1').split('<')
     const name = words
+      // Without elements: only what follows the end of each tag.
+      .map((part, index) => (index === 0 ? part : part.slice(part.indexOf('>') + 1)))
+      .join('')
       .toLowerCase()
       .replace(/[^\p{L}\p{M}\p{N}\p{Pc}\- ]/gu, '')
       .replaceAll(' ', '-')
@@ -69,7 +72,9 @@ function targetsOf(text: string): Target[] {
   const found: Target[] = []
   const add = (pattern: RegExp, fromRoot = false): void => {
     for (const match of page.matchAll(pattern)) {
-      const address = (match[1] ?? '').replace(fromRoot ? /[.,;:]+$/ : /$^/, '')
+      const written = match[1] ?? ''
+      // An address in running text may stand at the end of a sentence.
+      const address = fromRoot ? written.replace(/[.,;:]+$/, '') : written
       found.push({ address, line: page.slice(0, match.index).split('\n').length, fromRoot })
     }
   }
