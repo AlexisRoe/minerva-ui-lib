@@ -18,13 +18,14 @@ const next = [
   'Warn everyone about fake delivery notices before the next holidays.',
 ]
 
-/* Nobody can open the numbers on paper. The figures that count stand beside the lines and bars. */
+/* Nobody can open the numbers on paper. The ones that count stand beside the drawings. */
 const chart = 'print:gap-3 print:[&_[data-slot=collapsible]]:hidden'
 
 /** Reads from top to bottom, on paper too: what happened, what comes next, and why. Nothing on it needs a click. */
 export function ManagementReport(): ReactElement {
   return (
-    <main className="mx-auto flex max-w-3xl flex-col gap-8 p-4 py-8 sm:p-10 print:max-w-none print:gap-5 print:p-0">
+    // A little smaller on paper, so that it fits on two A4 pages with the wide margins of some browsers too.
+    <main className="mx-auto flex max-w-3xl flex-col gap-8 p-4 py-8 sm:p-10 print:max-w-none print:gap-5 print:p-0 print:[zoom:0.9]">
       <div className="flex flex-wrap items-center justify-between gap-4 border-b-2 border-border pb-4">
         <Logo size={28} title="Minerva" />
         <Button variant="secondary" className="print:hidden" onClick={() => window.print()}>

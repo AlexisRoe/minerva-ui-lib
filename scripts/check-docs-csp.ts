@@ -77,6 +77,14 @@ try {
       for (const story of ['six-datasets', 'bars-side-by-side', 'kinds', 'in-table', 'in-card']) {
         await visit(browser, storyPath('components-chart', story), (page) => page.locator('[data-slot=chart-figure], [data-slot=sparkline]').first().waitFor())
       }
+      // Whole screens made of charts, and the report that people print.
+      for (const [screen, story, heading] of [
+        ['chart-forms', 'six', 'Six questions, six forms'],
+        ['insights', 'year', 'Insights'],
+        ['management-report', 'report', 'More people help, and they get an answer sooner'],
+      ] as const) {
+        await visit(browser, storyPath(`patterns-screens-${screen}`, story), (page) => page.getByRole('heading', { name: heading, level: 1 }).waitFor())
+      }
       for (const story of ['comparison', 'scale', 'crowded']) {
         await visit(browser, storyPath('minerva-metricsbar', story), (page) => page.locator('[data-slot=metrics-bar-fill]').waitFor())
       }

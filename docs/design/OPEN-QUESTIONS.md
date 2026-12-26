@@ -8,3 +8,4 @@ Only questions that nobody has decided yet. Each has a default, which the build 
 | --- | --- |
 | Devices without Arial Black, such as Android and Linux | They show the headline in their bold sans. No font is delivered |
 | The fills of a table that shows when something happens, such as reports by weekday and time (Patterns / Screens / Chart forms) | Four steps: no fill, `muted`, `day-reports`, `foreground`. The number always stands in the cell |
+| The size of a report on paper (Patterns / Screens / Management report) | It prints at 90%, so that it fits on two A4 pages with margins up to 20 mm |

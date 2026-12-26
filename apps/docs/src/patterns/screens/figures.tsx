@@ -163,6 +163,7 @@ export function HoursChart({ period, className }: FigureProps): ReactElement {
 
 /** Which kind is growing? */
 export function KindsChart({ period, className }: FigureProps): ReactElement {
+  const notices = period.kinds.find(({ name }) => name === 'Fake delivery notice')?.values ?? []
   return (
     <ChartFigure
       title="Fake delivery notices rose before the holidays"
@@ -170,6 +171,10 @@ export function KindsChart({ period, className }: FigureProps): ReactElement {
       className={className}
     >
       <SmallMultiples points={period.months} pointName="Month" datasets={period.kinds} />
+      {/* On paper nobody can choose a month, and then the small drawings have no number. */}
+      <Text size="label" className="hidden print:block">
+        Fake delivery notices: {notices[0]} in {monthName.format(new Date(period.months[0] ?? ''))}, {notices.at(-1)} in December.
+      </Text>
     </ChartFigure>
   )
 }

@@ -47,7 +47,7 @@ export function InsightsPage(): ReactElement {
           trend={period.attacks}
           trendLabel={period.attacksTrend}
         />
-        <Insight title="Waiting" description="Reports without an answer today" value={number.format(outcome.open)} />
+        <Insight title="Waiting" description="Of these reports, without an answer" value={number.format(outcome.open)} />
       </Insights>
 
       {/* A new period is a new chart: what somebody had chosen in the old one means nothing in it. */}
