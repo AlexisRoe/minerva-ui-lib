@@ -144,19 +144,24 @@ describe('the known places of a variation selector', () => {
     }
   })
 
-  it('has a marker everywhere else: emoji, Chinese and Burmese are exact', () => {
-    const listed = new Set(official.filter(({ group }) => group !== 'other').map(({ base, selector }) => base + selector))
-    const wrong: string[] = []
-    for (let point = 0x20; point < 0x32000; point++) {
-      if (point >= 0xd800 && point <= 0xdfff) continue
-      const base = codes(point)
-      for (const selector of ['\uFE00', '\uFE01', '\uFE02', '\uFE03', VS15, VS16]) {
-        const passes = !tokenize(base + selector).some((token) => token.kind === 'hidden' && token.value === selector)
-        if (passes !== (listed.has(base + selector) && !/[\d#*]/.test(base))) wrong.push(`${point.toString(16)} ${selector.charCodeAt(0).toString(16)}`)
+  // In eight parts, because over a million combinations take longer than one test may on a slow machine.
+  const PART = 0x6400
+  it.each(Array.from({ length: 0x32000 / PART }, (_, part) => part * PART))(
+    'has a marker everywhere else, from code point %i: emoji, Chinese and Burmese are exact',
+    (first) => {
+      const listed = new Set(official.filter(({ group }) => group !== 'other').map(({ base, selector }) => base + selector))
+      const wrong: string[] = []
+      for (let point = Math.max(first, 0x20); point < first + PART; point++) {
+        if (point >= 0xd800 && point <= 0xdfff) continue
+        const base = codes(point)
+        for (const selector of ['\uFE00', '\uFE01', '\uFE02', '\uFE03', VS15, VS16]) {
+          const passes = !tokenize(base + selector).some((token) => token.kind === 'hidden' && token.value === selector)
+          if (passes !== (listed.has(base + selector) && !/[\d#*]/.test(base))) wrong.push(`${point.toString(16)} ${selector.charCodeAt(0).toString(16)}`)
+        }
       }
-    }
-    expect(wrong).toEqual([])
-  })
+      expect(wrong).toEqual([])
+    },
+  )
 
   it.each([
     ['a digit, except in a keycap', `1${VS16}`, 1],
