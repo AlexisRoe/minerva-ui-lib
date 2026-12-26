@@ -331,7 +331,7 @@ There are two layouts. Decide this first, because it settles navigation, density
 | Content | One area that fills the window beside the navigation and scrolls by itself | Bands over the full width, then `SiteFooter` |
 | Density | Compact: lists, tables, lines | Spacious: one idea for each band |
 | Leave out | Hero, `Eyebrow`, `GridRails`, `SiteFooter` | `Sidebar`, `BottomNav` |
-| See in Storybook | **Examples / Desktop app**, **Desktop app on a phone**, every page under **Views** | **Examples / Website** |
+| See in Storybook | **Views**, except the group **Website** | **Views / Website** |
 
 Don't mix the two in one product area. A website may link into an application; the frame changes there.
 
@@ -537,7 +537,7 @@ Work in this order. Each step only adds what the one before could not say.
 | A process | `WorkflowSteps`, or numbers in the headline face |
 | Data | `Table`, with states as `Badge` and values in Roboto Mono |
 
-Whole screens to start from are in Storybook under **Patterns / Screens**, **Examples** and **Views**.
+Whole pages to start from are in Storybook under **Views**, sorted by what people do there. **Patterns** shows parts of a page, made of several components.
 
 ## Pictures and logo
 
