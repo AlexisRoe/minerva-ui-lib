@@ -3,7 +3,7 @@ import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbP
 import { createToastManager, Toaster, useToastManager } from 'minerva-ui-lib/components/toast'
 import { BookOpenIcon, ChartColumnIcon, FlagIcon, InboxIcon, MessageCircleIcon, SearchIcon, SettingsIcon } from 'minerva-ui-lib/icons'
 import { type ReactElement, type ReactNode, useState } from 'react'
-import { expect } from 'storybook/test'
+import { expect, waitFor } from 'storybook/test'
 import { AppShell } from './app/AppShell.tsx'
 import type { NavEntry } from './app/navigation.tsx'
 
@@ -93,6 +93,21 @@ export const onMidnight = { wide: { ground: 'dark', ...viewport('w1280') }, narr
 /** Toasts and lists open in a portal on body, so axe checks the whole page. */
 export const viewParameters = { a11y: { context: 'body' } }
 
+/** The bar of a website touches the top and both sides once people scroll, so nothing shows above it. */
+async function expectBarAtTheTop(): Promise<void> {
+  const bar = document.querySelector('[data-slot=site-nav]')
+  if (!bar) return
+  const before = window.scrollY
+  // A short page moves less than that, or not at all.
+  const { scrollHeight, clientHeight } = document.documentElement
+  const distance = Math.min(200, scrollHeight - clientHeight)
+  window.scrollTo({ top: distance, behavior: 'instant' })
+  await waitFor(() => expect(Math.round(window.scrollY)).toBe(distance))
+  const { top, left, width } = bar.getBoundingClientRect()
+  await expect({ top, left, width }).toEqual({ top: 0, left: 0, width: document.documentElement.clientWidth })
+  window.scrollTo({ top: before, behavior: 'instant' })
+}
+
 /** The width is real, the page has one main heading, and nothing sticks out sideways. axe runs after it. */
 export async function expectView(width: 320 | 1280): Promise<void> {
   // Storybook keeps its own hidden headings in the page.
@@ -103,6 +118,7 @@ export async function expectView(width: 320 | 1280): Promise<void> {
   await expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(width)
   // The content of an application scrolls by itself, so the page would not show that it is too wide.
   for (const main of visible('main')) await expect(main.scrollWidth).toBeLessThanOrEqual(main.clientWidth)
+  await expectBarAtTheTop()
 }
 
 export interface Email {
