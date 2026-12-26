@@ -3,7 +3,8 @@ import preview from '../../../.storybook/preview.tsx'
 import { atWidth, expectView, hostile, onMidnight, viewParameters } from '../../views/frame.tsx'
 import { Queue, reported } from './Queue.tsx'
 
-/* The page scrolls by itself, so on the docs page each story gets a window of its own. */
+/* The page scrolls by itself, so on the docs page each story gets a window of its own. That window is
+ * as wide as the docs page, so only the stories for tests check the width. */
 const meta = preview.meta({
   title: 'Patterns/Screens/Queue',
   parameters: { grounds: ['paper', 'night'], ...viewParameters, docs: { story: { inline: false, height: '800px' } } },
@@ -22,7 +23,6 @@ export const Selected = meta.story({
     await expect(canvas.getByRole('heading', { level: 1, name: '5 decisions wait for you' })).toBeVisible()
     await expect(bar(canvas)).toHaveTextContent('2 of 5 selected, 20 emails')
     await expect(canvas.getByRole('checkbox', { name: 'All on this page' })).toHaveAttribute('aria-checked', 'mixed')
-    await expectView(1280)
   },
 })
 
@@ -34,7 +34,6 @@ export const PartlyFailed = meta.story({
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('alert')).toHaveTextContent('19 of 20 emails are in quarantine')
     await expect(canvas.getByRole('heading', { level: 1, name: '4 decisions wait for you' })).toBeVisible()
-    await expectView(1280)
   },
 })
 
@@ -67,12 +66,16 @@ export const HostileSubject = meta.story({
     for (const box of canvas.getAllByRole('checkbox')) await expect(box).toHaveAccessibleName(/^(Select \d{4}|All on this page)$/)
     await expect(bar(canvas)).toHaveTextContent('1 of 3 selected')
     await expect(bar(canvas)).not.toHaveTextContent('img')
-    await expectView(1280)
   },
 })
 
-export const Dark = Selected.extend({ tags: ['test-only'], name: 'Selected, dark', globals: onMidnight.wide })
-export const PartlyDark = PartlyFailed.extend({ tags: ['test-only'], name: 'One could not be moved, dark', globals: onMidnight.wide })
+export const Dark = Selected.extend({ tags: ['test-only'], name: 'Selected, dark', globals: onMidnight.wide, play: () => expectView(1280) })
+export const PartlyDark = PartlyFailed.extend({
+  tags: ['test-only'],
+  name: 'One could not be moved, dark',
+  globals: onMidnight.wide,
+  play: () => expectView(1280),
+})
 
 const onPhone = async ({ canvasElement }: { canvasElement: HTMLElement }): Promise<void> => {
   const canvas = within(canvasElement)
@@ -93,6 +96,12 @@ export const PartlyNarrow = PartlyFailed.extend({
     await expect(canvas.getByRole('button', { name: 'Try the last one again' })).toBeVisible()
     await expectView(320)
   },
+})
+export const HostileDark = HostileSubject.extend({
+  tags: ['test-only'],
+  name: 'Subjects that try to deceive, dark',
+  globals: onMidnight.wide,
+  play: () => expectView(1280),
 })
 export const HostileNarrow = HostileSubject.extend({
   tags: ['test-only'],

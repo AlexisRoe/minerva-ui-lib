@@ -3,7 +3,8 @@ import preview from '../../../.storybook/preview.tsx'
 import { atWidth, expectView, onMidnight, viewParameters } from '../../views/frame.tsx'
 import { LessonStep } from './LessonStep.tsx'
 
-/* The page scrolls by itself, so on the docs page each story gets a window of its own. */
+/* The page scrolls by itself, so on the docs page each story gets a window of its own. That window is
+ * as wide as the docs page, so only the stories for tests check the width. */
 const meta = preview.meta({
   title: 'Patterns/Screens/Lesson step',
   parameters: { grounds: ['paper', 'night'], ...viewParameters, docs: { story: { inline: false, height: '800px' } } },
@@ -28,7 +29,6 @@ export const Compare = meta.story({
       await expect(getComputedStyle(address).textTransform).toBe('none')
       await expect(address.closest('a')).toBeNull()
     }
-    await expectView(1280)
   },
 })
 
@@ -41,7 +41,6 @@ export const Question = meta.story({
     await expect(canvas.getByRole('heading', { level: 1, name: second })).toBeVisible()
     await expect(canvas.getByRole('heading', { level: 2, name: 'This one is easy to mix up' })).toBeVisible()
     await expect(canvas.getByText(/It ends in account\.example/)).toBeVisible()
-    await expectView(1280)
   },
 })
 
@@ -53,13 +52,14 @@ export const Finished = meta.story({
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('heading', { level: 1, name: third })).toBeVisible()
     await expect(canvas.queryByRole('button', { name: 'Continue' })).toBeNull()
-    await expectView(1280)
   },
 })
 
 export const Narrow = Compare.extend({ tags: ['test-only'], name: 'At 320px', globals: atWidth.narrow, play: () => expectView(320) })
-export const Dark = Compare.extend({ tags: ['test-only'], name: 'Dark', globals: onMidnight.wide })
+export const Dark = Compare.extend({ tags: ['test-only'], name: 'Dark', globals: onMidnight.wide, play: () => expectView(1280) })
 export const NarrowDark = Compare.extend({ tags: ['test-only'], name: 'At 320px, dark', globals: onMidnight.narrow, play: () => expectView(320) })
+export const QuestionWide = Question.extend({ tags: ['test-only'], name: 'A question at 1280px', play: () => expectView(1280) })
+export const FinishedWide = Finished.extend({ tags: ['test-only'], name: 'The last step at 1280px', play: () => expectView(1280) })
 export const QuestionNarrow = Question.extend({
   tags: ['test-only'],
   name: 'A question at 320px, dark',
