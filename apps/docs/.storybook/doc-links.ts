@@ -17,6 +17,7 @@ export const GUIDES: Readonly<Record<string, string>> = {
   'deployment-headers': 'Guides/Deployment headers',
   cloudflare: 'Guides/Cloudflare',
   state: 'Hooks/State',
+  app: 'Hooks/App',
   browser: 'Hooks/Browser',
   'page-and-elements': 'Hooks/Page and elements',
   time: 'Hooks/Time',

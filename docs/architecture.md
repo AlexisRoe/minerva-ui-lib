@@ -39,6 +39,7 @@ flowchart BT
   lib --> security --> components --> minerva
   components --> foundation
   lib --> hooks
+  hooks --> components
 ```
 
 | Folder in `packages/ui` | Holds | Written by |

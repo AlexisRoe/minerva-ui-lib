@@ -48,6 +48,8 @@ function plainRootLines(): string[] {
   return spacing.map((s) => decl(s.name, s.value))
 }
 
+const groundSelector = (name: string): string => `[data-ground='${name}']`
+
 function groundBlocks(): string {
   const lines = (ground: 'paper' | 'night'): string[] => [
     `  color-scheme: ${ground === 'paper' ? 'light' : 'dark'};`,
@@ -57,6 +59,13 @@ function groundBlocks(): string {
     '/* The two grounds (spec 5.4). Set data-ground on <html>; light is the default. */',
     block(":root,\n[data-ground='paper']", lines('paper')),
     block("[data-ground='night']", lines('night')),
+    '/* Before the app has started, a page with data-ground="system" follows the system (ADR 0053). useSystemGround then takes over. */',
+    block(
+      '@media (prefers-color-scheme: dark)',
+      block(`  ${groundSelector('system')}`, [...lines('night').map((line) => `  ${line}`), '  }'])
+        .split('\n')
+        .slice(0, -2),
+    ),
   ].join('\n')
 }
 

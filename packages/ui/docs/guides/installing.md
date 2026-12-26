@@ -70,6 +70,8 @@ export default defineMinervaConfig()
 
 If your app calls an API on another address, allow it: `defineMinervaConfig({ connectSrc: ['https://api.example.com'] })`.
 
+To show in the app which version is running, switch it on: `defineMinervaConfig({ buildInfo: { repository: 'https://github.com/example/app' } })`. It is off at first, because every visitor can then read the version, the commit and the time of the build. [`useBuildInfo`](../hooks/app.md) shows them.
+
 ```css
 /* src/app.css: colours and fonts */
 @import 'minerva-ui-lib/styles.css';

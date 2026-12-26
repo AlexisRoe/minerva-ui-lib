@@ -1,5 +1,6 @@
 {
   "name": "@minerva/consumer",
+  "version": "1.2.3",
   "private": true,
   "type": "module",
   "description": "Test app: installs the packed minerva-ui-lib tarball like a real app and runs under the full CSP (spec section 14, Phases 2 and 5). Not published, not in the workspace.",

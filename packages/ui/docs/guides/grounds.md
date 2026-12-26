@@ -24,6 +24,8 @@ function App({ dark }: { dark: boolean }) {
 
 When the part that asked leaves the screen, the ground before it comes back.
 
+**To follow the system,** call `useSystemGround()` instead, and set `data-ground="system"` on `<html>`. [The page of the hook](../hooks/app.md) shows the two lines that keep a dark page from starting with a white flash.
+
 ## Rules
 
 - **One ground for a whole view.** Call `useGround` once.

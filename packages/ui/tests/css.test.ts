@@ -89,4 +89,13 @@ describe('styles.css under Tailwind', () => {
     expect(css).toMatch(/:root,\s*\[data-ground='paper'\]\s*\{[^}]*--muted:\s*#F2F2F2/)
     expect(css).toMatch(/\[data-ground='night'\]\s*\{[^}]*--card:\s*#141414/)
   })
+
+  it('follows the system before the app starts, only on a page that asks for it', () => {
+    const css = build(['bg-card'])
+    const night = /\[data-ground='night'\]\s*\{([^}]*)\}/.exec(css)?.[1]?.replace(/\s+/g, ' ').trim()
+    const system = /@media \(prefers-color-scheme: dark\)\s*\{\s*\[data-ground='system'\]\s*\{([^}]*)\}/.exec(css)?.[1]?.replace(/\s+/g, ' ').trim()
+    expect(night).toContain('color-scheme: dark;')
+    expect(system).toBe(night)
+    expect(css.match(/prefers-color-scheme/g)).toHaveLength(1)
+  })
 })

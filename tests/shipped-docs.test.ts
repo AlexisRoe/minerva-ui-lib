@@ -55,13 +55,15 @@ describe('the pages of hooks', () => {
       .map((name) => readFileSync(new URL(name, stories), 'utf8'))
       .join('\n')
     const exported = (name: string): string => name.replace(/(?:^|-)([a-z])/g, (_, letter: string) => letter.toUpperCase())
-    expect(names).toHaveLength(25)
+    expect(names).toHaveLength(30)
     expect(names.filter((name) => !code.includes(`export const ${exported(name)} = `))).toEqual([])
   })
 
   it('name the source of the hooks, whose licence ships with the package', () => {
-    expect(pages.filter((name) => !read(`hooks/${name}.md`).includes('(https://github.com/uidotdev/usehooks)'))).toEqual([])
     const adapted = names.filter((name) => readFileSync(new URL(`../src/hooks/${name}.ts`, docs), 'utf8').includes('uidotdev/usehooks'))
+    const withAdapted = pages.filter((name) => adapted.some((hook) => read(`hooks/${name}.md`).includes(`<!-- hook: ${hook} -->`)))
+    expect(withAdapted).toEqual(['browser', 'page-and-elements', 'state', 'time'])
+    expect(withAdapted.filter((name) => !read(`hooks/${name}.md`).includes('(https://github.com/uidotdev/usehooks)'))).toEqual([])
     expect(adapted).toHaveLength(22)
     expect(readFileSync(new URL('../THIRD-PARTY-NOTICES.md', import.meta.url), 'utf8')).toContain('Copyright (c) 2023 ui.dev')
   })
