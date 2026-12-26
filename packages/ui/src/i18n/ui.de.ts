@@ -235,7 +235,8 @@ export const uiDe: UiStrings = {
       hiddenLeftOut: 'Diese Adresse enthielt versteckte Zeichen. Sie sind hier weggelassen.',
       copy: 'Adresse kopieren',
       copied: 'In einer Form kopiert, die sich nicht als Link öffnet.',
-      copyFailed: 'Kopieren nicht möglich. Markiere die Adresse und kopiere sie von Hand.',
+      copyFailed: 'Kopieren nicht möglich. Kopiere die Adresse darunter von Hand. Sie öffnet sich nicht als Link.',
+      defanged: 'Adresse, die sich nicht als Link öffnet',
     },
   },
   sidebar: {

@@ -8,7 +8,7 @@ Starting an action: report an email, release it, undo. `primary` is the one call
 
 - Going to another page: use `Link`, not a button.
 - An icon without words: use `IconButton`, which requires a label.
-- An on/off setting: use `Switch` or `Toggle`, with the state written beside it.
+- An on/off setting: use `Switch` or `Toggle`, with the state written beside it. Don't put `aria-pressed` on a `Button`: screen readers say it, but nobody sees it.
 
 ## How do I import it?
 

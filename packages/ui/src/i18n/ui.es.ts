@@ -237,7 +237,8 @@ export const uiEs: UiStrings & { readonly activityCalendar: { readonly reports_m
       hiddenLeftOut: 'Esta dirección contenía caracteres ocultos. Aquí se han omitido.',
       copy: 'Copiar la dirección',
       copied: 'Copiada en una forma que no se abre como enlace.',
-      copyFailed: 'No se ha podido copiar. Selecciona la dirección y cópiala a mano.',
+      copyFailed: 'No se ha podido copiar. Copia a mano la dirección de abajo. No se abre como enlace.',
+      defanged: 'Dirección que no se abre como enlace',
     },
   },
   sidebar: {
