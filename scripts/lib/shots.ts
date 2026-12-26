@@ -24,12 +24,12 @@ export interface StorybookIndex {
 }
 
 export const shots: readonly Shot[] = [
-  { file: 'queue', story: 'patterns-screens-queue--selected', width: 1280, height: 800 },
-  { file: 'insights', story: 'patterns-screens-insights--year', width: 1280, height: 800 },
-  { file: 'lesson-step', story: 'patterns-screens-lesson-step--compare', width: 1280, height: 832 },
-  { file: 'guide-dark', story: 'patterns-screens-guide--dark', width: 1280, height: 788 },
-  { file: 'integration', story: 'patterns-screens-integration--wide', width: 1280, height: 800 },
-  { file: 'result-phone', story: 'patterns-screens-result--narrow', width: 320, height: 630 },
+  { file: 'queue', story: 'views-inspect-queue--selected', width: 1280, height: 800 },
+  { file: 'insights', story: 'views-understand-insights--year', width: 1280, height: 800 },
+  { file: 'lesson-step', story: 'views-educate-lesson-step--compare', width: 1280, height: 832 },
+  { file: 'guide-dark', story: 'views-educate-guide--dark', width: 1280, height: 788 },
+  { file: 'integration', story: 'views-settings-integration--wide', width: 1280, height: 800 },
+  { file: 'result-phone', story: 'views-understand-result--narrow', width: 320, height: 630 },
 ]
 
 /** One sentence for each picture whose story is not in Storybook, for example after a rename. */

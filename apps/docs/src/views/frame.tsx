@@ -4,8 +4,8 @@ import { createToastManager, Toaster, useToastManager } from 'minerva-ui-lib/com
 import { BookOpenIcon, ChartColumnIcon, FlagIcon, InboxIcon, MessageCircleIcon, SearchIcon, SettingsIcon } from 'minerva-ui-lib/icons'
 import { type ReactElement, type ReactNode, useState } from 'react'
 import { expect } from 'storybook/test'
-import { AppShell } from '../examples/AppShell.tsx'
-import type { NavEntry } from '../examples/navigation.tsx'
+import { AppShell } from './app/AppShell.tsx'
+import type { NavEntry } from './app/navigation.tsx'
 
 /** Each story has its own toasts. An app uses the ones of MinervaProviders. */
 export function Toasts({ children }: { children: ReactNode }): ReactElement {

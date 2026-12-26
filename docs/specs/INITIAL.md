@@ -639,13 +639,13 @@ Storybook (`apps/docs`) is the workshop, the visual reference, the test bench an
 | **Foundations** | Colours, typography, spacing, radius, shadows, surfaces and elevation, focus rings, motion, icons, logo |
 | **Components** | Section 6.3, one page each: variants, states, props, keyboard use, do and don't |
 | **Minerva** | Section 6.4 |
-| **Patterns** | Form with validation, confirm and undo, loading, empty state, error state, table with row actions, navigation and page frame |
-| **Views** | The composed examples below |
+| **Patterns** | Several components together, but no whole page: form with validation, confirm and undo, loading, empty and error state, table with row actions, chart forms, states, blocks |
+| **Views** | Whole pages, in groups: Report, Inspect, Respond, Understand, Educate, Settings, Website and App |
 | **Security** | `UntrustedText`, `UntrustedUrl`, `UntrustedEmailAddress` and `SafeLink` with hostile sample input |
 
 **Foundations are generated from the token source, never typed by hand.** Each entry shows a live sample, token name, CSS variable, Tailwind class, value and role. Colour entries add the contrast against each surface they are used on. Typography shows every role in its real font, weight and line height. The icon page is searchable. A token without an entry fails CI.
 
-**Views** show how the parts fit together, in the application layout ([ADR 0034](../adr/0034-application-and-website-layouts.md)). The Outlook task pane has no layout of its own. "Examples / Website" shows the website layout:
+**Views** show how the parts fit together, in the application layout ([ADR 0034](../adr/0034-application-and-website-layouts.md)). The Outlook task pane has no layout of its own. The group "Website" shows the website layout. The first ones were:
 
 | View | Shows |
 | --- | --- |
@@ -663,7 +663,7 @@ Rules for views:
 
 - They are examples, not a product. They live in `apps/docs`, are **not exported**, and the package contains none of their code.
 - Build them from public exports only. If a view needs a workaround, the library is missing something, so report it.
-- MISSION.md marks Respond, Understand and Educate as planned. Label those views "Concept".
+- MISSION.md marks Respond, Understand and Educate as planned. The titles of the views don't repeat it (decided by the owner, 26 December 2026).
 - Invented people and `example.com` addresses only. At least one Inspect story uses a hostile email: bidirectional characters, a look-alike domain, and markup in the subject.
 - Use the real providers with in-memory data. No network calls.
 
