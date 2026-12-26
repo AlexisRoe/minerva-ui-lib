@@ -72,7 +72,7 @@ entries['hex-view'] = { code: "export { HexView } from 'minerva-ui-lib/security'
 
 /*
  * Where HexView gets its bytes comes only with these two. `bytes=` is the start of the request for a
- * part. No other entry may contain it, and `from-url` must. Measured 1.4 KB.
+ * part. No other entry may contain it, and `from-url` must. Measured 1.5 KB.
  */
 const SOURCE = 'bytes='
 for (const entry of Object.values(entries)) entry.mustNotContain.push(SOURCE)
