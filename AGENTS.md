@@ -23,6 +23,10 @@ Nothing beyond this file is required up front. Don't read whole folders.
 | A phase of the build plan | Only that section of the [spec](docs/specs/INITIAL.md) |
 | Changing an earlier decision | Search `docs/adr/` by file name, then write a new ADR |
 
+## Answers and tickets
+
+When answering or writing tickets: Be extremely concise. Sacrifice grammar for the sake of concision.
+
 ## Hard rules
 
 - **Security wins.** Spec section 8 beats the spec, which beats `DESIGN.md`, which beats shadcn.
