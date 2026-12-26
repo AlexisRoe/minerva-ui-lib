@@ -216,7 +216,8 @@ describe('the calendar', () => {
     await userEvent.click(button())
     await expect.element(page.getByRole('dialog', { name: 'Choose a date' })).toHaveAttribute('data-slot', 'drawer-content')
     const day = page.getByRole('button', { name: 'Tuesday, October 20, 2026' })
-    expect(day.element().getBoundingClientRect().height).toBeGreaterThanOrEqual(44)
+    // 44px. A browser may report 43.99997, because it calculates sizes in fractions.
+    expect(day.element().getBoundingClientRect().height).toBeGreaterThan(43.99)
     expect(document.documentElement.scrollWidth).toBe(320)
     const dialog = page.getByRole('dialog').element()
     expect(dialog.scrollWidth).toBe(dialog.clientWidth)
