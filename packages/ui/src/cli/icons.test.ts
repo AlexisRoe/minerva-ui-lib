@@ -10,6 +10,9 @@ import { main } from './index.ts'
 const MARK = svg(pathWith({ fill: '#242424', d: 'M1 1H19V9H1Z' }), { viewBox: '0 0 20 10' })
 const SMALL = svg(pathWith({ fill: '#242424', d: 'M5 0L10 10H0Z' }), { viewBox: '0 0 10 10' })
 
+// Each test draws up to 16 icons. Beside the browser tests on GitHub that took longer than the usual 5 seconds.
+vi.setConfig({ testTimeout: 30_000 })
+
 let root: string
 let errors: string[]
 
