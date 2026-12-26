@@ -6,11 +6,12 @@ import { Heading } from 'minerva-ui-lib/components/heading'
 import { IconButton } from 'minerva-ui-lib/components/icon-button'
 import { Switch } from 'minerva-ui-lib/components/switch'
 import { Text } from 'minerva-ui-lib/components/text'
+import { useCopyToClipboard } from 'minerva-ui-lib/hooks/use-copy-to-clipboard'
 import { CheckIcon, ClockIcon, CopyIcon, EllipsisIcon, ExternalLinkIcon, MessageCircleIcon, ZapIcon } from 'minerva-ui-lib/icons'
 import { TimeSlots } from 'minerva-ui-lib/minerva/time-slots'
 import { WorkflowStep, WorkflowStepContent, WorkflowStepHeader, WorkflowSteps, WorkflowStepTitle } from 'minerva-ui-lib/minerva/workflow-steps'
 import { type ReactElement, useState } from 'react'
-import { expect, userEvent } from 'storybook/test'
+import { expect, spyOn, userEvent } from 'storybook/test'
 import preview from '../../.storybook/preview.tsx'
 
 const meta = preview.meta({ title: 'Patterns/Blocks', parameters: { layout: 'centered', grounds: ['light', 'dark'] } })
@@ -43,7 +44,8 @@ const times = ['9:00am', '9:30am', '10:00am'].map((time) => ({ value: time, labe
 
 function EventType(): ReactElement {
   const [on, setOn] = useState(true)
-  const [copied, setCopied] = useState(false)
+  const [copying, copy] = useCopyToClipboard()
+  const copied = copying === 'copied'
   const [time, setTime] = useState('10:00am')
   return (
     <div className="flex w-72 flex-col gap-4 sm:w-md">
@@ -69,7 +71,7 @@ function EventType(): ReactElement {
             <ExternalLinkIcon />
           </IconButton>
           <ButtonGroupSeparator />
-          <IconButton aria-label={copied ? 'Link copied' : 'Copy the link'} onClick={() => setCopied(true)}>
+          <IconButton aria-label={copied ? 'Link copied' : 'Copy the link'} onClick={() => copy('https://example.com/acme/intro')}>
             {copied ? <CheckIcon /> : <CopyIcon />}
           </IconButton>
           <ButtonGroupSeparator />
@@ -107,8 +109,14 @@ export const EventOnPaper = meta.story({
   play: async ({ canvas }) => {
     await userEvent.click(canvas.getByRole('radio', { name: '9:30am' }))
     await expect(canvas.getByRole('radio', { name: '10:00am' })).not.toBeChecked()
-    await userEvent.click(canvas.getByRole('button', { name: 'Copy the link' }))
-    await expect(canvas.getByRole('button', { name: 'Link copied' })).toBeVisible()
+    const writeText = spyOn(navigator.clipboard, 'writeText').mockResolvedValue(undefined)
+    try {
+      await userEvent.click(canvas.getByRole('button', { name: 'Copy the link' }))
+      await expect(await canvas.findByRole('button', { name: 'Link copied' })).toBeVisible()
+      await expect(writeText).toHaveBeenCalledExactlyOnceWith('https://example.com/acme/intro')
+    } finally {
+      writeText.mockRestore()
+    }
     await userEvent.click(canvas.getByRole('radio', { name: '10:00am' }))
   },
 })
