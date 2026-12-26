@@ -149,7 +149,7 @@ export const Search = meta.story({
     await expect(search).toHaveFocus()
     await expect(boxes(canvas)).toHaveLength(5)
     await expect(bar(canvas)).toHaveTextContent('2 of 5 selected, 20 emails')
-    // By its number and by the reason too.
+    // By its number too.
     await userEvent.type(search, '4713')
     await expect(boxes(canvas)).toHaveLength(1)
   },
@@ -186,6 +186,28 @@ export const MoveAndUndo = meta.story({
     await userEvent.click(screen.getByRole('button', { name: 'Undo' }))
     await expect(canvas.getByRole('heading', { level: 1, name: '5 decisions wait for you' })).toBeVisible()
     await expect(bar(canvas)).toHaveTextContent('2 of 5 selected, 20 emails')
+  },
+})
+
+/** Undo takes back its own action only. The alert stays while its email is still there. */
+export const TwoActions = meta.story({
+  tags: ['test-only'],
+  name: 'Two actions, and undo the first',
+  globals: atWidth.wide,
+  render: () => <Queue partly />,
+  play: async ({ canvas }) => {
+    await userEvent.click(canvas.getByRole('checkbox', { name: 'Select 4713' }))
+    await userEvent.click(canvas.getByRole('button', { name: 'Move to quarantine' }))
+    await expect(canvas.getByRole('alert')).toHaveTextContent('19 of 20')
+    await userEvent.click(canvas.getByRole('checkbox', { name: 'Select 4709' }))
+    await userEvent.click(canvas.getByRole('button', { name: 'Release' }))
+    await expect(canvas.getByRole('heading', { level: 1, name: '2 decisions wait for you' })).toBeVisible()
+    const first = (await screen.findByText('2 emails moved to quarantine')).closest<HTMLElement>('[data-slot="toast"]') as HTMLElement
+    // The older message lies behind the newer one until the focus is there.
+    within(first).getByRole('button', { name: 'Undo', hidden: true }).focus()
+    await userEvent.keyboard('{Enter}')
+    await expect(boxes(canvas).map((box) => box.getAttribute('aria-label'))).toEqual(['Select 4711', 'Select 4713', 'Select 4714'])
+    await expect(bar(canvas)).toHaveTextContent('1 of 3 selected, 2 emails')
   },
 })
 
