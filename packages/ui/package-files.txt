@@ -277,8 +277,6 @@ dist/lib/status-page.d.mts
 dist/lib/status-page.mjs
 dist/lib/tokens.d.mts
 dist/lib/tokens.mjs
-dist/lib/use-media-query.d.mts
-dist/lib/use-media-query.mjs
 dist/lib/zoned.d.mts
 dist/lib/zoned.mjs
 dist/minerva/activity-calendar.d.mts
