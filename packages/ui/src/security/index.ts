@@ -2,6 +2,7 @@
  * minerva-ui-lib/security (spec 8.2): show hostile input as data, never as markup, and keep
  * Minerva's own links and redirects on safe ground. Threat model TM1 and TM3.
  */
+export { CodeEditorView, type CodeEditorViewProps } from './code-editor-view.tsx'
 export {
   CompareCard,
   type CompareCardPart,

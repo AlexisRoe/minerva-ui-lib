@@ -174,7 +174,7 @@
       "purpose": "Shows how many emails a team reported on each day of a month.",
       "useWhen": "Shows how many emails a team reported on each day of a month.",
       "useInstead": [
-        "Choosing a date: an `Input` with `type=\"date\"`.",
+        "Choosing a date: `DatePicker`. Choosing a period: `DateRangePicker`.",
         "Totals per team: `Table`.",
         "One person's reports: not here. Only named roles may see individuals, and that access is logged."
       ],
@@ -747,6 +747,93 @@
       "storybook": "https://minerva-ui.mnrv.cc/?path=/docs/components-button--docs"
     },
     {
+      "name": "Calendar",
+      "import": "minerva-ui-lib/components/calendar",
+      "purpose": "A month to choose one day, several days or a period, where people need to see the weeks.",
+      "useWhen": "A month to choose one day, several days or a period, where people need to see the weeks.",
+      "useInstead": [
+        "A date in a form: `DatePicker`. People can also type there, which is faster for a date they know.",
+        "A period in a form: `DateRangePicker`.",
+        "What a team reported on each day: `ActivityCalendar`. The meetings of a week: `WeekCalendar`."
+      ],
+      "grounds": [
+        "paper",
+        "night"
+      ],
+      "parts": [
+        {
+          "name": "Calendar",
+          "renders": "<div>",
+          "purpose": "A month to choose one day, several days or a period. In a form take a `DatePicker` or a `DateRangePicker`, where people can type as well.",
+          "props": [
+            {
+              "name": "min",
+              "type": "string",
+              "description": "The earliest day, as `2026-10-01`."
+            },
+            {
+              "name": "max",
+              "type": "string",
+              "description": "The latest day, as `2026-10-31`."
+            },
+            {
+              "name": "blocked",
+              "type": "readonly string[] | ((day: string) => boolean)",
+              "description": "Days between them that cannot be chosen: a list, or a function that says `true` for such a day."
+            },
+            {
+              "name": "defaultMonth",
+              "type": "string",
+              "default": "the month of the value, or this month",
+              "description": "The month shown at first, as `2026-10`."
+            },
+            {
+              "name": "months",
+              "type": "1 | 2",
+              "default": "1",
+              "description": "How many months stand side by side. Below each other where there is no room."
+            },
+            {
+              "name": "today",
+              "type": "string",
+              "default": "today on the device",
+              "description": "The day that is marked as today, as `2026-10-01`. Set it if your app works in another time zone than the device."
+            },
+            {
+              "name": "weekStartsOn",
+              "type": "number",
+              "default": "what is usual where the language is spoken",
+              "description": "The first column: 1 is Monday, 0 or 7 is Sunday."
+            },
+            {
+              "name": "mode",
+              "type": "'single'",
+              "default": "'single'",
+              "description": "What people choose: `single` is one day, `multiple` several days, `range` a period with a first and a last day."
+            },
+            {
+              "name": "value",
+              "type": "string | null",
+              "description": "What is chosen, when your app decides: a day such as `2026-10-01` or `null`, a list of days, or a `DatePeriod`. Needs `onValueChange`."
+            },
+            {
+              "name": "defaultValue",
+              "type": "string | null",
+              "description": "What is chosen at first, when the calendar keeps track itself."
+            },
+            {
+              "name": "onValueChange",
+              "type": "(value: string) => void",
+              "description": "Called with what is chosen now, in the same form as `value`."
+            }
+          ]
+        }
+      ],
+      "dataAttributes": [],
+      "docs": "docs/components/calendar.md",
+      "storybook": "https://minerva-ui.mnrv.cc/?path=/docs/components-calendar--docs"
+    },
+    {
       "name": "Card",
       "import": "minerva-ui-lib/components/card",
       "purpose": "A surface that groups things that belong together: a report with its actions, a setting, a summary.",
@@ -1138,6 +1225,7 @@
       "useInstead": [
         "One value inside a sentence: `Code`.",
         "Names with their values, such as sender and date: `DescriptionList`.",
+        "Raw email headers, source code or a log with line numbers, marks or many lines: `CodeEditorView`. It also treats every line as hostile by itself.",
         "The text of an email that people should read: `UntrustedText` in a `Card`."
       ],
       "grounds": [
@@ -1189,6 +1277,92 @@
       ],
       "docs": "docs/components/code-block.md",
       "storybook": "https://minerva-ui.mnrv.cc/?path=/docs/components-codeblock--docs"
+    },
+    {
+      "name": "CodeEditorView",
+      "import": "minerva-ui-lib/security",
+      "purpose": "Shows raw email headers, source code or a log file with line numbers, to read and not to edit.",
+      "useWhen": "Shows raw email headers, source code or a log file with line numbers, to read and not to edit. Your backend names the lines that prove a finding, and the view marks them, so an explanation can say \"look at line 4\".",
+      "useInstead": [
+        "A command, a DNS record or a few lines without numbers: `CodeBlock`.",
+        "One value inside a sentence: `Code`.",
+        "One subject, sender or file name: `UntrustedText`.",
+        "Sender, date and subject with their names: `EmailSummaryCard` or `DescriptionList`."
+      ],
+      "grounds": [
+        "paper",
+        "night"
+      ],
+      "parts": [
+        {
+          "name": "CodeEditorView",
+          "renders": "<section> with an <ol>",
+          "purpose": "Raw email headers, source code or a log file with line numbers, to read and not to edit. It marks the lines that prove a finding. Every line stays text, and hidden characters become visible.",
+          "props": [
+            {
+              "name": "text",
+              "type": "string",
+              "description": "The whole text, exactly as it arrived. It is split at its line ends. Give this or `lines`."
+            },
+            {
+              "name": "lines",
+              "type": "readonly string[]",
+              "description": "The lines, if your backend has split the text already. Give this or `text`."
+            },
+            {
+              "name": "title",
+              "type": "string",
+              "required": true,
+              "description": "What the lines are, in your own words, such as \"Header of the email\". Never text from an email."
+            },
+            {
+              "name": "level",
+              "type": "1 | 2 | 3 | 4 | 5 | 6",
+              "default": "2",
+              "description": "The place of the title in the outline of the page. It looks the same at every level."
+            },
+            {
+              "name": "markedLines",
+              "type": "readonly number[]",
+              "description": "The numbers of the lines to mark, as shown beside them. Your backend decides which."
+            },
+            {
+              "name": "markLabel",
+              "type": "string",
+              "default": "'evidence'",
+              "description": "What a mark means, said to screen readers after the number."
+            },
+            {
+              "name": "wrap",
+              "type": "boolean",
+              "default": "true",
+              "description": "Breaks long lines. Without it they scroll sideways, and the end of an address can be out of sight."
+            },
+            {
+              "name": "firstLine",
+              "type": "number",
+              "default": "1",
+              "description": "The number of the first line, for a part of a longer text."
+            },
+            {
+              "name": "maxLines",
+              "type": "number",
+              "description": "How many lines high the view gets before it scrolls in its own box. Left out, a text has its full height, and a long one is 20 lines high. Nothing is cut off."
+            },
+            {
+              "name": "scrollToLine",
+              "type": "number",
+              "description": "The number of a line to bring into view, such as the first one of the chosen finding. It scrolls each time the number changes."
+            }
+          ]
+        }
+      ],
+      "dataAttributes": [
+        "data-line",
+        "data-marked"
+      ],
+      "docs": "docs/components/code-editor-view.md",
+      "storybook": "https://minerva-ui.mnrv.cc/?path=/docs/security-codeeditorview--docs"
     },
     {
       "name": "Code",
@@ -1955,6 +2129,327 @@
       "dataAttributes": [],
       "docs": "docs/components/copy-button.md",
       "storybook": "https://minerva-ui.mnrv.cc/?path=/docs/components-copybutton--docs"
+    },
+    {
+      "name": "DatePicker",
+      "import": "minerva-ui-lib/components/date-picker",
+      "purpose": "One date in a form, such as the first day of a report.",
+      "useWhen": "One date in a form, such as the first day of a report. People type it, or choose it in a calendar.",
+      "useInstead": [
+        "A first and a last day: `DateRangePicker`.",
+        "A date with a time: `DateTimePicker`.",
+        "One of a few free times: `TimeSlots`."
+      ],
+      "grounds": [
+        "paper",
+        "night"
+      ],
+      "parts": [
+        {
+          "name": "DatePicker",
+          "renders": "<div> with an <input> and a button",
+          "purpose": "One date, typed or chosen in a calendar. Place it inside a `Field`, so it gets a label.",
+          "props": [
+            {
+              "name": "value",
+              "type": "string | null",
+              "description": "The date, when your app decides, as `2026-10-01`. `null` when there is none. Needs `onValueChange`."
+            },
+            {
+              "name": "defaultValue",
+              "type": "string | null",
+              "default": "null",
+              "description": "The date at first, when the field keeps track itself."
+            },
+            {
+              "name": "onValueChange",
+              "type": "(value: string | null, details: DateChangeDetails) => void",
+              "description": "Called with the date on every change, or `null` while there is none. `details.problem` says whether the field is empty or wrong."
+            },
+            {
+              "name": "min",
+              "type": "string",
+              "description": "The earliest date, as `2026-10-01`. Holds for typing as well."
+            },
+            {
+              "name": "max",
+              "type": "string",
+              "description": "The latest date, as `2026-10-31`. Holds for typing as well."
+            },
+            {
+              "name": "blocked",
+              "type": "readonly string[] | ((day: string) => boolean)",
+              "description": "Dates between them that cannot be chosen: a list, or a function that says `true` for such a date."
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "description": "Names the date when the form is sent, as `2026-10-01`. Inside a `Field`, set it there."
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "default": "false",
+              "description": "Switches the field off. Write the reason beside it. Inside a `Field`, set it there."
+            },
+            {
+              "name": "today",
+              "type": "string",
+              "default": "today on the device",
+              "description": "The day that is marked as today, as `2026-10-01`. Set it if your app works in another time zone than the device."
+            },
+            {
+              "name": "ref",
+              "type": "Ref<HTMLInputElement>",
+              "description": "A ref to the input, to move the focus there."
+            },
+            {
+              "name": "id",
+              "type": "string",
+              "description": "The id of the input. Inside a `Field` it gets one by itself."
+            },
+            {
+              "name": "aria-label",
+              "type": "string",
+              "description": "Names the input where there is no `FieldLabel`."
+            },
+            {
+              "name": "aria-labelledby",
+              "type": "string",
+              "description": "The id of the element that names the input, instead of `aria-label`."
+            },
+            {
+              "name": "aria-describedby",
+              "type": "string",
+              "description": "The id of a hint outside the `Field`. It is read with the input."
+            },
+            {
+              "name": "required",
+              "type": "boolean",
+              "description": "The form cannot be sent without a value."
+            }
+          ]
+        }
+      ],
+      "dataAttributes": [],
+      "docs": "docs/components/date-picker.md",
+      "storybook": "https://minerva-ui.mnrv.cc/?path=/docs/components-datepicker--docs"
+    },
+    {
+      "name": "DateRangePicker",
+      "import": "minerva-ui-lib/components/date-range-picker",
+      "purpose": "A first and a last day, for a report, an export or a log.",
+      "useWhen": "A first and a last day, for a report, an export or a log. Quick choices such as \"Last 7 days\" save the typing.",
+      "useInstead": [
+        "One date: `DatePicker`.",
+        "Two or three fixed periods that filter a list: `ToggleGroup`."
+      ],
+      "grounds": [
+        "paper",
+        "night"
+      ],
+      "parts": [
+        {
+          "name": "DateRangePicker",
+          "renders": "<div role=\"group\"> with two fields",
+          "purpose": "A first and a last day, typed, chosen in a calendar or taken from the quick choices. It has its own labels, so it stands outside a `Field`.",
+          "props": [
+            {
+              "name": "value",
+              "type": "DatePeriod",
+              "description": "The period, when your app decides, as `{ start: '2026-10-01', end: '2026-10-31' }`. Needs `onValueChange`."
+            },
+            {
+              "name": "defaultValue",
+              "type": "DatePeriod",
+              "description": "The period at first, when the fields keep track themselves."
+            },
+            {
+              "name": "onValueChange",
+              "type": "(value: DatePeriod, details: DateRangeChangeDetails) => void",
+              "description": "Called with the period on every change. A day is `null` while it is missing or wrong, and `details.problem` says which."
+            },
+            {
+              "name": "min",
+              "type": "string",
+              "description": "The earliest day, as `2026-10-01`. Holds for typing as well."
+            },
+            {
+              "name": "max",
+              "type": "string",
+              "description": "The latest day, as `2026-10-31`. Holds for typing as well."
+            },
+            {
+              "name": "blocked",
+              "type": "readonly string[] | ((day: string) => boolean)",
+              "description": "Days that cannot be the first or the last one: a list, or a function that says `true` for such a day. They may lie in between."
+            },
+            {
+              "name": "presets",
+              "type": "readonly DatePreset[]",
+              "default": "the last 7 days, the last 30 days, last month",
+              "description": "The quick choices above the calendar. An empty list leaves them out."
+            },
+            {
+              "name": "error",
+              "type": "string",
+              "description": "What your app or the server found wrong, such as \"Choose 90 days at most.\" Shown below the fields and read with both."
+            },
+            {
+              "name": "startName",
+              "type": "string",
+              "description": "Names the first day when the form is sent, as `2026-10-01`."
+            },
+            {
+              "name": "endName",
+              "type": "string",
+              "description": "Names the last day when the form is sent, as `2026-10-31`."
+            },
+            {
+              "name": "required",
+              "type": "boolean",
+              "default": "false",
+              "description": "The form cannot be sent without both days."
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "default": "false",
+              "description": "Switches both fields off. Write the reason beside them."
+            },
+            {
+              "name": "today",
+              "type": "string",
+              "default": "today on the device",
+              "description": "The day that is marked as today, as `2026-10-01`. Set it if your app works in another time zone than the device."
+            },
+            {
+              "name": "ref",
+              "type": "Ref<HTMLInputElement>",
+              "description": "A ref to the first input, to move the focus there."
+            },
+            {
+              "name": "aria-label",
+              "type": "string",
+              "description": "What the period is for: \"Period of the report\". Required, unless `aria-labelledby` is set."
+            },
+            {
+              "name": "aria-labelledby",
+              "type": "string",
+              "description": "The id of the heading that names the period, instead of `aria-label`."
+            }
+          ]
+        }
+      ],
+      "dataAttributes": [],
+      "docs": "docs/components/date-range-picker.md",
+      "storybook": "https://minerva-ui.mnrv.cc/?path=/docs/components-daterangepicker--docs"
+    },
+    {
+      "name": "DateTimePicker",
+      "import": "minerva-ui-lib/components/date-time-picker",
+      "purpose": "A date and a time, such as the start of a campaign.",
+      "useWhen": "A date and a time, such as the start of a campaign. It says which time zone is meant, on the screen and in the value.",
+      "useInstead": [
+        "The time does not matter: `DatePicker`.",
+        "One of a few free times: `TimeSlots`."
+      ],
+      "grounds": [
+        "paper",
+        "night"
+      ],
+      "parts": [
+        {
+          "name": "DateTimePicker",
+          "renders": "<div role=\"group\"> with two fields",
+          "purpose": "A date and a time in a time zone that everybody can see. It has its own labels, so it stands outside a `Field`.",
+          "props": [
+            {
+              "name": "timeZone",
+              "type": "string",
+              "required": true,
+              "description": "The time zone that the date and the time are meant in, as `Europe/Berlin`. It is shown below the fields."
+            },
+            {
+              "name": "value",
+              "type": "string | null",
+              "description": "The date with its time, when your app decides, as `2026-10-25T02:30:00+01:00[Europe/Berlin]`. `null` when there is none. A moment in another zone is shown in `timeZone`. Needs `onValueChange`."
+            },
+            {
+              "name": "defaultValue",
+              "type": "string | null",
+              "default": "null",
+              "description": "The date with its time at first, when the fields keep track themselves."
+            },
+            {
+              "name": "onValueChange",
+              "type": "(value: string | null, details: DateTimeChangeDetails) => void",
+              "description": "Called with the value on every change, or `null` while it is not complete. `details.problem` says why."
+            },
+            {
+              "name": "min",
+              "type": "string",
+              "description": "The earliest day in that zone, as `2026-10-01`. Holds for typing as well."
+            },
+            {
+              "name": "max",
+              "type": "string",
+              "description": "The latest day in that zone, as `2026-10-31`. Holds for typing as well."
+            },
+            {
+              "name": "blocked",
+              "type": "readonly string[] | ((day: string) => boolean)",
+              "description": "Days between them that cannot be chosen: a list, or a function that says `true` for such a day."
+            },
+            {
+              "name": "error",
+              "type": "string",
+              "description": "What your app or the server found wrong, such as \"Choose a time in the future.\" Shown below the fields and read with both."
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "description": "Names the value when the form is sent."
+            },
+            {
+              "name": "required",
+              "type": "boolean",
+              "default": "false",
+              "description": "The form cannot be sent without a date and a time."
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "default": "false",
+              "description": "Switches both fields off. Write the reason beside them."
+            },
+            {
+              "name": "today",
+              "type": "string",
+              "default": "today in `timeZone`",
+              "description": "The day that is marked as today, as `2026-10-01`."
+            },
+            {
+              "name": "ref",
+              "type": "Ref<HTMLInputElement>",
+              "description": "A ref to the input for the date, to move the focus there."
+            },
+            {
+              "name": "aria-label",
+              "type": "string",
+              "description": "What the date is for: \"Send the report\". Required, unless `aria-labelledby` is set."
+            },
+            {
+              "name": "aria-labelledby",
+              "type": "string",
+              "description": "The id of the heading that names it, instead of `aria-label`."
+            }
+          ]
+        }
+      ],
+      "dataAttributes": [],
+      "docs": "docs/components/date-time-picker.md",
+      "storybook": "https://minerva-ui.mnrv.cc/?path=/docs/components-datetimepicker--docs"
     },
     {
       "name": "DescriptionList",

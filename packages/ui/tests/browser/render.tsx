@@ -3,7 +3,7 @@ import type { ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { onTestFinished } from 'vitest'
 
-export const testI18n = () => createI18n({ languages: ['en'], fallback: 'en', language: 'en' })
+export const testI18n = (language = 'en') => createI18n({ languages: [language], fallback: language, language })
 
 /** Renders into the page, and removes it when the test ends. */
 export function render(node: ReactNode): { unmount: () => void } {

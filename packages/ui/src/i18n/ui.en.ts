@@ -33,6 +33,19 @@ export const uiEn = {
     /** The three dots that stand for levels left out. */
     more: 'More levels',
   },
+  calendar: {
+    /** What screen readers call the buttons for the months. */
+    months: 'Month',
+    previous: 'Previous month',
+    next: 'Next month',
+    /** After the date of a day, for screen readers. */
+    today: 'today',
+    first: 'first day',
+    last: 'last day',
+    between: 'in the period',
+    /** Below the days. The day in the calendar is underlined. */
+    todayIs: 'Today is {{date}}.',
+  },
   chart: {
     /** While the figures are on their way. */
     loading: 'Loading the chart',
@@ -79,6 +92,57 @@ export const uiEn = {
     copied: 'Copied.',
     /** The browser refused. Says how to go on. */
     failed: 'Not copied. Select the text and copy it.',
+  },
+  datePicker: {
+    /** The button with the calendar, and the title of what it opens. */
+    open: 'Choose a date',
+    /** The same button once there is a date. */
+    change: 'Change the date, {{date}}',
+    /** One letter for each digit, put in the order of the language: MM/DD/YYYY. */
+    day: 'DD',
+    month: 'MM',
+    year: 'YYYY',
+    /** What is wrong with a typed date. */
+    problems: {
+      format: 'Write the date as {{pattern}}, such as {{example}}.',
+      year: 'Write the year with four digits, such as {{example}}.',
+      impossible: '{{month}} has only {{count}} days.',
+      early: 'Choose {{date}} or a later day.',
+      late: 'Choose {{date}} or an earlier day.',
+      blocked: 'This day cannot be chosen.',
+    },
+  },
+  dateRangePicker: {
+    start: 'First day',
+    end: 'Last day',
+    /** The title of the calendar. */
+    title: 'Choose a period',
+    /** The buttons with the calendar, and what to do next in it. */
+    chooseStart: 'Choose the first day',
+    chooseEnd: 'Choose the last day',
+    order: 'The last day is before the first day.',
+    /** The group of quick choices, and the choices. */
+    presets: 'Quick choice',
+    lastDays: 'Last {{days}} days',
+    lastMonth: 'Last month',
+  },
+  dateTimePicker: {
+    date: 'Date',
+    time: 'Time',
+    zone: 'Time zone: {{zone}}',
+    problems: {
+      time: 'Write the time as {{example}}.',
+      halfDay: 'Add AM or PM.',
+      noDay: 'Add a date.',
+      noTime: 'Add a time.',
+      /** The hour left out when the clocks go forward. */
+      skipped: '{{time}} does not exist on this day, because the clocks go forward.',
+      repeated: 'Choose which {{time}} you mean.',
+    },
+    /** The hour that comes twice when the clocks go back, and the two choices with their distance to UTC. */
+    twice: '{{time}} comes twice on this day, because the clocks go back. Which one do you mean?',
+    first: 'The first, {{distance}}',
+    second: 'The second, {{distance}}',
   },
   emailSummaryCard: {
     /** Says that what follows is quoted, and not Minerva speaking. */
@@ -152,6 +216,19 @@ export const uiEn = {
     clear: 'Clear search',
   },
   security: {
+    code: {
+      /** After the number of a marked line, for screen readers. */
+      mark: 'evidence',
+      more: 'Show more',
+      /** The search field of a long text. The search of the browser would miss lines. */
+      search: 'Search all {{lines, number}} lines',
+      /** What the search is at: the number of the line, then which one of all it found. */
+      found: 'Line {{line}}, {{at, number}} of {{of, number}}',
+      /** After people copied lines: the addresses in them still open. */
+      copied: 'Copied, with working addresses.',
+      /** How many lines are printed, shown, copied or found, where that is not all of them. */
+      part: 'Lines: {{shown, number}} of {{total, number}}',
+    },
     hidden: {
       /** Read by screen readers and shown on hover for each marker in untrusted text. */
       label: 'Hidden character: {{name}}',

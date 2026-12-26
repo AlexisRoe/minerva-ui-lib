@@ -6,7 +6,7 @@ Shows how many emails a team reported on each day of a month.
 
 ## When should I use something else?
 
-- Choosing a date: an `Input` with `type="date"`.
+- Choosing a date: `DatePicker`. Choosing a period: `DateRangePicker`.
 - Totals per team: `Table`.
 - One person's reports: not here. Only named roles may see individuals, and that access is logged.
 

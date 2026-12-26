@@ -439,11 +439,13 @@ Every component has a page with its variants, rules and states in [`packages/ui/
 | Switch between views of one thing | `Tabs` | `NavigationMenu` |
 | Choose one of a few | `RadioGroup`, `TimeSlots` for times | `Select`, which hides the options |
 | Choose one of many | `Select`, with search `Combobox` | `RadioGroup` |
+| Give a date, a period, or a date with a time | `DatePicker`, `DateRangePicker`, `DateTimePicker` | The date field of the browser |
 | Turn a setting on at once | `Switch` with its state in words | `Checkbox` |
 | Agree to something in a form | `Checkbox` | `Switch` |
 | Filter a list | `Toggle`, `ToggleGroup`, `Select` | `Tabs` |
 | Compare many things | `Table` | A grid of cards |
 | Read the facts of one thing | `DescriptionList` | `Table` |
+| See the lines that prove a finding | `CodeEditorView` | `CodeBlock`, which has no numbers |
 | Learn where to look in an address | `CompareCard` | Colours or bold words in a sentence |
 | Understand one figure | `StatCard` | `FeatureCard` |
 | See whether a figure rises or falls | `Insights` | `ChartFigure`, a green or red arrow |
