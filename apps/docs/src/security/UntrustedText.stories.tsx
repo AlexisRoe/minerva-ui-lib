@@ -5,7 +5,7 @@ import preview from '../../.storybook/preview.tsx'
 const meta = preview.meta({
   title: 'Security/UntrustedText',
   component: UntrustedText,
-  parameters: { layout: 'centered', grounds: ['paper', 'night'] },
+  parameters: { layout: 'centered', grounds: ['light', 'dark'] },
 })
 
 const INVISIBLE = /[\p{Cc}\p{Cf}]/u
@@ -14,7 +14,7 @@ const RLE = '\u202B'
 const PDF = '\u202C'
 
 /** The amber marker fill on each ground (ADR 0025). */
-const markerFill = { paper: 'rgb(255, 244, 214)', night: 'rgb(51, 39, 10)' } as const
+const markerFill = { light: 'rgb(255, 244, 214)', dark: 'rgb(51, 39, 10)' } as const
 
 async function checkSamples(canvasElement: HTMLElement, ground: keyof typeof markerFill): Promise<void> {
   const canvas = within(canvasElement)
@@ -36,7 +36,7 @@ async function checkSamples(canvasElement: HTMLElement, ground: keyof typeof mar
 /** For everything an email says about itself. A disguised file name, markup and a hidden character are harmless here, and a long subject is cut. */
 export const OnPaper = meta.story({
   name: 'Hostile text, light',
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   render: () => (
     <dl className="flex w-96 flex-col gap-4 rounded-xl bg-card p-6 font-body text-body text-foreground shadow-card">
       <div className="flex flex-col gap-1">
@@ -65,7 +65,7 @@ export const OnPaper = meta.story({
       </div>
     </dl>
   ),
-  play: async ({ canvasElement }) => checkSamples(canvasElement, 'paper'),
+  play: async ({ canvasElement }) => checkSamples(canvasElement, 'light'),
 })
 
 /** A black flag with letters as tag characters, which nobody sees, and the character that ends them. */
@@ -105,7 +105,7 @@ export const Emoji = meta.story({
 })
 
 /** The same emoji on the dark ground. */
-export const EmojiDark = Emoji.extend({ name: 'Emoji, dark', globals: { ground: 'night' } })
+export const EmojiDark = Emoji.extend({ name: 'Emoji, dark', globals: { ground: 'dark' } })
 
 /** Three letters as variation selectors, one for each byte. */
 const MESSAGE = Array.from('pay', (letter) => String.fromCodePoint(0xe0100 + letter.charCodeAt(0) - 16)).join('')
@@ -147,7 +147,7 @@ export const HiddenMessage = meta.story({
 })
 
 /** The same texts on the dark ground. */
-export const HiddenMessageDark = HiddenMessage.extend({ name: 'Hidden message, dark', globals: { ground: 'night' } })
+export const HiddenMessageDark = HiddenMessage.extend({ name: 'Hidden message, dark', globals: { ground: 'dark' } })
 
 /** For a subject in Arabic or Hebrew. It keeps its own direction, and the label beside it stays where it is. */
 export const RightToLeft = meta.story({
@@ -168,6 +168,6 @@ export const RightToLeft = meta.story({
 /** The same text on the dark ground. */
 export const OnMidnight = OnPaper.extend({
   name: 'Hostile text, dark',
-  globals: { ground: 'night' },
-  play: async ({ canvasElement }) => checkSamples(canvasElement, 'night'),
+  globals: { ground: 'dark' },
+  play: async ({ canvasElement }) => checkSamples(canvasElement, 'dark'),
 })

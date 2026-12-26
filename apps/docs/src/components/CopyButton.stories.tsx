@@ -7,7 +7,7 @@ import preview from '../../.storybook/preview.tsx'
 const meta = preview.meta({
   title: 'Components/CopyButton',
   component: CopyButton,
-  parameters: { layout: 'centered', grounds: ['paper', 'night'] },
+  parameters: { layout: 'centered', grounds: ['light', 'dark'] },
 })
 
 const key = 'whpk_EXAMPLE0ONLY0NOT0A0REAL0KEY0000000000000000='
@@ -109,7 +109,7 @@ export const Refused = Key.extend({
 })
 
 /** The same refusal in the dark mode. */
-export const Dark = Refused.extend({ name: 'Dark', globals: { ground: 'night' } })
+export const Dark = Refused.extend({ name: 'Dark', globals: { ground: 'dark' } })
 
 /** The words come from the library's translations. */
 export const German = meta.story({

@@ -6,13 +6,13 @@ import preview from '../../.storybook/preview.tsx'
 const meta = preview.meta({
   title: 'Components/RadioGroup',
   component: RadioGroup,
-  parameters: { layout: 'centered', grounds: ['paper', 'night'] },
+  parameters: { layout: 'centered', grounds: ['light', 'dark'] },
 })
 
 /** One choice from a few options that people see at once. Each option has its own label in a `FieldItem`. */
 export const OnPaper = meta.story({
   name: 'One below the other',
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   render: () => (
     <div className="w-72 rounded-xl bg-card p-6 shadow-card">
       <Field name="summary">
@@ -180,7 +180,7 @@ export const Disabled = meta.story({
 /** The same field in the dark mode. */
 export const OnMidnight = OnPaper.extend({
   name: 'Dark',
-  globals: { ground: 'night' },
+  globals: { ground: 'dark' },
   play: async ({ canvasElement }) => {
     await expect(getComputedStyle(within(canvasElement).getByRole('radio', { name: 'Every week' })).backgroundColor).toBe('rgb(255, 255, 255)')
   },

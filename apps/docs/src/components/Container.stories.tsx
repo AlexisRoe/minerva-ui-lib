@@ -9,7 +9,7 @@ import { slot } from '../measure.ts'
 const meta = preview.meta({
   title: 'Components/Container',
   component: Container,
-  parameters: { layout: 'fullscreen', grounds: ['paper', 'night'] },
+  parameters: { layout: 'fullscreen', grounds: ['light', 'dark'] },
 })
 
 /** Centred, never wider than the design allows, and with room at the sides. */
@@ -25,7 +25,7 @@ async function check(canvasElement: HTMLElement): Promise<void> {
 /** Around the content of every page. Rendered as `<main>`, it is also the page's main landmark. */
 export const OnPaper = meta.story({
   name: 'The content of a page',
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   render: () => (
     <Container render={<main />} className="py-4 font-body text-body font-normal">
       <p className="rounded-xl bg-card p-6 shadow-card">The content column is centred and at most 1280px wide.</p>
@@ -67,6 +67,6 @@ export const InSection = meta.story({
 export const OnMidnight = OnPaper.extend({
   name: 'Dark',
   tags: ['test-only'],
-  globals: { ground: 'night' },
+  globals: { ground: 'dark' },
   play: async ({ canvasElement }) => check(canvasElement),
 })

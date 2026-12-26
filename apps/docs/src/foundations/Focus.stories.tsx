@@ -7,7 +7,7 @@ import { expect, userEvent } from 'storybook/test'
 import preview from '../../.storybook/preview.tsx'
 import { Cell, Page, semantic, Table } from './parts.tsx'
 
-const meta = preview.meta({ title: 'Foundations/Focus rings', parameters: { grounds: ['paper', 'night'] } })
+const meta = preview.meta({ title: 'Foundations/Focus rings', parameters: { grounds: ['light', 'dark'] } })
 
 const used = semantic.filter(({ name }) => ['ring', 'focus-ring-night', 'destructive'].includes(name))
 
@@ -39,8 +39,8 @@ export const OnPaper = meta.story({
         {used.map((token) => (
           <tr key={token.name}>
             <Cell mono>--{token.name}</Cell>
-            <Cell mono>{token.paper}</Cell>
-            <Cell mono>{token.night}</Cell>
+            <Cell mono>{token.light}</Cell>
+            <Cell mono>{token.dark}</Cell>
             <Cell>{token.role.replace(/ \((?:spec|ADR)[^)]*\)/g, '')}</Cell>
           </tr>
         ))}
@@ -60,11 +60,11 @@ export const OnPaper = meta.story({
       await expect(control).toHaveFocus()
       const { outlineStyle, outlineWidth, boxShadow } = getComputedStyle(control)
       // The dark ground draws the ring as a shadow. Its outline is see-through, for forced colours.
-      if (globals.ground === 'night') await expect(boxShadow).not.toBe('none')
+      if (globals.ground === 'dark') await expect(boxShadow).not.toBe('none')
       else await expect(`${outlineStyle} ${outlineWidth}`).toBe('solid 2px')
     }
   },
 })
 
 /** The same controls on the dark ground, where a stack of light and dark rings keeps the contrast. */
-export const OnMidnight = OnPaper.extend({ name: 'Dark', globals: { ground: 'night' } })
+export const OnMidnight = OnPaper.extend({ name: 'Dark', globals: { ground: 'dark' } })

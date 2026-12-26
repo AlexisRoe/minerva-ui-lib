@@ -9,7 +9,7 @@ import preview from '../../.storybook/preview.tsx'
 const meta = preview.meta({
   title: 'Components/ButtonGroup',
   component: ButtonGroup,
-  parameters: { layout: 'centered', grounds: ['paper', 'night'] },
+  parameters: { layout: 'centered', grounds: ['light', 'dark'] },
 })
 
 function Example() {
@@ -51,7 +51,7 @@ async function check(canvasElement: HTMLElement): Promise<void> {
 /** Two actions on the same thing, such as moving through the reported emails one by one. */
 export const OnPaper = meta.story({
   name: 'Two actions',
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   render: () => (
     <ButtonGroup aria-label="Email">
       <Button variant="secondary">Previous</Button>
@@ -173,15 +173,15 @@ export const EdgeCases = meta.story({
 })
 
 /** The same group in the dark mode. */
-export const OnMidnight = OnPaper.extend({ name: 'Dark', globals: { ground: 'night' } })
+export const OnMidnight = OnPaper.extend({ name: 'Dark', globals: { ground: 'dark' } })
 
 /** All of them together, with the keyboard. */
 export const AllOnPaper = meta.story({
   name: 'All, light',
   tags: ['test-only'],
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   render: () => <Example />,
   play: async ({ canvasElement }) => check(canvasElement),
 })
 
-export const AllOnMidnight = AllOnPaper.extend({ name: 'All, dark', globals: { ground: 'night' } })
+export const AllOnMidnight = AllOnPaper.extend({ name: 'All, dark', globals: { ground: 'dark' } })

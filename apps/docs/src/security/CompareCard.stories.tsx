@@ -6,7 +6,7 @@ const meta = preview.meta({
   title: 'Security/CompareCard',
   component: CompareCard,
   subcomponents: { CompareCards },
-  parameters: { grounds: ['paper', 'night'] },
+  parameters: { grounds: ['light', 'dark'] },
   decorators: [
     (Story) => (
       <main className="mx-auto max-w-2xl p-4">
@@ -158,4 +158,4 @@ export const PartsThatDoNotFit = meta.story({
 })
 
 /** The same lesson on the dark ground. */
-export const Dark = EmailAddresses.extend({ name: 'Dark', globals: { ground: 'night' } })
+export const Dark = EmailAddresses.extend({ name: 'Dark', globals: { ground: 'dark' } })

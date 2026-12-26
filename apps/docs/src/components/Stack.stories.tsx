@@ -12,7 +12,7 @@ import { expectMeasures, slot } from '../measure.ts'
 const meta = preview.meta({
   title: 'Components/Stack',
   component: Stack,
-  parameters: { layout: 'centered', grounds: ['paper', 'night'] },
+  parameters: { layout: 'centered', grounds: ['light', 'dark'] },
 })
 
 /** A real list with 10px between its items, and a row that wraps with 8px. */
@@ -29,7 +29,7 @@ async function check(canvasElement: HTMLElement): Promise<void> {
 /** Stacks inside a stack: a list under each other, and a row that wraps when there is no room. */
 export const OnPaper = meta.story({
   name: 'A list and a row',
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   render: () => (
     <Stack gap="2xl" className="w-72 font-body text-label font-normal">
       <Stack render={<ul aria-label="Reports" />}>
@@ -146,6 +146,6 @@ export const Responsive = meta.story({
 export const OnMidnight = OnPaper.extend({
   name: 'Dark',
   tags: ['test-only'],
-  globals: { ground: 'night' },
+  globals: { ground: 'dark' },
   play: async ({ canvasElement }) => check(canvasElement),
 })

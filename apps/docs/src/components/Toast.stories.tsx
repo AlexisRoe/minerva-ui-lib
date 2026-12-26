@@ -8,7 +8,7 @@ const meta = preview.meta({
   title: 'Components/Toast',
   component: Toaster,
   // Toasts render in a portal on body, so axe checks the whole page.
-  parameters: { layout: 'centered', grounds: ['paper', 'night'], a11y: { context: 'body' } },
+  parameters: { layout: 'centered', grounds: ['light', 'dark'], a11y: { context: 'body' } },
 })
 
 const onUndo = fn()
@@ -182,7 +182,7 @@ export const Expanded = meta.story({
 export const OnPaper = meta.story({
   tags: ['test-only'],
   name: 'Two toasts, light',
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   render: () => <Release timeout={0} />,
   play: async ({ canvasElement }) => {
     await press(canvasElement, 'Release email')
@@ -201,7 +201,7 @@ export const OnPaper = meta.story({
 export const OnMidnight = meta.story({
   tags: ['test-only'],
   name: 'Two toasts, dark',
-  globals: { ground: 'night' },
+  globals: { ground: 'dark' },
   render: () => <Release timeout={0} />,
   play: async ({ canvasElement }) => {
     await press(canvasElement, 'Release email')

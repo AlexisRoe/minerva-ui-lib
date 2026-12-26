@@ -7,7 +7,7 @@ import preview from '../../.storybook/preview.tsx'
 const meta = preview.meta({
   title: 'Security/CodeEditorView',
   component: CodeEditorView,
-  parameters: { grounds: ['paper', 'night'] },
+  parameters: { grounds: ['light', 'dark'] },
   decorators: [
     (Story) => (
       <main className="mx-auto max-w-4xl p-4">
@@ -201,6 +201,6 @@ export const SourceCode = meta.story({
 })
 
 /** The header on the dark ground. */
-export const Dark = EmailHeader.extend({ name: 'Dark', globals: { ground: 'night' } })
+export const Dark = EmailHeader.extend({ name: 'Dark', globals: { ground: 'dark' } })
 
 export const LongerWords = LongText.extend({ name: 'Longer words', tags: ['test-only'], globals: { language: 'en-XA' }, play: async () => undefined })

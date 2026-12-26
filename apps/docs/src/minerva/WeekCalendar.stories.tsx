@@ -8,7 +8,7 @@ import { expectMeasures, slot } from '../measure.ts'
 const meta = preview.meta({
   title: 'Minerva/WeekCalendar',
   component: WeekCalendar,
-  parameters: { grounds: ['paper', 'night'] },
+  parameters: { grounds: ['light', 'dark'] },
 })
 
 const at = (day: number, start: string, end: string) => ({ start: `2026-11-0${day}T${start}`, end: `2026-11-0${day}T${end}` })
@@ -43,7 +43,7 @@ const meeting = (root: HTMLElement, title: string): HTMLElement => {
 /** For someone who wants to see how full their week is. `now` marks today and the meeting that is going on. */
 export const OnPaper = meta.story({
   name: 'A week, light',
-  globals: { ground: 'paper', viewport: wide },
+  globals: { ground: 'light', viewport: wide },
   render: () => (
     <div className="p-4">
       <div className="rounded-xl bg-card py-4 text-card-foreground">
@@ -78,7 +78,7 @@ export const OnPaper = meta.story({
 /** For a day view that people can choose, at every width. The buttons above it lead to the other days. */
 export const DayView = meta.story({
   name: 'One day',
-  globals: { ground: 'paper', viewport: wide },
+  globals: { ground: 'light', viewport: wide },
   render: () => (
     <div className="p-4">
       <div className="rounded-xl bg-card py-4 text-card-foreground">
@@ -96,7 +96,7 @@ export const DayView = meta.story({
 /** For teams that also work at the weekend. */
 export const SevenDays = meta.story({
   name: 'Seven days',
-  globals: { ground: 'paper', viewport: wide },
+  globals: { ground: 'light', viewport: wide },
   render: () => (
     <div className="p-4">
       <div className="rounded-xl bg-card py-4 text-card-foreground">
@@ -113,7 +113,7 @@ export const SevenDays = meta.story({
 /** To go through the weeks. The buttons are yours, and they change `weekStart`. */
 export const WithToolbar = meta.story({
   name: 'With a toolbar',
-  globals: { ground: 'paper', viewport: wide },
+  globals: { ground: 'light', viewport: wide },
   render: function Weeks() {
     const weeks = ['2026-10-26', '2026-11-02', '2026-11-09']
     const [index, setIndex] = useState(1)
@@ -143,7 +143,7 @@ export const WithToolbar = meta.story({
 /** What happens to unusual meetings: some at the same time, one after the last hour, one without an end, and one past midnight. */
 export const Overlap = meta.story({
   name: 'Unusual meetings',
-  globals: { ground: 'paper', viewport: wide },
+  globals: { ground: 'light', viewport: wide },
   render: () => (
     <div className="p-4">
       <div className="rounded-xl bg-card py-4 text-card-foreground">
@@ -184,7 +184,7 @@ const attack = '<img src=x onerror=alert(1)>'
 /** What an attack in an invitation looks like. The title stays text, and an address that is no page of the app makes no link. */
 export const Untrusted = meta.story({
   name: 'Hostile title',
-  globals: { ground: 'paper', viewport: wide },
+  globals: { ground: 'light', viewport: wide },
   render: () => (
     <div className="p-4">
       <div className="rounded-xl bg-card py-4 text-card-foreground">
@@ -216,7 +216,7 @@ export const Untrusted = meta.story({
 /** The same week on the dark ground. */
 export const OnMidnight = OnPaper.extend({
   name: 'A week, dark',
-  globals: { ground: 'night' },
+  globals: { ground: 'dark' },
   play: async ({ canvas }) => {
     await expect(canvas.getAllByRole('region')).toHaveLength(5)
   },
@@ -227,7 +227,7 @@ const changed = fn()
 export const Narrow = meta.story({
   name: 'At 320px',
   tags: ['test-only'],
-  globals: { ground: 'paper', viewport: phone },
+  globals: { ground: 'light', viewport: phone },
   render: () => <Week onDayChange={changed} days={7} />,
   play: async ({ canvas }) => {
     changed.mockClear()
@@ -251,7 +251,7 @@ export const Narrow = meta.story({
 export const OneDay = meta.story({
   name: 'One day, asked for and in a narrow place',
   tags: ['test-only'],
-  globals: { ground: 'paper', viewport: wide },
+  globals: { ground: 'light', viewport: wide },
   render: () => (
     <div className="flex flex-col">
       <Week view="day" defaultDay="2026-11-04" />

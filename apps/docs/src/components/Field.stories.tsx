@@ -13,13 +13,13 @@ import preview from '../../.storybook/preview.tsx'
 const meta = preview.meta({
   title: 'Components/Field',
   component: Field,
-  parameters: { layout: 'centered', grounds: ['paper', 'night'] },
+  parameters: { layout: 'centered', grounds: ['light', 'dark'] },
 })
 
 /** The usual field: a label, an input and a hint. The error waits until the field is invalid. */
 export const OnPaper = meta.story({
   name: 'With a hint',
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   render: () => (
     <div className="w-80 rounded-xl bg-card p-6 shadow-card">
       <Field>
@@ -45,7 +45,7 @@ export const OnPaper = meta.story({
 /** When the server or your form library found a mistake: set `invalid`, and say what to change. */
 export const Invalid = meta.story({
   name: 'Invalid',
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   render: () => (
     <div className="w-80 rounded-xl bg-card p-6 shadow-card">
       <Field invalid>
@@ -141,7 +141,7 @@ export const Disabled = meta.story({
 /** An invalid field in the dark mode. */
 export const InvalidOnMidnight = Invalid.extend({
   name: 'Dark',
-  globals: { ground: 'night' },
+  globals: { ground: 'dark' },
   play: async ({ canvasElement }) => {
     const input = within(canvasElement).getByRole('textbox', { name: 'Help address' })
     await expect(getComputedStyle(input).boxShadow).toBe('rgb(255, 122, 112) 0px 0px 0px 2px inset')
@@ -156,7 +156,7 @@ export const InvalidOnMidnight = Invalid.extend({
 export const Heights = meta.story({
   name: 'As high as a button',
   tags: ['test-only'],
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   render: () => (
     <div className="flex w-160 max-w-full flex-wrap items-start gap-2.5 rounded-xl bg-card p-6 shadow-card *:w-44">
       <Button>Save address</Button>

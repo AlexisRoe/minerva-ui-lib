@@ -17,7 +17,7 @@ const meta = preview.meta({
   title: 'Components/ContextMenu',
   component: ContextMenu,
   // The menu renders in a portal on body, so axe checks the whole page.
-  parameters: { layout: 'centered', grounds: ['paper', 'night'], a11y: { context: 'body' } },
+  parameters: { layout: 'centered', grounds: ['light', 'dark'], a11y: { context: 'body' } },
 })
 
 const onCopy = fn()
@@ -70,7 +70,7 @@ async function open(canvasElement: HTMLElement): Promise<HTMLElement> {
 /** A shortcut to the actions for one row, on right-click or a long press. The same actions are also behind a visible button. */
 export const OpenOnPaper = meta.story({
   name: 'Actions for a row',
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   render: () => (
     <ContextMenu>
       <ContextMenuTrigger
@@ -108,7 +108,7 @@ export const OpenOnPaper = meta.story({
 /** The same menu in the dark mode. */
 export const OpenOnMidnight = OpenOnPaper.extend({
   name: 'Actions, dark',
-  globals: { ground: 'night' },
+  globals: { ground: 'dark' },
   play: async ({ canvasElement }) => {
     const menu = await open(canvasElement)
     await expect(getComputedStyle(menu).boxShadow).toContain('rgb(230, 230, 230) 0px 0px 0px 1px')

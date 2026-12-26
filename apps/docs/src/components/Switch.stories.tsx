@@ -7,7 +7,7 @@ import preview from '../../.storybook/preview.tsx'
 const meta = preview.meta({
   title: 'Components/Switch',
   component: Switch,
-  parameters: { layout: 'centered', grounds: ['paper', 'night'] },
+  parameters: { layout: 'centered', grounds: ['light', 'dark'] },
 })
 
 /** The written state sits beside the switch, so it never depends on colour or position alone. */
@@ -38,7 +38,7 @@ function Settings() {
 /** A setting that takes effect at once. The state is written beside it, and hidden from screen readers, which say it anyway. */
 export const OnPaper = meta.story({
   name: 'With its state',
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   render: function OutlookAddOn() {
     const [on, setOn] = useState(false)
     return (
@@ -111,12 +111,12 @@ export const Disabled = meta.story({
 })
 
 /** The same setting in the dark mode. */
-export const OnMidnight = OnPaper.extend({ name: 'Dark', globals: { ground: 'night' } })
+export const OnMidnight = OnPaper.extend({ name: 'Dark', globals: { ground: 'dark' } })
 
 /** Off and on. Space and Enter switch it, and so does a click on the label. */
 export const Keyboard = meta.story({
   tags: ['test-only'],
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   render: () => <Settings />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
@@ -147,7 +147,7 @@ export const Keyboard = meta.story({
 export const KeyboardOnMidnight = meta.story({
   name: 'Keyboard, dark',
   tags: ['test-only'],
-  globals: { ground: 'night' },
+  globals: { ground: 'dark' },
   render: () => <Settings />,
   play: async ({ canvasElement }) => {
     const summary = within(canvasElement).getByRole('switch', { name: 'Weekly summary' })

@@ -295,8 +295,8 @@ dist/minerva/bottom-nav.d.mts
 dist/minerva/bottom-nav.mjs
 dist/minerva/email-summary-card.d.mts
 dist/minerva/email-summary-card.mjs
-dist/minerva/eyebrow-pill.d.mts
-dist/minerva/eyebrow-pill.mjs
+dist/minerva/eyebrow.d.mts
+dist/minerva/eyebrow.mjs
 dist/minerva/feature-card.d.mts
 dist/minerva/feature-card.mjs
 dist/minerva/grid-rails.d.mts
@@ -431,7 +431,7 @@ docs/components/dropdown-menu.md
 docs/components/email-summary-card.md
 docs/components/empty-state.md
 docs/components/event-list.md
-docs/components/eyebrow-pill.md
+docs/components/eyebrow.md
 docs/components/feature-card.md
 docs/components/field.md
 docs/components/file-input.md

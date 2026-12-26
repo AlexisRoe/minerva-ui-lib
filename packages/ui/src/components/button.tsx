@@ -30,7 +30,7 @@ export const buttonVariants: (props?: { variant?: ButtonVariant | undefined }) =
     'min-h-6 pointer-coarse:min-h-11',
     // The dark focus ring is a box shadow in the base layer. The ring of `secondary` would replace
     // it, so the button sets it itself.
-    'in-data-[ground=night]:focus-visible:shadow-focus-ring-night',
+    'in-data-[ground=dark]:focus-visible:shadow-focus-ring-night',
     'data-disabled:pointer-events-none data-disabled:opacity-50',
     // A contrast theme takes the fill away, so there every button has a border.
     'forced-colors:border forced-colors:border-[ButtonBorder]',

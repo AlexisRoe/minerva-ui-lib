@@ -86,13 +86,13 @@ describe('styles.css under Tailwind', () => {
     const css = build(['bg-muted', 'bg-card', 'text-muted-foreground'])
     expect(rule(css, 'bg-muted')).toContain('background-color: var(--muted)')
     expect(rule(css, 'bg-card')).toContain('background-color: var(--card)')
-    expect(css).toMatch(/:root,\s*\[data-ground='paper'\]\s*\{[^}]*--muted:\s*#F2F2F2/)
-    expect(css).toMatch(/\[data-ground='night'\]\s*\{[^}]*--card:\s*#141414/)
+    expect(css).toMatch(/:root,\s*\[data-ground='light'\]\s*\{[^}]*--muted:\s*#F2F2F2/)
+    expect(css).toMatch(/\[data-ground='dark'\]\s*\{[^}]*--card:\s*#141414/)
   })
 
   it('follows the system before the app starts, only on a page that asks for it', () => {
     const css = build(['bg-card'])
-    const night = /\[data-ground='night'\]\s*\{([^}]*)\}/.exec(css)?.[1]?.replace(/\s+/g, ' ').trim()
+    const night = /\[data-ground='dark'\]\s*\{([^}]*)\}/.exec(css)?.[1]?.replace(/\s+/g, ' ').trim()
     const system = /@media \(prefers-color-scheme: dark\)\s*\{\s*\[data-ground='system'\]\s*\{([^}]*)\}/.exec(css)?.[1]?.replace(/\s+/g, ' ').trim()
     expect(night).toContain('color-scheme: dark;')
     expect(system).toBe(night)

@@ -8,7 +8,7 @@ import preview from '../../.storybook/preview.tsx'
 const meta = preview.meta({
   title: 'Components/EmptyState',
   component: EmptyState,
-  parameters: { layout: 'centered', grounds: ['paper', 'night'] },
+  parameters: { layout: 'centered', grounds: ['light', 'dark'] },
 })
 
 /** The title is a heading, and Tab reaches the next step. */
@@ -23,7 +23,7 @@ async function check(canvasElement: HTMLElement): Promise<void> {
 /** After a search or a filter that finds nothing. Say so, and offer the way back. */
 export const OnPaper = meta.story({
   name: 'Nothing matches a filter',
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   render: () => (
     <EmptyState>
       <EmptyStateHeader>
@@ -59,6 +59,6 @@ export const InCard = meta.story({
 /** The same message in the dark mode. */
 export const OnMidnight = OnPaper.extend({
   name: 'Dark',
-  globals: { ground: 'night' },
+  globals: { ground: 'dark' },
   play: async ({ canvasElement }) => check(canvasElement),
 })

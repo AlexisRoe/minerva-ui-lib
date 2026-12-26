@@ -12,7 +12,7 @@ import { useState } from 'react'
 import { expect, userEvent, within } from 'storybook/test'
 import preview from '../../.storybook/preview.tsx'
 
-const meta = preview.meta({ title: 'Hooks/State', parameters: { layout: 'centered', grounds: ['paper', 'night'] } })
+const meta = preview.meta({ title: 'Hooks/State', parameters: { layout: 'centered', grounds: ['light', 'dark'] } })
 
 /** Shows and hides the details of a report. */
 export const UseToggle = meta.story({

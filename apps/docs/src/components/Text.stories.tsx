@@ -6,7 +6,7 @@ import preview from '../../.storybook/preview.tsx'
 const meta = preview.meta({
   title: 'Components/Text',
   component: Text,
-  parameters: { layout: 'centered', grounds: ['paper', 'night'] },
+  parameters: { layout: 'centered', grounds: ['light', 'dark'] },
 })
 
 /** The four sizes for running text, all light. */
@@ -114,12 +114,12 @@ export const Emphasis = meta.story({
   },
 })
 
-export const EmphasisDark = Emphasis.extend({ name: 'Emphasis, dark', tags: ['test-only'], globals: { ground: 'night' } })
+export const EmphasisDark = Emphasis.extend({ name: 'Emphasis, dark', tags: ['test-only'], globals: { ground: 'dark' } })
 
 /** Every size in the dark mode. The last one is a `<span>`, for text inside another element. */
 export const OnMidnight = meta.story({
   name: 'Sizes, dark',
-  globals: { ground: 'night' },
+  globals: { ground: 'dark' },
   render: () => (
     <div className="flex w-72 flex-col gap-4 sm:w-96">
       <Text size="lead">Your team reported 12 emails.</Text>
@@ -136,6 +136,6 @@ export const OnMidnight = meta.story({
 export const OnPaper = OnMidnight.extend({
   name: 'Sizes, light',
   tags: ['test-only'],
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   play: async ({ canvasElement }) => check(canvasElement),
 })

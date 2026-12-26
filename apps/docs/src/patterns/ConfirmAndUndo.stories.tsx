@@ -8,7 +8,7 @@ import { Toasts, useUndoToast } from '../views/frame.tsx'
 
 const meta = preview.meta({
   title: 'Patterns/Confirm and undo',
-  parameters: { layout: 'centered', grounds: ['paper', 'night'], a11y: { context: 'body' } },
+  parameters: { layout: 'centered', grounds: ['light', 'dark'], a11y: { context: 'body' } },
 })
 
 type State = 'In quarantine.' | 'Released.' | 'Deleted.'
@@ -79,5 +79,5 @@ async function ask({ canvasElement }: { canvasElement: HTMLElement }): Promise<v
   await waitFor(() => expect(within(dialog).getByRole('button', { name: 'Keep email' })).toHaveFocus())
 }
 
-export const ConfirmOnPaper = meta.story({ name: 'Confirm, light', globals: { ground: 'paper' }, render: () => <View />, play: ask })
-export const ConfirmOnMidnight = meta.story({ name: 'Confirm, dark', globals: { ground: 'night' }, render: () => <View />, play: ask })
+export const ConfirmOnPaper = meta.story({ name: 'Confirm, light', globals: { ground: 'light' }, render: () => <View />, play: ask })
+export const ConfirmOnMidnight = meta.story({ name: 'Confirm, dark', globals: { ground: 'dark' }, render: () => <View />, play: ask })

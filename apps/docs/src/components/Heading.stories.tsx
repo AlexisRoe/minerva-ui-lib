@@ -5,7 +5,7 @@ import preview from '../../.storybook/preview.tsx'
 const meta = preview.meta({
   title: 'Components/Heading',
   component: Heading,
-  parameters: { layout: 'padded', grounds: ['paper', 'night'] },
+  parameters: { layout: 'padded', grounds: ['light', 'dark'] },
 })
 
 /** The size follows the level, and below 20px it is never the heavy display style. */
@@ -154,7 +154,7 @@ export const StepDownWide = StepDown.extend({
 /** Each level in its own size, and the largest size, in the dark mode. */
 export const OnMidnight = meta.story({
   name: 'Dark',
-  globals: { ground: 'night' },
+  globals: { ground: 'dark' },
   render: () => (
     <div className="flex flex-col gap-6">
       <Heading level={1} size="display">
@@ -172,6 +172,6 @@ export const OnMidnight = meta.story({
 export const OnPaper = OnMidnight.extend({
   name: 'Light',
   tags: ['test-only'],
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   play: async ({ canvasElement }) => check(canvasElement),
 })

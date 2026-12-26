@@ -7,7 +7,7 @@ const meta = preview.meta({
   title: 'Components/Select',
   component: Select,
   // The list renders in a portal on body, so axe checks the whole page.
-  parameters: { layout: 'centered', grounds: ['paper', 'night'], a11y: { context: 'body' } },
+  parameters: { layout: 'centered', grounds: ['light', 'dark'], a11y: { context: 'body' } },
 })
 
 const teams = [
@@ -28,7 +28,7 @@ async function openGrouped(canvasElement: HTMLElement): Promise<void> {
 /** One choice in a form, from more options than you want to show at once. */
 export const OnPaper = meta.story({
   name: 'In a form',
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   render: () => (
     <div className="w-72 rounded-xl bg-card p-6 shadow-card">
       <Field name="team">
@@ -81,7 +81,7 @@ export const OnPaper = meta.story({
 /** A longer list, sorted into groups. An option people cannot choose now stays visible. */
 export const OpenOnPaper = meta.story({
   name: 'Groups',
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   render: () => (
     <Select items={[{ value: 'all', label: 'All teams' }, ...teams]} defaultValue="all">
       <SelectTrigger aria-label="Team" className="w-60">
@@ -205,7 +205,7 @@ export const Disabled = meta.story({
 /** The list in the dark mode. */
 export const OpenOnMidnight = OpenOnPaper.extend({
   name: 'Groups, dark',
-  globals: { ground: 'night' },
+  globals: { ground: 'dark' },
   play: async ({ canvasElement }) => {
     await openGrouped(canvasElement)
     const popup = document.querySelector('[data-slot="select-content"]') as HTMLElement

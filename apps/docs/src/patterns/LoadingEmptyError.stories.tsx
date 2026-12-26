@@ -8,7 +8,7 @@ import { type ReactNode, useState } from 'react'
 import { expect, userEvent } from 'storybook/test'
 import preview from '../../.storybook/preview.tsx'
 
-const meta = preview.meta({ title: 'Patterns/Loading, empty and error', parameters: { layout: 'centered', grounds: ['paper', 'night'] } })
+const meta = preview.meta({ title: 'Patterns/Loading, empty and error', parameters: { layout: 'centered', grounds: ['light', 'dark'] } })
 
 const Frame = ({ children }: { children: ReactNode }) => (
   <div className="flex w-72 flex-col gap-3 rounded-xl bg-card p-6 text-card-foreground shadow-card sm:w-96">{children}</div>
@@ -68,13 +68,13 @@ function Failed() {
   )
 }
 
-export const LoadingOnPaper = meta.story({ name: 'Loading, light', globals: { ground: 'paper' }, render: () => <Loading /> })
-export const LoadingOnMidnight = meta.story({ name: 'Loading, dark', globals: { ground: 'night' }, render: () => <Loading /> })
-export const EmptyOnPaper = meta.story({ name: 'Empty, light', globals: { ground: 'paper' }, render: () => <Empty /> })
-export const EmptyOnMidnight = meta.story({ name: 'Empty, dark', globals: { ground: 'night' }, render: () => <Empty /> })
+export const LoadingOnPaper = meta.story({ name: 'Loading, light', globals: { ground: 'light' }, render: () => <Loading /> })
+export const LoadingOnMidnight = meta.story({ name: 'Loading, dark', globals: { ground: 'dark' }, render: () => <Loading /> })
+export const EmptyOnPaper = meta.story({ name: 'Empty, light', globals: { ground: 'light' }, render: () => <Empty /> })
+export const EmptyOnMidnight = meta.story({ name: 'Empty, dark', globals: { ground: 'dark' }, render: () => <Empty /> })
 export const ErrorOnPaper = meta.story({
   name: 'Error, light',
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   render: () => <Failed />,
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('alert')).toHaveTextContent('Your reports could not be loaded')
@@ -82,4 +82,4 @@ export const ErrorOnPaper = meta.story({
     await expect(canvas.getByRole('status')).toHaveTextContent('Still no answer from the server.')
   },
 })
-export const ErrorOnMidnight = meta.story({ name: 'Error, dark', globals: { ground: 'night' }, render: () => <Failed /> })
+export const ErrorOnMidnight = meta.story({ name: 'Error, dark', globals: { ground: 'dark' }, render: () => <Failed /> })

@@ -48,7 +48,7 @@ it('keeps the mark in a contrast theme: its number is reversed', async () => {
 })
 
 it('prints black on white from the dark ground, with the mark', async () => {
-  document.documentElement.dataset.ground = 'night'
+  document.documentElement.dataset.ground = 'dark'
   const { number } = await show(3)
   await emulate('print', false)
   const marked = getComputedStyle(number(2))

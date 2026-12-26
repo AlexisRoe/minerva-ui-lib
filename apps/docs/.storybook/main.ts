@@ -37,7 +37,7 @@ export default defineMain({
         ['State', 'App', 'Browser', 'Page and elements', 'Time'],
         'Patterns',
         'Views',
-        'Examples',
+        ['Report', 'Inspect', 'Respond', 'Understand', 'Educate', 'Settings', 'Website', 'App'],
       ],
     },
   ],

@@ -3,7 +3,7 @@ import { expect, userEvent } from 'storybook/test'
 import preview from '../../.storybook/preview.tsx'
 import { expectMeasures, slot } from '../measure.ts'
 
-const meta = preview.meta({ title: 'Minerva/Insights', component: Insights, parameters: { layout: 'padded', grounds: ['paper', 'night'] } })
+const meta = preview.meta({ title: 'Minerva/Insights', component: Insights, parameters: { layout: 'padded', grounds: ['light', 'dark'] } })
 
 const box = (element: Element) => element.getBoundingClientRect()
 const parts = (root: Element, name: string): Element[] => [...root.querySelectorAll(`[data-slot="${name}"]`)]
@@ -33,7 +33,7 @@ async function expectCards(canvasElement: HTMLElement, count: number): Promise<v
 /** At the top of an overview that people come back to. The line answers "more or less than before?", and a card without one keeps its figure in the same place. */
 export const Three = meta.story({
   name: 'Three cards',
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   render: () => (
     <Insights>
       <Insight
@@ -164,6 +164,6 @@ export const FewValues = meta.story({
 /** The same cards in the dark mode. */
 export const Dark = Three.extend({
   name: 'Three cards, dark',
-  globals: { ground: 'night' },
+  globals: { ground: 'dark' },
   play: async ({ canvasElement }) => expectCards(canvasElement, 3),
 })

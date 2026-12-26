@@ -9,13 +9,13 @@ import { expectMeasures, slot } from '../measure.ts'
 const meta = preview.meta({
   title: 'Components/Message',
   component: Message,
-  parameters: { grounds: ['paper', 'night'] },
+  parameters: { grounds: ['light', 'dark'] },
 })
 
 /** A conversation between two sides. The name says who speaks, and the reader stands at the end. */
 export const OnPaper = meta.story({
   name: 'A conversation',
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   render: () => (
     <div className="p-4">
       <div role="log" aria-label="Conversation" className="mx-auto flex max-w-lg flex-col gap-6 rounded-xl bg-card p-4 text-card-foreground shadow-card">
@@ -86,7 +86,7 @@ export const LongAnswer = meta.story({
 /** The same conversation in the dark mode. */
 export const OnMidnight = OnPaper.extend({
   name: 'Dark',
-  globals: { ground: 'night' },
+  globals: { ground: 'dark' },
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('log', { name: 'Conversation' })).toBeVisible()
   },
@@ -95,7 +95,7 @@ export const OnMidnight = OnPaper.extend({
 export const Narrow = OnPaper.extend({
   name: 'At 320px',
   tags: ['test-only'],
-  globals: { ground: 'paper', viewport: { value: 'w320', isRotated: false } },
+  globals: { ground: 'light', viewport: { value: 'w320', isRotated: false } },
   play: async () => {
     await expect(window.innerWidth).toBe(320)
     await expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(320)

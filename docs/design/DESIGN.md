@@ -196,7 +196,7 @@ motion:
 
 How to design Minerva applications, websites and components, for people and for AI agents. The file follows [Google's DESIGN.md format](https://github.com/google-labs-code/design.md): the tokens stand at the top as data, and the text says **which** one to use, **when** and **why**.
 
-The tokens are generated from `tokens.ts`, so don't edit them here. The text repeats none of their values. In the tokens the two grounds are called `light` and `dark`; in code they are `paper` and `night`.
+The tokens are generated from `tokens.ts`, so don't edit them here. The text repeats none of their values. The two grounds are called `light` and `dark`, as in code.
 
 | Question | Single source |
 | --- | --- |
@@ -279,9 +279,9 @@ A chart is the one place where these colours also tell things apart that have no
 
 ### Choose the ground
 
-There are two, light and dark. In code they are called `paper` and `night`. The person or the system decides, not the content of the page. It belongs to a whole view.
+There are two, `light` and `dark`. The person or the system decides, not the content of the page. It belongs to a whole view.
 
-A website may reverse one band or one card with `data-ground="night"`, to set it apart. An application never does.
+A website may reverse one band or one card with `data-ground="dark"`, to set it apart. An application never does.
 
 How a view asks for its ground: [The two grounds](../../packages/ui/docs/guides/grounds.md). Components follow the ground by themselves as long as they use semantic tokens.
 
@@ -330,8 +330,8 @@ There are two layouts. Decide this first, because it settles navigation, density
 | On a phone | Logo and menu button at the top, navigation in a drawer | The same bar, sections in a drawer |
 | Content | One area that fills the window beside the navigation and scrolls by itself | Bands over the full width, then `SiteFooter` |
 | Density | Compact: lists, tables, lines | Spacious: one idea for each band |
-| Leave out | Hero, `EyebrowPill`, `GridRails`, `SiteFooter` | `Sidebar`, `BottomNav` |
-| See in Storybook | **Examples / Desktop app**, **Desktop app on a phone**, every page under **Views** | **Examples / Website** |
+| Leave out | Hero, `Eyebrow`, `GridRails`, `SiteFooter` | `Sidebar`, `BottomNav` |
+| See in Storybook | **Views**, except the group **Website** | **Views / Website** |
 
 Don't mix the two in one product area. A website may link into an application; the frame changes there.
 
@@ -373,7 +373,7 @@ The Outlook task pane has neither layout: Outlook brings its own frame. Show the
 
 - **Frame.** A `Container` holds the content column. `GridRails` and `SectionRule` draw the grid with lines.
 - **Rhythm.** Bands with the large section spacing, the medium one where two bands belong together. One band may be reversed, see [Choose the ground](#choose-the-ground).
-- **Section.** `SectionHeader` (`EyebrowPill`, headline, one supporting sentence), then a grid of `FeatureCard`. Headlines and text start at the left edge, in line with the content below.
+- **Section.** `SectionHeader` (`Eyebrow`, headline, one supporting sentence), then a grid of `FeatureCard`. Headlines and text start at the left edge, in line with the content below.
 - **Headlines** use the `h2` size and larger. On phones they step down (`stepDown`).
 - **Action.** One primary button in the bar, the same on every page.
 
@@ -530,14 +530,14 @@ Work in this order. Each step only adds what the one before could not say.
 | --- | --- |
 | The top of a website page | `Heading` in `display`, a `Text`, one or two `Button`s, all at the left |
 | A band of a website | `Section`, `Container`, `SectionHeader`, then a grid of `FeatureCard` |
-| The one reversed band | `<Section data-ground="night" className="bg-background text-foreground">` |
+| The one reversed band | `<Section data-ground="dark" className="bg-background text-foreground">` |
 | The top of an application page | `Breadcrumb` if there is a page above, then the badge, the title, one sentence. Actions at the right, below the title on phones |
 | Key figures | On an overview `Insights`, or `StatCard`s side by side when each figure has facts. At the start of a report `MetricsRow` |
 | Facts | `DescriptionList`, or rows between lines |
 | A process | `WorkflowSteps`, or numbers in the headline face |
 | Data | `Table`, with states as `Badge` and values in Roboto Mono |
 
-Whole screens to start from are in Storybook under **Patterns / Screens**, **Examples** and **Views**.
+Whole pages to start from are in Storybook under **Views**, sorted by what people do there. **Patterns** shows parts of a page, made of several components.
 
 ## Pictures and logo
 

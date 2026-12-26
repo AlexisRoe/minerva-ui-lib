@@ -12,8 +12,8 @@
         "People need most of it: show it all, with headings. Opening parts one by one is work."
       ],
       "grounds": [
-        "paper",
-        "night"
+        "light",
+        "dark"
       ],
       "parts": [
         {
@@ -114,8 +114,8 @@
         "A short form whose button is always in view: a `Button` at its end."
       ],
       "grounds": [
-        "paper",
-        "night"
+        "light",
+        "dark"
       ],
       "parts": [
         {
@@ -179,8 +179,8 @@
         "One person's reports: not here. Only named roles may see individuals, and that access is logged."
       ],
       "grounds": [
-        "paper",
-        "night"
+        "light",
+        "dark"
       ],
       "parts": [
         {
@@ -268,8 +268,8 @@
         "Nothing to show: `EmptyState`."
       ],
       "grounds": [
-        "paper",
-        "night"
+        "light",
+        "dark"
       ],
       "parts": [
         {
@@ -330,8 +330,8 @@
         "The sender of a reported email: their name and address, with `UntrustedText`. A picture makes a stranger look trustworthy."
       ],
       "grounds": [
-        "paper",
-        "night"
+        "light",
+        "dark"
       ],
       "parts": [
         {
@@ -387,8 +387,8 @@
         "A form error: `Field`."
       ],
       "grounds": [
-        "paper",
-        "night"
+        "light",
+        "dark"
       ],
       "parts": [
         {
@@ -428,8 +428,8 @@
         "Actions for selected rows or unsaved changes: `ActionBar`. It stands above this bar by itself."
       ],
       "grounds": [
-        "paper",
-        "night"
+        "light",
+        "dark"
       ],
       "parts": [
         {
@@ -489,8 +489,8 @@
         "One step back: a `Link` that names the page it goes to."
       ],
       "grounds": [
-        "paper",
-        "night"
+        "light",
+        "dark"
       ],
       "parts": [
         {
@@ -590,8 +590,8 @@
         "A notice in the page: `Alert`."
       ],
       "grounds": [
-        "paper",
-        "night"
+        "light",
+        "dark"
       ],
       "parts": [
         {
@@ -647,8 +647,8 @@
         "More than three actions: `DropdownMenu`."
       ],
       "grounds": [
-        "paper",
-        "night"
+        "light",
+        "dark"
       ],
       "parts": [
         {
@@ -706,8 +706,8 @@
         "An on/off setting: use `Switch` or `Toggle`, with the state written beside it."
       ],
       "grounds": [
-        "paper",
-        "night"
+        "light",
+        "dark"
       ],
       "parts": [
         {
@@ -757,8 +757,8 @@
         "What a team reported on each day: `ActivityCalendar`. The meetings of a week: `WeekCalendar`."
       ],
       "grounds": [
-        "paper",
-        "night"
+        "light",
+        "dark"
       ],
       "parts": [
         {
@@ -844,8 +844,8 @@
         "Space between parts of a page: no card at all. A page made only of cards has no focus."
       ],
       "grounds": [
-        "paper",
-        "night"
+        "light",
+        "dark"
       ],
       "parts": [
         {
@@ -917,8 +917,8 @@
         "| You want to show | Take | | --- | --- | | Change over time, for one to six datasets | `LineChart` | | A few points side by side | `BarChart` | | Many kinds, each with its own course | `SmallMultiples` | | One figure for each row of a table or a list | `Bar` | | Only the direction, beside a key figure | `Insights`, or `Sparkline` in a table row or a card of your own | | One figure | `StatCard` | | A part of a fixed scale, such as a full mailbox | `Meter` | | Exact values that people look up | `Table` | | Parts of a whole | `Bar` in a list, never a pie | A chart shows teams, never one person."
       ],
       "grounds": [
-        "paper",
-        "night"
+        "light",
+        "dark"
       ],
       "parts": [
         {
@@ -1144,8 +1144,8 @@
         "Exactly one of several options: `RadioGroup`."
       ],
       "grounds": [
-        "paper",
-        "night"
+        "light",
+        "dark"
       ],
       "parts": [
         {
@@ -1229,8 +1229,8 @@
         "The text of an email that people should read: `UntrustedText` in a `Card`."
       ],
       "grounds": [
-        "paper",
-        "night"
+        "light",
+        "dark"
       ],
       "parts": [
         {
@@ -1290,8 +1290,8 @@
         "Sender, date and subject with their names: `EmailSummaryCard` or `DescriptionList`."
       ],
       "grounds": [
-        "paper",
-        "night"
+        "light",
+        "dark"
       ],
       "parts": [
         {
@@ -1376,8 +1376,8 @@
         "A key to press: a `<kbd>` element."
       ],
       "grounds": [
-        "paper",
-        "night"
+        "light",
+        "dark"
       ],
       "parts": [
         {
@@ -1403,8 +1403,8 @@
         "Something everybody needs to read: show it. Never hide a warning in here."
       ],
       "grounds": [
-        "paper",
-        "night"
+        "light",
+        "dark"
       ],
       "parts": [
         {
@@ -1497,8 +1497,8 @@
         "Free text or a search: `Input` or `SearchField`. The value of a combobox is always one of its options."
       ],
       "grounds": [
-        "paper",
-        "night"
+        "light",
+        "dark"
       ],
       "parts": [
         {
@@ -1680,8 +1680,8 @@
         "A verdict from the backend: say it in words with `Alert`, outside the card."
       ],
       "grounds": [
-        "paper",
-        "night"
+        "light",
+        "dark"
       ],
       "parts": [
         {
@@ -1768,8 +1768,8 @@
         "A surface: `Card`."
       ],
       "grounds": [
-        "paper",
-        "night"
+        "light",
+        "dark"
       ],
       "parts": [
         {
@@ -1799,8 +1799,8 @@
         "Text people want to copy: leave the browser's own menu alone."
       ],
       "grounds": [
-        "paper",
-        "night"
+        "light",
+        "dark"
       ],
       "parts": [
         {
@@ -2060,8 +2060,8 @@
         "Another control, such as a menu item: the hook `useCopyToClipboard`."
       ],
       "grounds": [
-        "paper",
-        "night"
+        "light",
+        "dark"
       ],
       "parts": [
         {
@@ -2141,8 +2141,8 @@
         "One of a few free times: `TimeSlots`."
       ],
       "grounds": [
-        "paper",
-        "night"
+        "light",
+        "dark"
       ],
       "parts": [
         {
@@ -2245,8 +2245,8 @@
         "Two or three fixed periods that filter a list: `ToggleGroup`."
       ],
       "grounds": [
-        "paper",
-        "night"
+        "light",
+        "dark"
       ],
       "parts": [
         {
@@ -2355,8 +2355,8 @@
         "One of a few free times: `TimeSlots`."
       ],
       "grounds": [
-        "paper",
-        "night"
+        "light",
+        "dark"
       ],
       "parts": [
         {
@@ -2462,8 +2462,8 @@
         "A list without names: `<ul>`."
       ],
       "grounds": [
-        "paper",
-        "night"
+        "light",
+        "dark"
       ],
       "parts": [
         {
@@ -2506,8 +2506,8 @@
         "A hint: `Popover` or `Tooltip`."
       ],
       "grounds": [
-        "paper",
-        "night"
+        "light",
+        "dark"
       ],
       "parts": [
         {
@@ -2620,8 +2620,8 @@
         "Something people need to link to or keep open while they work: a page."
       ],
       "grounds": [
-        "paper",
-        "night"
+        "light",
+        "dark"
       ],
       "parts": [
         {
@@ -2742,8 +2742,8 @@
         "One or two actions: show them as buttons."
       ],
       "grounds": [
-        "paper",
-        "night"
+        "light",
+        "dark"
       ],
       "parts": [
         {
@@ -3004,8 +3004,8 @@
         "The HTML body of an email: not supported (threat model, section 6)."
       ],
       "grounds": [
-        "paper",
-        "night"
+        "light",
+        "dark"
       ],
       "parts": [
         {
@@ -3067,8 +3067,8 @@
         "Still loading: `Skeleton` or `Spinner`."
       ],
       "grounds": [
-        "paper",
-        "night"
+        "light",
+        "dark"
       ],
       "parts": [
         {
@@ -3130,8 +3130,8 @@
         "Something that has just happened: `Toast`."
       ],
       "grounds": [
-        "paper",
-        "night"
+        "light",
+        "dark"
       ],
       "parts": [
         {
@@ -3169,30 +3169,30 @@
       "storybook": "https://minerva-ui.mnrv.cc/?path=/docs/components-eventlist--docs"
     },
     {
-      "name": "EyebrowPill",
-      "import": "minerva-ui-lib/minerva/eyebrow-pill",
-      "purpose": "A capsule above a heading that names the section: Report, Respond, Understand, Educate.",
-      "useWhen": "A capsule above a heading that names the section: Report, Respond, Understand, Educate.",
+      "name": "Eyebrow",
+      "import": "minerva-ui-lib/minerva/eyebrow",
+      "purpose": "One or two words above a heading that name the section: Report, Respond, Understand, Educate.",
+      "useWhen": "One or two words above a heading that name the section: Report, Respond, Understand, Educate.",
       "useInstead": [
         "A state or a count on a thing: `Badge`.",
         "\"New lesson\" and similar notes: `InfoFlag`.",
         "A button: `Button`."
       ],
       "grounds": [
-        "paper",
-        "night"
+        "light",
+        "dark"
       ],
       "parts": [
         {
-          "name": "EyebrowPill",
+          "name": "Eyebrow",
           "renders": "<span>",
           "purpose": "Names a section, above its heading: Report, Respond, Understand. With `render` it is a link.",
           "props": [
             {
               "name": "variant",
-              "type": "'default' | 'sunken'",
+              "type": "'default' | 'outline'",
               "default": "'default'",
-              "description": "`default` starts with a small square. `sunken` has an edge instead, for a name inside a card."
+              "description": "`default` starts with a small square. `outline` has an edge instead, for a name inside a card."
             },
             {
               "name": "render",
@@ -3205,8 +3205,8 @@
       "dataAttributes": [
         "data-variant"
       ],
-      "docs": "docs/components/eyebrow-pill.md",
-      "storybook": "https://minerva-ui.mnrv.cc/?path=/docs/minerva-eyebrowpill--docs"
+      "docs": "docs/components/eyebrow.md",
+      "storybook": "https://minerva-ui.mnrv.cc/?path=/docs/minerva-eyebrow--docs"
     },
     {
       "name": "FeatureCard",
@@ -3219,8 +3219,8 @@
         "A small tile that only leads somewhere: `TopicTile`."
       ],
       "grounds": [
-        "paper",
-        "night"
+        "light",
+        "dark"
       ],
       "parts": [
         {
@@ -3268,8 +3268,8 @@
         "A search box in a toolbar: `SearchField`."
       ],
       "grounds": [
-        "paper",
-        "night"
+        "light",
+        "dark"
       ],
       "parts": [
         {
@@ -3358,8 +3358,8 @@
         "Text: `Input` or `Textarea`."
       ],
       "grounds": [
-        "paper",
-        "night"
+        "light",
+        "dark"
       ],
       "parts": [
         {
@@ -3426,8 +3426,8 @@
         "A page of work, such as a list or a form: no rails. They belong to pages that present something."
       ],
       "grounds": [
-        "paper",
-        "night"
+        "light",
+        "dark"
       ],
       "parts": [
         {
@@ -3458,8 +3458,8 @@
         "A highlighted sentence that heads nothing: `Text` with `size=\"quote\"`."
       ],
       "grounds": [
-        "paper",
-        "night"
+        "light",
+        "dark"
       ],
       "parts": [
         {
@@ -3505,8 +3505,8 @@
         "Only the name of a file: `UntrustedText`."
       ],
       "grounds": [
-        "paper",
-        "night"
+        "light",
+        "dark"
       ],
       "parts": [
         {
@@ -3568,8 +3568,8 @@
         "Copying something: `CopyButton` with `iconOnly`, which also says whether it worked."
       ],
       "grounds": [
-        "paper",
-        "night"
+        "light",
+        "dark"
       ],
       "parts": [
         {
@@ -3628,8 +3628,8 @@
         "A state: `Badge` with words."
       ],
       "grounds": [
-        "paper",
-        "night"
+        "light",
+        "dark"
       ],
       "parts": [
         {
@@ -3660,8 +3660,8 @@
         "A button with only an icon: `IconButton`, which asks for a name."
       ],
       "grounds": [
-        "paper",
-        "night"
+        "light",
+        "dark"
       ],
       "parts": [
         {
@@ -3697,8 +3697,8 @@
         "A message people must read: `Alert`."
       ],
       "grounds": [
-        "paper",
-        "night"
+        "light",
+        "dark"
       ],
       "parts": [
         {
@@ -3723,8 +3723,8 @@
         "A number with plus and minus: `NumberField`."
       ],
       "grounds": [
-        "paper",
-        "night"
+        "light",
+        "dark"
       ],
       "parts": [
         {
@@ -3842,8 +3842,8 @@
         "A choice from a list: `Select` or `Combobox`."
       ],
       "grounds": [
-        "paper",
-        "night"
+        "light",
+        "dark"
       ],
       "parts": [
         {
@@ -3882,8 +3882,8 @@
         "More than four figures, or the same figure for many teams: `Table`. A `Sparkline` fits into a row."
       ],
       "grounds": [
-        "paper",
-        "night"
+        "light",
+        "dark"
       ],
       "parts": [
         {
@@ -3952,8 +3952,8 @@
         "A form field with a hint or an error: `Field` with `FieldLabel`, which links everything by id for you."
       ],
       "grounds": [
-        "paper",
-        "night"
+        "light",
+        "dark"
       ],
       "parts": [
         {
@@ -3984,8 +3984,8 @@
         "Jumping to the main content of the same page: `SkipLink`."
       ],
       "grounds": [
-        "paper",
-        "night"
+        "light",
+        "dark"
       ],
       "parts": [
         {
@@ -4028,8 +4028,8 @@
         "The favicon and app icons: the files in your app's `public` folder."
       ],
       "grounds": [
-        "paper",
-        "night"
+        "light",
+        "dark"
       ],
       "parts": [
         {
@@ -4073,8 +4073,8 @@
         "A note about a reported email: `ReporterFeedbackCard`."
       ],
       "grounds": [
-        "paper",
-        "night"
+        "light",
+        "dark"
       ],
       "parts": [
         {
@@ -4139,8 +4139,8 @@
         "A score for a person: don't. Minerva counts for teams, never for one person."
       ],
       "grounds": [
-        "paper",
-        "night"
+        "light",
+        "dark"
       ],
       "parts": [
         {
@@ -4229,8 +4229,8 @@
         "A value that people set by hand: `Slider`. Take `MetricsComparison` if you are not sure. Take the list alone where there is little room, and the scale alone only where the exact numbers do not matter: it leaves names out when they have no room."
       ],
       "grounds": [
-        "paper",
-        "night"
+        "light",
+        "dark"
       ],
       "parts": [
         {
@@ -4364,8 +4364,8 @@
         "One figure between things people can picture: `MetricsComparison`."
       ],
       "grounds": [
-        "paper",
-        "night"
+        "light",
+        "dark"
       ],
       "parts": [
         {
@@ -4415,8 +4415,8 @@
         "A long menu on a phone: a `Drawer` with a list of links."
       ],
       "grounds": [
-        "paper",
-        "night"
+        "light",
+        "dark"
       ],
       "parts": [
         {
@@ -4537,8 +4537,8 @@
         "Digits that are not a quantity, such as a postcode or a code: `Input` with `inputMode=\"numeric\"`."
       ],
       "grounds": [
-        "paper",
-        "night"
+        "light",
+        "dark"
       ],
       "parts": [
         {
@@ -4666,8 +4666,8 @@
         "A page with two or three short parts: nothing. The headings are enough."
       ],
       "grounds": [
-        "paper",
-        "night"
+        "light",
+        "dark"
       ],
       "parts": [
         {
@@ -4698,8 +4698,8 @@
         "Steps in a fixed order: buttons that name the next step."
       ],
       "grounds": [
-        "paper",
-        "night"
+        "light",
+        "dark"
       ],
       "parts": [
         {
@@ -4833,8 +4833,8 @@
         "A decision that needs full attention: `Dialog`."
       ],
       "grounds": [
-        "paper",
-        "night"
+        "light",
+        "dark"
       ],
       "parts": [
         {
@@ -4946,8 +4946,8 @@
         "A score for a person: don't. Minerva counts for teams, never for one person."
       ],
       "grounds": [
-        "paper",
-        "night"
+        "light",
+        "dark"
       ],
       "parts": [
         {
@@ -5029,8 +5029,8 @@
         "On or off: `Switch`."
       ],
       "grounds": [
-        "paper",
-        "night"
+        "light",
+        "dark"
       ],
       "parts": [
         {
@@ -5117,8 +5117,8 @@
         "Details for the administrator: `EmailSummaryCard`."
       ],
       "grounds": [
-        "paper",
-        "night"
+        "light",
+        "dark"
       ],
       "parts": [
         {
@@ -5173,8 +5173,8 @@
         "A button that runs an action: `Button`."
       ],
       "grounds": [
-        "paper",
-        "night"
+        "light",
+        "dark"
       ],
       "parts": [
         {
@@ -5218,8 +5218,8 @@
         "A long text people have to read: show all of it."
       ],
       "grounds": [
-        "paper",
-        "night"
+        "light",
+        "dark"
       ],
       "parts": [
         {
@@ -5272,8 +5272,8 @@
         "Any other single line of text: `Input`."
       ],
       "grounds": [
-        "paper",
-        "night"
+        "light",
+        "dark"
       ],
       "parts": [
         {
@@ -5325,8 +5325,8 @@
         "The title of a card: `CardTitle` or `FeatureCardTitle`."
       ],
       "grounds": [
-        "paper",
-        "night"
+        "light",
+        "dark"
       ],
       "parts": [
         {
@@ -5354,7 +5354,7 @@
             {
               "name": "eyebrow",
               "type": "ReactNode",
-              "description": "One or two words above the headline that name the section, such as \"Report\". Shown as an `EyebrowPill`."
+              "description": "One or two words above the headline that name the section, such as \"Report\". Shown as an `Eyebrow`."
             },
             {
               "name": "align",
@@ -5385,8 +5385,8 @@
         "A group inside a page of an app: `Stack` or `Card`. The space here is made for pages that explain something."
       ],
       "grounds": [
-        "paper",
-        "night"
+        "light",
+        "dark"
       ],
       "parts": [
         {
@@ -5420,8 +5420,8 @@
         "A list of actions: `DropdownMenu`."
       ],
       "grounds": [
-        "paper",
-        "night"
+        "light",
+        "dark"
       ],
       "parts": [
         {
@@ -5593,8 +5593,8 @@
         "Inside a menu: the separator of `DropdownMenu` or `ContextMenu`."
       ],
       "grounds": [
-        "paper",
-        "night"
+        "light",
+        "dark"
       ],
       "parts": [
         {
@@ -5628,8 +5628,8 @@
         "Views of the same thing: `Tabs`."
       ],
       "grounds": [
-        "paper",
-        "night"
+        "light",
+        "dark"
       ],
       "parts": [
         {
@@ -5837,8 +5837,8 @@
         "The main sections: `SiteNav`."
       ],
       "grounds": [
-        "paper",
-        "night"
+        "light",
+        "dark"
       ],
       "parts": [
         {
@@ -5917,8 +5917,8 @@
         "The end of the page: `SiteFooter`."
       ],
       "grounds": [
-        "paper",
-        "night"
+        "light",
+        "dark"
       ],
       "parts": [
         {
@@ -5974,8 +5974,8 @@
         "There is nothing to show: `EmptyState`."
       ],
       "grounds": [
-        "paper",
-        "night"
+        "light",
+        "dark"
       ],
       "parts": [
         {
@@ -6005,8 +6005,8 @@
         "A list of sections on a long page: plain links to their ids."
       ],
       "grounds": [
-        "paper",
-        "night"
+        "light",
+        "dark"
       ],
       "parts": [
         {
@@ -6043,8 +6043,8 @@
         "A few named steps: `RadioGroup`."
       ],
       "grounds": [
-        "paper",
-        "night"
+        "light",
+        "dark"
       ],
       "parts": [
         {
@@ -6162,8 +6162,8 @@
         "Less than about a second: nothing. A flash of a spinner makes an app feel slower."
       ],
       "grounds": [
-        "paper",
-        "night"
+        "light",
+        "dark"
       ],
       "parts": [
         {
@@ -6200,8 +6200,8 @@
         "The parts of a `Card` or a `Dialog`: they bring their own gaps."
       ],
       "grounds": [
-        "paper",
-        "night"
+        "light",
+        "dark"
       ],
       "parts": [
         {
@@ -6248,8 +6248,8 @@
         "Settings or actions: `Card`."
       ],
       "grounds": [
-        "paper",
-        "night"
+        "light",
+        "dark"
       ],
       "parts": [
         {
@@ -6316,8 +6316,8 @@
         "A value from a header: `Code`."
       ],
       "grounds": [
-        "paper",
-        "night"
+        "light",
+        "dark"
       ],
       "parts": [
         {
@@ -6341,8 +6341,8 @@
         "An action: `Button`."
       ],
       "grounds": [
-        "paper",
-        "night"
+        "light",
+        "dark"
       ],
       "parts": [
         {
@@ -6418,8 +6418,8 @@
         "Nothing to show yet: `EmptyState` in place of the table."
       ],
       "grounds": [
-        "paper",
-        "night"
+        "light",
+        "dark"
       ],
       "parts": [
         {
@@ -6513,8 +6513,8 @@
         "One choice in a form: `RadioGroup`."
       ],
       "grounds": [
-        "paper",
-        "night"
+        "light",
+        "dark"
       ],
       "parts": [
         {
@@ -6629,8 +6629,8 @@
         "Details about a thing on the page, or controls: `Popover`."
       ],
       "grounds": [
-        "paper",
-        "night"
+        "light",
+        "dark"
       ],
       "parts": [
         {
@@ -6675,8 +6675,8 @@
         "The words for a form control: `Label`, or `Field` with its description."
       ],
       "grounds": [
-        "paper",
-        "night"
+        "light",
+        "dark"
       ],
       "parts": [
         {
@@ -6714,8 +6714,8 @@
         "Showing text from a reported email: `UntrustedText`, never a read-only text area."
       ],
       "grounds": [
-        "paper",
-        "night"
+        "light",
+        "dark"
       ],
       "parts": [
         {
@@ -6758,8 +6758,8 @@
         "More than about twenty times: `Select`."
       ],
       "grounds": [
-        "paper",
-        "night"
+        "light",
+        "dark"
       ],
       "parts": [
         {
@@ -6860,8 +6860,8 @@
         "Something people must read: put it on the page."
       ],
       "grounds": [
-        "paper",
-        "night"
+        "light",
+        "dark"
       ],
       "parts": [
         {
@@ -6966,8 +6966,8 @@
         "Actions: `ButtonGroup`."
       ],
       "grounds": [
-        "paper",
-        "night"
+        "light",
+        "dark"
       ],
       "parts": [
         {
@@ -7055,8 +7055,8 @@
         "An action that happens once: `Button`."
       ],
       "grounds": [
-        "paper",
-        "night"
+        "light",
+        "dark"
       ],
       "parts": [
         {
@@ -7114,8 +7114,8 @@
         "The reason a button is disabled: text beside the button."
       ],
       "grounds": [
-        "paper",
-        "night"
+        "light",
+        "dark"
       ],
       "parts": [
         {
@@ -7220,8 +7220,8 @@
         "One link in a sentence: `Link`."
       ],
       "grounds": [
-        "paper",
-        "night"
+        "light",
+        "dark"
       ],
       "parts": [
         {
@@ -7275,8 +7275,8 @@
         "A whole email: `EmailSummaryCard`, which uses this component for the sender's address."
       ],
       "grounds": [
-        "paper",
-        "night"
+        "light",
+        "dark"
       ],
       "parts": [
         {
@@ -7321,8 +7321,8 @@
         "The HTML body of an email: not supported in 0.1.0 (threat model, section 6)."
       ],
       "grounds": [
-        "paper",
-        "night"
+        "light",
+        "dark"
       ],
       "parts": [
         {
@@ -7366,8 +7366,8 @@
         "Untrusted text that is not an address: `UntrustedText`."
       ],
       "grounds": [
-        "paper",
-        "night"
+        "light",
+        "dark"
       ],
       "parts": [
         {
@@ -7418,8 +7418,8 @@
         "Meetings as a plain list, such as on a phone: `Table` or your own list."
       ],
       "grounds": [
-        "paper",
-        "night"
+        "light",
+        "dark"
       ],
       "parts": [
         {
@@ -7540,8 +7540,8 @@
         "How far something is: `Progress`."
       ],
       "grounds": [
-        "paper",
-        "night"
+        "light",
+        "dark"
       ],
       "parts": [
         {
@@ -8033,7 +8033,7 @@
       "params": [],
       "returns": {
         "type": "Ground",
-        "description": "the ground, `paper` (light) or `night` (dark), for the few things CSS cannot do."
+        "description": "the ground, `light` or `dark`, for the few things CSS cannot do."
       },
       "alsoExports": [],
       "docs": "docs/hooks/app.md",
@@ -8159,8 +8159,8 @@
       "variable": "--background",
       "class": "bg-background, text-background, border-background",
       "value": {
-        "paper": "paper",
-        "night": "night"
+        "light": "paper",
+        "dark": "night"
       },
       "role": "The ground on body."
     },
@@ -8170,8 +8170,8 @@
       "variable": "--behind",
       "class": "bg-behind, text-behind, border-behind",
       "value": {
-        "paper": "paper",
-        "night": "night"
+        "light": "paper",
+        "dark": "night"
       },
       "role": "The colour of the surface something lies on. Each surface sets it for its content, for gaps such as in AvatarGroup."
     },
@@ -8181,8 +8181,8 @@
       "variable": "--foreground",
       "class": "bg-foreground, text-foreground, border-foreground",
       "value": {
-        "paper": "ink",
-        "night": "white"
+        "light": "ink",
+        "dark": "white"
       },
       "role": "Default ink on the ground, and the fill of everything selected."
     },
@@ -8192,8 +8192,8 @@
       "variable": "--card",
       "class": "bg-card, text-card, border-card",
       "value": {
-        "paper": "card",
-        "night": "night-card"
+        "light": "card",
+        "dark": "night-card"
       },
       "role": "Card plane."
     },
@@ -8203,8 +8203,8 @@
       "variable": "--card-foreground",
       "class": "bg-card-foreground, text-card-foreground, border-card-foreground",
       "value": {
-        "paper": "ink",
-        "night": "white"
+        "light": "ink",
+        "dark": "white"
       },
       "role": "Ink on a card."
     },
@@ -8214,8 +8214,8 @@
       "variable": "--popover",
       "class": "bg-popover, text-popover, border-popover",
       "value": {
-        "paper": "card",
-        "night": "night-card"
+        "light": "card",
+        "dark": "night-card"
       },
       "role": "Menus, popovers and dialogs."
     },
@@ -8225,8 +8225,8 @@
       "variable": "--popover-foreground",
       "class": "bg-popover-foreground, text-popover-foreground, border-popover-foreground",
       "value": {
-        "paper": "ink",
-        "night": "white"
+        "light": "ink",
+        "dark": "white"
       },
       "role": "Ink in an overlay."
     },
@@ -8236,8 +8236,8 @@
       "variable": "--primary",
       "class": "bg-primary, text-primary, border-primary",
       "value": {
-        "paper": "ink",
-        "night": "white"
+        "light": "ink",
+        "dark": "white"
       },
       "role": "The one call to action per view."
     },
@@ -8247,8 +8247,8 @@
       "variable": "--primary-foreground",
       "class": "bg-primary-foreground, text-primary-foreground, border-primary-foreground",
       "value": {
-        "paper": "white",
-        "night": "night"
+        "light": "white",
+        "dark": "night"
       },
       "role": "Label on the primary action."
     },
@@ -8258,8 +8258,8 @@
       "variable": "--secondary",
       "class": "bg-secondary, text-secondary, border-secondary",
       "value": {
-        "paper": "card",
-        "night": "night-card"
+        "light": "card",
+        "dark": "night-card"
       },
       "role": "The alternative action, inside an edge in the foreground colour."
     },
@@ -8269,8 +8269,8 @@
       "variable": "--secondary-foreground",
       "class": "bg-secondary-foreground, text-secondary-foreground, border-secondary-foreground",
       "value": {
-        "paper": "ink",
-        "night": "white"
+        "light": "ink",
+        "dark": "white"
       },
       "role": "Label on the alternative action."
     },
@@ -8280,8 +8280,8 @@
       "variable": "--muted",
       "class": "bg-muted, text-muted, border-muted",
       "value": {
-        "paper": "wash",
-        "night": "night-bubble"
+        "light": "wash",
+        "dark": "night-bubble"
       },
       "role": "A quiet surface."
     },
@@ -8291,8 +8291,8 @@
       "variable": "--muted-foreground",
       "class": "bg-muted-foreground, text-muted-foreground, border-muted-foreground",
       "value": {
-        "paper": "ink-muted",
-        "night": "night-ink"
+        "light": "ink-muted",
+        "dark": "night-ink"
       },
       "role": "Supporting sentences."
     },
@@ -8302,8 +8302,8 @@
       "variable": "--accent",
       "class": "bg-accent, text-accent, border-accent",
       "value": {
-        "paper": "quiet",
-        "night": "night-bubble"
+        "light": "quiet",
+        "dark": "night-bubble"
       },
       "role": "The fill of everything hovered or highlighted. Muted text turns to full ink on it."
     },
@@ -8313,8 +8313,8 @@
       "variable": "--accent-foreground",
       "class": "bg-accent-foreground, text-accent-foreground, border-accent-foreground",
       "value": {
-        "paper": "ink",
-        "night": "white"
+        "light": "ink",
+        "dark": "white"
       },
       "role": "Ink on the accent surface."
     },
@@ -8324,8 +8324,8 @@
       "variable": "--border",
       "class": "bg-border, text-border, border-border",
       "value": {
-        "paper": "ink",
-        "night": "night-border"
+        "light": "ink",
+        "dark": "night-border"
       },
       "role": "The solid line around cards and between rows."
     },
@@ -8335,8 +8335,8 @@
       "variable": "--border-quiet",
       "class": "bg-border-quiet, text-border-quiet, border-border-quiet",
       "value": {
-        "paper": "rule",
-        "night": "night-rule"
+        "light": "rule",
+        "dark": "night-rule"
       },
       "role": "The faint lines of a dense grid, such as the hours of a calendar. Decoration only."
     },
@@ -8346,8 +8346,8 @@
       "variable": "--raised",
       "class": "bg-raised, text-raised, border-raised",
       "value": {
-        "paper": "ink",
-        "night": "night-raised"
+        "light": "ink",
+        "dark": "night-raised"
       },
       "role": "The colour of the hard shadow."
     },
@@ -8357,8 +8357,8 @@
       "variable": "--input",
       "class": "bg-input, text-input, border-input",
       "value": {
-        "paper": "ink",
-        "night": "night-border"
+        "light": "ink",
+        "dark": "night-border"
       },
       "role": "The outline of fields and unchecked controls."
     },
@@ -8368,8 +8368,8 @@
       "variable": "--ring",
       "class": "bg-ring, text-ring, border-ring",
       "value": {
-        "paper": "ink",
-        "night": "white"
+        "light": "ink",
+        "dark": "white"
       },
       "role": "Focus outline colour."
     },
@@ -8379,8 +8379,8 @@
       "variable": "--overlay",
       "class": "bg-overlay, text-overlay, border-overlay",
       "value": {
-        "paper": "veil",
-        "night": "rgba(0, 0, 0, 0.7)"
+        "light": "veil",
+        "dark": "rgba(0, 0, 0, 0.7)"
       },
       "role": "Overlay backdrop."
     },
@@ -8390,8 +8390,8 @@
       "variable": "--destructive",
       "class": "bg-destructive, text-destructive, border-destructive",
       "value": {
-        "paper": "error",
-        "night": "night-error"
+        "light": "error",
+        "dark": "night-error"
       },
       "role": "Form errors and the action that cannot be undone."
     },
@@ -8401,8 +8401,8 @@
       "variable": "--destructive-foreground",
       "class": "bg-destructive-foreground, text-destructive-foreground, border-destructive-foreground",
       "value": {
-        "paper": "white",
-        "night": "night"
+        "light": "white",
+        "dark": "night"
       },
       "role": "Label on the destructive button."
     },
@@ -8412,8 +8412,8 @@
       "variable": "--marker",
       "class": "bg-marker, text-marker, border-marker",
       "value": {
-        "paper": "marker-wash",
-        "night": "night-marker-wash"
+        "light": "marker-wash",
+        "dark": "night-marker-wash"
       },
       "role": "The chip that makes a hidden character visible in untrusted text."
     },
@@ -8423,8 +8423,8 @@
       "variable": "--marker-foreground",
       "class": "bg-marker-foreground, text-marker-foreground, border-marker-foreground",
       "value": {
-        "paper": "marker",
-        "night": "night-marker"
+        "light": "marker",
+        "dark": "night-marker"
       },
       "role": "The code point on the marker chip."
     },
@@ -8434,8 +8434,8 @@
       "variable": "--info",
       "class": "bg-info, text-info, border-info",
       "value": {
-        "paper": "info",
-        "night": "night-info"
+        "light": "info",
+        "dark": "night-info"
       },
       "role": "The solid fill of info."
     },
@@ -8445,8 +8445,8 @@
       "variable": "--info-foreground",
       "class": "bg-info-foreground, text-info-foreground, border-info-foreground",
       "value": {
-        "paper": "white",
-        "night": "night"
+        "light": "white",
+        "dark": "night"
       },
       "role": "Ink on the info fill."
     },
@@ -8456,8 +8456,8 @@
       "variable": "--success",
       "class": "bg-success, text-success, border-success",
       "value": {
-        "paper": "success",
-        "night": "night-success"
+        "light": "success",
+        "dark": "night-success"
       },
       "role": "The solid fill of something that worked."
     },
@@ -8467,8 +8467,8 @@
       "variable": "--success-foreground",
       "class": "bg-success-foreground, text-success-foreground, border-success-foreground",
       "value": {
-        "paper": "white",
-        "night": "night"
+        "light": "white",
+        "dark": "night"
       },
       "role": "Ink on the success fill."
     },
@@ -8478,8 +8478,8 @@
       "variable": "--warning",
       "class": "bg-warning, text-warning, border-warning",
       "value": {
-        "paper": "warning",
-        "night": "warning"
+        "light": "warning",
+        "dark": "warning"
       },
       "role": "The solid fill of a warning."
     },
@@ -8489,8 +8489,8 @@
       "variable": "--warning-foreground",
       "class": "bg-warning-foreground, text-warning-foreground, border-warning-foreground",
       "value": {
-        "paper": "black",
-        "night": "black"
+        "light": "black",
+        "dark": "black"
       },
       "role": "Ink on the warning fill."
     },
@@ -8500,8 +8500,8 @@
       "variable": "--error",
       "class": "bg-error, text-error, border-error",
       "value": {
-        "paper": "error",
-        "night": "night-error"
+        "light": "error",
+        "dark": "night-error"
       },
       "role": "The solid fill of a failure."
     },
@@ -8511,8 +8511,8 @@
       "variable": "--error-foreground",
       "class": "bg-error-foreground, text-error-foreground, border-error-foreground",
       "value": {
-        "paper": "white",
-        "night": "night"
+        "light": "white",
+        "dark": "night"
       },
       "role": "Ink on the error fill."
     },
@@ -8522,8 +8522,8 @@
       "variable": "--suspicious",
       "class": "bg-suspicious, text-suspicious, border-suspicious",
       "value": {
-        "paper": "suspicious",
-        "night": "night-suspicious"
+        "light": "suspicious",
+        "dark": "night-suspicious"
       },
       "role": "The solid fill of something suspicious."
     },
@@ -8533,8 +8533,8 @@
       "variable": "--suspicious-foreground",
       "class": "bg-suspicious-foreground, text-suspicious-foreground, border-suspicious-foreground",
       "value": {
-        "paper": "white",
-        "night": "night"
+        "light": "white",
+        "dark": "night"
       },
       "role": "Ink on the suspicious fill."
     },
@@ -8544,8 +8544,8 @@
       "variable": "--alert-info",
       "class": "bg-alert-info, text-alert-info, border-alert-info",
       "value": {
-        "paper": "info-wash",
-        "night": "night-info-wash"
+        "light": "info-wash",
+        "dark": "night-info-wash"
       },
       "role": "The fill of an info alert."
     },
@@ -8555,8 +8555,8 @@
       "variable": "--alert-info-foreground",
       "class": "bg-alert-info-foreground, text-alert-info-foreground, border-alert-info-foreground",
       "value": {
-        "paper": "info",
-        "night": "night-info"
+        "light": "info",
+        "dark": "night-info"
       },
       "role": "The icon and title of an info alert."
     },
@@ -8566,8 +8566,8 @@
       "variable": "--alert-success",
       "class": "bg-alert-success, text-alert-success, border-alert-success",
       "value": {
-        "paper": "success-wash",
-        "night": "night-success-wash"
+        "light": "success-wash",
+        "dark": "night-success-wash"
       },
       "role": "The fill of a success alert."
     },
@@ -8577,8 +8577,8 @@
       "variable": "--alert-success-foreground",
       "class": "bg-alert-success-foreground, text-alert-success-foreground, border-alert-success-foreground",
       "value": {
-        "paper": "success",
-        "night": "night-success"
+        "light": "success",
+        "dark": "night-success"
       },
       "role": "The icon and title of a success alert."
     },
@@ -8588,8 +8588,8 @@
       "variable": "--alert-warning",
       "class": "bg-alert-warning, text-alert-warning, border-alert-warning",
       "value": {
-        "paper": "marker-wash",
-        "night": "night-marker-wash"
+        "light": "marker-wash",
+        "dark": "night-marker-wash"
       },
       "role": "The fill of a warning."
     },
@@ -8599,8 +8599,8 @@
       "variable": "--alert-warning-foreground",
       "class": "bg-alert-warning-foreground, text-alert-warning-foreground, border-alert-warning-foreground",
       "value": {
-        "paper": "marker",
-        "night": "night-marker"
+        "light": "marker",
+        "dark": "night-marker"
       },
       "role": "The icon and title of a warning."
     },
@@ -8610,8 +8610,8 @@
       "variable": "--alert-error",
       "class": "bg-alert-error, text-alert-error, border-alert-error",
       "value": {
-        "paper": "error-wash",
-        "night": "night-error-wash"
+        "light": "error-wash",
+        "dark": "night-error-wash"
       },
       "role": "The fill of an error alert."
     },
@@ -8621,8 +8621,8 @@
       "variable": "--alert-error-foreground",
       "class": "bg-alert-error-foreground, text-alert-error-foreground, border-alert-error-foreground",
       "value": {
-        "paper": "error",
-        "night": "night-error"
+        "light": "error",
+        "dark": "night-error"
       },
       "role": "The icon and title of an error alert."
     },
@@ -8632,8 +8632,8 @@
       "variable": "--alert-suspicious",
       "class": "bg-alert-suspicious, text-alert-suspicious, border-alert-suspicious",
       "value": {
-        "paper": "suspicious-wash",
-        "night": "night-suspicious-wash"
+        "light": "suspicious-wash",
+        "dark": "night-suspicious-wash"
       },
       "role": "The fill of a suspicious alert."
     },
@@ -8643,8 +8643,8 @@
       "variable": "--alert-suspicious-foreground",
       "class": "bg-alert-suspicious-foreground, text-alert-suspicious-foreground, border-alert-suspicious-foreground",
       "value": {
-        "paper": "suspicious",
-        "night": "night-suspicious"
+        "light": "suspicious",
+        "dark": "night-suspicious"
       },
       "role": "The icon and title of a suspicious alert."
     },
@@ -8654,8 +8654,8 @@
       "variable": "--secondary-on-card",
       "class": "bg-secondary-on-card, text-secondary-on-card, border-secondary-on-card",
       "value": {
-        "paper": "quiet",
-        "night": "night-chip"
+        "light": "quiet",
+        "dark": "night-chip"
       },
       "role": "The quiet fill of chips and tracks."
     },
@@ -8665,8 +8665,8 @@
       "variable": "--day-reports",
       "class": "bg-day-reports, text-day-reports, border-day-reports",
       "value": {
-        "paper": "slot",
-        "night": "night-chip"
+        "light": "slot",
+        "dark": "night-chip"
       },
       "role": "A day with reports in the activity calendar."
     },
@@ -8676,8 +8676,8 @@
       "variable": "--toggle-track",
       "class": "bg-toggle-track, text-toggle-track, border-toggle-track",
       "value": {
-        "paper": "track",
-        "night": "track"
+        "light": "track",
+        "dark": "track"
       },
       "role": "The track of a switch that is off, and of a slider, a progress bar and a meter."
     },
@@ -8687,8 +8687,8 @@
       "variable": "--focus-ring-night",
       "class": "shadow-focus-ring-night",
       "value": {
-        "paper": "shadow:focus-night",
-        "night": "shadow:focus-night"
+        "light": "shadow:focus-night",
+        "dark": "shadow:focus-night"
       },
       "role": "The focus ring stack on the dark ground.",
       "internal": true

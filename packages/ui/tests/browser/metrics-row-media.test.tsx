@@ -93,7 +93,7 @@ describe('on paper', () => {
   })
 
   it('prints black lines and figures from the dark mode', async () => {
-    document.documentElement.dataset.ground = 'night'
+    document.documentElement.dataset.ground = 'dark'
     await emulate('print', false)
     const { row } = await show(3, 700)
     expect(getComputedStyle(row).borderTopColor).toBe(color('#000000'))

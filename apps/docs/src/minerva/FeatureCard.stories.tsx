@@ -7,13 +7,13 @@ import { expectMeasures, slot } from '../measure.ts'
 const meta = preview.meta({
   title: 'Minerva/FeatureCard',
   component: FeatureCard,
-  parameters: { layout: 'centered', grounds: ['paper', 'night'] },
+  parameters: { layout: 'centered', grounds: ['light', 'dark'] },
 })
 
 /** To present something Minerva can do, with a piece of the real interface below the words. */
 export const OnPaper = meta.story({
   name: 'With a product view, light',
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   render: () => (
     <FeatureCard className="w-72 sm:w-96">
       <FeatureCardHeader>
@@ -60,7 +60,7 @@ export const WordsOnly = meta.story({
 /** To point out something new, such as a lesson that was added this week. */
 export const WithFlag = meta.story({
   name: 'With an info flag',
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   render: () => (
     <FeatureCard className="w-72 sm:w-96">
       <FeatureCardHeader>
@@ -81,7 +81,7 @@ export const WithFlag = meta.story({
 /** The same card in the dark mode. */
 export const OnMidnight = OnPaper.extend({
   name: 'With a product view, dark',
-  globals: { ground: 'night' },
+  globals: { ground: 'dark' },
   play: async ({ canvasElement }) => {
     await expectMeasures(slot(canvasElement, 'feature-card'), { fill: '#141414', padding: '24px', radius: '0px' })
   },

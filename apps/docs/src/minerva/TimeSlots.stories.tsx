@@ -7,13 +7,13 @@ import { expectMeasures } from '../measure.ts'
 const meta = preview.meta({
   title: 'Minerva/TimeSlots',
   component: TimeSlots,
-  parameters: { layout: 'centered', grounds: ['paper', 'night'] },
+  parameters: { layout: 'centered', grounds: ['light', 'dark'] },
 })
 
 /** In a form, below the day the times belong to. A time that is full stays in view, crossed out. */
 export const OnPaper = meta.story({
   name: 'Below a day, light',
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   render: () => (
     <form className="flex max-w-72 flex-col gap-2">
       <p id="times-day" className="font-body text-label font-bold">
@@ -109,7 +109,7 @@ export const Disabled = meta.story({
 /** The same times on the dark ground. */
 export const OnMidnight = OnPaper.extend({
   name: 'Below a day, dark',
-  globals: { ground: 'night' },
+  globals: { ground: 'dark' },
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('radio', { name: '10:00am' })).toBeChecked()
   },

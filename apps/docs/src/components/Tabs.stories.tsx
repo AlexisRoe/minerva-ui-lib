@@ -5,7 +5,7 @@ import preview from '../../.storybook/preview.tsx'
 const meta = preview.meta({
   title: 'Components/Tabs',
   component: Tabs,
-  parameters: { layout: 'centered', grounds: ['paper', 'night'] },
+  parameters: { layout: 'centered', grounds: ['light', 'dark'] },
 })
 
 /** Every tab has the same width, and together they fill the row. */
@@ -19,7 +19,7 @@ async function even({ canvasElement }: { canvasElement: HTMLElement }): Promise<
 /** Views of the same thing, one at a time, inside a card or a part of the page. */
 export const OnPaper = meta.story({
   name: 'Track',
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   render: () => (
     <Tabs defaultValue="message" className="w-72 text-foreground">
       <TabsList aria-label="Email details">
@@ -37,7 +37,7 @@ export const OnPaper = meta.story({
 /** The views of a whole page, below its heading. */
 export const LineOnPaper = meta.story({
   name: 'Line',
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   render: () => (
     <Tabs defaultValue="message" className="w-72 text-foreground">
       <TabsList aria-label="Email details" variant="line">
@@ -55,7 +55,7 @@ export const LineOnPaper = meta.story({
 /** Two to four short labels on a phone or in a narrow card, where each tab should be easy to hit. */
 export const FullWidth = meta.story({
   name: 'Full width',
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   render: () => (
     <Tabs defaultValue="message" className="w-72 sm:w-lg text-foreground">
       <TabsList aria-label="Email details" fullWidth>
@@ -96,16 +96,16 @@ export const Vertical = meta.story({
 })
 
 /** The same tabs in the dark mode. */
-export const OnMidnight = OnPaper.extend({ name: 'Track, dark', globals: { ground: 'night' } })
+export const OnMidnight = OnPaper.extend({ name: 'Track, dark', globals: { ground: 'dark' } })
 
 /** The line on the dark ground, for the contrast check. */
-export const LineOnMidnight = LineOnPaper.extend({ tags: ['test-only'], name: 'Line, dark', globals: { ground: 'night' } })
+export const LineOnMidnight = LineOnPaper.extend({ tags: ['test-only'], name: 'Line, dark', globals: { ground: 'dark' } })
 
 /** The line in full width, on the dark ground. */
 export const FullWidthLine = meta.story({
   tags: ['test-only'],
   name: 'Full width, line',
-  globals: { ground: 'night' },
+  globals: { ground: 'dark' },
   render: () => (
     <Tabs defaultValue="message" className="w-72 sm:w-lg text-foreground">
       <TabsList aria-label="Email details" fullWidth variant="line">

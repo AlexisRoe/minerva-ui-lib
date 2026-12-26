@@ -23,7 +23,7 @@ const meta = preview.meta({
   title: 'Components/DropdownMenu',
   component: DropdownMenu,
   // The menu renders in a portal on body, so axe checks the whole page.
-  parameters: { layout: 'centered', grounds: ['paper', 'night'], a11y: { context: 'body' } },
+  parameters: { layout: 'centered', grounds: ['light', 'dark'], a11y: { context: 'body' } },
 })
 
 const onCopy = fn()
@@ -66,7 +66,7 @@ const item = (name: string | RegExp) => screen.getByRole('menuitem', { name })
 /** The less common actions for one thing, behind one button. The action that cannot be undone comes last, on its own. */
 export const OpenOnPaper = meta.story({
   name: 'Actions',
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   render: () => (
     <DropdownMenu>
       <DropdownMenuTrigger render={<Button variant="secondary" />}>More actions</DropdownMenuTrigger>
@@ -158,7 +158,7 @@ export const WithOptions = meta.story({
 /** The same menu in the dark mode. */
 export const OpenOnMidnight = OpenOnPaper.extend({
   name: 'Actions, dark',
-  globals: { ground: 'night' },
+  globals: { ground: 'dark' },
   play: async ({ canvasElement }) => {
     const menu = await openWithKeyboard(canvasElement)
     await expect(getComputedStyle(menu).boxShadow).toContain('rgb(230, 230, 230) 0px 0px 0px 1px')

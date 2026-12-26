@@ -13,7 +13,7 @@ import { storyCode } from './story-code.ts'
 /* A console.error fails the story, unless the story expects it and clears the spy (spec section 9). */
 let consoleError: MockInstance<typeof console.error> | undefined
 
-type Ground = 'paper' | 'night'
+type Ground = 'light' | 'dark'
 
 /**
  * A story lists the grounds it allows (spec 10.1). The toolbar switch respects that. A story on
@@ -29,7 +29,7 @@ function GroundFrame({ ground, docs, padded, children }: { ground: Ground; docs:
     document.documentElement.dataset.ground = ground
     return children
   }
-  document.documentElement.dataset.ground = 'paper'
+  document.documentElement.dataset.ground = 'light'
   const claim = (): void => {
     document.documentElement.dataset.ground = ground
   }
@@ -49,8 +49,8 @@ export default definePreview({
         title: 'Ground',
         icon: 'contrast',
         items: [
-          { value: 'paper', title: 'Light' },
-          { value: 'night', title: 'Dark' },
+          { value: 'light', title: 'Light' },
+          { value: 'dark', title: 'Dark' },
         ],
         dynamicTitle: true,
       },
@@ -73,7 +73,7 @@ export default definePreview({
     },
   },
   initialGlobals: {
-    ground: 'paper',
+    ground: 'light',
     language: 'en',
     motion: 'device',
     viewport: { value: undefined, isRotated: false },
@@ -85,7 +85,7 @@ export default definePreview({
       stories: { filter: (story: { tags?: string[] }) => !story.tags?.includes('test-only') },
       source: { transform: storyCode },
     },
-    grounds: ['paper', 'night'] satisfies Ground[],
+    grounds: ['light', 'dark'] satisfies Ground[],
     viewport: {
       options: {
         w320: { name: '320 (Outlook task pane)', styles: { width: '320px', height: '640px' } },
@@ -101,9 +101,9 @@ export default definePreview({
   },
   decorators: [
     (Story, { globals, parameters, viewMode }) => {
-      const allowedGrounds = (parameters.grounds ?? ['paper', 'night']) as Ground[]
+      const allowedGrounds = (parameters.grounds ?? ['light', 'dark']) as Ground[]
       const wanted = globals.ground as Ground
-      const ground = allowedGrounds.includes(wanted) ? wanted : (allowedGrounds[0] ?? 'paper')
+      const ground = allowedGrounds.includes(wanted) ? wanted : (allowedGrounds[0] ?? 'light')
       const i18n = i18nFor(globals.language)
       document.documentElement.lang = i18n.language
       document.documentElement.dataset.motion = String(globals.motion)

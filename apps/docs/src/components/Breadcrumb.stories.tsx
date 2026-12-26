@@ -16,7 +16,7 @@ import preview from '../../.storybook/preview.tsx'
 const meta = preview.meta({
   title: 'Components/Breadcrumb',
   component: Breadcrumb,
-  parameters: { layout: 'centered', grounds: ['paper', 'night'] },
+  parameters: { layout: 'centered', grounds: ['light', 'dark'] },
 })
 
 async function check(canvasElement: HTMLElement): Promise<void> {
@@ -42,7 +42,7 @@ async function check(canvasElement: HTMLElement): Promise<void> {
 /** Three levels or more. The house leads to the start page, and the last level is the page people are on. */
 export const OnPaper = meta.story({
   name: 'All levels',
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   render: () => (
     <Breadcrumb>
       <BreadcrumbList>
@@ -146,4 +146,4 @@ export const EmailSubject = meta.story({
 })
 
 /** The same levels in the dark mode. */
-export const OnMidnight = OnPaper.extend({ name: 'Dark', globals: { ground: 'night' } })
+export const OnMidnight = OnPaper.extend({ name: 'Dark', globals: { ground: 'dark' } })

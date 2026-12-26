@@ -78,7 +78,7 @@ describe('on paper', () => {
   })
 
   it('prints a black figure and a black line from the dark mode', async () => {
-    document.documentElement.dataset.ground = 'night'
+    document.documentElement.dataset.ground = 'dark'
     await emulate('print', false)
     const [card] = await show(1, 605)
     const black = color('#000000')

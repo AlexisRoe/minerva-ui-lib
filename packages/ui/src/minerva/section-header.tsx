@@ -2,7 +2,7 @@ import type { ComponentProps, ReactElement, ReactNode } from 'react'
 import { Heading } from '../components/heading.tsx'
 import { Text } from '../components/text.tsx'
 import { cn } from '../lib/cn.ts'
-import { EyebrowPill } from './eyebrow-pill.tsx'
+import { Eyebrow } from './eyebrow.tsx'
 
 /* The opening of a band: DESIGN.md, Website layout, "Section". The grid of cards below it belongs to the app. */
 
@@ -25,7 +25,7 @@ export type SectionHeaderProps = Omit<ComponentProps<'div'>, 'title'> & {
    * @default 2
    */
   level?: 2 | 3 | undefined
-  /** One or two words above the headline that name the section, such as "Report". Shown as an `EyebrowPill`. */
+  /** One or two words above the headline that name the section, such as "Report". Shown as an `Eyebrow`. */
   eyebrow?: ReactNode
   /**
    * `start` lines up with the content below. `center` is for a band that stands alone.
@@ -43,7 +43,7 @@ export type SectionHeaderProps = Omit<ComponentProps<'div'>, 'title'> & {
 export function SectionHeader({ title, titleId, level = 2, eyebrow, align = 'start', className, children, ...props }: SectionHeaderProps): ReactElement {
   return (
     <div data-slot="section-header" data-align={align} className={cn('flex flex-col gap-4', aligns[align], className)} {...props}>
-      {eyebrow ? <EyebrowPill>{eyebrow}</EyebrowPill> : null}
+      {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
       <Heading level={level} size={level === 2 ? 'h2' : 'h3'} id={titleId} stepDown>
         {title}
       </Heading>

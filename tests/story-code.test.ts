@@ -19,7 +19,7 @@ describe('storyCode', () => {
   })
 
   it('points to the example a story extends', () => {
-    expect(storyCode("OnPaper.extend({\n  globals: { ground: 'night' },\n})")).toContain('same code')
+    expect(storyCode("OnPaper.extend({\n  globals: { ground: 'dark' },\n})")).toContain('same code')
   })
 
   it('leaves other code alone', () => {

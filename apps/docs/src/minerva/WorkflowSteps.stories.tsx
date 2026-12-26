@@ -7,12 +7,12 @@ import { expect, screen, userEvent, waitFor } from 'storybook/test'
 import preview from '../../.storybook/preview.tsx'
 import { expectMeasures, slot } from '../measure.ts'
 
-const meta = preview.meta({ title: 'Minerva/WorkflowSteps', component: WorkflowSteps, parameters: { layout: 'centered', grounds: ['paper', 'night'] } })
+const meta = preview.meta({ title: 'Minerva/WorkflowSteps', component: WorkflowSteps, parameters: { layout: 'centered', grounds: ['light', 'dark'] } })
 
 /** To show what Minerva does by itself: what starts it, each step after that, and how far it has come. */
 export const OnPaper = meta.story({
   name: 'A workflow, light',
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   render: () => (
     <WorkflowSteps className="w-72">
       <WorkflowStep>
@@ -111,7 +111,7 @@ export const WithMenu = meta.story({
 /** The same workflow on the dark ground. */
 export const OnMidnight = OnPaper.extend({
   name: 'A workflow, dark',
-  globals: { ground: 'night' },
+  globals: { ground: 'dark' },
   play: async ({ canvasElement }) => {
     await expectMeasures(slot(canvasElement, 'workflow-step-card'), { fill: '#141414' })
   },

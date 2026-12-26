@@ -8,7 +8,7 @@ import { expectMeasures } from '../measure.ts'
 const meta = preview.meta({
   title: 'Components/Section',
   component: Section,
-  parameters: { layout: 'fullscreen', grounds: ['paper', 'night'] },
+  parameters: { layout: 'fullscreen', grounds: ['light', 'dark'] },
 })
 
 function Example() {
@@ -71,7 +71,7 @@ export const Medium = meta.story({
 /** Only for the Inspect view, where people examine an email and need everything close. */
 export const Small = meta.story({
   name: 'Small',
-  globals: { ground: 'night' },
+  globals: { ground: 'dark' },
   render: () => (
     <Section size="sm" aria-labelledby="small">
       <Container>
@@ -88,7 +88,7 @@ export const Small = meta.story({
 export const OnPaper = meta.story({
   name: 'Sizes, light',
   tags: ['test-only'],
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   render: () => <Example />,
   play: async ({ canvasElement }) => check(canvasElement),
 })
@@ -96,6 +96,6 @@ export const OnPaper = meta.story({
 export const OnMidnight = OnPaper.extend({
   name: 'Sizes, dark',
   tags: ['test-only'],
-  globals: { ground: 'night' },
+  globals: { ground: 'dark' },
   play: async ({ canvasElement }) => check(canvasElement),
 })

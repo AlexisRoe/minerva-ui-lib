@@ -242,12 +242,12 @@ A later colour change is a minor release before 1.0, with release notes and refr
 
 ### 5.4 Two grounds
 
-Light and dark. In code they keep their first names, `paper` and `night`. Dark is a real dark mode for every view ([ADR 0044](../adr/0044-bold-black-and-white.md)).
+`light` and `dark`, called `paper` and `night` before 1.0.0 ([ADR 0059](../adr/0059-light-dark-and-eyebrow.md)). Dark is a real dark mode for every view ([ADR 0044](../adr/0044-bold-black-and-white.md)).
 
-- The ground is an attribute on `<html>`: `data-ground="paper"` (default) or `data-ground="night"`. Overlays render in portals on `body`, so they inherit it correctly.
+- The ground is an attribute on `<html>`: `data-ground="light"` (default) or `data-ground="dark"`. Overlays render in portals on `body`, so they inherit it correctly.
 - shadcn's semantic variables (`--background`, `--card`, `--primary` and so on) switch by ground. Components use semantic variables only. `bg-card` follows the ground; literal white is `bg-white` (ADR 0021).
-- `useGround('night')` sets the attribute for the lifetime of a view and restores the previous value on unmount.
-- An application never mixes the two in one view. A website may reverse one band or card with `data-ground="night"`.
+- `useGround('dark')` sets the attribute for the lifetime of a view and restores the previous value on unmount.
+- An application never mixes the two in one view. A website may reverse one band or card with `data-ground="dark"`.
 
 ### 5.5 Fonts
 
@@ -324,7 +324,7 @@ Measurements live in each component's code and are tested by its stories. Its ru
 
 | Component | Path | Must hold |
 | --- | --- | --- |
-| EyebrowPill, FeatureCard, TopicTile, StepNumeral | `/minerva` | Exact tokens |
+| Eyebrow, FeatureCard, TopicTile, StepNumeral | `/minerva` | Exact tokens |
 | EmailSummaryCard | `/minerva` | Sender, subject and links accept plain strings and render through `/security`. Actions sit in a separate slot outside the quoted email. |
 | ReporterFeedbackCard | `/minerva` | Thanks, outcome, one recommendation, as three separate props |
 | ActivityCalendar, ActivityDayCell | `/minerva` | Props accept team totals only. No prop takes an employee name. |
@@ -639,13 +639,13 @@ Storybook (`apps/docs`) is the workshop, the visual reference, the test bench an
 | **Foundations** | Colours, typography, spacing, radius, shadows, surfaces and elevation, focus rings, motion, icons, logo |
 | **Components** | Section 6.3, one page each: variants, states, props, keyboard use, do and don't |
 | **Minerva** | Section 6.4 |
-| **Patterns** | Form with validation, confirm and undo, loading, empty state, error state, table with row actions, navigation and page frame |
-| **Views** | The composed examples below |
+| **Patterns** | Several components together, but no whole page: form with validation, confirm and undo, loading, empty and error state, table with row actions, chart forms, states, blocks |
+| **Views** | Whole pages, in groups: Report, Inspect, Respond, Understand, Educate, Settings, Website and App |
 | **Security** | `UntrustedText`, `UntrustedUrl`, `UntrustedEmailAddress` and `SafeLink` with hostile sample input |
 
 **Foundations are generated from the token source, never typed by hand.** Each entry shows a live sample, token name, CSS variable, Tailwind class, value and role. Colour entries add the contrast against each surface they are used on. Typography shows every role in its real font, weight and line height. The icon page is searchable. A token without an entry fails CI.
 
-**Views** show how the parts fit together, in the application layout ([ADR 0034](../adr/0034-application-and-website-layouts.md)). The Outlook task pane has no layout of its own. "Examples / Website" shows the website layout:
+**Views** show how the parts fit together, in the application layout ([ADR 0034](../adr/0034-application-and-website-layouts.md)). The Outlook task pane has no layout of its own. The group "Website" shows the website layout. The first ones were:
 
 | View | Shows |
 | --- | --- |
@@ -663,7 +663,7 @@ Rules for views:
 
 - They are examples, not a product. They live in `apps/docs`, are **not exported**, and the package contains none of their code.
 - Build them from public exports only. If a view needs a workaround, the library is missing something, so report it.
-- MISSION.md marks Respond, Understand and Educate as planned. Label those views "Concept".
+- MISSION.md marks Respond, Understand and Educate as planned. The titles of the views don't repeat it (decided by the owner, 26 December 2026).
 - Invented people and `example.com` addresses only. At least one Inspect story uses a hostile email: bidirectional characters, a look-alike domain, and markup in the subject.
 - Use the real providers with in-memory data. No network calls.
 

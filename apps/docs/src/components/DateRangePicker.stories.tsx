@@ -8,7 +8,7 @@ import { atWidth } from '../views/frame.tsx'
 const meta = preview.meta({
   title: 'Components/DateRangePicker',
   component: DateRangePicker,
-  parameters: { layout: 'padded', grounds: ['paper', 'night'] },
+  parameters: { layout: 'padded', grounds: ['light', 'dark'] },
 })
 
 const TODAY = '2026-10-14'
@@ -172,4 +172,4 @@ export const Phone = meta.story({
 })
 
 /** The open calendar in the dark mode. */
-export const Dark = Open.extend({ globals: { ground: 'night' } })
+export const Dark = Open.extend({ globals: { ground: 'dark' } })

@@ -85,11 +85,11 @@ try {
       }
       // Whole screens made of charts, and the report that people print.
       for (const [screen, story, heading] of [
-        ['chart-forms', 'six', 'Six questions, six forms'],
-        ['insights', 'year', 'Insights'],
-        ['management-report', 'report', 'More people help, and they get an answer sooner'],
+        ['patterns-chart-forms', 'six', 'Six questions, six forms'],
+        ['views-understand-insights', 'year', 'Insights'],
+        ['views-understand-management-report', 'report', 'More people help, and they get an answer sooner'],
       ] as const) {
-        await visit(browser, storyPath(`patterns-screens-${screen}`, story), (page) => page.getByRole('heading', { name: heading, level: 1 }).waitFor())
+        await visit(browser, storyPath(screen, story), (page) => page.getByRole('heading', { name: heading, level: 1 }).waitFor())
       }
       for (const story of ['comparison', 'scale', 'crowded']) {
         await visit(browser, storyPath('minerva-metricsbar', story), (page) => page.locator('[data-slot=metrics-bar-fill]').waitFor())
@@ -116,30 +116,36 @@ try {
       await visit(browser, storyPath('components-select', 'open-on-paper'), (page) => page.getByRole('listbox').waitFor())
       await visit(browser, storyPath('components-combobox', 'open-on-paper'), (page) => page.getByRole('listbox').waitFor())
       await visit(browser, storyPath('foundations-colours', 'palette'), (page) => page.getByRole('table').waitFor())
-      await visit(browser, storyPath('patterns-error-pages', 'error-on-paper'), (page) => page.getByRole('button', { name: 'Reload page' }).waitFor())
-      await visit(browser, storyPath('patterns-error-pages', 'not-found-on-paper'), (page) =>
+      await visit(browser, storyPath('views-app-error-pages', 'error-on-paper'), (page) => page.getByRole('button', { name: 'Reload page' }).waitFor())
+      await visit(browser, storyPath('views-app-error-pages', 'not-found-on-paper'), (page) =>
         page.getByRole('link', { name: 'Go to the start page' }).waitFor(),
       )
       // Phase 6: the logo, the calendar and every view, the hostile email included.
       await visit(browser, storyPath('foundations-logo', 'on-paper'), (page) => page.getByRole('img', { name: 'Minerva' }).first().waitFor())
       await visit(browser, storyPath('minerva-activitycalendar', 'selected'), (page) => page.locator('[data-slot="activity-calendar"]').first().waitFor())
-      await visit(browser, storyPath('views-report-an-email', 'wide'), (page) => page.getByRole('heading', { name: 'Report an email', level: 1 }).waitFor())
-      await visit(browser, storyPath('views-inspect-an-email', 'wide'), (page) => page.getByRole('heading', { name: 'Inspect an email', level: 1 }).waitFor())
-      await visit(browser, storyPath('views-quarantine-list-concept', 'wide'), (page) => page.getByRole('heading', { name: 'Quarantine', level: 1 }).waitFor())
-      await visit(browser, storyPath('views-release-an-email-concept', 'wide'), (page) =>
+      await visit(browser, storyPath('views-report-report-an-email', 'wide'), (page) =>
+        page.getByRole('heading', { name: 'Report an email', level: 1 }).waitFor(),
+      )
+      await visit(browser, storyPath('views-inspect-inspect-an-email', 'wide'), (page) =>
+        page.getByRole('heading', { name: 'Inspect an email', level: 1 }).waitFor(),
+      )
+      await visit(browser, storyPath('views-respond-quarantine-list', 'wide'), (page) => page.getByRole('heading', { name: 'Quarantine', level: 1 }).waitFor())
+      await visit(browser, storyPath('views-respond-release-an-email', 'wide'), (page) =>
         page.getByRole('heading', { name: 'Release this email?', level: 1 }).waitFor(),
       )
-      await visit(browser, storyPath('views-reporter-feedback-concept', 'wide'), (page) =>
+      await visit(browser, storyPath('views-report-reporter-feedback', 'wide'), (page) =>
         page.getByRole('heading', { name: 'Your report from 23 December', level: 1 }).waitFor(),
       )
-      await visit(browser, storyPath('views-team-overview-concept', 'wide'), (page) =>
+      await visit(browser, storyPath('views-understand-team-overview', 'wide'), (page) =>
         page.getByRole('heading', { name: 'What your teams reported', level: 1 }).waitFor(),
       )
-      await visit(browser, storyPath('views-connector-settings', 'wide'), (page) => page.getByRole('heading', { name: 'Connectors', level: 1 }).waitFor())
-      await visit(browser, storyPath('views-outlook-task-pane', 'wide'), (page) => page.getByRole('heading', { name: 'Report an email' }).waitFor())
-      await visit(browser, storyPath('views-inspect-an-email', 'hostile'), (page) => page.getByText('U+202E').first().waitFor())
+      await visit(browser, storyPath('views-settings-connector-settings', 'wide'), (page) =>
+        page.getByRole('heading', { name: 'Connectors', level: 1 }).waitFor(),
+      )
+      await visit(browser, storyPath('views-report-outlook-task-pane', 'wide'), (page) => page.getByRole('heading', { name: 'Report an email' }).waitFor())
+      await visit(browser, storyPath('views-inspect-inspect-an-email', 'hostile'), (page) => page.getByText('U+202E').first().waitFor())
       // The screens, and the page around them, which shows each one in a frame. A frame loads once it is in view, and WebKit never answers for one that has not.
-      await visit(browser, docsPath('patterns-screens-queue'), async (page) => {
+      await visit(browser, docsPath('views-inspect-queue'), async (page) => {
         await page.locator('iframe').first().waitFor()
         for (const frame of await page.locator('iframe').all()) {
           await frame.scrollIntoViewIfNeeded()
@@ -149,8 +155,8 @@ try {
             .waitFor()
         }
       })
-      await visit(browser, storyPath('patterns-screens-queue', 'partly-failed'), (page) => page.getByRole('alert').waitFor())
-      await visit(browser, storyPath('patterns-screens-lesson-step', 'compare'), (page) => page.getByRole('button', { name: 'domain' }).click())
+      await visit(browser, storyPath('views-inspect-queue', 'partly-failed'), (page) => page.getByRole('alert').waitFor())
+      await visit(browser, storyPath('views-educate-lesson-step', 'compare'), (page) => page.getByRole('button', { name: 'domain' }).click())
       // Security pages: hostile samples rendered as text, and the copy button's status region.
       await visit(browser, docsPath('security-untrustedtext'), (page) => page.getByText('U+202E').first().waitFor())
       await visit(browser, storyPath('security-untrustedurl', 'on-midnight'), (page) => page.getByText('evil.example', { exact: true }).waitFor())

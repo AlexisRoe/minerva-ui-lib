@@ -7,7 +7,7 @@ import preview from '../../.storybook/preview.tsx'
 const meta = preview.meta({
   title: 'Components/Table',
   component: Table,
-  parameters: { grounds: ['paper', 'night'] },
+  parameters: { grounds: ['light', 'dark'] },
 })
 
 const emails = [
@@ -26,7 +26,7 @@ async function check(canvasElement: HTMLElement): Promise<void> {
 /** Things with the same details, to compare or go through. Numbers stand at the end of their column. */
 export const OnPaper = meta.story({
   name: 'Light',
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   render: () => (
     <div className="p-4">
       <div className="rounded-xl bg-card p-4 shadow-card">
@@ -188,7 +188,7 @@ export const Fixed = meta.story({
 /** The same table in the dark mode. */
 export const OnMidnight = OnPaper.extend({
   name: 'Dark',
-  globals: { ground: 'night' },
+  globals: { ground: 'dark' },
   play: async ({ canvasElement }) => check(canvasElement),
 })
 

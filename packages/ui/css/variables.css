@@ -94,7 +94,7 @@
 
 /* The two grounds (spec 5.4). Set data-ground on <html>; light is the default. */
 :root,
-[data-ground='paper'] {
+[data-ground='light'] {
   color-scheme: light;
   --background: #FFFFFF;
   --behind: #FFFFFF;
@@ -147,7 +147,7 @@
   --focus-ring-night: rgb(10, 10, 10) 0px 0px 0px 2px, rgb(255, 255, 255) 0px 0px 0px 4px;
 }
 
-[data-ground='night'] {
+[data-ground='dark'] {
   color-scheme: dark;
   --background: #0A0A0A;
   --behind: #0A0A0A;

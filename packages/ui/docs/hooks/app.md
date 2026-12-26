@@ -88,9 +88,9 @@ function App() {
     <meta name="color-scheme" content="light dark" />
 ```
 
-- `data-ground="system"` gives the page the colours of the system as soon as the stylesheet is there. The hook then replaces it with `paper` or `night`.
+- `data-ground="system"` gives the page the colours of the system as soon as the stylesheet is there. The hook then replaces it with `light` or `dark`.
 - The `meta` line is for a page whose stylesheet doesn't arrive. The browser then shows a dark empty page instead of a white one.
-- **Don't use one without the hook.** The focus ring of the dark ground, for example, needs `night`.
+- **Don't use one without the hook.** The focus ring of the dark ground, for example, needs `dark`.
 
 The colour of the browser's own bar needs no hook either:
 
@@ -107,14 +107,14 @@ import { useMediaQuery } from 'minerva-ui-lib/hooks/use-media-query'
 
 function App({ choice }: { choice: 'system' | 'light' | 'dark' }) {
   const systemIsDark = useMediaQuery('(prefers-color-scheme: dark)', false)
-  useGround(choice === 'dark' || (choice === 'system' && systemIsDark) ? 'night' : 'paper')
+  useGround(choice === 'dark' || (choice === 'system' && systemIsDark) ? 'dark' : 'light')
   return <main>…</main>
 }
 ```
 
 <!-- hook: use-system-ground -->
 
-**Returns** `Ground`: the ground, `paper` (light) or `night` (dark), for the few things CSS cannot do.
+**Returns** `Ground`: the ground, `light` or `dark`, for the few things CSS cannot do.
 
 <!-- /hook -->
 

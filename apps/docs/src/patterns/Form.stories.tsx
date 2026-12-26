@@ -7,7 +7,7 @@ import { type FormEvent, useRef, useState } from 'react'
 import { expect, userEvent, within } from 'storybook/test'
 import preview from '../../.storybook/preview.tsx'
 
-const meta = preview.meta({ title: 'Patterns/Form with validation', parameters: { layout: 'centered', grounds: ['paper', 'night'] } })
+const meta = preview.meta({ title: 'Patterns/Form with validation', parameters: { layout: 'centered', grounds: ['light', 'dark'] } })
 
 /**
  * Errors appear on submit, not while somebody types. Focus goes to the first field with an error, and
@@ -77,8 +77,8 @@ async function play({ canvasElement }: { canvasElement: HTMLElement }): Promise<
 }
 
 /** Left with one error, so the contrast check sees it. */
-export const OnPaper = meta.story({ name: 'Light', globals: { ground: 'paper' }, render: () => <Contact />, play })
-export const OnMidnight = meta.story({ name: 'Dark', globals: { ground: 'night' }, render: () => <Contact />, play })
+export const OnPaper = meta.story({ name: 'Light', globals: { ground: 'light' }, render: () => <Contact />, play })
+export const OnMidnight = meta.story({ name: 'Dark', globals: { ground: 'dark' }, render: () => <Contact />, play })
 export const Saved = meta.story({
   name: 'Saved',
   render: () => <Contact />,

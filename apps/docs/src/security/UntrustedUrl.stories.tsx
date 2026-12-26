@@ -5,7 +5,7 @@ import preview from '../../.storybook/preview.tsx'
 const meta = preview.meta({
   title: 'Security/UntrustedUrl',
   component: UntrustedUrl,
-  parameters: { layout: 'centered', grounds: ['paper', 'night'] },
+  parameters: { layout: 'centered', grounds: ['light', 'dark'] },
 })
 
 async function checkSamples(canvasElement: HTMLElement): Promise<void> {
@@ -23,7 +23,7 @@ async function checkSamples(canvasElement: HTMLElement): Promise<void> {
 /** For the links of a reported email. The host the browser would really visit stands out, whatever the rest pretends. */
 export const OnPaper = meta.story({
   name: 'Hostile links, light',
-  globals: { ground: 'paper' },
+  globals: { ground: 'light' },
   render: () => (
     <ul className="flex w-96 flex-col gap-6 rounded-xl bg-card p-6 shadow-card">
       <li className="flex flex-col gap-1">
@@ -121,7 +121,7 @@ export const CopyRefused = meta.story({
 })
 
 /** The same links on the dark ground. */
-export const OnMidnight = OnPaper.extend({ name: 'Hostile links, dark', globals: { ground: 'night' } })
+export const OnMidnight = OnPaper.extend({ name: 'Hostile links, dark', globals: { ground: 'dark' } })
 
 /** The note about hidden characters on the dark ground. */
-export const HiddenCharactersDark = HiddenCharacters.extend({ name: 'Hidden characters left out, dark', globals: { ground: 'night' } })
+export const HiddenCharactersDark = HiddenCharacters.extend({ name: 'Hidden characters left out, dark', globals: { ground: 'dark' } })

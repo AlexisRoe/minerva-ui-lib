@@ -51,7 +51,7 @@ export interface ManifestToken {
   kind: string
   variable: string
   class?: string
-  value: string | { paper: string; night: string }
+  value: string | { light: string; dark: string }
   role: string
   /** Only for the library. It may change in any release (ADR 0057). */
   internal?: true
@@ -94,7 +94,7 @@ function partOf({ name, renders, description, props }: Part): ManifestComponent[
 export function readStory(source: string): { title: string; grounds: string[] } {
   const title = /\btitle: '([^']+)'/.exec(source)?.[1]
   if (!title) throw new Error('The story has no title.')
-  const grounds = /\bgrounds: \[([^\]]*)\]/.exec(source)?.[1] ?? "'paper', 'night'"
+  const grounds = /\bgrounds: \[([^\]]*)\]/.exec(source)?.[1] ?? "'light', 'dark'"
   return { title, grounds: [...grounds.matchAll(/'(\w+)'/g)].map((match) => match[1] ?? '') }
 }
 
@@ -195,7 +195,7 @@ export function tokens(): ManifestToken[] {
       kind: `semantic ${kind}`,
       variable: `--${token.name}`,
       class: names[kind],
-      value: { paper: token.paper, night: token.night },
+      value: { light: token.light, dark: token.dark },
       role: plain(token.role),
       ...(token.internal ? { internal: true as const } : {}),
     }
