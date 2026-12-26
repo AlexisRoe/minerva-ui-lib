@@ -1,7 +1,8 @@
 import { Copy } from 'lucide-react'
-import { type ComponentProps, type ReactElement, useState } from 'react'
+import type { ComponentProps, ReactElement } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '../components/button.tsx'
+import { useCopyToClipboard } from '../hooks/use-copy-to-clipboard.ts'
 import { cn } from '../lib/cn.ts'
 import { shorten } from './characters.ts'
 import { MarkedText } from './marked-text.tsx'
@@ -30,9 +31,6 @@ export type UntrustedUrlProps = Omit<ComponentProps<'span'>, 'children' | 'dange
   className?: string | undefined
 }
 
-/** How the last copy went, for the words in the status region. */
-type CopyState = 'idle' | 'copied' | 'failed'
-
 /*
  * Spec 8.2. Closed on purpose (spec 6.2): it takes a string, not children. Judging an address is the
  * backend's job (ADR 0026): this component only shows it safely.
@@ -55,7 +53,7 @@ export function UntrustedUrl(props: UntrustedUrlProps): ReactElement {
     ...rest
   } = props as UntrustedUrlProps & Pick<ComponentProps<'span'>, 'children' | 'dangerouslySetInnerHTML' | 'dir'>
   const { t } = useTranslation('ui')
-  const [copyState, setCopyState] = useState<CopyState>('idle')
+  const [copyState, copy] = useCopyToClipboard()
   const value = typeof url === 'string' ? url : String(url ?? '')
   const { parts, punycode, hiddenLeftOut, defanged } = analyseUrl(value)
 
@@ -65,17 +63,6 @@ export function UntrustedUrl(props: UntrustedUrlProps): ReactElement {
   }
 
   const restShort = shorten(parts.rest, maxLength)
-  const copy = (): void => {
-    const clipboard = typeof navigator === 'undefined' ? undefined : navigator.clipboard
-    if (!clipboard) {
-      setCopyState('failed')
-      return
-    }
-    clipboard.writeText(defanged).then(
-      () => setCopyState('copied'),
-      () => setCopyState('failed'),
-    )
-  }
 
   return (
     <span
@@ -112,7 +99,7 @@ export function UntrustedUrl(props: UntrustedUrlProps): ReactElement {
       {hiddenLeftOut && <Note slot="untrusted-url-note">{t('security.url.hiddenLeftOut')}</Note>}
       {copyable && (
         <span className="flex flex-wrap items-center gap-2">
-          <Button variant="ghost" data-slot="untrusted-url-copy" onClick={copy}>
+          <Button variant="ghost" data-slot="untrusted-url-copy" onClick={() => copy(defanged)}>
             <Copy aria-hidden="true" focusable="false" strokeWidth={2} absoluteStrokeWidth />
             {t('security.url.copy')}
           </Button>
