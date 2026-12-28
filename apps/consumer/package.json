@@ -17,7 +17,7 @@
   },
   "dependencies": {
     "@tanstack/react-query": "5.108.9",
-    "i18next": "27.2.15",
+    "i18next": "27.2.16",
     "minerva-ui-lib": "file:.pack/minerva-ui-lib.tgz",
     "react": "19.3.1",
     "react-dom": "19.3.1",
