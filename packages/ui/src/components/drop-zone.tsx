@@ -3,6 +3,7 @@ import { type ComponentProps, type DragEvent, type ReactElement, type ReactNode,
 import { useTranslation } from 'react-i18next'
 import { cn } from '../lib/cn.ts'
 import { DropZoneOffContext, fitsAccept } from '../lib/drop-zone.ts'
+import { commaOf, localeOf } from '../lib/locale.ts'
 import { UntrustedText } from '../security/untrusted-text.tsx'
 import { Heading, type HeadingLevel } from './heading.tsx'
 
@@ -95,7 +96,7 @@ export function DropZone({
   onChange,
   ...props
 }: DropZoneProps): ReactElement {
-  const { t } = useTranslation('ui')
+  const { t, i18n } = useTranslation('ui')
   const id = useId()
   const off = busy || disabled
   /** The area itself while files are over it. */
@@ -213,7 +214,7 @@ export function DropZone({
               {refusal.names.slice(0, NAMES_SHOWN).map((name, place) => (
                 // biome-ignore lint/suspicious/noArrayIndexKey: two files can have the same name, and the list never changes.
                 <span key={place}>
-                  {place > 0 ? ', ' : ' '}
+                  {place > 0 ? commaOf(localeOf(i18n.language)) : ' '}
                   <UntrustedText text={name} maxLength={NAME_LENGTH} />
                 </span>
               ))}

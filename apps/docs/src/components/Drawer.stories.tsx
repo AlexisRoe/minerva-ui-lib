@@ -37,7 +37,7 @@ export const Right = meta.story({
           <DrawerTitle>Findings</DrawerTitle>
           <DrawerDescription>These things stand out in this email.</DrawerDescription>
         </DrawerHeader>
-        <ul className="flex list-disc flex-col gap-2 pl-5 font-body text-body font-normal">
+        <ul className="flex list-disc flex-col gap-2 ps-5 font-body text-body font-normal">
           <li>The address belongs to another domain.</li>
           <li>The link leads to a page that was made yesterday.</li>
           <li>The email asks for a password.</li>
@@ -63,7 +63,7 @@ export const LeftOnPaper = meta.story({
           <DrawerTitle>Findings</DrawerTitle>
           <DrawerDescription>These things stand out in this email.</DrawerDescription>
         </DrawerHeader>
-        <ul className="flex list-disc flex-col gap-2 pl-5 font-body text-body font-normal">
+        <ul className="flex list-disc flex-col gap-2 ps-5 font-body text-body font-normal">
           <li>The address belongs to another domain.</li>
           <li>The link leads to a page that was made yesterday.</li>
           <li>The email asks for a password.</li>
@@ -89,7 +89,7 @@ export const Top = meta.story({
           <DrawerTitle>Findings</DrawerTitle>
           <DrawerDescription>These things stand out in this email.</DrawerDescription>
         </DrawerHeader>
-        <ul className="flex list-disc flex-col gap-2 pl-5 font-body text-body font-normal">
+        <ul className="flex list-disc flex-col gap-2 ps-5 font-body text-body font-normal">
           <li>The address belongs to another domain.</li>
           <li>The link leads to a page that was made yesterday.</li>
           <li>The email asks for a password.</li>
@@ -114,7 +114,7 @@ export const WithoutCloseButton = meta.story({
           <DrawerTitle>Findings</DrawerTitle>
           <DrawerDescription>These things stand out in this email.</DrawerDescription>
         </DrawerHeader>
-        <ul className="flex list-disc flex-col gap-2 pl-5 font-body text-body font-normal">
+        <ul className="flex list-disc flex-col gap-2 ps-5 font-body text-body font-normal">
           <li>The address belongs to another domain.</li>
           <li>The link leads to a page that was made yesterday.</li>
           <li>The email asks for a password.</li>
@@ -144,7 +144,7 @@ export const Bottom = meta.story({
           <DrawerTitle>Findings</DrawerTitle>
           <DrawerDescription>These things stand out in this email.</DrawerDescription>
         </DrawerHeader>
-        <ul className="flex list-disc flex-col gap-2 pl-5 font-body text-body font-normal">
+        <ul className="flex list-disc flex-col gap-2 ps-5 font-body text-body font-normal">
           {findings.map((finding) => (
             <li key={finding}>{finding}</li>
           ))}
@@ -181,7 +181,7 @@ export const Left = meta.story({
           <DrawerTitle>Findings</DrawerTitle>
           <DrawerDescription>These things stand out in this email.</DrawerDescription>
         </DrawerHeader>
-        <ul className="flex list-disc flex-col gap-2 pl-5 font-body text-body font-normal">
+        <ul className="flex list-disc flex-col gap-2 ps-5 font-body text-body font-normal">
           <li>The address belongs to another domain.</li>
           <li>The link leads to a page that was made yesterday.</li>
           <li>The email asks for a password.</li>
@@ -240,3 +240,36 @@ export const MissingTitle = meta.story({
     await userEvent.keyboard('{Escape}')
   },
 })
+
+/** Where the line of text ends: at the right, and at the left in a language from right to left. Most drawers want this side. */
+export const End = meta.story({
+  name: 'At the end of the line',
+  render: () => (
+    <Drawer swipeDirection="end" showSwipeHandle>
+      <DrawerTrigger render={<Button variant="secondary" />}>View findings</DrawerTrigger>
+      <DrawerContent>
+        <DrawerHeader>
+          <DrawerTitle>Findings</DrawerTitle>
+          <DrawerDescription>These things stand out in this email.</DrawerDescription>
+        </DrawerHeader>
+      </DrawerContent>
+    </Drawer>
+  ),
+  play: async ({ canvasElement, globals }) => {
+    const drawer = await openWithKeyboard(canvasElement)
+    const rtl = globals.direction === 'rtl'
+    await waitFor(() => expect(box(drawer)[rtl ? 0 : 2]).toBe(rtl ? 0 : window.innerWidth))
+    // The grip stands at the inner edge, and the X at the end of the title.
+    const [left = 0, , right = 0] = box(drawer)
+    const [grip = 0] = box(drawer.querySelector('[data-slot=drawer-swipe-handle]') as HTMLElement)
+    const [close = 0] = box(within(drawer).getByRole('button', { name: 'Close' }))
+    await expect(grip).toBeCloseTo(rtl ? right - 26 : left, -1)
+    await expect(close < (left + right) / 2).toBe(rtl)
+  },
+})
+
+/** The same on a page from right to left. */
+export const EndRightToLeft = End.extend({ name: 'At the end, right to left', tags: ['test-only'], globals: { direction: 'rtl' } })
+
+/** Keyboard and focus on a page from right to left. */
+export const KeyboardRightToLeft = Keyboard.extend({ name: 'Keyboard, right to left', tags: ['test-only'], globals: { direction: 'rtl' } })

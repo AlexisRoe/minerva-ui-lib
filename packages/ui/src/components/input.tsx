@@ -15,6 +15,9 @@ const inputClasses = [
   'data-disabled:opacity-50',
 ].join(' ')
 
+/** Addresses and phone numbers read from left to right in every language. */
+const leftToRight: ReadonlySet<string> = new Set(['email', 'url', 'tel'])
+
 /** Every prop of `<input>`, and these. */
 export type InputProps = ComponentProps<typeof InputPrimitive> & {
   /** Layout only, such as `max-w-xs`. A function gets the state of the field. */
@@ -29,6 +32,7 @@ export function Input({ className, onKeyDown, ...props }: InputProps): ReactElem
   return (
     <InputPrimitive
       data-slot="input"
+      dir={leftToRight.has(props.type ?? '') ? 'ltr' : undefined}
       className={withClassName(inputClasses, className)}
       {...props}
       onKeyDown={(event) => {

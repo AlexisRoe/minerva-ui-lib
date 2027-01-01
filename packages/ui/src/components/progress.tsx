@@ -85,7 +85,7 @@ export type ProgressValueProps = ComponentProps<typeof ProgressPrimitive.Value> 
  */
 export function ProgressValue({ className, children, ...props }: ProgressValueProps): ReactElement {
   return (
-    <ProgressPrimitive.Value data-slot="progress-value" className={withClassName('ml-auto font-body tabular-nums', className)} {...props}>
+    <ProgressPrimitive.Value data-slot="progress-value" className={withClassName('ms-auto font-body tabular-nums', className)} {...props}>
       {children ?? ((formatted, value) => (value === null ? null : formatted))}
     </ProgressPrimitive.Value>
   )

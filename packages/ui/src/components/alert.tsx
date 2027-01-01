@@ -59,9 +59,9 @@ export function Alert({ className, variant = 'default', role = 'alert', icon, ch
       data-variant={variant}
       role={role}
       className={cn(
-        'grid w-full grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-y-1 rounded-lg p-4 pl-6 font-body text-label font-normal text-card-foreground ring-1 ring-border ring-inset [--bar:var(--card-foreground)] [--tone:var(--card-foreground)]',
-        "relative before:absolute before:inset-y-0 before:left-0 before:w-2 before:bg-(--bar) before:content-['']",
-        '[&>svg]:col-start-1 [&>svg]:row-span-3 [&>svg]:mr-2.5 [&>svg]:size-5 [&>svg]:text-(--tone) *:data-[slot=alert-title]:text-(--tone)',
+        'grid w-full grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-y-1 rounded-lg p-4 ps-6 font-body text-label font-normal text-card-foreground ring-1 ring-border ring-inset [--bar:var(--card-foreground)] [--tone:var(--card-foreground)]',
+        "relative before:absolute before:inset-y-0 before:start-0 before:w-2 before:bg-(--bar) before:content-['']",
+        '[&>svg]:col-start-1 [&>svg]:row-span-3 [&>svg]:me-2.5 [&>svg]:size-5 [&>svg]:text-(--tone) *:data-[slot=alert-title]:text-(--tone)',
         looks[variant],
         className,
       )}
@@ -106,7 +106,7 @@ export function AlertAction({ className, ...props }: AlertActionProps): ReactEle
   return (
     <div
       data-slot="alert-action"
-      className={cn('col-start-2 mt-2.5 sm:col-start-3 sm:row-span-2 sm:row-start-1 sm:mt-0 sm:ml-4 sm:self-center', className)}
+      className={cn('col-start-2 mt-2.5 sm:col-start-3 sm:row-span-2 sm:row-start-1 sm:mt-0 sm:ms-4 sm:self-center', className)}
       {...props}
     />
   )

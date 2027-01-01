@@ -61,14 +61,14 @@ Props of `Drawer`:
 | `open` | `boolean` | | Whether it is open, when your app decides. Needs `onOpenChange`. |
 | `onOpenChange` | `(open: boolean, eventDetails: ChangeEventDetails) => void` | | Called when the drawer wants to open or close. |
 | `defaultOpen` | `boolean` | `false` | Whether it is open at first, when the drawer keeps track itself. |
-| `swipeDirection` | `'up' \| 'right' \| 'down' \| 'left'` | `'down'` | The side the drawer sits on, and the way a swipe closes it. |
+| `swipeDirection` | `SwipeDirection` | `'down'` | The side the drawer sits on, and the way a swipe closes it. `start` is the left side, and the right one in a language from right to left. `end` is the other one. `left` and `right` never change. |
 | `showSwipeHandle` | `boolean` | `false` | Shows a small grip on the edge that people drag, for touch users. It is decoration: people also need the X or a `DrawerClose`. |
 
 Props of `DrawerContent`:
 
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
-| `showCloseButton` | `boolean` | `true` | Puts an X in the top right corner, which stays there while the content scrolls. Without it, add a `DrawerClose`. |
+| `showCloseButton` | `boolean` | `true` | Puts an X in the top corner at the end of the line, which stays there while the content scrolls. Without it, add a `DrawerClose`. |
 
 <!-- /props -->
 
@@ -85,7 +85,7 @@ States: `data-open`, `data-closed`, `data-swiping`, and `data-starting-style`, `
 
 ## How do I adapt it?
 
-1. Pick the side with `swipeDirection`.
+1. Pick the side with `swipeDirection`. Prefer `start` and `end` to `left` and `right`: they change sides in a language [from right to left](../guides/i18n.md#languages-from-right-to-left).
 2. Change the width of a side drawer with `className="max-w-md"` on `DrawerContent`.
 3. Add a grip for touch users with `showSwipeHandle`.
 

@@ -208,9 +208,9 @@ export function OutcomeChart({ period, className }: FigureProps): ReactElement {
       <ul className="flex list-none flex-col gap-3">
         <Step name="Reported" count={all} all={all} />
         <Step name="Answered" count={answered} all={all}>
-          <ul className="mt-3 flex list-none flex-col gap-3 [&_span:first-child]:pl-4">
+          <ul className="mt-3 flex list-none flex-col gap-3 [&_span:first-child]:ps-4">
             <Step name="Attack found" count={attack} all={all}>
-              <ul className="mt-3 flex list-none flex-col gap-3 [&_span:first-child]:pl-8">
+              <ul className="mt-3 flex list-none flex-col gap-3 [&_span:first-child]:ps-8">
                 <Step name="Removed from every inbox" count={removed} all={all} />
               </ul>
             </Step>

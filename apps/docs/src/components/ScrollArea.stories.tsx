@@ -99,3 +99,6 @@ export const OnMidnight = OnPaper.extend({
   globals: { ground: 'dark' },
   play: async ({ canvasElement }) => check(canvasElement),
 })
+
+/** The same on a page from right to left. */
+export const RightToLeft = Horizontal.extend({ name: 'Right to left', tags: ['test-only'], globals: { direction: 'rtl' } })

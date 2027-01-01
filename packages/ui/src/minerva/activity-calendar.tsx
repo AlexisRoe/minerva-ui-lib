@@ -1,8 +1,9 @@
+import { useDirection } from '@base-ui/react/direction-provider'
 import { useRender } from '@base-ui/react/use-render'
 import { type ComponentProps, type KeyboardEvent, type MouseEvent, type ReactElement, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { cn } from '../lib/cn.ts'
-import { localeOf, shortWeekday } from '../lib/locale.ts'
+import { columnWeekday, localeOf } from '../lib/locale.ts'
 
 /*
  * It counts what a team reported, never what one person did: the props
@@ -109,6 +110,7 @@ const steps: Readonly<Record<string, number>> = { ArrowLeft: -1, ArrowRight: 1, 
 export function ActivityCalendar({ month, totals, selected, onSelectedChange, weekStartsOn = 1, className, ...rest }: ActivityCalendarProps): ReactElement {
   const { children: _children, dangerouslySetInnerHTML: _html, ...props } = rest as ComponentProps<'div'>
   const { t, i18n } = useTranslation('ui')
+  const direction = useDirection()
   const [focused, setFocused] = useState<string>()
   if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(month)) throw new Error(`ActivityCalendar: month is "${month}", but must look like "2026-12".`)
 
@@ -128,8 +130,10 @@ export function ActivityCalendar({ month, totals, selected, onSelectedChange, we
     : t('activityCalendar.month', { reports: t('activityCalendar.reports', { count: days.reduce((sum, day) => sum + reportsOn(day), 0) }) })
 
   function move(event: KeyboardEvent<HTMLElement>, from: string): void {
-    const step = steps[event.key]
-    if (step === undefined) return
+    const along = steps[event.key]
+    if (along === undefined) return
+    // The days run with the lines, so the next one is at the left in a language from right to left.
+    const step = direction === 'rtl' && event.key !== 'ArrowUp' && event.key !== 'ArrowDown' ? -along : along
     event.preventDefault()
     const target = inMonth(iso(new Date(parse(from).getTime() + step * DAY)))
     if (target) event.currentTarget.closest('table')?.querySelector<HTMLElement>(`[data-date="${target}"]`)?.focus()
@@ -138,7 +142,9 @@ export function ActivityCalendar({ month, totals, selected, onSelectedChange, we
   return (
     <div data-slot="activity-calendar" className={cn('flex min-w-0 flex-col gap-3 text-foreground', className)} {...props}>
       <table className="w-full table-fixed border-separate border-spacing-0.5">
-        <caption className="pb-3 text-left font-body text-label font-normal">{format({ month: 'long', year: 'numeric' }).format(parse(`${month}-01`))}</caption>
+        <caption className="pb-3 text-start font-body text-label font-normal">
+          {format({ month: 'long', year: 'numeric' }).format(parse(`${month}-01`))}
+        </caption>
         <thead>
           <tr>
             {Array.from({ length: 7 }, (_, column) => {
@@ -152,7 +158,7 @@ export function ActivityCalendar({ month, totals, selected, onSelectedChange, we
                   className="pb-1 font-body text-label font-normal tracking-normal text-muted-foreground"
                 >
                   <span className="sr-only">{format({ weekday: 'long' }).format(day)}</span>
-                  <span aria-hidden="true">{shortWeekday(day.getTime(), localeOf(i18n.language))}</span>
+                  <span aria-hidden="true">{columnWeekday(day.getTime(), localeOf(i18n.language))}</span>
                 </th>
               )
             })}

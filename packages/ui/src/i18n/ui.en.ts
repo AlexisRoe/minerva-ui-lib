@@ -383,3 +383,9 @@ export type UiStringsWithMany = UiStrings & {
   readonly activityCalendar: { readonly reports_many: string }
   readonly security: { readonly hex: { readonly chosen_many: string } }
 }
+
+/** The same for Arabic, which has six plural forms. */
+export type UiStringsInArabic = UiStringsWithMany & {
+  readonly activityCalendar: { readonly reports_two: string; readonly reports_few: string }
+  readonly security: { readonly hex: { readonly chosen_zero: string; readonly chosen_two: string; readonly chosen_few: string } }
+}

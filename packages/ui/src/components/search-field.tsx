@@ -59,7 +59,7 @@ export function SearchField({
         focusable="false"
         strokeWidth={2}
         absoluteStrokeWidth
-        className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
+        className="pointer-events-none absolute top-1/2 start-3 size-4 -translate-y-1/2 text-muted-foreground"
       />
       <Input
         {...props}
@@ -81,7 +81,7 @@ export function SearchField({
           setSounds(undefined)
           if (event.currentTarget.value !== text) change(event.currentTarget.value)
         }}
-        className="pr-10 pl-9 pointer-coarse:pr-12 [&::-webkit-search-cancel-button]:appearance-none"
+        className="pe-10 ps-9 pointer-coarse:pe-12 [&::-webkit-search-cancel-button]:appearance-none"
       />
       {text !== '' && !props.disabled && !props.readOnly ? (
         <button
@@ -93,7 +93,7 @@ export function SearchField({
             // The button disappears, so focus goes back to the text.
             input.current?.focus()
           }}
-          className="absolute top-1/2 right-1 flex size-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground pointer-coarse:right-0 pointer-coarse:size-11"
+          className="absolute top-1/2 end-1 flex size-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground pointer-coarse:end-0 pointer-coarse:size-11"
         >
           <X aria-hidden="true" focusable="false" strokeWidth={2} absoluteStrokeWidth className="size-4" />
         </button>

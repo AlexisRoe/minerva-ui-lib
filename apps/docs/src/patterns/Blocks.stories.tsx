@@ -50,7 +50,7 @@ function EventType(): ReactElement {
   return (
     <div className="flex w-72 flex-col gap-4 sm:w-md">
       <section aria-labelledby="event" className="flex flex-wrap items-center gap-4 rounded-xl bg-card p-4 text-card-foreground shadow-card ring-1 ring-border">
-        <div className="mr-auto flex flex-col items-start gap-1.5">
+        <div className="me-auto flex flex-col items-start gap-1.5">
           <div className="flex flex-wrap items-baseline gap-x-2">
             <Heading level={2} size="lead" id="event" className="text-label font-bold">
               Intro call
@@ -90,7 +90,7 @@ function EventType(): ReactElement {
         <Avatar size="sm" aria-hidden="true">
           <AvatarFallback>LB</AvatarFallback>
         </Avatar>
-        <Text size="label" id="day" className="mr-2">
+        <Text size="label" id="day" className="me-2">
           <span className="font-bold">Thu</span> 22
         </Text>
         <TimeSlots aria-labelledby="day" value={time} onValueChange={setTime} slots={times} />

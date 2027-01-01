@@ -60,6 +60,13 @@ export function todayIn(timeZone?: string, now: number = Date.now()): string {
   return `${pad(year ?? 0, 4)}-${pad(month ?? 0)}-${pad(day ?? 0)}`
 }
 
+/**
+ * What somebody typed, with the digits 0 to 9. Arabic and Persian keyboards have digits of their own,
+ * and a date copied from a page in Arabic has invisible marks for the direction in it.
+ */
+export const plainDigits = (text: string): string =>
+  text.replace(/[\u200e\u200f\u061c]/g, '').replace(/[٠-٩۰-۹]/g, (digit) => String((digit.codePointAt(0) ?? 0) & 0xf))
+
 type Unit = 'day' | 'month' | 'year'
 
 /** How a language writes a date in numbers: the order, and what stands between. */
@@ -113,7 +120,7 @@ export function longMonth(month: string, language: string): string {
  * input method for Chinese writes them, are the same as the others.
  */
 export function readDay(text: string, language: string): ReadDay {
-  const written = text.normalize('NFKC').trim()
+  const written = plainDigits(text.normalize('NFKC')).trim()
   if (/^\d{4}-\d\d-\d\d$/.test(written)) return exact(written.split('-').map(Number) as [number, number, number])
   const { order, separator } = writing(language)
   const numbers = written.split(written.includes(separator) ? separator : /\s+/).map((part) => part.trim())

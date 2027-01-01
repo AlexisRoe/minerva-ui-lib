@@ -1,10 +1,11 @@
+import { useDirection } from '@base-ui/react/direction-provider'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { type ComponentProps, createContext, type KeyboardEvent, type ReactElement, use, useEffect, useRef, useState } from 'react'
 import { type DateRange, type DayButtonProps, DayPicker, getDefaultClassNames, type Matcher } from 'react-day-picker'
 import { useTranslation } from 'react-i18next'
 import { cn } from '../lib/cn.ts'
 import { addDays, checkDay, type DatePeriod, type DayLimits, dayTime, firstWeekday, longDay, longMonth, todayIn, validDay } from '../lib/dates.ts'
-import { localeOf, shortWeekday } from '../lib/locale.ts'
+import { columnWeekday, commaOf, localeOf } from '../lib/locale.ts'
 import { buttonVariants } from './button.tsx'
 
 /*
@@ -218,6 +219,7 @@ export function Calendar({
 }: CalendarProps): ReactElement {
   const { t, i18n } = useTranslation('ui')
   const language = localeOf(i18n.language)
+  const direction = useDirection()
   const empty: Value = mode === 'multiple' ? [] : mode === 'range' ? { start: null, end: null } : null
   const [kept, setKept] = useState<Value>(defaultValue ?? empty)
   const value: Value = valueProp === undefined ? kept : valueProp
@@ -247,6 +249,7 @@ export function Calendar({
         <DayPicker
           {...selected}
           onDayClick={press}
+          dir={direction}
           timeZone="UTC"
           lang={language}
           today={toDate(today)}
@@ -266,7 +269,7 @@ export function Calendar({
           formatters={{
             formatCaption: (date) => longMonth(toDay(date).slice(0, 7), language),
             formatDay: (date) => String(date.getUTCDate()),
-            formatWeekdayName: (date) => shortWeekday(date.getTime(), language),
+            formatWeekdayName: (date) => columnWeekday(date.getTime(), language),
           }}
           labels={{
             labelNav: () => t('calendar.months'),
@@ -283,7 +286,7 @@ export function Calendar({
                 between && t('calendar.between'),
               ]
                 .filter(Boolean)
-                .join(', '),
+                .join(commaOf(language)),
           }}
         />
       </LimitsContext>

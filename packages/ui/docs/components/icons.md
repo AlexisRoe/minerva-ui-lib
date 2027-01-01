@@ -111,6 +111,7 @@ Other `<svg>` props are passed on. The colour is that of the text.
 
 ## What must stay as it is, and why?
 
+- In a language from right to left, the arrows and chevrons to the left and right and `PanelLeftIcon` turn around. "Next" is always `ArrowRightIcon` or `ChevronRightIcon`.
 - Pass `label` only when no words beside it say the same. Otherwise screen readers say it twice.
 - An icon never carries a verdict. Write it.
 - There is no padlock, shield or owl, on purpose: they promise a safety that no picture can prove.

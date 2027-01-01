@@ -195,3 +195,6 @@ export const OpenOnMidnight = OpenOnPaper.extend({
     await expect(getComputedStyle(document.querySelector('[data-slot="combobox-content"]') as Element).backgroundColor).toBe('rgb(20, 20, 20)')
   },
 })
+
+/** The same on a page from right to left. */
+export const RightToLeft = OpenOnPaper.extend({ name: 'Right to left', tags: ['test-only'], globals: { direction: 'rtl' } })

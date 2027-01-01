@@ -151,7 +151,7 @@ const Line = memo(function Line({
       <span
         className={cn(
           'py-1.5 pe-2 text-end select-none',
-          !wrap && 'sticky left-0',
+          !wrap && 'sticky start-0',
           mark === undefined
             ? 'bg-card text-muted-foreground'
             : 'bg-primary font-bold text-primary-foreground forced-colors:bg-[CanvasText] forced-colors:text-[Canvas] forced-colors:forced-color-adjust-none',

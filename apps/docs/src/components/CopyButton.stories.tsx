@@ -79,7 +79,7 @@ export const MadeWhenPressed = meta.story({
   name: 'Several lines at once',
   render: () => (
     <div className="flex w-72 flex-col gap-4">
-      <ol className="flex list-decimal flex-col gap-1 pl-5 font-body text-label">
+      <ol className="flex list-decimal flex-col gap-1 ps-5 font-body text-label">
         {steps.map((step) => (
           <li key={step}>{step}</li>
         ))}

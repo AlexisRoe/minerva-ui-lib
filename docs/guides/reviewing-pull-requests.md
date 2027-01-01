@@ -72,6 +72,7 @@ Skip the groups the change does not touch.
 **Components**
 
 - Hard-coded English instead of the `ui` namespace, also in `aria-label`.
+- An exception in `packages/ui/tests/fixed-sides.test.ts` without a good reason. Classes name the start and the end of a line, not left and right.
 - Colours or sizes that are not semantic tokens, such as `bg-ink`, `#000000` or `p-[13px]`.
 - Keyboard, focus and the name a screen reader reads.
 - Names or behaviour that differ from shadcn without a reason.

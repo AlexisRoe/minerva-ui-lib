@@ -1,5 +1,6 @@
 import { type BackendModule, createInstance, type i18n, type ResourceLanguage } from 'i18next'
 import { localeOf } from '../lib/locale.ts'
+import { uiAr } from './ui.ar.ts'
 import { uiDe } from './ui.de.ts'
 import { type UiStrings, uiEn } from './ui.en.ts'
 import { uiEs } from './ui.es.ts'
@@ -13,6 +14,7 @@ export type { UiStrings } from './ui.en.ts'
 
 /** The library's strings per language. Languages without an entry fall back to English. */
 const uiStrings: ReadonlyMap<string, UiStrings> = new Map<string, UiStrings>([
+  ['ar', uiAr],
   ['en', uiEn],
   ['de', uiDe],
   ['es', uiEs],
@@ -117,7 +119,7 @@ function followLocale({ services }: i18n): void {
 
 /**
  * A new i18next instance with the library's `ui` strings and the app's `app` strings. Nothing is
- * shared between instances, and nothing is created at import time. Keeps `<html lang>` in step.
+ * shared between instances, and nothing is created at import time. Keeps `lang` and `dir` of `<html>` in step.
  * @param options - the languages, the fallback and the app's texts
  */
 export function createI18n(options: CreateI18nOptions): i18n {
@@ -136,7 +138,9 @@ export function createI18n(options: CreateI18nOptions): i18n {
   const instance = createInstance()
   if (loaders.size > 0) instance.use(lazyBackend(loaders))
   instance.on('languageChanged', (lng: string) => {
-    if (typeof document !== 'undefined') document.documentElement.lang = lng
+    if (typeof document === 'undefined') return
+    document.documentElement.lang = lng
+    document.documentElement.dir = instance.dir(lng)
   })
   void instance.init({
     lng: language,

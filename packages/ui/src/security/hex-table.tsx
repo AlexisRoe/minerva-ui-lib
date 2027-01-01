@@ -16,6 +16,7 @@ import {
 import { useTranslation } from 'react-i18next'
 import { Button } from '../components/button.tsx'
 import { cn } from '../lib/cn.ts'
+import { commaOf, localeOf } from '../lib/locale.ts'
 import { heightBelow, scrollerOf } from '../lib/scroller.ts'
 import { characterOf, DOT, digitsOf, formatOffset, type HexViewRange, type Mark, type Move, marksIn, numbersOf, stepTo, textOf, toHex } from './hex-bytes.ts'
 import type { Place, Problem } from './hex-pages.ts'
@@ -87,7 +88,8 @@ const Row = memo(function Row({
   /** The marks that touch the row. The same array as long as the app marks the same. */
   marks: readonly Mark[] | undefined
 }): ReactElement {
-  const { t } = useTranslation('ui')
+  const { t, i18n } = useTranslation('ui')
+  const comma = commaOf(localeOf(i18n.language))
   const wide = perRow === 16
   const cells = Array.from({ length }, (_, index) => {
     const at = offset + index
@@ -96,8 +98,8 @@ const Row = memo(function Row({
     // Two ranges may say the same about a byte. Once is enough to hear.
     const labels = new Set(marks?.filter((mark) => at >= mark.from && at < mark.to).map(({ label }) => label))
     const marked = labels.size > 0
-    const place = [t('security.hex.at', { offset: `0x${formatOffset(at, digits)}` }), ...labels].join(', ')
-    if (value === undefined) return { at, number: '', character: ' ', chosen, marked, name: `${t('spinner.loading')}, ${place}`, look: false as const }
+    const place = [t('security.hex.at', { offset: `0x${formatOffset(at, digits)}` }), ...labels].join(comma)
+    if (value === undefined) return { at, number: '', character: ' ', chosen, marked, name: `${t('spinner.loading')}${comma}${place}`, look: false as const }
     const character = characterOf(value)
     return {
       at,
@@ -111,7 +113,7 @@ const Row = memo(function Row({
           ? t('security.hex.unprintable')
           : t('security.hex.character', { character: character === ' ' ? t('security.hex.space') : character }),
         place,
-      ].join(', '),
+      ].join(comma),
       look: value === 0 && 'text-muted-foreground',
     }
   })
@@ -191,7 +193,7 @@ function Head(): ReactElement {
 
 /** What the marks in the page mean, for people who see them. Screen readers hear it with each byte too. */
 function Marks({ marks, digits }: { marks: readonly Mark[]; digits: number }): ReactElement {
-  const { t } = useTranslation('ui')
+  const { t, i18n } = useTranslation('ui')
   const place = (offset: number): string => `0x${formatOffset(offset, digits)}`
   return (
     <ul
@@ -204,7 +206,7 @@ function Marks({ marks, digits }: { marks: readonly Mark[]; digits: number }): R
       {marks.map(({ first, last, label }) => (
         <li key={`${first} ${last} ${label}`} className="wrap-anywhere">
           <span className="font-bold">{label}</span>
-          {', '}
+          {commaOf(localeOf(i18n.language))}
           {first === last ? t('security.hex.at', { offset: place(first) }) : t('security.hex.fromTo', { first: place(first), last: place(last) })}
         </li>
       ))}
@@ -334,7 +336,8 @@ export function HexTable({
   children,
   footer,
 }: HexTableProps): ReactElement {
-  const { t } = useTranslation('ui')
+  const { t, i18n } = useTranslation('ui')
+  const comma = commaOf(localeOf(i18n.language))
   const box = useRef<HTMLDivElement>(null)
   const line = useRef<HTMLDivElement>(null)
   const perRow = usePerRow(box)
@@ -512,10 +515,15 @@ export function HexTable({
     >
       {picked.length > 0 && (
         <p data-slot="hex-view-choice" className="border-s-4 border-foreground ps-3 wrap-break-word">
-          {t('security.hex.offset')} 0x{formatOffset(from, digits)}, {count}: {numbersOf(named)}
+          {t('security.hex.offset')} 0x{formatOffset(from, digits)}
+          {comma}
+          {count}: {numbersOf(named)}
           {more && ` ${more}`}
           {/* An address in the file must not be copied with it. */}
-          <span className="select-none">, {t('security.hex.asText', { text: `${textOf(named)}${more}` })}.</span>
+          <span className="select-none">
+            {comma}
+            {t('security.hex.asText', { text: `${textOf(named)}${more}` })}.
+          </span>
         </p>
       )}
       <p role="status" data-slot="hex-view-status" className={cn(copied ? 'ps-4 print:hidden' : 'sr-only')}>

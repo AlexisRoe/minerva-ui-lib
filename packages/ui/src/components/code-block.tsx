@@ -1,3 +1,4 @@
+import { DirectionProvider } from '@base-ui/react/direction-provider'
 import type { ReactElement, ReactNode } from 'react'
 import { cn, withClassName } from '../lib/cn.ts'
 import { ScrollArea, type ScrollAreaProps, ScrollBar } from './scroll-area.tsx'
@@ -44,18 +45,22 @@ export type CodeBlockProps = (
  * @renders `<div>` with a `<pre>`
  */
 export function CodeBlock({ children, wrap = false, action, className, ...props }: CodeBlockProps): ReactElement {
+  // Code reads from left to right in every language, and so does its scrollbar.
   const lines = (
-    <ScrollArea
-      data-slot="code-block"
-      data-wrap={wrap || undefined}
-      className={withClassName('w-full rounded-lg bg-muted text-foreground ring-1 ring-border ring-inset', className)}
-      {...props}
-    >
-      <pre className={cn('p-4 font-mono text-mono leading-(--leading-label) font-normal', wrap ? 'whitespace-pre-wrap wrap-anywhere' : 'w-max min-w-full')}>
-        <code>{children}</code>
-      </pre>
-      <ScrollBar orientation="horizontal" />
-    </ScrollArea>
+    <DirectionProvider direction="ltr">
+      <ScrollArea
+        dir="ltr"
+        data-slot="code-block"
+        data-wrap={wrap || undefined}
+        className={withClassName('w-full rounded-lg bg-muted text-foreground ring-1 ring-border ring-inset', className)}
+        {...props}
+      >
+        <pre className={cn('p-4 font-mono text-mono leading-(--leading-label) font-normal', wrap ? 'whitespace-pre-wrap wrap-anywhere' : 'w-max min-w-full')}>
+          <code>{children}</code>
+        </pre>
+        <ScrollBar orientation="horizontal" />
+      </ScrollArea>
+    </DirectionProvider>
   )
   if (!action) return lines
   return (

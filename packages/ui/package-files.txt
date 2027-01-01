@@ -93,6 +93,8 @@ dist/components/description-list.d.mts
 dist/components/description-list.mjs
 dist/components/dialog.d.mts
 dist/components/dialog.mjs
+dist/components/direction.d.mts
+dist/components/direction.mjs
 dist/components/drawer.d.mts
 dist/components/drawer.mjs
 dist/components/drop-zone.d.mts
@@ -243,6 +245,8 @@ dist/hooks/use-window-size.d.mts
 dist/hooks/use-window-size.mjs
 dist/i18n/index.d.mts
 dist/i18n/index.mjs
+dist/i18n/ui.ar.d.mts
+dist/i18n/ui.ar.mjs
 dist/i18n/ui.de.d.mts
 dist/i18n/ui.de.mjs
 dist/i18n/ui.en.d.mts
@@ -281,6 +285,8 @@ dist/lib/dates.d.mts
 dist/lib/dates.mjs
 dist/lib/dedupe.d.mts
 dist/lib/dedupe.mjs
+dist/lib/direction.d.mts
+dist/lib/direction.mjs
 dist/lib/download.d.mts
 dist/lib/download.mjs
 dist/lib/drop-zone.d.mts
@@ -450,6 +456,7 @@ docs/components/date-range-picker.md
 docs/components/date-time-picker.md
 docs/components/description-list.md
 docs/components/dialog.md
+docs/components/direction.md
 docs/components/drawer.md
 docs/components/drop-zone.md
 docs/components/dropdown-menu.md

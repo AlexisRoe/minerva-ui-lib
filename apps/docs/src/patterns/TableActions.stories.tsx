@@ -40,7 +40,7 @@ function Emails() {
                 <UntrustedText text={email.subject} maxLength={80} />
               </TableCell>
               <TableCell>{email.reason}</TableCell>
-              <TableCell className="text-right">
+              <TableCell className="text-end">
                 <DropdownMenu>
                   <DropdownMenuTrigger render={<IconButton aria-label={`Actions for email ${email.id}`} />}>
                     <EllipsisIcon />

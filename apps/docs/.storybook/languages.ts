@@ -10,6 +10,7 @@ export const LANGUAGES = [
   { value: 'nl', title: 'Nederlands' },
   { value: 'pt', title: 'Português (Portugal)' },
   { value: 'zh', title: '中文 (简体)' },
+  { value: 'ar', title: 'العربية' },
   { value: 'en-XA', title: 'Longer words (test)' },
 ] as const
 
@@ -45,9 +46,21 @@ function create(language: string): I18n {
   return i18n
 }
 
-const instances = new Map<string, I18n>(LANGUAGES.map(({ value }) => [value, create(value)]))
+/** The same words, and a page from right to left. Shows the layout of Arabic in words that everybody here can read. */
+function turn(i18n: I18n): I18n {
+  const dir = i18n.dir.bind(i18n)
+  i18n.dir = (language) => (language === undefined ? 'rtl' : dir(language))
+  return i18n
+}
 
-/** The texts for a value of the switch. English for anything else, such as an old address. */
-export function i18nFor(language: unknown): I18n {
-  return (instances.get(String(language)) ?? instances.get('en')) as I18n
+const instances = new Map<string, I18n>(LANGUAGES.map(({ value }) => [value, create(value)]))
+const turned = new Map<string, I18n>(LANGUAGES.map(({ value }) => [value, turn(create(value))]))
+
+/**
+ * The texts for a value of the switch. English for anything else, such as an old address.
+ * @param direction - `rtl` turns the page around. Anything else leaves it to the language
+ */
+export function i18nFor(language: unknown, direction?: unknown): I18n {
+  const all = direction === 'rtl' ? turned : instances
+  return (all.get(String(language)) ?? all.get('en')) as I18n
 }

@@ -84,7 +84,7 @@ export const WithoutButtons = meta.story({
       <Field name="people">
         <FieldLabel>People in your organisation</FieldLabel>
         <NumberField min={1}>
-          <NumberFieldInput className="px-3 text-left" />
+          <NumberFieldInput className="px-3 text-start" />
         </NumberField>
       </Field>
     </div>
@@ -157,3 +157,6 @@ export const OnMidnight = OnPaper.extend({
     await expect(getComputedStyle(within(canvasElement).getByRole('textbox', { name: 'Days in quarantine' })).backgroundColor).toBe('rgb(20, 20, 20)')
   },
 })
+
+/** The same on a page from right to left. */
+export const RightToLeft = OnPaper.extend({ name: 'Right to left', tags: ['test-only'], globals: { direction: 'rtl' } })

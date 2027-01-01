@@ -101,11 +101,11 @@ export const Mixed = meta.story({
           <Checkbox checked={finance && legal} indeterminate={finance !== legal} onCheckedChange={setAll} />
           All teams
         </Label>
-        <Label className="ml-6">
+        <Label className="ms-6">
           <Checkbox checked={finance} onCheckedChange={setFinance} />
           Finance
         </Label>
-        <Label className="ml-6">
+        <Label className="ms-6">
           <Checkbox checked={legal} onCheckedChange={setLegal} />
           Legal
         </Label>

@@ -119,7 +119,7 @@ export function NumberFieldDecrement({ className, ...props }: NumberFieldDecreme
     <NumberFieldPrimitive.Decrement
       data-slot="number-field-decrement"
       aria-label={t('numberField.decrease')}
-      className={withClassName(cn(step, 'left-1'), className)}
+      className={withClassName(cn(step, 'start-1'), className)}
       {...props}
     >
       <Minus aria-hidden="true" focusable="false" strokeWidth={2} absoluteStrokeWidth className="size-4" />
@@ -140,7 +140,7 @@ export function NumberFieldIncrement({ className, ...props }: NumberFieldIncreme
     <NumberFieldPrimitive.Increment
       data-slot="number-field-increment"
       aria-label={t('numberField.increase')}
-      className={withClassName(cn(step, 'right-1'), className)}
+      className={withClassName(cn(step, 'end-1'), className)}
       {...props}
     >
       <Plus aria-hidden="true" focusable="false" strokeWidth={2} absoluteStrokeWidth className="size-4" />

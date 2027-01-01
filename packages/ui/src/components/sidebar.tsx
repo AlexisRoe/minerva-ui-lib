@@ -3,6 +3,7 @@ import { type ComponentProps, createContext, type MouseEvent, type ReactElement,
 import { useTranslation } from 'react-i18next'
 import { useMediaQuery } from '../hooks/use-media-query.ts'
 import { cn } from '../lib/cn.ts'
+import { turned } from '../lib/direction.ts'
 import { localeOf } from '../lib/locale.ts'
 import { SafeLink, type SafeLinkProps } from '../security/safe-link.tsx'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from './collapsible.tsx'
@@ -107,7 +108,7 @@ export function SidebarProvider({ defaultOpen, open: openProp, onOpenChange, cla
 export type SidebarProps = ComponentProps<'div'>
 
 /**
- * The column at the left, 240px wide, or 64px as a rail of icons. On a phone it is a drawer.
+ * The column at the start, 240px wide, or 64px as a rail of icons. On a phone it is a drawer.
  * @renders `<div>`, or a `Drawer`
  */
 export function Sidebar({ className, children, ...props }: SidebarProps): ReactElement {
@@ -118,7 +119,7 @@ export function Sidebar({ className, children, ...props }: SidebarProps): ReactE
   if (isMobile) {
     return (
       <Drawer
-        swipeDirection="left"
+        swipeDirection="start"
         open={drawerOpen}
         onOpenChange={(next) => {
           followed.current = false
@@ -147,7 +148,7 @@ export function Sidebar({ className, children, ...props }: SidebarProps): ReactE
       data-slot="sidebar"
       data-state={rail ? 'collapsed' : 'expanded'}
       className={cn(
-        'flex shrink-0 flex-col gap-4 overflow-x-hidden overflow-y-auto border-r border-border p-3 pt-4 transition-[width] duration-200',
+        'flex shrink-0 flex-col gap-4 overflow-x-hidden overflow-y-auto border-e border-border p-3 pt-4 transition-[width] duration-200',
         rail ? 'w-16' : 'w-60',
         className,
       )}
@@ -168,7 +169,7 @@ export type SidebarHeaderProps = ComponentProps<'div'>
 export function SidebarHeader({ className, ...props }: SidebarHeaderProps): ReactElement | null {
   const { isMobile, rail } = useSidebarContext()
   if (isMobile) return null
-  return <div data-slot="sidebar-header" className={cn('flex items-center gap-2', rail ? 'flex-col' : 'justify-between pl-3', className)} {...props} />
+  return <div data-slot="sidebar-header" className={cn('flex items-center gap-2', rail ? 'flex-col' : 'justify-between ps-3', className)} {...props} />
 }
 
 /** Every prop of `<header>`. */
@@ -212,7 +213,7 @@ export function SidebarTrigger({
       className={cn(className)}
       onClick={toggle}
     >
-      <Drawing aria-hidden="true" strokeWidth={2} absoluteStrokeWidth />
+      <Drawing aria-hidden="true" strokeWidth={2} absoluteStrokeWidth className={turned} />
     </IconButton>
   )
 }
@@ -274,7 +275,7 @@ export function SidebarMenuItem(props: SidebarMenuItemProps): ReactElement {
 }
 
 const row = cn(
-  'relative flex min-h-9 w-full cursor-pointer items-center gap-3 rounded-lg px-3 py-2 text-left text-foreground no-underline select-none pointer-coarse:min-h-11',
+  'relative flex min-h-9 w-full cursor-pointer items-center gap-3 rounded-lg px-3 py-2 text-start text-foreground no-underline select-none pointer-coarse:min-h-11',
   'font-body text-label font-normal transition-colors duration-120 hover:bg-accent',
   'in-data-[ground=dark]:focus-visible:shadow-focus-ring-night',
   '[&_svg]:pointer-events-none [&_svg]:shrink-0',
@@ -385,7 +386,7 @@ export function SidebarMenuButton({ icon, active = false, count, badge, classNam
   return (
     <Tooltip>
       <TooltipTrigger render={link} />
-      <TooltipContent side="right">
+      <TooltipContent side="inline-end">
         {more ? (
           <EntryParts {...extras} reversed cut={false}>
             {children}
@@ -430,9 +431,9 @@ export function SidebarMenuGroup({ icon, label, active = false, children }: Side
           <TooltipTrigger render={<DropdownMenuTrigger data-slot="sidebar-menu-group" aria-label={label} className={cn(row, active && marked, inRail)} />}>
             {icon}
           </TooltipTrigger>
-          <TooltipContent side="right">{label}</TooltipContent>
+          <TooltipContent side="inline-end">{label}</TooltipContent>
         </Tooltip>
-        <DropdownMenuContent side="right" sideOffset={12}>
+        <DropdownMenuContent side="inline-end" sideOffset={12}>
           <DropdownMenuGroup>
             <DropdownMenuLabel>{label}</DropdownMenuLabel>
             <MenuContext value={true}>{children}</MenuContext>
@@ -455,7 +456,7 @@ export function SidebarMenuGroup({ icon, label, active = false, children }: Side
         />
       </CollapsibleTrigger>
       <CollapsibleContent>
-        <ul data-slot="sidebar-menu-sub" className="flex list-none flex-col gap-1 pl-8">
+        <ul data-slot="sidebar-menu-sub" className="flex list-none flex-col gap-1 ps-8">
           {children}
         </ul>
       </CollapsibleContent>

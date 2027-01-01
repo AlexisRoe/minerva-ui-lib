@@ -7,6 +7,7 @@ import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { compile } from 'tailwindcss'
 import { beforeAll, describe, expect, it } from 'vitest'
+import { cn } from '../src/lib/cn.ts'
 import { colors, radius, shadows, spacing, text } from '../src/lib/tokens.ts'
 
 const cssDir = resolve(dirname(fileURLToPath(import.meta.url)), '../css')
@@ -98,4 +99,50 @@ describe('styles.css under Tailwind', () => {
     expect(system).toBe(night)
     expect(css.match(/prefers-color-scheme/g)).toHaveLength(1)
   })
+})
+
+/*
+ * The components say `ps-3` where they said `pl-3` before 1.2.0. An app that passes `pl-4` still
+ * overrides it, as it always did: `cn` keeps both, and Tailwind writes the class with the fixed side
+ * later. From right to left, `pl-4` is another side than `ps-3`, and both count.
+ */
+describe('a class with a fixed side from an app', () => {
+  it.each([
+    ['ps-3', 'pl-4'],
+    ['pe-3', 'pr-4'],
+    ['ms-3', 'ml-4'],
+    ['ms-auto', 'ml-0'],
+    ['me-3', 'mr-4'],
+    ['start-3', 'left-4'],
+    ['end-3', 'right-4'],
+    ['border-s', 'border-l-0'],
+    ['border-e', 'border-r-0'],
+    ['pointer-coarse:pe-12', 'pointer-coarse:pr-4'],
+    ['sm:ps-3', 'sm:pl-4'],
+  ])('comes after ours: %s, then %s', (ours, theirs) => {
+    expect(cn(ours, theirs).split(' ')).toContain(theirs)
+    const css = build([ours, theirs])
+    const at = (name: string): number => css.search(new RegExp(`\\.${name.replace(':', '\\\\:')}\\s*\\{`))
+    expect(at(ours)).toBeGreaterThan(-1)
+    expect(at(theirs)).toBeGreaterThan(at(ours))
+  })
+
+  it.each([
+    ['ps-3', 'px-4'],
+    ['ps-3', 'p-4'],
+    ['ms-3', 'mx-4'],
+    ['start-3', 'inset-x-4'],
+    ['border-s', 'border-0'],
+    ['text-start', 'text-left'],
+  ])('replaces ours where it names both sides or the same thing: %s, then %s', (ours, theirs) => {
+    expect(cn(ours, theirs)).toBe(theirs)
+  })
+})
+
+it('sets no letter spacing in Arabic, Persian and Urdu, whose letters are joined', () => {
+  expect(build(['tracking-wide'])).toMatch(/:is\(:lang\(ar\), :lang\(fa\), :lang\(ur\)\)\s*\{\s*letter-spacing: 0 !important;/)
+})
+
+it('cuts a line of Arabic only at the sides, because its letters are higher than the line', () => {
+  expect(build(['truncate'])).toMatch(/:lang\(ur\)\)\.truncate\s*\{[^}]*overflow-x: clip !important;\s*overflow-y: visible !important;/)
 })

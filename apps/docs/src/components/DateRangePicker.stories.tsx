@@ -173,3 +173,6 @@ export const Phone = meta.story({
 
 /** The open calendar in the dark mode. */
 export const Dark = Open.extend({ globals: { ground: 'dark' } })
+
+/** The same on a page from right to left. */
+export const RightToLeft = Open.extend({ name: 'Right to left', tags: ['test-only'], globals: { direction: 'rtl' } })

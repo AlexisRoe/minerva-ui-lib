@@ -78,7 +78,7 @@ import {
 | Part | Renders | What it is for |
 | --- | --- | --- |
 | `SidebarProvider` | `<div>` | The frame of the app, as high as the window: a `Sidebar`, and a `SidebarInset` beside it. Every other part goes inside. |
-| `Sidebar` | `<div>`, or a `Drawer` | The column at the left, 240px wide, or 64px as a rail of icons. On a phone it is a drawer. |
+| `Sidebar` | `<div>`, or a `Drawer` | The column at the start, 240px wide, or 64px as a rail of icons. On a phone it is a drawer. |
 | `SidebarHeader` | `<div>` | The logo and the `SidebarTrigger`. Not in the drawer, which has its own title. |
 | `SidebarTopBar` | `<header>` | The logo and the `SidebarTrigger` above the content on a phone. Only there below 768px. |
 | `SidebarTrigger` | `<button>` | Opens and collapses the sidebar, or opens the drawer on a phone. It names itself: "Menu", "Open the sidebar" or "Collapse the sidebar". |
@@ -206,6 +206,7 @@ function Brand() {
 
 - Every entry needs an icon and a label. In the rail the icon is all that shows, and the label is its name.
 - Add both `SidebarTopBar` and `SidebarHeader`. Only one of them shows, and without the top bar phones have no way to the navigation.
+- It stands at the start of the line: on the right in a language [from right to left](../guides/i18n.md#languages-from-right-to-left).
 - Two levels, no more. A third belongs on the page, as `Tabs`.
 - Give the page one `<h1>` inside `SidebarInset`.
 

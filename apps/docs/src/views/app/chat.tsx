@@ -34,7 +34,7 @@ export function Lookup({ title, children }: { title: string; children: ReactNode
         <ChevronRightIcon className="transition-[rotate] duration-200 group-data-panel-open/lookup:rotate-90" />
       </CollapsibleTrigger>
       <CollapsibleContent>
-        <Text size="label" className="pl-6">
+        <Text size="label" className="ps-6">
           {children}
         </Text>
       </CollapsibleContent>
@@ -118,7 +118,7 @@ export function Conversation({
           <InputGroup className="rounded-xl shadow-card">
             <InputGroupTextarea aria-label="Your question" placeholder="Ask a follow-up..." value={text} onValueChange={setText} />
             <InputGroupAddon align="block-end">
-              <InputGroupButton size="icon-sm" aria-label="Dictate" className="ml-auto">
+              <InputGroupButton size="icon-sm" aria-label="Dictate" className="ms-auto">
                 <MicIcon />
               </InputGroupButton>
               <InputGroupButton type="submit" variant="primary" size="icon-sm" aria-label="Send">

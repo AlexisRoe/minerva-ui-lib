@@ -2,6 +2,7 @@ import { Select as SelectPrimitive } from '@base-ui/react/select'
 import { Check, ChevronDown, ChevronUp } from 'lucide-react'
 import type { ComponentProps, ReactElement, ReactNode } from 'react'
 import { cn, withClassName } from '../lib/cn.ts'
+import { usePart } from '../lib/direction.ts'
 import { nameClass } from '../lib/label.ts'
 
 /*
@@ -70,7 +71,7 @@ export function SelectTrigger({ className, children, ...props }: SelectTriggerPr
       data-slot="select-trigger"
       className={withClassName(
         cn(
-          'flex w-full min-w-0 cursor-pointer items-center justify-between gap-2 rounded-lg border border-input bg-card px-3 py-1.25 text-left',
+          'flex w-full min-w-0 cursor-pointer items-center justify-between gap-2 rounded-lg border border-input bg-card px-3 py-1.25 text-start',
           'font-body text-body font-normal text-card-foreground data-placeholder:text-muted-foreground',
           'min-h-6 pointer-coarse:min-h-11',
           'data-disabled:cursor-default data-disabled:opacity-50',
@@ -135,7 +136,7 @@ export function SelectContent({
   ...props
 }: SelectContentProps): ReactElement {
   return (
-    <SelectPrimitive.Portal>
+    <SelectPrimitive.Portal {...usePart()}>
       <SelectPrimitive.Positioner
         side={side}
         sideOffset={sideOffset}
@@ -192,7 +193,7 @@ export function SelectItem({ className, children, ...props }: SelectItemProps): 
       data-slot="select-item"
       className={withClassName(
         cn(
-          'relative flex w-full cursor-default items-center gap-2 rounded-md py-1.5 pr-8 pl-2 select-none pointer-coarse:min-h-11',
+          'relative flex w-full cursor-default items-center gap-2 rounded-md py-1.5 pe-8 ps-2 select-none pointer-coarse:min-h-11',
           'font-body text-body font-normal -outline-offset-2 data-highlighted:bg-accent data-highlighted:[--muted-foreground:var(--accent-foreground)] data-disabled:pointer-events-none data-disabled:opacity-50',
         ),
         className,
@@ -200,7 +201,7 @@ export function SelectItem({ className, children, ...props }: SelectItemProps): 
       {...props}
     >
       <SelectPrimitive.ItemText className="min-w-0 flex-1">{children}</SelectPrimitive.ItemText>
-      <SelectPrimitive.ItemIndicator className="absolute right-2 flex size-4 items-center justify-center">
+      <SelectPrimitive.ItemIndicator className="absolute end-2 flex size-4 items-center justify-center">
         <Check aria-hidden="true" focusable="false" strokeWidth={2} absoluteStrokeWidth className="size-4" />
       </SelectPrimitive.ItemIndicator>
     </SelectPrimitive.Item>

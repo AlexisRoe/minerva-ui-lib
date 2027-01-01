@@ -51,7 +51,7 @@ function Case(): ReactElement {
           <li
             key={name}
             aria-current={state === 'now' ? 'step' : undefined}
-            className="flex flex-col gap-2 border-border p-5 not-first:border-t sm:nth-2:border-t-0 sm:even:border-l xl:not-first:border-t-0 xl:not-first:border-l"
+            className="flex flex-col gap-2 border-border p-5 not-first:border-t sm:nth-2:border-t-0 sm:even:border-s xl:not-first:border-t-0 xl:not-first:border-s"
           >
             <span className="flex items-center gap-3">
               <span aria-hidden="true" className={`flex size-6 items-center justify-center font-mono text-caption ${numeral[state]}`}>

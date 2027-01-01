@@ -201,3 +201,6 @@ export const Dark = Open.extend({
     await waitFor(() => expect(screen.getByRole('dialog', { name: 'Choose a date' })).toBeVisible())
   },
 })
+
+/** The same on a page from right to left. */
+export const RightToLeft = Open.extend({ name: 'Right to left', tags: ['test-only'], globals: { direction: 'rtl' } })

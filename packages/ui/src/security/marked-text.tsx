@@ -44,6 +44,8 @@ function HiddenMarker({
       data-slot="untrusted-marker"
       data-name={name}
       title={label}
+      // Its letters are no part of the text, so they don't decide the direction of it.
+      dir="ltr"
       className="mx-px inline-block rounded-md bg-marker px-1 align-baseline font-body text-caption font-bold text-marker-foreground"
     >
       <span aria-hidden="true">{codePointLabel(char)}</span>

@@ -30,7 +30,7 @@ import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput, InputGr
   <InputGroup>
     <InputGroupTextarea name="question" />
     <InputGroupAddon align="block-end">
-      <InputGroupButton type="submit" variant="primary" size="icon-sm" aria-label="Send" className="ml-auto">
+      <InputGroupButton type="submit" variant="primary" size="icon-sm" aria-label="Send" className="ms-auto">
         <ArrowUpIcon />
       </InputGroupButton>
     </InputGroupAddon>
@@ -90,6 +90,7 @@ Focus and invalid show on the whole group, and come from the control and its `Fi
 
 1. Put the addons after the control in the code. `align` moves them, and Tab still reaches the text first.
 2. Limit a growing text with `className="max-h-60"` on `InputGroupTextarea`.
+3. With a fixed part of an address beside the text, such as `.example.com`, give the group `dir="ltr"`. An address reads from left to right in every language.
 
 ## What must stay as it is, and why?
 

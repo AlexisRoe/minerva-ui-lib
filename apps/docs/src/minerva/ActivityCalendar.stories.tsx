@@ -3,7 +3,7 @@ import { ActivityCalendar } from 'minerva-ui-lib/minerva/activity-calendar'
 import { useState } from 'react'
 import { expect, userEvent } from 'storybook/test'
 import preview from '../../.storybook/preview.tsx'
-import { expectMeasures, slot } from '../measure.ts'
+import { arrows, expectMeasures, slot } from '../measure.ts'
 
 const meta = preview.meta({
   title: 'Minerva/ActivityCalendar',
@@ -90,13 +90,14 @@ export const Keyboard = meta.story({
       </Card>
     )
   },
-  play: async ({ canvas }) => {
+  play: async ({ canvas, globals }) => {
+    const { next, previous } = arrows(globals)
     await expect(canvas.getByRole('status')).toHaveTextContent('This month: 22 reports')
     await userEvent.tab()
     await expect(canvas.getByRole('button', { name: 'December 1: 2 reports' })).toHaveFocus()
-    await userEvent.keyboard('{ArrowLeft}')
+    await userEvent.keyboard(previous)
     await expect(canvas.getByRole('button', { name: 'December 1: 2 reports' })).toHaveFocus()
-    await userEvent.keyboard('{ArrowDown}{ArrowRight}{ArrowRight}')
+    await userEvent.keyboard(`{ArrowDown}${next}${next}`)
     const tenth = canvas.getByRole('button', { name: 'December 10: 3 reports' })
     await expect(tenth).toHaveFocus()
     await userEvent.keyboard('{Enter}')
@@ -106,3 +107,6 @@ export const Keyboard = meta.story({
     await expect(document.body).toHaveFocus()
   },
 })
+
+/** The same on a page from right to left: the arrow keys go where they point. */
+export const KeyboardRightToLeft = Keyboard.extend({ name: 'Keyboard, right to left', tags: ['test-only'], globals: { direction: 'rtl' } })

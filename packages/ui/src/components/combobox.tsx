@@ -4,6 +4,7 @@ import type { ComponentProps, ReactElement } from 'react'
 import { useTranslation } from 'react-i18next'
 import { cn, withClassName } from '../lib/cn.ts'
 import { isComposing } from '../lib/composing.ts'
+import { usePart } from '../lib/direction.ts'
 import { nameClass } from '../lib/label.ts'
 
 /*
@@ -83,8 +84,8 @@ export function ComboboxInput({ className, showClear = false, onKeyDown, ...prop
       <ComboboxPrimitive.Input
         data-slot="combobox-input"
         className={cn(
-          'w-full min-w-0 rounded-lg border border-input bg-card py-1.25 pl-3',
-          showClear ? 'pr-18 pointer-coarse:pr-24' : 'pr-10 pointer-coarse:pr-12',
+          'w-full min-w-0 rounded-lg border border-input bg-card py-1.25 ps-3',
+          showClear ? 'pe-18 pointer-coarse:pe-24' : 'pe-10 pointer-coarse:pe-12',
           'font-body text-body font-normal text-card-foreground placeholder:text-muted-foreground',
           'min-h-6 pointer-coarse:min-h-11 data-disabled:opacity-50',
         )}
@@ -95,7 +96,7 @@ export function ComboboxInput({ className, showClear = false, onKeyDown, ...prop
           onKeyDown?.(event)
         }}
       />
-      <span className="absolute inset-y-0 right-1 flex items-center">
+      <span className="absolute inset-y-0 end-1 flex items-center">
         {showClear ? (
           <ComboboxPrimitive.Clear data-slot="combobox-clear" aria-label={t('combobox.clear')} className={iconButton}>
             <X aria-hidden="true" focusable="false" strokeWidth={2} absoluteStrokeWidth className="size-4" />
@@ -141,7 +142,7 @@ export function ComboboxContent({
   ...props
 }: ComboboxContentProps): ReactElement {
   return (
-    <ComboboxPrimitive.Portal>
+    <ComboboxPrimitive.Portal {...usePart()}>
       <ComboboxPrimitive.Positioner side={side} sideOffset={sideOffset} align={align} alignOffset={alignOffset} className="isolate z-50">
         <ComboboxPrimitive.Popup
           data-slot="combobox-content"
@@ -198,7 +199,7 @@ export function ComboboxItem({ className, children, ...props }: ComboboxItemProp
       data-slot="combobox-item"
       className={withClassName(
         cn(
-          'relative flex w-full cursor-default items-center gap-2 rounded-md py-1.5 pr-8 pl-2 select-none pointer-coarse:min-h-11',
+          'relative flex w-full cursor-default items-center gap-2 rounded-md py-1.5 pe-8 ps-2 select-none pointer-coarse:min-h-11',
           'font-body text-body font-normal data-disabled:pointer-events-none data-disabled:opacity-50',
           'outline-ring data-highlighted:bg-accent data-highlighted:[--muted-foreground:var(--accent-foreground)] data-highlighted:outline-2 data-highlighted:-outline-offset-2',
         ),
@@ -207,7 +208,7 @@ export function ComboboxItem({ className, children, ...props }: ComboboxItemProp
       {...props}
     >
       <span className="min-w-0 flex-1">{children}</span>
-      <ComboboxPrimitive.ItemIndicator className="absolute right-2 flex size-4 items-center justify-center">
+      <ComboboxPrimitive.ItemIndicator className="absolute end-2 flex size-4 items-center justify-center">
         <Check aria-hidden="true" focusable="false" strokeWidth={2} absoluteStrokeWidth className="size-4" />
       </ComboboxPrimitive.ItemIndicator>
     </ComboboxPrimitive.Item>

@@ -73,7 +73,7 @@ export const LongAnswer = meta.story({
         <MessageContent>
           <span className="sr-only">Assistant:</span>
           <Text>Twelve emails were reported this week:</Text>
-          <ul className="list-disc pl-5">
+          <ul className="list-disc ps-5">
             <li>Four were phishing, and are in quarantine.</li>
             <li>Eight were harmless.</li>
           </ul>
