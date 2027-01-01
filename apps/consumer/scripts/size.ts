@@ -28,16 +28,18 @@ const entries: Record<string, { code: string; budget: number; mustNotContain: st
   'providers-without-query': {
     code: "export { MinervaProviders } from 'minerva-ui-lib/app'\nexport { createI18n } from 'minerva-ui-lib/i18n'\n",
     // What an app without server data gets (ADR 0041). Raised from 57 KB by the owner, 26 December 2026,
-    // for the words of the new components.
-    budget: 60 * KB,
+    // for the words of the new components, and from 60 KB on 1 January 2027, for French, Dutch and
+    // Portuguese, with room for more languages and components. Measured 64.8 KB.
+    budget: 75 * KB,
     mustNotContain: ['dialog-content', 'QueryClient', 'RouterProvider', 'ScrollRestoration'],
   },
   providers: {
     code: "export { MinervaProviders } from 'minerva-ui-lib/app'\nexport { createI18n } from 'minerva-ui-lib/i18n'\nexport { createQueryClient, QueryProvider } from 'minerva-ui-lib/query'\n",
     // Raised from 45 KB by the owner, 23 December 2026 (ADR 0030), and from 62 KB on 24 December 2026,
     // for the library's words in German and Spanish. Raised from 64 KB on 26 December 2026, for the words
-    // of the new components.
-    budget: 68 * KB,
+    // of the new components, and from 68 KB on 1 January 2027, for French, Dutch and Portuguese, with room
+    // for more languages and components. Measured 73.4 KB.
+    budget: 85 * KB,
     mustNotContain: ['dialog-content', 'RouterProvider', 'ScrollRestoration'],
   },
 }

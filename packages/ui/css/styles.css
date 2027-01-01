@@ -249,6 +249,13 @@
     --alert-error-foreground: #C81E1E;
     --alert-suspicious: #F1E8FD;
     --alert-suspicious-foreground: #6B21C8;
+    --label-red: #F01C58;
+    --label-orange: #D06212;
+    --label-yellow: #928100;
+    --label-green: #3F9036;
+    --label-blue: #0A82D8;
+    --label-purple: #CE3CE9;
+    --label-gray: #737373;
     --secondary-on-card: #E6E6E6;
     --day-reports: #D9D9D9;
     --toggle-track: #898989;

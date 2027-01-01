@@ -1,6 +1,6 @@
 import { Badge } from 'minerva-ui-lib/components/badge'
 import { Button } from 'minerva-ui-lib/components/button'
-import { Table, TableHead, TableHeader, TableRow } from 'minerva-ui-lib/components/table'
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from 'minerva-ui-lib/components/table'
 import { UntrustedText } from 'minerva-ui-lib/security'
 import { expect, within } from 'storybook/test'
 import preview from '../../.storybook/preview.tsx'
@@ -50,6 +50,75 @@ export const States = meta.story({
     await expect(new Set(fills).size).toBe(5)
   },
 })
+
+/** A label that people name and colour themselves, such as in their own list of cases. The colour is the one they chose. */
+export const Labels = meta.story({
+  name: 'Labels people colour themselves',
+  render: () => (
+    <div className="flex flex-wrap gap-2.5">
+      <Badge color="red">Urgent</Badge>
+      <Badge color="orange">Parcels</Badge>
+      <Badge color="yellow">Ask Robin</Badge>
+      <Badge color="green">Training</Badge>
+      <Badge color="blue">Berlin</Badge>
+      <Badge color="purple">Finance</Badge>
+      <Badge color="gray">Newsletter</Badge>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const squares = [...canvasElement.querySelectorAll('[data-slot=badge-color]')]
+    await expect(new Set(squares.map((square) => getComputedStyle(square).backgroundColor)).size).toBe(7)
+    for (const square of squares) {
+      const { width, height } = square.getBoundingClientRect()
+      await expect([width, height]).toEqual([10, 10])
+    }
+  },
+})
+
+/** A label never looks like a state: the state is filled, the label has a small square. So both can stand in one row. */
+export const LabelsBesideStates = meta.story({
+  name: 'Labels beside states',
+  render: () => (
+    <Table aria-label="Labels beside states">
+      <TableHeader>
+        <TableRow>
+          <TableHead>Label</TableHead>
+          <TableHead>States</TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        {(['red', 'orange', 'yellow', 'green', 'blue', 'purple', 'gray'] as const).map((color) => (
+          <TableRow key={color}>
+            <TableCell>
+              <Badge color={color}>{color}</Badge>
+            </TableCell>
+            <TableCell>
+              <div className="flex flex-wrap gap-2.5">
+                <Badge variant="suspicious">Suspicious</Badge>
+                <Badge variant="warning">Waiting</Badge>
+                <Badge variant="error">Failed</Badge>
+                <Badge variant="success">Released</Badge>
+                <Badge variant="info">Checking</Badge>
+              </div>
+            </TableCell>
+          </TableRow>
+        ))}
+      </TableBody>
+    </Table>
+  ),
+  play: async ({ canvas, canvasElement }) => {
+    const fillOf = (element: Element): string => getComputedStyle(element).backgroundColor
+    const states = [...canvasElement.querySelectorAll('[data-slot=badge]:not([data-variant=outline])')].map(fillOf)
+    await expect(new Set(states).size).toBe(5)
+    for (const color of ['red', 'orange', 'yellow', 'green', 'blue', 'purple', 'gray']) {
+      const label = canvas.getByText(color)
+      await expect(fillOf(label)).toBe('rgba(0, 0, 0, 0)')
+      await expect(states).not.toContain(fillOf(label.firstElementChild as Element))
+    }
+  },
+})
+
+export const LabelsBesideStatesDark = LabelsBesideStates.extend({ name: 'Labels beside states, dark', globals: { ground: 'dark' } })
 
 /** Several badges on one thing. As a real list, screen readers say how many there are. */
 export const AsListItem = meta.story({
@@ -141,5 +210,21 @@ export const Untrusted = meta.story({
       await expect(getComputedStyle(text).textTransform).toBe('none')
       await expect(getComputedStyle(text).letterSpacing).toBe('normal')
     }
+  },
+})
+
+/** A label is typed by a person or comes from an import, so its word is untrusted too. */
+export const UntrustedLabel = meta.story({
+  name: 'A coloured label keeps its letters',
+  tags: ['test-only'],
+  render: () => (
+    <Badge color="red">
+      <UntrustedText text="paypaI.example.com" />
+    </Badge>
+  ),
+  play: async ({ canvas, canvasElement }) => {
+    await expect(getComputedStyle(canvasElement.querySelector('[data-slot=badge]') as Element).textTransform).toBe('uppercase')
+    await expect(getComputedStyle(canvas.getByText('paypaI.example.com')).textTransform).toBe('none')
+    await expect(getComputedStyle(canvas.getByText('paypaI.example.com')).letterSpacing).toBe('normal')
   },
 })

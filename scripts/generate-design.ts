@@ -47,7 +47,7 @@ export function frontMatter(): string {
     '# Format: https://github.com/google-labs-code/design.md',
     'version: alpha',
     'name: Minerva',
-    'description: Black on white, square and ruled. Strong type leads, and colour appears only when something has a state.',
+    'description: Black on white, square and ruled. Strong type leads, and colour appears only when something has a state, or in the small square of a label.',
     'omitted:',
     '  - section: components',
     '    reason: The code and the page of each component hold its measurements. The section Components says which one to use.',
