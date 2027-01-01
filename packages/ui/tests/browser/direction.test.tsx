@@ -16,6 +16,7 @@ import { toast } from 'minerva-ui-lib/components/toast'
 import { createI18n } from 'minerva-ui-lib/i18n'
 import { ArrowRightIcon, CheckIcon } from 'minerva-ui-lib/icons'
 import { ActivityCalendar } from 'minerva-ui-lib/minerva/activity-calendar'
+import { WeekCalendar } from 'minerva-ui-lib/minerva/week-calendar'
 import { UntrustedEmailAddress, UntrustedText, UntrustedUrl } from 'minerva-ui-lib/security'
 import type { ReactNode } from 'react'
 import { afterEach, describe, expect, it } from 'vitest'
@@ -179,7 +180,7 @@ describe('what moves and stands at a side', () => {
     )
     await expect.element(page.getByRole('dialog')).toBeVisible()
     const panel = box(page.getByRole('dialog').element())
-    expect(box(page.getByRole('button', { name: 'Close' }).element()).right).toBeLessThan(panel.left + panel.width / 2)
+    expect(box(page.getByRole('button', { name: 'إغلاق' }).element()).right).toBeLessThan(panel.left + panel.width / 2)
     expect(panel.left + panel.width / 2).toBeCloseTo(innerWidth / 2, 0)
   })
 
@@ -370,5 +371,31 @@ describe('hostile text on a page from right to left', () => {
   ])('ends an email address with %s with its domain', async (_name, address) => {
     const end = `@${DOMAIN}`
     expect((await look(<UntrustedEmailAddress address={address} />, 'ar')).slice(-end.length)).toBe(end)
+  })
+})
+
+describe('the words in Arabic', () => {
+  const title = (): HTMLElement => find('[data-slot="untrusted-text"]')
+
+  it.each([
+    ['ar', 'right'],
+    ['en', 'left'],
+  ])('puts the English title of a meeting at the side where a line starts: %s', async (language, side) => {
+    show(<WeekCalendar weekStart="2026-11-02" meetings={[{ id: '1', title: 'Standup', start: '2026-11-02T10:00', end: '2026-11-02T12:00' }]} />, language)
+    await expect.element(page.getByText('Standup').first()).toBeVisible()
+    expect(getComputedStyle(title()).textAlign).toBe(side)
+  })
+
+  it('has room for the names of the days on a phone', async () => {
+    show(
+      <div style={{ width: 240 }}>
+        <ActivityCalendar month="2026-12" totals={{}} />
+      </div>,
+    )
+    await expect.element(page.getByRole('table')).toBeVisible()
+    const names = [...document.querySelectorAll('[data-slot="activity-weekday"]')]
+    expect(names.map((name) => name.lastElementChild?.textContent).join(' ')).toBe('ن ث ر خ ج س ح')
+    expect(names[0]?.firstElementChild?.textContent).toBe('الاثنين')
+    for (const name of names) expect(name.scrollWidth).toBeLessThanOrEqual(name.clientWidth)
   })
 })

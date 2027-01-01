@@ -190,6 +190,22 @@ export const Portuguese = German.extend({
   },
 })
 
+/** The same in Arabic, from right to left. */
+export const Arabic = German.extend({
+  name: 'In Arabic',
+  tags: ['test-only'],
+  globals: { language: 'ar' },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await expect(canvas.getByRole('grid', { name: 'أكتوبر 2026' })).toBeVisible()
+    await expect(canvas.getByRole('button', { name: 'الأربعاء، 14 أكتوبر 2026، اليوم' })).toBeVisible()
+    // One letter to see, the whole name to hear.
+    const [first] = canvasElement.querySelectorAll('th')
+    await expect(first).toHaveAccessibleName('السبت')
+    await expect(first).toHaveTextContent('س')
+  },
+})
+
 /** The same period in the dark mode. */
 export const Dark = APeriod.extend({
   globals: { ground: 'dark' },

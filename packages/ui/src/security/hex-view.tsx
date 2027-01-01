@@ -6,7 +6,7 @@ import { Heading, type HeadingLevel } from '../components/heading.tsx'
 import { Input } from '../components/input.tsx'
 import { Spinner } from '../components/spinner.tsx'
 import { cn } from '../lib/cn.ts'
-import { localeOf } from '../lib/locale.ts'
+import { commaOf, localeOf } from '../lib/locale.ts'
 import { type HexViewRange, isInFile, sameRanges } from './hex-bytes.ts'
 import { bytesOf, failed, goTo, isBytes, lengthOf, openAt, parseOffset, type Reading, received, turned } from './hex-pages.ts'
 import { HexTable } from './hex-table.tsx'
@@ -306,7 +306,7 @@ export function HexView(props: HexViewProps): ReactElement {
             <UntrustedText text={fileName} />
           </Heading>
           <p data-slot="hex-view-size" className="font-body text-label text-muted-foreground first-letter:uppercase">
-            {[amount, range].filter(Boolean).join(', ')} {wanted && <Spinner className="align-middle" />}
+            {[amount, range].filter(Boolean).join(commaOf(localeOf(i18n.language)))} {wanted && <Spinner className="align-middle" />}
           </p>
         </div>
       </HexTable>
