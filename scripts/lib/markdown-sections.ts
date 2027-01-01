@@ -1,4 +1,5 @@
-/* Compares a filled-in Markdown template with the empty one. Used for pull requests and release notes. */
+/* Reads Markdown for the checks: its prose, and whether the sections of a template are filled in. */
+import { splitDocument } from './front-matter.ts'
 
 /** The text without HTML comments. A comment that never closes hides the rest, as on GitHub. */
 export function withoutComments(text: string): string {
@@ -11,6 +12,20 @@ export function withoutComments(text: string): string {
     })
     .join('')
 }
+
+const blank = (text: string): string => text.replace(/[^\n]/g, ' ')
+
+/** The page without its header, code blocks and comments. Every line stays where it was. */
+export function prose(text: string): string {
+  const { body } = splitDocument(text)
+  const visible = (blank(text.slice(0, text.length - body.length)) + body)
+    .replace(/^( *)(`{3,}|~{3,})[^\n]*\n[\s\S]*?^ *\2[^\n]*$/gm, blank)
+    .replace(/<!--[\s\S]*?-->/g, blank)
+  return withoutComments(visible)
+}
+
+/** The prose without `code` inside a sentence. */
+export const withoutInlineCode = (text: string): string => text.replace(/(`+)(?!`)[^\n]*?[^`\n]\1(?!`)/g, blank)
 
 /** The lines of each section, by heading. Only the template's own headings start a section. */
 function sections(text: string, headings: readonly string[]): Map<string, string[]> {
