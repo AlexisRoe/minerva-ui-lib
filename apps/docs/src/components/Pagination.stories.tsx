@@ -218,3 +218,36 @@ export const InSpanish = InGerman.extend({
     await expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(320)
   },
 })
+
+/** The same in French. */
+export const InFrench = InGerman.extend({
+  name: 'In French at 320px',
+  globals: { language: 'fr' },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('navigation', { name: 'Pagination' })).toBeVisible()
+    await expect(canvas.getByRole('link', { name: 'Aller à la page suivante' })).toBeVisible()
+    await expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(320)
+  },
+})
+
+/** The same in Dutch. */
+export const InDutch = InGerman.extend({
+  name: 'In Dutch at 320px',
+  globals: { language: 'nl' },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('navigation', { name: 'Paginering' })).toBeVisible()
+    await expect(canvas.getByRole('link', { name: 'Naar de volgende pagina' })).toBeVisible()
+    await expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(320)
+  },
+})
+
+/** The same in Portuguese. */
+export const InPortuguese = InGerman.extend({
+  name: 'In Portuguese at 320px',
+  globals: { language: 'pt' },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('navigation', { name: 'Paginação' })).toBeVisible()
+    await expect(canvas.getByRole('link', { name: 'Ir para a página seguinte' })).toBeVisible()
+    await expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(320)
+  },
+})
