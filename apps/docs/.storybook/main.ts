@@ -1,6 +1,7 @@
 import { fileURLToPath } from 'node:url'
 import { defineMain } from '@storybook/react-vite/node'
 import tailwindcss from '@tailwindcss/vite'
+import { documents } from './documents.ts'
 import { describeBuild, readBuild } from './version.ts'
 
 const src = fileURLToPath(new URL('../../../packages/ui/src/', import.meta.url))
@@ -46,7 +47,7 @@ export default defineMain({
   managerHead: (head) => `${head}<meta name="minerva-build" content="${describeBuild(readBuild())}">`,
   core: { disableTelemetry: true },
   async viteFinal(config) {
-    config.plugins = [...(config.plugins ?? []), tailwindcss()]
+    config.plugins = [...(config.plugins ?? []), documents(), tailwindcss()]
     // Stories import the public paths, as an app does. Here they resolve to the source, not dist.
     const alias = [
       { find: /^minerva-ui-lib\/(components|minerva)\/([\w-]+)$/, replacement: `${src}$1/$2.tsx` },
