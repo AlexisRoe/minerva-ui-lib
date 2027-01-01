@@ -233,7 +233,7 @@ export const uiDe: UiStrings = {
         rlm: 'Rechts-nach-links-Zeichen',
         alm: 'arabisches Richtungszeichen',
         zwsp: 'Leerzeichen ohne Breite',
-        zwnj: 'Trennzeichen ohne Breite',
+        zwnj: 'Nichtverbinder ohne Breite',
         zwj: 'Verbindungszeichen ohne Breite',
         wj: 'Wortverbinder',
         bom: 'geschütztes Leerzeichen ohne Breite',
