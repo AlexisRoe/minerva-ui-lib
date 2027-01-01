@@ -6,7 +6,7 @@ Run them from the root of the repository. `pnpm verify` runs all checks in the o
 | --- | --- |
 | `pnpm check` | Prerequisites for working on this repository |
 | `pnpm dev` | Starts Storybook at http://localhost:6099, with the components loaded from source |
-| `pnpm verify` | Everything CI runs: pins, the isolation of the calendar's package, generated files, links, contrast, types, lint, unused code, tests, builds, the files of the package, secrets, both CSP checks |
+| `pnpm verify` | Everything CI runs: pins, the isolation of the calendar's package, generated files, links, contrast, types, lint, unused code, tests, builds, the files of the package, secrets, both CSP checks, pictures of ten screens |
 | `pnpm check:pinned` | Fails on any version that is not exact |
 | `pnpm check:isolated` | Fails if a file other than `components/calendar.tsx` imports `react-day-picker`, or anything imports what it brings along ([ADR 0048](../adr/0048-react-day-picker-in-one-file.md)) |
 | `pnpm check:generated` | Fails if the generated CSS, token names, logo, props tables, manifest, tokens in `DESIGN.md`, app templates, default icons or fonts are stale |
@@ -19,6 +19,7 @@ Run them from the root of the repository. `pnpm verify` runs all checks in the o
 | `pnpm check:consumer` | Packs the package, installs it in `apps/consumer`, checks types, lint, tests, size budgets, and runs it under the full CSP in Chromium, Firefox and WebKit (run `pnpm build` first) |
 | `pnpm check:init` | Runs the documented commands in an empty folder, for both profiles and with npm, and checks the new app: types, lint, tests, build, `doctor`, and its CSP in Chromium (run `pnpm build` first) |
 | `pnpm check:docs-csp` | Serves the built Storybook with its `_headers` and fails on any CSP violation in Chromium, Firefox or WebKit, or if a story shown in the README is gone (run `pnpm build:docs` first). Locally, `CSP_ENGINES=chromium,webkit` leaves out Firefox if Playwright's build won't start; CI refuses it |
+| `pnpm check:pictures` | Compares ten screens of the built Storybook with `tests/pictures/`, pixel by pixel (run `pnpm build:docs` first). Only CI fails for a difference, because fonts look different on each system: elsewhere it tells you and passes. What differs lies in `picture-check/`. [Accept a new look](testing.md#accept-a-new-look) |
 | `pnpm check:release` | Fails if the version of the package has no complete release notes. With a tag, `pnpm check:release v1.2.3`, also if the two differ |
 | `pnpm prepare:release <folder>` | Collects the tested tarball, its checksum and the SBOM (run `pnpm verify` first). The release workflow uses it |
 | `pnpm check:pr` | Checks a pull request's title and description, from `PR_TITLE` and `PR_BODY` |
