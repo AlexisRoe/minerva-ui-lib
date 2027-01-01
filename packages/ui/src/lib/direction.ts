@@ -17,7 +17,7 @@ export const PartContext: Context<PartLanguage | undefined> = createContext<Part
 export const usePart = (): PartLanguage | undefined => use(PartContext)
 
 /**
- * Turns a drawing that points along the line, such as "next". Not Tailwind's `rtl:`, which also turns
- * what is inside `dir="ltr"` on a page from right to left.
+ * Turns a drawing that points along the line, such as "next". `--turn` comes from styles.css. Not
+ * Tailwind's `rtl:`, which also turns what is inside `dir="ltr"` on a page from right to left.
  */
-export const turned = '[&:dir(rtl)]:rotate-180'
+export const turned = 'rotate-(--turn)'

@@ -31,7 +31,7 @@ function LanguageSwitcher() {
 }
 ```
 
-More than about five languages? Use `Select`. The hook works below `MinervaProviders` with its `i18n`. `<html lang>` follows by itself.
+More than about five languages? Use `Select`. The hook works below `MinervaProviders` with its `i18n`. `<html lang>` and `<html dir>` follow by themselves.
 
 **To remember the choice,** keep it in a [store](../guides/stores.md) and give it to `createI18n`, which ignores a language the app doesn't have:
 

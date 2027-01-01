@@ -206,6 +206,7 @@ function Brand() {
 
 - Every entry needs an icon and a label. In the rail the icon is all that shows, and the label is its name.
 - Add both `SidebarTopBar` and `SidebarHeader`. Only one of them shows, and without the top bar phones have no way to the navigation.
+- It stands at the start of the line: on the right in a language [from right to left](../guides/i18n.md#languages-from-right-to-left).
 - Two levels, no more. A third belongs on the page, as `Tabs`.
 - Give the page one `<h1>` inside `SidebarInset`.
 

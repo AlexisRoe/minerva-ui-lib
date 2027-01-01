@@ -85,7 +85,7 @@ const stack = cn(
   "after:absolute after:top-full after:start-0 after:h-(--gap) after:w-full after:content-['']",
   // Comes in from below, and leaves the way it was swiped, or down.
   '[--below:translate(0,150%)]',
-  '[--aside:translate(150%,var(--expanded-y))] [&:dir(rtl)]:[--aside:translate(-150%,var(--expanded-y))]',
+  '[--out:calc(150%*var(--along,1))] [--aside:translate(var(--out),var(--expanded-y))]',
   'data-limited:opacity-0 data-ending-style:opacity-0',
   'data-starting-style:transform-(--below)',
   'data-ending-style:not-data-limited:transform-(--below)',

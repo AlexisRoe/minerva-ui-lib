@@ -20,6 +20,8 @@ const FIXED = [
   /translate-(?:x-)?(?:\d|\[|\(|full|px)[^\s'"`]*/,
   // Tailwind's own variants also match what is inside `dir="ltr"` on a page from right to left.
   /(?:rtl|ltr):[^\s'"`]+/,
+  // The build of an app rewrites `:dir()` to a list of languages. Use `--along` and `--turn` (styles.css).
+  /:dir\([^\s'"`]*/,
   // Inline styles.
   /(?:left|right|marginLeft|marginRight|paddingLeft|paddingRight|borderLeft|borderRight):(?=\s+[`'"\d])/,
 ]
@@ -49,13 +51,13 @@ const allowed: readonly { file: string; names: readonly string[]; why: string }[
   },
   {
     file: 'components/switch.tsx',
-    names: ['translate-x-4', '-translate-x-4'],
-    why: 'One for each direction.',
+    names: ['translate-x-[calc(1rem*var(--along,1))]'],
+    why: 'Multiplied with the direction.',
   },
   {
     file: 'minerva/week-calendar.tsx',
-    names: ['-translate-1/2', 'translate-x-1/2'],
-    why: 'One for each direction: the dot lies on the edge of the day.',
+    names: ['translate-x-[calc(-50%*var(--along,1))]'],
+    why: 'Multiplied with the direction: the dot lies on the edge of the day.',
   },
 ]
 
@@ -81,6 +83,7 @@ describe('fixed sides', () => {
       `'text-right'`,
       `'data-checked:translate-x-4'`,
       `'rtl:rotate-180'`,
+      `'[&:dir(rtl)]:flex-row'`,
       `style={{ left: \`\${share}%\` }}`,
       `'mr-[3px]'`,
     ])

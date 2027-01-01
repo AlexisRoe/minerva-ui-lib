@@ -22,7 +22,7 @@ export const OnPaper = meta.story({
   name: 'A part in Arabic',
   globals: { ground: 'light' },
   render: () => (
-    <div className="flex w-80 max-w-full flex-col gap-4">
+    <div className="flex w-72 flex-col gap-4">
       <Text>This is what people in Cairo receive:</Text>
       <Direction language="ar" className="flex flex-col items-start gap-4">
         <Alert variant="warning">
@@ -86,7 +86,7 @@ export const EnglishInside = meta.story({
 export const TextBlocks = meta.story({
   name: 'Text that decides for itself',
   render: () => (
-    <Card className="w-80 max-w-full">
+    <Card className="w-72">
       <CardContent className="flex flex-col gap-4">
         <Text dir="auto">الرجاء تحويل المبلغ اليوم.</Text>
         <Text dir="auto">Please send the amount today.</Text>

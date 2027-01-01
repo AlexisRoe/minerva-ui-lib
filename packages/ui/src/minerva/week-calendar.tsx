@@ -166,7 +166,8 @@ export function WeekCalendar({
         <span aria-hidden="true" className="w-0.5 shrink-0 self-stretch bg-current" />
         <span className="min-w-0 flex-1">
           {/* Link refuses an address that is no page of the app. Then nothing is underlined either. */}
-          <UntrustedText text={meeting.title} className="block truncate leading-4 in-[a]:underline in-[a]:underline-offset-2" />{' '}
+          {/* As wide as its words: it starts where the line of the page starts, and is cut at its own end. */}
+          <UntrustedText text={meeting.title} className="block w-fit max-w-full truncate leading-4 in-[a]:underline in-[a]:underline-offset-2" />{' '}
           <span data-slot="week-calendar-times" className={roomy ? 'block truncate text-caption' : 'sr-only'}>
             {times(item)}
             {current && `, ${t('weekCalendar.now')}`}
@@ -247,7 +248,7 @@ export function WeekCalendar({
                   className="absolute inset-x-0 h-0.5 -translate-y-1/2 bg-foreground"
                   style={{ top: from(minute) }}
                 >
-                  <span className="absolute top-1/2 start-0 size-2 -translate-1/2 [&:dir(rtl)]:translate-x-1/2 rounded-full bg-foreground" />
+                  <span className="absolute top-1/2 start-0 size-2 translate-x-[calc(-50%*var(--along,1))] -translate-y-1/2 rounded-full bg-foreground" />
                 </div>
               )}
               {placed.length === 0 ? (

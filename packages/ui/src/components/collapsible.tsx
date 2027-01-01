@@ -114,7 +114,7 @@ export function CollapsibleTrigger({ className, children, ...props }: Collapsibl
         strokeWidth={2}
         absoluteStrokeWidth
         aria-hidden="true"
-        className="my-0.5 size-4 shrink-0 transition-[rotate] duration-200 not-group-data-panel-open:[&:dir(rtl)]:rotate-180 group-data-panel-open:rotate-90"
+        className="my-0.5 size-4 shrink-0 transition-[rotate] duration-200 rotate-(--turn) group-data-panel-open:rotate-90"
       />
       {children}
     </CollapsiblePrimitive.Trigger>

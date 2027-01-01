@@ -114,13 +114,12 @@ export function DrawerOverlay({ className, ...props }: DrawerOverlayProps): Reac
   )
 }
 
-// Real sides of the screen: `start` and `end` are one of them by now. The grip stands at the inner edge.
+// Real sides of the screen: `start` and `end` are one of them by now.
 const sides: Record<Side, string> = {
   down: 'inset-x-0 bottom-0 max-h-[calc(100dvh-6rem)] flex-col rounded-t-xl data-starting-style:translate-y-full data-ending-style:translate-y-full',
   up: 'inset-x-0 top-0 max-h-[calc(100dvh-6rem)] flex-col-reverse rounded-b-xl data-starting-style:-translate-y-full data-ending-style:-translate-y-full',
-  left: 'inset-y-0 left-0 w-3/4 max-w-sm flex-row-reverse rounded-r-xl [&:dir(rtl)]:flex-row data-starting-style:-translate-x-full data-ending-style:-translate-x-full',
-  right:
-    'inset-y-0 right-0 w-3/4 max-w-sm flex-row rounded-l-xl [&:dir(rtl)]:flex-row-reverse data-starting-style:translate-x-full data-ending-style:translate-x-full',
+  left: 'inset-y-0 left-0 w-3/4 max-w-sm rounded-r-xl data-starting-style:-translate-x-full data-ending-style:-translate-x-full',
+  right: 'inset-y-0 right-0 w-3/4 max-w-sm rounded-l-xl data-starting-style:translate-x-full data-ending-style:translate-x-full',
 }
 
 /** Every prop of `<div>`, and these. */
@@ -138,6 +137,7 @@ export type DrawerContentProps = ComponentProps<typeof DrawerPrimitive.Popup> & 
  */
 export function DrawerContent({ className, children, showCloseButton = true, ...props }: DrawerContentProps): ReactElement {
   const { swipeDirection, showSwipeHandle } = use(DrawerContext)
+  const rtl = useDirection() === 'rtl'
   const title = useRef(false)
   const vertical = swipeDirection === 'down' || swipeDirection === 'up'
   return (
@@ -155,6 +155,8 @@ export function DrawerContent({ className, children, showCloseButton = true, ...
               // Follows the finger; the slide in and out sets `translate`, so the two don't clash.
               'transform-[translate3d(var(--drawer-swipe-movement-x,0px),var(--drawer-swipe-movement-y,0px),0)] transition-[translate,transform] duration-200 data-swiping:duration-0',
               sides[swipeDirection],
+              // The grip comes first, and stands at the edge towards the page.
+              !vertical && ((swipeDirection === 'left') === rtl ? 'flex-row' : 'flex-row-reverse'),
             ),
             className,
           )}

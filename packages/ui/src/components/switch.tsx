@@ -59,7 +59,7 @@ export function Switch({ className, ...props }: SwitchProps): ReactElement {
     <SwitchPrimitive.Root data-slot="switch" className={withClassName(switchClasses, className)} {...props}>
       <SwitchPrimitive.Thumb
         data-slot="switch-thumb"
-        className="size-4 bg-card transition-[translate] duration-120 data-checked:translate-x-4 [&:dir(rtl)]:data-checked:-translate-x-4"
+        className="size-4 bg-card transition-[translate] duration-120 data-checked:translate-x-[calc(1rem*var(--along,1))]"
       />
     </SwitchPrimitive.Root>
   )

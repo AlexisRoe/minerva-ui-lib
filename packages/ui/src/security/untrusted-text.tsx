@@ -55,8 +55,8 @@ export function UntrustedText(props: UntrustedTextProps): ReactElement {
       </bdi>
       {short.truncated && (
         <>
-          <span aria-hidden="true">…</span>{' '}
-          <span data-slot="untrusted-text-truncated" className="font-body text-caption text-muted-foreground">
+          <span aria-hidden="true">…</span> {/* Our words, in the language of the page, inside a text that may run the other way. */}
+          <span dir="auto" data-slot="untrusted-text-truncated" className="font-body text-caption text-muted-foreground">
             {t('security.truncated', { shown: short.shown, total: short.total })}
           </span>
         </>

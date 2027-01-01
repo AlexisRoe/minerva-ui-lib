@@ -200,7 +200,11 @@ describe('what moves and stands at a side', () => {
     await expect.element(page.getByText('Saved')).toBeVisible()
     const item = find('[data-slot=toast]')
     expect(box(item).left).toBeCloseTo(16, 0)
-    expect(getComputedStyle(item).getPropertyValue('--aside')).toContain('-150%')
+    const probe = item.appendChild(document.createElement('div'))
+    probe.style.width = '100px'
+    probe.style.transform = 'var(--aside)'
+    expect(new DOMMatrix(getComputedStyle(probe).transform).m41).toBe(-150)
+    probe.remove()
     toast.close(id)
   })
 

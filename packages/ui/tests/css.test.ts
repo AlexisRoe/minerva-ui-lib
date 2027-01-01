@@ -142,3 +142,7 @@ describe('a class with a fixed side from an app', () => {
 it('sets no letter spacing in Arabic, Persian and Urdu, whose letters are joined', () => {
   expect(build(['tracking-wide'])).toMatch(/:is\(:lang\(ar\), :lang\(fa\), :lang\(ur\)\)\s*\{\s*letter-spacing: 0 !important;/)
 })
+
+it('cuts a line of Arabic only at the sides, because its letters are higher than the line', () => {
+  expect(build(['truncate'])).toMatch(/:lang\(ur\)\)\.truncate\s*\{[^}]*overflow-x: clip !important;\s*overflow-y: visible !important;/)
+})

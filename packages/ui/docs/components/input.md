@@ -51,6 +51,7 @@ Text is 16px, so mobile browsers do not zoom in. The field is a card-coloured bo
 
 1. Set `type`, `autoComplete` and `inputMode` for the content.
 2. Set the width with `className`: `className="max-w-xs"`.
+3. The text starts where the page starts, and an email address, web address or phone number always at the left. For a name in any language, add [`dir="auto"`](../guides/i18n.md#text-that-people-wrote).
 
 ## What must stay as it is, and why?
 

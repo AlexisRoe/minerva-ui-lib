@@ -25,7 +25,7 @@ function Fields() {
     >
       <Field>
         <FieldLabel>Company domain</FieldLabel>
-        <InputGroup>
+        <InputGroup dir="ltr">
           <InputGroupInput name="domain" />
           <InputGroupAddon>
             <GlobeIcon />
@@ -63,7 +63,7 @@ export const OnPaper = meta.story({
     <div className="w-72 rounded-xl bg-card p-4 shadow-card">
       <Field>
         <FieldLabel>Company domain</FieldLabel>
-        <InputGroup>
+        <InputGroup dir="ltr">
           <InputGroupInput name="domain" />
           <InputGroupAddon>
             <GlobeIcon />
@@ -213,7 +213,7 @@ export const Invalid = meta.story({
     <div className="w-72 rounded-xl bg-card p-4 shadow-card">
       <Field invalid>
         <FieldLabel>Company domain</FieldLabel>
-        <InputGroup>
+        <InputGroup dir="ltr">
           <InputGroupInput name="domain" />
           <InputGroupAddon>
             <GlobeIcon />
@@ -242,7 +242,7 @@ export const Disabled = meta.story({
     <div className="w-72 rounded-xl bg-card p-4 shadow-card">
       <Field disabled>
         <FieldLabel>Company domain</FieldLabel>
-        <InputGroup>
+        <InputGroup dir="ltr">
           <InputGroupInput name="domain" />
           <InputGroupAddon>
             <GlobeIcon />

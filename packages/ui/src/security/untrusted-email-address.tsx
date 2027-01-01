@@ -1,7 +1,7 @@
 import type { ComponentProps, ReactElement } from 'react'
 import { useTranslation } from 'react-i18next'
 import { cn } from '../lib/cn.ts'
-import { cutNote, shorten, shortenDomain } from './characters.ts'
+import { cutNote, directionOf, shorten, shortenDomain } from './characters.ts'
 import { analyseEmailAddress } from './email-address.ts'
 import { MarkedText } from './marked-text.tsx'
 import { Note } from './note.tsx'
@@ -44,7 +44,7 @@ export function UntrustedEmailAddress(props: UntrustedEmailAddressProps): ReactE
   const { local, domain, punycode } = analyseEmailAddress(typeof address === 'string' ? address : String(address ?? ''))
   const short = shorten(local, maxLength)
   // Not in the isolate: at the end of an Arabic name it would stand at the left, away from the domain.
-  const sign = short.truncated ? undefined : /[@\uFF20\uFE6B]$/.exec(short.text)?.[0]
+  const sign = short.truncated || directionOf(short.text) !== 'rtl' ? undefined : /[@\uFF20\uFE6B]$/.exec(short.text)?.[0]
   const shortDomain = shortenDomain(domain)
   const cut = cutNote([short, shortDomain])
   return (
