@@ -63,6 +63,15 @@ describe('readDay', () => {
     ['31.04.2026', { month: '2026-04', days: 30 }],
   ])('says how long the month is: %s', (text, rest) => expect(readDay(text, 'de')).toEqual({ problem: 'impossible', ...rest }))
 
+  it.each([
+    ['ar', '٠١/١٠/٢٠٢٦'],
+    ['ar-EG', '١/١٠/٢٠٢٦'],
+    ['ar', '2026-10-01'],
+    ['fa', '۲۰۲۶/۱۰/۰۱'],
+    // As `Intl` writes it, with invisible marks for the direction.
+    ['ar', '1\u200f/10\u200f/2026'],
+  ])('reads the digits of an Arabic or Persian keyboard: %s, %s', (language, text) => expect(readDay(text, language)).toEqual({ day: '2026-10-01' }))
+
   it('reads the leap day', () => expect(readDay('29.02.2024', 'de')).toEqual({ day: '2024-02-29' }))
 })
 

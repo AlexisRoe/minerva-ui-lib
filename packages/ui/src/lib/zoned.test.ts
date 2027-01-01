@@ -65,6 +65,9 @@ describe('readTime', () => {
     ['en', '2 PM', '14:00'],
     ['en', '12:00 AM', '00:00'],
     ['en', '12:15 PM', '12:15'],
+    ['ar', '2:30 م', '14:30'],
+    ['ar', '٢:٣٠ م', '14:30'],
+    ['ar', '١٢:٠٠ ص', '00:00'],
     // More than twelve can mean one thing only.
     ['en', '14:30', '14:30'],
     ['en', '00:30', '00:30'],
@@ -80,7 +83,7 @@ describe('readTime', () => {
 describe('on the screen', () => {
   it('writes the time as the language does, and can read it again', () => {
     expect([formatTime('14:30', 'de'), formatTime('14:30', 'en'), formatTime('09:05', 'de')]).toEqual(['14:30', '2:30 PM', '09:05'])
-    for (const language of ['de', 'en', 'es', 'en-GB', 'es-US'])
+    for (const language of ['de', 'en', 'es', 'en-GB', 'es-US', 'ar', 'ar-EG', 'ar-MA'])
       for (const time of ['00:00', '09:05', '12:00', '23:59']) expect(readTime(formatTime(time, language), language)).toEqual({ time })
   })
 

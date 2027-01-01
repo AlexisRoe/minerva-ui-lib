@@ -1,5 +1,6 @@
 import { type BackendModule, createInstance, type i18n, type ResourceLanguage } from 'i18next'
 import { localeOf } from '../lib/locale.ts'
+import { uiAr } from './ui.ar.ts'
 import { uiDe } from './ui.de.ts'
 import { type UiStrings, uiEn } from './ui.en.ts'
 import { uiEs } from './ui.es.ts'
@@ -12,6 +13,7 @@ export type { UiStrings } from './ui.en.ts'
 
 /** The library's strings per language. Languages without an entry fall back to English. */
 const uiStrings: ReadonlyMap<string, UiStrings> = new Map<string, UiStrings>([
+  ['ar', uiAr],
   ['en', uiEn],
   ['de', uiDe],
   ['es', uiEs],

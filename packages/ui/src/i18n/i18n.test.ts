@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
 import { createI18n } from './index.ts'
+import { uiAr } from './ui.ar.ts'
 import { uiDe } from './ui.de.ts'
 import { uiEn } from './ui.en.ts'
 import { uiEs } from './ui.es.ts'
@@ -18,6 +19,7 @@ const placeholders = (text: string | undefined): string[] => [...(text ?? '').ma
 
 describe('the strings of the library', () => {
   it.each([
+    ['ar', uiAr],
     ['de', uiDe],
     ['es', uiEs],
     ['fr', uiFr],
@@ -26,13 +28,13 @@ describe('the strings of the library', () => {
   ])('have the same keys and placeholders in %s as in English', (_language, strings) => {
     const english = flat(uiEn)
     const translated = flat(strings)
-    // A language may need more plural forms than English, such as `reports_many` in Spanish.
+    // A language may need more plural forms than English, such as `reports_many` in Spanish, or `chosen_zero` in Arabic.
     for (const [key, text] of english) {
       expect(translated.get(key)?.trim(), key).toBeTruthy()
       expect(placeholders(translated.get(key)), key).toEqual(placeholders(text))
     }
     const extra = [...translated.keys()].filter((key) => !english.has(key))
-    expect(extra.every((key) => /_(few|many|two)$/.test(key))).toBe(true)
+    expect(extra.every((key) => /_(zero|few|many|two)$/.test(key))).toBe(true)
   })
 
   it.each([
@@ -52,6 +54,25 @@ describe('the strings of the library', () => {
     const onMissingKey = vi.fn()
     const i18n = createI18n({ languages: ['es'], fallback: 'es', onMissingKey })
     expect(i18n.t('activityCalendar.reports', { ns: 'ui', count: 1_000_000 })).toBe('1000000 avisos')
+    expect(onMissingKey).not.toHaveBeenCalled()
+  })
+
+  it('has all six plural forms in Arabic', () => {
+    const onMissingKey = vi.fn()
+    const i18n = createI18n({ languages: ['ar'], fallback: 'ar', onMissingKey })
+    const counted = (key: string): string[] => [0, 1, 2, 3, 10, 11, 99, 100, 102].map((count) => i18n.t(key, { ns: 'ui', count }))
+    expect(counted('activityCalendar.reports')).toEqual([
+      'لا توجد بلاغات',
+      '1 بلاغ',
+      'بلاغان',
+      '3 بلاغات',
+      '10 بلاغات',
+      '11 بلاغًا',
+      '99 بلاغًا',
+      '100 بلاغ',
+      '102 بلاغ',
+    ])
+    expect(new Set(counted('security.hex.chosen')).size).toBe(9)
     expect(onMissingKey).not.toHaveBeenCalled()
   })
 
@@ -76,7 +97,7 @@ describe('the strings of the library', () => {
     ['de-AT', 'Schließen'],
     ['en-GB', 'Close'],
     // Not translated yet.
-    ['ar', 'Close'],
+    ['sv', 'Close'],
     ['zh', 'Close'],
   ])('are found for the language of an app: %s', (language, close) => {
     const i18n = createI18n({ languages: [language], fallback: language })

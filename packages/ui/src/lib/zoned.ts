@@ -3,7 +3,7 @@
  * format of Temporal). It has the zone, and also its distance to UTC: when the clocks go back, an
  * hour comes twice, and only the distance tells which one is meant.
  */
-import { isDay } from './dates.ts'
+import { isDay, plainDigits } from './dates.ts'
 
 const MINUTE = 60_000
 const DAY = 86_400_000
@@ -79,7 +79,7 @@ export type TimeProblem = 'time' | 'halfDay'
 
 /** Reads a time that somebody typed. Where the language has AM and PM, a time that could be both is a problem. */
 export function readTime(text: string, language: string): { time: string } | { problem: TimeProblem } {
-  const [, hours = '', minutes, mark = ''] = /^(\d{1,2})(?:[:.](\d\d))?\s*([\p{L}\s.]*)$/u.exec(text.trim()) ?? []
+  const [, hours = '', minutes, mark = ''] = /^(\d{1,2})(?:[:.](\d\d))?\s*([\p{L}\s.]*)$/u.exec(plainDigits(text).trim()) ?? []
   if (hours === '' || Number(minutes ?? 0) > 59 || (minutes === undefined && mark === '')) return { problem: 'time' }
   const format = clock(language)
   const twelve = format.resolvedOptions().hour12 === true
