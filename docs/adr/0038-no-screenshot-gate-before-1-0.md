@@ -5,7 +5,7 @@ title: 0038. No screenshot test of the stories before an app uses the library
 
 # 0038. No screenshot test of the stories before an app uses the library
 
-- **Status:** Accepted. The date of the review is changed by [0058](0058-no-picture-comparison-in-1-0.md)
+- **Status:** The pictures: replaced by [0061](0061-compare-ten-screens-in-ci.md), after [0058](0058-no-picture-comparison-in-1-0.md) changed the date of the review. The size budgets: accepted
 - **Date:** 2026-12-24
 - **Decided by:** Owner, 24 December 2026
 - **Related:** spec sections 3, 12 and 14 (Phase 8), `docs/guides/testing.md`

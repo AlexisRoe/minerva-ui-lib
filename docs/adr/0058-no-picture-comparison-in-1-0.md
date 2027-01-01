@@ -1,11 +1,13 @@
 ---
 type: Decision Record
 title: 0058. Version 1.0.0 comes without a comparison of pictures
+status: deprecated
+superseded_by: 0061-compare-ten-screens-in-ci.md
 ---
 
 # 0058. Version 1.0.0 comes without a comparison of pictures
 
-- **Status:** Accepted
+- **Status:** Replaced by [0061](0061-compare-ten-screens-in-ci.md)
 - **Date:** 2026-12-26
 - **Decided by:** The owner, 26 December 2026
 - **Related:** changes the review date of [0038](0038-no-screenshot-gate-before-1-0.md), [#127](https://github.com/AlexisRoe/minerva-ui-lib/issues/127), [#152](https://github.com/AlexisRoe/minerva-ui-lib/issues/152), spec section 12

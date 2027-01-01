@@ -19,6 +19,7 @@ import { Popover, PopoverContent, PopoverTrigger } from '../components/popover.t
 import { useMediaQuery } from '../hooks/use-media-query.ts'
 import { CalendarIcon } from '../icons/index.tsx'
 import { checkDay, type DayLimits, type DayProblem, dayInSentence, formatDay, inOrder, longMonth, readDay, todayIn } from './dates.ts'
+import { localeOf } from './locale.ts'
 
 /*
  * Shared by DatePicker, DateRangePicker and DateTimePicker: a text that people type, its
@@ -102,7 +103,7 @@ export function checkText(text: string, language: string, limits: DayLimits): { 
 /** Says in words what is wrong with a typed date, and how to write it. */
 export function useDateWords(): { placeholder: string; explain: (text: string, problem: DayProblem, limits: DayLimits, today: string) => string } {
   const { t, i18n } = useTranslation('ui')
-  const language = i18n.language
+  const language = localeOf(i18n.language)
   const placeholder = inOrder({ day: t('datePicker.day'), month: t('datePicker.month'), year: t('datePicker.year') }, language)
   return {
     placeholder,

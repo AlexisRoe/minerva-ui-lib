@@ -58,7 +58,7 @@ First ask whether CSS, React itself or a component can do it. A hook that one ap
 2. A new value needs a decision by the owner. Not decided yet: take the closest token and add a row to [OPEN-QUESTIONS.md](../design/OPEN-QUESTIONS.md).
 3. A new token needs a role in words, and its pairs in `contrastPairs`.
 
-**Run:** `pnpm generate`, `pnpm check:contrast`, then `pnpm build:docs && pnpm screenshots`, and look at the pictures.
+**Run:** `pnpm generate`, `pnpm check:contrast`, then `pnpm build:docs && pnpm screenshots`, and look at the pictures. CI then fails at the screens that changed: [accept the new look](testing.md#accept-a-new-look).
 **Proof:** the output of the contrast check, and a picture before and after.
 
 Take an existing token before you add one: two names for the same value are one too many.
@@ -78,9 +78,9 @@ The app icons, such as the one in the browser tab, are something else: `pnpm ico
 
 ## Add a language
 
-1. `src/i18n/ui.<language>.ts`: copy `ui.en.ts`, type it as `UiStrings`, and translate. A missing key is then a type error. Some languages need more plural forms than English.
+1. `src/i18n/ui.<language>.ts`: copy `ui.en.ts`, type it as `UiStrings`, and translate. A missing key is then a type error. Some languages need more plural forms than English: take `UiStringsWithMany` for one with a form for millions.
 2. `src/i18n/index.ts`: add it to `uiStrings`.
-3. `docs/guides/i18n.md`: list it.
+3. `docs/guides/i18n.md`: list it. Does the browser take the code for another country's, as `pt` for Brazil? Then `src/lib/locale.ts` names the right one.
 4. `apps/docs/.storybook/languages.ts`: add it to the switch in the toolbar.
 5. A test that a component shows the new words.
 

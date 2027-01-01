@@ -3,6 +3,9 @@ import { createI18n } from './index.ts'
 import { uiDe } from './ui.de.ts'
 import { uiEn } from './ui.en.ts'
 import { uiEs } from './ui.es.ts'
+import { uiFr } from './ui.fr.ts'
+import { uiNl } from './ui.nl.ts'
+import { uiPt } from './ui.pt.ts'
 
 /** Every text of a language by its key, such as `overlay.close`. */
 function flat(strings: object, prefix = ''): Map<string, string> {
@@ -11,12 +14,15 @@ function flat(strings: object, prefix = ''): Map<string, string> {
   )
 }
 
-const placeholders = (text: string | undefined): string[] => [...(text ?? '').matchAll(/\{\{(\w+)\}\}/g)].map(([, name]) => name ?? '').sort()
+const placeholders = (text: string | undefined): string[] => [...(text ?? '').matchAll(/\{\{(.+?)\}\}/g)].map(([, name]) => name ?? '').sort()
 
 describe('the strings of the library', () => {
   it.each([
     ['de', uiDe],
     ['es', uiEs],
+    ['fr', uiFr],
+    ['nl', uiNl],
+    ['pt', uiPt],
   ])('have the same keys and placeholders in %s as in English', (_language, strings) => {
     const english = flat(uiEn)
     const translated = flat(strings)
@@ -32,6 +38,9 @@ describe('the strings of the library', () => {
   it.each([
     ['de', 'Schließen', '1 Meldung', '2 Meldungen'],
     ['es', 'Cerrar', '1 aviso', '2 avisos'],
+    ['fr', 'Fermer', '1 signalement', '2 signalements'],
+    ['nl', 'Sluiten', '1 melding', '2 meldingen'],
+    ['pt', 'Fechar', '1 denúncia', '2 denúncias'],
   ])('are used in an app in %s, plurals included', (language, close, one, two) => {
     const i18n = createI18n({ languages: ['en', language], fallback: 'en', language })
     expect(i18n.t('overlay.close', { ns: 'ui' })).toBe(close)
@@ -44,6 +53,35 @@ describe('the strings of the library', () => {
     const i18n = createI18n({ languages: ['es'], fallback: 'es', onMissingKey })
     expect(i18n.t('activityCalendar.reports', { ns: 'ui', count: 1_000_000 })).toBe('1000000 avisos')
     expect(onMissingKey).not.toHaveBeenCalled()
+  })
+
+  // French counts 0 as singular, and European Portuguese does not. The spaces are those of Intl.
+  it.each([
+    ['es', '0 bytes elegidos', '1 byte elegido', '1.000.000 bytes elegidos'],
+    ['fr', '0 octet choisi', '1 octet choisi', '1\u202f000\u202f000 octets choisis'],
+    ['nl', '0 bytes gekozen', '1 byte gekozen', '1.000.000 bytes gekozen'],
+    ['pt', '0 bytes escolhidos', '1 byte escolhido', '1\u00a0000\u00a0000 bytes escolhidos'],
+    ['pt-PT', '0 bytes escolhidos', '1 byte escolhido', '1\u00a0000\u00a0000 bytes escolhidos'],
+  ])('count nothing, one and a million in %s', (language, none, one, million) => {
+    const onMissingKey = vi.fn()
+    const i18n = createI18n({ languages: [language], fallback: language, onMissingKey })
+    const counted = [0, 1, 1_000_000].map((count) => i18n.t('security.hex.chosen', { ns: 'ui', count }))
+    expect(counted).toEqual([none, one, million])
+    expect(onMissingKey).not.toHaveBeenCalled()
+  })
+
+  it.each([
+    ['pt-PT', 'Fechar'],
+    ['fr-CA', 'Fermer'],
+    ['de-AT', 'Schließen'],
+    ['en-GB', 'Close'],
+    // Not translated yet.
+    ['ar', 'Close'],
+    ['zh', 'Close'],
+  ])('are found for the language of an app: %s', (language, close) => {
+    const i18n = createI18n({ languages: [language], fallback: language })
+    expect(i18n.t('overlay.close', { ns: 'ui' })).toBe(close)
+    expect(i18n.language).toBe(language)
   })
 })
 
@@ -65,8 +103,8 @@ describe('createI18n', () => {
   it('falls back for an unsupported language and for library strings not yet translated', () => {
     const i18n = createI18n({ languages: ['en', 'de'], fallback: 'en', language: 'fr' })
     expect(['en', 'de']).toContain(i18n.language)
-    const nl = createI18n({ languages: ['en', 'nl'], fallback: 'en', language: 'nl' })
-    expect(nl.t('field.errorPrefix', { ns: 'ui' })).toBe(uiEn.field.errorPrefix)
+    const sv = createI18n({ languages: ['en', 'sv'], fallback: 'en', language: 'sv' })
+    expect(sv.t('field.errorPrefix', { ns: 'ui' })).toBe(uiEn.field.errorPrefix)
   })
 
   it('reports missing keys, so tests can fail on them', () => {
@@ -88,6 +126,37 @@ describe('createI18n', () => {
     vi.stubGlobal('navigator', { languages })
     expect(createI18n({ languages: ['en', 'de'], fallback: 'en' }).language).toBe(expected)
     vi.unstubAllGlobals()
+  })
+
+  it.each([
+    [['fr-CA', 'en'], 'fr'],
+    [['nl-BE'], 'nl'],
+    [['pt-BR'], 'pt'],
+    [['zh-CN'], 'en'],
+  ])('starts in the language of the library for a browser set to %j', (languages, expected) => {
+    vi.stubGlobal('navigator', { languages })
+    expect(createI18n({ languages: ['en', 'fr', 'nl', 'pt'], fallback: 'en' }).language).toBe(expected)
+    vi.unstubAllGlobals()
+  })
+
+  it('writes the texts of the app for Portugal when the language is pt', () => {
+    const app = {
+      total: '{{value, number}}',
+      day: '{{value, datetime}}',
+      mails_one: '{{count}} mensagem',
+      mails_other: '{{count}} mensagens',
+      mails_many: '{{count}} de mensagens',
+    }
+    const i18n = createI18n({ languages: ['en', 'pt'], fallback: 'en', language: 'en', resources: { en: { app }, pt: { app } } })
+    expect(i18n.t('total', { value: 1_234_567.5 })).toBe('1,234,567.5')
+    void i18n.changeLanguage('pt')
+    const number = new Intl.NumberFormat('pt-PT').format(1_234_567.5)
+    expect(number).not.toBe(new Intl.NumberFormat('pt').format(1_234_567.5))
+    expect(i18n.t('total', { value: 1_234_567.5 })).toBe(number)
+    expect(i18n.getFixedT('pt')('total', { value: 1_234_567.5 })).toBe(number)
+    expect(i18n.t('mails', { count: 0 })).toBe('0 mensagens')
+    // The app still reads the code it gave.
+    expect(i18n.language).toBe('pt')
   })
 
   describe('with a language loaded on demand', () => {

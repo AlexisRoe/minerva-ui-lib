@@ -28,6 +28,7 @@ The version and CI's container image must match ([ADR 0027](adr/0027-playwright-
 1. Change `playwright` in `pnpm-workspace.yaml` and in `apps/consumer/package.json`. Update both lockfiles.
 2. Change the tag **and** the `sha256` digest in `ci.yml`, `stories.yml` and `release.yml` in `.github/workflows/`.
 3. `pnpm exec playwright install chromium firefox webkit`
+4. A new Chromium may draw text a little differently, and CI then fails at the pictures. Look at them, and [accept them](guides/testing.md#accept-a-new-look).
 
 If Playwright's Firefox does not start on your macOS, leave it out locally: `CSP_ENGINES=chromium,webkit pnpm verify`. CI always runs all three.
 
@@ -49,7 +50,7 @@ It scans every commit for secrets. Dependabot does not see it, because `security
 | Logo | The owner replaces the files in `packages/ui/assets/logo/` | `pnpm generate` |
 | Fonts | `tools/fonts/settings.ts` | `pnpm fonts` ([ADR 0020](adr/0020-font-subsetting-in-a-separate-project.md)) |
 
-Commit the generated files. If the look changes, also run `pnpm build:docs && pnpm screenshots`, and look at the pictures before you commit them.
+Commit the generated files. If the look changes, also run `pnpm build:docs && pnpm screenshots`, and look at the pictures before you commit them. CI compares ten screens of its own: [accept a new look](guides/testing.md#accept-a-new-look).
 
 ## The documentation site
 
@@ -70,4 +71,5 @@ Tags are never moved or deleted. Release the next patch version, as described in
 | Workflows | A newer rule in zizmor's data | Fix the workflow. Don't silence the rule |
 | Secrets in the commits | A key was committed. Removing it later does not help, because the commit stays public | **Make the key invalid first**, where it was issued. Then tell the owner, who decides about the commit. If it is an invented key, put it together when the test runs, as `biome-preset.test.ts` does |
 | Stories in Firefox and WebKit | A change since last night that only Chromium was tested with | `gh run list --workflow stories.yml` shows the first red night. Fix the component, not the test |
+| The screens look like their pictures | Two merged changes that look different together, or a new container image | [Accept a new look](guides/testing.md#accept-a-new-look), after you looked at it |
 | CSP or browser tests | A new browser version | Run it locally with the same Playwright version |

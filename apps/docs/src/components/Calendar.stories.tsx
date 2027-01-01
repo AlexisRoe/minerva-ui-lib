@@ -138,6 +138,54 @@ export const German = meta.story({
   },
 })
 
+/** The same in French. */
+export const French = German.extend({
+  name: 'In French',
+  tags: ['test-only'],
+  globals: { language: 'fr' },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await expect(canvas.getByRole('grid', { name: 'octobre 2026' })).toBeVisible()
+    await expect(canvas.getByRole('button', { name: 'mercredi 14 octobre 2026, aujourd’hui' })).toBeVisible()
+    await expect(canvasElement.querySelector('th')).toHaveAccessibleName('lundi')
+    // A long name of a day would make its column wider than the others.
+    const widths = [...canvasElement.querySelectorAll('th')].map((head) => head.getBoundingClientRect().width)
+    await expect(Math.max(...widths) - Math.min(...widths)).toBeLessThan(1)
+  },
+})
+
+/** The same in Dutch. */
+export const Dutch = German.extend({
+  name: 'In Dutch',
+  tags: ['test-only'],
+  globals: { language: 'nl' },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await expect(canvas.getByRole('grid', { name: 'oktober 2026' })).toBeVisible()
+    await expect(canvas.getByRole('button', { name: 'woensdag 14 oktober 2026, vandaag' })).toBeVisible()
+    await expect(canvasElement.querySelector('th')).toHaveAccessibleName('maandag')
+    // A long name of a day would make its column wider than the others.
+    const widths = [...canvasElement.querySelectorAll('th')].map((head) => head.getBoundingClientRect().width)
+    await expect(Math.max(...widths) - Math.min(...widths)).toBeLessThan(1)
+  },
+})
+
+/** The same in Portuguese, as in Portugal. */
+export const Portuguese = German.extend({
+  name: 'In Portuguese',
+  tags: ['test-only'],
+  globals: { language: 'pt' },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await expect(canvas.getByRole('grid', { name: 'outubro de 2026' })).toBeVisible()
+    await expect(canvas.getByRole('button', { name: 'quarta-feira, 14 de outubro de 2026, hoje' })).toBeVisible()
+    await expect(canvasElement.querySelector('th')).toHaveAccessibleName('domingo')
+    // A long name of a day would make its column wider than the others.
+    const widths = [...canvasElement.querySelectorAll('th')].map((head) => head.getBoundingClientRect().width)
+    await expect(Math.max(...widths) - Math.min(...widths)).toBeLessThan(1)
+  },
+})
+
 /** The same period in the dark mode. */
 export const Dark = APeriod.extend({
   globals: { ground: 'dark' },

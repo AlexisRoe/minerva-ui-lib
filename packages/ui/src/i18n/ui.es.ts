@@ -1,11 +1,11 @@
-import type { UiStrings } from './ui.en.ts'
+import type { UiStringsWithMany } from './ui.en.ts'
 
 /*
  * The library's strings in Spanish. It says "tú". What each is for: ui.en.ts.
  * Spanish has a plural form of its own for millions, `many`.
  */
 /** Every word the library says itself, in Spanish. */
-export const uiEs: UiStrings & { readonly activityCalendar: { readonly reports_many: string } } = {
+export const uiEs: UiStringsWithMany = {
   activityCalendar: {
     day: '{{date}}: {{reports}}',
     month: 'Este mes: {{reports}}',
@@ -212,6 +212,7 @@ export const uiEs: UiStrings & { readonly activityCalendar: { readonly reports_m
       fromTo: 'posición {{first}} a {{last}}',
       chosen_one: '{{count, number}} byte elegido',
       chosen_other: '{{count, number}} bytes elegidos',
+      chosen_many: '{{count, number}} bytes elegidos',
       asText: 'como texto «{{text}}»',
       goTo: 'Ir a la posición',
       go: 'Ir',

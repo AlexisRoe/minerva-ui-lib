@@ -4,6 +4,7 @@ import { type DateRange, type DayButtonProps, DayPicker, getDefaultClassNames, t
 import { useTranslation } from 'react-i18next'
 import { cn } from '../lib/cn.ts'
 import { addDays, checkDay, type DatePeriod, type DayLimits, dayTime, firstWeekday, longDay, longMonth, todayIn, validDay } from '../lib/dates.ts'
+import { localeOf, shortWeekday } from '../lib/locale.ts'
 import { buttonVariants } from './button.tsx'
 
 /*
@@ -216,7 +217,7 @@ export function Calendar({
   ...props
 }: CalendarProps): ReactElement {
   const { t, i18n } = useTranslation('ui')
-  const language = i18n.language
+  const language = localeOf(i18n.language)
   const empty: Value = mode === 'multiple' ? [] : mode === 'range' ? { start: null, end: null } : null
   const [kept, setKept] = useState<Value>(defaultValue ?? empty)
   const value: Value = valueProp === undefined ? kept : valueProp
@@ -225,7 +226,6 @@ export function Calendar({
   const week = (weekStartsOn ?? firstWeekday(language)) % 7
   const period = mode === 'range' ? (value as DatePeriod) : undefined
 
-  const weekday = (style: 'short' | 'long', date: Date): string => new Intl.DateTimeFormat(language, { weekday: style, timeZone: 'UTC' }).format(date.getTime())
   const is =
     (day: string | null | undefined): Matcher =>
     (date) =>
@@ -266,14 +266,14 @@ export function Calendar({
           formatters={{
             formatCaption: (date) => longMonth(toDay(date).slice(0, 7), language),
             formatDay: (date) => String(date.getUTCDate()),
-            formatWeekdayName: (date) => weekday('short', date),
+            formatWeekdayName: (date) => shortWeekday(date.getTime(), language),
           }}
           labels={{
             labelNav: () => t('calendar.months'),
             labelPrevious: () => t('calendar.previous'),
             labelNext: () => t('calendar.next'),
             labelGrid: (date) => longMonth(toDay(date).slice(0, 7), language),
-            labelWeekday: (date) => weekday('long', date),
+            labelWeekday: (date) => new Intl.DateTimeFormat(language, { weekday: 'long', timeZone: 'UTC' }).format(date.getTime()),
             labelDayButton: (date, { today: isToday, first: isFirst, last: isLast, between }) =>
               [
                 longDay(toDay(date), language),

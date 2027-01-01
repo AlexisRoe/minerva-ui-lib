@@ -38,6 +38,9 @@ it('says number, summary, state and place in words', async () => {
 it.each([
   ['de', ['Prüfung bestanden', 'Verdächtig', 'Warnung']],
   ['es', ['Comprobación superada', 'Sospechoso', 'Advertencia']],
+  ['fr', ['Contrôle réussi', 'Suspect', 'Avertissement']],
+  ['nl', ['Controle doorstaan', 'Verdacht', 'Waarschuwing']],
+  ['pt', ['Verificação superada', 'Suspeito', 'Aviso']],
 ])('names the states in %s', async (language, words) => {
   render(<FindingList aria-label="Findings" findings={findings} onSelect={nothing} empty="Nothing" />, language)
   await expect.element(page.getByText(words[0] ?? '')).toBeVisible()

@@ -25,8 +25,11 @@ const CODE = /\.([cm]?[jt]sx?|css|html|mdx)$/
 const OWN =
   /https:\/\/(?:github\.com\/AlexisRoe\/minerva-ui-lib\/(?:blob|tree)\/main|raw\.githubusercontent\.com\/AlexisRoe\/minerva-ui-lib\/main)\/([^\s)"'<>`]+)/g
 
-/** The owner's originals, and the icons `init` gives an app. Scripts read both as whole folders. */
-const PICTURES_ELSEWHERE = ['packages/ui/assets/', 'packages/ui/templates/public/']
+/**
+ * The owner's originals, the icons `init` gives an app, and the screens that `pnpm check:pictures`
+ * compares. Scripts read them as whole folders, and that check fails for a screen nobody lists.
+ */
+const PICTURES_ELSEWHERE = ['packages/ui/assets/', 'packages/ui/templates/public/', 'tests/pictures/']
 
 /** Pages of GitHub that a file reaches relative to its own address there. */
 const ON_GITHUB = new Set(['../../security/advisories/new'])
@@ -118,7 +121,7 @@ export function checkRepository(files: readonly RepositoryFile[]): string[] {
 }
 
 /* Installed, built and written by tools. Of the folders with a dot, only two hold files of ours. */
-const SKIP = /^(node_modules|dist|dist-size|dist-headers|storybook-static|coverage|\..+)$/
+const SKIP = /^(node_modules|dist|dist-size|dist-headers|storybook-static|coverage|picture-check|\..+)$/
 const DOTTED = new Set(['.github', '.storybook'])
 
 function readFiles(folder: string, root: string): RepositoryFile[] {
