@@ -1,0 +1,128 @@
+=== index.html | 1 data-ground="paper"
+<html data-ground="paper">
+=== index.html | 1 data-ground="night"
+<html lang=en data-ground='night'>
+=== index.html | 1 data-ground="paper"
+<html data-ground=paper>
+=== src/a.tsx | 1 data-ground="paper"
+const a = <div data-ground="paper" />
+=== src/a.tsx | 1 data-ground="night"
+const a = <div data-ground={dark ? 'night' : 'light'} />
+=== src/a.tsx | 1 data-ground="night"
+document.documentElement.dataset.ground = 'night'
+=== src/a.tsx | 1 data-ground="night"
+const dark = document.documentElement.dataset['ground'] === 'night'
+=== src/a.tsx | 1 data-ground="night"
+const dark = root?.getAttribute('data-ground') === 'night'
+=== src/a.tsx | 1 data-ground="paper"
+root.setAttribute('data-ground', 'paper')
+=== src/a.tsx | 1 data-ground="paper"
+const props = { 'data-ground': 'paper' as const }
+=== src/a.tsx | 1 data-ground="night"
+document.querySelector('[data-ground="night"], main')
+=== src/a.tsx | 1 data-ground="night" | 1 data-ground="paper"
+const a = <p className="[[data-ground=night]_&]:p-1 in-data-[ground=paper]:p-2" />
+=== src/a.css | 1 data-ground="night"
+[data-ground='night'] .card { color: red }
+=== src/a.tsx | 2 useGround('paper')
+import { useGround } from 'minerva-ui-lib/app'
+useGround('paper')
+=== src/a.tsx | 2 useGround('night') | 2 useGround('paper')
+import { useGround as use } from 'minerva-ui-lib/app'
+use(dark ? 'night' : 'paper')
+=== src/a.tsx | 1 minerva-ui-lib/minerva/eyebrow-pill
+import { EyebrowPill } from 'minerva-ui-lib/minerva/eyebrow-pill'
+=== src/a.tsx | 1 minerva-ui-lib/minerva/eyebrow-pill
+export * from 'minerva-ui-lib/minerva/eyebrow-pill'
+=== src/a.tsx | 1 minerva-ui-lib/minerva/eyebrow-pill
+const Pill = lazy(() => import('minerva-ui-lib/minerva/eyebrow-pill'))
+=== src/a.tsx | 1 font-medium
+const a = <b className="p-4 font-medium" />
+=== src/a.tsx | 1 font-semibold
+const a = <b className="p-4 font-semibold" />
+=== src/a.tsx | 1 font-ui
+const a = <b className="p-4 font-ui" />
+=== src/a.tsx | 1 font-interface
+const a = <b className="p-4 font-interface" />
+=== src/a.tsx | 1 rounded-tool
+const a = <b className="p-4 rounded-tool" />
+=== src/a.tsx | 1 shadow-card-ring
+const a = <b className="p-4 shadow-card-ring" />
+=== index.html | 1 font-medium
+<body class="p-4 font-medium">
+=== src/a.css | 1 font-medium
+.a { @apply p-4 hover:font-medium; }
+=== src/a.css | 3 font-semibold
+.a {
+  @apply
+    font-semibold
+}
+=== src/a.tsx | 1 font-medium | 1 font-semibold | 1 font-ui | 1 rounded-tool
+const a = <b className="hover:font-medium md:font-semibold! md:!font-ui [&_a:hover]:rounded-tool" />
+=== src/a.tsx | 1 font-medium | 1 font-semibold
+cn('p-4', active && 'font-medium', { 'font-semibold': wide })
+=== src/a.tsx | 1 font-medium | 1 font-semibold
+const variants = cva('font-medium', { variants: { size: { big: 'font-semibold p-4' } } })
+=== src/a.ts | 1 font-semibold
+const HEADING = 'mt-4 font-semibold'
+=== src/a.js | 1 font-medium
+const a = <b className={'font-medium'}>x</b>
+=== src/a.tsx | 1 font-medium | 1 font-semibold
+const a = <b className={`p-4 font-medium ${more} font-semibold`} />
+=== src/a.tsx | 1 font-medium
+const a = <b className={`font-medium${active ? ' underline' : ''}`} />
+=== src/a.tsx | 1 font-medium
+const a = <Field label={<b className="font-medium">Name</b>} />
+=== src/a.tsx | 1 font-medium
+const a = <b className="Card font-medium" />
+=== index.html
+<html data-ground="light">
+=== src/a.tsx
+const a = <div data-ground="dark" className="font-bold shadow-card rounded-full" />
+=== index.html
+<!-- <html data-ground="paper" class="font-medium"> -->
+=== index.html
+<!-- never closed <html data-ground="paper">
+=== src/a.css
+/* .a { @apply font-medium; } [data-ground="paper"] */
+=== src/a.tsx
+// className="font-medium" data-ground="paper"
+/* 'font-semibold' */
+=== src/a.tsx
+const a = <div>{/* <b className="font-medium" /> */}</div>
+=== src/a.tsx
+const a = <b className="my-font-medium font-medium-wide font-ui-2 shadow-card-ring-strong" />
+=== src/a.tsx
+const a = <b className="[--font-medium:1] w-(--font-medium)" style={{ font: "var(--font-medium)" }} />
+=== src/a.tsx
+const a = <b className={`${prefix}font-medium font-semibold${suffix}`} />
+=== src/a.js
+const a = <b className={`${prefix}font-medium font-semibold${suffix}`} />
+=== src/a.css
+.a { font: var(--font-medium) } .font-medium-x {}
+=== src/a.tsx
+const a = <p>Use font-medium and data-ground="paper"</p>
+=== src/a.tsx
+const a = 'The class font-medium is gone.'
+=== src/a.tsx
+const a = 'use font-medium for names'
+=== src/a.tsx
+const a = <img alt="font-medium" id="font-ui" title="rounded-tool" aria-label="font-medium" />
+=== src/a.tsx
+import 'font-ui'
+import a from './font-medium'
+=== index.html
+<p title="font-medium">font-medium data-ground="paper"</p>
+=== index.html
+<script>const a = '<b class="font-medium">'</script>
+=== src/a.tsx
+const a = <div data-ground={theme === 'night' ? 'dark' : 'light'} />
+=== src/a.tsx
+const paper = 'paper'
+const shift = 'night'
+setShift('night')
+=== src/a.tsx
+import { useGround } from './my-ground'
+useGround('paper')
+=== src/a.tsx
+const a = <div data-background="paper" data-ground-floor="night" />
