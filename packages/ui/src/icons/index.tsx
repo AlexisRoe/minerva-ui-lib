@@ -3,6 +3,7 @@ import {
   ArrowRight,
   ArrowUp,
   Bell,
+  Bold,
   BookOpen,
   Calendar,
   ChartColumn,
@@ -14,19 +15,24 @@ import {
   CircleCheck,
   CircleQuestionMark,
   Clock,
+  Code,
   Copy,
   DoorOpen,
   Ellipsis,
   ExternalLink,
   Flag,
   Globe,
+  Heading,
   House,
   Inbox,
   Info,
+  Italic,
   KeyRound,
   Laptop,
   Link,
+  List,
   ListFilter,
+  ListOrdered,
   Mail,
   MailOpen,
   MailWarning,
@@ -82,6 +88,11 @@ export function BellIcon(props: IconProps): ReactElement {
   return <Icon drawing={Bell} {...props} />
 }
 
+/** Bold text. */
+export function BoldIcon(props: IconProps): ReactElement {
+  return <Icon drawing={Bold} {...props} />
+}
+
 /** Lessons and security terms. */
 export function BookOpenIcon(props: IconProps): ReactElement {
   return <Icon drawing={BookOpen} {...props} />
@@ -127,6 +138,11 @@ export function ClockIcon(props: IconProps): ReactElement {
   return <Icon drawing={Clock} {...props} />
 }
 
+/** Code inside text. */
+export function CodeIcon(props: IconProps): ReactElement {
+  return <Icon drawing={Code} {...props} />
+}
+
 /** Copies something. */
 export function CopyIcon(props: IconProps): ReactElement {
   return <Icon drawing={Copy} {...props} />
@@ -157,6 +173,11 @@ export function GlobeIcon(props: IconProps): ReactElement {
   return <Icon drawing={Globe} {...props} />
 }
 
+/** A heading. */
+export function HeadingIcon(props: IconProps): ReactElement {
+  return <Icon drawing={Heading} {...props} />
+}
+
 /** An inbox, or an empty list. */
 export function InboxIcon(props: IconProps): ReactElement {
   return <Icon drawing={Inbox} {...props} />
@@ -165,6 +186,11 @@ export function InboxIcon(props: IconProps): ReactElement {
 /** A note. */
 export function InfoIcon(props: IconProps): ReactElement {
   return <Icon drawing={Info} {...props} />
+}
+
+/** Italic text. */
+export function ItalicIcon(props: IconProps): ReactElement {
+  return <Icon drawing={Italic} {...props} />
 }
 
 /** The topic passwords. */
@@ -182,9 +208,19 @@ export function LinkIcon(props: IconProps): ReactElement {
   return <Icon drawing={Link} {...props} />
 }
 
+/** A list with bullets. */
+export function ListIcon(props: IconProps): ReactElement {
+  return <Icon drawing={List} {...props} />
+}
+
 /** Filters a list. */
 export function ListFilterIcon(props: IconProps): ReactElement {
   return <Icon drawing={ListFilter} {...props} />
+}
+
+/** A numbered list. */
+export function ListOrderedIcon(props: IconProps): ReactElement {
+  return <Icon drawing={ListOrdered} {...props} />
 }
 
 /** An email. */

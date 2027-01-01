@@ -40,6 +40,7 @@ Other `<svg>` props are passed on. The colour is that of the text.
 | `ArrowRightIcon` | On to the next page or step |
 | `ArrowUpIcon` | Sends what was written |
 | `BellIcon` | Notifications |
+| `BoldIcon` | Bold text |
 | `BookOpenIcon` | Lessons and security terms |
 | `CalendarIcon` | A date or a period |
 | `ChartColumnIcon` | Figures and analytics |
@@ -51,19 +52,24 @@ Other `<svg>` props are passed on. The colour is that of the text.
 | `CircleCheckIcon` | Done, or looked up |
 | `CircleQuestionMarkIcon` | Help |
 | `ClockIcon` | A time, or waiting |
+| `CodeIcon` | Code inside text |
 | `CopyIcon` | Copies something |
 | `DoorOpenIcon` | The topic tailgating |
 | `EllipsisIcon` | More actions |
 | `ExternalLinkIcon` | Leaves Minerva |
 | `FlagIcon` | Reports something |
 | `GlobeIcon` | The topic safe browsing, and languages |
+| `HeadingIcon` | A heading |
 | `HouseIcon` | The start page |
 | `InboxIcon` | An inbox, or an empty list |
 | `InfoIcon` | A note |
+| `ItalicIcon` | Italic text |
 | `KeyRoundIcon` | The topic passwords |
 | `LaptopIcon` | A device, such as a computer or a phone |
 | `LinkIcon` | An address |
+| `ListIcon` | A list with bullets |
 | `ListFilterIcon` | Filters a list |
+| `ListOrderedIcon` | A numbered list |
 | `MailIcon` | An email |
 | `MailOpenIcon` | An email that was read or released |
 | `MailWarningIcon` | The topic phishing |
