@@ -113,6 +113,8 @@ Props of `SidebarMenuButton`:
 | `href` | `string` | required | Where the link leads: a path of your app such as `/reports`, a part of the same page such as `#findings`, a `mailto:` address, or an `https:` URL. Anything else is shown as text. |
 | `rel` | `string` | | Your own value is kept. Links to other origins also get `noopener noreferrer`. |
 | `render` | `ReactElement \| ((props: ComponentProps<'a'>) => ReactElement)` | | Renders another element with the checked `href`, such as your router's link. Never set `href` on that element. |
+| `count` | `number` | | How many there are, such as open reports. Stands right after the words, in the notation of the language: 1204 is "1,204" in English. `0` shows; left out, nothing shows. |
+| `badge` | `ReactNode` | | A `Badge` with a word, such as "Risk" or "New", at the end of the row. Always with a word: a colour alone says nothing to many people. Screen readers read it last, and the tooltip in the rail has it too. |
 | `icon` | `ReactNode` | required | An icon at 20px. It is all that shows in the rail. |
 | `active` | `boolean` | `false` | Marks the page people are on. |
 
@@ -132,6 +134,8 @@ Props of `SidebarMenuSubButton`:
 | `href` | `string` | required | Where the link leads: a path of your app such as `/reports`, a part of the same page such as `#findings`, a `mailto:` address, or an `https:` URL. Anything else is shown as text. |
 | `rel` | `string` | | Your own value is kept. Links to other origins also get `noopener noreferrer`. |
 | `render` | `ReactElement \| ((props: ComponentProps<'a'>) => ReactElement)` | | Renders another element with the checked `href`, such as your router's link. Never set `href` on that element. |
+| `count` | `number` | | How many there are, such as open reports. Stands right after the words, in the notation of the language: 1204 is "1,204" in English. `0` shows; left out, nothing shows. |
+| `badge` | `ReactNode` | | A `Badge` with a word, such as "Risk" or "New", at the end of the row. Always with a word: a colour alone says nothing to many people. Screen readers read it last, and the tooltip in the rail has it too. |
 | `active` | `boolean` | `false` | Marks the page people are on. |
 
 <!-- /props -->
@@ -163,6 +167,28 @@ function Brand() {
 }
 ```
 
+### Say how many, or that something needs attention
+
+`SidebarMenuButton` and `SidebarMenuSubButton` take a `count` and a `badge`.
+
+```tsx
+<SidebarMenuSubButton href="/case/headers" count={31} badge={<Badge variant="suspicious">Risk</Badge>}>
+  Headers
+</SidebarMenuSubButton>
+```
+
+| Use | For | Example |
+| --- | --- | --- |
+| `count` | How many things are on the page. Also when nothing is wrong | 31 headers, 1,204 reports |
+| `badge` | The few entries people should look at first | "Risk", "New" |
+| Both | The page has a number of things, and one of them needs attention | Headers, 31, "Risk" |
+| Neither | The number helps nobody to choose, such as in settings | |
+
+- **`count` is a plain number.** The component writes it in the language of the page: 1204 is "1,204" in English and "1.204" in German. `0` shows. Leave `count` out while the number is not known yet.
+- **A badge always has a word,** never colour alone: many people miss a colour. Take one short word, because the badge is never cut.
+- When there is no room, only the words of the entry are cut.
+- In the rail only the icon shows. The tooltip has the words, the count and the badge.
+
 ## How do I adapt it?
 
 1. With React Router, pass its link to `render`, as in `Link`, and set `active` from the current address.
@@ -183,4 +209,5 @@ function Brand() {
 - Tab goes through the entries. Enter opens a second level, in place or as a menu. In the menu the arrow keys move and Escape closes.
 - The drawer traps focus. Escape closes it and returns focus to the menu button. After a link, focus is left to the new page.
 - There is no keyboard shortcut for the sidebar.
+- The count and the badge belong to the name of the link: "Headers, 31, Risk". In the rail it is the same. A change while the page is open is not announced.
 - In a contrast theme, the current entry has the highlight colour of the theme. On paper the sidebar is left out and the content is printed whole.

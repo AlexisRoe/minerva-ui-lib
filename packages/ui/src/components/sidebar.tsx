@@ -20,6 +20,8 @@ import { Tooltip, TooltipContent, TooltipTrigger } from './tooltip.tsx'
  * - SidebarMenuGroup is the second level. It opens in place, and in a menu beside the rail, where
  *   shadcn hides the second level.
  * - Links go through SafeLink's check (spec 8.2), and `aria-current` marks the page.
+ * - A count and a badge are props of the entry, where shadcn has SidebarMenuBadge beside it. So they
+ *   belong to the name of the link, and the tooltip of the rail has them too.
  */
 
 /** What `useSidebar` tells about the sidebar. */
@@ -280,23 +282,87 @@ const inRail = 'justify-center px-0'
 /** The bar and the heavier label mark the page, as well as the fill and aria-current. */
 const marked = cn('bg-foreground font-bold text-background hover:bg-foreground')
 
-/** Every prop of `SafeLink`, and these. */
-export type SidebarMenuButtonProps = SafeLinkProps & {
-  /** An icon at 20px. It is all that shows in the rail. */
-  icon: ReactNode
+/** What an entry says beside its words. */
+interface Extras {
   /**
-   * Marks the page people are on.
-   * @default false
+   * How many there are, such as open reports. Stands right after the words, in the notation of the language: 1204 is
+   * "1,204" in English. `0` shows; left out, nothing shows.
    */
-  active?: boolean | undefined
+  count?: number | undefined
+  /**
+   * A `Badge` with a word, such as "Risk" or "New", at the end of the row. Always with a word: a colour alone says
+   * nothing to many people. Screen readers read it last, and the tooltip in the rail has it too.
+   */
+  badge?: ReactNode | undefined
 }
+
+const shows = (badge: ReactNode): boolean => badge !== undefined && badge !== null && badge !== '' && typeof badge !== 'boolean'
+/** Without a count and a badge, an entry holds its words alone. */
+const hasExtras = ({ count, badge }: Extras): boolean => Number.isFinite(count) || shows(badge)
+
+/**
+ * Heard as a pause between the parts of an entry, never seen. Not `sr-only`: that is a box of its own, and browsers
+ * put a space before it, so the name would be "Headers , 31".
+ */
+const pause = <span className="text-[0px] leading-none">, </span>
+
+/**
+ * Words, count and badge, the same in the row, in the menu beside the rail and in the tooltip.
+ * `reversed` says that the ground is `foreground`. The badge then gets a plate in the colour of the
+ * page, because `outline` has no fill of its own and `default` has the same one.
+ */
+function EntryParts({
+  count,
+  badge,
+  reversed,
+  cut = true,
+  className,
+  children,
+}: Extras & { reversed: boolean; cut?: boolean; className?: string | undefined; children: ReactNode }): ReactElement {
+  const { i18n } = useTranslation('ui')
+  const counted = Number.isFinite(count)
+  const badged = shows(badge)
+  return (
+    <span className={cn('flex min-w-0 flex-1 items-center gap-2', className)}>
+      <span data-slot="sidebar-menu-words" className={cn('min-w-0', cut && 'truncate')}>
+        {children}
+        {pause}
+      </span>
+      {counted && (
+        <span data-slot="sidebar-menu-count" className="shrink-0 font-mono text-mono font-normal tabular-nums">
+          {new Intl.NumberFormat(i18n.language).format(count as number)}
+          {badged && pause}
+        </span>
+      )}
+      {badged && (
+        <span data-slot="sidebar-menu-badge" className={cn('ms-auto flex shrink-0', reversed && 'bg-background p-px text-foreground')}>
+          {badge}
+        </span>
+      )}
+    </span>
+  )
+}
+
+/** Every prop of `SafeLink`, and these. */
+export type SidebarMenuButtonProps = SafeLinkProps &
+  Extras & {
+    /** An icon at 20px. It is all that shows in the rail. */
+    icon: ReactNode
+    /**
+     * Marks the page people are on.
+     * @default false
+     */
+    active?: boolean | undefined
+  }
 
 /**
  * A link to a page. In the rail its label is a tooltip. The target is checked, as in `Link`.
  * @renders `<a>`
  */
-export function SidebarMenuButton({ icon, active = false, className, children, ...props }: SidebarMenuButtonProps): ReactElement {
+export function SidebarMenuButton({ icon, active = false, count, badge, className, children, ...props }: SidebarMenuButtonProps): ReactElement {
   const { rail } = useSidebarContext()
+  const extras = { count, badge }
+  const more = hasExtras(extras)
   const link = (
     <SafeLink
       data-slot="sidebar-menu-button"
@@ -305,14 +371,28 @@ export function SidebarMenuButton({ icon, active = false, className, children, .
       {...props}
     >
       {icon}
-      <span className={rail ? 'sr-only' : 'min-w-0 flex-1 truncate'}>{children}</span>
+      {more ? (
+        <EntryParts {...extras} reversed={active} className={rail ? 'sr-only' : undefined}>
+          {children}
+        </EntryParts>
+      ) : (
+        <span className={rail ? 'sr-only' : 'min-w-0 flex-1 truncate'}>{children}</span>
+      )}
     </SafeLink>
   )
   if (!rail) return link
   return (
     <Tooltip>
       <TooltipTrigger render={link} />
-      <TooltipContent side="right">{children}</TooltipContent>
+      <TooltipContent side="right">
+        {more ? (
+          <EntryParts {...extras} reversed cut={false}>
+            {children}
+          </EntryParts>
+        ) : (
+          children
+        )}
+      </TooltipContent>
     </Tooltip>
   )
 }
@@ -383,28 +463,38 @@ export function SidebarMenuGroup({ icon, label, active = false, children }: Side
 }
 
 /** Every prop of `SafeLink`, and these. */
-export type SidebarMenuSubButtonProps = SafeLinkProps & {
-  /**
-   * Marks the page people are on.
-   * @default false
-   */
-  active?: boolean | undefined
-}
+export type SidebarMenuSubButtonProps = SafeLinkProps &
+  Extras & {
+    /**
+     * Marks the page people are on.
+     * @default false
+     */
+    active?: boolean | undefined
+  }
 
 /**
  * A link in the second level. It brings its own list item.
  * @renders `<a>`
  */
-export function SidebarMenuSubButton({ active = false, className, children, ...props }: SidebarMenuSubButtonProps): ReactElement {
+export function SidebarMenuSubButton({ active = false, count, badge, className, children, ...props }: SidebarMenuSubButtonProps): ReactElement {
   const inMenu = use(MenuContext)
   const current = active ? ('page' as const) : undefined
+  const extras = { count, badge }
+  const content = hasExtras(extras) ? (
+    // In the menu the current entry is bold, not reversed.
+    <EntryParts {...extras} reversed={active && !inMenu}>
+      {children}
+    </EntryParts>
+  ) : (
+    children
+  )
   if (inMenu) {
     return (
       <DropdownMenuItem
         className={cn(active && 'font-bold', className)}
         render={
           <SafeLink data-slot="sidebar-menu-sub-button" aria-current={current} className="no-underline" {...props}>
-            {children}
+            {content}
           </SafeLink>
         }
       />
@@ -413,7 +503,7 @@ export function SidebarMenuSubButton({ active = false, className, children, ...p
   return (
     <li>
       <SafeLink data-slot="sidebar-menu-sub-button" aria-current={current} className={cn(row, active && marked, className)} {...props}>
-        {children}
+        {content}
       </SafeLink>
     </li>
   )
