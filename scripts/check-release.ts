@@ -7,6 +7,7 @@
  */
 import { existsSync, readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
+import { withoutHeader } from './lib/front-matter.ts'
 import { unfilledSections, withoutComments } from './lib/markdown-sections.ts'
 
 /** Sections of docs/releases/TEMPLATE.md. All must say something, if only "None". */
@@ -36,9 +37,9 @@ export function checkRelease({ version, tag, notes, template }: Release): string
   const file = `docs/releases/v${version}.md`
   if (notes === undefined) return [`${file} is missing. Copy docs/releases/TEMPLATE.md.`]
   const problems: string[] = []
-  const title = withoutComments(notes).trimStart().split(/\r?\n/, 1)[0] ?? ''
+  const title = withoutComments(withoutHeader(notes)).trimStart().split(/\r?\n/, 1)[0] ?? ''
   if (title !== `# v${version}` && !title.startsWith(`# v${version}: `))
-    problems.push(`${file} must start with "# v${version}" or "# v${version}: a short title".`)
+    problems.push(`${file} must start with "# v${version}" or "# v${version}: a short title", below its header.`)
   else if (/<[^>]*>/.test(title)) problems.push(`${file} still has the placeholder in its title. Write one, or end after the version.`)
   problems.push(...unfilledSections(notes, template, RELEASE_SECTIONS).map((problem) => `${file}: ${problem}`))
   return problems
