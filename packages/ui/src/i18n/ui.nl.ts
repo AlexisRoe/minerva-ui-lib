@@ -193,6 +193,8 @@ export const uiNl: UiStrings = {
       mark: 'bewijs',
       more: 'Meer tonen',
       search: 'In alle {{lines, number}} regels zoeken',
+      previous: 'Vorige',
+      next: 'Volgende',
       found: 'Regel {{line}}, {{at, number}} van {{of, number}}',
       copied: 'Gekopieerd, met werkende adressen.',
       part: 'Regels: {{shown, number}} van {{total, number}}',

@@ -195,6 +195,8 @@ export const uiEs: UiStringsWithMany = {
       mark: 'prueba',
       more: 'Mostrar más',
       search: 'Buscar en las {{lines, number}} líneas',
+      previous: 'Anterior',
+      next: 'Siguiente',
       found: 'Línea {{line}}, {{at, number}} de {{of, number}}',
       copied: 'Copiado, con direcciones que funcionan.',
       part: 'Líneas: {{shown, number}} de {{total, number}}',

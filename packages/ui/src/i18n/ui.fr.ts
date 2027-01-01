@@ -198,6 +198,8 @@ export const uiFr: UiStringsWithMany = {
       mark: 'élément de preuve',
       more: 'Afficher plus',
       search: 'Rechercher dans les {{lines, number}} lignes',
+      previous: 'Précédent',
+      next: 'Suivant',
       found: 'Ligne {{line}}, {{at, number}} sur {{of, number}}',
       copied: 'Copié, avec des adresses qui fonctionnent.',
       part: `Lignes${nbsp}: {{shown, number}} sur {{total, number}}`,

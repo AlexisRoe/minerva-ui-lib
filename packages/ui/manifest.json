@@ -5513,7 +5513,7 @@
             {
               "name": "onValueChange",
               "type": "(value: string) => void",
-              "description": "Called with the new text on every change, and with an empty string when it is cleared."
+              "description": "Called with the new text on every change, and with an empty string when it is cleared. Chinese characters arrive once they are chosen, not as the sounds people type for them."
             },
             {
               "name": "className",
@@ -8093,7 +8093,7 @@
       ],
       "returns": {
         "type": "boolean",
-        "description": "`true` while the key is down. When the window loses the focus the key counts as released, because the browser no longer reports it."
+        "description": "`true` while the key is down. A key that chooses Chinese characters in an input method does not count. When the window loses the focus the key counts as released, because the browser no longer reports it."
       },
       "alsoExports": [],
       "docs": "docs/hooks/page-and-elements.md",

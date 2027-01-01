@@ -193,6 +193,8 @@ export const uiDe: UiStrings = {
       mark: 'Beleg',
       more: 'Mehr zeigen',
       search: 'Alle {{lines, number}} Zeilen durchsuchen',
+      previous: 'Zurück',
+      next: 'Weiter',
       found: 'Zeile {{line}}, {{at, number}} von {{of, number}}',
       copied: 'Kopiert, mit funktionierenden Adressen.',
       part: 'Zeilen: {{shown, number}} von {{total, number}}',

@@ -22,7 +22,7 @@ import {
   ticksOf,
 } from '../lib/chart.ts'
 import { cn } from '../lib/cn.ts'
-import { localeOf } from '../lib/locale.ts'
+import { listOf, localeOf } from '../lib/locale.ts'
 import { UntrustedText } from '../security/untrusted-text.tsx'
 import { Alert, AlertAction, AlertDescription, AlertTitle } from './alert.tsx'
 import { Button } from './button.tsx'
@@ -265,7 +265,7 @@ function useModel({ points, datasets, format }: Pick<ChartPoints, 'points' | 'fo
     )
     const sentence = t('chart.sentence', {
       point: plainName(names[at]?.long),
-      values: new Intl.ListFormat(language, { type: 'unit' }).format(values),
+      values: listOf(values, language),
     })
     return goal === undefined ? sentence : `${sentence} ${t('chart.goalSentence', { value: write(goal) })}`
   }

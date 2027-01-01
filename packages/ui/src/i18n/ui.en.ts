@@ -250,6 +250,9 @@ export const uiEn = {
       more: 'Show more',
       /** The search field of a long text. The search of the browser would miss lines. */
       search: 'Search all {{lines, number}} lines',
+      /** The two arrows beside it: the line found before, and the one after. */
+      previous: 'Previous',
+      next: 'Next',
       /** What the search is at: the number of the line, then which one of all it found. */
       found: 'Line {{line}}, {{at, number}} of {{of, number}}',
       /** After people copied lines: the addresses in them still open. */
