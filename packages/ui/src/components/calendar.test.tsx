@@ -69,6 +69,9 @@ describe('Calendar', () => {
     expect(german).toContain('Oktober 2026')
     expect(german).toContain('lang="de"')
     expect(days(german)[0]).toBe('Donnerstag, 1. Oktober 2026, heute')
+    // For Portugal, Intl has only the long names, which are too wide for a column.
+    for (const language of ['pt', 'pt-PT'])
+      expect(headings(render(<Calendar defaultMonth="2026-10" />, language))).toEqual(['dom.', 'seg.', 'ter.', 'qua.', 'qui.', 'sex.', 'sáb.'])
     const english = render(<Calendar defaultMonth="2026-10" today="2026-10-01" />)
     expect(headings(english)).toEqual(['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'])
     expect(headings(render(<Calendar weekStartsOn={1} />))[0]).toBe('Mon')

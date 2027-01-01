@@ -161,9 +161,12 @@ describe('the count', () => {
     [0, 'en', '0'],
     [1204, 'en', '1,204'],
     [1204, 'de', '1.204'],
+    [12_040, 'nl', '12.040'],
+    // As in Portugal, not as in Brazil: no dot.
+    [12_040, 'pt', '12 040'],
   ])('shows %d in %s as %s', async (count, language, text) => {
     show({ places: entry(count), language })
-    expect((await slot('sidebar-menu-count')).textContent).toBe(text)
+    expect((await slot('sidebar-menu-count')).textContent?.replace(/\s/g, ' ')).toBe(text)
   })
 
   it.each([undefined, Number.NaN, Number.POSITIVE_INFINITY])('shows nothing for %s', async (count) => {

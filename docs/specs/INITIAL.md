@@ -865,7 +865,7 @@ Port these tests, which pass with the supplied script on Linux **[verified]**: N
 | --- | --- |
 | Button only | 17 KB (prototype: 12.3 KB; raised from 15 KB by the owner, 23 December 2026) |
 | Button and Dialog | 40 KB (raised from 35 KB by the owner, 23 December 2026) |
-| `MinervaProviders` with i18n and query | 68 KB (raised from 45 KB by the owner, 23 December 2026, ADR 0030, from 62 KB on 24 December 2026, for German and Spanish, and from 64 KB on 26 December 2026, for the words of the new components) |
+| `MinervaProviders` with i18n and query | 85 KB (raised from 45 KB by the owner, 23 December 2026, ADR 0030, from 62 KB on 24 December 2026, for German and Spanish, from 64 KB on 26 December 2026, for the words of the new components, and from 68 KB on 1 January 2027, for French, Dutch and Portuguese, with room for more) |
 | CSS for the consumer app | 25 KB |
 
 If a budget proves wrong after an honest attempt, report the measured number and the cause. Do not raise it yourself.

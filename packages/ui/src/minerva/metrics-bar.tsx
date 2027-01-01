@@ -2,6 +2,7 @@ import type { ComponentProps, ReactElement, ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { round } from '../lib/chart.ts'
 import { cn } from '../lib/cn.ts'
+import { localeOf } from '../lib/locale.ts'
 import { type Box, inOrder, labelBox, type MetricsScale, nameBoxes, placer, type Spot, stepsOf, widthOf } from '../lib/metrics.ts'
 
 /*
@@ -70,7 +71,7 @@ function useWrite(format: Intl.NumberFormatOptions | undefined): (value: number 
     if (value === null) return t('metricsBar.noValue')
     // 1.7e308 has 309 digits.
     const options = Math.abs(value) >= 1e15 ? { ...format, notation: 'scientific' as const } : format
-    return new Intl.NumberFormat(i18n.language, options).format(value)
+    return new Intl.NumberFormat(localeOf(i18n.language), options).format(value)
   }
 }
 

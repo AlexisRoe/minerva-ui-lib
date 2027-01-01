@@ -6,6 +6,7 @@ import { Heading, type HeadingLevel } from '../components/heading.tsx'
 import { Input } from '../components/input.tsx'
 import { Spinner } from '../components/spinner.tsx'
 import { cn } from '../lib/cn.ts'
+import { localeOf } from '../lib/locale.ts'
 import { type HexViewRange, isInFile, sameRanges } from './hex-bytes.ts'
 import { bytesOf, failed, goTo, isBytes, lengthOf, openAt, parseOffset, type Reading, received, turned } from './hex-pages.ts'
 import { HexTable } from './hex-table.tsx'
@@ -265,7 +266,7 @@ export function HexView(props: HexViewProps): ReactElement {
     return () => request.abort()
   }, [source, wanted, start, length, pageSize])
 
-  const amount = size === undefined ? undefined : formatSize(size, i18n.language)
+  const amount = size === undefined ? undefined : formatSize(size, localeOf(i18n.language))
   const range = shown && shown.length !== size && t('security.hex.shown', { first: start, last: start + shown.length - 1 })
   const news = missing ? t('security.hex.missing') : problem ? t(`security.hex.${problem}`) : moved && range ? range : ''
   const turn = (step: 1 | -1, at?: number): boolean => {

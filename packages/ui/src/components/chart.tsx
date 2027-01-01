@@ -22,6 +22,7 @@ import {
   ticksOf,
 } from '../lib/chart.ts'
 import { cn } from '../lib/cn.ts'
+import { localeOf } from '../lib/locale.ts'
 import { UntrustedText } from '../security/untrusted-text.tsx'
 import { Alert, AlertAction, AlertDescription, AlertTitle } from './alert.tsx'
 import { Button } from './button.tsx'
@@ -236,7 +237,7 @@ interface Model {
 
 function useModel({ points, datasets, format }: Pick<ChartPoints, 'points' | 'format'> & { datasets: readonly ChartDataset[] }): Model {
   const { t, i18n } = useTranslation('ui')
-  const { language } = i18n
+  const language = localeOf(i18n.language)
   // More figures than points is a mistake of the server. They are shown under a number, not left out in silence.
   const count = datasets.reduce((most, { values }) => Math.max(most, values.length), points.length)
   const names = Array.from({ length: count }, (_, at) => {

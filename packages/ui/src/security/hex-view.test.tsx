@@ -11,16 +11,17 @@ import { HexView, type HexViewProps } from './index.ts'
  * copying, the width) is in tests/browser/hex-view.test.tsx.
  */
 
-const translate = (language: 'de' | 'en' | 'es') =>
+type Language = 'de' | 'en' | 'es' | 'fr' | 'nl' | 'pt'
+const translate = (language: Language) =>
   createI18n({
-    languages: ['en', 'de', 'es'],
+    languages: ['en', 'de', 'es', 'fr', 'nl', 'pt'],
     fallback: 'en',
     language,
     onMissingKey: (_language, namespace, key) => {
       throw new Error(`Missing translation "${namespace}:${key}".`)
     },
   })
-const render = (element: ReactElement, language: 'de' | 'en' | 'es' = 'en'): string =>
+const render = (element: ReactElement, language: Language = 'en'): string =>
   renderToStaticMarkup(<I18nextProvider i18n={translate(language)}>{element}</I18nextProvider>)
 type Given = Partial<Omit<HexViewProps, 'bytes' | 'source'>> & { bytes?: Uint8Array }
 const view = (props: Given): string => render(<HexView fileName="invoice.pdf" bytes={new Uint8Array()} {...props} />)
@@ -133,7 +134,7 @@ describe('pages', () => {
     expect(seen(render(<HexView {...source(size)} />))).toContain(` ${text}`)
   })
 
-  it.each(['de', 'es'] as const)('rounds a size in the language %s too', (language) => {
+  it.each(['de', 'es', 'nl', 'pt'] as const)('rounds a size in the language %s too', (language) => {
     expect(seen(render(<HexView {...source(999_949)} />, language))).toMatch(/ 999,9\skB/)
     expect(seen(render(<HexView {...source(999_950)} />, language))).toMatch(/ 1\sMB/)
   })

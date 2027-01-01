@@ -3,6 +3,7 @@ import { type ComponentProps, createContext, type MouseEvent, type ReactElement,
 import { useTranslation } from 'react-i18next'
 import { useMediaQuery } from '../hooks/use-media-query.ts'
 import { cn } from '../lib/cn.ts'
+import { localeOf } from '../lib/locale.ts'
 import { SafeLink, type SafeLinkProps } from '../security/safe-link.tsx'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from './collapsible.tsx'
 import { Drawer, DrawerContent, DrawerTitle } from './drawer.tsx'
@@ -330,7 +331,7 @@ function EntryParts({
       </span>
       {counted && (
         <span data-slot="sidebar-menu-count" className="shrink-0 font-mono text-mono font-normal tabular-nums">
-          {new Intl.NumberFormat(i18n.language).format(count as number)}
+          {new Intl.NumberFormat(localeOf(i18n.language)).format(count as number)}
           {badged && pause}
         </span>
       )}

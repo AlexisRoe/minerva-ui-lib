@@ -76,6 +76,18 @@ describe('typing', () => {
     expect(last()?.[0]).toBe('2026-10-01')
   })
 
+  it.each([
+    ['fr', 'JJ/MM/AAAA', '31/02/2026', /À vérifier\s: février 2026 n’a que 28 jours\./],
+    ['nl', 'DD-MM-JJJJ', '31-02-2026', /Controleer dit: februari 2026 heeft maar 28 dagen\./],
+    ['pt', 'DD/MM/AAAA', '31/02/2026', /Verifique isto: fevereiro de 2026 só tem 28 dias\./],
+  ])('speaks %s', async (language, pattern, text, words) => {
+    render(<One />, language)
+    await expect.element(input()).toHaveAttribute('placeholder', pattern)
+    await userEvent.type(input(), text)
+    await userEvent.tab()
+    await expect.element(input()).toHaveAccessibleDescription(words)
+  })
+
   it('explains an impossible date after typing, and leaves it alone', async () => {
     render(<One initial="2026-02-01" />, 'de')
     await userEvent.fill(input(), '31.02.2026')

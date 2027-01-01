@@ -2,6 +2,7 @@ import { Progress as ProgressPrimitive } from '@base-ui/react/progress'
 import type { ComponentProps, ReactElement } from 'react'
 import { useTranslation } from 'react-i18next'
 import { withClassName } from '../lib/cn.ts'
+import { localeOf } from '../lib/locale.ts'
 
 /*
  * Adapted from shadcn's base-nova Progress (shadcn 4.24.1). Changes from shadcn:
@@ -45,7 +46,7 @@ export function Progress({ className, children, getAriaValueText, locale, ...pro
   return (
     <ProgressPrimitive.Root
       data-slot="progress"
-      locale={locale ?? i18n.language}
+      locale={locale ?? localeOf(i18n.language)}
       getAriaValueText={getAriaValueText ?? ((formatted, value) => (value === null ? t('progress.unknown') : formatted))}
       className={withClassName('flex w-full flex-wrap gap-x-4 gap-y-2 font-body text-label font-normal text-foreground', className)}
       {...props}
