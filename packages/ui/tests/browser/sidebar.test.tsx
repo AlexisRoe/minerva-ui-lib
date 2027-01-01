@@ -18,7 +18,7 @@ import {
   SidebarTrigger,
 } from 'minerva-ui-lib/components/sidebar'
 import type { ReactNode } from 'react'
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { cdp, page, userEvent } from 'vitest/browser'
 import './media.css'
 import { render, testI18n } from './render.tsx'
@@ -87,10 +87,11 @@ const slot = async (name: string): Promise<HTMLElement> => {
 }
 const risk = (variant: BadgeVariant = 'suspicious'): ReactNode => <Badge variant={variant}>Risk</Badge>
 
+// Wide enough for the open sidebar. The first test would start at the width of a phone.
+beforeEach(() => page.viewport(1280, 800))
 afterEach(async () => {
   await forcedColors(false)
   delete document.documentElement.dataset.ground
-  await page.viewport(1280, 800)
 })
 
 describe('the name of an entry', () => {
@@ -106,7 +107,6 @@ describe('the name of an entry', () => {
   )
 
   it('is words, count and badge in the open sidebar', async () => {
-    await page.viewport(1280, 800)
     show({ places, pages })
     await expect.element(page.getByRole('link', { name: 'Headers, 31, Risk', exact: true })).toBeVisible()
     await expect.element(page.getByRole('link', { name: 'Links, 4, Risk', exact: true })).toBeVisible()
@@ -124,7 +124,6 @@ describe('the name of an entry', () => {
   })
 
   it('is the same in the rail, in its tooltip and in the menu beside it', async () => {
-    await page.viewport(1280, 800)
     show({ places, pages, open: false })
     await expect.element(page.getByRole('link', { name: 'Headers, 31, Risk', exact: true })).toBeInTheDocument()
     expect(await names('link')).toEqual(['Headers, 31, RISK'])
@@ -176,7 +175,7 @@ describe('the count', () => {
 
 describe('without a count and a badge', () => {
   const places = (
-    <SidebarMenuButton href="/headers" icon={icon} badge={false}>
+    <SidebarMenuButton href="/headers" icon={icon}>
       Headers
     </SidebarMenuButton>
   )
@@ -196,6 +195,17 @@ describe('without a count and a badge', () => {
     await page.getByRole('button', { name: 'Case' }).click()
     expect((await slot('sidebar-menu-sub-button')).innerHTML).toBe('Links')
   })
+})
+
+it.each([false, null, ''])('a badge that is %j is none, as in `badge={isNew && …}`', async (badge) => {
+  show({
+    places: (
+      <SidebarMenuButton href="/headers" icon={icon} badge={badge}>
+        Headers
+      </SidebarMenuButton>
+    ),
+  })
+  expect((await slot('sidebar-menu-button')).lastElementChild?.outerHTML).toBe('<span class="min-w-0 flex-1 truncate">Headers</span>')
 })
 
 describe('words of 80 characters', () => {
