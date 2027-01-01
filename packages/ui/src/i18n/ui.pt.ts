@@ -275,7 +275,7 @@ export const uiPt: UiStringsWithMany = {
     full: 'completo',
   },
   toast: {
-    close: 'Dispensar',
+    close: 'Fechar',
     region: 'Notificações',
   },
   weekCalendar: {

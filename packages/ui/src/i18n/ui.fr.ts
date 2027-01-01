@@ -277,7 +277,7 @@ export const uiFr: UiStringsWithMany = {
     full: 'complet',
   },
   toast: {
-    close: 'Ignorer',
+    close: 'Fermer',
     region: 'Notifications',
   },
   weekCalendar: {

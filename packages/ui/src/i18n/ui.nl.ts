@@ -76,8 +76,8 @@ export const uiNl: UiStrings = {
     month: 'MM',
     year: 'JJJJ',
     problems: {
-      format: 'Schrijf de datum als {{pattern}}, bijvoorbeeld {{example}}.',
-      year: 'Schrijf het jaar met vier cijfers, bijvoorbeeld {{example}}.',
+      format: 'Vul de datum in als {{pattern}}, bijvoorbeeld {{example}}.',
+      year: 'Vul het jaar in met vier cijfers, bijvoorbeeld {{example}}.',
       impossible: '{{month}} heeft maar {{count}} dagen.',
       early: 'Kies {{date}} of een latere dag.',
       late: 'Kies {{date}} of een eerdere dag.',
@@ -100,7 +100,7 @@ export const uiNl: UiStrings = {
     time: 'Tijd',
     zone: 'Tijdzone: {{zone}}',
     problems: {
-      time: 'Schrijf de tijd als {{example}}.',
+      time: 'Vul de tijd in als {{example}}.',
       halfDay: 'Voeg AM of PM toe.',
       noDay: 'Voeg een datum toe.',
       noTime: 'Voeg een tijd toe.',
@@ -206,7 +206,7 @@ export const uiNl: UiStrings = {
       asText: 'als tekst ‘{{text}}’',
       goTo: 'Naar positie',
       go: 'Ga',
-      missing: 'Deze positie bestaat niet in dit bestand. Schrijf er een zoals 16 of 0x10.',
+      missing: 'Deze positie bestaat niet in dit bestand. Vul er een in zoals 16 of 0x10.',
       failed: 'Deze bytes konden niet worden geladen.',
       refused: 'Het antwoord heeft de verkeerde lengte en wordt daarom niet getoond.',
     },
@@ -233,7 +233,7 @@ export const uiNl: UiStrings = {
         softHyphen: 'zacht afbreekstreepje',
         tab: 'tab',
         lineBreak: 'regeleinde',
-        carriageReturn: 'harde return',
+        carriageReturn: 'carriage return',
         lineSeparator: 'regelscheidingsteken',
         paragraphSeparator: 'alineascheidingsteken',
         control: 'besturingsteken',
@@ -265,7 +265,7 @@ export const uiNl: UiStrings = {
     loading: 'Laden',
   },
   table: {
-    scrolls: 'Tabel, schuift zijwaarts',
+    scrolls: 'Tabel, scrolt horizontaal',
   },
   timeSlots: {
     full: 'vol',
