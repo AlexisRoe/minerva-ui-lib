@@ -52,7 +52,7 @@ First ask whether CSS, React itself or a component can do it. A hook that one ap
 2. A new value needs a decision by the owner. Not decided yet: take the closest token and add a row to [OPEN-QUESTIONS.md](../design/OPEN-QUESTIONS.md).
 3. A new token needs a role in words, and its pairs in `contrastPairs`.
 
-**Run:** `pnpm generate`, `pnpm check:contrast`, then `pnpm build:docs && pnpm screenshots`, and look at the pictures.
+**Run:** `pnpm generate`, `pnpm check:contrast`, then `pnpm build:docs && pnpm screenshots`, and look at the pictures. CI then fails at the screens that changed: [accept the new look](testing.md#accept-a-new-look).
 **Proof:** the output of the contrast check, and a picture before and after.
 
 Take an existing token before you add one: two names for the same value are one too many.
