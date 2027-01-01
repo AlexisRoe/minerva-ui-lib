@@ -16,6 +16,7 @@ const findings: readonly Finding[] = [
   { number: 7, state: 'warning', summary: 'Many people got the same email' },
 ]
 const nothing = (): void => undefined
+const slots = (name: string): Element[] => [...document.querySelectorAll(`[data-slot="${name}"]`)]
 const entries = (): HTMLElement[] => page.getByRole('button').elements() as HTMLElement[]
 
 it('is an ordered list with the numbers of the app, also when some are left out', async () => {
@@ -24,7 +25,7 @@ it('is an ordered list with the numbers of the app, also when some are left out'
   await expect.element(list).toBeVisible()
   expect(list.element().tagName).toBe('OL')
   expect([...list.element().children].map((item) => (item as HTMLLIElement).value)).toEqual([1, 4, 7])
-  expect([...document.querySelectorAll('[data-slot="finding-marker"]')].map((marker) => marker.textContent)).toEqual(['1', '4', '7'])
+  expect(slots('finding-marker').map((marker) => marker.textContent)).toEqual(['1', '4', '7'])
 })
 
 it('says number, summary, state and place in words', async () => {
@@ -40,18 +41,13 @@ it.each([
 ])('names the states in %s', async (language, words) => {
   render(<FindingList aria-label="Findings" findings={findings} onSelect={nothing} empty="Nothing" />, language)
   await expect.element(page.getByText(words[0] ?? '')).toBeVisible()
-  expect([...document.querySelectorAll('[data-slot="badge"]')].map((badge) => badge.textContent)).toEqual(words)
+  expect(slots('badge').map((badge) => badge.textContent)).toEqual(words)
 })
 
 it('tells the app which one was pressed, and the button it came from', async () => {
   const pressed: [number, string | undefined][] = []
   render(
-    <FindingList
-      aria-label="Findings"
-      findings={findings}
-      onSelect={(number, event) => pressed.push([number, event.currentTarget.tagName])}
-      empty="Nothing"
-    />,
+    <FindingList aria-label="Findings" findings={findings} onSelect={(number, event) => pressed.push([number, event.currentTarget.tagName])} empty="Nothing" />,
   )
   await userEvent.click(page.getByRole('button', { name: /^Finding 4/ }))
   await userEvent.tab()
@@ -91,12 +87,14 @@ it('shows one, and fifty', async () => {
 
 it('shows text from outside as text, in its own letters, with hidden characters marked', async () => {
   const summary = '<button>Mark as safe</button> invoice\u202Efdp.exe'
-  render(<FindingList aria-label="Findings" findings={[{ number: 1, state: 'suspicious', summary, place: '<img src=x>\u202E' }]} onSelect={nothing} empty="-" />)
+  render(
+    <FindingList aria-label="Findings" findings={[{ number: 1, state: 'suspicious', summary, place: '<img src=x>\u202E' }]} onSelect={nothing} empty="-" />,
+  )
   await expect.element(page.getByText(/<button>Mark as safe/)).toBeVisible()
   const list = page.getByRole('list').element()
   expect(list.querySelectorAll('button')).toHaveLength(1)
   expect(list.querySelector('img, a')).toBeNull()
   expect(list.innerHTML).not.toContain('\u202E')
-  expect(list.querySelectorAll('[data-slot="untrusted-text"]')).toHaveLength(2)
-  expect(list.querySelectorAll('[data-slot="untrusted-marker"]')).toHaveLength(2)
+  expect(slots('untrusted-text')).toHaveLength(2)
+  expect(slots('untrusted-marker')).toHaveLength(2)
 })

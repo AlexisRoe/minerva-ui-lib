@@ -12,12 +12,13 @@ describe('spokenText', () => {
   })
 
   it('names a hidden character instead of passing it on', () => {
-    expect(spoken('invoice\u202Efdp.exe')).toBe('invoice [Hidden character: right-to-left override] fdp.exe')
+    expect(spoken('a\u202Eb')).toBe('a [Hidden character: right-to-left override] b')
     expect(spoken('\u200Ba', 'de')).toMatch(/^\[.+\] a$/)
   })
 
   it('passes on nothing that nobody can see', () => {
-    expect(spoken('a\u0000b\u2066c\uD800d\uFEFFe\nf')).not.toMatch(/[\p{Cc}\p{Cf}\p{Cs}]/u)
+    const hidden = ['\u0000', '\u2066', '\uD800', '\uFEFF', '\n']
+    expect(spoken(hidden.join('a'))).not.toMatch(/[\p{Cc}\p{Cf}\p{Cs}]/u)
   })
 
   it('cuts a long text between two characters', () => {

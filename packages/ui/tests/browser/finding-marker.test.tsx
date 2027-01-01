@@ -9,7 +9,8 @@ import './media.css'
 import { render as renderNode, testI18n } from './render.tsx'
 
 const render = (node: ReactNode, language = 'en') => renderNode(<I18nextProvider i18n={testI18n(language)}>{node}</I18nextProvider>)
-const marker = (): Element | null => document.querySelector('[data-slot="finding-marker"]')
+const slots = (name: string): Element[] => [...document.querySelectorAll(`[data-slot="${name}"]`)]
+const marker = (): Element | undefined => slots('finding-marker')[0]
 const nameOf = async (summary: string): Promise<string | null> => {
   render(<FindingMarker number={5} state="suspicious" summary={summary} onClick={() => undefined} />)
   await expect.element(page.getByRole('button')).toBeVisible()
@@ -22,9 +23,7 @@ it('is a button named after the number and the summary, and calls the app by mou
   const button = page.getByRole('button', { name: 'Finding 5: Replies go to another domain', exact: true })
   await expect.element(button).toHaveTextContent('5')
   await userEvent.click(button)
-  await userEvent.tab()
-  await userEvent.tab({ shift: true })
-  ;(button.element() as HTMLElement).focus()
+  await expect.element(button).toHaveFocus()
   await userEvent.keyboard('{Enter}')
   expect(onClick).toHaveBeenCalledTimes(2)
 })
@@ -48,7 +47,7 @@ it('speaks the language of the page', async () => {
 it('is hidden from screen readers and no tab stop without onClick', async () => {
   render(
     <p>
-      <FindingMarker number={5} state="passed" /> Finding 5
+      <FindingMarker number={5} state="passed" /> <span>Finding 5</span>
     </p>,
   )
   await expect.element(page.getByText('Finding 5')).toBeVisible()
@@ -67,7 +66,7 @@ it('puts no hidden character into the name, but says that there was one', async 
 it('takes markup, placeholders and references to other texts as plain text', async () => {
   const summary = '<img src=x> {{number}} $t(overlay.close) & "quoted"'
   expect(await nameOf(summary)).toBe(`Finding 5: ${summary}`)
-  expect(document.querySelector('[data-slot="finding-marker"] img')).toBeNull()
+  expect(marker()?.children).toHaveLength(0)
 })
 
 it('cuts a very long summary in the name', async () => {
@@ -83,7 +82,7 @@ it('is a square of 24 pixels, and grows only sideways for a long number', async 
     </>,
   )
   await expect.element(page.getByText('1234')).toBeVisible()
-  const [short, long] = [...document.querySelectorAll('[data-slot="finding-marker"]')].map((element) => element.getBoundingClientRect())
+  const [short, long] = slots('finding-marker').map((element) => element.getBoundingClientRect())
   expect([short?.width, short?.height]).toEqual([24, 24])
   expect(long?.height).toBe(24)
   expect(long?.width).toBeGreaterThan(24)
