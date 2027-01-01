@@ -233,10 +233,10 @@ describe('a refused drop', () => {
 
   it.each([
     ['de', 'Nicht hinzugefügt, weil diese Art von Datei nicht passt: invoice.pdf'],
-    ['es', 'No se ha añadido, porque este tipo de archivo no sirve: invoice.pdf'],
+    ['es', 'No se ha añadido, porque este tipo de archivo no se acepta: invoice.pdf'],
     ['fr', 'Non ajouté, car ce type de fichier ne convient pas\u00a0: invoice.pdf'],
-    ['nl', 'Niet toegevoegd, omdat dit soort bestand niet past: invoice.pdf'],
-    ['pt', 'Não adicionado, porque este tipo de ficheiro não serve: invoice.pdf'],
+    ['nl', 'Niet toegevoegd, omdat dit soort bestand niet geschikt is: invoice.pdf'],
+    ['pt', 'Não adicionado, porque este tipo de ficheiro não é aceite: invoice.pdf'],
   ])('says it in %s', async (language, words) => {
     render(<Web />, language)
     await expect.element(zone()).toBeVisible()
