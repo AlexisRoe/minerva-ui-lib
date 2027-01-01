@@ -1,8 +1,9 @@
+import { Code } from 'minerva-ui-lib/components/code'
 import { Field, FieldDescription, FieldLabel } from 'minerva-ui-lib/components/field'
 import { FileInput } from 'minerva-ui-lib/components/file-input'
 import { type ByteSource, fromBlob, HexView } from 'minerva-ui-lib/security'
 import { useMemo, useState } from 'react'
-import { expect, userEvent, waitFor } from 'storybook/test'
+import { expect, userEvent, waitFor, within } from 'storybook/test'
 import preview from '../../.storybook/preview.tsx'
 
 const meta = preview.meta({
@@ -97,6 +98,73 @@ export const Attachment = meta.story({
   },
 })
 
+/** When your backend found out what the bytes are. One sentence says what that means, and the marks show the proof. */
+export const MarkedBytes = meta.story({
+  name: 'Marked bytes',
+  render: () => (
+    <div className="flex flex-col gap-4">
+      <p>
+        This file is named like a PDF, but it is a Windows program. A PDF starts with <Code>25 50 44 46</Code>, this file with <Code>4D 5A</Code>.
+      </p>
+      <HexView
+        fileName="invoice.pdf"
+        bytes={program}
+        markedRanges={[
+          { offset: 0, length: 2, label: 'Signature of a Windows program' },
+          { offset: 64, length: 39, label: 'Message of a Windows program' },
+        ]}
+      />
+    </div>
+  ),
+  play: async ({ canvas, canvasElement }) => {
+    await expect(canvas.getByText('This file is named like a PDF', { exact: false })).toBeVisible()
+    const marks = within(canvas.getByRole('list', { name: 'Marked bytes' }))
+    await expect(marks.getAllByRole('listitem').map((item) => item.textContent)).toEqual([
+      'Signature of a Windows program, offset 0x00000000 to 0x00000001',
+      'Message of a Windows program, offset 0x00000040 to 0x00000066',
+    ])
+    await expect(cellOf(canvasElement, 0)).toHaveAccessibleName('4D, character M, offset 0x00000000, Signature of a Windows program')
+    await expect(cellOf(canvasElement, 2)).toHaveAccessibleName('90, not printable, offset 0x00000002')
+    await expect(canvasElement.querySelectorAll('td[data-marked]')).toHaveLength(41)
+  },
+})
+
+/** The same on the dark ground. */
+export const MarkedBytesDark = MarkedBytes.extend({ name: 'Marked bytes, dark', globals: { ground: 'dark' } })
+
+/** When people choose bytes, some of them marked. A byte that is both is reversed and keeps its line. */
+export const MarkedAndChosen = meta.story({
+  name: 'Marked and chosen',
+  render: () => (
+    <HexView
+      fileName="offer.pdf"
+      bytes={pdf}
+      markedRanges={[
+        { offset: 0, length: 8, label: 'File signature' },
+        { offset: 5, length: 3, label: 'Version of the format' },
+        { offset: 48, length: 17, label: 'Something that happens when the file is opened' },
+      ]}
+    />
+  ),
+  play: async ({ canvas, canvasElement }) => {
+    await expect(cellOf(canvasElement, 5)).toHaveAccessibleName('31, character 1, offset 0x00000005, File signature, Version of the format')
+    // One session, which remembers that Shift is held.
+    const user = userEvent.setup()
+    await user.click(cellOf(canvasElement, 4))
+    await user.keyboard('{Shift>}')
+    await user.click(cellOf(canvasElement, 11))
+    await user.keyboard('{/Shift}')
+    await waitFor(() => expect(canvas.getByText(/8 bytes chosen:/)).toBeVisible())
+    const looks = [0, 4, 11, 12].map((offset) => {
+      const cell = cellOf(canvasElement, offset)
+      return `${getComputedStyle(cell).backgroundColor} ${getComputedStyle(cell, '::after').borderBottomWidth}`
+    })
+    await expect(new Set(looks).size).toBe(4)
+  },
+})
+
+export const MarkedAndChosenDark = MarkedAndChosen.extend({ name: 'Marked and chosen, dark', tags: ['test-only'], globals: { ground: 'dark' } })
+
 /** For a small file, which is shown whole. */
 export const Small = meta.story({
   name: 'Small file',
@@ -161,7 +229,7 @@ export const OnTheDevice = meta.story({
   },
 })
 
-/** For a place your backend found something at. Say above the view what it is. */
+/** For a place your backend found something at. The view opens there. Say above it what it is, or mark the bytes. */
 export const AtAPlace = meta.story({
   name: 'At a place',
   render: () => <HexView fileName="backup.iso" source={image} scrollToOffset={0x8001} />,

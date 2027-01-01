@@ -3674,6 +3674,11 @@
               "description": "An offset to show, such as the one your backend found something at. The view goes there each time the number changes, and chooses nothing. If the file has no such offset, nothing happens."
             },
             {
+              "name": "markedRanges",
+              "type": "readonly HexViewRange[]",
+              "description": "The bytes to mark, as numbers and as text, such as the signature of the file. Each range has an `offset`, a `length` and a `label` in your own words, which stands above the table. Your backend decides which. To go there, set `scrollToOffset`."
+            },
+            {
               "name": "pageSize",
               "type": "number",
               "default": "256",
@@ -3693,6 +3698,7 @@
         }
       ],
       "dataAttributes": [
+        "data-marked",
         "data-offset"
       ],
       "docs": "docs/components/hex-view.md",
@@ -5885,6 +5891,16 @@
               "description": "Renders another element with the checked `href`, such as your router's link. Never set `href` on that element."
             },
             {
+              "name": "count",
+              "type": "number",
+              "description": "How many there are, such as open reports. Stands right after the words, in the notation of the language: 1204 is \"1,204\" in English. `0` shows; left out, nothing shows."
+            },
+            {
+              "name": "badge",
+              "type": "ReactNode",
+              "description": "A `Badge` with a word, such as \"Risk\" or \"New\", at the end of the row. Always with a word: a colour alone says nothing to many people. Screen readers read it last, and the tooltip in the rail has it too."
+            },
+            {
               "name": "icon",
               "type": "ReactNode",
               "required": true,
@@ -5949,6 +5965,16 @@
               "name": "render",
               "type": "ReactElement | ((props: ComponentProps<'a'>) => ReactElement)",
               "description": "Renders another element with the checked `href`, such as your router's link. Never set `href` on that element."
+            },
+            {
+              "name": "count",
+              "type": "number",
+              "description": "How many there are, such as open reports. Stands right after the words, in the notation of the language: 1204 is \"1,204\" in English. `0` shows; left out, nothing shows."
+            },
+            {
+              "name": "badge",
+              "type": "ReactNode",
+              "description": "A `Badge` with a word, such as \"Risk\" or \"New\", at the end of the row. Always with a word: a colour alone says nothing to many people. Screen readers read it last, and the tooltip in the rail has it too."
             },
             {
               "name": "active",

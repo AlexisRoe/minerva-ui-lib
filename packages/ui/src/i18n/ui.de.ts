@@ -199,6 +199,8 @@ export const uiDe: UiStrings = {
       space: 'Leerzeichen',
       unprintable: 'nicht druckbar',
       at: 'Offset {{offset}}',
+      marks: 'Markierte Bytes',
+      fromTo: 'Offset {{first}} bis {{last}}',
       chosen_one: '{{count, number}} Byte gewählt',
       chosen_other: '{{count, number}} Bytes gewählt',
       asText: 'als Text „{{text}}“',

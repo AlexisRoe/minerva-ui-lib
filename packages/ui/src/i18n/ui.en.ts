@@ -259,6 +259,9 @@ export const uiEn = {
       space: 'space',
       unprintable: 'not printable',
       at: 'offset {{offset}}',
+      /** What the app marks: the name of the list above the table, and where a range is, after its label. */
+      marks: 'Marked bytes',
+      fromTo: 'offset {{first}} to {{last}}',
       /** What is chosen, after its offset and before its numbers. */
       chosen_one: '{{count, number}} byte chosen',
       chosen_other: '{{count, number}} bytes chosen',
