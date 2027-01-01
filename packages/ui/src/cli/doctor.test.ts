@@ -282,3 +282,34 @@ it('finds weakened rules in groups, options and overrides', () => {
   ])
   expect(weakenedRules(rules({ security: { noBlankTarget: 'error' } }))).toEqual([])
 })
+
+describe('names from before 1.0.0', () => {
+  it('reports each place with its line and what to write, also as JSON', async () => {
+    write('index.html', `<html data-ground="paper">\n${readFileSync(join(root, 'index.html'), 'utf8')}`)
+    const code = ["import { useGround } from 'minerva-ui-lib/app'", "useGround(dark ? 'night' : 'light')", 'export const a = <b className="font-medium" />']
+    write('src/App.tsx', code.join('\n'))
+    expect(await problems()).toEqual([
+      expect.stringMatching(/^index\.html:1 uses data-ground="paper"\. /),
+      expect.stringMatching(/^src\/App\.tsx:2 uses useGround\('night'\)\. /),
+      expect.stringMatching(/^src\/App\.tsx:3 uses font-medium\. /),
+    ])
+    expect(await main(['doctor', '--json'], root)).toBe(1)
+    const { healthy, findings } = JSON.parse(output.at(-1) ?? '') as { healthy: boolean; findings: object[] }
+    expect(healthy).toBe(false)
+    expect(findings).toContainEqual({ level: 'problem', message: expect.stringContaining('index.html:1'), fix: 'Write "light"' })
+  })
+
+  it('stays quiet about the files that init writes', async () => {
+    const templates = new URL('../../templates/app/', import.meta.url)
+    for (const file of ['index.html', 'src/app.css', 'src/main.tsx', 'src/routes.tsx', 'src/start.tsx', 'src/start.test.tsx', 'src/state.ts']) {
+      write(file, readFileSync(new URL(file, templates), 'utf8'))
+    }
+    expect(await diagnose(root)).toContainEqual({ level: 'ok', message: 'No names from before 1.0.0' })
+  })
+
+  it('only notes a file it cannot read', async () => {
+    write('src/broken.ts', 'const <')
+    expect(await problems()).toEqual([])
+    expect(await notes()).toEqual([expect.stringContaining('src/broken.ts cannot be read')])
+  })
+})

@@ -17,7 +17,7 @@ import { useTranslation } from 'react-i18next'
 import { Button } from '../components/button.tsx'
 import { cn } from '../lib/cn.ts'
 import { heightBelow, scrollerOf } from '../lib/scroller.ts'
-import { characterOf, DOT, digitsOf, formatOffset, type Move, numbersOf, stepTo, textOf, toHex } from './hex-bytes.ts'
+import { characterOf, DOT, digitsOf, formatOffset, type HexViewRange, type Mark, type Move, marksIn, numbersOf, stepTo, textOf, toHex } from './hex-bytes.ts'
 import type { Place, Problem } from './hex-pages.ts'
 
 /*
@@ -49,6 +49,13 @@ const REVERSED = 'bg-foreground text-background'
 /** The text side has no ARIA state that the shared rules for contrast themes could follow. */
 const REVERSED_TEXT = `${REVERSED} forced-colors:bg-[Highlight] forced-colors:text-[HighlightText] forced-colors:forced-color-adjust-none`
 
+/**
+ * What the app marks: the neutral ground of a marked line in CodeEditorView, and a line that needs no colour. It has the
+ * colour of the number, so it also shows on a chosen byte, in a contrast theme and on paper.
+ */
+const MARKED =
+  "relative bg-accent text-accent-foreground after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0.5 after:border-b-2 after:border-current after:content-['']"
+
 /** One row: its offset, its bytes as numbers, and the same bytes as text. While they load, both sides are empty. */
 const Row = memo(function Row({
   bytes,
@@ -59,6 +66,7 @@ const Row = memo(function Row({
   from,
   to,
   stop,
+  marks,
 }: {
   /** The bytes of the row, once they are there. */
   bytes: Uint8Array | undefined
@@ -76,6 +84,8 @@ const Row = memo(function Row({
   to: number
   /** The byte that Tab goes to, if it is in this row. */
   stop: number | undefined
+  /** The marks that touch the row. The same array as long as the app marks the same. */
+  marks: readonly Mark[] | undefined
 }): ReactElement {
   const { t } = useTranslation('ui')
   const wide = perRow === 16
@@ -83,14 +93,18 @@ const Row = memo(function Row({
     const at = offset + index
     const chosen = at >= from && at < to
     const value = bytes?.[index]
-    const place = t('security.hex.at', { offset: `0x${formatOffset(at, digits)}` })
-    if (value === undefined) return { at, number: '', character: ' ', chosen, name: `${t('spinner.loading')}, ${place}`, look: false as const }
+    // Two ranges may say the same about a byte. Once is enough to hear.
+    const labels = new Set(marks?.filter((mark) => at >= mark.from && at < mark.to).map(({ label }) => label))
+    const marked = labels.size > 0
+    const place = [t('security.hex.at', { offset: `0x${formatOffset(at, digits)}` }), ...labels].join(', ')
+    if (value === undefined) return { at, number: '', character: ' ', chosen, marked, name: `${t('spinner.loading')}, ${place}`, look: false as const }
     const character = characterOf(value)
     return {
       at,
       number: toHex(value),
       character: character ?? DOT,
       chosen,
+      marked,
       name: [
         toHex(value),
         character === undefined
@@ -112,7 +126,7 @@ const Row = memo(function Row({
         {formatOffset(offset, digits)}
       </td>
       {/* Keyed by their place in the row: the next page takes the same elements, and the focus stays. */}
-      {cells.map(({ at, number, chosen, name, look }, index) => (
+      {cells.map(({ at, number, chosen, marked, name, look }, index) => (
         <Fragment key={at - offset}>
           {wide && index === 8 && <td aria-hidden="true" className="w-2 min-w-2" />}
           <td
@@ -122,10 +136,12 @@ const Row = memo(function Row({
             aria-selected={chosen}
             aria-label={name}
             data-offset={at}
+            data-marked={marked || undefined}
             className={cn(
               'relative h-7 min-w-6 cursor-pointer pb-0.5 text-center focus-visible:z-10 print:min-w-5',
               wide ? 'w-7' : 'order-3 flex items-center justify-center',
               look,
+              marked && MARKED,
               chosen && ['font-bold', REVERSED],
             )}
           >
@@ -138,8 +154,13 @@ const Row = memo(function Row({
         aria-hidden="true"
         className={cn('pb-0.5 whitespace-pre', wide ? 'w-full border-s border-border-quiet ps-4 pe-5' : 'order-2 col-span-3 w-[8ch] justify-self-end')}
       >
-        {cells.map(({ at, character, chosen, look }) => (
-          <span key={at - offset} data-offset={at} className={cn('cursor-pointer', look, chosen && REVERSED_TEXT)}>
+        {cells.map(({ at, character, chosen, marked, look }) => (
+          <span
+            key={at - offset}
+            data-offset={at}
+            data-marked={marked || undefined}
+            className={cn('cursor-pointer', look, marked && ['pb-1', MARKED], chosen && REVERSED_TEXT)}
+          >
             {character}
           </span>
         ))}
@@ -168,6 +189,29 @@ function Head(): ReactElement {
   )
 }
 
+/** What the marks in the page mean, for people who see them. Screen readers hear it with each byte too. */
+function Marks({ marks, digits }: { marks: readonly Mark[]; digits: number }): ReactElement {
+  const { t } = useTranslation('ui')
+  const place = (offset: number): string => `0x${formatOffset(offset, digits)}`
+  return (
+    <ul
+      // biome-ignore lint/a11y/noRedundantRoles: Safari forgets that a list without bullets is one
+      role="list"
+      aria-label={t('security.hex.marks')}
+      data-slot="hex-view-marks"
+      className="flex list-none flex-col gap-1 border-b border-border px-5 py-3 font-body text-label"
+    >
+      {marks.map(({ first, last, label }) => (
+        <li key={`${first} ${last} ${label}`} className="wrap-anywhere">
+          <span className="font-bold">{label}</span>
+          {', '}
+          {first === last ? t('security.hex.at', { offset: place(first) }) : t('security.hex.fromTo', { first: place(first), last: place(last) })}
+        </li>
+      ))}
+    </ul>
+  )
+}
+
 /** What `HexTable` shows. */
 export interface HexTableProps {
   /** The bytes of the page. Left out while they load, or if there is a `problem`. */
@@ -178,6 +222,8 @@ export interface HexTableProps {
   place: Place
   /** How many bytes the file has, if that is known. */
   size: number | undefined
+  /** What the app marks, anywhere in the file. Keep the same array as long as it says the same. */
+  ranges?: readonly HexViewRange[] | undefined
   /** Why there are no bytes. */
   problem?: Problem | undefined
   /** Asks for the bytes again. */
@@ -274,7 +320,20 @@ function useAboveBars(line: RefObject<HTMLElement | null>, active: boolean, onMo
  * One page of a file, or why it is not there, and the sentence about what is chosen.
  * @renders `<div>` with a `<table>`, and a `<p>`
  */
-export function HexTable({ bytes, length, place, size, problem, onRetry, onTurn, news = '', labelledBy, children, footer }: HexTableProps): ReactElement {
+export function HexTable({
+  bytes,
+  length,
+  place,
+  size,
+  ranges,
+  problem,
+  onRetry,
+  onTurn,
+  news = '',
+  labelledBy,
+  children,
+  footer,
+}: HexTableProps): ReactElement {
   const { t } = useTranslation('ui')
   const box = useRef<HTMLDivElement>(null)
   const line = useRef<HTMLDivElement>(null)
@@ -419,6 +478,17 @@ export function HexTable({ bytes, length, place, size, problem, onRetry, onTurn,
     () => Array.from({ length: Math.ceil(length / perRow) }, (_, row) => bytes?.subarray(row * perRow, (row + 1) * perRow)),
     [bytes, length, perRow],
   )
+  const marks = useMemo(() => marksIn(ranges, { start, end }, size), [ranges, start, end, size])
+  const marksOfRows = useMemo(
+    () =>
+      Array.from({ length: Math.ceil(length / perRow) }, (_, row) => {
+        const offset = start + row * perRow
+        const inRow = marks.filter(({ from, to }) => from < offset + perRow && to > offset)
+        // Nothing at all for most rows, so that other marks don't draw them again.
+        return inRow.length > 0 ? inRow : undefined
+      }),
+    [marks, start, length, perRow],
+  )
   const count = t('security.hex.chosen', { count: picked.length })
   const named = picked.subarray(0, NAMED)
   const more = picked.length > NAMED ? '…' : ''
@@ -457,6 +527,7 @@ export function HexTable({ bytes, length, place, size, problem, onRetry, onTurn,
     <>
       <div className={FRAME}>
         {children}
+        {!problem && marks.length > 0 && <Marks marks={marks} digits={digits} />}
         <div ref={box} data-slot="hex-view-box" className="min-w-0">
           {problem ? (
             <div data-slot="hex-view-problem" className="flex flex-wrap items-center gap-x-4 gap-y-3 px-5 py-4 font-body text-label">
@@ -503,6 +574,7 @@ export function HexTable({ bytes, length, place, size, problem, onRetry, onTurn,
                       from={clip(from)}
                       to={clip(to)}
                       stop={stop === clip(stop) && stop < offset + perRow ? stop : undefined}
+                      marks={marksOfRows[index]}
                     />
                   )
                 })}

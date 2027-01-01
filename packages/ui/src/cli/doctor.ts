@@ -10,6 +10,7 @@ import { parseArgs } from 'node:util'
 import type { UserConfig } from 'vite'
 import type { HeaderProfile } from '../headers/index.ts'
 import { AGENT_POINTER, findAgentInstructions, rulesTemplate } from './init.ts'
+import { findOldNames } from './old-names.ts'
 import { hasLockfile, type PackageManager, packageManagerOf, workspaceOf } from './package-manager.ts'
 import { prerequisites } from './prerequisites.ts'
 import { findUp, isPinned, type Manifest, readManifest } from './project.ts'
@@ -153,6 +154,20 @@ function checkStyles(files: ReadonlyMap<string, string>): Finding[] {
           "Add to src/app.css: @import 'minerva-ui-lib/styles.css'; (docs/guides/installing.md)",
         ),
       ]
+}
+
+/** Names from before 1.0.0. The app builds with them and looks wrong, and nothing else says so. */
+async function checkOldNames(root: string, files: ReadonlyMap<string, string>): Promise<Finding[]> {
+  const page = join(root, 'index.html')
+  const pages: [string, string][] = existsSync(page) ? [['index.html', readFileSync(page, 'utf8')]] : []
+  const { found, unreadable } = await findOldNames(new Map([...pages, ...files]))
+  return [
+    ...unreadable.map((file) => note(`${file} cannot be read as code, so nobody looked for old names in it.`, 'Correct the file, and run this again')),
+    ...orOk(
+      found.map(({ file, line, name, reason, fix }) => problem(`${file}:${line} uses ${name}. ${reason}`, fix)),
+      'No names from before 1.0.0',
+    ),
+  ]
 }
 
 /** Loads the app's own Vite configuration, as every Vite command does, and looks at the result. */
@@ -308,7 +323,8 @@ export async function diagnose(root: string): Promise<Finding[]> {
   } else found.push(...checkVersions(root, app, library, libraryFolder, manager))
 
   const files = new Map(sources(root).map((file) => [file, readFileSync(join(root, file), 'utf8')]))
-  found.push(...checkStyles(files), ...(await checkHeaders(root)), ...checkRules(root, files), ...checkIcons(root, manager), ...checkAgentPointer(root))
+  found.push(...checkStyles(files), ...(await checkOldNames(root, files)), ...(await checkHeaders(root)))
+  found.push(...checkRules(root, files), ...checkIcons(root, manager), ...checkAgentPointer(root))
   return found
 }
 

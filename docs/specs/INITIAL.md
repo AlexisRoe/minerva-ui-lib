@@ -442,7 +442,7 @@ Write `docs/security/threat-model.md` in Phase 0, before any component. MISSION.
 - `UntrustedEmailAddress`: shows an email address as text, with a non-ASCII domain in Punycode and the same note. Hidden characters become markers. It does not judge either (owner's decision, 23 December 2026).
 - `CompareCard`: shows an address, and below it the parts the author or the backend supplies. Only if the parts look exactly like the whole address does; otherwise the address alone. It never works out a part and does not judge (ticket #110).
 - `CodeEditorView`: shows a whole text, such as raw headers, with line numbers. Each line goes through `UntrustedText`, without a way to switch it off. It says how much of a long line or text is missing. The backend names the lines to mark (ticket #112, ADR 0052).
-- `HexView`: shows the bytes of a file as numbers and as printable ASCII, one page at a time. `fromUrl` and `fromBlob` get them from the app's own backend or from the device. The file name goes through `UntrustedText`. It names no file type and marks nothing ([spec 0004](0004-hex-view.md), ticket #113).
+- `HexView`: shows the bytes of a file as numbers and as printable ASCII, one page at a time. `fromUrl` and `fromBlob` get them from the app's own backend or from the device. The file name goes through `UntrustedText`. It names no file type. The app names the bytes to mark, and what they are ([spec 0004](0004-hex-view.md), tickets #113 and #168).
 - `SafeLink`: for Minerva's own links. Allows `https:`, `mailto:` and same-origin paths. Anything else renders as text. External links get `rel="noopener noreferrer"`.
 - `safeRedirectPath(input, fallback)`: accepts same-origin paths only. Rejects `//host`, `/\host`, encoded variants and control characters.
 
@@ -804,7 +804,7 @@ pnpm install
 
 **Watch the name.** `minerva-ui`, without `-lib`, is someone else's npm package. Always write the full name `minerva-ui-lib`. The command has the same name as the package, so `npx` and `pnpm dlx` can't resolve it to a stranger's code. Document `pnpm exec`, which runs the installed version. Put this warning in the README, and have `doctor` flag `minerva-ui` in a `package.json`.
 
-`minerva-ui-lib doctor` reports, and never changes: version drift from the peer ranges, versions that are not pinned, a missing lockfile, missing or weaker safety rules of pnpm or npm, duplicate copies of React or i18next, a missing CSS import, weakened headers, and disabled security rules. It exits non-zero on a problem, so apps can run it in CI.
+`minerva-ui-lib doctor` reports, and never changes: version drift from the peer ranges, versions that are not pinned, a missing lockfile, missing or weaker safety rules of pnpm or npm, duplicate copies of React or i18next, a missing CSS import, weakened headers, disabled security rules, and names from before 1.0.0 that no longer work, with file and line. It exits non-zero on a problem, so apps can run it in CI.
 
 ### 11.1 Prerequisite check
 

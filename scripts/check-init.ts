@@ -85,6 +85,17 @@ async function breakIt(app: string): Promise<void> {
   if (!(await refused(app, 'check:minerva')).includes("preview.headers['X-Frame-Options']")) throw new Error('doctor missed a weakened header.')
   writeFileSync(config, good)
 
+  const page = join(app, 'index.html')
+  const html = readFileSync(page, 'utf8')
+  writeFileSync(page, html.replace('data-ground="light"', 'data-ground="paper"'))
+  writeFileSync(join(app, 'src/old.tsx'), 'export const old = <b className="font-medium" />\n')
+  const old = await refused(app, 'check:minerva')
+  for (const place of ['index.html:2 uses data-ground="paper"', 'src/old.tsx:1 uses font-medium']) {
+    if (!old.includes(place)) throw new Error(`doctor missed a name from before 1.0.0: ${place}\n${old}`)
+  }
+  writeFileSync(page, html)
+  rmSync(join(app, 'src/old.tsx'))
+
   const drawing = await refused(app, 'exec', 'minerva-ui-lib', 'icons', '--master', 'mark.svg', '--force')
   if (!drawing.includes('pnpm add -D --save-exact sharp')) throw new Error(`Without sharp, icons does not say what to install:\n${drawing}`)
   copyFileSync(join(root, 'packages/ui/assets/logo/minerva-mark-ink.svg'), join(app, 'mark.svg'))

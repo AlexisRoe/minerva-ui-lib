@@ -90,3 +90,66 @@ export function stepTo(move: Move, from: number, { start, end, perRow }: Shown):
       return lastRow + column < end ? lastRow + column : Math.max(lastRow + column - perRow, from)
   }
 }
+
+/** Bytes that `HexView` marks, such as those your backend found something in. */
+export interface HexViewRange {
+  /** The first byte, counted from the start of the file, which is 0. */
+  offset: number
+  /** How many bytes. */
+  length: number
+  /** What they are, in your own words, such as "File signature". Never text from an email or a file. */
+  label: string
+}
+
+/** A marked range, as far as it is in the page. */
+export interface Mark {
+  /** Its first byte in the page. */
+  from: number
+  /** The byte after its last one in the page. */
+  to: number
+  /** Its first byte in the file. */
+  first: number
+  /** Its last byte in the file. */
+  last: number
+  /** What the bytes are. */
+  label: string
+}
+
+/**
+ * Whether the file has at least one byte of a range. A wrong number from an API has none.
+ * @param range - the range
+ * @param size - how many bytes the file has, if that is known
+ */
+export const isInFile = ({ offset, length }: HexViewRange, size: number | undefined): boolean =>
+  Number.isSafeInteger(offset) && Number.isSafeInteger(length) && offset >= 0 && length >= 1 && offset < (size ?? Number.POSITIVE_INFINITY)
+
+/**
+ * The ranges that touch a page, in the order given and each one once. Those that are not in the file are left out.
+ * @param ranges - what the app wants to mark
+ * @param page - the offset of the first byte, and the one after the last
+ * @param size - how many bytes the file has, if that is known
+ */
+export function marksIn(ranges: readonly HexViewRange[] | undefined, { start, end }: Pick<Shown, 'start' | 'end'>, size: number | undefined): Mark[] {
+  const marks: Mark[] = []
+  for (const range of ranges ?? []) {
+    if (!isInFile(range, size)) continue
+    const { offset: first, length, label } = range
+    const after = Math.min(first + length, size ?? Number.MAX_SAFE_INTEGER)
+    const [from, to, last] = [Math.max(first, start), Math.min(after, end), after - 1]
+    if (from < to && !marks.some((mark) => mark.first === first && mark.last === last && mark.label === label)) marks.push({ from, to, first, last, label })
+  }
+  return marks
+}
+
+/**
+ * Whether two lists mark the same, so that a list an app writes anew each time it renders changes nothing.
+ * @param one - a list
+ * @param other - the other
+ */
+export const sameRanges = (one: readonly HexViewRange[] | undefined, other: readonly HexViewRange[] | undefined): boolean =>
+  one === other ||
+  (one?.length === other?.length &&
+    (one ?? []).every(({ offset, length, label }, index) => {
+      const range = other?.[index]
+      return Object.is(offset, range?.offset) && Object.is(length, range?.length) && label === range?.label
+    }))
