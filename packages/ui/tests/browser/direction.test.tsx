@@ -368,6 +368,7 @@ describe('hostile text on a page from right to left', () => {
     ['an override', `a${RLO}moc.knab@${DOMAIN}`],
     ['an Arabic name', `مدير@${DOMAIN}`],
   ])('ends an email address with %s with its domain', async (_name, address) => {
-    expect(await look(<UntrustedEmailAddress address={address} />, 'ar')).toMatch(new RegExp(`@${DOMAIN}$`))
+    const end = `@${DOMAIN}`
+    expect((await look(<UntrustedEmailAddress address={address} />, 'ar')).slice(-end.length)).toBe(end)
   })
 })
