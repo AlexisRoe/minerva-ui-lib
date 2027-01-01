@@ -1,3 +1,9 @@
+---
+type: Component
+title: SafeLink and safeRedirectPath
+description: "`SafeLink` is a link to one of Minerva's own destinations: a page in the app, a help address, a privacy notice."
+---
+
 # SafeLink and safeRedirectPath
 
 ## What is it for?

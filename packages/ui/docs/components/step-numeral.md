@@ -1,3 +1,9 @@
+---
+type: Component
+title: StepNumeral
+description: "The number of a step: report, inspect, respond, or the steps of a lesson."
+---
+
 # StepNumeral
 
 ## What is it for?

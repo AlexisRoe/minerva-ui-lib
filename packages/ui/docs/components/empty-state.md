@@ -1,3 +1,9 @@
+---
+type: Component
+title: EmptyState
+description: "Fills the place of a list or a page that has nothing to show: says why, and what to do next."
+---
+
 # EmptyState
 
 ## What is it for?

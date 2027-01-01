@@ -1,3 +1,9 @@
+---
+type: Component
+title: Meter
+description: "Shows a measured value on a fixed scale: how strongly a browser protects, how much of a mailbox is full, a rating of 3 out of 5."
+---
+
 # Meter
 
 ## What is it for?

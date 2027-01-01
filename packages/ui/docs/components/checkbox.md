@@ -1,3 +1,9 @@
+---
+type: Component
+title: Checkbox
+description: A yes-or-no choice in a form that takes effect when the form is saved, or several choices from a short list.
+---
+
 # Checkbox
 
 ## What is it for?

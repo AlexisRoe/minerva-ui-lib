@@ -1,3 +1,9 @@
+---
+type: Component
+title: Input
+description: "A single line of text: an email address, a name, a search term."
+---
+
 # Input
 
 ## What is it for?

@@ -1,3 +1,9 @@
+---
+type: Component
+title: Popover
+description: A little more about one element, or a small set of controls, next to the button that opens it.
+---
+
 # Popover
 
 ## What is it for?

@@ -1,3 +1,9 @@
+---
+type: Component
+title: InfoFlag
+description: A small editorial note, such as "New lesson".
+---
+
 # InfoFlag
 
 ## What is it for?

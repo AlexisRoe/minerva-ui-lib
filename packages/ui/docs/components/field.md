@@ -1,3 +1,9 @@
+---
+type: Component
+title: Field
+description: "One form field: its label, a control such as `Input`, an optional description, and an error message."
+---
+
 # Field
 
 ## What is it for?

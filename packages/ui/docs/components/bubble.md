@@ -1,3 +1,9 @@
+---
+type: Component
+title: Bubble
+description: The words that one person, or an assistant, said in a conversation.
+---
+
 # Bubble
 
 ## What is it for?

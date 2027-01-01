@@ -1,3 +1,9 @@
+---
+type: Component
+title: CodeEditorView
+description: Shows raw email headers, source code or a log file with line numbers, to read and not to edit.
+---
+
 # CodeEditorView
 
 ## What is it for?

@@ -1,3 +1,13 @@
+---
+type: Hook
+title: Time
+description: Hooks for waiting, repeating and slowing down.
+sources:
+  - id: usehooks
+    resource: https://github.com/uidotdev/usehooks
+    title: usehooks, by ui.dev
+---
+
 # Time
 
 Hooks for waiting, repeating and slowing down. Every timer ends when the component goes away.
@@ -120,4 +130,6 @@ const minutes = Math.floor((now - received) / 60_000)
 
 ## Where they come from
 
-All hooks on this page except `useNow` are adapted from [usehooks](https://github.com/uidotdev/usehooks) (MIT, © 2023 ui.dev). The licence is in the package, in `THIRD-PARTY-NOTICES.md`.
+All hooks on this page except `useNow` are adapted from [usehooks](https://github.com/uidotdev/usehooks) (MIT, © 2023 ui.dev).[^usehooks] The licence is in the package, in `THIRD-PARTY-NOTICES.md`.
+
+[^usehooks]: usehooks, by ui.dev

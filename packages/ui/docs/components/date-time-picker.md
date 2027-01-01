@@ -1,3 +1,9 @@
+---
+type: Component
+title: DateTimePicker
+description: A date and a time, such as the start of a campaign.
+---
+
 # DateTimePicker
 
 ## What is it for?

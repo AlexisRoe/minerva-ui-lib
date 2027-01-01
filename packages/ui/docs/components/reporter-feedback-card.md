@@ -1,3 +1,9 @@
+---
+type: Component
+title: ReporterFeedbackCard
+description: "The answer an employee gets after reporting an email: thanks, what it was, and one thing to do."
+---
+
 # ReporterFeedbackCard
 
 ## What is it for?

@@ -1,3 +1,9 @@
+---
+type: Component
+title: SectionHeader
+description: "Opens a section of a website: a word that names it, a headline, and one supporting sentence."
+---
+
 # SectionHeader
 
 ## What is it for?

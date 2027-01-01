@@ -1,3 +1,9 @@
+---
+type: Component
+title: SiteNav
+description: "The bar at the top of a website, such as documentation or a product page: the logo left, the sections in the centre, sign-in and one action right."
+---
+
 # SiteNav
 
 ## What is it for?

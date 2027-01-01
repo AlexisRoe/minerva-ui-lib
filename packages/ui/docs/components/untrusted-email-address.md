@@ -1,3 +1,9 @@
+---
+type: Component
+title: UntrustedEmailAddress
+description: Showing an email address from a hostile source, such as the sender of a reported email.
+---
+
 # UntrustedEmailAddress
 
 ## What is it for?

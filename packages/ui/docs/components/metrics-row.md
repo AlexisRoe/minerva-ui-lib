@@ -1,3 +1,9 @@
+---
+type: Component
+title: MetricsRow
+description: "Two to four key figures at the start of a report or a result page: figures side by side between two rules, without a frame."
+---
+
 # MetricsRow
 
 ## What is it for?

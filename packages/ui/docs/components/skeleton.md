@@ -1,3 +1,9 @@
+---
+type: Component
+title: Skeleton
+description: Holds the place of content that is loading, in its shape, so the page does not jump when it arrives.
+---
+
 # Skeleton
 
 ## What is it for?

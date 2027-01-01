@@ -1,3 +1,9 @@
+---
+type: Component
+title: InputGroup
+description: 'A field with something inside it: an icon, a unit, a button, or a question field with "Send" below the text.'
+---
+
 # InputGroup
 
 ## What is it for?

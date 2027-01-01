@@ -1,3 +1,9 @@
+---
+type: Component
+title: Icons
+description: The icons of the interface, one component each.
+---
+
 # Icons
 
 ## What is it for?

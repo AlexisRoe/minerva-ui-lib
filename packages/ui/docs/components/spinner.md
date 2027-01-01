@@ -1,3 +1,9 @@
+---
+type: Component
+title: Spinner
+description: A short wait without a known end, such as while an email is being released.
+---
+
 # Spinner
 
 ## What is it for?

@@ -1,3 +1,9 @@
+---
+type: Component
+title: ButtonGroup
+description: Two or three actions on the same thing, joined into one shape, such as "Previous" and "Next".
+---
+
 # ButtonGroup
 
 ## What is it for?

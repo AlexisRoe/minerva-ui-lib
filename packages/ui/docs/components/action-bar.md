@@ -1,3 +1,9 @@
+---
+type: Component
+title: ActionBar
+description: "A bar at the bottom of a list or a form while there is something to decide: rows are selected, or changes are not saved."
+---
+
 # ActionBar
 
 ## What is it for?

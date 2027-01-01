@@ -1,3 +1,9 @@
+---
+type: Component
+title: Term
+description: A word in a sentence that some readers don't know, such as "domain".
+---
+
 # Term
 
 ## What is it for?

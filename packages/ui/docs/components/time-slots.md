@@ -1,3 +1,9 @@
+---
+type: Component
+title: TimeSlots
+description: Picks exactly one time out of a few, such as for a call.
+---
+
 # TimeSlots
 
 ## What is it for?

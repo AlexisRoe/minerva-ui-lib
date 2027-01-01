@@ -1,3 +1,9 @@
+---
+type: Component
+title: Breadcrumb
+description: "Shows where a page sits, and the way back up: Reports, then March, then one email."
+---
+
 # Breadcrumb
 
 ## What is it for?

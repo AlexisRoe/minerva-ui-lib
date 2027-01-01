@@ -1,3 +1,9 @@
+---
+type: Component
+title: Tooltip
+description: The name of an icon button, or a short hint for people who use a mouse or a keyboard.
+---
+
 # Tooltip
 
 ## What is it for?

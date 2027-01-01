@@ -1,3 +1,9 @@
+---
+type: Component
+title: Dialog
+description: A decision that needs full attention before the page continues, such as "Release this email?".
+---
+
 # Dialog
 
 ## What is it for?

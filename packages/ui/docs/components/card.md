@@ -1,3 +1,9 @@
+---
+type: Component
+title: Card
+description: "A surface that groups things that belong together: a report with its actions, a setting, a summary."
+---
+
 # Card
 
 ## What is it for?

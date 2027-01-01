@@ -1,3 +1,9 @@
+---
+type: Component
+title: DateRangePicker
+description: A first and a last day, for a report, an export or a log.
+---
+
 # DateRangePicker
 
 ## What is it for?

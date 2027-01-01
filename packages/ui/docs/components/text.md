@@ -1,3 +1,9 @@
+---
+type: Component
+title: Text
+description: A paragraph in the design's reading style, the name of a value, or the value itself.
+---
+
 # Text
 
 ## What is it for?

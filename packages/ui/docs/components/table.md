@@ -1,3 +1,9 @@
+---
+type: Component
+title: Table
+description: "Things with the same details, to compare or go through: reported emails, connectors, lessons."
+---
+
 # Table
 
 ## What is it for?

@@ -1,3 +1,9 @@
+---
+type: Component
+title: Calendar
+description: A month to choose one day, several days or a period, where people need to see the weeks.
+---
+
 # Calendar
 
 ## What is it for?

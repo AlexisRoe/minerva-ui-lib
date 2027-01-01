@@ -1,3 +1,9 @@
+---
+type: Component
+title: UntrustedText
+description: "Showing a string from a hostile source: the subject, sender name or attachment name of a reported email."
+---
+
 # UntrustedText
 
 ## What is it for?

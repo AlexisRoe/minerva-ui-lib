@@ -1,3 +1,9 @@
+---
+type: Hook
+title: App
+description: "Hooks for the whole app: its language, its dark mode, its first moment and its version."
+---
+
 # App
 
 Hooks for the whole app: its language, its dark mode, its first moment and its version. They store nothing and send nothing.

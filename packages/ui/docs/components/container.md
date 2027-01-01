@@ -1,3 +1,9 @@
+---
+type: Component
+title: Container
+description: The centred column that holds the content of a page.
+---
+
 # Container
 
 ## What is it for?

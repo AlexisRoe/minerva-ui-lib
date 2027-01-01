@@ -1,3 +1,9 @@
+---
+type: Component
+title: GridRails
+description: "The drawn grid of a page: `GridRails` draws a thin line on both sides of the content column, and `SectionRule` a line between two sections, with a small plus where they cross."
+---
+
 # GridRails
 
 ## What is it for?

@@ -1,3 +1,9 @@
+---
+type: Component
+title: IconTile
+description: A small filled tile with an icon, black in the light mode and white in the dark one, beside or above the title of a card, so people find it again faster.
+---
+
 # IconTile
 
 ## What is it for?

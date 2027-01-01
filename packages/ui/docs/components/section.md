@@ -1,3 +1,9 @@
+---
+type: Component
+title: Section
+description: A band of a page, from edge to edge, with the design's space above and below.
+---
+
 # Section
 
 ## What is it for?

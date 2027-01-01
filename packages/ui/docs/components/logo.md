@@ -1,3 +1,9 @@
+---
+type: Component
+title: Logo
+description: "The Minerva logo: the Guardian Owl, with or without the name."
+---
+
 # Logo
 
 ## What is it for?

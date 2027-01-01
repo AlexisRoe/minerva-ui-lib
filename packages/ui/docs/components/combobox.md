@@ -1,3 +1,9 @@
+---
+type: Component
+title: Combobox
+description: One choice from a long list, found by typing, such as a sender domain.
+---
+
 # Combobox
 
 ## What is it for?

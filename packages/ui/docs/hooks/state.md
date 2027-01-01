@@ -1,3 +1,13 @@
+---
+type: Hook
+title: State
+description: Small helpers for values that change while a component is on the page.
+sources:
+  - id: usehooks
+    resource: https://github.com/uidotdev/usehooks
+    title: usehooks, by ui.dev
+---
+
 # State
 
 Small helpers for values that change while a component is on the page. All of them forget everything when the component goes away.
@@ -146,4 +156,6 @@ const first = useIsFirstRender()
 
 ## Where they come from
 
-All hooks on this page are adapted from [usehooks](https://github.com/uidotdev/usehooks) (MIT, © 2023 ui.dev). The licence is in the package, in `THIRD-PARTY-NOTICES.md`.
+All hooks on this page are adapted from [usehooks](https://github.com/uidotdev/usehooks) (MIT, © 2023 ui.dev).[^usehooks] The licence is in the package, in `THIRD-PARTY-NOTICES.md`.
+
+[^usehooks]: usehooks, by ui.dev

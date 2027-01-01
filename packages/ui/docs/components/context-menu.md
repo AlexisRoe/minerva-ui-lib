@@ -1,3 +1,9 @@
+---
+type: Component
+title: ContextMenu
+description: A shortcut to the actions for one thing, such as a row in the quarantine list, on right-click or a long press.
+---
+
 # ContextMenu
 
 ## What is it for?

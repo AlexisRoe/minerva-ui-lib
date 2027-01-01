@@ -1,3 +1,9 @@
+---
+type: Component
+title: Message
+description: "One turn in a conversation: the avatar, the name, the words, and the time."
+---
+
 # Message
 
 ## What is it for?

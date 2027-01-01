@@ -1,3 +1,9 @@
+---
+type: Component
+title: Insights
+description: One to four figures at the top of an overview, each in a card with its name and a small line that shows how it changed.
+---
+
 # Insights
 
 ## What is it for?

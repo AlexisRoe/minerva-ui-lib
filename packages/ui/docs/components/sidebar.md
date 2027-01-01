@@ -1,3 +1,9 @@
+---
+type: Component
+title: Sidebar
+description: "The frame of every Minerva application, on desktop and phone: the navigation left, with a second level, and the content beside it, behind a line."
+---
+
 # Sidebar
 
 ## What is it for?

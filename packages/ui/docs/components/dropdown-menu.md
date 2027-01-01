@@ -1,3 +1,9 @@
+---
+type: Component
+title: DropdownMenu
+description: A short list of actions or settings behind one button, such as "More actions" on a reported email.
+---
+
 # DropdownMenu
 
 ## What is it for?

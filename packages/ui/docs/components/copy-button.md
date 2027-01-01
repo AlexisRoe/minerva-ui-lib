@@ -1,3 +1,16 @@
+---
+type: Component
+title: CopyButton
+description: Copying a key, a record or a result, so that people can use it in another program.
+sources:
+  - id: office-clipboard
+    resource: https://github.com/OfficeDev/office-js/issues/1991
+    title: "office-js, issue 1991: no copying in Outlook on the web"
+  - id: office-permissions
+    resource: https://learn.microsoft.com/javascript/api/office/office.devicepermissiontype
+    title: "Microsoft: Office.DevicePermissionType"
+---
+
 # CopyButton
 
 ## What is it for?
@@ -64,7 +77,7 @@ The button keeps its name and its size. The room for the message is there from t
 ## What must stay as it is, and why?
 
 - **Show the text on the page too.** A browser may refuse to copy: without permission, or when your page is embedded in another one that does not allow it. People then select the text and copy it by hand. If they can't see it, they are stuck.
-- **Expect a refusal in an Outlook add-in.** In Outlook on the web your page runs inside another one, which [did not allow copying](https://github.com/OfficeDev/office-js/issues/1991) when we last looked. An add-in [can ask for](https://learn.microsoft.com/javascript/api/office/office.devicepermissiontype) the camera, the microphone and the place, but not for this. People then see the message, so the text beside it matters even more.
+- **Expect a refusal in an Outlook add-in.** In Outlook on the web your page runs inside another one, which [did not allow copying](https://github.com/OfficeDev/office-js/issues/1991) when we last looked.[^office-clipboard] An add-in [can ask for](https://learn.microsoft.com/javascript/api/office/office.devicepermissiontype) the camera, the microphone and the place, but not for this.[^office-permissions] People then see the message, so the text beside it matters even more.
 - **Never copy an address from an email with it.** The address would work again wherever people paste it.
 - Name what is copied in your own words: "Copy key", not "Copy" and not the text itself. Never put text from outside into the name.
 - The text is copied exactly as given, hidden characters included. It is never stored or logged.
@@ -75,3 +88,6 @@ The button keeps its name and its size. The room for the message is there from t
 - Tab reaches the button. Enter and Space copy, and the button keeps the focus.
 - The message is read from a status region, again after each press.
 - On paper the button and its message are left out.
+
+[^office-clipboard]: office-js, issue 1991: no copying in Outlook on the web
+[^office-permissions]: Microsoft: Office.DevicePermissionType

@@ -1,3 +1,9 @@
+---
+type: Component
+title: Collapsible
+description: One part of a page that people can open and close, such as the technical details of an email.
+---
+
 # Collapsible
 
 ## What is it for?

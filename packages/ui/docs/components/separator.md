@@ -1,3 +1,9 @@
+---
+type: Component
+title: Separator
+description: A thin line between two groups that belong to the same thing.
+---
+
 # Separator
 
 ## What is it for?

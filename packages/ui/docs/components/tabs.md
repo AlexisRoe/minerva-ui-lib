@@ -1,3 +1,9 @@
+---
+type: Component
+title: Tabs
+description: "Switching between views of the same thing, one at a time: an email's message, headers and links."
+---
+
 # Tabs
 
 ## What is it for?

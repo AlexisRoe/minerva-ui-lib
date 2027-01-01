@@ -1,3 +1,9 @@
+---
+type: Component
+title: Stack
+description: Things under each other, or side by side, with an even gap from the design.
+---
+
 # Stack
 
 ## What is it for?

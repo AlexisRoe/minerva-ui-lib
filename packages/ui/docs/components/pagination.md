@@ -1,3 +1,9 @@
+---
+type: Component
+title: Pagination
+description: "Moving through a long list one page at a time, when each page has its own address: reported emails, lessons, people."
+---
+
 # Pagination
 
 ## What is it for?
