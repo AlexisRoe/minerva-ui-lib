@@ -114,6 +114,13 @@ export const uiPt: UiStringsWithMany = {
     first: 'A primeira, {{distance}}',
     second: 'A segunda, {{distance}}',
   },
+  dropZone: {
+    type: 'Não adicionado, porque este tipo de ficheiro não serve:',
+    several: 'Nada foi adicionado. Largue apenas um ficheiro.',
+    folder: 'Nada foi adicionado. Uma pasta não serve. Abra-a e escolha um ficheiro.',
+    nothing: 'Não chegou nenhum ficheiro. Guarde-o primeiro no seu dispositivo e depois escolha-o.',
+    more: 'e mais {{count}}',
+  },
   emailSummaryCard: {
     label: 'E-mail denunciado',
     subject: 'Assunto',

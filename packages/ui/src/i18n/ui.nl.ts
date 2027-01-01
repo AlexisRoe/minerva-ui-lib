@@ -111,6 +111,13 @@ export const uiNl: UiStrings = {
     first: 'De eerste, {{distance}}',
     second: 'De tweede, {{distance}}',
   },
+  dropZone: {
+    type: 'Niet toegevoegd, omdat dit soort bestand niet past:',
+    several: 'Niets toegevoegd. Sleep maar één bestand hierheen.',
+    folder: 'Niets toegevoegd. Een map past niet. Open de map en kies een bestand.',
+    nothing: 'Er is geen bestand aangekomen. Sla het eerst op uw apparaat op en kies het daarna.',
+    more: 'en nog {{count}}',
+  },
   emailSummaryCard: {
     label: 'Gemelde e-mail',
     subject: 'Onderwerp',

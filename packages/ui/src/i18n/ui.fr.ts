@@ -116,6 +116,13 @@ export const uiFr: UiStringsWithMany = {
     first: 'La première, {{distance}}',
     second: 'La seconde, {{distance}}',
   },
+  dropZone: {
+    type: `Non ajouté, car ce type de fichier ne convient pas${nbsp}:`,
+    several: 'Rien n’a été ajouté. Déposez un seul fichier.',
+    folder: 'Rien n’a été ajouté. Un dossier ne convient pas. Ouvrez-le et choisissez un fichier.',
+    nothing: 'Aucun fichier n’est arrivé. Enregistrez-le d’abord sur votre appareil, puis choisissez-le.',
+    more: 'et {{count}} de plus',
+  },
   emailSummaryCard: {
     label: 'E-mail signalé',
     subject: 'Objet',
