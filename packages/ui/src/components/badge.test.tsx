@@ -114,9 +114,9 @@ describe('the seven colours', () => {
     }
   })
 
-  it('belong to the library, so no app builds on them', () => {
+  it('say that they are only for Badge, where apps read about tokens', () => {
     const own = semantic.filter(({ name }) => name.startsWith('label-'))
     expect(own.map(({ name }) => name)).toEqual(labelColors.map((color) => `label-${color}`))
-    expect(own.every(({ internal }) => internal === true)).toBe(true)
+    for (const { role } of own) expect(role).toContain('Only for Badge')
   })
 })

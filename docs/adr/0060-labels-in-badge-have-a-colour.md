@@ -26,7 +26,7 @@ We will use **D**: `<Badge color="red">`.
 
 1. **Why a label may have a colour:** the person who reads it chose it. It is their own sign, not something Minerva says. Nothing else in the interface is like that, so this opens the door for nothing else. A category, a team or a product gets no colour because of it.
 2. **Only a small square has the colour.** The badge keeps the look of `outline`. A fill stays reserved for states, and TypeScript refuses `color` beside one.
-3. **Seven tokens of their own,** `label-red` to `label-gray`, for each ground. They are internal: only `Badge` uses them, and apps get no promise about them.
+3. **Seven tokens of their own,** `label-red` to `label-gray`, for each ground. Only `Badge` uses them, and their role says so. They are not marked as internal, because [0057](0057-what-is-public.md) keeps that for palette colours and the focus ring. So their names stay until a major version; their values may change.
 4. **Green stays harmless** because it is a square and no fill, is lighter and more yellow than `success`, stands in the same outline as the six others, and always has the word of a person beside it. Minerva never sets a label's colour and never derives a state from it.
 5. **A fixed list.** The app passes a name, never a value. A name that is not in the list, such as one from an import, shows no square, and reaches neither a class nor a style.
 6. **The word carries the meaning.** The square is hidden from screen readers and left out in a contrast theme.

@@ -25,6 +25,8 @@ Use only colours that are named after their use. They change with the [ground](g
 | An error in a form | `text-destructive`. Never for a verdict about an email |
 | A state | `bg-info`, `bg-success`, `bg-warning`, `bg-error`, `bg-suspicious`, each with its `text-…-foreground`. Always with a word |
 
+`label-red` to `label-gray` are only for `Badge`: write `<Badge color="red">`, never the class.
+
 There are also classes named after a colour, such as `bg-paper` or `text-ink`. They stay the same on both grounds, so they are for the library itself, and may change in any release. In `manifest.json` they have `"internal": true`. Tailwind's own colours, such as `bg-red-500`, do nothing here.
 
 ## Text
