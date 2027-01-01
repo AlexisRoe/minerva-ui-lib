@@ -33,6 +33,7 @@
     "check:init": "node scripts/check-init.ts",
     "evals": "node scripts/evals.ts",
     "check:docs-csp": "node scripts/check-docs-csp.ts",
+    "check:pictures": "node scripts/check-pictures.ts",
     "check:release": "node scripts/check-release.ts",
     "check:unused": "knip --no-progress",
     "check:package": "node scripts/check-package.ts",
@@ -50,7 +51,7 @@
     "test:coverage": "vitest run --project unit --project browser --coverage",
     "build": "pnpm --filter minerva-ui-lib build",
     "build:docs": "pnpm --filter @minerva/docs build",
-    "verify": "pnpm check:pinned && pnpm check:isolated && pnpm check:release && pnpm check:generated && pnpm check:examples && pnpm check:links && pnpm check:contrast && pnpm typecheck && pnpm lint && pnpm check:unused && pnpm test && pnpm test:coverage && pnpm build && pnpm check:package && pnpm check:consumer && pnpm check:init && pnpm build:docs && pnpm check:secrets && pnpm check:docs-csp"
+    "verify": "pnpm check:pinned && pnpm check:isolated && pnpm check:release && pnpm check:generated && pnpm check:examples && pnpm check:links && pnpm check:contrast && pnpm typecheck && pnpm lint && pnpm check:unused && pnpm test && pnpm test:coverage && pnpm build && pnpm check:package && pnpm check:consumer && pnpm check:init && pnpm build:docs && pnpm check:secrets && pnpm check:docs-csp && pnpm check:pictures"
   },
   "devDependencies": {
     "@biomejs/biome": "catalog:",

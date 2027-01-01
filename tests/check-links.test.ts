@@ -79,6 +79,8 @@ describe('pictures', () => {
   })
 
   it("leaves the owner's originals and the icons for apps alone", () => {
-    expect(problems('Text', picture('packages/ui/assets/logo/a.png'), picture('packages/ui/templates/public/favicon.svg'))).toEqual([])
+    expect(
+      problems('Text', picture('packages/ui/assets/logo/a.png'), picture('packages/ui/templates/public/favicon.svg'), picture('tests/pictures/queue.png')),
+    ).toEqual([])
   })
 })

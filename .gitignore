@@ -166,6 +166,9 @@ __screenshots__/
 .vitest-attachments/
 .vitest/
 
+# New pictures of the screens that look different (pnpm check:pictures).
+/picture-check/
+
 # The files of a release (pnpm prepare:release release).
 /release/
 

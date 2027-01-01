@@ -1,7 +1,8 @@
 # Build, lint and test every pull request, and main after each merge.
 #
 # Rules for this file (spec sections 8.6 and 8.7):
-# - Only actions already approved in security.yml, each pinned to a full commit SHA.
+# - Only actions already approved in security.yml or release.yml, each pinned to a full commit SHA.
+#   upload-artifact is for the pictures of a failed check only (ADR 0061).
 # - No secrets, no pull_request_target, no dependency cache.
 # - Installs from the committed lockfile only.
 name: CI
@@ -84,3 +85,14 @@ jobs:
         run: pnpm check:secrets
       - name: Storybook runs under its CSP
         run: pnpm check:docs-csp
+      - name: The screens look like their pictures
+        id: pictures
+        run: pnpm check:pictures
+      # Only after a failure. How to look at the new pictures and accept them: docs/guides/testing.md.
+      - name: Offer the new pictures
+        if: failure() && steps.pictures.outcome == 'failure'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: pictures
+          path: picture-check/
+          retention-days: 5
