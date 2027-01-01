@@ -280,6 +280,8 @@ describe('the highlight', () => {
     for (const to of [title(), area(), input(), title(), area()]) {
       drag('dragenter', to, undefined, from)
       drag('dragleave', from, undefined, to)
+      // The next event may take a while, and the person would see a gap.
+      await new Promise((resolve) => setTimeout(resolve, 50))
       drag('dragover', to)
       await new Promise(requestAnimationFrame)
       from = to
