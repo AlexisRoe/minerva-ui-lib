@@ -69,6 +69,8 @@ const source = useMemo(() => fromBlob(file), [file])
 - **More bytes than a page:** below the table stand Previous, Next and "Go to offset". Beside the name stands what is shown, such as "2.4 MB, bytes 0 to 255 shown".
 - **"Go to offset"** takes `512` or `0x200`, chooses that byte and moves the focus there. The page starts at its row. An offset that is not in the file is refused at the field.
 - **Width:** 16 bytes in a row. Where that does not fit there are 8, with offset and text above them.
+- **`markedRanges`** marks bytes as numbers and as text. Each range has an `offset` from the start of the file, a `length`, and a `label` in your own words, **never text from an email or a file**. The labels of the ranges on the page stand above the table, with their offsets. Ranges may overlap and go on over several pages.
+- **A range that cannot be right** marks nothing: one without whole numbers, outside the file, or with a length below 1. While developing, the console names it. Of a range that is partly outside, the part inside is marked.
 - **Another file** starts afresh, with nothing chosen. The same bytes in a new array change nothing, but another `source` object is always another file.
 
 `source` is a `ByteSource`:
@@ -130,14 +132,15 @@ State attributes: `aria-selected` on a chosen byte, and `data-offset` on each.
 ## How do I adapt it?
 
 1. Set `level` so that the title fits the outline of your page.
-2. Say in your own words, above the view, what your backend found and where, such as "The first two bytes, 4D 5A, are those of a Windows program". The view marks nothing.
-3. Set `scrollToOffset` to show that place. It does not choose the byte.
-4. Leave `pageSize` at 256 if you can. On a phone, a page of 256 bytes is already about three windows high.
+2. Say in your own words, above the view, what your backend found, such as "This is a Windows program, not a PDF".
+3. Mark the bytes that prove it with `markedRanges`. Your backend says where they are, and you say what they are, in a few words such as "File signature".
+4. Set `scrollToOffset` to show that place. Marks alone never move the view, and neither of the two chooses a byte.
+5. Leave `pageSize` at 256 if you can. On a phone, a page of 256 bytes is already about three windows high.
 
 ## What must stay as it is, and why?
 
 - **It names no file type and gives no verdict.** Your backend does. **A file that looks harmless here is not safe because of it.**
-- **Chosen bytes have no red or green.** A colour would read as a verdict.
+- **Chosen and marked bytes have no red or green.** A colour would read as a verdict. Marked bytes have a neutral ground and a line below them, which stays in a contrast theme and on paper.
 - **On a phone the sentence about the chosen bytes stays at the bottom of the window** while the table is in view. It stands above an open `ActionBar` and a `BottomNav`, and never covers the byte with the focus.
 - **Bytes stay numbers.** Only two digits and the 95 printable characters of ASCII reach the page, as text. Everything else is `·`. They never become markup, a picture or an address.
 - **The file name goes through `UntrustedText`.** Hidden and right-to-left characters become visible.
@@ -158,6 +161,7 @@ The table is a grid with one stop for Tab, at the byte people were at. After it 
 - The byte people are at is always chosen.
 - Each byte is read as number, character and offset: "4D, character M, offset 0x00000000", or "90, not printable, offset 0x00000002".
 - The offsets at the side, the head and the text are hidden from screen readers, because each byte names them already.
+- A marked byte has its labels at the end: "4D, character M, offset 0x00000000, File signature".
 - The new range is announced after a page change, and so is an error.
 - The focus stays at its place while a page loads. If the page fails, it goes from the table to "Try again", and back afterwards. Previous and Next keep it on the first and last page, where they are switched off.
 - If several bytes are chosen, their number is announced. "Copied." is announced as well.
