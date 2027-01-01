@@ -115,7 +115,7 @@ function followLocale({ services }: i18n): void {
 
 /**
  * A new i18next instance with the library's `ui` strings and the app's `app` strings. Nothing is
- * shared between instances, and nothing is created at import time. Keeps `<html lang>` in step.
+ * shared between instances, and nothing is created at import time. Keeps `lang` and `dir` of `<html>` in step.
  * @param options - the languages, the fallback and the app's texts
  */
 export function createI18n(options: CreateI18nOptions): i18n {
@@ -134,7 +134,9 @@ export function createI18n(options: CreateI18nOptions): i18n {
   const instance = createInstance()
   if (loaders.size > 0) instance.use(lazyBackend(loaders))
   instance.on('languageChanged', (lng: string) => {
-    if (typeof document !== 'undefined') document.documentElement.lang = lng
+    if (typeof document === 'undefined') return
+    document.documentElement.lang = lng
+    document.documentElement.dir = instance.dir(lng)
   })
   void instance.init({
     lng: language,

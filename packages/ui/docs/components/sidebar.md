@@ -78,7 +78,7 @@ import {
 | Part | Renders | What it is for |
 | --- | --- | --- |
 | `SidebarProvider` | `<div>` | The frame of the app, as high as the window: a `Sidebar`, and a `SidebarInset` beside it. Every other part goes inside. |
-| `Sidebar` | `<div>`, or a `Drawer` | The column at the left, 240px wide, or 64px as a rail of icons. On a phone it is a drawer. |
+| `Sidebar` | `<div>`, or a `Drawer` | The column at the start, 240px wide, or 64px as a rail of icons. On a phone it is a drawer. |
 | `SidebarHeader` | `<div>` | The logo and the `SidebarTrigger`. Not in the drawer, which has its own title. |
 | `SidebarTopBar` | `<header>` | The logo and the `SidebarTrigger` above the content on a phone. Only there below 768px. |
 | `SidebarTrigger` | `<button>` | Opens and collapses the sidebar, or opens the drawer on a phone. It names itself: "Menu", "Open the sidebar" or "Collapse the sidebar". |

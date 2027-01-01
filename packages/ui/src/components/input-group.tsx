@@ -55,10 +55,10 @@ export type InputGroupAddonProps = ComponentProps<'div'> & {
 }
 
 const aligns: Record<InputGroupAlign, string> = {
-  'inline-start': 'order-first pl-3 has-[>button]:pl-1',
-  'inline-end': 'order-last pr-3 has-[>button]:pr-1',
-  'block-start': 'order-first w-full justify-start px-3 pt-2 has-[>button]:px-2 has-[>button]:[&>span:first-child]:ml-1',
-  'block-end': 'order-last w-full justify-start px-3 pb-2 has-[>button]:px-2 has-[>button]:[&>span:first-child]:ml-1',
+  'inline-start': 'order-first ps-3 has-[>button]:ps-1',
+  'inline-end': 'order-last pe-3 has-[>button]:pe-1',
+  'block-start': 'order-first w-full justify-start px-3 pt-2 has-[>button]:px-2 has-[>button]:[&>span:first-child]:ms-1',
+  'block-end': 'order-last w-full justify-start px-3 pb-2 has-[>button]:px-2 has-[>button]:[&>span:first-child]:ms-1',
 }
 
 /**

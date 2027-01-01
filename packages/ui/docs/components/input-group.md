@@ -30,7 +30,7 @@ import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput, InputGr
   <InputGroup>
     <InputGroupTextarea name="question" />
     <InputGroupAddon align="block-end">
-      <InputGroupButton type="submit" variant="primary" size="icon-sm" aria-label="Send" className="ml-auto">
+      <InputGroupButton type="submit" variant="primary" size="icon-sm" aria-label="Send" className="ms-auto">
         <ArrowUpIcon />
       </InputGroupButton>
     </InputGroupAddon>

@@ -79,11 +79,11 @@ export function FindingList({
                 aria-current={number === selected ? 'true' : undefined}
                 onClick={(event) => onSelect(number, event)}
                 className={cn(
-                  'relative flex min-h-11 w-full cursor-pointer items-start gap-3 py-3 pr-4 pl-5 text-left font-body text-body transition-colors duration-120 hover:bg-accent',
+                  'relative flex min-h-11 w-full cursor-pointer items-start gap-3 py-3 pe-4 ps-5 text-start font-body text-body transition-colors duration-120 hover:bg-accent',
                   'focus-visible:z-10 in-data-[ground=dark]:focus-visible:shadow-focus-ring-night',
                   // The fill alone would look like hover.
                   number === selected &&
-                    "bg-accent font-bold before:absolute before:inset-y-0 before:left-0 before:w-2 before:bg-foreground before:content-['']",
+                    "bg-accent font-bold before:absolute before:inset-y-0 before:start-0 before:w-2 before:bg-foreground before:content-['']",
                 )}
               >
                 <FindingMarker number={number} state={state} />

@@ -3,6 +3,7 @@ import { ChevronDown } from 'lucide-react'
 import type { ComponentProps, ReactElement } from 'react'
 import { useTranslation } from 'react-i18next'
 import { cn, withClassName } from '../lib/cn.ts'
+import { usePart } from '../lib/direction.ts'
 import { popupClass } from '../lib/overlay.tsx'
 import { SafeLink, type SafeLinkProps } from '../security/safe-link.tsx'
 
@@ -53,7 +54,7 @@ export function NavigationMenu<Value>({ align = 'start', className, children, ..
       {...props}
     >
       {children}
-      <NavigationMenuPrimitive.Portal>
+      <NavigationMenuPrimitive.Portal {...usePart()}>
         <NavigationMenuPrimitive.Positioner
           side="bottom"
           sideOffset={8}

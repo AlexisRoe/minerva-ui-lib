@@ -31,9 +31,9 @@ export const footerClass = '-mx-6 mt-2 flex flex-col-reverse gap-2.5 border-t bo
 /** The title of a panel. */
 export const titleClass = 'font-display text-title font-black wrap-break-word'
 /** Around a title, so a long one ends before the close button in the corner. */
-export const beforeClose = 'in-data-[close-button]:pr-10'
-/** The close button, in the top right corner. It comes last, so focus starts on the content. */
-export const closeClass = 'absolute top-4 right-4 z-10'
+export const beforeClose = 'in-data-[close-button]:pe-10'
+/** The close button, in the top corner at the end of the line. It comes last, so focus starts on the content. */
+export const closeClass = 'absolute top-4 end-4 z-10'
 /** The sentence below the title. */
 export const descriptionClass = 'font-body text-body font-normal text-muted-foreground'
 

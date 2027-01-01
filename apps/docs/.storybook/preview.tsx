@@ -59,6 +59,18 @@ export default definePreview({
       description: 'The language of the texts that come from the library',
       toolbar: { title: 'Language', icon: 'globe', items: [...LANGUAGES], dynamicTitle: true },
     },
+    direction: {
+      description: 'Shows the layout of a language from right to left, in the words of any language',
+      toolbar: {
+        title: 'Direction',
+        icon: 'transfer',
+        items: [
+          { value: 'language', title: 'Direction of the language' },
+          { value: 'rtl', title: 'Right to left' },
+        ],
+        dynamicTitle: true,
+      },
+    },
     motion: {
       description: 'Shows a page to people who switched motion off on their device',
       toolbar: {
@@ -75,6 +87,7 @@ export default definePreview({
   initialGlobals: {
     ground: 'light',
     language: 'en',
+    direction: 'language',
     motion: 'device',
     viewport: { value: undefined, isRotated: false },
   },
@@ -104,8 +117,9 @@ export default definePreview({
       const allowedGrounds = (parameters.grounds ?? ['light', 'dark']) as Ground[]
       const wanted = globals.ground as Ground
       const ground = allowedGrounds.includes(wanted) ? wanted : (allowedGrounds[0] ?? 'light')
-      const i18n = i18nFor(globals.language)
+      const i18n = i18nFor(globals.language, globals.direction)
       document.documentElement.lang = i18n.language
+      document.documentElement.dir = i18n.dir()
       document.documentElement.dataset.motion = String(globals.motion)
       return (
         <GroundFrame ground={ground} docs={viewMode === 'docs'} padded={parameters.layout === 'centered'}>

@@ -553,7 +553,7 @@ function ChartBox({
 /** The chosen point in words. Hidden from screen readers, because the slider says the same. Paper has no chosen point. */
 function Sentence({ children }: { children: string }): ReactElement {
   return (
-    <Text size="label" aria-hidden="true" data-slot="chart-sentence" className="border-l-4 border-foreground pl-3 print:hidden">
+    <Text size="label" aria-hidden="true" data-slot="chart-sentence" className="border-s-4 border-foreground ps-3 print:hidden">
       {children}
     </Text>
   )
@@ -852,7 +852,7 @@ export function BarChart({ points, pointName, datasets, format, sentence, number
       <div className="flex flex-col gap-3">
         {rows.length > 1 && <Key rows={rows} bar />}
         {/* A bar would cover the figures of the scale, so they have their own column. */}
-        <div dir="ltr" className={cn(box, 'ml-10 h-64')}>
+        <div dir="ltr" className={cn(box, 'ms-10 h-64')}>
           <svg aria-hidden="true" width="100%" height="100%" className="block overflow-visible">
             <svg aria-hidden="true" y={PLOT.above} height={PLOT.height} className="overflow-visible">
               <Grid scale={scale} ticks={ticksOf(scale, isWhole(model, format))} model={model} x={-40} />

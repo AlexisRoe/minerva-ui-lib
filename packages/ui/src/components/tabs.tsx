@@ -81,7 +81,7 @@ export function TabsList({ className, variant = 'default', fullWidth = false, ..
             fullWidth && 'w-full *:data-[slot=tabs-trigger]:flex-1',
             variant === 'default'
               ? 'rounded-lg ring-1 ring-border'
-              : 'gap-1 border-border data-[orientation=horizontal]:border-b data-[orientation=vertical]:border-r',
+              : 'gap-1 border-border data-[orientation=horizontal]:border-b data-[orientation=vertical]:border-e',
           ),
           className,
         )}
@@ -105,7 +105,7 @@ const variants: Record<TabsVariant, string> = {
   line: cn(
     "hover:bg-accent after:absolute after:bg-foreground after:opacity-0 after:transition-opacity after:duration-120 after:content-[''] data-active:after:opacity-100",
     'data-[orientation=horizontal]:after:inset-x-0 data-[orientation=horizontal]:after:bottom-0 data-[orientation=horizontal]:after:h-1',
-    'data-[orientation=vertical]:after:inset-y-0 data-[orientation=vertical]:after:right-0 data-[orientation=vertical]:after:w-1',
+    'data-[orientation=vertical]:after:inset-y-0 data-[orientation=vertical]:after:end-0 data-[orientation=vertical]:after:w-1',
   ),
 }
 

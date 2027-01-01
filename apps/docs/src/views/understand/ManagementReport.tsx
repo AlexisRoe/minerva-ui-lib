@@ -54,7 +54,7 @@ export function ManagementReport(): ReactElement {
         <Heading level={2} size="title" id="next">
           What we suggest next
         </Heading>
-        <ol className="flex list-decimal flex-col gap-2 pl-5 font-body text-body">
+        <ol className="flex list-decimal flex-col gap-2 ps-5 font-body text-body">
           {next.map((step) => (
             <li key={step}>{step}</li>
           ))}

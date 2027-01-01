@@ -323,6 +323,11 @@ function stylesCss(): string {
     font-synthesis-weight: none;
   }
 
+  /* Arabic letters are joined, and letter spacing tears them apart. Also where a component sets some. */
+  :is(:lang(ar), :lang(fa), :lang(ur)) {
+    letter-spacing: 0 !important;
+  }
+
   /* Lucide draws round ends and corners. Square ones match the type and the edges (ADR 0044). */
   .lucide {
     stroke-linecap: square;

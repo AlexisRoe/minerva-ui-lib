@@ -62,7 +62,7 @@ export function WeekCalendar({ actions }: { actions?: ReactNode }): ReactElement
         <IconButton aria-label="Next week" onClick={() => setWeek(week + 1)}>
           <ChevronRightIcon />
         </IconButton>
-        <Heading level={1} size="title" id="month" className="mr-auto">
+        <Heading level={1} size="title" id="month" className="me-auto">
           {new Intl.DateTimeFormat('en', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(start)}
         </Heading>
         <Select items={views} value={view} onValueChange={setView}>

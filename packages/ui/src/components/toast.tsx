@@ -1,8 +1,10 @@
+import { useDirection } from '@base-ui/react/direction-provider'
 import { Toast as ToastPrimitive } from '@base-ui/react/toast'
 import { X } from 'lucide-react'
 import { type ComponentProps, type ReactElement, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { cn, withClassName } from '../lib/cn.ts'
+import { usePart } from '../lib/direction.ts'
 import { descriptionClass } from '../lib/overlay.tsx'
 import { Button } from './button.tsx'
 
@@ -42,14 +44,14 @@ export type ToastPortalProps = ComponentProps<typeof ToastPrimitive.Portal>
 
 /** Puts the toasts above the page. `Toaster` includes one. */
 export function ToastPortal(props: ToastPortalProps): ReactElement {
-  return <ToastPrimitive.Portal data-slot="toast-portal" {...props} />
+  return <ToastPrimitive.Portal data-slot="toast-portal" {...usePart()} {...props} />
 }
 
 /** Every prop of `<div>`, and `render`. */
 export type ToastViewportProps = ComponentProps<typeof ToastPrimitive.Viewport>
 
 /**
- * The corner the toasts appear in: across the bottom on phones, bottom right from 640px.
+ * The corner the toasts appear in: across the bottom on phones, bottom right from 640px, or bottom left in a language from right to left.
  * @renders `<div>`
  */
 export function ToastViewport({ className, ...props }: ToastViewportProps): ReactElement {
@@ -58,7 +60,7 @@ export function ToastViewport({ className, ...props }: ToastViewportProps): Reac
     <ToastPrimitive.Viewport
       data-slot="toast-viewport"
       aria-label={t('toast.region')}
-      className={withClassName('pointer-events-none fixed inset-x-4 bottom-4 z-50 outline-none sm:left-auto sm:w-96', className)}
+      className={withClassName('pointer-events-none fixed inset-x-4 bottom-4 z-50 outline-none sm:start-auto sm:w-96', className)}
       {...props}
     />
   )
@@ -75,27 +77,28 @@ export type ToastProps = ComponentProps<typeof ToastPrimitive.Root>
 const stack = cn(
   '[--gap:0.75rem] [--peek:0.75rem] [--scale:max(0,1-var(--toast-index)*0.1)] [--height:var(--toast-frontmost-height,var(--toast-height))]',
   '[--expanded-y:calc(var(--toast-swipe-movement-y,0px)-var(--toast-offset-y)-var(--toast-index)*var(--gap))]',
-  'absolute right-0 bottom-0 z-[calc(1000-var(--toast-index))] h-(--height) w-full origin-bottom',
+  'absolute end-0 bottom-0 z-[calc(1000-var(--toast-index))] h-(--height) w-full origin-bottom',
   'transform-[translate(var(--toast-swipe-movement-x,0px),calc(var(--toast-swipe-movement-y,0px)-var(--toast-index)*var(--peek)-(1-var(--scale))*var(--height)))_scale(var(--scale))]',
   'data-expanded:h-(--toast-height) data-expanded:transform-[translate(var(--toast-swipe-movement-x,0px),var(--expanded-y))]',
   'transition-[transform,opacity,height] duration-200 data-swiping:transition-none',
   // Keeps the pointer inside while it crosses the gap between two toasts.
-  "after:absolute after:top-full after:left-0 after:h-(--gap) after:w-full after:content-['']",
+  "after:absolute after:top-full after:start-0 after:h-(--gap) after:w-full after:content-['']",
   // Comes in from below, and leaves the way it was swiped, or down.
   '[--below:translate(0,150%)]',
-  '[--aside:translate(150%,var(--expanded-y))]',
+  '[--aside:translate(150%,var(--expanded-y))] [&:dir(rtl)]:[--aside:translate(-150%,var(--expanded-y))]',
   'data-limited:opacity-0 data-ending-style:opacity-0',
   'data-starting-style:transform-(--below)',
   'data-ending-style:not-data-limited:transform-(--below)',
-  'data-ending-style:data-[swipe-direction=right]:transform-(--aside)',
+  'data-ending-style:data-[swipe-direction=right]:transform-(--aside) data-ending-style:data-[swipe-direction=left]:transform-(--aside)',
 )
 
 /**
- * One toast. Can be swiped away to the right or down.
+ * One toast. Can be swiped away down, or to the side of the screen it stands at.
  * @renders `<div>`
  */
 export function Toast({ className, toast: item, ...props }: ToastProps): ReactElement {
   const { update } = useToastManager()
+  const aside = useDirection() === 'rtl' ? 'left' : 'right'
   const mustStay = item.actionProps !== undefined && item.timeout !== 0
   useEffect(() => {
     if (mustStay) update(item.id, { timeout: 0 })
@@ -104,6 +107,7 @@ export function Toast({ className, toast: item, ...props }: ToastProps): ReactEl
     <ToastPrimitive.Root
       data-slot="toast"
       toast={item}
+      swipeDirection={['down', aside]}
       className={withClassName(
         cn(
           stack,

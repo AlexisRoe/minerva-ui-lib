@@ -166,9 +166,7 @@ export function WeekCalendar({
         <span aria-hidden="true" className="w-0.5 shrink-0 self-stretch bg-current" />
         <span className="min-w-0 flex-1">
           {/* Link refuses an address that is no page of the app. Then nothing is underlined either. */}
-          <span className="block truncate leading-4 in-[a]:underline in-[a]:underline-offset-2">
-            <UntrustedText text={meeting.title} />
-          </span>{' '}
+          <UntrustedText text={meeting.title} className="block truncate leading-4 in-[a]:underline in-[a]:underline-offset-2" />{' '}
           <span data-slot="week-calendar-times" className={roomy ? 'block truncate text-caption' : 'sr-only'}>
             {times(item)}
             {current && `, ${t('weekCalendar.now')}`}
@@ -185,7 +183,7 @@ export function WeekCalendar({
         style={{
           top: `calc(${from(item.from)} + 1px)`,
           height: `calc(${height(item.to - item.from)} - 2px)`,
-          left: `${(item.lane / item.lanes) * 100}%`,
+          insetInlineStart: `${(item.lane / item.lanes) * 100}%`,
           width: `${100 / item.lanes}%`,
         }}
       >
@@ -218,7 +216,7 @@ export function WeekCalendar({
       <div className="flex min-w-0">
         <div aria-hidden="true" className="relative mt-10 w-16 shrink-0 font-body text-caption font-normal">
           {lines.map((line) => (
-            <span key={line} className="absolute right-2 -translate-y-1/2 whitespace-nowrap" style={{ top: from(line * 60) }}>
+            <span key={line} className="absolute end-2 -translate-y-1/2 whitespace-nowrap" style={{ top: from(line * 60) }}>
               {clock(line * 3_600_000)}
             </span>
           ))}
@@ -229,7 +227,7 @@ export function WeekCalendar({
             data-slot="week-calendar-day"
             data-date={date}
             aria-labelledby={`${id}-${date}`}
-            className={cn('min-w-0 flex-1 border-l border-border', date !== shown && (view === 'day' ? 'hidden' : 'hidden @3xl:block'))}
+            className={cn('min-w-0 flex-1 border-s border-border', date !== shown && (view === 'day' ? 'hidden' : 'hidden @3xl:block'))}
           >
             <div className={cn('h-10 truncate border-b border-border px-3 py-2 font-body text-label', date === today ? 'font-bold' : 'font-normal')}>
               <span aria-hidden="true">{short(time)}</span>
@@ -249,7 +247,7 @@ export function WeekCalendar({
                   className="absolute inset-x-0 h-0.5 -translate-y-1/2 bg-foreground"
                   style={{ top: from(minute) }}
                 >
-                  <span className="absolute top-1/2 left-0 size-2 -translate-1/2 rounded-full bg-foreground" />
+                  <span className="absolute top-1/2 start-0 size-2 -translate-1/2 [&:dir(rtl)]:translate-x-1/2 rounded-full bg-foreground" />
                 </div>
               )}
               {placed.length === 0 ? (

@@ -1,6 +1,7 @@
 import { Popover as PopoverPrimitive } from '@base-ui/react/popover'
 import { type ComponentProps, type ReactElement, useRef } from 'react'
 import { cn, withClassName } from '../lib/cn.ts'
+import { usePart } from '../lib/direction.ts'
 import { descriptionClass, popupClass, TitleCheck, TitleContext, useMarkTitle } from '../lib/overlay.tsx'
 
 /*
@@ -81,7 +82,7 @@ export function PopoverContent({
   const title = useRef(false)
   const named = props['aria-label'] !== undefined || props['aria-labelledby'] !== undefined
   return (
-    <PopoverPrimitive.Portal>
+    <PopoverPrimitive.Portal {...usePart()}>
       <PopoverPrimitive.Positioner side={side} sideOffset={sideOffset} align={align} alignOffset={alignOffset} className="isolate z-50">
         <PopoverPrimitive.Popup
           data-slot="popover-content"

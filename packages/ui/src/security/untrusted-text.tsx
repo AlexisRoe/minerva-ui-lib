@@ -1,7 +1,7 @@
 import type { ComponentProps, ReactElement } from 'react'
 import { useTranslation } from 'react-i18next'
 import { cn } from '../lib/cn.ts'
-import { shorten } from './characters.ts'
+import { directionOf, shorten } from './characters.ts'
 import { MarkedText } from './marked-text.tsx'
 
 /** Characters kept before the text is cut. A behaviour default, not a design value. */
@@ -46,6 +46,7 @@ export function UntrustedText(props: UntrustedTextProps): ReactElement {
     <span
       data-slot="untrusted-text"
       data-truncated={short.truncated || undefined}
+      dir={directionOf(short.text)}
       className={cn('tracking-normal break-words normal-case', className)}
       {...rest}
     >

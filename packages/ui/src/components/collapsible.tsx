@@ -23,7 +23,7 @@ const variants: Record<CollapsibleVariant, string | undefined> = {
 
 const boxes: Record<CollapsibleVariant, string> = {
   // The content starts below the title, not below the arrow.
-  card: 'pt-1 pr-4 pb-4 pl-10 font-body text-label font-normal',
+  card: 'pt-1 pe-4 pb-4 ps-10 font-body text-label font-normal',
   raised: 'mx-6 border-t border-border py-6',
   plain: 'p-1',
 }
@@ -114,7 +114,7 @@ export function CollapsibleTrigger({ className, children, ...props }: Collapsibl
         strokeWidth={2}
         absoluteStrokeWidth
         aria-hidden="true"
-        className="my-0.5 size-4 shrink-0 transition-[rotate] duration-200 group-data-panel-open:rotate-90"
+        className="my-0.5 size-4 shrink-0 transition-[rotate] duration-200 not-group-data-panel-open:[&:dir(rtl)]:rotate-180 group-data-panel-open:rotate-90"
       />
       {children}
     </CollapsiblePrimitive.Trigger>

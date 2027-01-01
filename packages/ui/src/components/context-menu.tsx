@@ -2,6 +2,7 @@ import { ContextMenu as ContextMenuPrimitive } from '@base-ui/react/context-menu
 import { Check, ChevronRight } from 'lucide-react'
 import type { ComponentProps, ReactElement } from 'react'
 import { cn, withClassName } from '../lib/cn.ts'
+import { turned, usePart } from '../lib/direction.ts'
 import {
   menuCheckClass,
   menuClass,
@@ -59,7 +60,7 @@ export type ContextMenuPortalProps = ComponentProps<typeof ContextMenuPrimitive.
 
 /** Puts its content above the page. Only for custom layouts: `ContextMenuContent` already includes one. */
 export function ContextMenuPortal(props: ContextMenuPortalProps): ReactElement {
-  return <ContextMenuPrimitive.Portal data-slot="context-menu-portal" {...props} />
+  return <ContextMenuPrimitive.Portal data-slot="context-menu-portal" {...usePart()} {...props} />
 }
 
 /** Every prop of `<div>`, and where the menu appears. */
@@ -290,7 +291,7 @@ export function ContextMenuSubTrigger({ className, children, inset, ...props }: 
       {...props}
     >
       {children}
-      <ChevronRight aria-hidden="true" focusable="false" strokeWidth={2} absoluteStrokeWidth className="ml-auto rtl:rotate-180" />
+      <ChevronRight aria-hidden="true" focusable="false" strokeWidth={2} absoluteStrokeWidth className={cn('ms-auto', turned)} />
     </ContextMenuPrimitive.SubmenuTrigger>
   )
 }

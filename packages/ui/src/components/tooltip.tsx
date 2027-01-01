@@ -1,6 +1,7 @@
 import { Tooltip as TooltipPrimitive } from '@base-ui/react/tooltip'
 import type { ComponentProps, ReactElement } from 'react'
 import { cn, withClassName } from '../lib/cn.ts'
+import { usePart } from '../lib/direction.ts'
 
 /*
  * Adapted from shadcn's base-nova Tooltip (shadcn 4.24.1). Base UI opens it on hover and keyboard
@@ -87,7 +88,7 @@ export function TooltipContent({
   ...props
 }: TooltipContentProps): ReactElement {
   return (
-    <TooltipPrimitive.Portal>
+    <TooltipPrimitive.Portal {...usePart()}>
       <TooltipPrimitive.Positioner side={side} sideOffset={sideOffset} align={align} alignOffset={alignOffset} className="isolate z-50">
         <TooltipPrimitive.Popup
           data-slot="tooltip-content"

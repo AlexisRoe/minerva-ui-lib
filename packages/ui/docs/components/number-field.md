@@ -74,7 +74,7 @@ States as data attributes: the field's `data-invalid`, `data-disabled`, `data-to
 
 1. Set the width with `className` on `NumberField`: `className="max-w-40"`.
 2. Use `format` for units and percentages.
-3. Leave out the buttons when stepping makes no sense, and add `className="px-3 text-left"` to the input.
+3. Leave out the buttons when stepping makes no sense, and add `className="px-3 text-start"` to the input.
 
 ## What must stay as it is, and why?
 

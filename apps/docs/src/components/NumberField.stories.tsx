@@ -84,7 +84,7 @@ export const WithoutButtons = meta.story({
       <Field name="people">
         <FieldLabel>People in your organisation</FieldLabel>
         <NumberField min={1}>
-          <NumberFieldInput className="px-3 text-left" />
+          <NumberFieldInput className="px-3 text-start" />
         </NumberField>
       </Field>
     </div>

@@ -33,6 +33,7 @@ export function Textarea({ className, ...props }: TextareaProps): ReactElement {
   return (
     <FieldPrimitive.Control
       data-slot="textarea"
+      dir="auto"
       render={<textarea />}
       className={withClassName(textareaClasses, className)}
       // Base UI types the control as an <input>. The props go to the <textarea> above unchanged.

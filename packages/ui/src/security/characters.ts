@@ -343,3 +343,17 @@ export function cutNote(parts: readonly Shortened[]): { shown: number; total: nu
   if (cut.length === 0) return undefined
   return { shown: cut.reduce((sum, { shown }) => sum + shown, 0), total: cut.reduce((sum, { total }) => sum + total, 0) }
 }
+
+const LETTER = /\p{L}/u
+/** The blocks of the scripts that are written from right to left, such as Hebrew and Arabic. */
+const RIGHT_TO_LEFT = /[\u0590-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFF\u{10800}-\u{10FFF}\u{1E800}-\u{1EFFF}]/u
+
+/**
+ * The direction a text has by its first letter, as `dir="auto"` finds it. That one would skip the
+ * `<bdi>` in which untrusted text stands, and read the page as left to right. Without a letter the
+ * text follows the page.
+ */
+export function directionOf(text: string): 'ltr' | 'rtl' | undefined {
+  const letter = LETTER.exec(text)?.[0]
+  return letter === undefined ? undefined : RIGHT_TO_LEFT.test(letter) ? 'rtl' : 'ltr'
+}

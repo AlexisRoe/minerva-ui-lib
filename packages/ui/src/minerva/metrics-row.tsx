@@ -47,8 +47,8 @@ export function Metric({ className, ...props }: MetricProps): ReactElement {
       data-slot="metric"
       className={cn(
         'col-start-1 grid min-w-0 content-start gap-y-1 border-border py-4 not-first:border-t',
-        '@xl:col-start-auto @xl:row-span-3 @xl:grid-rows-subgrid @xl:not-first:border-t-0 @xl:not-first:border-l @xl:not-first:pl-5 @xl:not-last:pr-5',
-        'print:col-start-auto print:row-span-3 print:grid-rows-subgrid print:not-first:border-t-0 print:not-first:border-l print:not-first:pl-5 print:not-last:pr-5',
+        '@xl:col-start-auto @xl:row-span-3 @xl:grid-rows-subgrid @xl:not-first:border-t-0 @xl:not-first:border-s @xl:not-first:ps-5 @xl:not-last:pe-5',
+        'print:col-start-auto print:row-span-3 print:grid-rows-subgrid print:not-first:border-t-0 print:not-first:border-s print:not-first:ps-5 print:not-last:pe-5',
         className,
       )}
       {...props}

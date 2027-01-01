@@ -56,7 +56,7 @@ function Passport(): ReactElement {
           { term: 'Signals read', value: '36/39' },
           { term: 'Stand out', value: '7' },
         ].map(({ term, value }) => (
-          <div key={term} className="flex flex-col gap-1 border-t border-border p-6 not-first:border-l">
+          <div key={term} className="flex flex-col gap-1 border-t border-border p-6 not-first:border-s">
             <dt className="font-body text-caption">{term}</dt>
             <dd className="font-display text-h3 font-black">{value}</dd>
           </div>
@@ -171,7 +171,7 @@ function Page(): ReactElement {
               {steps.map(({ title, text }, index) => (
                 <li
                   key={title}
-                  className="flex flex-col gap-3 py-8 not-first:border-t not-first:border-border lg:px-8 lg:first:pl-0 lg:not-first:border-t-0 lg:not-first:border-l"
+                  className="flex flex-col gap-3 py-8 not-first:border-t not-first:border-border lg:px-8 lg:first:ps-0 lg:not-first:border-t-0 lg:not-first:border-s"
                 >
                   <StepNumeral aria-hidden="true" className="text-h2">
                     0{index + 1}

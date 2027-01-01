@@ -42,7 +42,7 @@ function Fields() {
           <InputGroupTextarea name="question" />
           <InputGroupAddon align="block-end">
             <InputGroupText>200 characters</InputGroupText>
-            <InputGroupButton size="icon-sm" aria-label="Dictate" className="ml-auto">
+            <InputGroupButton size="icon-sm" aria-label="Dictate" className="ms-auto">
               <MicIcon />
             </InputGroupButton>
             <InputGroupButton type="submit" variant="primary" size="icon-sm" aria-label="Send">
@@ -99,7 +99,7 @@ export const Question = meta.story({
             <InputGroupButton size="icon-sm" aria-label="Dictate">
               <MicIcon />
             </InputGroupButton>
-            <InputGroupButton type="submit" variant="primary" size="icon-sm" aria-label="Send" className="ml-auto">
+            <InputGroupButton type="submit" variant="primary" size="icon-sm" aria-label="Send" className="ms-auto">
               <ArrowUpIcon />
             </InputGroupButton>
           </InputGroupAddon>
@@ -168,7 +168,7 @@ export const ButtonSm = meta.story({
         <InputGroup>
           <InputGroupTextarea name="note" />
           <InputGroupAddon align="block-end">
-            <InputGroupButton type="submit" size="sm" variant="secondary" className="ml-auto">
+            <InputGroupButton type="submit" size="sm" variant="secondary" className="ms-auto">
               Send note
             </InputGroupButton>
           </InputGroupAddon>
