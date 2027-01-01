@@ -3,7 +3,7 @@
 # Format: https://github.com/google-labs-code/design.md
 version: alpha
 name: Minerva
-description: Black on white, square and ruled. Strong type leads, and colour appears only when something has a state.
+description: Black on white, square and ruled. Strong type leads, and colour appears only when something has a state, or in the small square of a label.
 omitted:
   - section: components
     reason: The code and the page of each component hold its measurements. The section Components says which one to use.
@@ -54,6 +54,13 @@ colors:
     alert-error-foreground: "#C81E1E"
     alert-suspicious: "#F1E8FD"
     alert-suspicious-foreground: "#6B21C8"
+    label-red: "#F01C58"
+    label-orange: "#D06212"
+    label-yellow: "#928100"
+    label-green: "#3F9036"
+    label-blue: "#0A82D8"
+    label-purple: "#CE3CE9"
+    label-gray: "#737373"
     secondary-on-card: "#E6E6E6"
     day-reports: "#D9D9D9"
     toggle-track: "#898989"
@@ -103,6 +110,13 @@ colors:
     alert-error-foreground: "#FF7A70"
     alert-suspicious: "#291A3D"
     alert-suspicious-foreground: "#C79BFF"
+    label-red: "#E8365F"
+    label-orange: "#C26A00"
+    label-yellow: "#FBF07A"
+    label-green: "#4DAC00"
+    label-blue: "#1A7DEC"
+    label-purple: "#CC2FD2"
+    label-gray: "#A3A3A3"
     secondary-on-card: "#333333"
     day-reports: "#333333"
     toggle-track: "#898989"
@@ -192,7 +206,7 @@ motion:
 
 # Minerva design guidelines
 
-> Black on white, square and ruled. Strong type leads, and colour appears only when something has a state
+> Black on white, square and ruled. Strong type leads, and colour appears only when something has a state, or in the small square of a label
 
 How to design Minerva applications, websites and components, for people and for AI agents. The file follows [Google's DESIGN.md format](https://github.com/google-labs-code/design.md): the tokens stand at the top as data, and the text says **which** one to use, **when** and **why**.
 
@@ -215,7 +229,7 @@ Minerva serves people who are not security specialists: employees who report som
 
 The inspiration is Dell's design of 1996: a page that looks like a printed catalogue, with heavy sans-serif headlines, boxes with hard edges and flat blocks of black. We take that directness, not the period: no pictures as text, no bevels, no patterns, no serif text. When a rule below and the inspiration disagree, the rule counts.
 
-- **Black and white.** White ground, black ink, black edges, and the reverse in the dark. Colour belongs to states, so it is noticed when it appears.
+- **Black and white.** White ground, black ink, black edges, and the reverse in the dark. Colour belongs to states, so it is noticed when it appears. Two exceptions are written down: [datasets in a chart](#colour-in-charts) and [labels that people colour themselves](#colour-in-labels).
 - **Type leads.** A few very heavy headlines, small bold capitals for names, and regular text for everything that explains.
 - **Lines, not shadows.** Square corners and solid edges order the page. A hard shadow lifts the one thing that lies above the rest.
 - **Goddess in behaviour, not in pictures.** Watchful, prepared, restrained. No mythological decoration, and nothing that frightens people.
@@ -276,6 +290,15 @@ A chart is the one place where these colours also tell things apart that have no
 - **Two to six datasets** take the colours in a fixed order. Each also has its own mark and its name, because many people cannot tell some of these colours apart.
 - **A chart about states** uses the colour of each state, and no other colours.
 - **More than six** are a table, or one small drawing for each kind.
+
+### Colour in labels
+
+People sort their cases with labels of their own, such as "Urgent", and give each a colour. `Badge` shows it with `color` ([ADR 0060](../adr/0060-labels-in-badge-have-a-colour.md)).
+
+- **Only a small square has the colour.** The word stays in the text colour, without a fill. A filled badge is always a state.
+- **Seven colours,** `label-red` to `label-gray`, from a fixed list. They are not the colours of the states, and no other component uses them.
+- **The colour means what the person who chose it means.** Minerva never chooses one, and never derives a state from it. Green is not "safe", and red is not "failed".
+- **The word is always there.** Some of the seven look alike with a red-green deficiency.
 
 ### Choose the ground
 
@@ -525,7 +548,7 @@ Work in this order. Each step only adds what the one before could not say.
 4. **Separate with space, then with a line.** A list or a row of facts gets a line between its rows and stands directly on the page, without a fill.
 5. **Add a box** only for a thing people can pick up as one: a card, a tile, a quoted email. Boxes stand side by side with a gap. Never put a card into a card.
 6. **Reverse one thing.** Black is the strongest tool: the primary action, the current place, the chosen option. On a website also one band or one card. If two things compete, one is too many.
-7. **Add colour last,** and only if something has a state. A finished page without a state has no colour.
+7. **Add colour last,** and only if something has a state. A finished page without a state has no colour, apart from [charts](#colour-in-charts) and [labels](#colour-in-labels).
 8. **Check it in the dark, at 320px and in grey.** The order must still be clear.
 
 | Need | Use |

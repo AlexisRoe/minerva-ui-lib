@@ -6,7 +6,7 @@
 
 **The shared React library for every Minerva frontend:** components, design tokens, fonts, secure headers and tool configuration in one package, `minerva-ui-lib`.
 
-Minerva helps companies deal with suspicious emails. Its interfaces show content that attackers wrote, to people who are not security specialists. So this library puts two things first: hostile content is always shown safely, and the interface is plain: black on white, strong type, and colour only for a state such as "Suspicious".
+Minerva helps companies deal with suspicious emails. Its interfaces show content that attackers wrote, to people who are not security specialists. So this library puts two things first: hostile content is always shown safely, and the interface is plain: black on white, strong type, and colour for a state such as "Suspicious".
 
 **See every component live: [minerva-ui.mnrv.cc](https://minerva-ui.mnrv.cc)**
 
