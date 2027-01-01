@@ -20,6 +20,7 @@ import { Heading, type HeadingLevel } from '../components/heading.tsx'
 import { IconButton } from '../components/icon-button.tsx'
 import { SearchField } from '../components/search-field.tsx'
 import { cn } from '../lib/cn.ts'
+import { isComposing } from '../lib/composing.ts'
 import { shallowEqual } from '../lib/shallow-equal.ts'
 import { useLineCopy } from './line-copy.ts'
 import { type LineTarget, useLineWindow } from './line-window.ts'
@@ -212,7 +213,7 @@ function Search({
     if (found.length > 0) show(found, (at + by + found.length) % found.length, words)
   }
   const onKeyDown = (event: KeyboardEvent): void => {
-    if (event.key !== 'Enter') return
+    if (event.key !== 'Enter' || isComposing(event)) return
     // Never sends a form around it.
     event.preventDefault()
     step(event.shiftKey ? -1 : 1)
@@ -232,10 +233,10 @@ function Search({
         onKeyDown={onKeyDown}
         className="max-w-sm grow basis-60"
       />
-      <IconButton aria-label={t('pagination.previous')} disabled={found.length < 2} onClick={() => step(-1)}>
+      <IconButton aria-label={t('security.code.previous')} disabled={found.length < 2} onClick={() => step(-1)}>
         <ChevronUp aria-hidden="true" focusable="false" strokeWidth={2} absoluteStrokeWidth />
       </IconButton>
-      <IconButton aria-label={t('pagination.next')} disabled={found.length < 2} onClick={() => step(1)}>
+      <IconButton aria-label={t('security.code.next')} disabled={found.length < 2} onClick={() => step(1)}>
         <ChevronDown aria-hidden="true" focusable="false" strokeWidth={2} absoluteStrokeWidth />
       </IconButton>
       <p role="status" className="min-h-5 grow basis-40 font-body text-label">

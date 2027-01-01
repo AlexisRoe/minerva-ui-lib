@@ -18,7 +18,7 @@ export type SearchFieldProps = Omit<InputProps, 'type' | 'value' | 'defaultValue
    * @default ''
    */
   defaultValue?: string | undefined
-  /** Called with the new text on every change, and with an empty string when it is cleared. */
+  /** Called with the new text on every change, and with an empty string when it is cleared. Chinese characters arrive once they are chosen, not as the sounds people type for them. */
   onValueChange?: ((value: string) => void) | undefined
   /** Layout only, such as `max-w-xs`. Goes to the outer box. */
   className?: string | undefined
@@ -31,11 +31,23 @@ export type SearchFieldProps = Omit<InputProps, 'type' | 'value' | 'defaultValue
  * `aria-label` in a toolbar.
  * @renders `<div>` with the input and a clear button
  */
-export function SearchField({ className, ref, value, defaultValue = '', onValueChange, ...props }: SearchFieldProps): ReactElement {
+export function SearchField({
+  className,
+  ref,
+  value,
+  defaultValue = '',
+  onValueChange,
+  onCompositionStart,
+  onCompositionEnd,
+  ...props
+}: SearchFieldProps): ReactElement {
   const { t } = useTranslation('ui')
   const input = useRef<HTMLInputElement>(null)
   const [own, setOwn] = useState(defaultValue)
   const text = value ?? own
+  // What an input method shows while people choose the characters. The ref is for events before the next render.
+  const [sounds, setSounds] = useState<string>()
+  const composing = useRef(false)
   const change = (next: string): void => {
     setOwn(next)
     onValueChange?.(next)
@@ -53,8 +65,22 @@ export function SearchField({ className, ref, value, defaultValue = '', onValueC
         {...props}
         ref={input}
         type="search"
-        value={text}
-        onValueChange={change}
+        value={sounds ?? text}
+        onValueChange={(next) => (composing.current ? setSounds(next) : change(next))}
+        onCompositionStart={(event) => {
+          onCompositionStart?.(event)
+          // Keyboards on Android compose every word, in every language. There the search follows each letter.
+          if (/android/i.test(navigator.userAgent)) return
+          composing.current = true
+          setSounds(event.currentTarget.value)
+        }}
+        onCompositionEnd={(event) => {
+          onCompositionEnd?.(event)
+          if (!composing.current) return
+          composing.current = false
+          setSounds(undefined)
+          if (event.currentTarget.value !== text) change(event.currentTarget.value)
+        }}
         className="pr-10 pl-9 pointer-coarse:pr-12 [&::-webkit-search-cancel-button]:appearance-none"
       />
       {text !== '' && !props.disabled && !props.readOnly ? (

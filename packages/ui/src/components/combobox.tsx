@@ -3,6 +3,7 @@ import { Check, ChevronDown, X } from 'lucide-react'
 import type { ComponentProps, ReactElement } from 'react'
 import { useTranslation } from 'react-i18next'
 import { cn, withClassName } from '../lib/cn.ts'
+import { isComposing } from '../lib/composing.ts'
 import { nameClass } from '../lib/label.ts'
 
 /*
@@ -75,7 +76,7 @@ export type ComboboxInputProps = Omit<ComponentProps<typeof ComboboxPrimitive.In
  * than `className` go to the input.
  * @renders `<div>` with an `<input>`
  */
-export function ComboboxInput({ className, showClear = false, ...props }: ComboboxInputProps): ReactElement {
+export function ComboboxInput({ className, showClear = false, onKeyDown, ...props }: ComboboxInputProps): ReactElement {
   const { t } = useTranslation('ui')
   return (
     <ComboboxPrimitive.InputGroup data-slot="combobox-input-group" className={cn('relative w-full', className)}>
@@ -88,6 +89,11 @@ export function ComboboxInput({ className, showClear = false, ...props }: Combob
           'min-h-6 pointer-coarse:min-h-11 data-disabled:opacity-50',
         )}
         {...props}
+        onKeyDown={(event) => {
+          // Base UI leaves most keys to an input method, but Escape would empty the field while the list is closed.
+          if (isComposing(event)) event.preventBaseUIHandler()
+          onKeyDown?.(event)
+        }}
       />
       <span className="absolute inset-y-0 right-1 flex items-center">
         {showClear ? (

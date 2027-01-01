@@ -18,6 +18,7 @@ import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from '
 import { Popover, PopoverContent, PopoverTrigger } from '../components/popover.tsx'
 import { useMediaQuery } from '../hooks/use-media-query.ts'
 import { CalendarIcon } from '../icons/index.tsx'
+import { isComposing } from './composing.ts'
 import { checkDay, type DayLimits, type DayProblem, dayInSentence, formatDay, inOrder, longMonth, readDay, todayIn } from './dates.ts'
 import { localeOf } from './locale.ts'
 
@@ -221,7 +222,7 @@ export function TextField({
           onValueChange={onText}
           onBlur={onLeave}
           onKeyDown={(event) => {
-            if (event.key !== 'Enter') return
+            if (event.key !== 'Enter' || isComposing(event)) return
             // Otherwise the field around it would also show the message of the app.
             if (wrong) event.preventBaseUIHandler()
             onLeave(event)
