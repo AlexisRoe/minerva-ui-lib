@@ -44,7 +44,7 @@ export const OnPaper = meta.story({
     await expect(part).toHaveAttribute('dir', 'rtl')
     await expect(part).toHaveAttribute('lang', 'ar')
     await expect(document.documentElement).toHaveAttribute('dir', 'ltr')
-    await userEvent.click(within(part).getByRole('button'))
+    await userEvent.click(within(part).getByRole('button', { name: 'خيارات' }))
     const menu = await screen.findByRole('menu')
     await expect(getComputedStyle(menu).direction).toBe('rtl')
     await expect(Math.round(menu.getBoundingClientRect().right)).toBe(
