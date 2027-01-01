@@ -45,7 +45,7 @@ export function Badge({ className, variant = 'default', render, ref, ...props }:
     'data-variant': variant,
     ...props,
     className: cn(
-      'inline-flex w-fit shrink-0 items-center justify-center gap-1 rounded-md px-2 py-px font-body text-badge font-bold tracking-wide whitespace-nowrap uppercase ring-1 ring-inset',
+      'inline-flex w-fit shrink-0 items-center justify-center gap-1 rounded-md px-1.5 py-px font-body text-badge font-bold tracking-wide whitespace-nowrap uppercase ring-1 ring-inset',
       '[&>svg]:pointer-events-none [&>svg]:size-2.5',
       variants[variant],
       className,
