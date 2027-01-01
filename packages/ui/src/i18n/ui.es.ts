@@ -113,6 +113,13 @@ export const uiEs: UiStrings & { readonly activityCalendar: { readonly reports_m
     first: 'Las primeras, {{distance}}',
     second: 'Las segundas, {{distance}}',
   },
+  dropZone: {
+    type: 'No se ha añadido, porque este tipo de archivo no sirve:',
+    several: 'No se ha añadido nada. Suelta un solo archivo.',
+    folder: 'No se ha añadido nada. Una carpeta no sirve: ábrela y elige un archivo.',
+    nothing: 'No ha llegado ningún archivo. Guárdalo primero en tu dispositivo y después elígelo.',
+    more: 'y {{count}} más',
+  },
   emailSummaryCard: {
     label: 'Correo notificado',
     subject: 'Asunto',

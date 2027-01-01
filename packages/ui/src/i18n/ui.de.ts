@@ -111,6 +111,13 @@ export const uiDe: UiStrings = {
     first: 'Das erste, {{distance}}',
     second: 'Das zweite, {{distance}}',
   },
+  dropZone: {
+    type: 'Nicht hinzugefügt, weil diese Art von Datei nicht passt:',
+    several: 'Nichts hinzugefügt. Ziehe nur eine Datei hierher.',
+    folder: 'Nichts hinzugefügt. Ein Ordner passt nicht. Öffne ihn und wähle eine Datei.',
+    nothing: 'Es kam keine Datei an. Speichere sie zuerst auf deinem Gerät und wähle sie dann aus.',
+    more: 'und {{count}} weitere',
+  },
   emailSummaryCard: {
     label: 'Gemeldete E-Mail',
     subject: 'Betreff',
