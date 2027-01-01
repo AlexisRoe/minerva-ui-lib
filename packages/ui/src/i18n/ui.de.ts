@@ -128,6 +128,17 @@ export const uiDe: UiStrings = {
   field: {
     errorPrefix: 'Bitte prüfen:',
   },
+  findingList: {
+    number: 'Befund {{number}}:',
+    states: {
+      suspicious: 'Verdächtig',
+      warning: 'Warnung',
+      passed: 'Prüfung bestanden',
+    },
+  },
+  findingMarker: {
+    name: 'Befund {{number}}: {{summary}}',
+  },
   insights: {
     loading: 'Die Zahl wird geladen',
   },

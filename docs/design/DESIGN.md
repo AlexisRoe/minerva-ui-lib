@@ -471,6 +471,7 @@ Every component has a page with its variants, rules and states in [`packages/ui/
 | Compare many things | `Table` | A grid of cards |
 | See who did what, and when | `EventList` | `Table`, unless people compare the entries |
 | Read the facts of one thing | `DescriptionList` | `Table` |
+| See what was found in an email, and where | `FindingList` beside the email, with a `FindingMarker` at each place | A list without places |
 | See the lines that prove a finding | `CodeEditorView` | `CodeBlock`, which has no numbers |
 | Look at an attachment without opening it | `HexView`, below what the backend found | A download |
 | Learn where to look in an address | `CompareCard` | Colours or bold words in a sentence |
