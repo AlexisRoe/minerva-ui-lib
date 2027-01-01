@@ -1,3 +1,9 @@
+---
+type: Component
+title: Eyebrow
+description: "One or two words above a heading that name the section: Report, Respond, Understand, Educate."
+---
+
 # Eyebrow
 
 ## What is it for?

@@ -1,3 +1,9 @@
+---
+type: Component
+title: FindingMarker
+description: A small square with the number of a finding, beside the thing the finding is about.
+---
+
 # FindingMarker
 
 ## What is it for?

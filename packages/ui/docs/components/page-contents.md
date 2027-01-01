@@ -1,3 +1,9 @@
+---
+type: Component
+title: PageContents
+description: Links to the parts of one long page, such as a guide or a page of settings.
+---
+
 # PageContents
 
 ## What is it for?

@@ -1,3 +1,9 @@
+---
+type: Guide
+title: Adapting components
+description: A component does not quite fit. What now?
+---
+
 # Adapting components
 
 A component does not quite fit? Take the first step that solves it. Each later step costs more to look after.

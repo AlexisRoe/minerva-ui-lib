@@ -1,3 +1,8 @@
+---
+type: Decision Record
+title: 0057. What apps can rely on from 1.0.0
+---
+
 # 0057. What apps can rely on from 1.0.0
 
 - **Status:** Accepted

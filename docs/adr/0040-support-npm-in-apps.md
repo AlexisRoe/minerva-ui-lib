@@ -1,3 +1,8 @@
+---
+type: Decision Record
+title: 0040. Apps may use npm, and pnpm stays the recommendation
+---
+
 # 0040. Apps may use npm, and pnpm stays the recommendation
 
 - **Status:** Accepted

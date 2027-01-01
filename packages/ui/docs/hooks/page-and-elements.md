@@ -1,3 +1,13 @@
+---
+type: Hook
+title: Page and elements
+description: Hooks for the window, the keyboard and the size and place of elements.
+sources:
+  - id: usehooks
+    resource: https://github.com/uidotdev/usehooks
+    title: usehooks, by ui.dev
+---
+
 # Page and elements
 
 Hooks for the window, the keyboard and the size and place of elements. Ask first whether CSS can do it: it is faster and never flickers.
@@ -203,4 +213,6 @@ usePageLeave(() => setReminder(true))
 
 ## Where they come from
 
-All hooks on this page are adapted from [usehooks](https://github.com/uidotdev/usehooks) (MIT, © 2023 ui.dev). The licence is in the package, in `THIRD-PARTY-NOTICES.md`.
+All hooks on this page are adapted from [usehooks](https://github.com/uidotdev/usehooks) (MIT, © 2023 ui.dev).[^usehooks] The licence is in the package, in `THIRD-PARTY-NOTICES.md`.
+
+[^usehooks]: usehooks, by ui.dev

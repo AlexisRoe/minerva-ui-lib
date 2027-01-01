@@ -1,3 +1,8 @@
+---
+type: Decision Record
+title: 0031. Alerts in four colours, alert dialogs as a variant, and four parts removed
+---
+
 # 0031. Alerts in four colours, alert dialogs as a variant, and four parts removed
 
 - **Status:** Accepted. "No colour for a verdict" is replaced by [0044](0044-bold-black-and-white.md)

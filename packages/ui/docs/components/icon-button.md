@@ -1,3 +1,9 @@
+---
+type: Component
+title: IconButton
+description: An action shown only as an icon, where the icon is well known and there is no room for words.
+---
+
 # IconButton
 
 ## What is it for?

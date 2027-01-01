@@ -1,3 +1,8 @@
+---
+type: Decision Record
+title: 0035. One hover fill that can be seen
+---
+
 # 0035. One hover fill that can be seen
 
 - **Status:** Accepted. The look of the current place is replaced by [0044](0044-bold-black-and-white.md)

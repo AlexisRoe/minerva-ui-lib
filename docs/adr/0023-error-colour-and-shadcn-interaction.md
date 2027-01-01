@@ -1,3 +1,8 @@
+---
+type: Decision Record
+title: 0023. An error colour, and shadcn's hover and press
+---
+
 # 0023. An error colour, and shadcn's hover and press
 
 - **Status:** Accepted. The "Destructive action" line is replaced by [0024](0024-phase-2-review-decisions.md). The hover fill of `ghost` is replaced by [0035](0035-one-hover-fill.md).

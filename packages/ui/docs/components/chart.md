@@ -1,3 +1,9 @@
+---
+type: Component
+title: Chart
+description: Shows how figures change or compare, and says what they mean.
+---
+
 # Chart
 
 ## What is it for?

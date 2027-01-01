@@ -1,3 +1,9 @@
+---
+type: Guide
+title: Testing
+description: How to list the cases of a change, and which test proves each one.
+---
+
 # Testing
 
 **Think of the cases before you write the feature.** A task is done when something proves it, not when the code exists.

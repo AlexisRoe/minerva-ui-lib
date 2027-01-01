@@ -1,3 +1,13 @@
+---
+type: Decision Record
+# The same as the title below, in quotation marks.
+title: 'NNNN. <The decision as a short statement, for example "Use Base UI under shadcn/ui">'
+# Delete this line once it is accepted.
+status: draft
+# Who wrote this, and when: docs/guides/documentation.md. An agent writes its own name, never "human:".
+# generated: { by: "human:<GitHub name>", at: "YYYY-MM-DDThh:mm:ssZ" }
+---
+
 # NNNN. <The decision as a short statement, for example "Use Base UI under shadcn/ui">
 
 <!--
@@ -5,6 +15,7 @@ Copy this file to docs/adr/NNNN-short-title.md, with the next free number.
 Write an ADR when a decision is hard to reverse, affects several parts, weakens or strengthens
 security, or when someone will ask "why did we do it this way?" One decision per file, one page.
 An accepted ADR is not rewritten. If the decision changes, write a new one and link both.
+Only the header of an accepted ADR may change, for example when a new one replaces it (ADR 0062).
 -->
 
 - **Status:** Proposed / Accepted / Rejected / Replaced by [NNNN](NNNN-title.md)

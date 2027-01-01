@@ -1,3 +1,9 @@
+---
+type: Component
+title: Toggle
+description: A button that stays on until it is pressed again and changes what is on the screen, such as "Unread only".
+---
+
 # Toggle
 
 ## What is it for?

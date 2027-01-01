@@ -1,3 +1,9 @@
+---
+type: Guide
+title: Recipes for changing the library
+description: Which files to touch for each kind of change, what to run, and what the pull request has to prove.
+---
+
 # Recipes for changing the library
 
 Which files to touch, what to run, and what the pull request has to prove. For every recipe: branch, tests first, `pnpm verify`, as in [Tasks and pull requests](tasks-and-pull-requests.md).
@@ -24,7 +30,7 @@ First ask whether existing parts can do it ([Adapting components](../../packages
 1. `src/components/<name>.tsx`. Start from shadcn's Base UI version, and name it with its version in the comment at the top. Set `data-slot` on each part, pass `className` and `ref` on.
 2. `package.json`: an entry in `exports`, in alphabetical order.
 3. Its words: `src/i18n/ui.en.ts`.
-4. `docs/components/<name>.md`: copy the eight headings of `button.md`, with `<!-- props: components/<name> -->` and `<!-- /props -->` around an empty table.
+4. `docs/components/<name>.md`: copy the eight headings of `button.md`, with `<!-- props: components/<name> -->` and `<!-- /props -->` around an empty table. `pnpm generate` writes its header.
 5. `apps/docs/src/components/<Name>.stories.tsx` and `<Name>.mdx`: every variant and state, keyboard use in a `play` function, and `grounds` if it is for one ground only.
 6. New Lucide icons: the table in `THIRD-PARTY-NOTICES.md`.
 

@@ -1,3 +1,9 @@
+---
+type: Component
+title: WeekCalendar
+description: Shows the meetings of a week in columns of hours.
+---
+
 # WeekCalendar
 
 ## What is it for?

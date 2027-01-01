@@ -1,3 +1,9 @@
+---
+type: Component
+title: Accordion
+description: Several parts under each other, each with a heading that opens it, such as common questions.
+---
+
 # Accordion
 
 ## What is it for?

@@ -1,3 +1,8 @@
+---
+type: Decision Record
+title: 0036. One file of release notes for each version, and agents may push its tag
+---
+
 # 0036. One file of release notes for each version, and agents may push its tag
 
 - **Status:** Accepted

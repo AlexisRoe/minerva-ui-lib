@@ -1,3 +1,9 @@
+---
+type: Design
+title: Minerva mission and direction
+description: What Minerva is for, what it does, and the principles behind it, in order.
+---
+
 # Minerva mission and direction
 
 Dec 22, 2026 · @Alexis

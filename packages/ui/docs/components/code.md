@@ -1,3 +1,9 @@
+---
+type: Component
+title: Code
+description: A short technical value inside a sentence, such as the name of an email header.
+---
+
 # Code
 
 ## What is it for?

@@ -15,7 +15,7 @@ Nothing beyond this file is required up front. Don't read whole folders.
 | Variant, component, token, icon, language, shadcn update | [Recipes](docs/guides/recipes.md) |
 | Component or layout | Its page in `packages/ui/docs/components/`, [DESIGN.md](docs/design/DESIGN.md) |
 | Reviewing a pull request | [Reviewing](docs/guides/reviewing-pull-requests.md). Change nothing |
-| Comments, stories, Markdown | [Documentation](docs/guides/documentation.md) |
+| Comments, stories, a new or changed document | [Documentation](docs/guides/documentation.md) |
 | Untrusted content, links, headers, storage, dependencies, CI | [Security checklist](docs/guides/security-checklist.md) |
 | A release, or any package change from 1.0.0 on | [Releases](docs/releases/README.md) |
 | How parts fit together | [Architecture](docs/architecture.md) |
@@ -39,6 +39,7 @@ When answering, or writing tickets, pull requests or specs: Be extremely concise
 - **Each design fact has one home** ([ADR 0033](docs/adr/0033-one-home-for-each-design-fact.md)). The text of `DESIGN.md` holds no token values: they stand in its front matter, generated in Google's DESIGN.md format ([ADR 0045](docs/adr/0045-design-md-in-the-google-format.md)). Keep its section names and their order.
 - **Never edit generated files:** `packages/ui/css/`, `src/lib/merge-names.ts`, `src/brand/artwork.ts`, and the front matter of `DESIGN.md`. Change `src/lib/tokens.ts` and run `pnpm generate`.
 - **Never edit a table** between the `props:` markers in a component page or the `hook:` markers in a page of hooks. Change the JSDoc and run `pnpm generate`.
+- **Every document in `docs/` and `packages/ui/docs/` has a [header](docs/guides/documentation.md#the-header-of-a-document)** ([ADR 0062](docs/adr/0062-documents-in-the-open-knowledge-format.md)). Agents write their own name into it, and **never a `human:` confirmation**.
 - **Never edit `packages/ui/assets/`** unless the owner asks. They are the owner's originals.
 - **No hard-coded English in components.** Use the `ui` i18n namespace.
 - **Exact versions only:** `pnpm add --save-exact`, shared ones in the `catalog` of `pnpm-workspace.yaml`. Only `peerDependencies` are ranges.
@@ -64,6 +65,6 @@ When answering, or writing tickets, pull requests or specs: Be extremely concise
 | `pnpm verify` | Everything CI runs |
 | `pnpm test`, `pnpm typecheck`, `pnpm lint` | One check. One file: `pnpm test --project unit <file>` |
 | `pnpm format` | Formats, and applies safe fixes |
-| `pnpm generate` | CSS, token names, logo and props tables from their sources |
+| `pnpm generate` | CSS, token names, logo, props tables and headers of component pages from their sources |
 
 All others: [commands](docs/guides/commands.md).

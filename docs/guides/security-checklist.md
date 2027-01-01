@@ -1,3 +1,9 @@
+---
+type: Guide
+title: Security checklist
+description: What to check before a change that touches content from outside, links, headers, storage, dependencies or CI.
+---
+
 # Security checklist
 
 Go through this before a change that touches content from outside, links, headers, storage, dependencies or CI. Put what matters into "Risk" in the pull request. If a threat is new or changes, update the [threat model](../security/threat-model.md).

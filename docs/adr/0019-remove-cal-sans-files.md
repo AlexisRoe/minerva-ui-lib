@@ -1,3 +1,8 @@
+---
+type: Decision Record
+title: 0019. Remove the unused Cal Sans font files
+---
+
 # 0019. Remove the unused Cal Sans font files
 
 - **Status:** Accepted. Inter is gone too, since [0044](0044-bold-black-and-white.md)

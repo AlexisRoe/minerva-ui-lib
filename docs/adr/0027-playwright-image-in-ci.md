@@ -1,3 +1,8 @@
+---
+type: Decision Record
+title: 0027. CI runs in Playwright's container image
+---
+
 # 0027. CI runs in Playwright's container image
 
 - **Status:** Accepted

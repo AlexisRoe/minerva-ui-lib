@@ -1,3 +1,8 @@
+---
+type: Decision Record
+title: 0026. The frontend renders untrusted addresses; the backend judges them
+---
+
 # 0026. The frontend renders untrusted addresses; the backend judges them
 
 - **Status:** Accepted

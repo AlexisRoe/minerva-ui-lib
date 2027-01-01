@@ -1,3 +1,9 @@
+---
+type: Component
+title: CodeBlock
+description: Several lines of technical text, such as the headers of an email, a DNS record or a command to copy.
+---
+
 # CodeBlock
 
 ## What is it for?

@@ -1,7 +1,15 @@
+---
+type: Release Notes
+# The same as the title below, in quotation marks.
+title: "vX.Y.Z: <short title>"
+# Who wrote this, and when: docs/guides/documentation.md. An agent writes its own name, never "human:".
+# generated: { by: "human:<GitHub name>", at: "YYYY-MM-DDThh:mm:ssZ" }
+---
+
 # vX.Y.Z: <short title>
 
 <!--
-Copy this file to docs/releases/vX.Y.Z.md. It becomes the text of the GitHub release.
+Copy this file to docs/releases/vX.Y.Z.md. Without its header, it becomes the text of the GitHub release.
 Write for people who use the library: what changes for them, not which files changed.
 Fill in every section. Write "None" where nothing applies.
 Links need the full address with the tag, because relative links break on the release page:

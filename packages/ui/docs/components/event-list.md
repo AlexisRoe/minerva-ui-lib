@@ -1,3 +1,9 @@
+---
+type: Component
+title: EventList
+description: "What happened, with the newest first and a heading for each day: the log of an app, or the history of one email or one integration."
+---
+
 # EventList
 
 ## What is it for?

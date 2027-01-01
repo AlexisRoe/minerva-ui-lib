@@ -1,3 +1,9 @@
+---
+type: Component
+title: DescriptionList
+description: "The details of one thing, as names and values: who sent an email, when, and who reported it."
+---
+
 # DescriptionList
 
 ## What is it for?

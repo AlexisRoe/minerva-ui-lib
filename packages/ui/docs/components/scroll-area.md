@@ -1,3 +1,9 @@
+---
+type: Component
+title: ScrollArea
+description: A box with more in it than fits, such as a long list beside other things, with the same slim scrollbar in every browser.
+---
+
 # ScrollArea
 
 ## What is it for?

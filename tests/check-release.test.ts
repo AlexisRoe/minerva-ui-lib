@@ -10,6 +10,12 @@ describe('checkRelease', () => {
     expect(checkRelease({ version, tag: `v${version}`, notes: notesFor(version), template })).toEqual([])
   })
 
+  it('reads the notes below their header', () => {
+    const header = '---\ntype: Release Notes\ntitle: "v1.2.3: First release"\n---\n\n'
+    expect(checkRelease({ version: '1.2.3', notes: header + notesFor('1.2.3'), template })).toEqual([])
+    expect(checkRelease({ version: '1.2.3', notes: header + notesFor('1.2.4'), template })).toHaveLength(1)
+  })
+
   it('needs no notes before the first release', () => {
     expect(checkRelease({ version: '0.0.0', template })).toEqual([])
   })

@@ -41,6 +41,18 @@ describe('links', () => {
     for (const text of [`\`\`\`md\n${broken}\n\`\`\``, `\`${broken}\``, `<!-- ${broken} -->`, links('NNNN-title.md')]) expect(problems(text), text).toEqual([])
   })
 
+  it('reads a footnote as words, and the links in it as links', () => {
+    expect(problems('Text.[^a]\n\n[^a]: Words about it\n')).toEqual([])
+    expect(problems('Text.[^a]\n\n[^a]: [Words](no.md)\n')).toEqual(['README.md:3: no.md does not exist.'])
+  })
+
+  it('leaves the header of a page alone, and counts its lines', () => {
+    expect(problems(`---\ntype: Guide\n# a comment\n---\n\n${links('nothing.md', '#a-comment')}`)).toEqual([
+      'README.md:6: nothing.md does not exist.',
+      expect.stringContaining('README.md has no heading #a-comment.'),
+    ])
+  })
+
   it('accepts a page of GitHub above the repository, and no other way out', () => {
     expect(problems('[a](../../security/advisories/new)')).toEqual([])
     expect(problems('[a](../other/README.md)')).toHaveLength(1)

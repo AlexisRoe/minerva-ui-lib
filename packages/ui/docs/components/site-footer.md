@@ -1,3 +1,9 @@
+---
+type: Component
+title: SiteFooter
+description: "The end of every page of a website: one column of links per capability, with the logo, licence, version, language, status and connectors on the left."
+---
+
 # SiteFooter
 
 ## What is it for?

@@ -1,3 +1,8 @@
+---
+type: Decision Record
+title: 0059. The modes are called light and dark, and EyebrowPill is Eyebrow
+---
+
 # 0059. The modes are called light and dark, and EyebrowPill is Eyebrow
 
 - **Status:** Accepted

@@ -1,3 +1,8 @@
+---
+type: Decision Record
+title: "0034. Two layouts: applications with a sidebar, websites with a top bar"
+---
+
 # 0034. Two layouts: applications with a sidebar, websites with a top bar
 
 - **Status:** Accepted. The look of the frame is replaced by [0044](0044-bold-black-and-white.md)

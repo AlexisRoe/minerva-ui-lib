@@ -1,3 +1,9 @@
+---
+type: Threat Model
+title: "Threat model: minerva-ui-lib"
+description: What can go wrong with the library, its release and its apps, and what stops it.
+---
+
 # Threat model: minerva-ui-lib
 
 - **Status:** Kept up to date with each change that touches it

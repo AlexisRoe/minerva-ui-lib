@@ -1,3 +1,8 @@
+---
+type: Decision Record
+title: 0037. App icons show the white owl on a dark tile
+---
+
 # 0037. App icons show the white owl on a dark tile
 
 - **Status:** Accepted. The colour of the tile is changed by [0044](0044-bold-black-and-white.md)

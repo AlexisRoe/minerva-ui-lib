@@ -1,3 +1,9 @@
+---
+type: Component
+title: RadioGroup
+description: Exactly one choice from a few options that should all be visible, such as how often to send a summary.
+---
+
 # RadioGroup
 
 ## What is it for?

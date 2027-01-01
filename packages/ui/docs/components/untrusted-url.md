@@ -1,3 +1,9 @@
+---
+type: Component
+title: UntrustedUrl
+description: Showing a link from a hostile source, such as a reported email, so a reader can judge it safely.
+---
+
 # UntrustedUrl
 
 ## What is it for?

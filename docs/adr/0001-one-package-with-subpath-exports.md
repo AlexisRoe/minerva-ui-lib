@@ -1,3 +1,8 @@
+---
+type: Decision Record
+title: 0001. Publish one package with subpath exports
+---
+
 # 0001. Publish one package with subpath exports
 
 - **Status:** Accepted

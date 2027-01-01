@@ -11,7 +11,7 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { join, posix, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { withoutComments } from './lib/markdown-sections.ts'
+import { prose, withoutInlineCode } from './lib/markdown-sections.ts'
 
 /** A file, with its path from the root of the repository. Only pages and code need their text. */
 export interface RepositoryFile {
@@ -33,14 +33,6 @@ const PICTURES_ELSEWHERE = ['packages/ui/assets/', 'packages/ui/templates/public
 
 /** Pages of GitHub that a file reaches relative to its own address there. */
 const ON_GITHUB = new Set(['../../security/advisories/new'])
-
-const blank = (text: string): string => text.replace(/[^\n]/g, ' ')
-
-/** The page without code blocks and comments. Every line stays where it was. */
-function prose(text: string): string {
-  const visible = text.replace(/^( *)(`{3,}|~{3,})[^\n]*\n[\s\S]*?^ *\2[^\n]*$/gm, blank).replace(/<!--[\s\S]*?-->/g, blank)
-  return withoutComments(visible)
-}
 
 /** What the headings of a page are called in an address, as GitHub does it. */
 export function anchorsOf(text: string): Set<string> {
@@ -71,7 +63,7 @@ interface Target {
 }
 
 function targetsOf(text: string): Target[] {
-  const page = prose(text).replace(/(`+)(?!`)[^\n]*?[^`\n]\1(?!`)/g, blank)
+  const page = withoutInlineCode(prose(text))
   const found: Target[] = []
   const add = (pattern: RegExp, fromRoot = false): void => {
     for (const match of page.matchAll(pattern)) {
@@ -82,7 +74,8 @@ function targetsOf(text: string): Target[] {
     }
   }
   add(/\]\(\s*<?([^)\s>]+)>?(?:\s+["'][^)]*)?\s*\)/g)
-  add(/^ {0,3}\[[^\]]+\]:\s*<?([^\s>]+)/gm)
+  // `[^name]:` is a footnote, and words follow it.
+  add(/^ {0,3}\[(?!\^)[^\]]+\]:\s*<?([^\s>]+)/gm)
   add(/<\w+[^>]*\s(?:href|src)="([^"]+)"/g)
   add(OWN, true)
   return found

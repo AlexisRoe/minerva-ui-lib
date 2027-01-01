@@ -1,3 +1,9 @@
+---
+type: Guide
+title: Cloudflare
+description: How do I serve an app from Cloudflare?
+---
+
 # Cloudflare
 
 How to serve an app as static files from Cloudflare Workers, with the security headers. For another server, see [Deployment headers](deployment-headers.md).

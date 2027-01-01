@@ -1,3 +1,13 @@
+---
+type: Spec
+title: "Spec: <title>"
+description: <One sentence that says what is built, and for whom>
+# Delete this line once it is approved.
+status: draft
+# Who wrote this, and when: docs/guides/documentation.md. An agent writes its own name, never "human:".
+# generated: { by: "human:<GitHub name>", at: "YYYY-MM-DDThh:mm:ssZ" }
+---
+
 # Spec: <title>
 
 <!--

@@ -1,3 +1,10 @@
+---
+type: Decision Record
+title: 0058. Version 1.0.0 comes without a comparison of pictures
+status: deprecated
+superseded_by: 0061-compare-ten-screens-in-ci.md
+---
+
 # 0058. Version 1.0.0 comes without a comparison of pictures
 
 - **Status:** Replaced by [0061](0061-compare-ten-screens-in-ci.md)

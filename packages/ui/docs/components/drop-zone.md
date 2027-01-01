@@ -1,3 +1,9 @@
+---
+type: Component
+title: DropZone
+description: A large, visible place to drop a file, with one way to choose it without dragging.
+---
+
 # DropZone
 
 ## What is it for?

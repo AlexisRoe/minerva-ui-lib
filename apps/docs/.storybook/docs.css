@@ -3,6 +3,20 @@
   list-style: decimal;
 }
 
+/* The footnotes of a document. Storybook gives them no style, so they get that of its paragraphs. */
+.sbdocs-content footer:has(> div[id]):not(.sb-story *) {
+  margin: 24px 0 40px;
+  color: #2e3338;
+  font:
+    14px / 24px "Nunito Sans",
+    -apple-system,
+    "Segoe UI",
+    Helvetica,
+    Arial,
+    sans-serif;
+  overflow-wrap: anywhere;
+}
+
 /* "Reduced motion" in the toolbar. A page cannot switch the setting of the device, so this repeats the rule in the library's styles.css. It needs no !important, because Tailwind's classes are in layers and this is not. */
 [data-motion="reduce"] :is(*, ::before, ::after) {
   animation-duration: 0s;

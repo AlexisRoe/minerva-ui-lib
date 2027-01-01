@@ -1,3 +1,9 @@
+---
+type: Component
+title: StatCard
+description: "One figure and what it means: a total for a team, a week or a product."
+---
+
 # StatCard
 
 ## What is it for?

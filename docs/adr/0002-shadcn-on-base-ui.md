@@ -1,3 +1,8 @@
+---
+type: Decision Record
+title: 0002. Build on shadcn/ui with Base UI, not Radix
+---
+
 # 0002. Build on shadcn/ui with Base UI, not Radix
 
 - **Status:** Accepted

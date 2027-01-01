@@ -1,3 +1,9 @@
+---
+type: Component
+title: WorkflowSteps
+description: "What happens in a workflow, in order: what starts it, and what follows."
+---
+
 # WorkflowSteps
 
 ## What is it for?

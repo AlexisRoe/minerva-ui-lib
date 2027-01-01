@@ -1,3 +1,9 @@
+---
+type: Component
+title: EmailSummaryCard
+description: Shows a reported or quarantined email as a quotation inside a ring, with Minerva's own buttons below it.
+---
+
 # EmailSummaryCard
 
 ## What is it for?

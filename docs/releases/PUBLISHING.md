@@ -1,3 +1,13 @@
+---
+type: Guide
+title: Publishing on npm
+description: The steps of publishing on npm that only the owner can do.
+sources:
+  - id: npm-staging
+    resource: https://docs.npmjs.com/staged-publishing
+    title: "npm: staged publishing"
+---
+
 # Publishing on npm
 
 The steps only the owner can do. Everything else is in [Releases](README.md). Why it works this way: [ADR 0039](../adr/0039-stage-on-npm-from-the-release-workflow.md).
@@ -41,7 +51,7 @@ Two rulesets, because somebody on the bypass list probably bypasses every rule i
 
 The workflow signs in as a trusted publisher, which is set up in the settings of the package. So the package has to exist first, and the workflow skips npm for the first version and says so.
 
-**`0.0.0-stage` on npm is harmless.** npm creates this empty placeholder when somebody [stages a package that does not exist yet](https://docs.npmjs.com/staged-publishing). `latest` points to the real version, so nobody installs it by accident.
+**`0.0.0-stage` on npm is harmless.** npm creates this empty placeholder when somebody [stages a package that does not exist yet](https://docs.npmjs.com/staged-publishing).[^npm-staging] `latest` points to the real version, so nobody installs it by accident.
 
 1. The tag is pushed and the GitHub release exists, with three files.
 2. Publish exactly that tarball. **Work outside the repository:** inside it, npm stops because the project uses pnpm.
@@ -100,3 +110,5 @@ npm stage approve <stage-id>
 **Wait 5 minutes before you install it.** npm caches the list of versions that long, so `pnpm add` can still pick the version before.
 
 The GitHub release is public before you approve. If you reject a version, say so in its GitHub release and release the next patch version.
+
+[^npm-staging]: npm: staged publishing

@@ -1,3 +1,9 @@
+---
+type: Component
+title: SearchField
+description: A search box that filters what is on the page, such as the quarantine list.
+---
+
 # SearchField
 
 ## What is it for?

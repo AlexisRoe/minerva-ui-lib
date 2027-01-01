@@ -1,3 +1,9 @@
+---
+type: Component
+title: Button
+description: "Starting an action: report an email, release it, undo."
+---
+
 # Button
 
 ## What is it for?

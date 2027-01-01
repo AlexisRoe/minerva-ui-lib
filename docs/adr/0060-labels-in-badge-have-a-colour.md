@@ -1,3 +1,8 @@
+---
+type: Decision Record
+title: 0060. Labels that people name may have a colour, as a small square in Badge
+---
+
 # 0060. Labels that people name may have a colour, as a small square in Badge
 
 - **Status:** Accepted

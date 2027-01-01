@@ -1,3 +1,8 @@
+---
+type: Decision Record
+title: 0004. Shared-instance libraries are peer dependencies
+---
+
 # 0004. Shared-instance libraries are peer dependencies
 
 - **Status:** Accepted, changed in part by [0041](0041-router-and-query-are-optional-peers.md)

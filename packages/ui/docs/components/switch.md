@@ -1,3 +1,9 @@
+---
+type: Component
+title: Switch
+description: A setting that is on or off and takes effect at once, such as a connector.
+---
+
 # Switch
 
 ## What is it for?

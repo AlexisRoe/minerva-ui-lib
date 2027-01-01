@@ -1,3 +1,8 @@
+---
+type: Decision Record
+title: 0061. CI compares ten screens with their pictures
+---
+
 # 0061. CI compares ten screens with their pictures
 
 - **Status:** Accepted

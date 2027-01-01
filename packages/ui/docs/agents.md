@@ -1,9 +1,13 @@
-# For coding agents
+---
+type: Guide
+title: For coding agents
+description: Where a coding agent finds what it needs in an app, and the rules it follows.
+---
 
+# For coding agents
 You are working on an app that uses `minerva-ui-lib`. Its documentation is installed with it, in the version the app uses. Paths below start at `node_modules/minerva-ui-lib/docs/`.
 
 ## Where to look
-
 | You need | Read |
 | --- | --- |
 | To find a component or a prop | `../manifest.json`. It is large, so search it: `jq -r 'foreach .components[] as $c (0; 0; "\($c.name): \($c.purpose)")'` |
@@ -15,7 +19,6 @@ You are working on an app that uses `minerva-ui-lib`. Its documentation is insta
 | Everything else | `index.md` |
 
 ## Rules
-
 - **Content from an email is hostile.** Show it with `UntrustedText`, `UntrustedUrl` or `UntrustedEmailAddress` from `minerva-ui-lib/security`. Never as a link, never as HTML.
 - **Use a component before you build one.** Import it from its own path, such as `minerva-ui-lib/components/button`. Nothing is exported from `minerva-ui-lib` alone.
 - **`className` is for layout only,** such as `mt-6 w-full`. Never change colours, shadows or focus styles.
@@ -30,7 +33,6 @@ You are working on an app that uses `minerva-ui-lib`. Its documentation is insta
 - **Exact versions only:** `pnpm add --save-exact`. The package is called `minerva-ui-lib`; `minerva-ui` belongs to somebody else.
 
 ## Check your work
-
 ```bash
 pnpm format
 pnpm typecheck && pnpm lint && pnpm test && pnpm build

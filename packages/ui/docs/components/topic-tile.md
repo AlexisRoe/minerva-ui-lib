@@ -1,3 +1,9 @@
+---
+type: Component
+title: TopicTile
+description: "A tile that opens a training topic: an icon over a short name."
+---
+
 # TopicTile
 
 ## What is it for?

@@ -1,3 +1,9 @@
+---
+type: Component
+title: Link
+description: "Going to another page, or to a part of this one: a page in the app, `#findings`, a help address, a privacy notice."
+---
+
 # Link
 
 ## What is it for?

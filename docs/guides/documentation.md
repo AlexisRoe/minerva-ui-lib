@@ -1,6 +1,96 @@
+---
+type: Guide
+title: Documentation
+description: How documents, comments, component pages and stories are written.
+sources:
+  - id: okf
+    resource: https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md
+    title: Open Knowledge Format, version 0.3
+---
+
 # Documentation
 
 People and AI agents read the same text. Write it once, for someone who does not know the code.
+
+## The header of a document
+
+Every document in `docs/` and `packages/ui/docs/` starts with a header in YAML, so that people and tools know what it is before they read it. The format is the Open Knowledge Format, version 0.3.[^okf] `pnpm check:knowledge` checks it ([ADR 0062](../adr/0062-documents-in-the-open-knowledge-format.md)).
+
+A complete example:
+
+```md
+---
+type: Guide
+title: Testing
+description: Which tests a change needs, and how to run them.
+tags: [testing]
+status: stable
+generated: { by: "claude-code/claude-opus-5-6", at: "2027-01-01T12:00:00Z" }
+verified: { by: "human:octocat", at: "2027-01-02T09:00:00Z" }
+sources:
+  - id: vitest-browser
+    resource: https://vitest.dev/guide/browser/
+    title: "Vitest: browser mode"
+---
+
+# Testing
+
+Stories run in a real browser.[^vitest-browser]
+
+[^vitest-browser]: Vitest: browser mode
+```
+
+| Field | Needed | What it says |
+| --- | --- | --- |
+| `type` | Always | What kind of document it is, from the list below |
+| `title` | Usual | The same as the `#` title of the page |
+| `description` | Usual | One sentence: what the document is about. A decision and release notes leave it out, because their title says it |
+| `tags` | If useful | Words to find it by, as a list |
+| `status` | If not `stable` | `draft`, `stable` or `deprecated`. Without it, the document is `stable` |
+| `superseded_by` | If replaced | The document that counts now. The status is then `deprecated` |
+| `generated` | In new documents | Who wrote the text, and when its content last changed |
+| `verified` | If somebody did | Who confirmed the text, and when. One entry, or a list |
+| `stale_after` | If known | The day on which somebody has to check it again. Never a guess |
+| `sources` | If it has any | What the text is based on. See [Sources](#sources) |
+
+Put quotation marks around a date, and around text with a colon and a space in it. Keep fields that you don't know.
+
+| `type` | For |
+| --- | --- |
+| `Guide` | How to do something, or how something works |
+| `Decision Record` | A file in `docs/adr/` |
+| `Release Notes` | A version in `docs/releases/` |
+| `Spec` | What is to be built, in `docs/specs/` |
+| `Component` | The page of a component |
+| `Hook` | The page of a group of hooks |
+| `Design` | The mission, the design guidelines and their open questions |
+| `Threat Model` | What can go wrong, and what stops it |
+| `Article` | A story or background, to read and not to follow |
+
+A new type goes into this table and into `scripts/lib/knowledge.ts`.
+
+**What is different:**
+
+- **Pages of components and hooks:** `pnpm generate` writes `type`, `title` and `description` from the text of the page, as in `manifest.json`. Other fields you write yourself, and it keeps them.
+- **`DESIGN.md`:** the whole header is generated, by `scripts/generate-design.ts`.
+- **`index.md`** lists what is in its folder: a heading, and below it `* [Title](page.md) - what it is about`. Only the one at the top of `docs/` and of `packages/ui/docs/` has a header, with `okf_version`.
+- **`README.md` and `SKILL.md`** have none. Neither has a file outside the two folders.
+- **Templates** bring the header along. Fill in every gap.
+
+### Who is named
+
+- **`generated` is who wrote the text. `verified` is who read it and confirms that it is right.** They are two different things, so nobody confirms by writing.
+- **A person** is `human:` and the GitHub name, such as `human:octocat`. Never an email address: this repository is public.
+- **An agent** is its tool and its model, such as `claude-code/claude-opus-5-6`.
+- **An agent never enters a `human:` confirmation,** not even when a person asked for the text or merged it. That person adds it. An agent that rewrites a confirmed text changes `generated`; the old confirmation stays and counts no longer, because it is older.
+- Older documents have neither field. Nobody wrote down who it was, so don't guess. Add `generated` when you change their content.
+- A corrected typo or link does not change the date.
+
+### Sources
+
+List what a text takes from outside under `sources`, each with a short `id`. After the statement that rests on it, put a footnote with the same `id`, and at the end of the page a line that explains it, as in the example above. The check fails on a footnote without a source.
+
+Links that only lead somewhere, such as to a settings page, are no sources.
 
 ## Comments in TypeScript
 
@@ -74,3 +164,5 @@ The toolbar changes the ground, the language, the motion and the width.
 - Name files with their path, and link them relatively. Give each code block its language.
 - Every fact has one home. Link to it, don't copy it.
 - Describe pictures in their alternative text. An agent and a blind reader see only that.
+
+[^okf]: Open Knowledge Format, version 0.3

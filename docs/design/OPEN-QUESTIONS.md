@@ -1,3 +1,9 @@
+---
+type: Design
+title: Open questions
+description: Questions about the design that nobody has decided yet, each with the default in use.
+---
+
 # Open questions
 
 Only questions that nobody has decided yet. Each has a default, which the build uses until the owner decides.

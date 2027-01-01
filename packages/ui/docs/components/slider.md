@@ -1,3 +1,9 @@
+---
+type: Component
+title: Slider
+description: A number from a range where the rough position matters more than the exact figure, such as how long to keep emails.
+---
+
 # Slider
 
 ## What is it for?

@@ -1,3 +1,9 @@
+---
+type: Component
+title: Badge
+description: 'A short label on a thing: a category, a count, a state in words, such as "In quarantine", or a label that people name and colour themselves.'
+---
+
 # Badge
 
 ## What is it for?

@@ -1,3 +1,9 @@
+---
+type: Component
+title: Label
+description: The visible name of one control that stands outside a `Field`, such as an input in a toolbar.
+---
+
 # Label
 
 ## What is it for?

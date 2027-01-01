@@ -1,3 +1,8 @@
+---
+type: Decision Record
+title: 0046. Contrast themes and paper are handled once, in the shared stylesheet
+---
+
 # 0046. Contrast themes and paper are handled once, in the shared stylesheet
 
 - **Status:** Accepted

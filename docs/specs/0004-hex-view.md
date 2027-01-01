@@ -1,3 +1,16 @@
+---
+type: Spec
+title: "Spec 0004: Show the bytes of a file"
+description: A component that shows the bytes of a file as numbers and as text, to read only.
+sources:
+  - id: aria-grid
+    resource: https://www.w3.org/WAI/ARIA/apg/patterns/grid/
+    title: "W3C: ARIA guide for grids"
+  - id: rfc-9110
+    resource: https://www.rfc-editor.org/rfc/rfc9110.html#section-14.2
+    title: "RFC 9110, section 14.2: Range"
+---
+
 # Spec 0004: Show the bytes of a file
 
 | | |
@@ -146,7 +159,7 @@ Offsets are exact up to 9,007 TB (`Number.MAX_SAFE_INTEGER`). The code must not 
 
 ### Keyboard and screen reader
 
-The role is `grid`, set to read-only, after the [ARIA guide for grids](https://www.w3.org/WAI/ARIA/apg/patterns/grid/). A plain table would be wrong, because bytes can be chosen.
+The role is `grid`, set to read-only, after the [ARIA guide for grids](https://www.w3.org/WAI/ARIA/apg/patterns/grid/).[^aria-grid] A plain table would be wrong, because bytes can be chosen.
 
 | Key | What it does |
 | --- | --- |
@@ -175,7 +188,7 @@ The bytes come from attackers and may be malware. As numbers on a page they can 
 | The view seems to judge | It names no file type and warns of nothing. The component page says that this never means "safe" | 1 |
 | A mark misleads | The app gives the range and its label, in its own words. A mark has no colour of a state. A range that is not in the file marks nothing | #168 |
 | A copy carries a working address | A copy has numbers only, and the text in the sentence cannot be selected | 1 |
-| The whole file arrives by mistake | A server may ignore a request for a part ([RFC 9110, 14.2](https://www.rfc-editor.org/rfc/rfc9110.html#section-14.2)). `fromUrl` then stops before it reads the content | 3 |
+| The whole file arrives by mistake | A server may ignore a request for a part ([RFC 9110, 14.2](https://www.rfc-editor.org/rfc/rfc9110.html#section-14.2)).[^rfc-9110] `fromUrl` then stops before it reads the content | 3 |
 | A source gives more than asked | The answer is refused and shown as an error | 2 |
 | Bytes go elsewhere | `fromUrl` accepts only the app's own address and follows no redirect | 3 |
 | Something stays behind | Nothing in browser storage, logs or error texts. `fromUrl` asks with `cache: 'no-store'` | 1, 3 |
@@ -223,3 +236,6 @@ None.
 | 2026-12-26 | Part 2 built. New: the sentence stays in view on a phone, the last page is full, and what happens if the size is unknown | The first was decided by the owner. The others came up while building |
 | 2026-12-26 | Part 3 built. New: the optional `size` of `fromUrl`, the table of answers, and the limit of 30 seconds | They came up while building |
 | 2027-01-01 | New: `markedRanges` marks bytes the app names, and their labels stand above the table | [#168](https://github.com/AlexisRoe/minerva-ui-lib/issues/168): people had to count to the bytes that are the evidence |
+
+[^aria-grid]: W3C: ARIA guide for grids
+[^rfc-9110]: RFC 9110, section 14.2: Range

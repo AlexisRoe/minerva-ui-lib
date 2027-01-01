@@ -1,3 +1,9 @@
+---
+type: Guide
+title: Reviewing pull requests
+description: How an AI agent reviews a pull request in this repository.
+---
+
 # Reviewing pull requests
 
 For AI agents that review a pull request in this repository, and for whoever starts one. A person still decides and merges.

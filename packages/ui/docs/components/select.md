@@ -1,3 +1,9 @@
+---
+type: Component
+title: Select
+description: One choice from a list that is too long to show, such as a team.
+---
+
 # Select
 
 ## What is it for?

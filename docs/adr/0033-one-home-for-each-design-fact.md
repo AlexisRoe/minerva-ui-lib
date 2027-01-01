@@ -1,3 +1,8 @@
+---
+type: Decision Record
+title: 0033. DESIGN.md is a guideline; values and component details live elsewhere
+---
+
 # 0033. DESIGN.md is a guideline; values and component details live elsewhere
 
 - **Status:** Accepted, changed in part by [0045](0045-design-md-in-the-google-format.md): `DESIGN.md` shows the token values again, generated from `tokens.ts`

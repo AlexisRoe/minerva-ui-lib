@@ -1,3 +1,9 @@
+---
+type: Article
+title: "Minerva: Goddess of Wisdom, Patron of Defenders"
+description: Who the goddess Minerva is, and what her symbols have to do with security.
+---
+
 # Minerva: Goddess of Wisdom, Patron of Defenders
 
 ## Mythical background

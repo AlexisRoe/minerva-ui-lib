@@ -1,3 +1,8 @@
+---
+type: Decision Record
+title: 0042. One header profile for each kind of app
+---
+
 # 0042. One header profile for each kind of app
 
 - **Status:** Accepted

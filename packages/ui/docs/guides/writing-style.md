@@ -1,3 +1,9 @@
+---
+type: Guide
+title: Writing style
+description: What do we say, and how?
+---
+
 # Writing style
 
 People read our texts at a bad moment: they got a strange email and are unsure. So we write calmly, and always say what to do next.

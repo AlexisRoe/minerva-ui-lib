@@ -1,3 +1,9 @@
+---
+type: Component
+title: CompareCard
+description: Shows one address, and below it the same address cut into named parts, for people who learn where to look.
+---
+
 # CompareCard
 
 ## What is it for?

@@ -1,3 +1,8 @@
+---
+type: Decision Record
+title: 0044. A bold look in black and white, with colour for states
+---
+
 # 0044. A bold look in black and white, with colour for states
 
 - **Status:** Accepted. The names `paper` and `night` are replaced by [0059](0059-light-dark-and-eyebrow.md)

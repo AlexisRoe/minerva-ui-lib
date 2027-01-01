@@ -1,3 +1,8 @@
+---
+type: Decision Record
+title: 0028. axe leaves out Base UI's focus guards in NavigationMenu
+---
+
 # 0028. axe leaves out Base UI's focus guards in NavigationMenu
 
 - **Status:** Accepted

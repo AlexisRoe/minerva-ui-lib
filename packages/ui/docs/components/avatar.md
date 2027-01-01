@@ -1,3 +1,9 @@
+---
+type: Component
+title: Avatar
+description: A small square picture of a colleague or a team, with initials or the outline of a person when there is none.
+---
+
 # Avatar
 
 ## What is it for?

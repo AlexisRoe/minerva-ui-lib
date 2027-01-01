@@ -1,3 +1,8 @@
+---
+type: Decision Record
+title: "0030. Phase 5 review: the Toaster stays, tests split by ending, limits of the sign-out reset"
+---
+
 # 0030. Phase 5 review: the Toaster stays, tests split by ending, limits of the sign-out reset
 
 - **Status:** Accepted

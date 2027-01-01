@@ -1,3 +1,9 @@
+---
+type: Guide
+title: Contrast themes and printing
+description: What happens when the system picks the colours, or on paper?
+---
+
 # Contrast themes and printing
 
 Some people let their system choose the colours, such as with a contrast theme in Windows. Others print a page or save it as a PDF. The library handles both. You only look after your own markup.

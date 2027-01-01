@@ -1,3 +1,40 @@
+---
+type: Article
+title: "Start with a name: how I built the Minerva UI library"
+description: How the library grew from a name and a story, and how to start one the same way, step by step.
+sources:
+  - id: narrative-identity
+    resource: https://journals.sagepub.com/doi/abs/10.1177/0963721413475622
+    title: "McAdams and McLean (2013): Narrative Identity"
+  - id: storytelling
+    resource: https://pmc.ncbi.nlm.nih.gov/articles/PMC5717173
+    title: "Smith et al. (2017): Cooperation and the evolution of hunter-gatherer storytelling"
+  - id: names
+    resource: https://ans-names.pitt.edu/ans/article/view/1021
+    title: "Dion (1983): Names, Identity, and Self"
+  - id: faces
+    resource: https://www.weforum.org/stories/emerging-technologies/the-science-behind-looking-like-your-name/
+    title: "Sellier: The science behind looking like your name"
+  - id: wikipedia
+    resource: https://en.wikipedia.org/wiki/Minerva
+    title: "Wikipedia: Minerva"
+  - id: world-history
+    resource: https://www.worldhistory.org/Minerva/
+    title: "World History Encyclopedia: Minerva"
+  - id: nano-banana
+    resource: https://blog.google/technology/ai/nano-banana-pro/
+    title: "Google: Introducing Nano Banana Pro"
+  - id: arclen
+    resource: https://arclen.io/design-system
+    title: Arclen
+  - id: refero
+    resource: https://styles.refero.design/
+    title: Refero Styles
+  - id: ofl
+    resource: https://ctan.math.washington.edu/tex-archive/fonts/gentium-sil/GentiumBook/OFL-FAQ.txt
+    title: "SIL International: Open Font License FAQ"
+---
+
 # Start with a name: how I built the Minerva UI library
 
 Dec 22, 2026 · @Alexis
@@ -23,15 +60,15 @@ I love storytelling and mythology, because I believe stories are what make us hu
 
 ### Stories shape who we are
 
-Psychologists Dan McAdams and Kate McLean describe [narrative identity](https://journals.sagepub.com/doi/abs/10.1177/0963721413475622): each of us builds a life story that ties together the past we remember and the future we imagine. That story, which we keep revising, gives a life its sense of unity and purpose.
+Psychologists Dan McAdams and Kate McLean describe [narrative identity](https://journals.sagepub.com/doi/abs/10.1177/0963721413475622): each of us builds a life story that ties together the past we remember and the future we imagine. That story, which we keep revising, gives a life its sense of unity and purpose.[^narrative-identity]
 
-Stories seem to hold groups together too. A 2017 study of the [Agta, hunter-gatherers in the Philippines](https://pmc.ncbi.nlm.nih.gov/articles/PMC5717173), found more cooperation in camps with more skilled storytellers. People were also about twice as likely to want a good storyteller as a future camp-mate. The authors note that the evidence is largely correlational, so it can’t prove that the stories caused the cooperation.
+Stories seem to hold groups together too. A 2017 study of the [Agta, hunter-gatherers in the Philippines](https://pmc.ncbi.nlm.nih.gov/articles/PMC5717173), found more cooperation in camps with more skilled storytellers.[^storytelling] People were also about twice as likely to want a good storyteller as a future camp-mate. The authors note that the evidence is largely correlational, so it can’t prove that the stories caused the cooperation.
 
 ### Names shape identity
 
-In a 1983 review, psychologist Kenneth Dion concluded that [names, identity and the self are closely related](https://ans-names.pitt.edu/ans/article/view/1021).
+In a 1983 review, psychologist Kenneth Dion concluded that [names, identity and the self are closely related](https://ans-names.pitt.edu/ans/article/view/1021).[^names]
 
-A name may even show in a face. In one set of experiments, people [matched strangers’ photos to their first names](https://www.weforum.org/stories/emerging-technologies/the-science-behind-looking-like-your-name/) 35–40% of the time, when guessing would give 25%. The researchers suggest that we grow towards what others expect of our name. The effect disappeared when people looked at faces from another culture.
+A name may even show in a face. In one set of experiments, people [matched strangers’ photos to their first names](https://www.weforum.org/stories/emerging-technologies/the-science-behind-looking-like-your-name/) 35–40% of the time, when guessing would give 25%.[^faces] The researchers suggest that we grow towards what others expect of our name. The effect disappeared when people looked at faces from another culture.
 
 ### What this means for a library
 
@@ -39,13 +76,13 @@ This research is about people, and applying it to software is my own leap. Still
 
 ## Step 1: Find the name
 
-I asked Claude to search mythology for something that could relate to cybersecurity and to the application I wanted to build. That search led me to Minerva, the Roman goddess whom the Romans [equated with the Greek Athena](https://en.wikipedia.org/wiki/Minerva).
+I asked Claude to search mythology for something that could relate to cybersecurity and to the application I wanted to build. That search led me to Minerva, the Roman goddess whom the Romans [equated with the Greek Athena](https://en.wikipedia.org/wiki/Minerva).[^wikipedia]
 
 Her story fits a security UI library in several ways:
 
-- **Strategy:** She stands for [strategic warfare](https://en.wikipedia.org/wiki/Minerva), where Mars stands for violence. Good security also depends on planning.
+- **Strategy:** She stands for [strategic warfare](https://en.wikipedia.org/wiki/Minerva), where Mars stands for violence.[^wikipedia] Good security also depends on planning.
 - **Wisdom:** Her owl is a symbol of wisdom and knowledge. A security tool should help people understand what they are looking at.
-- **Craft:** She is a goddess of [handicrafts](https://www.worldhistory.org/Minerva/) and weaving. A UI library is craft work, with many small parts made to fit together.
+- **Craft:** She is a goddess of [handicrafts](https://www.worldhistory.org/Minerva/) and weaving.[^world-history] A UI library is craft work, with many small parts made to fit together.
 
 **Try it yourself.** Choose a source you care about, such as myth, science, music or the place you come from. Then ask for candidates with reasons:
 
@@ -98,7 +135,7 @@ I gave Claude the identity documents and a role: senior designer in a marketing 
 
 1. Claude iterated over the documents and proposed several logo designs.
 2. I chose one, and Claude refined it into the sizes and formats my applications need.
-3. I took the design to [Nano Banana Pro](https://blog.google/technology/ai/nano-banana-pro/), Google’s image model in Gemini, to see whether it held up or whether I would find something better.
+3. I took the design to [Nano Banana Pro](https://blog.google/technology/ai/nano-banana-pro/), Google’s image model in Gemini,[^nano-banana] to see whether it held up or whether I would find something better.
 4. Once I was happy with the design, I had all the assets and supporting documents created.
 
 ![The finished logo: an owl's head beside the word Minerva, black on white and white on black, and the owl alone in ten sizes](minerva-logo-overview.png)
@@ -149,8 +186,8 @@ and write a short usage guide for the finished files.
 
 I looked for design system documentation that I could hand directly to an AI, and used two libraries:
 
-- **[Arclen](https://arclen.io/design-system)** collects design systems from well-known brands in a form that AI tools can read.
-- **[Refero Styles](https://styles.refero.design/)** is a gallery of styles taken from real product websites.
+- **[Arclen](https://arclen.io/design-system)** collects design systems from well-known brands in a form that AI tools can read.[^arclen]
+- **[Refero Styles](https://styles.refero.design/)** is a gallery of styles taken from real product websites.[^refero]
 
 Both describe each style in a DESIGN.md file, which covers things like colours, typography, spacing and components. You can give that file to an AI as it is.
 
@@ -172,7 +209,7 @@ Check three things before you move on:
 
 - **Contrast:** Test text and status colours in both themes. Security screens rely on severity colours, so pair each colour with a label or an icon.
 - **Design system licence:** Check the terms of the site you download from. Many of these styles describe real companies, so use them for structure and make the colours, type and logo your own.
-- **Font licences:** Check each font. The SIL Open Font License, for example, [allows bundling fonts with software](https://ctan.math.washington.edu/tex-archive/fonts/gentium-sil/GentiumBook/OFL-FAQ.txt). Ship the licence text and copyright notices with the font files.
+- **Font licences:** Check each font. The SIL Open Font License, for example, [allows bundling fonts with software](https://ctan.math.washington.edu/tex-archive/fonts/gentium-sil/GentiumBook/OFL-FAQ.txt).[^ofl] Ship the licence text and copyright notices with the font files.
 
 ## Step 5: Write the spec
 
@@ -274,3 +311,14 @@ AI did much of the production work here, but the decisions stayed with me: which
 - Google. [Introducing Nano Banana Pro](https://blog.google/technology/ai/nano-banana-pro/).
 - SIL International. [Open Font License FAQ](https://ctan.math.washington.edu/tex-archive/fonts/gentium-sil/GentiumBook/OFL-FAQ.txt).
 - Design system documentation: [Arclen](https://arclen.io/design-system) and [Refero Styles](https://styles.refero.design/)
+
+[^narrative-identity]: McAdams and McLean (2013): Narrative Identity
+[^storytelling]: Smith et al. (2017): Cooperation and the evolution of hunter-gatherer storytelling
+[^names]: Dion (1983): Names, Identity, and Self
+[^faces]: Sellier: The science behind looking like your name
+[^wikipedia]: Wikipedia: Minerva
+[^world-history]: World History Encyclopedia: Minerva
+[^nano-banana]: Google: Introducing Nano Banana Pro
+[^arclen]: Arclen
+[^refero]: Refero Styles
+[^ofl]: SIL International: Open Font License FAQ

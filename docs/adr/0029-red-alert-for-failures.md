@@ -1,3 +1,8 @@
+---
+type: Decision Record
+title: 0029. A red alert when something failed
+---
+
 # 0029. A red alert when something failed
 
 - **Status:** Accepted, changed in part by [0031](0031-coloured-alerts-and-the-design-review.md)

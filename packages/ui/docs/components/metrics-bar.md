@@ -1,3 +1,9 @@
+---
+type: Component
+title: MetricsBar
+description: Places one figure between things people can picture.
+---
+
 # MetricsBar
 
 ## What is it for?

@@ -1,3 +1,9 @@
+---
+type: Component
+title: FileInput
+description: Picking a file from the person's device, such as a saved email.
+---
+
 # FileInput
 
 ## What is it for?

@@ -1,3 +1,9 @@
+---
+type: Component
+title: FeatureCard
+description: "A white card with a heading, a paragraph and a product view beneath: a capability, a team summary, a lesson."
+---
+
 # FeatureCard
 
 ## What is it for?

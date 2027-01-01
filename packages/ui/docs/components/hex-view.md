@@ -1,3 +1,9 @@
+---
+type: Component
+title: HexView
+description: Shows the bytes of a file as numbers and as text, to read and not to change.
+---
+
 # HexView
 
 ## What is it for?

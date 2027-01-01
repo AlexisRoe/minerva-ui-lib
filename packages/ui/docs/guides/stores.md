@@ -1,3 +1,9 @@
+---
+type: Guide
+title: Stores and sign-out
+description: Where does state belong?
+---
+
 # Stores and sign-out
 
 ## Where does state belong?

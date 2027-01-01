@@ -1,3 +1,9 @@
+---
+type: Component
+title: SkipLink
+description: Lets people who use a keyboard jump over the navigation to the main content.
+---
+
 # SkipLink
 
 ## What is it for?

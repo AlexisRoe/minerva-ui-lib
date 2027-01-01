@@ -1,3 +1,8 @@
+---
+type: Decision Record
+title: 0010. Storybook for development, tests and the docs site; Markdown ships in the package
+---
+
 # 0010. Storybook for development, tests and the docs site; Markdown ships in the package
 
 - **Status:** Accepted

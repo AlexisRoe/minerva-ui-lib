@@ -1,3 +1,8 @@
+---
+type: Decision Record
+title: 0047. The colours of states also tell datasets apart, in charts that we draw ourselves
+---
+
 # 0047. The colours of states also tell datasets apart, in charts that we draw ourselves
 
 - **Status:** Accepted

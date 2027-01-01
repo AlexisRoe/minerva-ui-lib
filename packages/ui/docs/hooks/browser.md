@@ -1,3 +1,13 @@
+---
+type: Hook
+title: Browser
+description: Hooks for what the browser knows and can do.
+sources:
+  - id: usehooks
+    resource: https://github.com/uidotdev/usehooks
+    title: usehooks, by ui.dev
+---
+
 # Browser
 
 Hooks for what the browser knows and can do. They store nothing and send nothing.
@@ -217,4 +227,6 @@ const page = route === '/settings' ? 'settings' : 'start'
 
 ## Where they come from
 
-All hooks on this page except `useDownload`, `useHashRoute` and `useMediaQuery` are adapted from [usehooks](https://github.com/uidotdev/usehooks) (MIT, © 2023 ui.dev). The licence is in the package, in `THIRD-PARTY-NOTICES.md`.
+All hooks on this page except `useDownload`, `useHashRoute` and `useMediaQuery` are adapted from [usehooks](https://github.com/uidotdev/usehooks) (MIT, © 2023 ui.dev).[^usehooks] The licence is in the package, in `THIRD-PARTY-NOTICES.md`.
+
+[^usehooks]: usehooks, by ui.dev

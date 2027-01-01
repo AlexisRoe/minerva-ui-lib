@@ -1,3 +1,9 @@
+---
+type: Guide
+title: What Minerva UI is
+description: What is in it, and which part do I need?
+---
+
 # What Minerva UI is
 
 The shared React library of all Minerva frontends. One package, `minerva-ui-lib`, holds components, colours, fonts, security headers and tool settings, so every Minerva app looks and behaves the same.

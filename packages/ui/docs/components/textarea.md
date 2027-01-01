@@ -1,3 +1,9 @@
+---
+type: Component
+title: Textarea
+description: "Text with several lines: a note for the reporter, the reason for a decision."
+---
+
 # Textarea
 
 ## What is it for?

@@ -1,3 +1,8 @@
+---
+type: Decision Record
+title: 0043. A Biome plugin finds keys in a known format
+---
+
 # 0043. A Biome plugin finds keys in a known format
 
 - **Status:** Accepted

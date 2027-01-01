@@ -1,3 +1,8 @@
+---
+type: Decision Record
+title: 0011. Exact versions everywhere, peer ranges excepted
+---
+
 # 0011. Exact versions everywhere, peer ranges excepted
 
 - **Status:** Accepted

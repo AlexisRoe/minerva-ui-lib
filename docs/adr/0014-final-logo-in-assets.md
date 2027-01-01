@@ -1,3 +1,8 @@
+---
+type: Decision Record
+title: 0014. The logo is final and lives in packages/ui/assets/logo
+---
+
 # 0014. The logo is final and lives in packages/ui/assets/logo
 
 - **Status:** Accepted. The colour is changed by [0044](0044-bold-black-and-white.md)

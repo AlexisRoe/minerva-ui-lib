@@ -1,3 +1,8 @@
+---
+type: Decision Record
+title: 0039. The release workflow tests, packs and stages, and a person publishes
+---
+
 # 0039. The release workflow tests, packs and stages, and a person publishes
 
 - **Status:** Accepted

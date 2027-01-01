@@ -1,3 +1,9 @@
+---
+type: Component
+title: Progress
+description: "Shows how far something has come that takes more than a few seconds: a file being checked, a lesson."
+---
+
 # Progress
 
 ## What is it for?

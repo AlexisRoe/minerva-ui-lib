@@ -1,3 +1,8 @@
+---
+type: Decision Record
+title: 0013. Inter at weight 600 replaces Cal Sans for display type
+---
+
 # 0013. Inter at weight 600 replaces Cal Sans for display type
 
 - **Status:** Accepted. The font is replaced by [0044](0044-bold-black-and-white.md)

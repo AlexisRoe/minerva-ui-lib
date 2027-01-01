@@ -136,7 +136,8 @@ describe('the download in CI', () => {
 
   it('uses the one action that the release uses, at the same commit', () => {
     expect(workflow('ci').match(pin)).toHaveLength(1)
-    expect(workflow('ci').match(pin)).toEqual(workflow('release').match(pin))
+    // The release uses it more than once. Every use has to be this commit.
+    expect(workflow('ci').match(pin)).toEqual([...new Set(workflow('release').match(pin))])
   })
 
   it('exists only when the pictures differ', () => {

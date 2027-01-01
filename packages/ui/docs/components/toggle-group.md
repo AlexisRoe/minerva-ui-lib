@@ -1,3 +1,9 @@
+---
+type: Component
+title: ToggleGroup
+description: A few toggles that belong together, such as "Day", "Week" and "Month" above a list.
+---
+
 # ToggleGroup
 
 ## What is it for?

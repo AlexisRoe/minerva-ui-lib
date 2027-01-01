@@ -1,3 +1,9 @@
+---
+type: Component
+title: DatePicker
+description: One date in a form, such as the first day of a report.
+---
+
 # DatePicker
 
 ## What is it for?

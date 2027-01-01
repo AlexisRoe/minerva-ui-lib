@@ -1,3 +1,9 @@
+---
+type: Component
+title: Toast
+description: 'A short confirmation after an action, best with a way back: "Email released. Undo".'
+---
+
 # Toast
 
 ## What is it for?

@@ -1,3 +1,9 @@
+---
+type: Component
+title: Heading
+description: The heading of a page or of a part of it.
+---
+
 # Heading
 
 ## What is it for?

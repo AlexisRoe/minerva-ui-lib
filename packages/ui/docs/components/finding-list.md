@@ -1,3 +1,9 @@
+---
+type: Component
+title: FindingList
+description: "What the backend found in one email, in order: each finding with its number, a summary, its state in words, and where it was found."
+---
+
 # FindingList
 
 ## What is it for?

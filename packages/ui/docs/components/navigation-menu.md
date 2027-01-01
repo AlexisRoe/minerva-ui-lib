@@ -1,3 +1,9 @@
+---
+type: Component
+title: NavigationMenu
+description: The main sections of an app or a site, in a row.
+---
+
 # NavigationMenu
 
 ## What is it for?

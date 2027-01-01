@@ -3,15 +3,18 @@
  * Writes packages/ui/manifest.json, the index of components, hooks and tokens for agents and tools (spec
  * 10.3). Nothing in it is written by hand: the words come from the component pages, the props from
  * the comments in the source, the grounds and addresses from the stories, the tokens from tokens.ts.
+ * The same words make the header of each page of a component or of hooks (ADR 0062).
  *
- *   node scripts/generate-manifest.ts           write the file
- *   node scripts/generate-manifest.ts --check   fail if it is stale (CI)
+ *   node scripts/generate-manifest.ts           write the files
+ *   node scripts/generate-manifest.ts --check   fail if one is stale (CI)
  */
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { API } from 'typescript/sync'
 import { colors, fonts, radius, semantic, semanticKind, shadows, spacing, text, tracking, weights } from '../packages/ui/src/lib/tokens.ts'
 import { BLOCK, HOOK_BLOCK, HOOK_PAGES, type Part, Source } from './generate-props.ts'
+import { withoutHeader } from './lib/front-matter.ts'
+import { withHeader } from './lib/knowledge.ts'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 const PAGES = `${root}packages/ui/docs/components/`
@@ -110,6 +113,31 @@ function storyFor(file: string): { title: string; grounds: string[] } {
   throw new Error(`No Storybook page shows ${file}.`)
 }
 
+const titleOf = (page: string, file: string): string => /^# (.+)$/m.exec(withoutHeader(page))?.[1] ?? file
+
+/** What a page of a component is for, in one sentence. The manifest and the header of the page say the same. */
+const purposeOf = (page: string): string => firstSentence(section(page, 'What is it for?').split('\n\n')[0] ?? '')
+
+/** The page of a component with the header that belongs to it. */
+export const withComponentHeader = (page: string, file: string): string =>
+  withHeader(page, { type: 'Component', title: titleOf(page, file), description: purposeOf(page) })
+
+/** The page of a group of hooks with its header. Its first paragraph says what the hooks are for. */
+export const withHookHeader = (page: string, file: string): string =>
+  withHeader(page, { type: 'Hook', title: titleOf(page, file), description: firstSentence(withoutHeader(page).split('\n\n')[1] ?? '') })
+
+/** Every page of a component or of hooks, as it is and as it should be. */
+function pages(): { path: string; before: string; after: string }[] {
+  return [PAGES, HOOK_PAGES].flatMap((folder) =>
+    readdirSync(folder)
+      .filter((file) => file.endsWith('.md'))
+      .map((file) => {
+        const before = readFileSync(folder + file, 'utf8')
+        return { path: folder + file, before, after: (folder === PAGES ? withComponentHeader : withHookHeader)(before, file) }
+      }),
+  )
+}
+
 function component(file: string, source: Source): ManifestComponent {
   const page = readFileSync(PAGES + file, 'utf8')
   const purpose = section(page, 'What is it for?')
@@ -120,9 +148,9 @@ function component(file: string, source: Source): ManifestComponent {
   const { title, grounds } = storyFor(file)
   const attributes = section(page, 'Parts, props and states').match(/\bdata-[a-z]+(?:-[a-z]+)*/g) ?? []
   return {
-    name: /^# (.+)$/m.exec(page)?.[1] ?? file,
+    name: titleOf(page, file),
     import: specifier,
-    purpose: firstSentence(paragraph),
+    purpose: purposeOf(page),
     useWhen: oneLine(paragraph),
     useInstead: section(page, 'When should I use something else?')
       .split(/\n(?=- )/)
@@ -141,7 +169,7 @@ function hooks(source: Source): ManifestHook[] {
     .filter((file) => file.endsWith('.md'))
     .flatMap((file) => {
       const page = readFileSync(HOOK_PAGES + file, 'utf8')
-      const title = `Hooks/${/^# (.+)$/m.exec(page)?.[1] ?? file}`
+      const title = `Hooks/${titleOf(page, file)}`
       return [...page.matchAll(HOOK_BLOCK)].map(([, name = '']): ManifestHook & { file: string } => {
         const { functions, shapes, aliases } = source.hook(name)
         const [hook, ...others] = functions
@@ -234,15 +262,21 @@ function main(): void {
       tokens: tokens(),
     }
     const wanted = `${JSON.stringify(manifest, null, 2)}\n`
+    const stale = pages().filter(({ before, after }) => before !== after)
     if (!process.argv.includes('--check')) {
       writeFileSync(TARGET, wanted)
+      for (const { path, after } of stale) writeFileSync(path, after)
       console.log(
-        `Wrote manifest.json: ${manifest.components.length} components, ${manifest.hooks.length} hooks, ${manifest.tokens.length} tokens, ${Math.round(wanted.length / 1024)} KB.`,
+        `Wrote manifest.json: ${manifest.components.length} components, ${manifest.hooks.length} hooks, ${manifest.tokens.length} tokens, ${Math.round(wanted.length / 1024)} KB. Wrote the header of ${stale.length} pages.`,
       )
-    } else if (readFileSync(TARGET, 'utf8') === wanted) console.log('The manifest is up to date.')
-    else {
-      console.error('packages/ui/manifest.json is stale. Run: pnpm generate')
-      process.exitCode = 1
+    } else {
+      const problems = stale.map(({ path }) => path.slice(root.length))
+      if (readFileSync(TARGET, 'utf8') !== wanted) problems.unshift('packages/ui/manifest.json')
+      if (problems.length === 0) console.log('The manifest and the headers of its pages are up to date.')
+      else {
+        console.error(`${problems.map((path) => `${path} is stale.`).join('\n')}\nRun: pnpm generate`)
+        process.exitCode = 1
+      }
     }
   } finally {
     api.close()

@@ -1,3 +1,9 @@
+---
+type: Component
+title: Alert
+description: "A message that stays in the page: something did not work, or something needs attention."
+---
+
 # Alert
 
 ## What is it for?

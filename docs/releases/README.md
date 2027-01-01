@@ -1,6 +1,6 @@
 # Releases
 
-One file for each version, `vX.Y.Z.md`. When its tag arrives on GitHub, the [release workflow](../../.github/workflows/release.yml) runs every check, publishes the file as the GitHub release with the tarball, its checksum and the SBOM, and stages the tarball on npm. These files are the changelog; there is no second one ([ADR 0036](../adr/0036-release-notes-and-tags.md)).
+One file for each version, `vX.Y.Z.md`. When its tag arrives on GitHub, the [release workflow](../../.github/workflows/release.yml) runs every check, publishes the file, without its header, as the GitHub release with the tarball, its checksum and the SBOM, and stages the tarball on npm. These files are the changelog; there is no second one ([ADR 0036](../adr/0036-release-notes-and-tags.md)).
 
 ## When
 
@@ -34,7 +34,7 @@ A fix for a security problem may break a promise. The release notes then say so 
 ## Prepare, in the pull request of the task
 
 1. Raise `version` in `packages/ui/package.json`, and the same number for `minerva-ui-lib` in `apps/consumer/pnpm-lock.yaml`.
-2. Copy [`TEMPLATE.md`](TEMPLATE.md) to `docs/releases/vX.Y.Z.md` and fill in every section.
+2. Copy [`TEMPLATE.md`](TEMPLATE.md) to `docs/releases/vX.Y.Z.md` and fill in its [header](../guides/documentation.md#the-header-of-a-document) and every section.
 3. Run `pnpm check:release`. CI does the same.
 
 If another pull request took the number first, take the next one.
@@ -63,14 +63,14 @@ A version with a suffix, such as `1.0.0-beta.1`, becomes a pre-release.
 
 **npm:** the workflow only stages the version. The owner approves it, and publishes the very first version by hand: [Publishing on npm](PUBLISHING.md).
 
-**Rehearsal:** `gh workflow run release.yml --ref main` checks and packs what is on `main`, and publishes nothing. The files are in the run, as the artifact `release`.
+**Rehearsal:** `gh workflow run release.yml --ref main` checks and packs what is on `main`, and publishes nothing. The files are in the run, as the artifact `release`, and the text of the GitHub release as `notes`.
 
 ## Something is wrong
 
 | Problem | Do |
 | --- | --- |
 | The workflow failed before the GitHub release existed | Fix the cause. If the tagged commit is fine, run the workflow again. Otherwise release the next patch version |
-| The text has a mistake | Correct the file in a pull request, then `gh release edit vX.Y.Z --notes-file docs/releases/vX.Y.Z.md` |
+| The text has a mistake | Correct the file in a pull request, then `node scripts/release-notes.ts vX.Y.Z > notes.md && gh release edit vX.Y.Z --notes-file notes.md`. The script leaves out the header |
 | The version is broken | Release the next patch version, and say so in both texts |
 
 **Never move, delete or push a tag again.** People and tools may already rely on it.

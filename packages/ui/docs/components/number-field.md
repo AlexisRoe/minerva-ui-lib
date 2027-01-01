@@ -1,3 +1,9 @@
+---
+type: Component
+title: NumberField
+description: An exact number that people type or step to, such as the days an email stays in quarantine.
+---
+
 # NumberField
 
 ## What is it for?

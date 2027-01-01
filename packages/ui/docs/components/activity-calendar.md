@@ -1,3 +1,9 @@
+---
+type: Component
+title: ActivityCalendar
+description: Shows how many emails a team reported on each day of a month.
+---
+
 # ActivityCalendar
 
 ## What is it for?

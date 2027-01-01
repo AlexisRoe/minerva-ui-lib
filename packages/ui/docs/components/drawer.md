@@ -1,3 +1,9 @@
+---
+type: Component
+title: Drawer
+description: Detail or a short task beside the page, such as the findings for one email in a list.
+---
+
 # Drawer
 
 ## What is it for?

@@ -1,3 +1,9 @@
+---
+type: Component
+title: BottomNav
+description: The three to five main places of an app made only for phones, at the bottom, in reach of a thumb.
+---
+
 # BottomNav
 
 ## What is it for?

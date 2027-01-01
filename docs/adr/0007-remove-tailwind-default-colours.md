@@ -1,3 +1,8 @@
+---
+type: Decision Record
+title: 0007. Remove Tailwind's default colours
+---
+
 # 0007. Remove Tailwind's default colours
 
 - **Status:** Accepted

@@ -1,3 +1,8 @@
+---
+type: Decision Record
+title: 0032. Replace the provisional colours, so every checked pair passes WCAG AA
+---
+
 # 0032. Replace the provisional colours, so every checked pair passes WCAG AA
 
 - **Status:** Accepted. Replaces [0012](0012-keep-provisional-colours.md) and decision 2 of [0024](0024-phase-2-review-decisions.md)
