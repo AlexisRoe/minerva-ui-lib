@@ -196,7 +196,7 @@ The bytes come from attackers and may be malware. As numbers on a page they can 
 
 ## 9. Tests and release
 
-- **Tests:** `packages/ui/src/security/hex-bytes.test.ts`, `hex-pages.test.ts`, `byte-sources.test.ts` and `hex-view.test.tsx`, `packages/ui/tests/browser/hex-view.test.tsx`, `hex-view-pages.test.tsx`, `byte-sources.test.tsx` (with a real server) and `hex-view-media.test.tsx`, the stories, and `check:consumer`, which copies and turns a page from a server with real keys under the full CSP, and refuses a whole file.
+- **Tests:** `packages/ui/src/security/hex-bytes.test.ts`, `hex-pages.test.ts`, `byte-sources.test.ts` and `hex-view.test.tsx`, `packages/ui/tests/browser/hex-view.test.tsx`, `hex-view-pages.test.tsx`, `hex-view-marks.test.tsx`, `byte-sources.test.tsx` (with a real server) and `hex-view-media.test.tsx`, the stories, and `check:consumer`, which copies and turns a page from a server with real keys under the full CSP, and refuses a whole file.
 - **By a person, before 1.0.0:** listen once with VoiceOver and with NVDA.
 - **Release:** all three parts are planned for 1.0.0.
 

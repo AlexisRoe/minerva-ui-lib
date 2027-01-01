@@ -33,7 +33,7 @@ What the library does:
 - A chart prints its numbers if they are open, and leaves out the button that opens them. In a contrast theme and on paper, marks and names tell its datasets apart.
 - `Term` is a plain word, without its dotted line.
 - `CodeEditorView` prints all lines of a long text, up to 10,000, and says so if there are more. Its search field is left out.
-- `HexView` prints the bytes it shows, and what is chosen.
+- `HexView` prints the bytes it shows, and what is marked or chosen.
 - A table repeats its head on each page. Rows, cards, alerts and figures are not cut in two.
 - Fills stay, so white words on black can be read.
 

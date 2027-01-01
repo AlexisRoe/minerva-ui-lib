@@ -48,6 +48,13 @@ const source = useMemo(() => fromBlob(file), [file])
 
 `useMemo` keeps the source between renders. Without it, every render opens the file again.
 
+**To show what your backend found,** say what it means in a sentence, and mark the bytes that prove it:
+
+```tsx
+<Text>This file is named like a PDF, but it is a Windows program.</Text>
+<HexView fileName={attachment.name} bytes={attachment.bytes} markedRanges={[{ offset: 0, length: 2, label: 'Signature of a Windows program' }]} />
+```
+
 ## Parts, props and states
 
 <!-- props: security/hex-view -->
@@ -57,6 +64,7 @@ const source = useMemo(() => fromBlob(file), [file])
 | `fileName` | `string` | required | The name of the file, which is the title. It comes from an email, so hidden characters in it become visible. |
 | `level` | `1 \| 2 \| 3 \| 4 \| 5 \| 6` | `2` | The place of the title in the outline of the page. It looks the same at every level. |
 | `scrollToOffset` | `number` | | An offset to show, such as the one your backend found something at. The view goes there each time the number changes, and chooses nothing. If the file has no such offset, nothing happens. |
+| `markedRanges` | `readonly HexViewRange[]` | | The bytes to mark, as numbers and as text, such as the signature of the file. Each range has an `offset`, a `length` and a `label` in your own words, which stands above the table. Your backend decides which. To go there, set `scrollToOffset`. |
 | `pageSize` | `number` | `256` | How many bytes a page has: a multiple of 16, from 16 to 1,024. |
 | `bytes` | `Uint8Array` | | All bytes of the file, if your app has them already. Give this or `source`. |
 | `source` | `ByteSource` | | Gets the bytes page by page, for a file of any size. Keep the same object between renders: another one is another file. Give this or `bytes`. |
@@ -122,7 +130,7 @@ const source = useMemo(() => {
 
 Takes a `File` or another `Blob`. It reads only the page in view from the device, so the file may be larger than the memory.
 
-State attributes: `aria-selected` on a chosen byte, and `data-offset` on each.
+State attributes: `aria-selected` on a chosen byte, `data-marked` on a marked one, and `data-offset` on each.
 
 ### Choosing and copying
 
