@@ -958,8 +958,8 @@ packages:
     resolution: {integrity: sha512-WkUDrojuJs0xkgGf2udWxa3yGBRxPtxUkB79i6aCZLRgc7PM8fZe9TosfPDcvEpQZbuFASnHYmRLBLUbmLOIIA==}
     engines: {node: '>= 12.0.0'}
 
-  lucide-react@1.94.0:
-    resolution: {integrity: sha512-24k8ZpNKUwjFWDVjNwywaE6Do7tWZNidqAk2oRWxvRd8u6xVOnmrcqUHpnwAJey76Kv3HHGZb0F/doLvuunJSQ==}
+  lucide-react@1.96.0:
+    resolution: {integrity: sha512-ctA7nWIg+xWPGZZDZbvoQuwelmaE0jFLu4NDujKRCLvIH49gV7K/IC0ed+B45YeKo3Gxkd7cEnbups/9k07hhw==}
     peerDependencies:
       '@types/react': '*'
       react: ^16.5.1 || ^17.0.0 || ^18.0.0 || ^19.0.0
@@ -971,7 +971,7 @@ packages:
     resolution: {integrity: sha512-moag5MKy0yEu7j9XCuhob2sKCCnflNEAS3hIDi1Pra8zmU+V+A2rLXYzIvibdYWyAXW6ZPhYBMcgGsweR+uEWA==}
 
   minerva-ui-lib@file:.pack/minerva-ui-lib.tgz:
-    resolution: {integrity: sha512-VblUk9RCp9PKIc/pitrAm5ebqSnrm1oTf8zRTTXu363czZeP0I2VIrUwE1w+88nRfjIYff/5X1ZnROu6NnVUGQ==, tarball: file:.pack/minerva-ui-lib.tgz}
+    resolution: {integrity: sha512-DkCwn0q6VF+ACS1j06T4bRk5Y4Z2AAtdhwBd93MobwSdUE1C/xcsyoIekjH1cV/C/oNLSkw/s50pf1YJ8/zhZQ==, tarball: file:.pack/minerva-ui-lib.tgz}
     version: 1.1.1
     engines: {node: '>=26.0.0'}
     hasBin: true
@@ -1791,7 +1791,7 @@ snapshots:
       lightningcss-win32-arm64-msvc: 1.33.0
       lightningcss-win32-x64-msvc: 1.33.0
 
-  lucide-react@1.94.0(@types/react@19.3.4)(react@19.3.1):
+  lucide-react@1.96.0(@types/react@19.3.4)(react@19.3.1):
     dependencies:
       react: 19.3.1
     optionalDependencies:
@@ -1807,7 +1807,7 @@ snapshots:
       class-variance-authority: 0.7.1
       clsx: 2.1.1
       i18next: 27.2.17(typescript@7.1.2)
-      lucide-react: 1.94.0(@types/react@19.3.4)(react@19.3.1)
+      lucide-react: 1.96.0(@types/react@19.3.4)(react@19.3.1)
       react: 19.3.1
       react-day-picker: 10.0.3(@types/react@19.3.4)(react@19.3.1)
       react-dom: 19.3.1(react@19.3.1)
