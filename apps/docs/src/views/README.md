@@ -7,7 +7,7 @@ Each folder is a group in Storybook. A test checks that both agree.
 | Folder | What people do there | Pages |
 | --- | --- | --- |
 | `report` | Report an email, and read the answer | Report an email, Outlook task pane, Reporter feedback |
-| `inspect` | Find out what is wrong with an email | Queue, Inspect an email, Signals of an email, Progress of a case |
+| `inspect` | Find out what is wrong with an email | Queue, Inspect an email, Findings of an email, Signals of an email, Progress of a case |
 | `respond` | Decide, and undo | Quarantine list, Release an email, Report log |
 | `understand` | See how things develop, and what a result means | Insights, Team overview, Management report, Result |
 | `educate` | Learn | Lesson step, Guide |

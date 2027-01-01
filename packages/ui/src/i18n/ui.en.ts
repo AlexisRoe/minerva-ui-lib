@@ -164,6 +164,20 @@ export const uiEn = {
     /** Starts every error message (spec 5.3, "Invalid field"). */
     errorPrefix: 'Check this:',
   },
+  findingList: {
+    /** Before the summary, for screen readers. People who see the page read it in the marker. */
+    number: 'Finding {{number}}:',
+    /** Never "safe": one passed check does not make an email safe. */
+    states: {
+      suspicious: 'Suspicious',
+      warning: 'Warning',
+      passed: 'Check passed',
+    },
+  },
+  findingMarker: {
+    /** What screen readers call the button with the number. */
+    name: 'Finding {{number}}: {{summary}}',
+  },
   insights: {
     /** Hidden text for screen readers, in place of a figure that is on its way. */
     loading: 'Loading the figure',

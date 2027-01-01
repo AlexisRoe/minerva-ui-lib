@@ -309,6 +309,14 @@
       "types": "./dist/minerva/feature-card.d.mts",
       "default": "./dist/minerva/feature-card.mjs"
     },
+    "./minerva/finding-list": {
+      "types": "./dist/minerva/finding-list.d.mts",
+      "default": "./dist/minerva/finding-list.mjs"
+    },
+    "./minerva/finding-marker": {
+      "types": "./dist/minerva/finding-marker.d.mts",
+      "default": "./dist/minerva/finding-marker.mjs"
+    },
     "./minerva/grid-rails": {
       "types": "./dist/minerva/grid-rails.d.mts",
       "default": "./dist/minerva/grid-rails.mjs"

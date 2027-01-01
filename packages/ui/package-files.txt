@@ -301,6 +301,10 @@ dist/minerva/eyebrow.d.mts
 dist/minerva/eyebrow.mjs
 dist/minerva/feature-card.d.mts
 dist/minerva/feature-card.mjs
+dist/minerva/finding-list.d.mts
+dist/minerva/finding-list.mjs
+dist/minerva/finding-marker.d.mts
+dist/minerva/finding-marker.mjs
 dist/minerva/grid-rails.d.mts
 dist/minerva/grid-rails.mjs
 dist/minerva/icon-tile.d.mts
@@ -379,6 +383,8 @@ dist/security/safe-link.d.mts
 dist/security/safe-link.mjs
 dist/security/split-address.d.mts
 dist/security/split-address.mjs
+dist/security/spoken-text.d.mts
+dist/security/spoken-text.mjs
 dist/security/untrusted-email-address.d.mts
 dist/security/untrusted-email-address.mjs
 dist/security/untrusted-text.d.mts
@@ -437,6 +443,8 @@ docs/components/eyebrow.md
 docs/components/feature-card.md
 docs/components/field.md
 docs/components/file-input.md
+docs/components/finding-list.md
+docs/components/finding-marker.md
 docs/components/grid-rails.md
 docs/components/heading.md
 docs/components/hex-view.md
