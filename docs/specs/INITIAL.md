@@ -331,6 +331,7 @@ Measurements live in each component's code and are tested by its stories. Its ru
 | --- | --- | --- |
 | Eyebrow, FeatureCard, IconTile, SectionHeader, TopicTile, StepNumeral | `/minerva` | Exact tokens |
 | EmailSummaryCard | `/minerva` | Sender, subject and links accept plain strings and render through `/security`. Actions sit in a separate slot outside the quoted email. |
+| FindingMarker, FindingList | `/minerva` | Number and state come from the app, and the state stands in words. A passed check has no colour. Summary and place accept plain strings and render through `/security`. |
 | ReporterFeedbackCard | `/minerva` | Thanks, outcome, one recommendation, as three separate props |
 | ActivityCalendar, ActivityDayCell | `/minerva` | Props accept team totals only. No prop takes an employee name. |
 | SiteNav, SiteFooter | `/minerva` | Slots for links, language select and sign-in. No hard-coded routes. Below 1024px the sections are behind a menu button. |

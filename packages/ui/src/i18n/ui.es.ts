@@ -130,6 +130,17 @@ export const uiEs: UiStrings & { readonly activityCalendar: { readonly reports_m
   field: {
     errorPrefix: 'Revisa esto:',
   },
+  findingList: {
+    number: 'Hallazgo {{number}}:',
+    states: {
+      suspicious: 'Sospechoso',
+      warning: 'Advertencia',
+      passed: 'Comprobación superada',
+    },
+  },
+  findingMarker: {
+    name: 'Hallazgo {{number}}: {{summary}}',
+  },
   insights: {
     loading: 'Cargando la cifra',
   },

@@ -1,4 +1,5 @@
 import { Logo } from 'minerva-ui-lib/brand'
+import { Badge } from 'minerva-ui-lib/components/badge'
 import { Heading } from 'minerva-ui-lib/components/heading'
 import {
   Sidebar,
@@ -188,6 +189,128 @@ export const Collapsed = meta.story({
     await expect(slot(canvasElement, 'sidebar')?.getBoundingClientRect().width).toBe(64)
     await userEvent.click(canvas.getByRole('button', { name: 'Open the sidebar' }))
     await waitFor(() => expect(slot(canvasElement, 'sidebar')?.getBoundingClientRect().width).toBe(240))
+  },
+})
+
+/**
+ * When a place has something to count, or something on it needs attention. The count is a plain number, the badge
+ * always a word. Words that are too long are cut, and the count and the badge stay.
+ */
+export const CountAndBadge = meta.story({
+  name: 'Count and badge',
+  globals: at('light', 'w1280'),
+  render: () => (
+    <SidebarProvider>
+      <SkipLink />
+      <SidebarTopBar>
+        <Brand />
+        <SidebarTrigger />
+      </SidebarTopBar>
+      <Sidebar>
+        <SidebarHeader>
+          <Brand />
+          <SidebarTrigger />
+        </SidebarHeader>
+        <SidebarContent>
+          <SidebarMenu>
+            <SidebarMenuItem>
+              <SidebarMenuButton href="/reports" icon={<InboxIcon size={20} />} count={1204} badge={<Badge variant="info">New</Badge>}>
+                Reports
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+              <SidebarMenuButton href="/calendar" icon={<CalendarIcon size={20} />} count={0}>
+                Calendar
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+              <SidebarMenuButton href="/people" icon={<UsersIcon size={20} />} count={12} badge={<Badge variant="secondary">New</Badge>}>
+                People who reported an email this month
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+              <SidebarMenuGroup icon={<ChartColumnIcon size={20} />} label="Case 1042" active>
+                <SidebarMenuSubButton href="/case/headers" count={31} badge={<Badge variant="suspicious">Risk</Badge>}>
+                  Headers
+                </SidebarMenuSubButton>
+                <SidebarMenuSubButton href="/case/links" count={4}>
+                  Links
+                </SidebarMenuSubButton>
+                <SidebarMenuSubButton href="/case/files" count={2} badge={<Badge variant="outline">New</Badge>} active>
+                  Attachments and pictures
+                </SidebarMenuSubButton>
+                <SidebarMenuSubButton href="/case/notes">Notes</SidebarMenuSubButton>
+              </SidebarMenuGroup>
+            </SidebarMenuItem>
+          </SidebarMenu>
+        </SidebarContent>
+      </Sidebar>
+      <SidebarInset>
+        <div className="flex flex-col gap-4 p-4 md:p-8">
+          <Heading level={1} size="h3">
+            Attachments and pictures
+          </Heading>
+          <Text>The email came with two files.</Text>
+        </div>
+      </SidebarInset>
+    </SidebarProvider>
+  ),
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('link', { name: 'Reports, 1,204, New' })).toBeVisible()
+    await expect(canvas.getByRole('link', { name: 'Attachments and pictures, 2, New' })).toHaveAttribute('aria-current', 'page')
+    await expect(canvas.getByRole('link', { name: 'Calendar, 0' })).toBeVisible()
+    await expect(canvas.getByRole('link', { name: 'Notes' })).toHaveTextContent(/^Notes$/)
+    // Only the words are cut.
+    const people = canvas.getByRole('link', { name: 'People who reported an email this month, 12, New' })
+    const words = slot(people, 'sidebar-menu-words') as HTMLElement
+    await expect(words.scrollWidth).toBeGreaterThan(words.clientWidth)
+    const edge = people.getBoundingClientRect().right
+    await expect(edge - (slot(people, 'badge') as HTMLElement).getBoundingClientRect().right).toBeCloseTo(12, 0)
+    await expect((slot(people, 'sidebar-menu-count') as HTMLElement).getBoundingClientRect().left).toBeGreaterThan(words.getBoundingClientRect().left)
+  },
+})
+
+/** The same entries on the dark ground. */
+export const CountAndBadgeDark = CountAndBadge.extend({
+  tags: ['test-only'],
+  name: 'Count and badge, dark',
+  globals: at('dark', 'w1280'),
+})
+
+/** The tooltip of an entry says all three. Left open, so axe runs on it. */
+export const CountAndBadgeRail = CountAndBadge.extend({
+  tags: ['test-only'],
+  name: 'Count and badge, in the rail',
+  globals: at('light', 'w768'),
+  play: async ({ canvas }) => {
+    canvas.getByRole('link', { name: 'Reports, 1,204, New' }).focus()
+    await waitFor(() => expect(slot(document.body, 'tooltip-content')).toHaveTextContent('Reports, 1,204, New'))
+  },
+})
+
+/** The second level beside the rail. Left open, so axe and the contrast check run on the menu. */
+export const CountAndBadgeRailMenu = CountAndBadge.extend({
+  tags: ['test-only'],
+  name: 'Count and badge, in the menu beside the rail, dark',
+  globals: at('dark', 'w768'),
+  play: async ({ canvas }) => {
+    canvas.getByRole('button', { name: 'Case 1042' }).focus()
+    await userEvent.keyboard('{Enter}')
+    await screen.findByRole('menuitem', { name: 'Headers, 31, Risk' })
+    await expect(screen.getByRole('menuitem', { name: 'Attachments and pictures, 2, New' })).toHaveAttribute('aria-current', 'page')
+  },
+})
+
+/** The drawer shows the same as the open sidebar. Left open, so axe runs on it. */
+export const CountAndBadgePhone = CountAndBadge.extend({
+  tags: ['test-only'],
+  name: 'Count and badge, in the drawer',
+  globals: at('light', 'w320'),
+  play: async ({ canvas }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Menu' }))
+    const drawer = within(await screen.findByRole('dialog', { name: 'Menu' }))
+    await expect(drawer.getByRole('link', { name: 'Headers, 31, Risk' })).toBeVisible()
+    await expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(320)
   },
 })
 

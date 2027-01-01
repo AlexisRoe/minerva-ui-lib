@@ -3417,6 +3417,148 @@
       "storybook": "https://minerva-ui.mnrv.cc/?path=/docs/components-fileinput--docs"
     },
     {
+      "name": "FindingList",
+      "import": "minerva-ui-lib/minerva/finding-list",
+      "purpose": "What the backend found in one email, in order: each finding with its number, a summary, its state in words, and where it was found.",
+      "useWhen": "What the backend found in one email, in order: each finding with its number, a summary, its state in words, and where it was found. People press one to read more.",
+      "useInstead": [
+        "The number beside a value in the email: `FindingMarker`.",
+        "What happened, and when: `EventList`.",
+        "Findings that nobody can open: `DescriptionList`.",
+        "Many emails to compare: `Table`."
+      ],
+      "grounds": [
+        "light",
+        "dark"
+      ],
+      "parts": [
+        {
+          "name": "FindingList",
+          "renders": "<div> with an <ol> of buttons",
+          "purpose": "The findings about one email in order, each with its number, its state in words and its place.",
+          "props": [
+            {
+              "name": "findings",
+              "type": "readonly Finding[]",
+              "required": true,
+              "description": "The findings, in the order to show them."
+            },
+            {
+              "name": "selected",
+              "type": "number",
+              "description": "The number of the finding that is open."
+            },
+            {
+              "name": "onSelect",
+              "type": "(number: number, event: MouseEvent<HTMLButtonElement>) => void",
+              "required": true,
+              "description": "Called with the number of the finding someone pressed. Your app decides what opens. `event.currentTarget` is the button, to give the focus back to."
+            },
+            {
+              "name": "empty",
+              "type": "string",
+              "required": true,
+              "description": "What to say when there is no finding, such as \"Nothing matches this filter.\" Never \"safe\"."
+            },
+            {
+              "name": "aria-label",
+              "type": "string",
+              "description": "What screen readers call the list: \"Findings\". Required, unless `aria-labelledby` is set."
+            },
+            {
+              "name": "aria-labelledby",
+              "type": "string",
+              "description": "The `id` of the heading above the list. Required, unless `aria-label` is set."
+            }
+          ]
+        },
+        {
+          "name": "Finding",
+          "purpose": "One thing the backend found.",
+          "props": [
+            {
+              "name": "number",
+              "type": "number",
+              "required": true,
+              "description": "Its number, which tells the findings apart and stands in its `FindingMarker` too. Keep it when you filter."
+            },
+            {
+              "name": "state",
+              "type": "'suspicious' | 'warning' | 'passed'",
+              "required": true,
+              "description": "What the backend says about it: `suspicious`, `warning`, or `passed` for a check without a finding."
+            },
+            {
+              "name": "summary",
+              "type": "string",
+              "required": true,
+              "description": "What was found, in one sentence. May quote the email."
+            },
+            {
+              "name": "place",
+              "type": "string",
+              "description": "Where it was found, in a word or two: \"Headers\", \"Links\". Left out if it has no place in the email."
+            }
+          ]
+        }
+      ],
+      "dataAttributes": [],
+      "docs": "docs/components/finding-list.md",
+      "storybook": "https://minerva-ui.mnrv.cc/?path=/docs/minerva-findinglist--docs"
+    },
+    {
+      "name": "FindingMarker",
+      "import": "minerva-ui-lib/minerva/finding-marker",
+      "purpose": "A small square with the number of a finding, beside the thing the finding is about.",
+      "useWhen": "A small square with the number of a finding, beside the thing the finding is about. The same number stands in the `FindingList`, so people see where to look.",
+      "useInstead": [
+        "All findings in order: `FindingList`. It brings its own markers.",
+        "A state without a number: `Badge`.",
+        "The number of a step: `StepNumeral`.",
+        "A line of a header that proves a finding: `CodeEditorView`, which marks lines."
+      ],
+      "grounds": [
+        "light",
+        "dark"
+      ],
+      "parts": [
+        {
+          "name": "FindingMarker",
+          "renders": "<button>, or <span> without onClick",
+          "purpose": "The number of a finding, beside the thing it is about.",
+          "props": [
+            {
+              "name": "number",
+              "type": "number",
+              "required": true,
+              "description": "The number your app gave the finding. The same one stands in the list."
+            },
+            {
+              "name": "state",
+              "type": "'suspicious' | 'warning' | 'passed'",
+              "required": true,
+              "description": "What the backend says about it. Never worked out in the browser."
+            },
+            {
+              "name": "onClick",
+              "type": "MouseEventHandler<HTMLButtonElement>",
+              "description": "Opens the finding, and makes the marker a button. Left out, the marker is decoration: say the same in words beside it."
+            },
+            {
+              "name": "summary",
+              "type": "string",
+              "description": "What was found, in one sentence: the name of the button. Required with `onClick`. May quote the email."
+            }
+          ]
+        }
+      ],
+      "dataAttributes": [
+        "data-state"
+      ],
+      "docs": "docs/components/finding-marker.md",
+      "storybook": "https://minerva-ui.mnrv.cc/?path=/docs/minerva-findingmarker--docs"
+    },
+    {
       "name": "GridRails",
       "import": "minerva-ui-lib/minerva/grid-rails",
       "purpose": "The drawn grid of a page: `GridRails` draws a thin line on both sides of the content column, and `SectionRule` a line between two sections, with a small plus where they cross.",
@@ -5749,6 +5891,16 @@
               "description": "Renders another element with the checked `href`, such as your router's link. Never set `href` on that element."
             },
             {
+              "name": "count",
+              "type": "number",
+              "description": "How many there are, such as open reports. Stands right after the words, in the notation of the language: 1204 is \"1,204\" in English. `0` shows; left out, nothing shows."
+            },
+            {
+              "name": "badge",
+              "type": "ReactNode",
+              "description": "A `Badge` with a word, such as \"Risk\" or \"New\", at the end of the row. Always with a word: a colour alone says nothing to many people. Screen readers read it last, and the tooltip in the rail has it too."
+            },
+            {
               "name": "icon",
               "type": "ReactNode",
               "required": true,
@@ -5813,6 +5965,16 @@
               "name": "render",
               "type": "ReactElement | ((props: ComponentProps<'a'>) => ReactElement)",
               "description": "Renders another element with the checked `href`, such as your router's link. Never set `href` on that element."
+            },
+            {
+              "name": "count",
+              "type": "number",
+              "description": "How many there are, such as open reports. Stands right after the words, in the notation of the language: 1204 is \"1,204\" in English. `0` shows; left out, nothing shows."
+            },
+            {
+              "name": "badge",
+              "type": "ReactNode",
+              "description": "A `Badge` with a word, such as \"Risk\" or \"New\", at the end of the row. Always with a word: a colour alone says nothing to many people. Screen readers read it last, and the tooltip in the rail has it too."
             },
             {
               "name": "active",
