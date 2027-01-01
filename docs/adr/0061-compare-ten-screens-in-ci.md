@@ -31,7 +31,7 @@ We will use **A**, with these limits:
 
 - **Better:** an accidental change of look fails, with the name of the screen, the number of pixels and a picture that marks them.
 - **Worse:** each wanted change of look needs a second push, and two pull requests that change the same screen get a conflict that Git cannot solve ([how to accept a new look](../guides/testing.md#accept-a-new-look)). A change outside the ten screens stays unseen, so pull requests still need pictures and a person who looks at them.
-- **Security and privacy:** the pictures show invented people and `example.com` only. What a pull request from a fork uploads is untrusted ([threat model](../security/threat-model.md), TM21).
+- **Security and privacy:** the pictures show invented people and reserved example domains only. What a pull request from a fork uploads is untrusted ([threat model](../security/threat-model.md), TM22).
 - **Follow-up work:** none.
 
 ## Evidence

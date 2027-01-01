@@ -70,7 +70,7 @@ In a real app the words come from your [translations](i18n.md).
 | Turn something on at once | `Switch`, with its state written beside it |
 | Set a number | `NumberField`, or `Slider` when the exact number does not matter |
 | Give a date, a period, or a date with a time | `DatePicker`, `DateRangePicker`, `DateTimePicker` |
-| Attach a file | `FileInput` |
+| Attach a file | `FileInput`, in a `DropZone` when the file is the main thing |
 
 A form library works too: pass its error to `invalid` and its message to `FieldError`.
 

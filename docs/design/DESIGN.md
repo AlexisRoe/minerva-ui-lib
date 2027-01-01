@@ -442,6 +442,7 @@ Every component has a page with its variants, rules and states in [`packages/ui/
 | Choose one of a few | `RadioGroup`, `TimeSlots` for times | `Select`, which hides the options |
 | Choose one of many | `Select`, with search `Combobox` | `RadioGroup` |
 | Give a date, a period, or a date with a time | `DatePicker`, `DateRangePicker`, `DateTimePicker` | The date field of the browser |
+| Hand over a file | `FileInput`, in a `DropZone` when the file is the main thing | A drop area that cannot be used by keyboard |
 | Turn a setting on at once | `Switch` with its state in words | `Checkbox` |
 | Agree to something in a form | `Checkbox` | `Switch` |
 | Filter a list | `Toggle`, `ToggleGroup`, `Select` | `Tabs` |

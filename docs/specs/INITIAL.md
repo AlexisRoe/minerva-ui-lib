@@ -305,7 +305,7 @@ Two points differ from the original, because the platform moved on: `ref` is a n
 | Group | Components |
 | --- | --- |
 | Actions | ActionBar, Button (`primary`, `secondary`, `ghost`), IconButton (requires a label), CopyButton, ButtonGroup, Toggle, ToggleGroup |
-| Forms | Field, Label, Input, InputGroup, Textarea, Select, Combobox, Checkbox, RadioGroup, Switch, Slider, NumberField, SearchField, FileInput, Calendar, DatePicker, DateRangePicker, DateTimePicker |
+| Forms | Field, Label, Input, InputGroup, Textarea, Select, Combobox, Checkbox, RadioGroup, Switch, Slider, NumberField, SearchField, FileInput, DropZone, Calendar, DatePicker, DateRangePicker, DateTimePicker |
 | Overlays | Dialog (default and alert), Drawer (all four sides), Popover, Term, Tooltip, DropdownMenu, ContextMenu, Toast |
 | Navigation | Link, Breadcrumb, PageContents, Tabs, Pagination, NavigationMenu, Sidebar, SkipLink |
 | Data | Chart ([ADR 0047](../adr/0047-colours-tell-datasets-apart.md)), Meter, Table (markup and style only), Badge, Avatar, Card, DescriptionList, EventList, EmptyState |

@@ -125,6 +125,10 @@
       "types": "./dist/components/drawer.d.mts",
       "default": "./dist/components/drawer.mjs"
     },
+    "./components/drop-zone": {
+      "types": "./dist/components/drop-zone.d.mts",
+      "default": "./dist/components/drop-zone.mjs"
+    },
     "./components/dropdown-menu": {
       "types": "./dist/components/dropdown-menu.d.mts",
       "default": "./dist/components/dropdown-menu.mjs"
