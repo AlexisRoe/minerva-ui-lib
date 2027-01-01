@@ -1,5 +1,6 @@
-import type { ReactElement } from 'react'
+import { type ReactElement, use } from 'react'
 import { withClassName } from '../lib/cn.ts'
+import { DropZoneOffContext } from '../lib/drop-zone.ts'
 import { Input, type InputProps } from './input.tsx'
 
 /*
@@ -44,5 +45,7 @@ export type FileInputProps = Omit<InputProps, 'type' | 'value' | 'defaultValue' 
  * @renders `<input type="file">`
  */
 export function FileInput({ className, ...props }: FileInputProps): ReactElement {
-  return <Input {...props} data-slot="file-input" type="file" className={withClassName(fileClasses, className)} />
+  // Inside a DropZone that is busy or switched off, nobody can choose another file.
+  const off = use(DropZoneOffContext)
+  return <Input {...props} {...(off && { disabled: true })} data-slot="file-input" type="file" className={withClassName(fileClasses, className)} />
 }

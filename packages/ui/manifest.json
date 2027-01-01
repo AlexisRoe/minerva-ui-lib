@@ -2736,6 +2736,70 @@
       "storybook": "https://minerva-ui.mnrv.cc/?path=/docs/components-drawer--docs"
     },
     {
+      "name": "DropZone",
+      "import": "minerva-ui-lib/components/drop-zone",
+      "purpose": "A large, visible place to drop a file, with one way to choose it without dragging.",
+      "useWhen": "A large, visible place to drop a file, with one way to choose it without dragging. It works in two ways:",
+      "useInstead": [
+        "A file is one field among many: `FileInput` alone.",
+        "People write or paste text: `Textarea`."
+      ],
+      "grounds": [
+        "light",
+        "dark"
+      ],
+      "parts": [
+        {
+          "name": "DropZone",
+          "renders": "<div role=\"group\">",
+          "purpose": "An area to drop files on. With a `FileInput` inside, dropped files land there. With a button inside, a drop is only stopped, and no file is read.",
+          "props": [
+            {
+              "name": "title",
+              "type": "string",
+              "required": true,
+              "description": "What to do here, such as \"Drop an email here\". It also names the group for screen readers."
+            },
+            {
+              "name": "level",
+              "type": "1 | 2 | 3 | 4 | 5 | 6",
+              "default": "2",
+              "description": "The place of the title in the outline of the page. It looks the same at every level."
+            },
+            {
+              "name": "hint",
+              "type": "ReactNode",
+              "description": "Which files fit, and what happens to them. Also the place for the reason while it is switched off."
+            },
+            {
+              "name": "busy",
+              "type": "boolean",
+              "default": "false",
+              "description": "The app works on a file. Drops are ignored, and a `FileInput` inside is off. Switch off your own button yourself."
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "default": "false",
+              "description": "Nobody can choose a file now. Works like `busy`. Write the reason in `hint`."
+            },
+            {
+              "name": "children",
+              "type": "ReactNode",
+              "required": true,
+              "description": "One way to choose a file: a `FileInput` with its `Field`, or a `Button` that opens the window of your desktop app."
+            }
+          ]
+        }
+      ],
+      "dataAttributes": [
+        "data-disabled",
+        "data-over"
+      ],
+      "docs": "docs/components/drop-zone.md",
+      "storybook": "https://minerva-ui.mnrv.cc/?path=/docs/components-dropzone--docs"
+    },
+    {
       "name": "DropdownMenu",
       "import": "minerva-ui-lib/components/dropdown-menu",
       "purpose": "A short list of actions or settings behind one button, such as \"More actions\" on a reported email.",
@@ -3360,6 +3424,7 @@
       "purpose": "Picking a file from the person's device, such as a saved email.",
       "useWhen": "Picking a file from the person's device, such as a saved email.",
       "useInstead": [
+        "The file is the main thing on the page, or people are likely to drag it there: put the `FileInput` into a `DropZone`. Without one, browsers take a dropped file only on the narrow row of the field.",
         "Text: `Input` or `Textarea`."
       ],
       "grounds": [

@@ -1,8 +1,8 @@
 # 0060. Labels that people name may have a colour, as a small square in Badge
 
-- **Status:** Accepted. The seven values wait for the owner's approval, by pictures
+- **Status:** Accepted
 - **Date:** 2027-01-01
-- **Decided by:** Owner, 27 December 2026: labels in `Badge` are an exception to "colour only for states", and the library records it. With the ticket [#167](https://github.com/AlexisRoe/minerva-ui-lib/issues/167)
+- **Decided by:** Owner, 27 December 2026: labels in `Badge` are an exception to "colour only for states", and the library records it. On 1 January 2027 the owner approved the seven values, by pictures. With the ticket [#167](https://github.com/AlexisRoe/minerva-ui-lib/issues/167)
 - **Related:** An exception to [0044](0044-bold-black-and-white.md), beside the one in [0047](0047-colours-tell-datasets-apart.md)
 
 ## Context
@@ -37,7 +37,7 @@ We will use **D**: `<Badge color="red">`.
 - **Worse:** colour no longer means a state everywhere. The more labels a list has, the less a verdict stands out.
 - **Worse:** with a red-green deficiency some labels look nearly alike, and a few come near a state. Only the word and the shape tell them apart there.
 - **Security and privacy:** somebody can call a label "Safe" and make it green. It is then the word of that person, in the look of a label. The name is untrusted text and goes through `UntrustedText`.
-- **Follow-up work:** the owner approves the values.
+- **Follow-up work:** none.
 
 ## Evidence
 
