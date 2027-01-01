@@ -5,7 +5,7 @@ import { withoutHeader } from '../../../scripts/lib/front-matter.ts'
 interface DocumentPlugin {
   name: string
   enforce: 'pre'
-  load(this: { addWatchFile?(file: string): void } | void, id: string): { code: string; moduleType: 'js' } | undefined
+  load(this: { addWatchFile?(file: string): void } | undefined, id: string): { code: string; moduleType: 'js' } | undefined
 }
 
 /**
