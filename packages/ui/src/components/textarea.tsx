@@ -12,6 +12,8 @@ const textareaClasses = [
   'field-sizing-content min-h-16 w-full min-w-0 rounded-lg border border-input bg-card px-3 py-2',
   'font-body text-body font-normal text-card-foreground placeholder:text-muted-foreground',
   'data-disabled:opacity-50',
+  // While it is empty there is no letter to follow, so it follows the page, as Input does.
+  'placeholder-shown:[direction:inherit] placeholder-shown:[unicode-bidi:normal]',
 ].join(' ')
 
 /** The props of Base UI's control, which renders the text area. */
@@ -29,11 +31,14 @@ export type TextareaProps = Omit<ComponentProps<'textarea'>, 'className'> & {
  * Text with several lines, such as a note for the reporter. Place it inside a `Field`, so it gets a label and an error message.
  * @renders `<textarea>`
  */
-export function Textarea({ className, ...props }: TextareaProps): ReactElement {
+export function Textarea({ className, placeholder = ' ', ...props }: TextareaProps): ReactElement {
   return (
     <FieldPrimitive.Control
       data-slot="textarea"
+      // Each text decides by its own first letter: a note in Arabic in an English app, and the other way round.
       dir="auto"
+      // The space makes `:placeholder-shown` work without a placeholder.
+      placeholder={placeholder}
       render={<textarea />}
       className={withClassName(textareaClasses, className)}
       // Base UI types the control as an <input>. The props go to the <textarea> above unchanged.

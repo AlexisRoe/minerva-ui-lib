@@ -43,6 +43,8 @@ export function UntrustedEmailAddress(props: UntrustedEmailAddressProps): ReactE
   const { t } = useTranslation('ui')
   const { local, domain, punycode } = analyseEmailAddress(typeof address === 'string' ? address : String(address ?? ''))
   const short = shorten(local, maxLength)
+  // Not in the isolate: at the end of an Arabic name it would stand at the left, away from the domain.
+  const sign = short.truncated ? undefined : /[@\uFF20\uFE6B]$/.exec(short.text)?.[0]
   const shortDomain = shortenDomain(domain)
   const cut = cutNote([short, shortDomain])
   return (
@@ -55,8 +57,9 @@ export function UntrustedEmailAddress(props: UntrustedEmailAddressProps): ReactE
       {/* Addresses read left to right. The part before @ is isolated, so it cannot move the domain. */}
       <bdi dir="ltr">
         <bdi>
-          <MarkedText text={short.text} />
+          <MarkedText text={sign ? short.text.slice(0, -1) : short.text} />
         </bdi>
+        {sign && <span>{sign}</span>}
         {short.truncated && <span aria-hidden="true">…@</span>}
         <span data-slot="untrusted-email-address-domain">
           {shortDomain.truncated && <span aria-hidden="true">…</span>}
