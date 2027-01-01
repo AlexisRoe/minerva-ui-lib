@@ -39,11 +39,11 @@ export function Page({ title, intro, children }: { title: string; intro: string;
 export function Table({ label, head, children }: { label: string; head: string[]; children: ReactNode }): ReactNode {
   return (
     <div className="overflow-x-auto rounded-xl bg-card shadow-card">
-      <table className="w-full border-collapse text-start text-label text-card-foreground" aria-label={label}>
+      <table className="w-full border-collapse text-label text-card-foreground" aria-label={label}>
         <thead>
           <tr>
             {head.map((h) => (
-              <th key={h} scope="col" className="border-b border-border p-3 font-body font-bold">
+              <th key={h} scope="col" className="border-b border-border p-3 text-start font-body font-bold">
                 {h}
               </th>
             ))}
