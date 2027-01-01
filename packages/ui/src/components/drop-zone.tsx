@@ -191,7 +191,7 @@ export function DropZone({
         className,
       )}
     >
-      <div className="flex flex-col items-start gap-4">
+      <div className="flex flex-col items-start gap-4 *:data-[slot=field]:w-full">
         <div className="flex max-w-full flex-col gap-1">
           <Heading level={level} size="lead" id={`${id}title`} className="group-data-disabled/drop-zone:text-muted-foreground">
             {title}

@@ -95,6 +95,8 @@ dist/components/dialog.d.mts
 dist/components/dialog.mjs
 dist/components/drawer.d.mts
 dist/components/drawer.mjs
+dist/components/drop-zone.d.mts
+dist/components/drop-zone.mjs
 dist/components/dropdown-menu.d.mts
 dist/components/dropdown-menu.mjs
 dist/components/empty-state.d.mts
@@ -271,6 +273,8 @@ dist/lib/dedupe.d.mts
 dist/lib/dedupe.mjs
 dist/lib/download.d.mts
 dist/lib/download.mjs
+dist/lib/drop-zone.d.mts
+dist/lib/drop-zone.mjs
 dist/lib/label.d.mts
 dist/lib/label.mjs
 dist/lib/menu.d.mts
@@ -435,6 +439,7 @@ docs/components/date-time-picker.md
 docs/components/description-list.md
 docs/components/dialog.md
 docs/components/drawer.md
+docs/components/drop-zone.md
 docs/components/dropdown-menu.md
 docs/components/email-summary-card.md
 docs/components/empty-state.md
