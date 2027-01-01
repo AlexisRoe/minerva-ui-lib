@@ -148,8 +148,9 @@ export const French = German.extend({
     await expect(canvas.getByRole('grid', { name: 'octobre 2026' })).toBeVisible()
     await expect(canvas.getByRole('button', { name: 'mercredi 14 octobre 2026, aujourd’hui' })).toBeVisible()
     await expect(canvasElement.querySelector('th')).toHaveAccessibleName('lundi')
-    // A long name of a day must not push the week out of its place.
-    for (const head of canvasElement.querySelectorAll('th')) await expect(head.scrollWidth).toBeLessThanOrEqual(head.clientWidth)
+    // A long name of a day would make its column wider than the others.
+    const widths = [...canvasElement.querySelectorAll('th')].map((head) => head.getBoundingClientRect().width)
+    await expect(Math.max(...widths) - Math.min(...widths)).toBeLessThan(1)
   },
 })
 
@@ -163,8 +164,9 @@ export const Dutch = German.extend({
     await expect(canvas.getByRole('grid', { name: 'oktober 2026' })).toBeVisible()
     await expect(canvas.getByRole('button', { name: 'woensdag 14 oktober 2026, vandaag' })).toBeVisible()
     await expect(canvasElement.querySelector('th')).toHaveAccessibleName('maandag')
-    // A long name of a day must not push the week out of its place.
-    for (const head of canvasElement.querySelectorAll('th')) await expect(head.scrollWidth).toBeLessThanOrEqual(head.clientWidth)
+    // A long name of a day would make its column wider than the others.
+    const widths = [...canvasElement.querySelectorAll('th')].map((head) => head.getBoundingClientRect().width)
+    await expect(Math.max(...widths) - Math.min(...widths)).toBeLessThan(1)
   },
 })
 
@@ -178,8 +180,9 @@ export const Portuguese = German.extend({
     await expect(canvas.getByRole('grid', { name: 'outubro de 2026' })).toBeVisible()
     await expect(canvas.getByRole('button', { name: 'quarta-feira, 14 de outubro de 2026, hoje' })).toBeVisible()
     await expect(canvasElement.querySelector('th')).toHaveAccessibleName('domingo')
-    // A long name of a day must not push the week out of its place.
-    for (const head of canvasElement.querySelectorAll('th')) await expect(head.scrollWidth).toBeLessThanOrEqual(head.clientWidth)
+    // A long name of a day would make its column wider than the others.
+    const widths = [...canvasElement.querySelectorAll('th')].map((head) => head.getBoundingClientRect().width)
+    await expect(Math.max(...widths) - Math.min(...widths)).toBeLessThan(1)
   },
 })
 

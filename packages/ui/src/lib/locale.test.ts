@@ -3,7 +3,7 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 import { dayInSentence, firstWeekday, formatDay, longDay, readDay } from './dates.ts'
-import { localeOf } from './locale.ts'
+import { localeOf, shortWeekday } from './locale.ts'
 
 const SOURCE = fileURLToPath(new URL('..', import.meta.url))
 
@@ -33,10 +33,23 @@ describe('localeOf', () => {
     expect(dayInSentence('2026-10-01', locale)).toBe(sentence)
   })
 
+  it.each([
+    ['pt', 'qui.'],
+    ['pt-PT', 'qui.'],
+    ['pt-BR', 'qui.'],
+    ['fr', 'jeu.'],
+    ['nl', 'do'],
+  ])('shortens the day of the week in %s to %s', (language, name) => expect(shortWeekday(Date.UTC(2026, 9, 1), localeOf(language))).toBe(name))
+
   it('is needed: for the browser, pt alone is Brazilian', () => {
     const write = (language: string): string => new Intl.NumberFormat(language).format(1_234_567.5).replace(/\s/g, ' ')
     expect(write('pt')).toBe('1.234.567,5')
     expect(write(localeOf('pt'))).toBe('1 234 567,5')
+  })
+
+  it('is the only place that shortens the day of the week', () => {
+    const files = globSync('**/*.{ts,tsx}', { cwd: SOURCE }).filter((file) => !file.includes('.test.') && file !== 'lib/locale.ts')
+    expect(files.filter((file) => /weekday: '(?:short|narrow)'/.test(readFileSync(join(SOURCE, file), 'utf8')))).toEqual([])
   })
 
   it('is asked wherever a component gives the language of the app to something else', () => {

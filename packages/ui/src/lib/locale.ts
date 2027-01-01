@@ -9,3 +9,12 @@
  * @returns the same, unless the browser would take it for another country's
  */
 export const localeOf = (language: string): string => (language.toLowerCase() === 'pt' ? 'pt-PT' : language)
+
+/**
+ * The short name of a day of the week, in UTC, for a narrow column.
+ * @param time - any moment of the day, in milliseconds
+ * @param locale - from `localeOf`
+ * @returns such as "Thu". For Portugal `Intl` has only "quinta", so the "qui." of plain `pt` is used, which people write there too
+ */
+export const shortWeekday = (time: number, locale: string): string =>
+  new Intl.DateTimeFormat(locale.toLowerCase() === 'pt-pt' ? 'pt' : locale, { weekday: 'short', timeZone: 'UTC' }).format(time)
