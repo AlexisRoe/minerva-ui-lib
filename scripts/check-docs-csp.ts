@@ -9,6 +9,7 @@ import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import type { Browser } from 'playwright'
 import { engines, probeInlineScript, watchViolations } from './lib/csp-probe.ts'
+import { checkDropZone, checkDropZoneButton } from './lib/drop-files.ts'
 import { missingStories, type StorybookIndex, shots } from './lib/shots.ts'
 import { headersFor, parseHeadersFile, serveStatic } from './lib/static-server.ts'
 
@@ -113,6 +114,9 @@ try {
       await visit(browser, storyPath('components-toggle', 'on-paper'), (page) => page.getByRole('button', { name: 'Unread only' }).waitFor())
       await visit(browser, storyPath('components-togglegroup', 'on-paper'), (page) => page.getByRole('group', { name: 'Period' }).waitFor())
       await visit(browser, storyPath('components-field', 'invalid'), (page) => page.getByText('Check this:').waitFor())
+      // Dropping files depends on the browser, so DropZone is tried out in each of them (issue #164).
+      await visit(browser, storyPath('components-dropzone', 'phone'), checkDropZone)
+      await visit(browser, storyPath('components-dropzone', 'busy'), checkDropZoneButton)
       await visit(browser, storyPath('components-select', 'open-on-paper'), (page) => page.getByRole('listbox').waitFor())
       await visit(browser, storyPath('components-combobox', 'open-on-paper'), (page) => page.getByRole('listbox').waitFor())
       await visit(browser, storyPath('foundations-colours', 'palette'), (page) => page.getByRole('table').waitFor())
