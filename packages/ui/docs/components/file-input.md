@@ -6,6 +6,7 @@ Picking a file from the person's device, such as a saved email.
 
 ## When should I use something else?
 
+- The file is the main thing on the page, or people are likely to drag it there: put the `FileInput` into a `DropZone`. Without one, browsers take a dropped file only on the narrow row of the field.
 - Text: `Input` or `Textarea`.
 
 ## How do I import it?

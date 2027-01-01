@@ -144,6 +144,16 @@ export const uiEn = {
     first: 'The first, {{distance}}',
     second: 'The second, {{distance}}',
   },
+  dropZone: {
+    /** Why a dropped file was refused. Read aloud. After `type` come the names of the files. */
+    type: 'Not added, because this kind of file does not fit:',
+    several: 'Nothing added. Drop only one file.',
+    folder: 'Nothing added. A folder does not fit, so open it and choose a file.',
+    /** Some programs promise a file when people drag, and the browser gets none. */
+    nothing: 'No file arrived. Save it on your device first, and then choose it.',
+    /** After the first three names. */
+    more: 'and {{count}} more',
+  },
   emailSummaryCard: {
     /** Says that what follows is quoted, and not Minerva speaking. */
     label: 'Reported email',
