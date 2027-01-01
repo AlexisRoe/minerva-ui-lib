@@ -294,7 +294,7 @@ export function MetricsList({ value, label, rowLabel = label, landmarks, format,
           )}
         >
           <span className="min-w-0">{spot.name}</span>
-          <span className="ml-auto min-w-0 text-right font-mono text-mono font-normal">{write(spot.value)}</span>
+          <span className="ms-auto min-w-0 text-end font-mono text-mono font-normal">{write(spot.value)}</span>
         </li>
       ))}
     </ol>

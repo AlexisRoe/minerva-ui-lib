@@ -6,8 +6,8 @@ import { IconButton } from '../components/icon-button.tsx'
 import { cn } from '../lib/cn.ts'
 
 /*
- * For websites (DESIGN.md, Choose the layout): a bar over the full width with a line below it, with the logo left, the sections in the centre
- * and the actions right. It brings no links of its own: every route belongs to the app (spec 6.4).
+ * For websites (DESIGN.md, Choose the layout): a bar over the full width with a line below it, with the logo at the start, the sections in the centre
+ * and the actions at the end. It brings no links of its own: every route belongs to the app (spec 6.4).
  *
  * Below 1024px the sections move into a drawer behind a menu button, so the bar
  * is one row at every width and stays in view while the page scrolls.
@@ -91,7 +91,7 @@ export function SiteNavMenu({ children }: SiteNavMenuProps): ReactElement {
 
   return (
     <Drawer
-      swipeDirection="right"
+      swipeDirection="end"
       open={open}
       onOpenChange={(next) => {
         followed.current = false

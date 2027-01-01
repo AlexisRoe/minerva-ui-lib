@@ -99,3 +99,6 @@ export const Hover = OpenOnPaper.extend({
     await expect(tooltip()).toBeVisible()
   },
 })
+
+/** The same on a page from right to left. */
+export const RightToLeft = Keyboard.extend({ name: 'Right to left', tags: ['test-only'], globals: { direction: 'rtl' } })

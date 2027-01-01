@@ -2,7 +2,7 @@ import { TimeSlots } from 'minerva-ui-lib/minerva/time-slots'
 import { useState } from 'react'
 import { expect, userEvent } from 'storybook/test'
 import preview from '../../.storybook/preview.tsx'
-import { expectMeasures } from '../measure.ts'
+import { arrows, expectMeasures } from '../measure.ts'
 
 const meta = preview.meta({
   title: 'Minerva/TimeSlots',
@@ -32,7 +32,7 @@ export const OnPaper = meta.story({
       />
     </form>
   ),
-  play: async ({ canvas, canvasElement }) => {
+  play: async ({ canvas, canvasElement, globals }) => {
     await expect(canvas.getByRole('radiogroup', { name: 'Thu 22' })).toBeVisible()
     const look = { radius: '0px', padding: '8px 10px', type: '14px / 700 / 20px / normal' }
     await expectMeasures(canvas.getByRole('radio', { name: '10:00am' }), { ...look, fill: '#000000', ink: '#FFFFFF' })
@@ -46,7 +46,7 @@ export const OnPaper = meta.story({
     await userEvent.tab()
     await expect(canvas.getByRole('radio', { name: '10:00am' })).toHaveFocus()
     // Past the full one, which cannot be chosen.
-    await userEvent.keyboard('{ArrowLeft}')
+    await userEvent.keyboard(arrows(globals).previous)
     await expect(canvas.getByRole('radio', { name: '9:00am' })).toHaveFocus()
     await expect(chosen()).toBe('09:00')
     await userEvent.click(canvas.getByRole('radio', { name: '10:30am' }))
@@ -125,3 +125,6 @@ export const Narrow = OnPaper.extend({
     await expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(320)
   },
 })
+
+/** The same on a page from right to left. */
+export const RightToLeft = OnPaper.extend({ name: 'Right to left', tags: ['test-only'], globals: { direction: 'rtl' } })

@@ -1,6 +1,7 @@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from 'minerva-ui-lib/components/tabs'
 import { expect, userEvent, waitFor, within } from 'storybook/test'
 import preview from '../../.storybook/preview.tsx'
+import { arrows } from '../measure.ts'
 
 const meta = preview.meta({
   title: 'Components/Tabs',
@@ -125,12 +126,13 @@ export const FullWidthLine = meta.story({
 export const Keyboard = OnPaper.extend({
   tags: ['test-only'],
   name: 'Keyboard',
-  play: async ({ canvasElement }) => {
+  play: async ({ canvasElement, globals }) => {
+    const { next } = arrows(globals)
     const canvas = within(canvasElement)
     const headers = canvas.getByRole('tab', { name: 'Headers' })
     await userEvent.tab()
     await expect(canvas.getByRole('tab', { name: 'Message' })).toHaveFocus()
-    await userEvent.keyboard('{ArrowRight}')
+    await userEvent.keyboard(next)
     await waitFor(() => expect(headers).toHaveFocus())
     await expect(headers).toHaveAttribute('aria-selected', 'false')
     await userEvent.keyboard('{Enter}')
@@ -141,3 +143,6 @@ export const Keyboard = OnPaper.extend({
     await expect(getComputedStyle(canvas.getByRole('tabpanel')).outlineStyle).toBe('solid')
   },
 })
+
+/** The same on a page from right to left: the arrow keys go where they point. */
+export const KeyboardRightToLeft = Keyboard.extend({ name: 'Keyboard, right to left', tags: ['test-only'], globals: { direction: 'rtl' } })

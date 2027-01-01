@@ -499,7 +499,7 @@ An error page says what happened and what to do next, never the technical detail
 
 1. **Check that it is needed.** Can existing components be composed? Two uses in different places are a reason, one is not.
 2. **Start from shadcn** and Base UI: same names, same behaviour. Write down every deviation and its reason.
-3. **Use semantic tokens only.** If none fits, take the closest and add a line to [`OPEN-QUESTIONS.md`](OPEN-QUESTIONS.md). Never invent a value. A component with its own surface also sets `--behind` to that colour.
+3. **Use semantic tokens only.** If none fits, take the closest and add a line to [`OPEN-QUESTIONS.md`](OPEN-QUESTIONS.md). Never invent a value. A component with its own surface also sets `--behind` to that colour. Name the start and the end of a line, never left and right (`ps-3`, not `pl-3`): `packages/ui/tests/fixed-sides.test.ts` checks it ([ADR 0063](../adr/0063-the-direction-follows-the-language.md)).
 4. **Design every state:** default, hover, focus, pressed, on, disabled, invalid, loading, empty, long text.
 5. **Check both grounds** at 320px and 1280px, on the ground and on a card.
 6. **Decide what is hostile.** Content from outside goes through `/security`, and such a component takes strings, not children.

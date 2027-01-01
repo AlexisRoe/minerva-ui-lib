@@ -196,3 +196,6 @@ export const OpenAtFirst = meta.story({
   render: () => <Main open="training" />,
   play: isOpen,
 })
+
+/** The same on a page from right to left. */
+export const RightToLeft = Keyboard.extend({ name: 'Right to left', tags: ['test-only'], globals: { direction: 'rtl' } })

@@ -3,6 +3,7 @@ import { Dialog as DialogPrimitive } from '@base-ui/react/dialog'
 import { type ComponentProps, createContext, type ReactElement, type RefObject, use, useCallback, useEffect, useRef } from 'react'
 import { CloseButton } from '../lib/close-button.tsx'
 import { cn, withClassName } from '../lib/cn.ts'
+import { usePart } from '../lib/direction.ts'
 import {
   backdropClass,
   beforeClose,
@@ -99,7 +100,7 @@ export type DialogPortalProps = ComponentProps<typeof DialogPrimitive.Portal>
  * Puts its content above the page. Only for custom layouts: `DialogContent` already includes one.
  */
 export function DialogPortal(props: DialogPortalProps): ReactElement {
-  return <DialogPrimitive.Portal data-slot="dialog-portal" {...props} />
+  return <DialogPrimitive.Portal data-slot="dialog-portal" {...usePart()} {...props} />
 }
 
 /** Every prop of `<div>`. */

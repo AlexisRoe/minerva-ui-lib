@@ -18,8 +18,8 @@ export function GridRails({ className, ...props }: GridRailsProps): ReactElement
   return (
     <div data-slot="grid-rails" {...props} aria-hidden="true" className={cn('pointer-events-none absolute inset-0', className)}>
       <div className="relative mx-auto h-full max-w-7xl">
-        <div data-slot="grid-rail" className="absolute inset-y-0 left-0 w-px bg-border-quiet" />
-        <div data-slot="grid-rail" className="absolute inset-y-0 right-0 w-px bg-border-quiet" />
+        <div data-slot="grid-rail" className="absolute inset-y-0 start-0 w-px bg-border-quiet" />
+        <div data-slot="grid-rail" className="absolute inset-y-0 end-0 w-px bg-border-quiet" />
       </div>
     </div>
   )
@@ -29,8 +29,8 @@ export function GridRails({ className, ...props }: GridRailsProps): ReactElement
 function Cross({ className }: { className: string }): ReactElement {
   return (
     <div data-slot="grid-cross" className={cn('absolute -top-1 size-[9px] text-muted-foreground', className)}>
-      <div className="absolute top-1 left-0 h-px w-full bg-current" />
-      <div className="absolute top-0 left-1 h-full w-px bg-current" />
+      <div className="absolute top-1 start-0 h-px w-full bg-current" />
+      <div className="absolute top-0 start-1 h-full w-px bg-current" />
     </div>
   )
 }
@@ -48,8 +48,8 @@ export function SectionRule({ className, ...props }: SectionRuleProps): ReactEle
     // Clipped sideways only: on a narrow screen half of each plus would make the page scroll.
     <div data-slot="section-rule" {...props} aria-hidden="true" className={cn('pointer-events-none relative h-px w-full overflow-x-clip bg-border', className)}>
       <div className="relative mx-auto h-full max-w-7xl">
-        <Cross className="-left-1" />
-        <Cross className="-right-1" />
+        <Cross className="-start-1" />
+        <Cross className="-end-1" />
       </div>
     </div>
   )

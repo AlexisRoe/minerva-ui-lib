@@ -2,6 +2,7 @@ import { Slider, SliderControl, SliderLabel, SliderValue } from 'minerva-ui-lib/
 import { useState } from 'react'
 import { expect, userEvent, within } from 'storybook/test'
 import preview from '../../.storybook/preview.tsx'
+import { arrows } from '../measure.ts'
 
 const meta = preview.meta({
   title: 'Components/Slider',
@@ -126,7 +127,8 @@ export const Keyboard = meta.story({
   tags: ['test-only'],
   globals: { ground: 'light' },
   render: () => <Sliders />,
-  play: async ({ canvasElement }) => {
+  play: async ({ canvasElement, globals }) => {
+    const { next } = arrows(globals)
     const canvas = within(canvasElement)
     const days = canvas.getByRole('slider', { name: 'Keep emails for (days)' })
     await userEvent.tab()
@@ -136,7 +138,7 @@ export const Keyboard = meta.story({
     const track = canvasElement.querySelector('[data-slot=slider-track]') as HTMLElement
     await expect(getComputedStyle(track).backgroundColor).toBe('rgb(137, 137, 137)')
     await expect(getComputedStyle(thumb).outlineStyle).toBe('solid')
-    await userEvent.keyboard('{ArrowRight}')
+    await userEvent.keyboard(next)
     await expect(days).toHaveValue('35')
     await expect(canvas.getByText('35')).toBeVisible()
     await userEvent.keyboard('{End}')
@@ -150,3 +152,6 @@ export const Keyboard = meta.story({
     await expect(Number.parseFloat(getComputedStyle(thumb, '::after').height)).toBeGreaterThanOrEqual(24)
   },
 })
+
+/** The same on a page from right to left: the arrow keys go where they point. */
+export const KeyboardRightToLeft = Keyboard.extend({ name: 'Keyboard, right to left', tags: ['test-only'], globals: { direction: 'rtl' } })

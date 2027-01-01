@@ -1,3 +1,4 @@
+import { useDirection } from '@base-ui/react/direction-provider'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { type ComponentProps, createContext, type KeyboardEvent, type ReactElement, use, useEffect, useRef, useState } from 'react'
 import { type DateRange, type DayButtonProps, DayPicker, getDefaultClassNames, type Matcher } from 'react-day-picker'
@@ -218,6 +219,7 @@ export function Calendar({
 }: CalendarProps): ReactElement {
   const { t, i18n } = useTranslation('ui')
   const language = localeOf(i18n.language)
+  const direction = useDirection()
   const empty: Value = mode === 'multiple' ? [] : mode === 'range' ? { start: null, end: null } : null
   const [kept, setKept] = useState<Value>(defaultValue ?? empty)
   const value: Value = valueProp === undefined ? kept : valueProp
@@ -247,6 +249,7 @@ export function Calendar({
         <DayPicker
           {...selected}
           onDayClick={press}
+          dir={direction}
           timeZone="UTC"
           lang={language}
           today={toDate(today)}

@@ -44,7 +44,7 @@ export const OnPaper = meta.story({
     return (
       <div className="w-72 rounded-xl bg-card p-6 shadow-card">
         <Field className="flex-row items-center gap-2">
-          <FieldLabel className="mr-auto">Outlook add-on</FieldLabel>
+          <FieldLabel className="me-auto">Outlook add-on</FieldLabel>
           <span aria-hidden="true" className="font-body text-label font-normal">
             {on ? 'On' : 'Off'}
           </span>
@@ -70,7 +70,7 @@ export const WithDescription = meta.story({
       <div className="w-72 rounded-xl bg-card p-6 shadow-card">
         <Field>
           <div className="flex items-center gap-2">
-            <FieldLabel className="mr-auto">Weekly summary</FieldLabel>
+            <FieldLabel className="me-auto">Weekly summary</FieldLabel>
             <span aria-hidden="true" className="font-body text-label font-normal">
               {on ? 'On' : 'Off'}
             </span>
@@ -92,7 +92,7 @@ export const Disabled = meta.story({
     <div className="w-72 rounded-xl bg-card p-6 shadow-card">
       <Field disabled>
         <div className="flex items-center gap-2">
-          <FieldLabel className="mr-auto">Audit log</FieldLabel>
+          <FieldLabel className="me-auto">Audit log</FieldLabel>
           <span aria-hidden="true" className="font-body text-label font-normal">
             On
           </span>

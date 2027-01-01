@@ -58,7 +58,7 @@ export function BookingsPage({ onOpen }: { onOpen: (href: string) => void }): Re
   return (
     <div className="mx-auto flex max-w-2xl flex-col px-4 pt-4 md:pt-8">
       <div className="flex flex-wrap items-center gap-1.5 pb-4">
-        <Heading level={1} size="title" className="mr-auto">
+        <Heading level={1} size="title" className="me-auto">
           Bookings
         </Heading>
         <Select items={filters} value={filter} onValueChange={setFilter}>

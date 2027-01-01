@@ -75,12 +75,12 @@ export type { IconProps }
 
 /** Back to the page before. */
 export function ArrowLeftIcon(props: IconProps): ReactElement {
-  return <Icon drawing={ArrowLeft} {...props} />
+  return <Icon drawing={ArrowLeft} along {...props} />
 }
 
 /** On to the next page or step. */
 export function ArrowRightIcon(props: IconProps): ReactElement {
-  return <Icon drawing={ArrowRight} {...props} />
+  return <Icon drawing={ArrowRight} along {...props} />
 }
 
 /** Notifications. */
@@ -115,12 +115,12 @@ export function ChevronDownIcon(props: IconProps): ReactElement {
 
 /** The previous one. */
 export function ChevronLeftIcon(props: IconProps): ReactElement {
-  return <Icon drawing={ChevronLeft} {...props} />
+  return <Icon drawing={ChevronLeft} along {...props} />
 }
 
 /** The next one. */
 export function ChevronRightIcon(props: IconProps): ReactElement {
-  return <Icon drawing={ChevronRight} {...props} />
+  return <Icon drawing={ChevronRight} along {...props} />
 }
 
 /** Something failed. */
@@ -345,7 +345,7 @@ export function NotebookPenIcon(props: IconProps): ReactElement {
 
 /** Opens and collapses the sidebar. */
 export function PanelLeftIcon(props: IconProps): ReactElement {
-  return <Icon drawing={PanelLeft} {...props} />
+  return <Icon drawing={PanelLeft} along {...props} />
 }
 
 /** The assistant. */

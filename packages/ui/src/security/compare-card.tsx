@@ -86,7 +86,7 @@ function Part({
       data-slot="compare-card-part"
       data-emphasis={emphasis || undefined}
       className={cn(
-        'flex min-w-0 flex-col gap-1.5 not-last:pr-3 last:grow',
+        'flex min-w-0 flex-col gap-1.5 not-last:pe-3 last:grow',
         emphasis ? 'border-t-4 border-foreground pt-1.5' : 'border-t-2 border-border-quiet pt-2',
       )}
     >

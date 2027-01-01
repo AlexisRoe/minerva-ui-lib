@@ -2,6 +2,7 @@ import { ChevronRight, Ellipsis, House } from 'lucide-react'
 import type { ComponentProps, ReactElement } from 'react'
 import { useTranslation } from 'react-i18next'
 import { cn } from '../lib/cn.ts'
+import { turned } from '../lib/direction.ts'
 import { SafeLink, type SafeLinkProps } from '../security/safe-link.tsx'
 
 /*
@@ -107,7 +108,7 @@ export type BreadcrumbSeparatorProps = ComponentProps<'li'>
 export function BreadcrumbSeparator({ className, children, ...props }: BreadcrumbSeparatorProps): ReactElement {
   return (
     <li data-slot="breadcrumb-separator" role="presentation" aria-hidden="true" className={cn('[&>svg]:size-3.5', className)} {...props}>
-      {children ?? <ChevronRight strokeWidth={2} absoluteStrokeWidth className="rtl:rotate-180" />}
+      {children ?? <ChevronRight strokeWidth={2} absoluteStrokeWidth className={turned} />}
     </li>
   )
 }

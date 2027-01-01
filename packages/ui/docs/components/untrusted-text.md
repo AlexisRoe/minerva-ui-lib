@@ -48,7 +48,7 @@ Every other `<span>` prop is passed on, except `children`, `dangerouslySetInnerH
 - **Variation selectors** are invisible and choose how the character before them is drawn. One stays without a marker where Unicode knows it: after an emoji with two styles, such as ❤, a Chinese character, a Mongolian letter, and some letters of Burmese. Names of people and places use them. Anywhere else, and from the second one in a row, each gets its marker.
 - **What this cannot show:** one selector after each of those characters can still carry a little hidden data, about 5 bits for a Chinese character.
 - **Accents:** a letter keeps up to 15 marks, more than any script needs. Each one after them gets a marker, "Hidden character: broken character".
-- The text sits in `<bdi>`, so right-to-left text keeps its direction without moving the interface around it.
+- The text sits in `<bdi>`, so right-to-left text keeps its direction without moving the interface around it. Its first letter decides the direction. With `className="block"` it also starts at that side.
 - Longer text is cut and followed by "Shortened: showing 300 of 412 characters." A marker counts as one character, and so does everything that one letter holds beyond 16 code points. The root gets `data-truncated`.
 
 ## How do I adapt it?

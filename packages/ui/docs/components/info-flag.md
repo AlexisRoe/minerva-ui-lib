@@ -43,7 +43,7 @@ It has no props of its own. All `<span>` props are passed on.
 ## How do I adapt it?
 
 1. Put it above the title of a `FeatureCard`, or beside a name in a list.
-2. Place it with `className`, such as `className="ml-2"`.
+2. Place it with `className`, such as `className="ms-2"`.
 
 ## What must stay as it is, and why?
 

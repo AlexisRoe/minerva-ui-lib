@@ -97,7 +97,7 @@ function Question({ labelledBy, answer }: { labelledBy: string; answer: string |
               <UntrustedEmailAddress address={address} className="font-mono text-mono" />
             </FieldLabel>
             {checked && (
-              <Text size="label" className="pl-7">
+              <Text size="label" className="ps-7">
                 <strong>{fits ? 'Contoso.' : 'Someone else.'}</strong> {why}
               </Text>
             )}
@@ -106,7 +106,7 @@ function Question({ labelledBy, answer }: { labelledBy: string; answer: string |
       </RadioGroup>
       <FieldError>Choose one of the addresses.</FieldError>
       {checked ? (
-        <div className="border-l-4 border-foreground pl-4">
+        <div className="border-s-4 border-foreground ps-4">
           <Heading level={2} size="lead" ref={feedback} tabIndex={-1} className="outline-none">
             {right ? 'Yes, that is Contoso' : 'This one is easy to mix up'}
           </Heading>

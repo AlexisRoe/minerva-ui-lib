@@ -281,9 +281,9 @@ export const Flow = meta.story({
       <ul className="flex list-none flex-col gap-3">
         <Step name="Reported" count={912} />
         <Step name="Answered" count={891}>
-          <ul className="mt-3 flex list-none flex-col gap-3 [&_span:first-child]:pl-4">
+          <ul className="mt-3 flex list-none flex-col gap-3 [&_span:first-child]:ps-4">
             <Step name="Attack found" count={214}>
-              <ul className="mt-3 flex list-none flex-col gap-3 [&_span:first-child]:pl-8">
+              <ul className="mt-3 flex list-none flex-col gap-3 [&_span:first-child]:ps-8">
                 <Step name="Removed from every inbox" count={198} />
               </ul>
             </Step>

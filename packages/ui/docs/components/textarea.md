@@ -51,6 +51,7 @@ It looks like `Input`: 16px text and square corners. It is at least 64 pixels hi
 
 1. Set `rows` for a taller start in browsers without `field-sizing`, and `maxLength` for a limit.
 2. Limit the height with `className`: `className="max-h-60"`.
+3. The first letter decides whether the text runs from the left or the right. For one side always, set `dir`.
 
 ## What must stay as it is, and why?
 

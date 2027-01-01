@@ -2,6 +2,7 @@ import { ChevronLeft, ChevronRight, Ellipsis } from 'lucide-react'
 import type { ComponentProps, ReactElement } from 'react'
 import { useTranslation } from 'react-i18next'
 import { cn } from '../lib/cn.ts'
+import { turned } from '../lib/direction.ts'
 import { SafeLink, type SafeLinkProps } from '../security/safe-link.tsx'
 import { buttonVariants } from './button.tsx'
 
@@ -90,8 +91,8 @@ export type PaginationStepProps = Omit<PaginationLinkProps, 'isActive' | 'childr
 export function PaginationPrevious({ className, text, ...props }: PaginationStepProps): ReactElement {
   const { t } = useTranslation('ui')
   return (
-    <PaginationLink aria-label={t('pagination.previousPage')} rel="prev" className={cn('sm:pr-3', className)} {...props}>
-      <ChevronLeft strokeWidth={2} absoluteStrokeWidth aria-hidden="true" className="rtl:rotate-180" />
+    <PaginationLink aria-label={t('pagination.previousPage')} rel="prev" className={cn('sm:pe-3', className)} {...props}>
+      <ChevronLeft strokeWidth={2} absoluteStrokeWidth aria-hidden="true" className={turned} />
       <span className="hidden sm:block">{text ?? t('pagination.previous')}</span>
     </PaginationLink>
   )
@@ -104,9 +105,9 @@ export function PaginationPrevious({ className, text, ...props }: PaginationStep
 export function PaginationNext({ className, text, ...props }: PaginationStepProps): ReactElement {
   const { t } = useTranslation('ui')
   return (
-    <PaginationLink aria-label={t('pagination.nextPage')} rel="next" className={cn('sm:pl-3', className)} {...props}>
+    <PaginationLink aria-label={t('pagination.nextPage')} rel="next" className={cn('sm:ps-3', className)} {...props}>
       <span className="hidden sm:block">{text ?? t('pagination.next')}</span>
-      <ChevronRight strokeWidth={2} absoluteStrokeWidth aria-hidden="true" className="rtl:rotate-180" />
+      <ChevronRight strokeWidth={2} absoluteStrokeWidth aria-hidden="true" className={turned} />
     </PaginationLink>
   )
 }

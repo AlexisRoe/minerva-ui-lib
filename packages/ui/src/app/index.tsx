@@ -1,4 +1,5 @@
 import { CSPProvider } from '@base-ui/react/csp-provider'
+import { DirectionProvider } from '@base-ui/react/direction-provider'
 import type { i18n } from 'i18next'
 import { type ErrorInfo, type ReactElement, type ReactNode, Suspense } from 'react'
 import { I18nextProvider, useTranslation } from 'react-i18next'
@@ -21,6 +22,17 @@ function CloseLabel({
   return <CloseLabelContext value={t('overlay.close')}>{children}</CloseLabelContext>
 }
 
+/** Arrow keys, sliders and popups follow the direction of the language, also when it changes. */
+function LanguageDirection({
+  children,
+}: {
+  /** The app. */
+  children: ReactNode
+}): ReactElement {
+  const { i18n } = useTranslation('ui')
+  return <DirectionProvider direction={i18n.dir()}>{children}</DirectionProvider>
+}
+
 /** What `MinervaProviders` sets up. Every part can be left out. */
 export interface MinervaProvidersProps {
   /** The app. */
@@ -38,7 +50,7 @@ export interface MinervaProvidersProps {
 }
 
 /**
- * Everything a Minerva app needs around it: a page for errors, texts, tooltips and toasts, all
+ * Everything a Minerva app needs around it: a page for errors, texts and their direction, tooltips and toasts, all
  * working under the strict Content-Security-Policy. Put it once around the app. For data from the
  * server, put `QueryProvider` from `minerva-ui-lib/query` inside it.
  */
@@ -51,7 +63,9 @@ export function MinervaProviders({ children, i18n, tooltip = true, toast = true,
     tree = (
       <I18nextProvider i18n={i18n}>
         <Suspense fallback={null}>
-          <CloseLabel>{tree}</CloseLabel>
+          <LanguageDirection>
+            <CloseLabel>{tree}</CloseLabel>
+          </LanguageDirection>
         </Suspense>
       </I18nextProvider>
     )

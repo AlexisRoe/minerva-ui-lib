@@ -1,7 +1,9 @@
+import { useDirection } from '@base-ui/react/direction-provider'
 import { Drawer as DrawerPrimitive } from '@base-ui/react/drawer'
 import { type ComponentProps, createContext, type ReactElement, use, useRef } from 'react'
 import { CloseButton } from '../lib/close-button.tsx'
 import { cn, withClassName } from '../lib/cn.ts'
+import { usePart } from '../lib/direction.ts'
 import { beforeClose, descriptionClass, TitleCheck, TitleContext, titleClass, useMarkTitle } from '../lib/overlay.tsx'
 
 /*
@@ -13,15 +15,17 @@ import { beforeClose, descriptionClass, TitleCheck, TitleContext, titleClass, us
  * - In development, a drawer without a title logs an error (spec 6.3).
  */
 
-/** The side a drawer sits on, and the way a swipe closes it. */
-type SwipeDirection = 'up' | 'right' | 'down' | 'left'
+/** A side of the screen, whatever the language. */
+type Side = 'up' | 'right' | 'down' | 'left'
+/** The side a drawer sits on, and the way a swipe closes it. `start` is where a line of text starts. */
+type SwipeDirection = Side | 'start' | 'end'
 
-const DrawerContext = createContext<{ swipeDirection: SwipeDirection; showSwipeHandle: boolean }>({ swipeDirection: 'down', showSwipeHandle: false })
+const DrawerContext = createContext<{ swipeDirection: Side; showSwipeHandle: boolean }>({ swipeDirection: 'down', showSwipeHandle: false })
 
 /** Most props of Base UI's `Drawer.Root`, and these. Snap points and `modal` are left out. */
 export type DrawerProps = Omit<
   ComponentProps<typeof DrawerPrimitive.Root>,
-  'modal' | 'snapPoints' | 'snapPoint' | 'defaultSnapPoint' | 'onSnapPointChange' | 'snapToSequentialPoints'
+  'swipeDirection' | 'modal' | 'snapPoints' | 'snapPoint' | 'defaultSnapPoint' | 'onSnapPointChange' | 'snapToSequentialPoints'
 > & {
   /** Whether it is open, when your app decides. Needs `onOpenChange`. */
   open?: boolean | undefined
@@ -33,7 +37,8 @@ export type DrawerProps = Omit<
    */
   defaultOpen?: boolean | undefined
   /**
-   * The side the drawer sits on, and the way a swipe closes it.
+   * The side the drawer sits on, and the way a swipe closes it. `start` is the left side, and the right one in
+   * a language from right to left. `end` is the other one. `left` and `right` never change.
    * @default 'down'
    */
   swipeDirection?: SwipeDirection | undefined
@@ -50,9 +55,11 @@ export type DrawerProps = Omit<
  * @renders nothing
  */
 export function Drawer({ swipeDirection = 'down', showSwipeHandle = false, ...props }: DrawerProps): ReactElement {
+  const rtl = useDirection() === 'rtl'
+  const side = swipeDirection === 'start' ? (rtl ? 'right' : 'left') : swipeDirection === 'end' ? (rtl ? 'left' : 'right') : swipeDirection
   return (
-    <DrawerContext value={{ swipeDirection, showSwipeHandle }}>
-      <DrawerPrimitive.Root data-slot="drawer" swipeDirection={swipeDirection} {...props} />
+    <DrawerContext value={{ swipeDirection: side, showSwipeHandle }}>
+      <DrawerPrimitive.Root data-slot="drawer" swipeDirection={side} {...props} />
     </DrawerContext>
   )
 }
@@ -84,7 +91,7 @@ export type DrawerPortalProps = ComponentProps<typeof DrawerPrimitive.Portal>
 
 /** Puts its content above the page. Only for custom layouts: `DrawerContent` already includes one. */
 export function DrawerPortal(props: DrawerPortalProps): ReactElement {
-  return <DrawerPrimitive.Portal data-slot="drawer-portal" {...props} />
+  return <DrawerPrimitive.Portal data-slot="drawer-portal" {...usePart()} {...props} />
 }
 
 /** Every prop of `<div>`, and `render`. */
@@ -107,17 +114,18 @@ export function DrawerOverlay({ className, ...props }: DrawerOverlayProps): Reac
   )
 }
 
-const sides: Record<SwipeDirection, string> = {
+// Real sides of the screen: `start` and `end` are one of them by now.
+const sides: Record<Side, string> = {
   down: 'inset-x-0 bottom-0 max-h-[calc(100dvh-6rem)] flex-col rounded-t-xl data-starting-style:translate-y-full data-ending-style:translate-y-full',
   up: 'inset-x-0 top-0 max-h-[calc(100dvh-6rem)] flex-col-reverse rounded-b-xl data-starting-style:-translate-y-full data-ending-style:-translate-y-full',
-  left: 'inset-y-0 left-0 w-3/4 max-w-sm flex-row-reverse rounded-r-xl data-starting-style:-translate-x-full data-ending-style:-translate-x-full',
-  right: 'inset-y-0 right-0 w-3/4 max-w-sm flex-row rounded-l-xl data-starting-style:translate-x-full data-ending-style:translate-x-full',
+  left: 'inset-y-0 left-0 w-3/4 max-w-sm rounded-r-xl data-starting-style:-translate-x-full data-ending-style:-translate-x-full',
+  right: 'inset-y-0 right-0 w-3/4 max-w-sm rounded-l-xl data-starting-style:translate-x-full data-ending-style:translate-x-full',
 }
 
 /** Every prop of `<div>`, and these. */
 export type DrawerContentProps = ComponentProps<typeof DrawerPrimitive.Popup> & {
   /**
-   * Puts an X in the top right corner, which stays there while the content scrolls. Without it, add a `DrawerClose`.
+   * Puts an X in the top corner at the end of the line, which stays there while the content scrolls. Without it, add a `DrawerClose`.
    * @default true
    */
   showCloseButton?: boolean | undefined
@@ -129,6 +137,7 @@ export type DrawerContentProps = ComponentProps<typeof DrawerPrimitive.Popup> & 
  */
 export function DrawerContent({ className, children, showCloseButton = true, ...props }: DrawerContentProps): ReactElement {
   const { swipeDirection, showSwipeHandle } = use(DrawerContext)
+  const rtl = useDirection() === 'rtl'
   const title = useRef(false)
   const vertical = swipeDirection === 'down' || swipeDirection === 'up'
   return (
@@ -146,6 +155,8 @@ export function DrawerContent({ className, children, showCloseButton = true, ...
               // Follows the finger; the slide in and out sets `translate`, so the two don't clash.
               'transform-[translate3d(var(--drawer-swipe-movement-x,0px),var(--drawer-swipe-movement-y,0px),0)] transition-[translate,transform] duration-200 data-swiping:duration-0',
               sides[swipeDirection],
+              // The grip comes first, and stands at the edge towards the page.
+              !vertical && ((swipeDirection === 'left') === rtl ? 'flex-row' : 'flex-row-reverse'),
             ),
             className,
           )}
@@ -165,7 +176,7 @@ export function DrawerContent({ className, children, showCloseButton = true, ...
             {showCloseButton && (
               // Last in the order of focus, first on the screen. It sticks to the corner while the content
               // scrolls, and inside it gives the keyboard a way to scroll content without any control.
-              <div className="sticky -top-2 z-10 order-first -mt-2 -mr-2 -mb-4 flex h-0 shrink-0 self-end">
+              <div className="sticky -top-2 z-10 order-first -mt-2 -me-2 -mb-4 flex h-0 shrink-0 self-end">
                 <DrawerPrimitive.Close data-slot="drawer-close-button" render={<CloseButton />} className="bg-popover" />
               </div>
             )}

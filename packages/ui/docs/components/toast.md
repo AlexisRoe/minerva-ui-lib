@@ -51,8 +51,8 @@ const id = toast.add({
 | `Toaster` | the toasts, in a portal | Shows the toasts. Put one at the root of the app, and `toast.add` works everywhere. |
 | `ToastProvider` | nothing | Holds the queue. `Toaster` includes one. |
 | `ToastPortal` | | Puts the toasts above the page. `Toaster` includes one. |
-| `ToastViewport` | `<div>` | The corner the toasts appear in: across the bottom on phones, bottom right from 640px. |
-| `Toast` | `<div>` | One toast. Can be swiped away to the right or down. |
+| `ToastViewport` | `<div>` | The corner the toasts appear in: across the bottom on phones, bottom right from 640px, or bottom left in a language from right to left. |
+| `Toast` | `<div>` | One toast. Can be swiped away down, or to the side of the screen it stands at. |
 | `ToastContent` | `<div>` | The row inside a toast: text, action and close button. |
 | `ToastTitle` | `<h2>` | What happened, in a few words. Shows the toast's `title`. |
 | `ToastDescription` | `<p>` | One more sentence. Shows the toast's `description`. |

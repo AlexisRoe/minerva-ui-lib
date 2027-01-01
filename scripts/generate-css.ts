@@ -323,6 +323,35 @@ function stylesCss(): string {
     font-synthesis-weight: none;
   }
 
+  /*
+   * For what has to know the direction in CSS. Inherited, so the nearest \`dir\` decides. Not \`:dir()\`: for older
+   * browsers, the build of an app rewrites it to a list of languages, and then \`dir\` no longer counts.
+   */
+  [dir='ltr'] {
+    --along: 1;
+    --turn: none;
+  }
+
+  [dir='rtl'] {
+    --along: -1;
+    --turn: 180deg;
+  }
+
+  /* Arabic letters are joined, and letter spacing tears them apart. Also where a component sets some. */
+  :is(:lang(ar), :lang(fa), :lang(ur)) {
+    letter-spacing: 0 !important;
+  }
+
+  /*
+   * Arabic letters with their marks are higher and deeper than a Latin line. A line that is cut at its
+   * end keeps them: only the sides are cut. \`clip\` doesn't let a part shrink in a row, so that is said here.
+   */
+  :is(:lang(ar), :lang(fa), :lang(ur)).truncate {
+    min-width: 0;
+    overflow-x: clip !important;
+    overflow-y: visible !important;
+  }
+
   /* Lucide draws round ends and corners. Square ones match the type and the edges (ADR 0044). */
   .lucide {
     stroke-linecap: square;

@@ -217,3 +217,6 @@ export const OnMidnight = meta.story({
     await expect(getComputedStyle(copied).boxShadow).toContain('rgb(255, 255, 255) 0px 0px 0px 4px')
   },
 })
+
+/** The same on a page from right to left. */
+export const RightToLeft = Keyboard.extend({ name: 'Right to left', tags: ['test-only'], globals: { direction: 'rtl' } })
