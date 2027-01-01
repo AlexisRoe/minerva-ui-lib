@@ -2,6 +2,7 @@ import { useRender } from '@base-ui/react/use-render'
 import { type ComponentProps, type KeyboardEvent, type MouseEvent, type ReactElement, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { cn } from '../lib/cn.ts'
+import { localeOf } from '../lib/locale.ts'
 
 /*
  * It counts what a team reported, never what one person did: the props
@@ -36,7 +37,7 @@ export function ActivityDayCell({ date, reports, selected = false, onSelect, cla
   const { children: _children, dangerouslySetInnerHTML: _html, ...props } = rest as ComponentProps<'button'>
   const { t, i18n } = useTranslation('ui')
   const day = parse(date)
-  const long = new Intl.DateTimeFormat(i18n.language, { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(day)
+  const long = new Intl.DateTimeFormat(localeOf(i18n.language), { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(day)
   return useRender({
     defaultTagName: 'span',
     render: onSelect ? <button type="button" /> : undefined,
@@ -111,7 +112,7 @@ export function ActivityCalendar({ month, totals, selected, onSelectedChange, we
   const [focused, setFocused] = useState<string>()
   if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(month)) throw new Error(`ActivityCalendar: month is "${month}", but must look like "2026-12".`)
 
-  const format = (options: Intl.DateTimeFormatOptions): Intl.DateTimeFormat => new Intl.DateTimeFormat(i18n.language, { ...options, timeZone: 'UTC' })
+  const format = (options: Intl.DateTimeFormatOptions): Intl.DateTimeFormat => new Intl.DateTimeFormat(localeOf(i18n.language), { ...options, timeZone: 'UTC' })
   const weeks = weeksOf(month, weekStartsOn)
   const days = weeks.flat().filter((day) => day !== undefined)
   const reportsOn = (day: string): number => totals[day] ?? 0

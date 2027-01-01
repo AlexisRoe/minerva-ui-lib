@@ -15,6 +15,7 @@ import {
   pickPeriod,
   validDay,
 } from '../lib/dates.ts'
+import { localeOf } from '../lib/locale.ts'
 import { Calendar } from './calendar.tsx'
 import { Field, FieldLabel } from './field.tsx'
 import { ToggleGroup, ToggleGroupItem } from './toggle-group.tsx'
@@ -129,7 +130,7 @@ export function DateRangePicker({
   ...props
 }: DateRangePickerProps): ReactElement {
   const { t, i18n } = useTranslation('ui')
-  const language = i18n.language
+  const language = localeOf(i18n.language)
   const words = useDateWords()
   const today = useToday(todayProp)
   const wide = useMediaQuery('(min-width: 48rem)')

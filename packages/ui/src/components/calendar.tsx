@@ -4,6 +4,7 @@ import { type DateRange, type DayButtonProps, DayPicker, getDefaultClassNames, t
 import { useTranslation } from 'react-i18next'
 import { cn } from '../lib/cn.ts'
 import { addDays, checkDay, type DatePeriod, type DayLimits, dayTime, firstWeekday, longDay, longMonth, todayIn, validDay } from '../lib/dates.ts'
+import { localeOf } from '../lib/locale.ts'
 import { buttonVariants } from './button.tsx'
 
 /*
@@ -216,7 +217,7 @@ export function Calendar({
   ...props
 }: CalendarProps): ReactElement {
   const { t, i18n } = useTranslation('ui')
-  const language = i18n.language
+  const language = localeOf(i18n.language)
   const empty: Value = mode === 'multiple' ? [] : mode === 'range' ? { start: null, end: null } : null
   const [kept, setKept] = useState<Value>(defaultValue ?? empty)
   const value: Value = valueProp === undefined ? kept : valueProp

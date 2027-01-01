@@ -2,6 +2,7 @@ import { Meter as MeterPrimitive } from '@base-ui/react/meter'
 import type { ComponentProps, ReactElement } from 'react'
 import { useTranslation } from 'react-i18next'
 import { withClassName } from '../lib/cn.ts'
+import { localeOf } from '../lib/locale.ts'
 
 /*
  * shadcn has no Meter. Built on Base UI's, and drawn like Progress, because both show a part of a
@@ -64,7 +65,7 @@ export function Meter({ className, children, value, min = 0, max = 100, segments
       value={value}
       min={min}
       max={max}
-      locale={locale ?? i18n.language}
+      locale={locale ?? localeOf(i18n.language)}
       className={withClassName('flex w-full flex-wrap gap-x-4 gap-y-2 font-body text-label font-normal text-foreground', className)}
       {...props}
     >

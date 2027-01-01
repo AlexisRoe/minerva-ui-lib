@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Link } from '../components/link.tsx'
 import { ToggleGroup, ToggleGroupItem } from '../components/toggle-group.tsx'
 import { cn } from '../lib/cn.ts'
+import { localeOf } from '../lib/locale.ts'
 import { UntrustedText } from '../security/untrusted-text.tsx'
 import { isNow, isoDay, type Placed, parseDay, parseLocal, placeDay, visibleHours } from './week-layout.ts'
 
@@ -114,7 +115,7 @@ export function WeekCalendar({
   }, [unreadable])
 
   const format = (options: Intl.DateTimeFormatOptions, time: number): string =>
-    new Intl.DateTimeFormat(i18n.language, { ...options, timeZone: 'UTC' }).format(time)
+    new Intl.DateTimeFormat(localeOf(i18n.language), { ...options, timeZone: 'UTC' }).format(time)
   const clock = (time: number): string => format({ hour: 'numeric', ...(time % 3_600_000 === 0 ? {} : { minute: '2-digit' }) }, time)
   /** "Mon 2", the weekday first in every language. */
   const short = (time: number): string => `${format({ weekday: 'short' }, time)} ${new Date(time).getUTCDate()}`

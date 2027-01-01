@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { cn } from '../lib/cn.ts'
 import { CalendarPopup, checkText, TextField, type TextFieldPassed, useAfterPress, useDateWords, useFormReset, useTexts, useToday } from '../lib/date-field.tsx'
 import { type DayLimits, type DayProblem, formatDay, longDay, validDay } from '../lib/dates.ts'
+import { localeOf } from '../lib/locale.ts'
 import { Calendar } from './calendar.tsx'
 
 /*
@@ -89,7 +90,7 @@ export function DatePicker({
   ...props
 }: DatePickerProps): ReactElement {
   const { t, i18n } = useTranslation('ui')
-  const language = i18n.language
+  const language = localeOf(i18n.language)
   const words = useDateWords()
   const today = useToday(todayProp)
   const [kept, setKept] = useState(defaultValue)

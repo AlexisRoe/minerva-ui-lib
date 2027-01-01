@@ -1,0 +1,11 @@
+/*
+ * For `Intl`, `pt` alone is Portuguese as in Brazil: 1234567 is "1.234.567" and not "1 234 567", and
+ * 0 counts as singular. The library's `pt` is European. This is the only place that knows it.
+ * Everything that gives the language of the app to `Intl` or to the calendar asks here first.
+ */
+/**
+ * The locale for dates, numbers and plurals in a language of the app.
+ * @param language - a language given to `createI18n`, such as `pt`
+ * @returns the same, unless the browser would take it for another country's
+ */
+export const localeOf = (language: string): string => (language.toLowerCase() === 'pt' ? 'pt-PT' : language)

@@ -364,3 +364,9 @@ type Strings<T> = { readonly [K in keyof T]: T[K] extends string ? string : Stri
 
 /** The shape every language's `ui` strings must have. */
 export type UiStrings = Strings<typeof uiEn>
+
+/** The same for a language with a plural form of its own for millions, such as Spanish, French and Portuguese. */
+export type UiStringsWithMany = UiStrings & {
+  readonly activityCalendar: { readonly reports_many: string }
+  readonly security: { readonly hex: { readonly chosen_many: string } }
+}

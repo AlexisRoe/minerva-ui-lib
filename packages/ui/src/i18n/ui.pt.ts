@@ -1,0 +1,287 @@
+import type { UiStringsWithMany } from './ui.en.ts'
+
+/*
+ * The library's strings in European Portuguese (pt-PT), as the owner decided: "ficheiro", not
+ * "arquivo". It is polite and leaves out "você". What each is for: ui.en.ts.
+ * Portuguese has a plural form of its own for millions, `many`.
+ */
+/** Every word the library says itself, in European Portuguese. */
+export const uiPt: UiStringsWithMany = {
+  activityCalendar: {
+    day: '{{date}}: {{reports}}',
+    month: 'Este mês: {{reports}}',
+    reports_zero: 'nenhuma denúncia',
+    reports_one: '{{count}} denúncia',
+    reports_other: '{{count}} denúncias',
+    reports_many: '{{count}} denúncias',
+  },
+  siteFooter: {
+    label: 'Rodapé',
+  },
+  siteNav: {
+    menu: 'Menu',
+  },
+  bottomNav: {
+    label: 'Navegação principal',
+  },
+  breadcrumb: {
+    home: 'Página inicial',
+    label: 'Caminho de navegação',
+    more: 'Mais níveis',
+  },
+  calendar: {
+    months: 'Mês',
+    previous: 'Mês anterior',
+    next: 'Mês seguinte',
+    today: 'hoje',
+    first: 'primeiro dia',
+    last: 'último dia',
+    between: 'dentro do período',
+    todayIs: 'Hoje é {{date}}.',
+  },
+  chart: {
+    loading: 'A carregar o gráfico',
+    empty: {
+      title: 'Ainda não há números',
+      reason: 'O gráfico começa com o primeiro.',
+    },
+    private: {
+      title: 'Oculto por motivos de privacidade',
+      reason: 'Este grupo é tão pequeno que um número poderia apontar para uma pessoa.',
+    },
+    failed: {
+      title: 'Não foi possível carregar o gráfico',
+      reason: 'Tente novamente dentro de alguns minutos.',
+      retry: 'Tentar novamente',
+    },
+    numbers: 'Mostrar os números',
+    tooMany: 'Um gráfico pode mostrar, no máximo, {{most}} séries, e estas são {{count}}. Por isso, aqui estão os números.',
+    noValue: 'sem valor',
+    sentence: '{{point}}: {{values}}.',
+    value: '{{name}} {{value}}',
+    named: '{{name}}:',
+    goal: 'Objetivo: {{value}}',
+    goalSentence: 'O objetivo é {{value}}.',
+    point: 'Ponto {{number}}',
+  },
+  combobox: {
+    clear: 'Limpar',
+    open: 'Mostrar opções',
+  },
+  copyButton: {
+    copied: 'Copiado.',
+    failed: 'Não foi copiado. Selecione o texto e copie-o.',
+  },
+  datePicker: {
+    open: 'Escolher uma data',
+    change: 'Alterar a data, {{date}}',
+    day: 'DD',
+    month: 'MM',
+    year: 'AAAA',
+    problems: {
+      format: 'Escreva a data no formato {{pattern}}, por exemplo {{example}}.',
+      year: 'Escreva o ano com quatro algarismos, por exemplo {{example}}.',
+      impossible: '{{month}} só tem {{count}} dias.',
+      early: 'Escolha {{date}} ou um dia posterior.',
+      late: 'Escolha {{date}} ou um dia anterior.',
+      blocked: 'Não é possível escolher este dia.',
+    },
+  },
+  dateRangePicker: {
+    start: 'Primeiro dia',
+    end: 'Último dia',
+    title: 'Escolher um período',
+    chooseStart: 'Escolher o primeiro dia',
+    chooseEnd: 'Escolher o último dia',
+    order: 'O último dia é anterior ao primeiro.',
+    presets: 'Escolha rápida',
+    lastDays: 'Últimos {{days}} dias',
+    lastMonth: 'Mês passado',
+  },
+  dateTimePicker: {
+    date: 'Data',
+    time: 'Hora',
+    zone: 'Fuso horário: {{zone}}',
+    problems: {
+      time: 'Escreva a hora no formato {{example}}.',
+      halfDay: 'Acrescente AM ou PM.',
+      noDay: 'Acrescente uma data.',
+      noTime: 'Acrescente uma hora.',
+      skipped: 'A hora {{time}} não existe neste dia, porque os relógios adiantam.',
+      repeated: 'Escolha a que {{time}} se refere.',
+    },
+    twice: 'A hora {{time}} repete-se neste dia, porque os relógios atrasam. A qual se refere?',
+    first: 'A primeira, {{distance}}',
+    second: 'A segunda, {{distance}}',
+  },
+  emailSummaryCard: {
+    label: 'E-mail denunciado',
+    subject: 'Assunto',
+    sender: 'Remetente',
+    address: 'Endereço',
+    received: 'Recebido',
+    links: 'Ligações',
+    attachments: 'Anexos',
+  },
+  errorPage: {
+    title: 'Não foi possível mostrar esta página',
+    description: 'Algo falhou do nosso lado. Recarregue a página ou tente novamente dentro de alguns minutos.',
+    reload: 'Recarregar a página',
+  },
+  field: {
+    errorPrefix: 'Verifique isto:',
+  },
+  findingList: {
+    number: 'Constatação {{number}}:',
+    states: {
+      suspicious: 'Suspeito',
+      warning: 'Aviso',
+      passed: 'Verificação superada',
+    },
+  },
+  findingMarker: {
+    name: 'Constatação {{number}}: {{summary}}',
+  },
+  insights: {
+    loading: 'A carregar o número',
+  },
+  metricsBar: {
+    order: 'Do menor para o maior',
+    named: '{{name}}:',
+    noValue: 'sem valor',
+    log: 'Cada passo é dez vezes o anterior.',
+  },
+  navigationMenu: {
+    label: 'Navegação principal',
+  },
+  notFoundPage: {
+    title: 'Esta página não existe',
+    description: 'A ligação pode ser antiga ou a página pode ter mudado de lugar.',
+    home: 'Ir para a página inicial',
+  },
+  numberField: {
+    decrease: 'Diminuir',
+    increase: 'Aumentar',
+    role: 'Campo numérico',
+  },
+  overlay: {
+    close: 'Fechar',
+  },
+  pageContents: {
+    label: 'Nesta página',
+  },
+  pagination: {
+    label: 'Paginação',
+    previous: 'Anterior',
+    next: 'Seguinte',
+    previousPage: 'Ir para a página anterior',
+    nextPage: 'Ir para a página seguinte',
+    more: 'Mais páginas',
+  },
+  progress: {
+    unknown: 'Em curso',
+  },
+  searchField: {
+    clear: 'Limpar a pesquisa',
+  },
+  security: {
+    code: {
+      mark: 'prova',
+      more: 'Mostrar mais',
+      search: 'Pesquisar nas {{lines, number}} linhas',
+      found: 'Linha {{line}}, {{at, number}} de {{of, number}}',
+      copied: 'Copiado, com endereços que funcionam.',
+      part: 'Linhas: {{shown, number}} de {{total, number}}',
+    },
+    hex: {
+      offset: 'Posição',
+      text: 'Texto',
+      shown: 'bytes {{first, number}} a {{last, number}} apresentados',
+      empty: 'Este ficheiro está vazio.',
+      character: 'carácter {{character}}',
+      space: 'espaço',
+      unprintable: 'não imprimível',
+      at: 'posição {{offset}}',
+      marks: 'Bytes marcados',
+      fromTo: 'posição {{first}} a {{last}}',
+      chosen_one: '{{count, number}} byte escolhido',
+      chosen_other: '{{count, number}} bytes escolhidos',
+      chosen_many: '{{count, number}} bytes escolhidos',
+      asText: 'como texto «{{text}}»',
+      goTo: 'Ir para a posição',
+      go: 'Ir',
+      missing: 'Este ficheiro não tem essa posição. Escreva uma como 16 ou 0x10.',
+      failed: 'Não foi possível carregar estes bytes.',
+      refused: 'A resposta não tem o comprimento certo e, por isso, não é apresentada.',
+    },
+    hidden: {
+      label: 'Carácter oculto: {{name}}',
+      names: {
+        lre: 'incorporação da esquerda para a direita',
+        rle: 'incorporação da direita para a esquerda',
+        pdf: 'fim da mudança de direção',
+        lro: 'direção forçada da esquerda para a direita',
+        rlo: 'direção forçada da direita para a esquerda',
+        lri: 'isolamento da esquerda para a direita',
+        rli: 'isolamento da direita para a esquerda',
+        fsi: 'isolamento segundo o primeiro carácter com direção',
+        pdi: 'fim do isolamento',
+        lrm: 'marca da esquerda para a direita',
+        rlm: 'marca da direita para a esquerda',
+        alm: 'marca de letra árabe',
+        zwsp: 'espaço de largura zero',
+        zwnj: 'separador de largura zero',
+        zwj: 'conector de largura zero',
+        wj: 'conector de palavras',
+        bom: 'espaço inseparável de largura zero',
+        softHyphen: 'hífen opcional',
+        tab: 'tabulação',
+        lineBreak: 'quebra de linha',
+        carriageReturn: 'retorno do carro',
+        lineSeparator: 'separador de linhas',
+        paragraphSeparator: 'separador de parágrafos',
+        control: 'carácter de controlo',
+        format: 'carácter de formatação invisível',
+        blank: 'letra em branco',
+        invalid: 'carácter danificado',
+      },
+    },
+    truncated: 'Texto encurtado: {{shown}} de {{total}} caracteres apresentados.',
+    url: {
+      punycode: 'Endereço internacional, apresentado na sua forma codificada (Punycode).',
+      hiddenLeftOut: 'Este endereço continha caracteres ocultos. Foram omitidos aqui.',
+      copy: 'Copiar o endereço',
+      copied: 'Copiado numa forma que não abre como ligação.',
+      copyFailed: 'Não foi possível copiar. Copie à mão o endereço abaixo. Não abre como ligação.',
+      defanged: 'Endereço que não abre como ligação',
+    },
+  },
+  sidebar: {
+    label: 'Navegação principal',
+    menu: 'Menu',
+    collapse: 'Recolher a barra lateral',
+    expand: 'Abrir a barra lateral',
+  },
+  skipLink: {
+    label: 'Saltar para o conteúdo principal',
+  },
+  spinner: {
+    loading: 'A carregar',
+  },
+  table: {
+    scrolls: 'Tabela, desloca-se para os lados',
+  },
+  timeSlots: {
+    full: 'completo',
+  },
+  toast: {
+    close: 'Dispensar',
+    region: 'Notificações',
+  },
+  weekCalendar: {
+    day: 'Dia',
+    empty: 'Sem reuniões',
+    now: 'agora',
+    times: '{{start}} até {{end}}',
+  },
+}

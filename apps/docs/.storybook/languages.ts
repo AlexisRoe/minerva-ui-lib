@@ -6,6 +6,9 @@ export const LANGUAGES = [
   { value: 'en', title: 'English' },
   { value: 'de', title: 'Deutsch' },
   { value: 'es', title: 'Español' },
+  { value: 'fr', title: 'Français' },
+  { value: 'nl', title: 'Nederlands' },
+  { value: 'pt', title: 'Português (Portugal)' },
   { value: 'en-XA', title: 'Longer words (test)' },
 ] as const
 

@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { useNow } from '../hooks/use-now.ts'
 import { cn } from '../lib/cn.ts'
 import { addDays, dayTime, todayIn } from '../lib/dates.ts'
+import { localeOf } from '../lib/locale.ts'
 import { readZoned } from '../lib/zoned.ts'
 import { UntrustedText } from '../security/untrusted-text.tsx'
 import { Badge } from './badge.tsx'
@@ -96,14 +97,14 @@ export function EventList({ events, level = 2, timeZone, today, className, ...re
   const now = useNow(today === undefined ? EVERY_MINUTE : null)
   if (events.length === 0) return null
   const current = today ?? todayIn(timeZone, now)
-  const clock = new Intl.DateTimeFormat(i18n.language, { hour: 'numeric', minute: '2-digit', timeZone })
+  const clock = new Intl.DateTimeFormat(localeOf(i18n.language), { hour: 'numeric', minute: '2-digit', timeZone })
   return (
     <div data-slot="event-list" className={cn('flex w-full min-w-0 flex-col gap-8', className)} {...props}>
       {byDay(events, timeZone).map(({ day, events: entries }) => (
         <div key={day ?? 'unknown'} className="flex flex-col gap-3">
           {day !== null && (
             <Heading level={level} size={level > 2 ? 'lead' : 'title'} id={`${id}${day}`} className="break-after-avoid">
-              {nameOf(day, current, i18n.language)}
+              {nameOf(day, current, localeOf(i18n.language))}
             </Heading>
           )}
           <ol aria-labelledby={day === null ? undefined : `${id}${day}`} className="flex list-none flex-col border-t border-border">
