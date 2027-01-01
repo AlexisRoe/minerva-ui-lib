@@ -1,0 +1,18 @@
+import { Meta, Stories } from '@storybook/addon-docs/blocks'
+import * as stories from './Findings.stories.tsx'
+
+<Meta of={stories} />
+
+# See what was found, and where
+
+**The question it answers:** what did Minerva find in this email, and where exactly do I look?
+
+**Take it** where people check a result themselves. A number beside a value of the email and the same number in the list open the same finding: what was found, the evidence, and why it matters. The focus goes along, and comes back.
+
+**Something else?** To decide about an email, take "Views / Inspect / Inspect an email". To explain to visitors of a website what Minerva reads, take "Views / Inspect / Signals of an email".
+
+The parts are [FindingMarker](?path=/docs/minerva-findingmarker--docs) and [FindingList](?path=/docs/minerva-findinglist--docs). The details of a finding are built from other components.
+
+The findings, their states and all their texts come from the backend. The page decides nothing about the email.
+
+<Stories title={null} />
