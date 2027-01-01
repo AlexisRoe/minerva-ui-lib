@@ -121,6 +121,10 @@
       "types": "./dist/components/dialog.d.mts",
       "default": "./dist/components/dialog.mjs"
     },
+    "./components/direction": {
+      "types": "./dist/components/direction.d.mts",
+      "default": "./dist/components/direction.mjs"
+    },
     "./components/drawer": {
       "types": "./dist/components/drawer.d.mts",
       "default": "./dist/components/drawer.mjs"

@@ -2615,6 +2615,44 @@
       "storybook": "https://minerva-ui.mnrv.cc/?path=/docs/components-dialog--docs"
     },
     {
+      "name": "Direction",
+      "import": "minerva-ui-lib/components/direction",
+      "purpose": "A part of the page in another language, such as an Arabic message in an English app.",
+      "useWhen": "A part of the page in another language, such as an Arabic message in an English app. It sets `lang` and `dir`, and everything inside follows: the layout, the arrow keys, and menus and dialogs that open from it.",
+      "useInstead": [
+        "The whole app: nothing. Add the language to `createI18n`, and [the page follows](../guides/i18n.md#languages-from-right-to-left).",
+        "A block of text that somebody wrote, in a language you don't know: [`dir=\"auto\"`](../guides/i18n.md#text-that-people-wrote).",
+        "Text from an email: [`UntrustedText`](untrusted-text.md). It finds its direction by itself."
+      ],
+      "grounds": [
+        "light",
+        "dark"
+      ],
+      "parts": [
+        {
+          "name": "Direction",
+          "renders": "<div>",
+          "purpose": "A part of the page in another language. The layout inside, the arrow keys, and what opens from inside follow its direction. The words of the library stay in the language of the app.",
+          "props": [
+            {
+              "name": "language",
+              "type": "string",
+              "required": true,
+              "description": "The language of this part, such as `ar` or `en`. The direction follows from it."
+            },
+            {
+              "name": "render",
+              "type": "element or function",
+              "description": "Renders another element, such as `<section>`."
+            }
+          ]
+        }
+      ],
+      "dataAttributes": [],
+      "docs": "docs/components/direction.md",
+      "storybook": "https://minerva-ui.mnrv.cc/?path=/docs/components-direction--docs"
+    },
+    {
       "name": "Drawer",
       "import": "minerva-ui-lib/components/drawer",
       "purpose": "Detail or a short task beside the page, such as the findings for one email in a list.",

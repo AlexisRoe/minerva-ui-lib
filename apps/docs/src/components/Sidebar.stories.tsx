@@ -464,3 +464,9 @@ export const PhoneMenu = OnPaper.extend({
     await screen.findByRole('dialog', { name: 'Menu' })
   },
 })
+
+/** The same on a page from right to left. */
+export const RailRightToLeft = Rail.extend({ name: 'Rail, right to left', tags: ['test-only'], globals: { ...at('light', 'w768'), direction: 'rtl' } })
+
+/** The same on a page from right to left. */
+export const PhoneRightToLeft = Phone.extend({ name: 'At 320px, right to left', tags: ['test-only'], globals: { ...at('light', 'w320'), direction: 'rtl' } })

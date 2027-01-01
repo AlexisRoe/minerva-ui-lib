@@ -63,3 +63,11 @@ export async function expectMeasures(element: Element | null, wanted: Measures):
 
 /** The part of a component with this `data-slot`. */
 export const slot = (root: Element, name: string): Element | null => root.querySelector(`[data-slot="${name}"]`)
+
+/**
+ * The arrow keys along a line: from right to left, the next thing is at the left. Every keyboard test runs in
+ * both directions with the same steps.
+ */
+export function arrows({ direction }: { direction?: unknown }): { next: string; previous: string } {
+  return direction === 'rtl' ? { next: '{ArrowLeft}', previous: '{ArrowRight}' } : { next: '{ArrowRight}', previous: '{ArrowLeft}' }
+}

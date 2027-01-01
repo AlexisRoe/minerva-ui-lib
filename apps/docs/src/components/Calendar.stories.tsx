@@ -2,7 +2,7 @@ import { Calendar } from 'minerva-ui-lib/components/calendar'
 import { type ReactElement, useState } from 'react'
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test'
 import preview from '../../.storybook/preview.tsx'
-import { expectMeasures } from '../measure.ts'
+import { arrows, expectMeasures } from '../measure.ts'
 
 const meta = preview.meta({
   title: 'Components/Calendar',
@@ -38,7 +38,8 @@ export const OneDay = meta.story({
 export const Keyboard = meta.story({
   tags: ['test-only'],
   render: () => <Calendar today={TODAY} defaultValue={TODAY} onValueChange={changed} />,
-  play: async ({ canvasElement }) => {
+  play: async ({ canvasElement, globals }) => {
+    const { next, previous } = arrows(globals)
     const canvas = within(canvasElement)
     changed.mockClear()
     await userEvent.tab()
@@ -49,22 +50,25 @@ export const Keyboard = meta.story({
     const hasFocus = (name: string): Promise<void> => waitFor(() => expect(canvas.getByRole('button', { name })).toHaveFocus())
     await hasFocus('Wednesday, October 14, 2026, today')
     for (const [key, name] of [
-      ['ArrowDown', 'Wednesday, October 21, 2026'],
-      ['ArrowRight', 'Thursday, October 22, 2026'],
-      ['Home', 'Sunday, October 18, 2026'],
-      ['End', 'Saturday, October 24, 2026'],
-      ['ArrowUp', 'Saturday, October 17, 2026'],
-      ['ArrowLeft', 'Friday, October 16, 2026'],
-      ['PageDown', 'Monday, November 16, 2026'],
-      ['PageUp', 'Friday, October 16, 2026'],
+      ['{ArrowDown}', 'Wednesday, October 21, 2026'],
+      [next, 'Thursday, October 22, 2026'],
+      ['{Home}', 'Sunday, October 18, 2026'],
+      ['{End}', 'Saturday, October 24, 2026'],
+      ['{ArrowUp}', 'Saturday, October 17, 2026'],
+      [previous, 'Friday, October 16, 2026'],
+      ['{PageDown}', 'Monday, November 16, 2026'],
+      ['{PageUp}', 'Friday, October 16, 2026'],
     ]) {
-      await userEvent.keyboard(`{${key}}`)
+      await userEvent.keyboard(key ?? '')
       await hasFocus(name ?? '')
     }
     await userEvent.keyboard(' ')
     await expect(changed).toHaveBeenLastCalledWith('2026-10-16')
   },
 })
+
+/** The same on a page from right to left: the arrow keys go where they point. */
+export const KeyboardRightToLeft = Keyboard.extend({ name: 'Keyboard, right to left', tags: ['test-only'], globals: { direction: 'rtl' } })
 
 function Period(): ReactElement {
   const [value, setValue] = useState<{ start: string | null; end: string | null }>({ start: '2026-10-06', end: '2026-10-16' })

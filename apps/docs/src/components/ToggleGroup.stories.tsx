@@ -2,6 +2,7 @@ import { ToggleGroup, ToggleGroupItem } from 'minerva-ui-lib/components/toggle-g
 import { useState } from 'react'
 import { expect, userEvent, waitFor, within } from 'storybook/test'
 import preview from '../../.storybook/preview.tsx'
+import { arrows } from '../measure.ts'
 
 const meta = preview.meta({
   title: 'Components/ToggleGroup',
@@ -26,7 +27,7 @@ function Example() {
 }
 
 /** Tab stops once at each group, the arrow keys move inside, and one or several can be on. */
-async function check(canvasElement: HTMLElement): Promise<void> {
+async function check(canvasElement: HTMLElement, next = '{ArrowRight}'): Promise<void> {
   const canvas = within(canvasElement)
   const pressed = (group: string) =>
     within(canvas.getByRole('group', { name: group }))
@@ -36,7 +37,7 @@ async function check(canvasElement: HTMLElement): Promise<void> {
   await userEvent.tab()
   await waitFor(() => expect(canvas.getByRole('group', { name: 'Period' }).contains(document.activeElement)).toBe(true))
   button('Week').focus()
-  await userEvent.keyboard('{ArrowRight}')
+  await userEvent.keyboard(next)
   await waitFor(() => expect(button('Month')).toHaveFocus())
   await userEvent.keyboard('{Enter}')
   await waitFor(() => expect(pressed('Period')).toEqual(['Month']))
@@ -156,6 +157,13 @@ export const AllOnPaper = meta.story({
   globals: { ground: 'light' },
   render: () => <Example />,
   play: async ({ canvasElement }) => check(canvasElement),
+})
+
+/** The same on a page from right to left. */
+export const RightToLeft = AllOnPaper.extend({
+  name: 'Right to left',
+  globals: { direction: 'rtl' },
+  play: async ({ canvasElement, globals }) => check(canvasElement, arrows(globals).next),
 })
 
 export const AllOnMidnight = AllOnPaper.extend({ name: 'All, dark', globals: { ground: 'dark' } })

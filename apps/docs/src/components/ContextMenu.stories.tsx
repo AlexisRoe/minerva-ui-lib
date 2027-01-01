@@ -12,6 +12,7 @@ import {
 } from 'minerva-ui-lib/components/context-menu'
 import { expect, fireEvent, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import preview from '../../.storybook/preview.tsx'
+import { arrows } from '../measure.ts'
 
 const meta = preview.meta({
   title: 'Components/ContextMenu',
@@ -122,7 +123,8 @@ export const Keyboard = meta.story({
   tags: ['test-only'],
   name: 'Keyboard',
   render: () => <Row />,
-  play: async ({ canvasElement }) => {
+  play: async ({ canvasElement, globals }) => {
+    const { next, previous } = arrows(globals)
     onCopy.mockClear()
     const menu = await open(canvasElement)
     await waitFor(() => expect(menu).toBeVisible())
@@ -130,9 +132,9 @@ export const Keyboard = meta.story({
     await waitFor(() => expect(item(/Copy link/)).toHaveFocus())
     await userEvent.keyboard('m')
     await waitFor(() => expect(item('Move to')).toHaveFocus())
-    await userEvent.keyboard('{ArrowRight}')
+    await userEvent.keyboard(next)
     await waitFor(() => expect(item('Quarantine')).toHaveFocus())
-    await userEvent.keyboard('{ArrowLeft}')
+    await userEvent.keyboard(previous)
     await waitFor(() => expect(item('Move to')).toHaveFocus())
     await userEvent.keyboard('{Home}')
     await userEvent.keyboard('{Enter}')
@@ -140,6 +142,9 @@ export const Keyboard = meta.story({
     await expect(onCopy).toHaveBeenCalledTimes(1)
   },
 })
+
+/** The same on a page from right to left: the arrow keys go where they point. */
+export const KeyboardRightToLeft = Keyboard.extend({ name: 'Keyboard, right to left', tags: ['test-only'], globals: { direction: 'rtl' } })
 
 /** Escape closes the menu and returns focus to the row. */
 export const Escape = OpenOnPaper.extend({
