@@ -77,9 +77,16 @@ export function formatTime(time: string, language: string): string {
 /** What is wrong with a time that somebody typed. */
 export type TimeProblem = 'time' | 'halfDay'
 
-/** Reads a time that somebody typed. Where the language has AM and PM, a time that could be both is a problem. */
+/**
+ * Reads a time that somebody typed. Where the language has AM and PM, a time that could be both is a
+ * problem. The half of the day may stand before the time, as in "下午2:30", and the signs may be
+ * full-width, as an input method for Chinese writes them.
+ */
 export function readTime(text: string, language: string): { time: string } | { problem: TimeProblem } {
-  const [, hours = '', minutes, mark = ''] = /^(\d{1,2})(?:[:.](\d\d))?\s*([\p{L}\s.]*)$/u.exec(text.trim()) ?? []
+  const [, before = '', hours = '', minutes, after = ''] =
+    /^([\p{L}\s.]*?)\s*(\d{1,2})(?:[:.](\d\d))?\s*([\p{L}\s.]*)$/u.exec(text.normalize('NFKC').trim()) ?? []
+  if (before !== '' && after !== '') return { problem: 'time' }
+  const mark = before || after
   if (hours === '' || Number(minutes ?? 0) > 59 || (minutes === undefined && mark === '')) return { problem: 'time' }
   const format = clock(language)
   const twelve = format.resolvedOptions().hour12 === true

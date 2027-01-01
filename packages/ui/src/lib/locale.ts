@@ -18,3 +18,12 @@ export const localeOf = (language: string): string => (language.toLowerCase() ==
  */
 export const shortWeekday = (time: number, locale: string): string =>
   new Intl.DateTimeFormat(locale.toLowerCase() === 'pt-pt' ? 'pt' : locale, { weekday: 'short', timeZone: 'UTC' }).format(time)
+
+/**
+ * Several values in one sentence, without "and".
+ * @param values - such as "Reports 12"
+ * @param locale - from `localeOf`
+ * @returns such as "Reports 12, Clicks 3". Between units Chinese writes nothing, so there it is "举报 12、点击 3"
+ */
+export const listOf = (values: readonly string[], locale: string): string =>
+  /^zh\b/i.test(locale) ? values.join('、') : new Intl.ListFormat(locale, { type: 'unit' }).format(values)

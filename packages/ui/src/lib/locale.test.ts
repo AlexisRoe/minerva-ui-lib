@@ -3,7 +3,7 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 import { dayInSentence, firstWeekday, formatDay, longDay, readDay } from './dates.ts'
-import { localeOf, shortWeekday } from './locale.ts'
+import { listOf, localeOf, shortWeekday } from './locale.ts'
 
 const SOURCE = fileURLToPath(new URL('..', import.meta.url))
 
@@ -17,6 +17,9 @@ describe('localeOf', () => {
     ['en', 'en'],
     ['fr-CA', 'fr-CA'],
     ['en-XA', 'en-XA'],
+    // For Intl, zh alone is Simplified, as in mainland China.
+    ['zh', 'zh'],
+    ['zh-TW', 'zh-TW'],
   ])('%s is %s', (language, locale) => expect(localeOf(language)).toBe(locale))
 
   it.each([
@@ -33,18 +36,35 @@ describe('localeOf', () => {
     expect(dayInSentence('2026-10-01', locale)).toBe(sentence)
   })
 
+  it('writes the day, and starts the week, as people do in Simplified Chinese', () => {
+    const locale = localeOf('zh')
+    expect(firstWeekday(locale)).toBe(1)
+    expect(formatDay('2026-10-01', locale)).toBe('2026/10/01')
+    expect(longDay('2026-10-01', locale)).toMatch(/^2026年10月1日星期四$/)
+    expect(dayInSentence('2026-10-01', locale)).toMatch(/^2026年10月1日$/)
+  })
+
   it.each([
     ['pt', 'qui.'],
     ['pt-PT', 'qui.'],
     ['pt-BR', 'qui.'],
     ['fr', 'jeu.'],
     ['nl', 'do'],
+    ['zh', '周四'],
   ])('shortens the day of the week in %s to %s', (language, name) => expect(shortWeekday(Date.UTC(2026, 9, 1), localeOf(language))).toBe(name))
 
   it('is needed: for the browser, pt alone is Brazilian', () => {
     const write = (language: string): string => new Intl.NumberFormat(language).format(1_234_567.5).replace(/\s/g, ' ')
     expect(write('pt')).toBe('1.234.567,5')
     expect(write(localeOf('pt'))).toBe('1 234 567,5')
+  })
+
+  it('puts something between the values of a sentence in every language', () => {
+    const values = ['A 1', 'B 2', 'C 3']
+    expect(listOf(values, 'en')).toBe('A 1, B 2, C 3')
+    expect(listOf(values, 'de')).toBe(new Intl.ListFormat('de', { type: 'unit' }).format(values))
+    for (const language of ['zh', 'zh-Hans', 'zh-TW']) expect(listOf(values, localeOf(language))).toBe('A 1、B 2、C 3')
+    expect(listOf(['A 1'], 'zh')).toBe('A 1')
   })
 
   it('is the only place that shortens the day of the week', () => {
