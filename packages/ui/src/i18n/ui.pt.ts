@@ -196,6 +196,8 @@ export const uiPt: UiStringsWithMany = {
       mark: 'prova',
       more: 'Mostrar mais',
       search: 'Pesquisar nas {{lines, number}} linhas',
+      previous: 'Anterior',
+      next: 'Seguinte',
       found: 'Linha {{line}}, {{at, number}} de {{of, number}}',
       copied: 'Copiado, com endereços que funcionam.',
       part: 'Linhas: {{shown, number}} de {{total, number}}',

@@ -6,6 +6,7 @@ import { Heading, type HeadingLevel } from '../components/heading.tsx'
 import { Input } from '../components/input.tsx'
 import { Spinner } from '../components/spinner.tsx'
 import { cn } from '../lib/cn.ts'
+import { isComposing } from '../lib/composing.ts'
 import { commaOf, localeOf } from '../lib/locale.ts'
 import { type HexViewRange, isInFile, sameRanges } from './hex-bytes.ts'
 import { bytesOf, failed, goTo, isBytes, lengthOf, openAt, parseOffset, type Reading, received, turned } from './hex-pages.ts'
@@ -164,7 +165,7 @@ function Pages({ narrow, previous, next, missing, onTurn, onGo, onEdit }: PagesP
           onChange={onEdit}
           {...presence}
           onKeyDown={(event) => {
-            if (event.key !== 'Enter') return
+            if (event.key !== 'Enter' || isComposing(event)) return
             event.preventDefault()
             go()
           }}

@@ -40,7 +40,7 @@ In a toolbar without a visible label: `<SearchField aria-label="Search the quara
 | --- | --- | --- | --- |
 | `value` | `string` | | The search text, when your app decides. Needs `onValueChange`. |
 | `defaultValue` | `string` | `''` | The search text at first, when the field keeps track itself. |
-| `onValueChange` | `(value: string) => void` | | Called with the new text on every change, and with an empty string when it is cleared. |
+| `onValueChange` | `(value: string) => void` | | Called with the new text on every change, and with an empty string when it is cleared. Chinese characters arrive once they are chosen, not as the sounds people type for them. |
 | `className` | `string` | | Layout only, such as `max-w-xs`. Goes to the outer box. |
 | `ref` | `Ref<HTMLDivElement>` | | A ref to the outer box, not to the input. |
 

@@ -198,6 +198,8 @@ export const uiAr: UiStringsInArabic = {
       mark: 'دليل',
       more: 'عرض المزيد',
       search: 'البحث في الأسطر ({{lines, number}})',
+      previous: 'السابق',
+      next: 'التالي',
       found: 'السطر {{line}}، {{at, number}} من {{of, number}}',
       copied: 'تم النسخ، والعناوين فيه تعمل.',
       part: 'الأسطر: {{shown, number}} من {{total, number}}',

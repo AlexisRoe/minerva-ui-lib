@@ -40,6 +40,7 @@ We will ship `configs/known-secrets.grit` with the preset. It looks for the form
 - **Better:** what the rule reports is worth reading.
 - **Worse:** a key without a known format, or a Stripe key, is only found if it looks very random. A key in a test is not found by Biome at all.
 - **Security and privacy:** `doctor` reports a comment that silences the plugin. The scan of the commits is the second line.
+- **Chinese, since 1 January 2027:** `noSecrets` also takes Chinese words for keys, 116 times in `packages/ui/src/i18n/ui.zh.ts`. The owner decided that for this one file of the repository the threshold is 65, together with the plugin. The preset for apps stays as it is.
 - **Follow-up work:** a new format goes into the plugin, `check-secrets.ts` and the test.
 
 ## Evidence

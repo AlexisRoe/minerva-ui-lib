@@ -251,3 +251,14 @@ export const InPortuguese = InGerman.extend({
     await expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(320)
   },
 })
+
+/** The same in Chinese. */
+export const InChinese = InGerman.extend({
+  name: 'In Chinese at 320px',
+  globals: { language: 'zh' },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('navigation', { name: /^分页导航$/ })).toBeVisible()
+    await expect(canvas.getByRole('link', { name: /^前往下一页$/ })).toBeVisible()
+    await expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(320)
+  },
+})

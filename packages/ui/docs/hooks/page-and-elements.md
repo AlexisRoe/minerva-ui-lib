@@ -57,7 +57,7 @@ const detailed = useKeyPress('Shift')
 | --- | --- | --- | --- |
 | `key` | `string` | required | The name of the key as in `KeyboardEvent.key`, such as `Shift` |
 
-**Returns** `boolean`: `true` while the key is down. When the window loses the focus the key counts as released, because the browser no longer reports it.
+**Returns** `boolean`: `true` while the key is down. A key that chooses Chinese characters in an input method does not count. When the window loses the focus the key counts as released, because the browser no longer reports it.
 
 <!-- /hook -->
 

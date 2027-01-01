@@ -106,6 +106,10 @@
   --section-lg: 96px;
 }
 
+:root:lang(zh) {
+  --text-badge: 0.75rem;
+}
+
 /* The two grounds (spec 5.4). Set data-ground on <html>; light is the default. */
 :root,
 [data-ground='light'] {

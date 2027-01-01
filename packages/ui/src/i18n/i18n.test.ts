@@ -7,6 +7,7 @@ import { uiEs } from './ui.es.ts'
 import { uiFr } from './ui.fr.ts'
 import { uiNl } from './ui.nl.ts'
 import { uiPt } from './ui.pt.ts'
+import { uiZh } from './ui.zh.ts'
 
 /** Every text of a language by its key, such as `overlay.close`. */
 function flat(strings: object, prefix = ''): Map<string, string> {
@@ -25,6 +26,7 @@ describe('the strings of the library', () => {
     ['fr', uiFr],
     ['nl', uiNl],
     ['pt', uiPt],
+    ['zh', uiZh],
   ])('have the same keys and placeholders in %s as in English', (_language, strings) => {
     const english = flat(uiEn)
     const translated = flat(strings)
@@ -43,6 +45,7 @@ describe('the strings of the library', () => {
     ['fr', 'Fermer', '1 signalement', '2 signalements'],
     ['nl', 'Sluiten', '1 melding', '2 meldingen'],
     ['pt', 'Fechar', '1 denúncia', '2 denúncias'],
+    ['zh', '关闭', '1次举报', '2次举报'],
   ])('are used in an app in %s, plurals included', (language, close, one, two) => {
     const i18n = createI18n({ languages: ['en', language], fallback: 'en', language })
     expect(i18n.t('overlay.close', { ns: 'ui' })).toBe(close)
@@ -91,14 +94,39 @@ describe('the strings of the library', () => {
     expect(onMissingKey).not.toHaveBeenCalled()
   })
 
+  it('keep their own words for nothing in Chinese, which has one plural form', () => {
+    const onMissingKey = vi.fn()
+    const i18n = createI18n({ languages: ['zh', 'zh-TW'], fallback: 'zh', onMissingKey })
+    expect(new Intl.PluralRules('zh').resolvedOptions().pluralCategories).toEqual(['other'])
+    expect([0, 1, 1_000_000].map((count) => i18n.t('activityCalendar.reports', { ns: 'ui', count }))).toEqual(['没有举报', '1次举报', '1000000次举报'])
+    for (const language of ['zh', 'zh-TW'])
+      expect(i18n.getFixedT(language, 'ui')('security.hex.chosen', { count: 1_000_000 })).toMatch(/^已选择1,000,000个字节$/)
+    expect(onMissingKey).not.toHaveBeenCalled()
+  })
+
+  it('are Simplified and full-width in Chinese, and never call something safe', () => {
+    for (const [key, text] of flat(uiZh)) {
+      const words = text.replace(/\{\{.+?\}\}/g, '')
+      expect(words, key).not.toMatch(/[,.:;?!"'()]/)
+      // Of characters with two shapes, such as 们 and 們, only the Simplified one.
+      expect(words, key).not.toMatch(/[個們這來為時間頁將請選擇顯項關閉檢過號碼無連結複製數據圖錯誤載開啟郵機會後點]/u)
+      expect(words, key).not.toMatch(/安全|放心|无害|可信/)
+      // Polite throughout.
+      expect(words, key).not.toMatch(/你/)
+    }
+  })
+
   it.each([
     ['pt-PT', 'Fechar'],
     ['fr-CA', 'Fermer'],
     ['de-AT', 'Schließen'],
     ['en-GB', 'Close'],
+    ['zh-Hans', '关闭'],
+    ['zh-CN', '关闭'],
+    ['zh-TW', '关闭'],
+    ['zh-HK', '关闭'],
     // Not translated yet.
     ['sv', 'Close'],
-    ['zh', 'Close'],
   ])('are found for the language of an app: %s', (language, close) => {
     const i18n = createI18n({ languages: [language], fallback: language })
     expect(i18n.t('overlay.close', { ns: 'ui' })).toBe(close)
@@ -153,10 +181,13 @@ describe('createI18n', () => {
     [['fr-CA', 'en'], 'fr'],
     [['nl-BE'], 'nl'],
     [['pt-BR'], 'pt'],
-    [['zh-CN'], 'en'],
+    [['zh-CN'], 'zh'],
+    [['zh-Hans-CN'], 'zh'],
+    [['zh-TW'], 'zh'],
+    [['sv-SE'], 'en'],
   ])('starts in the language of the library for a browser set to %j', (languages, expected) => {
     vi.stubGlobal('navigator', { languages })
-    expect(createI18n({ languages: ['en', 'fr', 'nl', 'pt'], fallback: 'en' }).language).toBe(expected)
+    expect(createI18n({ languages: ['en', 'fr', 'nl', 'pt', 'zh'], fallback: 'en' }).language).toBe(expected)
     vi.unstubAllGlobals()
   })
 

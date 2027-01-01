@@ -7,6 +7,7 @@ import { uiEs } from './ui.es.ts'
 import { uiFr } from './ui.fr.ts'
 import { uiNl } from './ui.nl.ts'
 import { uiPt } from './ui.pt.ts'
+import { uiZh } from './ui.zh.ts'
 
 export type { i18n as I18n } from 'i18next'
 export type { UiStrings } from './ui.en.ts'
@@ -20,6 +21,7 @@ const uiStrings: ReadonlyMap<string, UiStrings> = new Map<string, UiStrings>([
   ['fr', uiFr],
   ['nl', uiNl],
   ['pt', uiPt],
+  ['zh', uiZh],
 ])
 
 /** The strings for a language, also with a country: `pt-PT` and `fr-CA` read those of `pt` and `fr`. */

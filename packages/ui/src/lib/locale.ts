@@ -20,6 +20,15 @@ export const shortWeekday = (time: number, locale: string): string =>
   new Intl.DateTimeFormat(locale.toLowerCase() === 'pt-pt' ? 'pt' : locale, { weekday: 'short', timeZone: 'UTC' }).format(time)
 
 /**
+ * Several values in one sentence, without "and".
+ * @param values - such as "Reports 12"
+ * @param locale - from `localeOf`
+ * @returns such as "Reports 12, Clicks 3". Between units Chinese writes nothing, so there it is "举报 12、点击 3"
+ */
+export const listOf = (values: readonly string[], locale: string): string =>
+  /^zh\b/i.test(locale) ? values.join('、') : new Intl.ListFormat(locale, { type: 'unit' }).format(values)
+
+/**
  * The name of a day of the week at the head of a narrow column.
  * @param time - any moment of the day, in milliseconds
  * @param locale - from `localeOf`
@@ -34,6 +43,9 @@ export const columnWeekday = (time: number, locale: string): string => {
 /**
  * The comma between two parts of a line, with its space.
  * @param locale - the language of the page
- * @returns ", ", and "، " in the languages with Arabic letters
+ * @returns ", ", "، " in the languages with Arabic letters, and "，" in Chinese, which needs no space after it
  */
-export const commaOf = (locale: string): string => (/^(?:ar|fa|ur)\b/i.test(locale) ? '، ' : ', ')
+export const commaOf = (locale: string): string => {
+  if (/^zh\b/i.test(locale)) return '，'
+  return /^(?:ar|fa|ur)\b/i.test(locale) ? '، ' : ', '
+}

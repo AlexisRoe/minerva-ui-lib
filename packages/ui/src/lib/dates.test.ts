@@ -26,10 +26,19 @@ describe('readDay', () => {
     ['en-GB', '01/10/2026'],
     ['es', '1/10/2026'],
     ['sv', '2026-10-01'],
+    ['zh', '2026/10/1'],
+    ['zh-TW', '2026/10/01'],
+    ['zh-HK', '1/10/2026'],
     // The one order that is the same everywhere.
     ['de', '2026-10-01'],
     ['en', '2026-10-01'],
   ])('reads in %s: %s', (language, text) => expect(readDay(text, language)).toEqual({ day: '2026-10-01' }))
+
+  it.each(['2026/10/1', '2026/10/01', '2026-10-01'])('reads %s in full-width signs too, as an input method for Chinese writes them', (text) => {
+    const wide = text.replace(/./g, (sign) => String.fromCharCode(sign.charCodeAt(0) + 0xfee0))
+    expect(wide).toMatch(/^２０２６/)
+    expect(readDay(wide, 'zh')).toEqual({ day: '2026-10-01' })
+  })
 
   it('reads the same words as another day in another language', () => {
     expect(readDay('01/10/2026', 'en')).toEqual({ day: '2026-01-10' })
@@ -49,6 +58,8 @@ describe('readDay', () => {
     ['de', '00.10.2026'],
     ['de', '1.10.2026 5'],
     ['de', '1.10.202'],
+    ['zh', '01/10/2026'],
+    ['zh', '十月'],
   ])('does not guess in %s: %s', (language, text) => expect(readDay(text, language)).toEqual({ problem: 'format' }))
 
   it('does not guess the century', () => {
@@ -82,6 +93,10 @@ describe('formatDay', () => {
     ['en-GB', '01/10/2026'],
     ['es', '01/10/2026'],
     ['sv', '2026-10-01'],
+    ['zh', '2026/10/01'],
+    ['zh-TW', '2026/10/01'],
+    ['zh-HK', '01/10/2026'],
+    ['zh-SG', '2026/10/01'],
   ])('writes it in %s, and can read it again', (language, text) => {
     expect(formatDay('2026-10-01', language)).toBe(text)
     expect(readDay(text, language)).toEqual({ day: '2026-10-01' })
@@ -102,6 +117,8 @@ describe('firstWeekday', () => {
     ['en-US', 0],
     ['ar-EG', 6],
     ['en-XA', 1],
+    ['zh', 1],
+    ['zh-TW', 0],
   ])('knows the first day of the week in %s', (language, day) => expect(firstWeekday(language)).toBe(day))
 
   it.each([

@@ -77,6 +77,16 @@ const WAVE = `  --animate-wave: wave 1.2s ease-in-out infinite;
     30% { transform: scale(0.2); }
   }`
 
+/*
+ * At 10px the strokes of a Chinese character run together, and a badge has no capitals there to stand
+ * out with. So its words are as big as a caption. The line stays as high.
+ */
+function chineseLines(): string[] {
+  const caption = text.find((t) => t.name === 'caption')
+  if (!caption) throw new Error('Unknown text style "caption"')
+  return [decl('text-badge', rem(caption.size))]
+}
+
 function themeCss(): string {
   const palette = colors.filter((c) => !semanticNames.has(c.name))
   const theme = [
@@ -120,9 +130,13 @@ function variablesCss(): string {
     ...shadows.map((s) => decl(`shadow-${s.name}`, s.value)),
     ...plainRootLines(),
   ]
-  return [HEADER, '/* Every token as a plain custom property, for pages without Tailwind. Load fonts.css first. */', block(':root', root), groundBlocks()].join(
-    '\n',
-  )
+  return [
+    HEADER,
+    '/* Every token as a plain custom property, for pages without Tailwind. Load fonts.css first. */',
+    block(':root', root),
+    block(':root:lang(zh)', chineseLines()),
+    groundBlocks(),
+  ].join('\n')
 }
 
 /*
@@ -321,6 +335,16 @@ function stylesCss(): string {
     font-weight: 400;
     /* A device without Arial Black shows its real bold, never a smeared one. */
     font-synthesis-weight: none;
+  }
+
+  /* Chinese in a badge: as big as a caption, because 10px is too small to read. */
+  :root:lang(zh) {
+  ${chineseLines().join('\n  ')}
+  }
+
+  /* Chinese breaks between any two characters. This leaves none alone in the last line, where the browser knows it. */
+  :lang(zh):is(h1, h2, h3, h4, h5, h6, button, th, [role='menuitem'], [role='option'], [role='tab']) {
+    text-wrap: pretty;
   }
 
   /*

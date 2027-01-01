@@ -88,6 +88,18 @@ describe('typing', () => {
     await expect.element(input()).toHaveAccessibleDescription(words)
   })
 
+  it('speaks Chinese, and reads the full-width signs of its input methods', async () => {
+    render(<One />, 'zh')
+    await expect.element(input()).toHaveAttribute('placeholder', 'YYYY/MM/DD')
+    await userEvent.fill(input(), '2026/2/31')
+    await userEvent.tab()
+    await expect.element(input()).toHaveAccessibleDescription(/请检查： 2026年2月只有28天。/)
+    await userEvent.fill(input(), '2026／10／1')
+    expect(last()?.[0]).toBe('2026-10-01')
+    await userEvent.tab()
+    await expect.element(input()).toHaveValue('2026/10/01')
+  })
+
   it('explains an impossible date after typing, and leaves it alone', async () => {
     render(<One initial="2026-02-01" />, 'de')
     await userEvent.fill(input(), '31.02.2026')

@@ -259,6 +259,8 @@ dist/i18n/ui.nl.d.mts
 dist/i18n/ui.nl.mjs
 dist/i18n/ui.pt.d.mts
 dist/i18n/ui.pt.mjs
+dist/i18n/ui.zh.d.mts
+dist/i18n/ui.zh.mjs
 dist/icons/icon.d.mts
 dist/icons/icon.mjs
 dist/icons/index.d.mts
@@ -271,6 +273,8 @@ dist/lib/close-button.d.mts
 dist/lib/close-button.mjs
 dist/lib/cn.d.mts
 dist/lib/cn.mjs
+dist/lib/composing.d.mts
+dist/lib/composing.mjs
 dist/lib/contrast-check.d.mts
 dist/lib/contrast-check.mjs
 dist/lib/contrast.d.mts

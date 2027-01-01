@@ -1,6 +1,7 @@
 import { Input as InputPrimitive } from '@base-ui/react/input'
 import type { ComponentProps, ReactElement } from 'react'
 import { withClassName } from '../lib/cn.ts'
+import { isComposing } from '../lib/composing.ts'
 
 /*
  * Adapted from shadcn's base-nova Input (shadcn 4.24.1). It takes
@@ -27,13 +28,18 @@ export type InputProps = ComponentProps<typeof InputPrimitive> & {
  * A single line of text, such as an email address or a name. Place it inside a `Field`, so it gets a label and an error message.
  * @renders `<input>`
  */
-export function Input({ className, ...props }: InputProps): ReactElement {
+export function Input({ className, onKeyDown, ...props }: InputProps): ReactElement {
   return (
     <InputPrimitive
       data-slot="input"
       dir={leftToRight.has(props.type ?? '') ? 'ltr' : undefined}
       className={withClassName(inputClasses, className)}
       {...props}
+      onKeyDown={(event) => {
+        // Base UI would check the field for an Enter that only chooses Chinese characters.
+        if (isComposing(event)) event.preventBaseUIHandler()
+        onKeyDown?.(event)
+      }}
     />
   )
 }

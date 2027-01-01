@@ -190,6 +190,20 @@ export const Portuguese = German.extend({
   },
 })
 
+/** The same in Chinese. */
+export const Chinese = German.extend({
+  name: 'In Chinese at 320px',
+  tags: ['test-only'],
+  globals: { language: 'zh', viewport: { value: 'w320', isRotated: false } },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await expect(canvas.getByRole('grid', { name: /^2026年10月$/ })).toBeVisible()
+    await expect(canvas.getByRole('button', { name: /^2026年10月14日星期三，今天$/ })).toBeVisible()
+    await expect(canvasElement.querySelector('th')).toHaveAccessibleName(/^星期一$/)
+    await expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(320)
+  },
+})
+
 /** The same in Arabic, from right to left. */
 export const Arabic = German.extend({
   name: 'In Arabic',

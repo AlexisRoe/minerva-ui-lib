@@ -9,6 +9,7 @@ export const LANGUAGES = [
   { value: 'fr', title: 'Français' },
   { value: 'nl', title: 'Nederlands' },
   { value: 'pt', title: 'Português (Portugal)' },
+  { value: 'zh', title: '中文 (简体)' },
   { value: 'ar', title: 'العربية' },
   { value: 'en-XA', title: 'Longer words (test)' },
 ] as const

@@ -123,6 +123,11 @@
           }
         }
       }
+    },
+    {
+      "includes": ["packages/ui/src/i18n/ui.zh.ts"],
+      "linter": { "rules": { "security": { "noSecrets": { "level": "error", "options": { "entropyThreshold": 65 } } } } },
+      "plugins": ["./packages/ui/configs/known-secrets.grit"]
     }
   ]
 }

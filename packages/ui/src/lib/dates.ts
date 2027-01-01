@@ -116,10 +116,11 @@ export function longMonth(month: string, language: string): string {
 /**
  * Reads what somebody typed. It never guesses: only the order and the sign of the language count,
  * or `2026-10-01`, which means the same everywhere. Dots in a language with slashes could mean the
- * order of another country, so they are a problem and not a date.
+ * order of another country, so they are a problem and not a date. Full-width digits and signs, as an
+ * input method for Chinese writes them, are the same as the others.
  */
 export function readDay(text: string, language: string): ReadDay {
-  const written = plainDigits(text).trim()
+  const written = plainDigits(text.normalize('NFKC')).trim()
   if (/^\d{4}-\d\d-\d\d$/.test(written)) return exact(written.split('-').map(Number) as [number, number, number])
   const { order, separator } = writing(language)
   const numbers = written.split(written.includes(separator) ? separator : /\s+/).map((part) => part.trim())
