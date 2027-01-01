@@ -68,7 +68,7 @@ One `pnpm add minerva-ui-lib`, followed by one explicit `init` command, gives a 
 | D4 | **Shared-instance libraries are peer dependencies** (React, router, query, zustand, i18next, tooling) | Two copies of React or a query client break hooks and context. |
 | D5 | **An explicit `init` command, never `postinstall`** | See section 11. Install scripts are a main supply-chain attack route, and pnpm blocks them by default. |
 | D6 | **Tailwind CSS v4, compiled in the app** | The app scans the library's `dist`, so only the classes it uses reach its CSS. |
-| D7 | **Tailwind's default colours are removed** | Colour belongs to states, and only our tokens carry it. With `--color-*: initial`, `bg-red-500` produces nothing. Since [ADR 0044](../adr/0044-bold-black-and-white.md) the same holds for default radii and shadows. |
+| D7 | **Tailwind's default colours are removed** | Colour belongs to states, with two exceptions ([ADR 0047](../adr/0047-colours-tell-datasets-apart.md), [ADR 0060](../adr/0060-labels-in-badge-have-a-colour.md)), and only our tokens carry it. With `--color-*: initial`, `bg-red-500` produces nothing. Since [ADR 0044](../adr/0044-bold-black-and-white.md) the same holds for default radii and shadows. |
 | D8 | **ESM only, no CommonJS** | Every consumer uses Vite. |
 | D9 | **Zustand: yes, as helpers only** | The library ships a store factory. It never holds application state. |
 | D10 | **Storybook for development, visual review, tests and the docs site** (section 10.1). Markdown ships in the package. | Storybook 11 reads props through the TypeScript 7.1 API. TypeDoc does not run on TypeScript 7 yet, so do not use it. |

@@ -379,8 +379,8 @@
     {
       "name": "Badge",
       "import": "minerva-ui-lib/components/badge",
-      "purpose": "A short label on a thing: a category, a count, or a state in words, such as \"In quarantine\".",
-      "useWhen": "A short label on a thing: a category, a count, or a state in words, such as \"In quarantine\".",
+      "purpose": "A short label on a thing: a category, a count, a state in words, such as \"In quarantine\", or a label that people name and colour themselves.",
+      "useWhen": "A short label on a thing: a category, a count, a state in words, such as \"In quarantine\", or a label that people name and colour themselves.",
       "useInstead": [
         "Something people can press: `Button`, or a `Link`.",
         "A sentence, or a reason: text.",

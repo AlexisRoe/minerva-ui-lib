@@ -7,7 +7,7 @@ The shared React library of all Minerva frontends. One package, `minerva-ui-lib`
 Minerva helps companies deal with suspicious emails. Two things follow from that:
 
 - **The content is hostile.** Attackers write the subjects, names and links we show. The library shows them as plain text, makes hidden characters visible, and never turns them into something to click.
-- **The readers are not security specialists.** So the interface is bold and plain, in black and white, with colour only for states. It says what happened and what to do next.
+- **The readers are not security specialists.** So the interface is bold and plain, in black and white, with colour only for states, for datasets in a chart, and for the small square of labels that people colour themselves. It says what happened and what to do next.
 
 ## What is in it
 
