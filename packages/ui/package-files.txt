@@ -31,6 +31,8 @@ dist/cli/init.d.mts
 dist/cli/init.mjs
 dist/cli/npm-rules.d.mts
 dist/cli/npm-rules.mjs
+dist/cli/old-names.d.mts
+dist/cli/old-names.mjs
 dist/cli/package-manager.d.mts
 dist/cli/package-manager.mjs
 dist/cli/pnpm-rules.d.mts

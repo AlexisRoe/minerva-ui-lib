@@ -804,7 +804,7 @@ pnpm install
 
 **Watch the name.** `minerva-ui`, without `-lib`, is someone else's npm package. Always write the full name `minerva-ui-lib`. The command has the same name as the package, so `npx` and `pnpm dlx` can't resolve it to a stranger's code. Document `pnpm exec`, which runs the installed version. Put this warning in the README, and have `doctor` flag `minerva-ui` in a `package.json`.
 
-`minerva-ui-lib doctor` reports, and never changes: version drift from the peer ranges, versions that are not pinned, a missing lockfile, missing or weaker safety rules of pnpm or npm, duplicate copies of React or i18next, a missing CSS import, weakened headers, and disabled security rules. It exits non-zero on a problem, so apps can run it in CI.
+`minerva-ui-lib doctor` reports, and never changes: version drift from the peer ranges, versions that are not pinned, a missing lockfile, missing or weaker safety rules of pnpm or npm, duplicate copies of React or i18next, a missing CSS import, weakened headers, disabled security rules, and names from before 1.0.0 that no longer work, with file and line. It exits non-zero on a problem, so apps can run it in CI.
 
 ### 11.1 Prerequisite check
 

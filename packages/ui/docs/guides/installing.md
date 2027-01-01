@@ -119,6 +119,8 @@ pnpm exec minerva-ui-lib icons --master logo.svg --name "Minerva Inspect" --forc
 
 `pnpm exec minerva-ui-lib check` looks at your computer, and `pnpm exec minerva-ui-lib doctor` at your app. Both only read, and say how to fix what they find. `doctor` fails on a problem, so run it in CI too. It loads your `vite.config.ts`, as Vite does.
 
+After an update from a version before 1.0.0, `doctor` also names each line in `index.html` and `src/` that still uses a removed name, such as `data-ground="paper"` or `font-medium`, and what to write instead. It doesn't know every change: names that your app may have given its own meaning, such as `shadow-md`, are only in the [release notes](https://github.com/AlexisRoe/minerva-ui-lib/blob/main/docs/releases/v1.0.0.md). A class that your own CSS defines is not reported.
+
 | You see | Reason |
 | --- | --- |
 | A button without colours or shape | `app.css` is not imported, or lacks the `@import` |
