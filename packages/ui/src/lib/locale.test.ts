@@ -3,7 +3,7 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 import { dayInSentence, firstWeekday, formatDay, longDay, readDay } from './dates.ts'
-import { localeOf, shortWeekday } from './locale.ts'
+import { columnWeekday, commaOf, localeOf, shortWeekday } from './locale.ts'
 
 const SOURCE = fileURLToPath(new URL('..', import.meta.url))
 
@@ -40,6 +40,21 @@ describe('localeOf', () => {
     ['fr', 'jeu.'],
     ['nl', 'do'],
   ])('shortens the day of the week in %s to %s', (language, name) => expect(shortWeekday(Date.UTC(2026, 9, 1), localeOf(language))).toBe(name))
+
+  it.each([
+    ['en', 'Thu'],
+    ['pt', 'qui.'],
+    ['nl', 'do'],
+    // Arabic and Persian have only the full name, which is too wide for a column.
+    ['ar', 'خ'],
+    ['ar-EG', 'خ'],
+    ['fa', 'پ'],
+  ])('heads the column of a calendar in %s with %s', (language, name) => expect(columnWeekday(Date.UTC(2026, 9, 1), localeOf(language))).toBe(name))
+
+  it('writes the comma of the language', () => {
+    for (const language of ['ar', 'ar-EG', 'fa', 'ur']) expect(commaOf(language)).toBe('، ')
+    for (const language of ['en', 'de', 'pt-PT', 'arn']) expect(commaOf(language)).toBe(', ')
+  })
 
   it('is needed: for the browser, pt alone is Brazilian', () => {
     const write = (language: string): string => new Intl.NumberFormat(language).format(1_234_567.5).replace(/\s/g, ' ')

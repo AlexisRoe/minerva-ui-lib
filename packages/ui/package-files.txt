@@ -245,6 +245,8 @@ dist/hooks/use-window-size.d.mts
 dist/hooks/use-window-size.mjs
 dist/i18n/index.d.mts
 dist/i18n/index.mjs
+dist/i18n/ui.ar.d.mts
+dist/i18n/ui.ar.mjs
 dist/i18n/ui.de.d.mts
 dist/i18n/ui.de.mjs
 dist/i18n/ui.en.d.mts

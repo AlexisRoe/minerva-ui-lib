@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { cn } from '../lib/cn.ts'
 import { CalendarPopup, checkText, Problem, TextField, useAfterPress, useDateWords, useFormReset, useTexts, useToday } from '../lib/date-field.tsx'
 import { type DayLimits, type DayProblem, formatDay, longDay } from '../lib/dates.ts'
-import { localeOf } from '../lib/locale.ts'
+import { commaOf, localeOf } from '../lib/locale.ts'
 import { formatTime, readTime, readZoned, type TimeProblem, wallClock, zoneDistance, zonedTimes, zoneName } from '../lib/zoned.ts'
 import { Calendar } from './calendar.tsx'
 import { Field, FieldLabel } from './field.tsx'
@@ -191,7 +191,8 @@ export function DateTimePicker({
   // Whoever is still on the way to the other field has not forgotten it.
   const waits = (problem: DateTimeProblem | null): boolean => problem === 'noDay' || problem === 'noTime' || problem === 'repeated'
   const describedBy = [zoneId, error !== undefined && errorId].filter(Boolean).join(' ')
-  const zone = moment === undefined ? zoneName(timeZone, language) : `${zoneName(timeZone, language)}, ${zoneDistance(timeZone, language, moment)}`
+  const zone =
+    moment === undefined ? zoneName(timeZone, language) : `${zoneName(timeZone, language)}${commaOf(language)}${zoneDistance(timeZone, language, moment)}`
 
   return (
     // biome-ignore lint/a11y/noNoninteractiveElementInteractions: it only notices that the focus has left both fields. Nothing here can be pressed.

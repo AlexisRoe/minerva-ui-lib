@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { useNow } from '../hooks/use-now.ts'
 import { cn } from '../lib/cn.ts'
 import { addDays, dayTime, todayIn } from '../lib/dates.ts'
-import { localeOf } from '../lib/locale.ts'
+import { commaOf, localeOf } from '../lib/locale.ts'
 import { readZoned } from '../lib/zoned.ts'
 import { UntrustedText } from '../security/untrusted-text.tsx'
 import { Badge } from './badge.tsx'
@@ -83,7 +83,7 @@ function nameOf(day: string, today: string, language: string): string {
   const distance = day === today ? 0 : day === addDays(today, -1) ? -1 : undefined
   if (distance === undefined) return date
   const near = new Intl.RelativeTimeFormat(language, { numeric: 'auto' }).format(distance, 'day')
-  return `${near.charAt(0).toLocaleUpperCase(language)}${near.slice(1)}, ${date}`
+  return `${near.charAt(0).toLocaleUpperCase(language)}${near.slice(1)}${commaOf(language)}${date}`
 }
 
 /**

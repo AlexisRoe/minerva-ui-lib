@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Link } from '../components/link.tsx'
 import { ToggleGroup, ToggleGroupItem } from '../components/toggle-group.tsx'
 import { cn } from '../lib/cn.ts'
-import { localeOf, shortWeekday } from '../lib/locale.ts'
+import { commaOf, localeOf, shortWeekday } from '../lib/locale.ts'
 import { UntrustedText } from '../security/untrusted-text.tsx'
 import { isNow, isoDay, type Placed, parseDay, parseLocal, placeDay, visibleHours } from './week-layout.ts'
 
@@ -97,6 +97,7 @@ export function WeekCalendar({
 }: WeekCalendarProps): ReactElement {
   const { children: _children, dangerouslySetInnerHTML: _html, ...props } = rest as ComponentProps<'div'>
   const { t, i18n } = useTranslation('ui')
+  const comma = commaOf(localeOf(i18n.language))
   const id = useId()
   const [picked, setPicked] = useState(defaultDay)
   const monday = parseDay(weekStart)
@@ -146,7 +147,8 @@ export function WeekCalendar({
   function times({ start, end }: Placed<WeekMeeting>): string {
     if (end === undefined) return clock(start)
     if (end - start < DAY && isoDay(end - 1) === isoDay(start)) return t('weekCalendar.times', { start: clock(start), end: clock(end) })
-    return t('weekCalendar.times', { start: `${short(start)}, ${clock(start)}`, end: `${short(end)}, ${clock(end)}` })
+    const moment = (time: number): string => `${short(time)}${comma}${clock(time)}`
+    return t('weekCalendar.times', { start: moment(start), end: moment(end) })
   }
 
   function block(item: Placed<WeekMeeting>): ReactElement {
@@ -167,10 +169,14 @@ export function WeekCalendar({
         <span className="min-w-0 flex-1">
           {/* Link refuses an address that is no page of the app. Then nothing is underlined either. */}
           {/* Stands where the line of the page starts, and is cut at its own end. */}
-          <UntrustedText text={meeting.title} className="block [text-align:match-parent] truncate leading-4 in-[a]:underline in-[a]:underline-offset-2" />{' '}
+          <UntrustedText
+            text={meeting.title}
+            // Chromium knows `match-parent` only with its prefix.
+            className="block [text-align:-webkit-match-parent] truncate leading-4 supports-[text-align:match-parent]:[text-align:match-parent] in-[a]:underline in-[a]:underline-offset-2"
+          />{' '}
           <span data-slot="week-calendar-times" className={roomy ? 'block truncate text-caption' : 'sr-only'}>
             {times(item)}
-            {current && `, ${t('weekCalendar.now')}`}
+            {current && `${comma}${t('weekCalendar.now')}`}
           </span>
         </span>
       </>

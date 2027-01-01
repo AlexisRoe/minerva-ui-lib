@@ -3,7 +3,7 @@ import { useRender } from '@base-ui/react/use-render'
 import { type ComponentProps, type KeyboardEvent, type MouseEvent, type ReactElement, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { cn } from '../lib/cn.ts'
-import { localeOf, shortWeekday } from '../lib/locale.ts'
+import { columnWeekday, localeOf } from '../lib/locale.ts'
 
 /*
  * It counts what a team reported, never what one person did: the props
@@ -158,7 +158,7 @@ export function ActivityCalendar({ month, totals, selected, onSelectedChange, we
                   className="pb-1 font-body text-label font-normal tracking-normal text-muted-foreground"
                 >
                   <span className="sr-only">{format({ weekday: 'long' }).format(day)}</span>
-                  <span aria-hidden="true">{shortWeekday(day.getTime(), localeOf(i18n.language))}</span>
+                  <span aria-hidden="true">{columnWeekday(day.getTime(), localeOf(i18n.language))}</span>
                 </th>
               )
             })}

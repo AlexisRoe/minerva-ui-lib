@@ -5,7 +5,7 @@ import { type DateRange, type DayButtonProps, DayPicker, getDefaultClassNames, t
 import { useTranslation } from 'react-i18next'
 import { cn } from '../lib/cn.ts'
 import { addDays, checkDay, type DatePeriod, type DayLimits, dayTime, firstWeekday, longDay, longMonth, todayIn, validDay } from '../lib/dates.ts'
-import { localeOf, shortWeekday } from '../lib/locale.ts'
+import { columnWeekday, commaOf, localeOf } from '../lib/locale.ts'
 import { buttonVariants } from './button.tsx'
 
 /*
@@ -269,7 +269,7 @@ export function Calendar({
           formatters={{
             formatCaption: (date) => longMonth(toDay(date).slice(0, 7), language),
             formatDay: (date) => String(date.getUTCDate()),
-            formatWeekdayName: (date) => shortWeekday(date.getTime(), language),
+            formatWeekdayName: (date) => columnWeekday(date.getTime(), language),
           }}
           labels={{
             labelNav: () => t('calendar.months'),
@@ -286,7 +286,7 @@ export function Calendar({
                 between && t('calendar.between'),
               ]
                 .filter(Boolean)
-                .join(', '),
+                .join(commaOf(language)),
           }}
         />
       </LimitsContext>
