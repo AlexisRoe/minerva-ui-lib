@@ -1,3 +1,8 @@
+---
+type: Decision Record
+title: 0041. React Router and React Query are optional peers
+---
+
 # 0041. React Router and React Query are optional peers
 
 - **Status:** Accepted

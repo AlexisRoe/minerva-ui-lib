@@ -1,3 +1,8 @@
+---
+type: Decision Record
+title: 0022. Info Blue text only on Info Wash
+---
+
 # 0022. Info Blue text only on Info Wash
 
 - **Status:** Accepted, changed in part by [0031](0031-coloured-alerts-and-the-design-review.md) and [0044](0044-bold-black-and-white.md)

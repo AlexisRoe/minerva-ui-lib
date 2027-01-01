@@ -1,3 +1,8 @@
+---
+type: Decision Record
+title: 0015. The logo is released under MIT, like the code
+---
+
 # 0015. The logo is released under MIT, like the code
 
 - **Status:** Accepted

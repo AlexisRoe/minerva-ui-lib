@@ -1,3 +1,8 @@
+---
+type: Decision Record
+title: 0055. The browser's list says which emoji may contain hidden characters
+---
+
 # 0055. The browser's list says which emoji may contain hidden characters
 
 - **Status:** Accepted, changed in part by [0056](0056-a-place-for-each-selector-and-sixteen-in-one-letter.md)

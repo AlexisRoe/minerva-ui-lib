@@ -1,3 +1,10 @@
+---
+type: Decision Record
+title: 0012. Keep the DESIGN.md colours for now, as recorded provisional exceptions
+status: deprecated
+superseded_by: 0032-colours-that-pass-aa.md
+---
+
 # 0012. Keep the DESIGN.md colours for now, as recorded provisional exceptions
 
 - **Status:** Replaced by [0032](0032-colours-that-pass-aa.md)

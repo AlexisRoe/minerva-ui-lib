@@ -1,3 +1,14 @@
+---
+type: Spec
+title: "Spec 0003: Header profiles and shared parts in the library"
+description: A header profile for sites that need nothing from outside, output for Cloudflare, and a few shared parts.
+status: draft
+sources:
+  - id: original
+    resource: https://github.com/AlexisRoe/minerva-fingerprint-me/blob/main/docs/specs/0003-library-header-profiles.md
+    title: The original of this spec, in minerva-fingerprint-me
+---
+
 # Spec 0003: Header profiles and shared parts in the library
 
 | | |
@@ -5,7 +16,7 @@
 | **Status** | Draft |
 | **Owner** | AlexisRoe |
 | **Created** | 2026-12-25 |
-| **Repository** | [minerva-ui-lib](https://github.com/AlexisRoe/minerva-ui-lib). This is a copy. The [original](https://github.com/AlexisRoe/minerva-fingerprint-me/blob/main/docs/specs/0003-library-header-profiles.md) belongs to the app that asked for it |
+| **Repository** | [minerva-ui-lib](https://github.com/AlexisRoe/minerva-ui-lib). This is a copy. The [original](https://github.com/AlexisRoe/minerva-fingerprint-me/blob/main/docs/specs/0003-library-header-profiles.md) belongs to the app that asked for it[^original] |
 | **Related** | [Overview](https://github.com/AlexisRoe/minerva-fingerprint-me/blob/main/docs/specs/README.md), [0001](https://github.com/AlexisRoe/minerva-fingerprint-me/blob/main/docs/specs/0001-quick-fixes-and-strict-headers.md), [0004](https://github.com/AlexisRoe/minerva-fingerprint-me/blob/main/docs/specs/0004-adopt-the-library.md) |
 
 ## 1. Summary
@@ -133,3 +144,5 @@ Then a release, 0.10.0. R15 joins it if there is time.
   needs one.
 - **App structure guide.** Worth a separate discussion with a second app as an example.
 - **Edge code.** Gates, rate limit and DNS lookup stay here.
+
+[^original]: The original of this spec, in minerva-fingerprint-me

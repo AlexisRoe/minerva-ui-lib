@@ -1,3 +1,8 @@
+---
+type: Decision Record
+title: 0009. Zustand as store helpers only
+---
+
 # 0009. Zustand as store helpers only
 
 - **Status:** Accepted

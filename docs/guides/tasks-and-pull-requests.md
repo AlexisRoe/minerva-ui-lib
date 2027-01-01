@@ -1,3 +1,9 @@
+---
+type: Guide
+title: Tasks and pull requests
+description: How a task becomes a merged change.
+---
+
 # Tasks and pull requests
 
 How a task becomes a merged change. For people and agents.

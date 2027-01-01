@@ -1,3 +1,9 @@
+---
+type: Guide
+title: Colours, sizes and other tokens
+description: Which class do I use?
+---
+
 # Colours, sizes and other tokens
 
 A token is a design decision with a name, such as `card` for the colour of a card. Use the class with that name, and your view looks right on both grounds.

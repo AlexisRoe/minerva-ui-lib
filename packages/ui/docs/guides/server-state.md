@@ -1,3 +1,9 @@
+---
+type: Guide
+title: Data from the server
+description: Loading, errors and retries
+---
+
 # Data from the server
 
 `createQueryClient` returns a React Query client with Minerva's defaults. Pass it to `QueryProvider`, inside `MinervaProviders`. Both need the package `@tanstack/react-query`. An app without data from a server needs none of this.

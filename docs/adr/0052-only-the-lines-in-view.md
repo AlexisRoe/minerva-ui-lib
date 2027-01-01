@@ -1,3 +1,8 @@
+---
+type: Decision Record
+title: 0052. A long text has only the lines in view in the page, without a package
+---
+
 # 0052. A long text has only the lines in view in the page, without a package
 
 - **Status:** Accepted

@@ -1,6 +1,16 @@
+---
+type: Guide
+title: Branches, commits and titles
+description: How branches, commits and pull requests are named.
+sources:
+  - id: conventional-commits
+    resource: https://www.conventionalcommits.org/en/v1.0.0/
+    title: Conventional Commits 1.0.0
+---
+
 # Branches, commits and titles
 
-One pattern for all three, after [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/). The type tells people, and the release, what kind of change it is.
+One pattern for all three, after [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/).[^conventional-commits] The type tells people, and the release, what kind of change it is.
 
 | Where | Pattern | Example |
 | --- | --- | --- |
@@ -31,3 +41,5 @@ A **breaking change** gets a `!`, such as `refactor(nav)!: rename AppNav to Site
 - **Body:** only if the reason is not obvious. Explain why, not how.
 - **A tool named the branch?** Rename it before the first push: `git branch -m feat/dialog-undo`.
 - **Never** put names, addresses or content from real emails into a commit.
+
+[^conventional-commits]: Conventional Commits 1.0.0

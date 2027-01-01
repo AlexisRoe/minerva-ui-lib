@@ -1,3 +1,9 @@
+---
+type: Guide
+title: Routing
+description: Pages, titles, focus and error pages
+---
+
 # Routing
 
 `createRouter` is React Router's data router with what every app needs: an error page, a not-found page, scroll restoration, focus and document titles. It needs the package `react-router`. An app with one page needs neither.

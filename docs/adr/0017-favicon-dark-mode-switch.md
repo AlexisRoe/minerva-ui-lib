@@ -1,3 +1,8 @@
+---
+type: Decision Record
+title: 0017. The generated favicon switches to white in dark mode
+---
+
 # 0017. The generated favicon switches to white in dark mode
 
 - **Status:** Accepted

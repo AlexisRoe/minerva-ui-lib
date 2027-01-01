@@ -1,3 +1,11 @@
+---
+type: Decision Record
+title: 0045. DESIGN.md follows Google's DESIGN.md format, with generated tokens
+sources:
+  - resource: https://github.com/google-labs-code/design.md/blob/326ec860e51fce0241ce4d750df0fe880a374759/docs/spec.md
+    title: "Google Labs: the DESIGN.md specification"
+---
+
 # 0045. DESIGN.md follows Google's DESIGN.md format, with generated tokens
 
 - **Status:** Accepted

@@ -1,3 +1,8 @@
+---
+type: Decision Record
+title: 0021. `bg-card` follows the ground
+---
+
 # 0021. `bg-card` follows the ground
 
 - **Status:** Accepted. The colours are changed by [0044](0044-bold-black-and-white.md), the names of the grounds by [0059](0059-light-dark-and-eyebrow.md)

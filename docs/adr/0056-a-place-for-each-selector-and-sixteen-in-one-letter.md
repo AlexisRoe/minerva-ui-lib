@@ -1,3 +1,21 @@
+---
+type: Decision Record
+title: 0056. Variation selectors pass only where Unicode knows them, and one character holds sixteen code points
+sources:
+  - resource: https://www.unicode.org/Public/18.0.0/ucd/emoji/emoji-variation-sequences.txt
+    title: "Unicode 18.0: emoji-variation-sequences.txt"
+  - resource: https://www.unicode.org/reports/tr51/
+    title: "UTS #51: Unicode Emoji"
+  - resource: https://www.unicode.org/Public/18.0.0/ucd/StandardizedVariants.txt
+    title: "Unicode 18.0: StandardizedVariants.txt"
+  - resource: https://www.unicode.org/reports/tr37/
+    title: "UTS #37: Unicode Ideographic Variation Database"
+  - resource: https://www.unicode.org/ivd/
+    title: Ideographic Variation Database
+  - resource: https://www.unicode.org/reports/tr15/#Stream_Safe_Text_Format
+    title: "UAX #15: Stream-Safe Text Format"
+---
+
 # 0056. Variation selectors pass only where Unicode knows them, and one character holds sixteen code points
 
 - **Status:** Accepted

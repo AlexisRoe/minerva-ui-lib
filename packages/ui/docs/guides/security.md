@@ -1,3 +1,9 @@
+---
+type: Guide
+title: Security
+description: What does the library protect, and what is up to me?
+---
+
 # Security
 
 Your app shows what attackers wrote. The library shows it safely and sets strict rules for the browser. Some things only your app can do.

@@ -1,3 +1,8 @@
+---
+type: Decision Record
+title: 0006. Tailwind CSS v4, compiled in the app
+---
+
 # 0006. Tailwind CSS v4, compiled in the app
 
 - **Status:** Accepted

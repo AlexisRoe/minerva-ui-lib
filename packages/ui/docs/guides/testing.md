@@ -1,3 +1,9 @@
+---
+type: Guide
+title: Testing
+description: How do I test my app?
+---
+
 # Testing
 
 ```ts

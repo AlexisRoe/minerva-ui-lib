@@ -1,3 +1,8 @@
+---
+type: Decision Record
+title: 0003. Use Base UI's Drawer and Toast, not vaul and sonner
+---
+
 # 0003. Use Base UI's Drawer and Toast, not vaul and sonner
 
 - **Status:** Accepted

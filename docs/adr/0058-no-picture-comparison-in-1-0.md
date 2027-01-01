@@ -1,3 +1,8 @@
+---
+type: Decision Record
+title: 0058. Version 1.0.0 comes without a comparison of pictures
+---
+
 # 0058. Version 1.0.0 comes without a comparison of pictures
 
 - **Status:** Accepted

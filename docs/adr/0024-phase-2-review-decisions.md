@@ -1,3 +1,8 @@
+---
+type: Decision Record
+title: "0024. Phase 2 review: a red destructive button, exception C8, higher budgets"
+---
+
 # 0024. Phase 2 review: a red destructive button, exception C8, higher budgets
 
 - **Status:** Accepted. What red means is extended by [0029](0029-red-alert-for-failures.md). Decision 2 is replaced by [0032](0032-colours-that-pass-aa.md).

@@ -1,3 +1,9 @@
+---
+type: Guide
+title: Deployment headers
+description: How does my web server send the security headers?
+---
+
 # Deployment headers
 
 A built app is a folder of files. **Your web server has to send the security headers,** because Vite does it only on your computer. Without them the browser blocks nothing.

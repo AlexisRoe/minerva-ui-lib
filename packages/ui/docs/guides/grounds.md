@@ -1,3 +1,9 @@
+---
+type: Guide
+title: The two grounds
+description: Light or dark?
+---
+
 # The two grounds
 
 A ground is the background a view stands on, with every colour that belongs to it. There are two, `light` and `dark`.

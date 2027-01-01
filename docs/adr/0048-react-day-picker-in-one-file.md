@@ -1,3 +1,8 @@
+---
+type: Decision Record
+title: 0048. react-day-picker draws the calendar, in one file
+---
+
 # 0048. react-day-picker draws the calendar, in one file
 
 - **Status:** Accepted

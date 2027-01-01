@@ -1,3 +1,8 @@
+---
+type: Decision Record
+title: 0016. Dependency agent skills are not approved in this repository
+---
+
 # 0016. Dependency agent skills are not approved in this repository
 
 - **Status:** Accepted

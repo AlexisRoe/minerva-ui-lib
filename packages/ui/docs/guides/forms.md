@@ -1,3 +1,9 @@
+---
+type: Guide
+title: Forms
+description: How do I check input and show errors?
+---
+
 # Forms
 
 `Field` connects a label, a control, a hint and an error, so that screen readers read them together. You decide when something is wrong.

@@ -1,3 +1,8 @@
+---
+type: Decision Record
+title: 0025. Hidden-character markers are amber
+---
+
 # 0025. Hidden-character markers are amber
 
 - **Status:** Accepted, changed in part by [0031](0031-coloured-alerts-and-the-design-review.md)

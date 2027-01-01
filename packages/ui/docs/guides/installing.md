@@ -1,3 +1,9 @@
+---
+type: Guide
+title: Installing
+description: How do I set up an app, and what do I do when something is wrong?
+---
+
 # Installing
 
 You need Node.js 26, and pnpm 12 or newer. **pnpm is recommended.** npm 11.17 or newer works too: see [With npm](#with-npm).

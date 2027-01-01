@@ -1,3 +1,8 @@
+---
+type: Decision Record
+title: 0053. `data-ground="system"` colours the page before the app starts
+---
+
 # 0053. `data-ground="system"` colours the page before the app starts
 
 - **Status:** Accepted. The names of the grounds are changed by [0059](0059-light-dark-and-eyebrow.md)

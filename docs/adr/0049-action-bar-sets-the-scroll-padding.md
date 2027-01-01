@@ -1,3 +1,8 @@
+---
+type: Decision Record
+title: 0049. ActionBar measures itself and sets the scroll padding around it
+---
+
 # 0049. ActionBar measures itself and sets the scroll padding around it
 
 - **Status:** Accepted

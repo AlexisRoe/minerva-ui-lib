@@ -1,3 +1,10 @@
+---
+type: Decision Record
+title: 0018. UntrustedUrl flags host names that mix scripts
+status: deprecated
+superseded_by: 0026-frontend-renders-backend-judges.md
+---
+
 # 0018. UntrustedUrl flags host names that mix scripts
 
 - **Status:** Replaced by [0026](0026-frontend-renders-backend-judges.md)

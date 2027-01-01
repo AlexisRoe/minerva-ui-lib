@@ -1,3 +1,8 @@
+---
+type: Decision Record
+title: 0020. Subset fonts with subset-font, in a separate pnpm project
+---
+
 # 0020. Subset fonts with subset-font, in a separate pnpm project
 
 - **Status:** Accepted. Inter is gone since [0044](0044-bold-black-and-white.md)

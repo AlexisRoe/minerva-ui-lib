@@ -1,3 +1,8 @@
+---
+type: Decision Record
+title: 0038. No screenshot test of the stories before an app uses the library
+---
+
 # 0038. No screenshot test of the stories before an app uses the library
 
 - **Status:** Accepted. The date of the review is changed by [0058](0058-no-picture-comparison-in-1-0.md)

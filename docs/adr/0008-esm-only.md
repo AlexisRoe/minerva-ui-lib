@@ -1,3 +1,8 @@
+---
+type: Decision Record
+title: 0008. ESM only, no CommonJS
+---
+
 # 0008. ESM only, no CommonJS
 
 - **Status:** Accepted

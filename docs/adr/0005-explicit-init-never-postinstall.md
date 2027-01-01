@@ -1,3 +1,8 @@
+---
+type: Decision Record
+title: 0005. An explicit init command, never postinstall
+---
+
 # 0005. An explicit init command, never postinstall
 
 - **Status:** Accepted

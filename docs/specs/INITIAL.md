@@ -1,3 +1,43 @@
+---
+type: Spec
+title: "Minerva UI: build specification"
+description: The build specification of the shared UI library for every Minerva frontend.
+sources:
+  - id: design-md
+    resource: https://github.com/google-labs-code/design.md
+    title: "Google Labs: the DESIGN.md format"
+  - id: reach-ui
+    resource: https://gist.github.com/ryanflorence/e5c794e6093d16a69fa88d2112a292f7
+    title: "Ryan Florence: Reach UI philosophy"
+  - id: shadcn-base-ui
+    resource: https://ui.shadcn.com/docs/changelog/2026-07-base-ui-default
+    title: shadcn on Base UI
+  - id: base-ui-csp
+    resource: https://base-ui.com/react/utils/csp-provider
+    title: "Base UI: CSPProvider"
+  - id: typescript
+    resource: https://devblogs.microsoft.com/typescript/announcing-typescript-7-1/
+    title: TypeScript 7.1
+  - id: storybook-typescript
+    resource: https://storybook.js.org/docs/configure/integration/typescript
+    title: Storybook with TypeScript 7
+  - id: pnpm-security
+    resource: https://pnpm.io/supply-chain-security
+    title: "pnpm: supply-chain settings"
+  - id: pnpm-skills
+    resource: https://pnpm.io/blog/releases/12.11.0
+    title: "pnpm: agent skills"
+  - id: cloudflare-headers
+    resource: https://developers.cloudflare.com/workers/static-assets/headers/
+    title: "Cloudflare Workers: headers of static assets"
+  - id: npm-trusted
+    resource: https://docs.npmjs.com/trusted-publishers
+    title: "npm: trusted publishing"
+  - id: npm-stage
+    resource: https://docs.npmjs.com/cli/v11/commands/npm-stage
+    title: "npm: staged publishing"
+---
+
 # Minerva UI: build specification
 
 The shared UI library for every Minerva frontend. This file is written for the coding agent that builds it.
@@ -199,7 +239,7 @@ There is no root `.` export. Subpaths keep Node code out of browser bundles and 
 
 ## 5. Design tokens and CSS
 
-`packages/ui/src/lib/tokens.ts` is the source of every value, and `DESIGN.md` says when to use which token ([ADR 0033](../adr/0033-one-home-for-each-design-fact.md)). `DESIGN.md` follows [Google's format](https://github.com/google-labs-code/design.md) and shows the values in its front matter, generated from `tokens.ts` ([ADR 0045](../adr/0045-design-md-in-the-google-format.md)). The supplied Tailwind theme **could not be pasted in as it was**: four parts of it break shadcn components. These adaptations apply.
+`packages/ui/src/lib/tokens.ts` is the source of every value, and `DESIGN.md` says when to use which token ([ADR 0033](../adr/0033-one-home-for-each-design-fact.md)). `DESIGN.md` follows [Google's format](https://github.com/google-labs-code/design.md)[^design-md] and shows the values in its front matter, generated from `tokens.ts` ([ADR 0045](../adr/0045-design-md-in-the-google-format.md)). The supplied Tailwind theme **could not be pasted in as it was**: four parts of it break shadcn components. These adaptations apply.
 
 ### 5.1 Tailwind adaptations [verified]
 
@@ -286,7 +326,7 @@ The owner adds these to `packages/ui/assets/`: fonts, icons and SVGs. The first 
 
 ### 6.2 Component API principles
 
-Based on Ryan Florence's [Reach UI philosophy](https://gist.github.com/ryanflorence/e5c794e6093d16a69fa88d2112a292f7), adapted to React 19 and Base UI. Use the ideas only. **Do not add `@reach/*` or `minerva-ui`,** and do not copy code from either.
+Based on Ryan Florence's [Reach UI philosophy](https://gist.github.com/ryanflorence/e5c794e6093d16a69fa88d2112a292f7), adapted to React 19 and Base UI.[^reach-ui] Use the ideas only. **Do not add `@reach/*` or `minerva-ui`,** and do not copy code from either.
 
 1. **One component, one element.** `DialogTitle` renders the title and `DialogContent` renders the panel, so apps can place and style each part. Do not hide elements behind props such as `titleClassName` or `renderFooter`.
 2. **Parts first, shortcut second.** Offer the composable parts. Add a ready-made wrapper only when most apps would write the same thing.
@@ -948,3 +988,6 @@ Continue with the default on these unless the owner says otherwise.
 - Workers static assets headers: https://developers.cloudflare.com/workers/static-assets/headers/
 - npm trusted publishing: https://docs.npmjs.com/trusted-publishers
 - npm staged publishing: https://docs.npmjs.com/cli/v11/commands/npm-stage
+
+[^design-md]: Google Labs: the DESIGN.md format
+[^reach-ui]: Ryan Florence: Reach UI philosophy

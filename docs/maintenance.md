@@ -1,3 +1,9 @@
+---
+type: Guide
+title: Maintenance
+description: Recipes for the work that keeps this repository healthy.
+---
+
 # Maintenance
 
 Recipes for the work that keeps this repository healthy. After each, run `pnpm verify`.
