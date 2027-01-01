@@ -3537,6 +3537,11 @@
               "description": "An offset to show, such as the one your backend found something at. The view goes there each time the number changes, and chooses nothing. If the file has no such offset, nothing happens."
             },
             {
+              "name": "markedRanges",
+              "type": "readonly HexViewRange[]",
+              "description": "The bytes to mark, as numbers and as text, such as the signature of the file. Each range has an `offset`, a `length` and a `label` in your own words, which stands above the table. Your backend decides which. To go there, set `scrollToOffset`."
+            },
+            {
               "name": "pageSize",
               "type": "number",
               "default": "256",
@@ -3556,6 +3561,7 @@
         }
       ],
       "dataAttributes": [
+        "data-marked",
         "data-offset"
       ],
       "docs": "docs/components/hex-view.md",
@@ -8662,8 +8668,7 @@
         "light": "label-red",
         "dark": "night-label-red"
       },
-      "role": "The square of a red label. Only for Badge.",
-      "internal": true
+      "role": "The square of a red label. Only for Badge, never for anything else."
     },
     {
       "name": "label-orange",
@@ -8674,8 +8679,7 @@
         "light": "label-orange",
         "dark": "night-label-orange"
       },
-      "role": "The square of an orange label. Only for Badge.",
-      "internal": true
+      "role": "The square of an orange label. Only for Badge, never for anything else."
     },
     {
       "name": "label-yellow",
@@ -8686,8 +8690,7 @@
         "light": "label-yellow",
         "dark": "night-label-yellow"
       },
-      "role": "The square of a yellow label. Only for Badge.",
-      "internal": true
+      "role": "The square of a yellow label. Only for Badge, never for anything else."
     },
     {
       "name": "label-green",
@@ -8698,8 +8701,7 @@
         "light": "label-green",
         "dark": "night-label-green"
       },
-      "role": "The square of a green label. Only for Badge.",
-      "internal": true
+      "role": "The square of a green label. Only for Badge, never for anything else."
     },
     {
       "name": "label-blue",
@@ -8710,8 +8712,7 @@
         "light": "label-blue",
         "dark": "night-label-blue"
       },
-      "role": "The square of a blue label. Only for Badge.",
-      "internal": true
+      "role": "The square of a blue label. Only for Badge, never for anything else."
     },
     {
       "name": "label-purple",
@@ -8722,8 +8723,7 @@
         "light": "label-purple",
         "dark": "night-label-purple"
       },
-      "role": "The square of a purple label. Only for Badge.",
-      "internal": true
+      "role": "The square of a purple label. Only for Badge, never for anything else."
     },
     {
       "name": "label-gray",
@@ -8734,8 +8734,7 @@
         "light": "label-gray",
         "dark": "night-label-gray"
       },
-      "role": "The square of a gray label. Only for Badge.",
-      "internal": true
+      "role": "The square of a gray label. Only for Badge, never for anything else."
     },
     {
       "name": "secondary-on-card",

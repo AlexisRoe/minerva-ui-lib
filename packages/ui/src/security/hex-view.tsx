@@ -6,6 +6,7 @@ import { Heading, type HeadingLevel } from '../components/heading.tsx'
 import { Input } from '../components/input.tsx'
 import { Spinner } from '../components/spinner.tsx'
 import { cn } from '../lib/cn.ts'
+import { type HexViewRange, isInFile, sameRanges } from './hex-bytes.ts'
 import { bytesOf, failed, goTo, isBytes, lengthOf, openAt, parseOffset, type Reading, received, turned } from './hex-pages.ts'
 import { HexTable } from './hex-table.tsx'
 import { UntrustedText } from './untrusted-text.tsx'
@@ -40,6 +41,12 @@ interface Common {
    * changes, and chooses nothing. If the file has no such offset, nothing happens.
    */
   scrollToOffset?: number | undefined
+  /**
+   * The bytes to mark, as numbers and as text, such as the signature of the file. Each range has an `offset`, a `length`
+   * and a `label` in your own words, which stands above the table. Your backend decides which. To go there, set
+   * `scrollToOffset`.
+   */
+  markedRanges?: readonly HexViewRange[] | undefined
   /**
    * How many bytes a page has: a multiple of 16, from 16 to 1,024.
    * @default 256
@@ -192,6 +199,7 @@ export function HexView(props: HexViewProps): ReactElement {
     fileName,
     level = 2,
     scrollToOffset,
+    markedRanges,
     pageSize = 256,
     className,
     children: _children,
@@ -222,6 +230,18 @@ export function HexView(props: HexViewProps): ReactElement {
   const change = (next: (now: Reading) => Reading): void => setKept((now) => ({ ...now, reading: next(now.reading) }))
 
   const { place, size, limit, problem, missing, paged, moved } = reading
+  // An app may write the list anew each time it renders. Only other ranges draw rows again.
+  const [ranges, setRanges] = useState(markedRanges)
+  if (!sameRanges(ranges, markedRanges)) setRanges(markedRanges)
+  const warned = useRef<string>(undefined)
+  useEffect(() => {
+    if (process.env.NODE_ENV === 'production') return
+    const outside = (ranges ?? []).filter((range) => !isInFile(range, size)).map(({ offset, length }) => `${offset} (length ${length})`)
+    const warning = outside.join(', ')
+    if (warning && warning !== warned.current)
+      console.warn(`HexView: nothing is marked at offset ${warning}, because the file has no such bytes (docs/components/hex-view.md).`)
+    warned.current = warning
+  }, [ranges, size])
   const { start } = place
   const own = useMemo(() => bytes?.slice(start, start + pageSize), [bytes, start, pageSize])
   // The bytes of another file never show, not even if the app gives the same page again.
@@ -272,6 +292,7 @@ export function HexView(props: HexViewProps): ReactElement {
         length={length}
         place={place}
         size={size}
+        ranges={ranges}
         problem={problem}
         onRetry={() => change((now) => ({ ...now, problem: undefined }))}
         onTurn={turn}

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { characterOf, digitsOf, formatOffset, type Move, numbersOf, stepTo, textOf, toHex } from './hex-bytes.ts'
+import { characterOf, digitsOf, formatOffset, isInFile, type Move, marksIn, numbersOf, sameRanges, stepTo, textOf, toHex } from './hex-bytes.ts'
 
 const GB = 1024 ** 3
 
@@ -88,5 +88,87 @@ describe('stepTo', () => {
     expect(stepTo('PageDown', start + 5, far)).toBe(start + 245)
     expect(stepTo('Last', start, far)).toBe(start + 255)
     expect(stepTo('ArrowRight', start + 255, far)).toBe(start + 255)
+  })
+})
+
+describe('marks', () => {
+  const signature = { offset: 0, length: 5, label: 'File signature' }
+  const page = { start: 256, end: 512 }
+
+  it('are cut to the page, and keep their whole extent', () => {
+    const over = { offset: 250, length: 10, label: 'Over the start' }
+    const on = { offset: 500, length: 100, label: 'Over the end' }
+    const around = { offset: 0, length: 1000, label: 'Around' }
+    expect(marksIn([over, on, around], page, 2000)).toEqual([
+      { from: 256, to: 260, first: 250, last: 259, label: 'Over the start' },
+      { from: 500, to: 512, first: 500, last: 599, label: 'Over the end' },
+      { from: 256, to: 512, first: 0, last: 999, label: 'Around' },
+    ])
+  })
+
+  it('belong to a page only if they touch it', () => {
+    const before = { offset: 250, length: 6, label: 'Before' }
+    const first = { offset: 256, length: 1, label: 'First' }
+    const last = { offset: 511, length: 1, label: 'Last' }
+    const after = { offset: 512, length: 1, label: 'After' }
+    expect(marksIn([before, first, last, after], page, 2000).map(({ label }) => label)).toEqual(['First', 'Last'])
+    expect(marksIn([signature], { start: 0, end: 0 }, 0)).toEqual([])
+    expect(marksIn(undefined, page, 2000)).toEqual([])
+  })
+
+  it('keep those that overlap in the order given, and the same one only once', () => {
+    const inside = { offset: 1, length: 1, label: 'Second byte' }
+    expect(marksIn([signature, inside, { ...signature }], { start: 0, end: 16 }, 16).map(({ label }) => label)).toEqual(['File signature', 'Second byte'])
+  })
+
+  it('end with the file, once its end is known', () => {
+    const over = { offset: 10, length: 100, label: 'Over the end' }
+    const at = { start: 0, end: 16 }
+    expect(marksIn([over], at, 16)).toEqual([{ from: 10, to: 16, first: 10, last: 15, label: 'Over the end' }])
+    expect(marksIn([over], at, undefined)).toEqual([{ from: 10, to: 16, first: 10, last: 109, label: 'Over the end' }])
+  })
+
+  it('are exact beyond 4 GB', () => {
+    const start = 5 * GB
+    expect(marksIn([{ offset: start + 1, length: 2, label: 'Far' }], { start, end: start + 256 }, 6 * GB)).toEqual([
+      { from: start + 1, to: start + 3, first: start + 1, last: start + 2, label: 'Far' },
+    ])
+    const most = Number.MAX_SAFE_INTEGER
+    expect(marksIn([{ offset: 1, length: most, label: 'All' }], { start: 0, end: 16 }, undefined)[0]?.last).toBe(most - 1)
+  })
+
+  it.each([
+    [-1, 5],
+    [0, 0],
+    [0, -3],
+    [0.5, 2],
+    [0, 1.5],
+    [Number.NaN, 1],
+    [0, Number.POSITIVE_INFINITY],
+    [2 ** 53, 1],
+    ['0' as unknown as number, 2],
+    [100, 1],
+  ])('leave out a range at %j with the length %j', (offset, length) => {
+    const wrong = { offset, length, label: 'Wrong' }
+    expect(isInFile(wrong, 100)).toBe(false)
+    expect(marksIn([wrong, signature], { start: 0, end: 100 }, 100).map(({ label }) => label)).toEqual(['File signature'])
+  })
+
+  it('count as in the file as long as its end is unknown', () => {
+    expect(isInFile({ offset: 100, length: 1, label: 'Late' }, undefined)).toBe(true)
+  })
+
+  it('are the same if offset, length and label are', () => {
+    expect(sameRanges([signature], [{ ...signature }])).toBe(true)
+    expect(sameRanges(undefined, undefined)).toBe(true)
+    for (const other of [
+      undefined,
+      [],
+      [signature, signature],
+      [{ ...signature, offset: 1 }],
+      [{ ...signature, length: 1 }],
+      [{ ...signature, label: 'Other' }],
+    ])
+      expect(sameRanges([signature], other)).toBe(false)
   })
 })

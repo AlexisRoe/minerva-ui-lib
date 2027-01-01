@@ -12,6 +12,7 @@ export {
   CompareCards,
   type CompareCardsProps,
 } from './compare-card.tsx'
+export type { HexViewRange } from './hex-bytes.ts'
 export { type ByteSource, HexView, type HexViewProps } from './hex-view.tsx'
 export { safeRedirectPath } from './paths.ts'
 export { SafeLink, type SafeLinkProps } from './safe-link.tsx'
