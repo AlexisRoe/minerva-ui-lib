@@ -190,6 +190,8 @@ export const uiEs: UiStrings & { readonly activityCalendar: { readonly reports_m
       space: 'espacio',
       unprintable: 'no imprimible',
       at: 'posición {{offset}}',
+      marks: 'Bytes marcados',
+      fromTo: 'posición {{first}} a {{last}}',
       chosen_one: '{{count, number}} byte elegido',
       chosen_other: '{{count, number}} bytes elegidos',
       asText: 'como texto «{{text}}»',

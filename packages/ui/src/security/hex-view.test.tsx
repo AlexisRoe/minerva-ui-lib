@@ -175,6 +175,59 @@ describe('pages', () => {
   })
 })
 
+describe('marked ranges', () => {
+  const bytes = ascii('%PDF-1.7')
+  const signature = { offset: 0, length: 5, label: 'File signature' }
+  const marked = (html: string): string[] =>
+    [...html.matchAll(/<(td|span)[^>]*data-offset="(\d+)"[^>]*data-marked="true"/g)].map(([, side, at]) => `${side} ${at}`)
+  const list = (html: string): string[] =>
+    [...(html.match(/data-slot="hex-view-marks".*?<\/ul>/s)?.[0] ?? '').matchAll(/<li.*?<\/li>/gs)].map(([item]) => seen(item).trim())
+
+  it('marks both columns and names the label after value and place', () => {
+    const html = view({ bytes, markedRanges: [signature] })
+    expect(marked(html)).toEqual([0, 1, 2, 3, 4].map((at) => `td ${at}`).concat([0, 1, 2, 3, 4].map((at) => `span ${at}`)))
+    expect(names(html)[4]).toBe('2D, character -, offset 0x00000004, File signature')
+    expect(names(html)[5]).toBe('31, character 1, offset 0x00000005')
+  })
+
+  it('says above the table what is marked, and where', () => {
+    const html = view({ bytes, markedRanges: [signature, { offset: 7, length: 1, label: 'Version' }] })
+    expect(list(html)).toEqual(['File signature , offset 0x00000000 to 0x00000004', 'Version , offset 0x00000007'])
+    expect(html.indexOf('hex-view-marks')).toBeLessThan(html.indexOf('hex-view-table'))
+    // Not read out by itself.
+    expect(html.match(/role="status".*/s)?.[0]).not.toContain('File signature')
+  })
+
+  it('names every range of a byte, and the same label once', () => {
+    const html = view({
+      bytes,
+      markedRanges: [signature, { offset: 1, length: 3, label: 'Name of the format' }, { offset: 2, length: 4, label: 'File signature' }],
+    })
+    expect(names(html)[2]).toBe('44, character D, offset 0x00000002, File signature, Name of the format')
+    expect(list(html)).toHaveLength(3)
+  })
+
+  it('marks the bytes of a source while they load, and nothing in an empty file', () => {
+    const read = () => new Promise<Uint8Array>(() => undefined)
+    const html = render(<HexView fileName="a" source={{ size: 40, read }} markedRanges={[signature]} />)
+    expect(names(html)[0]).toBe('Loading, offset 0x00000000, File signature')
+    expect(list(html)).toHaveLength(1)
+    expect(view({ markedRanges: [signature] })).not.toContain('hex-view-marks')
+  })
+
+  it('has nothing of it without ranges', () => {
+    const plain = view({ bytes })
+    expect(plain).not.toMatch(/data-marked|hex-view-marks/)
+    expect(view({ bytes, markedRanges: [] })).toBe(plain)
+    expect(view({ bytes, markedRanges: [{ ...signature, length: 0 }] })).toBe(plain)
+  })
+
+  it('has the words in every language', () => {
+    expect(list(render(<HexView fileName="a" bytes={bytes} markedRanges={[signature]} />, 'de'))).toEqual(['File signature , Offset 0x00000000 bis 0x00000004'])
+    expect(list(render(<HexView fileName="a" bytes={bytes} markedRanges={[signature]} />, 'es'))).toEqual(['File signature , posición 0x00000000 a 0x00000004'])
+  })
+})
+
 describe('the file name', () => {
   it('stays text, with a marker for each hidden character', () => {
     const html = view({ fileName: '<b>invoice</b>\u202Efdp.exe' })
