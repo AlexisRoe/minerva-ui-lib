@@ -28,7 +28,8 @@ import { Badge } from 'minerva-ui-lib/components/badge'
 
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
-| `variant` | `'default' \| 'secondary' \| 'outline' \| 'info' \| 'success' \| 'warning' \| 'error' \| 'suspicious'` | `'default'` | How much it stands out, or which state it names. A state always needs the word too, such as "Suspicious". `success` is for something that worked, never for an email that looks safe. |
+| `variant` | `'default' \| 'secondary' \| 'outline' \| 'info' \| 'success' \| 'warning' \| 'error' \| 'suspicious'` | `'default'` | How much it stands out, or which state it names. A state always needs the word too, such as "Suspicious". `success` is for something that worked, never for an email that looks safe. With `color` it is always `outline`. |
+| `color` | `'red' \| 'orange' \| 'yellow' \| 'green' \| 'blue' \| 'purple' \| 'gray'` | | For a label that people named and coloured themselves, such as "Urgent": a small square in the colour they chose, before the word. Never for a state, and only with `outline`. A colour that is not in the list shows no square. |
 | `render` | element or function | | Renders another element, such as `<li>`. |
 
 <!-- /props -->
@@ -61,7 +62,7 @@ Other props go to the `<span>`. Data attribute: `data-variant`.
 - Never choose `color` in the app, and never read a meaning from it. A green label on an email does not say that it is safe, and some colours look alike to many people. The word says what is meant.
 - A label is untrusted: somebody typed or imported it. Give it as `UntrustedText`. A colour that is not in the list shows no square, and the word stays.
 - Text from an email keeps its own letters in a badge if it goes through `UntrustedText`. Capitals would hide look-alikes.
-- Keep it to one to three words. A badge does not wrap.
+- Keep it to one to three words. A badge does not wrap. Only a label of people can be longer than you expect: give it `className="max-w-full whitespace-normal"`, and the `UntrustedText` in it `wrap-anywhere`.
 
 ## Keyboard and screen reader
 

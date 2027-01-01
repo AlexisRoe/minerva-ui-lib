@@ -394,13 +394,18 @@
         {
           "name": "Badge",
           "renders": "<span>",
-          "purpose": "A short label on a thing: a category, a count, or a state in words.",
+          "purpose": "A short label on a thing: a category, a count, a state in words, or a label that people name and colour themselves.",
           "props": [
             {
               "name": "variant",
               "type": "'default' | 'secondary' | 'outline' | 'info' | 'success' | 'warning' | 'error' | 'suspicious'",
               "default": "'default'",
-              "description": "How much it stands out, or which state it names. A state always needs the word too, such as \"Suspicious\". `success` is for something that worked, never for an email that looks safe."
+              "description": "How much it stands out, or which state it names. A state always needs the word too, such as \"Suspicious\". `success` is for something that worked, never for an email that looks safe. With `color` it is always `outline`."
+            },
+            {
+              "name": "color",
+              "type": "'red' | 'orange' | 'yellow' | 'green' | 'blue' | 'purple' | 'gray'",
+              "description": "For a label that people named and coloured themselves, such as \"Urgent\": a small square in the colour they chose, before the word. Never for a state, and only with `outline`. A colour that is not in the list shows no square."
             },
             {
               "name": "render",
@@ -8649,6 +8654,90 @@
       "role": "The icon and title of a suspicious alert."
     },
     {
+      "name": "label-red",
+      "kind": "semantic color",
+      "variable": "--label-red",
+      "class": "bg-label-red, text-label-red, border-label-red",
+      "value": {
+        "light": "label-red",
+        "dark": "night-label-red"
+      },
+      "role": "The square of a red label. Only for Badge.",
+      "internal": true
+    },
+    {
+      "name": "label-orange",
+      "kind": "semantic color",
+      "variable": "--label-orange",
+      "class": "bg-label-orange, text-label-orange, border-label-orange",
+      "value": {
+        "light": "label-orange",
+        "dark": "night-label-orange"
+      },
+      "role": "The square of an orange label. Only for Badge.",
+      "internal": true
+    },
+    {
+      "name": "label-yellow",
+      "kind": "semantic color",
+      "variable": "--label-yellow",
+      "class": "bg-label-yellow, text-label-yellow, border-label-yellow",
+      "value": {
+        "light": "label-yellow",
+        "dark": "night-label-yellow"
+      },
+      "role": "The square of a yellow label. Only for Badge.",
+      "internal": true
+    },
+    {
+      "name": "label-green",
+      "kind": "semantic color",
+      "variable": "--label-green",
+      "class": "bg-label-green, text-label-green, border-label-green",
+      "value": {
+        "light": "label-green",
+        "dark": "night-label-green"
+      },
+      "role": "The square of a green label. Only for Badge.",
+      "internal": true
+    },
+    {
+      "name": "label-blue",
+      "kind": "semantic color",
+      "variable": "--label-blue",
+      "class": "bg-label-blue, text-label-blue, border-label-blue",
+      "value": {
+        "light": "label-blue",
+        "dark": "night-label-blue"
+      },
+      "role": "The square of a blue label. Only for Badge.",
+      "internal": true
+    },
+    {
+      "name": "label-purple",
+      "kind": "semantic color",
+      "variable": "--label-purple",
+      "class": "bg-label-purple, text-label-purple, border-label-purple",
+      "value": {
+        "light": "label-purple",
+        "dark": "night-label-purple"
+      },
+      "role": "The square of a purple label. Only for Badge.",
+      "internal": true
+    },
+    {
+      "name": "label-gray",
+      "kind": "semantic color",
+      "variable": "--label-gray",
+      "class": "bg-label-gray, text-label-gray, border-label-gray",
+      "value": {
+        "light": "label-gray",
+        "dark": "night-label-gray"
+      },
+      "role": "The square of a gray label. Only for Badge.",
+      "internal": true
+    },
+    {
       "name": "secondary-on-card",
       "kind": "semantic color",
       "variable": "--secondary-on-card",
@@ -9155,6 +9244,62 @@
       "internal": true
     },
     {
+      "name": "label-red",
+      "kind": "palette colour",
+      "variable": "--color-label-red",
+      "value": "#F01C58",
+      "role": "The square of a red label. Only for Badge, never a state.",
+      "internal": true
+    },
+    {
+      "name": "label-orange",
+      "kind": "palette colour",
+      "variable": "--color-label-orange",
+      "value": "#D06212",
+      "role": "The square of an orange label. Only for Badge, never a state.",
+      "internal": true
+    },
+    {
+      "name": "label-yellow",
+      "kind": "palette colour",
+      "variable": "--color-label-yellow",
+      "value": "#928100",
+      "role": "The square of a yellow label. Only for Badge, never a state.",
+      "internal": true
+    },
+    {
+      "name": "label-green",
+      "kind": "palette colour",
+      "variable": "--color-label-green",
+      "value": "#3F9036",
+      "role": "The square of a green label. Only for Badge, never a state.",
+      "internal": true
+    },
+    {
+      "name": "label-blue",
+      "kind": "palette colour",
+      "variable": "--color-label-blue",
+      "value": "#0A82D8",
+      "role": "The square of a blue label. Only for Badge, never a state.",
+      "internal": true
+    },
+    {
+      "name": "label-purple",
+      "kind": "palette colour",
+      "variable": "--color-label-purple",
+      "value": "#CE3CE9",
+      "role": "The square of a purple label. Only for Badge, never a state.",
+      "internal": true
+    },
+    {
+      "name": "label-gray",
+      "kind": "palette colour",
+      "variable": "--color-label-gray",
+      "value": "#737373",
+      "role": "The square of a gray label. Only for Badge, never a state.",
+      "internal": true
+    },
+    {
       "name": "night",
       "kind": "palette colour",
       "variable": "--color-night",
@@ -9296,6 +9441,62 @@
       "variable": "--color-night-suspicious-wash",
       "value": "#291A3D",
       "role": "The fill of a suspicious alert on the dark ground.",
+      "internal": true
+    },
+    {
+      "name": "night-label-red",
+      "kind": "palette colour",
+      "variable": "--color-night-label-red",
+      "value": "#E8365F",
+      "role": "The square of a red label on the dark ground. Only for Badge, never a state.",
+      "internal": true
+    },
+    {
+      "name": "night-label-orange",
+      "kind": "palette colour",
+      "variable": "--color-night-label-orange",
+      "value": "#C26A00",
+      "role": "The square of an orange label on the dark ground. Only for Badge, never a state.",
+      "internal": true
+    },
+    {
+      "name": "night-label-yellow",
+      "kind": "palette colour",
+      "variable": "--color-night-label-yellow",
+      "value": "#FBF07A",
+      "role": "The square of a yellow label on the dark ground. Only for Badge, never a state.",
+      "internal": true
+    },
+    {
+      "name": "night-label-green",
+      "kind": "palette colour",
+      "variable": "--color-night-label-green",
+      "value": "#4DAC00",
+      "role": "The square of a green label on the dark ground. Only for Badge, never a state.",
+      "internal": true
+    },
+    {
+      "name": "night-label-blue",
+      "kind": "palette colour",
+      "variable": "--color-night-label-blue",
+      "value": "#1A7DEC",
+      "role": "The square of a blue label on the dark ground. Only for Badge, never a state.",
+      "internal": true
+    },
+    {
+      "name": "night-label-purple",
+      "kind": "palette colour",
+      "variable": "--color-night-label-purple",
+      "value": "#CC2FD2",
+      "role": "The square of a purple label on the dark ground. Only for Badge, never a state.",
+      "internal": true
+    },
+    {
+      "name": "night-label-gray",
+      "kind": "palette colour",
+      "variable": "--color-night-label-gray",
+      "value": "#A3A3A3",
+      "role": "The square of a gray label on the dark ground. Only for Badge, never a state.",
       "internal": true
     }
   ]
